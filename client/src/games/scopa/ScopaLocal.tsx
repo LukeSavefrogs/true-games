@@ -16,6 +16,7 @@ import {
 import { Hand } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { LocalMode } from '..';
+import { CPU_THINK_MS, varyCpuPause } from '../cpuTiming';
 import { SaveScope, useSaved } from '../saveLocal';
 import { useMarathon } from '../../marathon/context';
 import { SetupButton } from '../../marathon/SetupButton';
@@ -25,7 +26,8 @@ import { useTurnGap } from '../../components/cards/useTurnGap';
 import { TurnBanner } from '../../components/TurnBanner';
 
 import { ScopaTable, sideColor, sideName, SummaryDialog, useSummary } from './ScopaTable';
-import { CPU_DELAY_MS } from '../../components/cards/timing';
+import { FLIGHT } from '../../components/cards/timing';
+import { Button } from '../../components/ui/Button';
 
 /** The team doesn't change between games, even if the seat does. */
 const teamKey = (s: ScopaState, side: number) =>
@@ -57,9 +59,9 @@ export function ScopaLocal({ mode }: { mode: LocalMode }) {
           <h2>{vsCpu ? t`Contro chi giochi?` : t`Quanti giocatori?`}</h2>
           <GameOptionsForm defs={SCOPA_OPTIONS} values={rules} onChange={setRules} />
           {options.map(({ n, label }) => (
-            <button key={n} className="btn" onClick={() => setCount(n)}>
+            <Button key={n} className="btn" onClick={() => setCount(n)}>
               {label}
-            </button>
+            </Button>
           ))}
           <p className="hint">
             {t`Prendi le carte dalla tavola con una carta di pari valore o con una somma. Scope, carte, denari, settebello e primiera danno punti. Scegli sopra la durata: fino a 11 punti, una sola smazzata o al meglio di 3.`}
@@ -122,7 +124,10 @@ function ScopaLocalGame({ ids, rules, vsCpu, onChange }: GameProps) {
 
   useEffect(() => {
     if (!vsCpu || !current || !isCpu(current) || summary.open) return;
-    const timer = setTimeout(() => play(scopaCpuMove(scopaView(state, current)), current), CPU_DELAY_MS);
+    const timer = setTimeout(
+      () => play(scopaCpuMove(scopaView(state, current)), current),
+      FLIGHT.durationMs + varyCpuPause(CPU_THINK_MS),
+    );
     return () => clearTimeout(timer);
   }, [state, current, vsCpu, summary.open]);
 
@@ -151,13 +156,14 @@ function ScopaLocalGame({ ids, rules, vsCpu, onChange }: GameProps) {
         name={name}
         canPlay={!!current && !isCpu(current) && current === viewer && !covered}
         onMove={(m) => current && play(m, current)}
+        you={vsCpu ? 'tu' : undefined}
         handCover={
           covered ? (
-            <button className="sp-cover" onClick={() => setRevealed(current)}>
+            <Button className="sp-cover" onClick={() => setRevealed(current)}>
               <Hand size={28} />
               {t`Passa il dispositivo a ${ph({ name: current ? nameOf(current) : '' })}`}
               <span className="hint">{t`Tocca qui quando sei pronto per vedere le tue carte`}</span>
-            </button>
+            </Button>
           ) : undefined
         }
       />

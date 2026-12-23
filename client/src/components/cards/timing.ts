@@ -1,5 +1,5 @@
 import { BURRACO_CPU_FIRST_MS, BURRACO_CPU_MS, KABOO_DEAL_MS, KABOO_TURN_GAP_MS } from '@veroplay/shared';
-import { parseNonNegative } from '../../parseNonNegative';
+import { env } from '../../env';
 
 /**
  * Every timing of the card games, in one place to tune them together. Values
@@ -11,10 +11,7 @@ import { parseNonNegative } from '../../parseNonNegative';
  * there is time to see what happened before the next move. Can be set at
  * build time with VITE_TURN_GAP_MS.
  */
-export const TURN_GAP_MS = parseNonNegative(import.meta.env.VITE_TURN_GAP_MS) ?? 2000;
-
-/** The computer moves once the pause is over and the cards have landed. */
-export const CPU_DELAY_MS = TURN_GAP_MS + 300;
+export const TURN_GAP_MS = env.VITE_TURN_GAP_MS;
 
 /** Cards flying between places (CardMotion). */
 export const FLIGHT = {
@@ -27,9 +24,15 @@ export const FLIGHT = {
   easing: 'cubic-bezier(0.3, 0.7, 0.3, 1)',
 } as const;
 
+const TRICK_HOLD_MS = 1500;
+
 export const BRISCOLA = {
   /** How long a complete trick stays on the table before being collected. */
-  trickHoldMs: 1500,
+  trickHoldMs: TRICK_HOLD_MS,
+  /** Cards drawn after a trick leave the deck once the trick is collected. */
+  drawDelayMs: TRICK_HOLD_MS + FLIGHT.durationMs,
+  /** When the last card arriving after a trick (up to 5, drawn cards included) has landed: the next card can be played. */
+  drawLandMs: TRICK_HOLD_MS + 2 * FLIGHT.durationMs + 4 * FLIGHT.arrivalStaggerMs,
 } as const;
 
 export const SCOPA = {
@@ -38,19 +41,21 @@ export const SCOPA = {
 } as const;
 
 export const RUBAMAZZO = {
-  /** After a steal the CPU waits longer, so the animation can be seen. */
-  cpuAfterStealMs: CPU_DELAY_MS + 600,
+  /** After a steal the CPU waits this much longer, so the animation can be seen. */
+  cpuStealSeenMs: 600,
 } as const;
 
 export const SCARTINO = {
-  /** With the twin card rule the CPU waits longer: there is time to respond. */
-  cpuMoveWithTwinRuleMs: CPU_DELAY_MS + 500,
+  /** With the twin card rule the CPU waits this much longer: there is time to respond. */
+  cpuTwinRuleExtraMs: 500,
   /** How long a CPU waits before playing a twin. */
   cpuPlayTwinMs: 800,
   /** How long a CPU waits before catching someone who didn't say Scartino!. */
   cpuCatchMissedCallMs: 2200,
   /** Pause between the cards drawn by another player flying to their seat. */
   drawStaggerMs: 90,
+  /** Cards drawn because of a +2/+4 leave the deck once the card played has landed. */
+  penaltyDrawDelayMs: FLIGHT.durationMs,
 } as const;
 
 export const BURRACO = {
@@ -64,10 +69,12 @@ export const BURRACO = {
   pozzettoFlightDelayMs: 200,
 } as const;
 
+/** How long a Change! card takes to fly: slow enough to follow. */
+const KABOO_FLIGHT_MS = 850;
+
 /** Change! (game id kaboo) flies its own cards (KabooFlights). */
 export const KABOO = {
-  /** How long a card takes to fly: slow enough to follow. */
-  flightMs: 850,
+  flightMs: KABOO_FLIGHT_MS,
   /** Cards dealt fly faster: the deal must fit in `dealMs`. */
   dealFlightMs: 480,
   /** Pause between two cards dealt. */
@@ -90,12 +97,27 @@ export const KABOO = {
   peekFaceUpMs: 2600,
   /** How long the «Change!» shout stays on screen. */
   shoutMs: 1800,
-  /** How long a CPU thinks before a move. */
-  cpuMs: 1500,
   /** How long a CPU waits before looking at its cards. */
   cpuPeekStartMs: 500,
   /** How quick a CPU is at a quick discard, by level. */
   cpuQuickDiscardMs: { facile: 1300, medio: 1000, difficile: 700 },
+} as const;
+
+export const HABANERO = {
+  /** How long the «Habanero!» shout (a Habanero drawn) stays on screen. */
+  shoutMs: 2200,
+  /** When a CPU answers a card with a Sputa, by level: a random time in this range. */
+  cpuSputaMs: { facile: [1000, 1800], medio: [700, 1500], difficile: [400, 1100] },
+  /** When a CPU lets a card pass: a random time in this range. */
+  cpuPassMs: [700, 1600],
+  /** You let a card pass by yourself when you have no Sputa: just the time to see it. */
+  autoPassMs: 600,
+  /** How long the card you drew (or stole) stays big in the middle of the table. */
+  drawnCardRevealMs: 2000,
+  /** Then it flies into your hand this fast. */
+  revealToHandMs: 450,
+  /** A tap right after dragging a card doesn't open it. */
+  clickAfterDragMs: 400,
 } as const;
 
 /** Durations used by the games' CSS: set as variables on the page by `applyCardTiming`. */

@@ -21,7 +21,7 @@ La dirección `https://….trycloudflare.com` aparece en los logs del túnel y c
 ## Carpetas
 
 - `shared/`: reglas de los juegos, puntos, misiones. Lo usan el cliente y el servidor.
-- `server/`: Node y Socket.IO. Salas, partidas en línea, base de datos.
+- `server/`: Node y Socket.IO. Salas, partidas en línea, base de datos. Lo que envían los jugadores (formularios de la cuenta, mensajes socket) se comprueba con esquemas [Zod](https://zod.dev) en `server/src/schemas.ts`: añade uno para cada mensaje nuevo.
 - `client/`: la app React (Vite, instalable como PWA).
 - `docs/`: esta documentación.
 
@@ -48,16 +48,27 @@ npm run e2e                       # compila, arranca un servidor con una base de
 
 En GitHub, la CI ejecuta typecheck, lint, pruebas, builds y pruebas end-to-end en cada pull request. La comprobación de los sonidos y la de los workflows solo se ejecutan cuando cambian esos archivos.
 
+## Jugar con bots
+
+Para probar a solas un juego en línea o un torneo, crea la sala y llénala de bots. Indica el código de la sala y cuántos quieres (5 si no lo escribes):
+
+```sh
+docker compose exec server npm run bots -w server -- ABCD 5
+```
+
+Se quedan hasta que pares el comando. No saben jugar a todo: en los demás juegos se van y ganas tú. Los juegos que conocen están en `server/src/scripts/bots.ts`.
+
 ## Ajustes para el desarrollo
 
 | Variable | Qué hace | Por defecto |
 | --- | --- | --- |
-| `VITE_TURN_GAP_MS` | Pausa en los juegos de cartas antes de que el siguiente jugador pueda mover | `2000` |
+| `VITE_TURN_GAP_MS` | Pausa en los juegos de cartas antes de que el siguiente jugador pueda mover | `500` |
 | `VITE_TURN_REMINDER_MS` | Cuánto puede estar quieto un jugador antes de que aparezca "Te toca", en todos los juegos (sin valor: 10 s, 30 s en los juegos lentos) | ninguno |
+| `VITE_CPU_PAUSE_LONGER_PERCENT` | Cuánto más larga, en porcentaje, puede ser una pausa del ordenador (al azar) | `20` |
 
-Se leen al compilar el cliente, p. ej. `VITE_TURN_GAP_MS=3000 docker compose up`. En producción se pasan a `docker build --build-arg` (en Render, como variables del servicio).
+Se leen al compilar el cliente, p. ej. `VITE_TURN_GAP_MS=3000 docker compose up`. En producción se pasan a `docker build --build-arg` (en Render, como variables del servicio). Cada ajuste, con su comprobación y su valor por defecto, está en `client/src/env.ts`.
 
-Todos los demás tiempos de los juegos de cartas (vuelos de las cartas, pausas del ordenador, resaltados) están en `client/src/components/cards/timing.ts`.
+Todos los demás tiempos de los juegos de cartas (vuelos de las cartas, resaltados) están en `client/src/components/cards/timing.ts`, y las pausas del ordenador de todos los juegos en `client/src/games/cpuTiming.ts`.
 
 ## Siguientes pasos
 

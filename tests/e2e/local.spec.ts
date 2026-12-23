@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
 import { open } from './helpers';
 
 test('Tris against the computer: the computer answers your move', async ({ page }) => {
@@ -40,4 +40,106 @@ test('starting another game asks first about a game left halfway', async ({ page
   await expect(page.locator('.tris-cell')).toHaveCount(0);
   await page.getByRole('button', { name: 'Gioca comunque' }).click();
   await expect(page.locator('.tris-cell')).toHaveCount(9);
+});
+
+/**
+ * Counts the finished games the page tells the server about, by id: one sent
+ * again (e.g. a fake clock ran past the wait for the reply) is saved once.
+ */
+function countReports(page: Page) {
+  const ids = new Set<string>();
+  const read = (sent: string) => {
+    if (!sent.includes('"local:finished"')) return;
+    for (const [, id] of sent.matchAll(/"id":"([0-9a-f]{24})"/g)) ids.add(id);
+  };
+  page.on('websocket', (ws) => ws.on('framesent', ({ payload }) => read(String(payload))));
+  page.on('request', (r) => {
+    if (r.url().includes('/socket.io/')) read(r.postData() ?? '');
+  });
+  return () => ids.size;
+}
+
+test('each game finished on the device is reported once, even after a reload', async ({ page }) => {
+  const reports = countReports(page);
+  const play = async () => {
+    // Sent straight to the cells: a real click would wait for each turn's banner to go away.
+    for (const n of [1, 4, 2, 5, 3])
+      await page.getByRole('button', { name: `Casella ${n}`, exact: true }).dispatchEvent('click');
+  };
+  const rematch = page.getByRole('button', { name: 'Rivincita' });
+  await open(page, '/game/tris/local');
+  await play();
+  await expect.poll(reports).toBe(1);
+
+  await page.reload();
+  await expect(rematch).toBeVisible();
+  await rematch.click();
+  await play();
+  // Not 3: the finished game wasn't reported again after the reload.
+  await expect.poll(reports).toBe(2);
+  // Going straight to another game's page, with the end screen still up, reports nothing.
+  await page.evaluate(() => {
+    history.pushState(null, '', '/game/chess/cpu');
+    dispatchEvent(new PopStateEvent('popstate'));
+  });
+  await expect(page.getByRole('button', { name: 'Inizia' })).toBeVisible();
+  await page.waitForTimeout(500);
+  expect(reports()).toBe(2);
+});
+
+test('a game whose end screen waits for an animation is reported once', async ({ page }) => {
+  const reports = countReports(page);
+  await page.clock.install();
+  await open(page, '/game/rps/cpu');
+  await page.getByRole('button', { name: 'Inizia' }).click();
+  const rematch = page.getByRole('button', { name: 'Rivincita' });
+  for (let i = 0; i < 60 && !(await rematch.isVisible()); i++) {
+    const sign = page.locator('.rps-pick:enabled').first();
+    if (await sign.isVisible()) await sign.click();
+    await page.clock.runFor(2000);
+  }
+  await expect(rematch).toBeVisible();
+  await page.waitForTimeout(500);
+  expect(reports()).toBe(1);
+});
+
+test('a game that a reload throws away does not hide the next one', async ({ page }) => {
+  const reports = countReports(page);
+  await page.clock.install();
+  for (const n of [1, 2]) {
+    await open(page, '/game/mole/local');
+    await page.getByRole('button', { name: 'Inizia' }).click();
+    await page.clock.runFor(80_000);
+    await expect(page.getByRole('button', { name: 'Rivincita' })).toBeVisible();
+    await expect.poll(reports).toBe(n);
+  }
+});
+
+test('on a phone, a game alone has the bar with its name, which opens the rules', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page, '/game/sudoku/solo');
+  const bar = page.getByRole('complementary', { name: 'Sudoku' });
+  await expect(bar.locator('.bar-title')).toHaveText('Sudoku');
+  await expect(page.getByRole('button', { name: "Disattiva l'audio" })).toHaveCount(1);
+  await bar.locator('.bar-avatars').click();
+  await bar.getByRole('button', { name: /Regole/ }).click();
+  await expect(page.getByRole('dialog', { name: /Regole/ })).toBeVisible();
+});
+
+test('against the computer, the bar shows who plays', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page, '/game/tris/cpu');
+  await expect(page.locator('.game-bar .bar-chips .seat')).toHaveText([/Tu/, /CPU/]);
+});
+
+test('on a phone, four players fit in the bar and a tap shows their names', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await open(page, '/game/oca/local');
+  await page.getByRole('button', { name: '4', exact: true }).click();
+  const bar = page.locator('.game-bar');
+  await expect(bar.locator('.bar-chips .seat')).toHaveCount(4);
+  await expect(page.locator('.seats')).toHaveCount(0);
+  await expect(page.locator('.oca-dice')).toBeInViewport({ ratio: 1 });
+  await bar.locator('.bar-avatars').click();
+  await expect(bar.locator('.bar-list .seat-name').last()).toBeInViewport();
 });

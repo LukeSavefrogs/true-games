@@ -118,18 +118,6 @@
   background: linear-gradient(135deg, var(--rose), var(--lavender) 55%, var(--mint));
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 25%, transparent);
 }
-.bu-turn-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  margin-left: auto;
-  padding: 0.1rem 0.55rem;
-  border-radius: 999px;
-  background: var(--team);
-  color: var(--on-accent);
-  font-weight: 700;
-  font-size: 0.78rem;
-}
 .bu-team-head {
   display: flex;
   flex-wrap: wrap;
@@ -211,6 +199,15 @@ button.bu-meld {
   gap: 1rem;
   flex-wrap: wrap;
   --card-w: 48px;
+}
+/* With three players: who plays alone. On its own line below the piles. */
+.bu-three {
+  flex-basis: 100%;
+  margin: 0;
+  text-align: center;
+}
+.bu-three::first-letter {
+  text-transform: uppercase;
 }
 .bu-discards {
   display: flex;
@@ -383,20 +380,9 @@ button.bu-meld {
   border-top: 1px solid var(--line);
 }
 
-.bu-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 41;
-  display: grid;
-  place-items: center;
-  padding: 1rem;
-  background: rgb(45 40 67 / 0.5);
-}
-.bu-overlay .bu-summary {
-  width: min(100%, 420px);
+.window.bu-summary {
+  width: min(100% - 2rem, 420px);
   max-height: 92vh;
-  overflow: auto;
-  margin: 0;
 }
 
 /* Rules */

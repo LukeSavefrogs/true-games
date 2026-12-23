@@ -2,16 +2,16 @@ import { t } from '@lingui/core/macro';
 import { ludo, ludoCpuMove, type LudoMove, type LudoState, type PlayerId } from '@veroplay/shared';
 import { useEffect } from 'react';
 import type { LocalMode } from '..';
+import { CPU_ROLL_MS, LUDO, varyCpuPause } from '../cpuTiming';
+import { DICE_ROLL_MS } from '../../components/dice';
 import { SaveScope, useSaved } from '../saveLocal';
 import { useMarathon } from '../../marathon/context';
 import { SetupButton } from '../../marathon/SetupButton';
 import { LocalEnd } from '../../components/EndScreen';
 import { tr } from '../../i18n';
-import { DICE_ROLL_MS } from '../../components/dice';
 import { LudoTable } from './LudoTable';
 import { COLOR_NAMES } from './geometry';
-
-const CPU_DELAY = { roll: 700, move: DICE_ROLL_MS + 500 };
+import { Button } from '../../components/ui/Button';
 
 export function LudoLocal({ mode }: { mode: LocalMode }) {
   const vsCpu = mode === 'cpu';
@@ -27,9 +27,9 @@ export function LudoLocal({ mode }: { mode: LocalMode }) {
           <h2>{vsCpu ? t`Quanti avversari?` : t`Quanti giocatori?`}</h2>
           <div className="row">
             {options.map((n) => (
-              <button key={n} className="btn" style={{ minWidth: 64 }} onClick={() => setCount(n)}>
+              <Button key={n} className="btn" style={{ minWidth: 64 }} onClick={() => setCount(n)}>
                 {n}
-              </button>
+              </Button>
             ))}
           </div>
           <p className="hint">
@@ -73,7 +73,7 @@ function LudoLocalGame({ ids, vsCpu, onChange }: { ids: PlayerId[]; vsCpu: boole
 
   useEffect(() => {
     if (!vsCpu || !current || !isCpu(current)) return;
-    const delay = state.dice === null ? CPU_DELAY.roll : CPU_DELAY.move;
+    const delay = state.dice === null ? varyCpuPause(CPU_ROLL_MS) : DICE_ROLL_MS + varyCpuPause(LUDO.cpuChooseMs);
     const timer = setTimeout(() => play(ludoCpuMove(state), current), delay);
     return () => clearTimeout(timer);
   }, [state, current, vsCpu]);

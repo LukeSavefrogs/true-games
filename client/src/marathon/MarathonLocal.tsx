@@ -1,5 +1,6 @@
 import { ph, t } from '@lingui/core/macro';
 import {
+  hasWinner,
   isMarathonLength,
   marathonNext,
   marathonOutcome,
@@ -15,6 +16,7 @@ import { ArrowLeft, LayoutGrid, Play, RotateCcw } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { OutcomeTitle } from '../components/OutcomeTitle';
+import { GameFrame } from '../components/GameFrame';
 import { RulesButton } from '../components/RulesButton';
 import { SuspendedGuard } from '../components/SuspendedGuard';
 import { ErrorState, GamesLink } from '../components/ErrorState';
@@ -22,15 +24,17 @@ import { findGame, gameList } from '../games';
 import { preloadGame } from '../games/lazyGame';
 import GameDie from '~icons/noto/game-die';
 import { tr } from '../i18n';
+import { ReportLocalGames } from '../net/localGames';
 import { useGameOverHere, usePlayingHere } from '../net/localPlay';
 import { MarathonContext } from './context';
 import { MarathonDraft, MarathonQueue, MarathonScore } from './MarathonParts';
+import { Button } from '../components/ui/Button';
 import './marathon.css';
 
 const IDS = ['p1', 'p2'];
 
 /** Games two people can play on the same device. */
-const localGames = () => gameList.filter((g) => !g.solo && g.localModes.includes('local'));
+const localGames = () => gameList.filter((g) => !g.solo && hasWinner(g.id) && g.localModes.includes('local'));
 
 /** A marathon on one device: draft, then each game in pass & play, then the summary. */
 export function MarathonLocal() {
@@ -58,6 +62,7 @@ export function MarathonLocal() {
 }
 
 function LocalMarathon({ length }: { length: 3 | 5 }) {
+  const navigate = useNavigate();
   const [marathon, setMarathon] = useState<Marathon<string>>(() => newMarathon(length));
   // Between two games the summary is shown, until someone starts the next one.
   const [playing, setPlaying] = useState(false);
@@ -102,20 +107,23 @@ function LocalMarathon({ length }: { length: 3 | 5 }) {
       <Link to="/marathon" className="back">
         <ArrowLeft size={18} /> {t`Maratona`}
       </Link>
-      {playing && nextGame && <RulesButton Rules={nextGame.Rules} title={tr(nextGame.name)} discreet />}
     </div>
   );
 
-  if (playing && nextGame && !nextGame.solo) {
+  if (playing && nextGame?.Local && !nextGame.solo) {
     return (
-      <>
-        {head}
+      <GameFrame
+        title={tr(nextGame.name)}
+        rules={<RulesButton Rules={nextGame.Rules} title={tr(nextGame.name)} discreet />}
+        onExit={() => navigate('/marathon')}
+      >
         <MarathonScore length={length} game={marathon.results.length} players={players} wins={wins} />
         <MarathonContext.Provider value={context}>
           {/* A new key for each game, so a game picked twice in a row would start over too. */}
           <nextGame.Local key={marathon.results.length} mode="local" />
+          <ReportLocalGames key={`report-${marathon.results.length}`} gameId={nextGame.id} mode="local" />
         </MarathonContext.Provider>
-      </>
+      </GameFrame>
     );
   }
 
@@ -157,17 +165,17 @@ function LocalMarathon({ length }: { length: 3 | 5 }) {
         <MarathonQueue picks={marathon.picks} results={marathon.results} name={name} over={!!outcome} />
         <div className="end-actions">
           {outcome ? (
-            <button className="btn primary" onClick={() => setMarathon(newMarathon(length))}>
+            <Button className="btn primary" onClick={() => setMarathon(newMarathon(length))}>
               <RotateCcw size={18} /> {t`Nuova maratona`}
-            </button>
+            </Button>
           ) : (
             nextGame && (
-              <button className="btn primary" onClick={() => setPlaying(true)}>
+              <Button className="btn primary" onClick={() => setPlaying(true)}>
                 <Play size={18} />{' '}
                 {marathon.results.length
                   ? t`Prossima partita: ${ph({ game: tr(nextGame.name) })}`
                   : t`Inizia con ${ph({ game: tr(nextGame.name) })}`}
-              </button>
+              </Button>
             )
           )}
           <Link to="/games" className="btn">

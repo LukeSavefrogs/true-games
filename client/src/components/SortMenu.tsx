@@ -1,13 +1,14 @@
-import { t } from '@lingui/core/macro';
+import { Menu } from '@base-ui/react/menu';
+import { ph, t } from '@lingui/core/macro';
 import { ArrowUpDown, Check } from 'lucide-react';
-import { useEffect, useId, useRef, useState } from 'react';
 
 export interface SortOption<T extends string> {
   value: T;
   label: string;
+  disabled?: boolean;
 }
 
-/** "Ordina" button with a drop-down list of the sort criteria. */
+/** Button showing the current order, with a drop-down list of the sort criteria. */
 export function SortMenu<T extends string>({
   options,
   value,
@@ -17,51 +18,29 @@ export function SortMenu<T extends string>({
   value: T;
   onChange: (value: T) => void;
 }) {
-  const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-  const listId = useId();
-
-  useEffect(() => {
-    if (!open) return;
-    const close = (e: Event) => {
-      if (e instanceof KeyboardEvent ? e.key === 'Escape' : !ref.current?.contains(e.target as Node)) setOpen(false);
-    };
-    document.addEventListener('pointerdown', close);
-    document.addEventListener('keydown', close);
-    return () => {
-      document.removeEventListener('pointerdown', close);
-      document.removeEventListener('keydown', close);
-    };
-  }, [open]);
+  const current = options.find((o) => o.value === value)?.label ?? '';
 
   return (
-    <div className="sort-menu" ref={ref}>
-      <button
-        type="button"
-        className="sort-toggle"
-        aria-expanded={open}
-        aria-controls={listId}
-        onClick={() => setOpen((o) => !o)}
-      >
-        <ArrowUpDown size={16} /> {t`Ordina`}
-      </button>
-      {open && (
-        <div className="sort-list" id={listId} role="group" aria-label={t`Ordina i giochi`}>
-          {options.map((o) => (
-            <button
-              key={o.value}
-              type="button"
-              aria-pressed={o.value === value}
-              onClick={() => {
-                onChange(o.value);
-                setOpen(false);
-              }}
-            >
-              <Check size={16} className="sort-check" /> {o.label}
-            </button>
-          ))}
-        </div>
-      )}
-    </div>
+    <Menu.Root modal={false}>
+      <Menu.Trigger className="sort-toggle" aria-label={t`Ordina: ${ph({ order: current })}`}>
+        <ArrowUpDown size={16} aria-hidden /> {current}
+      </Menu.Trigger>
+      <Menu.Portal>
+        <Menu.Positioner align="end" sideOffset={6} collisionPadding={8}>
+          <Menu.Popup className="sort-list" aria-label={t`Ordina i giochi`}>
+            <Menu.RadioGroup value={value} onValueChange={(v) => onChange(v as T)}>
+              {options.map((o) => (
+                <Menu.RadioItem key={o.value} value={o.value} disabled={o.disabled} closeOnClick className="sort-item">
+                  <Menu.RadioItemIndicator keepMounted className="sort-check">
+                    <Check size={16} />
+                  </Menu.RadioItemIndicator>
+                  {o.label}
+                </Menu.RadioItem>
+              ))}
+            </Menu.RadioGroup>
+          </Menu.Popup>
+        </Menu.Positioner>
+      </Menu.Portal>
+    </Menu.Root>
   );
 }

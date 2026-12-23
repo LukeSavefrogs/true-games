@@ -13,17 +13,28 @@ import {
   type BattleshipLevel,
   type BattleshipState,
 } from './games/battleship';
+import { boardrent, boardRentCpuMove, type BoardRentState } from './games/boardrent';
 import { Chess } from 'chess.js';
 import { chess, chessCell, type ChessState } from './games/chess';
 import { dama, damaCpuMove, type DamaState } from './games/dama';
 import { briscola, briscolaCpuMove, briscolaView, type BriscolaState } from './games/briscola';
 import { domino, dominoCpuMove, dominoView, type DominoState } from './games/domino';
+import { drawpass, drawPassKind, drawPassView, type DrawPassState } from './games/drawpass';
+import { segreti, segretiView, type SegretiState } from './games/segreti';
 import { farkle, farkleCpuMove, type FarkleLevel, type FarkleState } from './games/farkle';
 import { fivedice, fiveDiceCpuMove, type FiveDiceLevel, type FiveDiceState } from './games/fivedice';
+import {
+  habanero,
+  habaneroCpuDiscard,
+  habaneroCpuMove,
+  type HabaneroLevel,
+  type HabaneroState,
+} from './games/habanero';
 import { kaboo, kabooCpuMove, type KabooState } from './games/kaboo';
 import { forza4, forza4CpuMove, type Forza4State } from './games/forza4';
 import { ludo, ludoCpuMove, type LudoState } from './games/ludo';
 import { oca, ocaCpuMove, type OcaState } from './games/oca';
+import { mole, type MoleDuelState } from './games/mole';
 import { memory, memoryCpuMove, memoryView, type MemoryState } from './games/memory';
 import { rubamazzo, rubamazzoCpuMove, type RubamazzoState, type RubamazzoView } from './games/rubamazzo';
 import { scartino, scartinoCpuMove, scartinoView, type ScartinoState } from './games/scartino';
@@ -36,6 +47,8 @@ interface Case<S> {
   players: number[];
   options?: Record<string, boolean | string>[];
   cpu(s: S, player: PlayerId): unknown;
+  /** Who moves next when it's nobody's turn because several players have to move. */
+  anyone?(s: S): PlayerId | null;
   /** Total number of cards, checked after every move. */
   cards?(s: S): number;
   total?: number;
@@ -48,7 +61,7 @@ function playOut<S>(c: Case<S>, players: PlayerId[], options?: Record<string, bo
   for (let moves = 0; moves < 20_000; moves++) {
     const result = c.game.result(s);
     if (result) return { s, result, moves };
-    const player = c.game.currentPlayer(s);
+    const player = c.game.currentPlayer(s) ?? c.anyone?.(s) ?? null;
     // Nobody's turn (e.g. everyone looking at their cards): the time limit passes.
     const at = c.game.deadline?.(s) ?? null;
     if (player === null && at !== null) {
@@ -159,9 +172,33 @@ const cases = [
     total: 28,
   } satisfies Case<DominoState>,
   {
+    game: drawpass,
+    players: [2, 3, 4, 10],
+    options: [{ turns: '4' }, { turns: '6' }, { phrases: 'game' }],
+    cpu: (s: DrawPassState) =>
+      s.phase === 'reveal'
+        ? { nav: 'next' }
+        : drawPassKind(s.turn, s.players.length) === 'text'
+          ? { turn: s.turn, text: 'un gatto' }
+          : { turn: s.turn, strokes: [{ c: 1, w: 0, p: [0, 0] }] },
+    // Everyone sends in order, then the host shows the albums.
+    anyone: (s: DrawPassState) => s.players[s.phase === 'reveal' ? s.host : drawPassView(s, null).ready.indexOf(false)],
+  } satisfies Case<DrawPassState>,
+  {
+    game: segreti,
+    players: [2, 3, 10],
+    options: [{ rounds: '1' }, { rounds: '3' }],
+    cpu: (s: SegretiState) =>
+      s.phase === 'reveal'
+        ? { nav: 'next', round: s.round, shown: s.shown }
+        : { round: s.round, step: s.step, text: 'un gatto' },
+    // Everyone answers in order, then the host unfolds the sheets.
+    anyone: (s: SegretiState) => s.players[s.phase === 'reveal' ? s.host : segretiView(s, null).ready.indexOf(false)],
+  } satisfies Case<SegretiState>,
+  {
     game: farkle,
     players: [2, 3, 4],
-    options: [{}, { mode: 'classic' }, { timer: 'turn20' }],
+    options: [{}, { mode: 'classic' }, { timer: 'turn20' }, { combos: 'basic' }],
     cpu: (s: FarkleState) => farkleCpuMove(s, (['facile', 'media', 'difficile'] as FarkleLevel[])[s.turn % 3]),
   } satisfies Case<FarkleState>,
   {
@@ -169,6 +206,17 @@ const cases = [
     players: [2, 3, 4],
     cpu: (s: FiveDiceState) => fiveDiceCpuMove(s, (['facile', 'media', 'difficile'] as FiveDiceLevel[])[s.turn % 3]),
   } satisfies Case<FiveDiceState>,
+  {
+    game: habanero,
+    players: [2, 3, 4, 5, 6],
+    options: [{}, { timer: '20' }],
+    // Nobody answers with a Sputa here: the time to answer runs out.
+    cpu(s: HabaneroState, p: PlayerId) {
+      const level = (['facile', 'medio', 'difficile'] as HabaneroLevel[])[s.turn % 3];
+      return habaneroCpuDiscard(s, p, level) ?? habaneroCpuMove(s, p, level);
+    },
+    anyone: (s: HabaneroState) => (s.phase === 'discard' ? s.players[s.discarding![0]] : null),
+  } satisfies Case<HabaneroState>,
   {
     game: dama,
     players: [2],
@@ -192,6 +240,22 @@ const cases = [
     players: [2, 3, 4],
     cpu: () => ocaCpuMove(),
   } satisfies Case<OcaState>,
+  {
+    game: boardrent,
+    players: [2, 3, 6],
+    options: [{}, { building: 'landing', bankruptcy: 'bank' }],
+    cpu: (s: BoardRentState, p: PlayerId) => boardRentCpuMove(s, p),
+    // Auctions: the next one who can still bid.
+    anyone: (s: BoardRentState) =>
+      s.auction ? s.players[s.auction.active.findIndex((on, i) => on && i !== s.auction!.bidder)] : null,
+  } satisfies Case<BoardRentState>,
+  {
+    // Nobody's turn: the duel runs on its deadlines (taps are in mole.test.ts) and ends in a draw.
+    game: mole,
+    players: [2],
+    options: [{ level: 'easy' }, { level: 'hard' }],
+    cpu: () => ({ hole: 0, id: null }),
+  } satisfies Case<MoleDuelState>,
 ] as Case<unknown>[];
 
 afterEach(() => {
@@ -210,7 +274,8 @@ describe.each(cases.map((c) => [c.game.id, c] as const))('%s played to the end',
             const players = ids(n);
             const { result } = playOut(c, players, options);
             for (const w of result.winners) expect(players).toContain(w);
-            expect(c.game.participants(c.game.setup(players, options))).toEqual(players);
+            // In any order: some games draw it.
+            expect(c.game.participants(c.game.setup(players, options)).slice().sort()).toEqual(players);
           }),
           { numRuns: 5 },
         );

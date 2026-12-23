@@ -13,16 +13,20 @@ import {
   type KabooMove,
   type KabooState,
   type PlayerId,
+  randomItem,
 } from '@veroplay/shared';
 import { useEffect, useMemo } from 'react';
+import { Choice } from '../../components/ui/Choice';
 import { KABOO } from '../../components/cards/timing';
 import type { LocalMode } from '..';
+import { CPU_THINK_MS, varyCpuPause } from '../cpuTiming';
 import { SaveScope, useCountOnce, useSaved } from '../saveLocal';
 import { LocalEnd } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { tr } from '../../i18n';
 import { KabooTable } from './KabooTable';
 import { SetupButton } from '../../marathon/SetupButton';
+import { Button } from '../../components/ui/Button';
 
 const LEVELS: Record<KabooLevel, MessageDescriptor> = {
   facile: msg`Facile`,
@@ -43,19 +47,18 @@ export function KabooLocal(_: { mode: LocalMode }) {
           <h2>{t`Allenamento contro il computer`}</h2>
           <GameOptionsForm defs={KABOO_OPTIONS} values={options} onChange={setOptions} />
           <h3>{t`Difficoltà`}</h3>
-          <div className="segmented">
-            {(Object.keys(LEVELS) as KabooLevel[]).map((l) => (
-              <button key={l} className={l === level ? 'active' : ''} onClick={() => setLevel(l)}>
-                {tr(LEVELS[l])}
-              </button>
-            ))}
-          </div>
+          <Choice
+            label={t`Difficoltà`}
+            options={(Object.keys(LEVELS) as KabooLevel[]).map((l) => ({ value: l, label: tr(LEVELS[l]) }))}
+            value={level}
+            onChange={setLevel}
+          />
           <h3>{t`Quanti avversari?`}</h3>
           <div className="row">
             {[1, 2, 3].map((n) => (
-              <button key={n} className="btn" style={{ minWidth: 48 }} onClick={() => setCount(n)}>
+              <Button key={n} className="btn" style={{ minWidth: 48 }} onClick={() => setCount(n)}>
                 {n === 1 ? t`1 contro 1` : n}
-              </button>
+              </Button>
             ))}
           </div>
           <p className="hint">
@@ -132,7 +135,7 @@ function KabooCpuGame({ ids, level, options, onChange }: GameProps) {
     const start = state.drawn === null && state.power === null;
     const timer = setTimeout(
       () => play(kabooCpuMove(state, current, level), current),
-      start ? KABOO.turnGapMs : KABOO.cpuMs,
+      start ? KABOO.turnGapMs : KABOO.flightMs + varyCpuPause(CPU_THINK_MS),
     );
     return () => clearTimeout(timer);
   }, [state, current, level]);
@@ -145,7 +148,7 @@ function KabooCpuGame({ ids, level, options, onChange }: GameProps) {
       return move ? [{ id, move }] : [];
     });
     if (!snaps.length) return;
-    const { id, move } = snaps[Math.floor(Math.random() * snaps.length)];
+    const { id, move } = randomItem(snaps);
     const timer = setTimeout(() => play(move, id), KABOO.cpuQuickDiscardMs[level]);
     return () => clearTimeout(timer);
   }, [state, level]);

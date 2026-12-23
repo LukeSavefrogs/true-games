@@ -1,6 +1,7 @@
 import { t, ph } from '@lingui/core/macro';
 import { tris, type Mark, type TrisState } from '@veroplay/shared';
 import type { OnlineGameProps } from '..';
+import { Seats } from '../../components/Seats';
 import { TurnBanner } from '../../components/TurnBanner';
 
 import { MarkIcon, markColor, TrisBoard } from './TrisBoard';
@@ -15,13 +16,16 @@ export function TrisOnline({ room, me, sendMove }: OnlineGameProps) {
 
   return (
     <div className="game-area">
-      <div className="scoreline">
-        {state.players.map((id, i) => (
-          <span key={id} className={`with-icon ${id === current ? 'active' : ''}`}>
-            <MarkIcon mark={i as Mark} size={16} /> {name(id)} {id === me && t`(tu)`}
-          </span>
-        ))}
-      </div>
+      <Seats
+        seats={state.players.map((id, i) => ({
+          id,
+          color: markColor(i),
+          active: id === current,
+          icon: <MarkIcon mark={i as Mark} size={16} />,
+        }))}
+        name={name}
+        you={me}
+      />
       {!room.result && (
         <p className="status with-icon">
           {current === me ? (

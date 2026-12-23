@@ -14,11 +14,13 @@ import {
 } from '@veroplay/shared';
 import { Flag, Handshake } from 'lucide-react';
 import { useMemo, useState, type ReactNode } from 'react';
+import { Seats } from '../../components/Seats';
 import { LeaveGameDialog } from '../../components/LeaveGameDialog';
 import { TimerChip, useCountdown } from '../../components/TimerChip';
 import { SLOW_IDLE, TurnBanner } from '../../components/TurnBanner';
 import { ChessBoard, type ChessChoice } from './ChessBoard';
 import { pieceOf, PieceImg, sideColor } from './pieces';
+import { Button } from '../../components/ui/Button';
 import './chess.css';
 
 export type DrawAnswer = 'offer' | 'accept' | 'decline';
@@ -86,7 +88,6 @@ export function ChessTable({
   const clockLeft = useCountdown(view.clockLeft && !over ? view.clockLeft[view.turn] : null, tick);
   const clock = (i: number) =>
     !view.clockLeft ? null : i === view.turn && !over ? clockLeft : Math.ceil(view.clockLeft[i] / 1000);
-  const label = (id: PlayerId) => (tagYou && id === you ? t`${ph({ name: name(id) })} (tu)` : name(id));
   const legal = useMemo(() => (canPlay && !over ? chessMoves(view) : []), [canPlay, over, view]);
   const [wrong, setWrong] = useState<number | null>(null);
   const [resigning, setResigning] = useState<ChessSide | null>(null);
@@ -144,25 +145,35 @@ export function ChessTable({
 
   return (
     <>
-      <div className="scoreline chess-players">
-        {view.players.map((id, i) => {
-          const side = i as ChessSide;
+      <Seats
+        seats={view.players.map((id, i) => ({
+          id,
+          color: sideColor(i),
+          active: id === current,
+          icon: <PieceImg piece={pieceOf('k', i)} className="chess-badge" label />,
+          value: view.clockLeft ? (
+            <TimerChip
+              seconds={clock(i)}
+              label={t`Tempo di ${ph({ name: name(id) })}`}
+              active={i === view.turn && !over}
+            />
+          ) : undefined,
+        }))}
+        name={name}
+        you={tagYou ? you : null}
+      />
+      <div className="chess-captures">
+        {([0, 1] as const).map((side) => {
           const other = (1 - side) as ChessSide;
+          const taken = lost(view.board, other);
           const ahead = material(view.board, side) - material(view.board, other);
           return (
-            <span key={id} className={`with-icon ${id === current ? 'active' : ''}`}>
-              <PieceImg piece={pieceOf('k', side)} className="chess-badge" label /> {label(id)}
-              <span className="chess-taken" aria-label={t`Pezzi catturati`}>
-                {lost(view.board, other).map((p, k) => (
-                  <PieceImg key={k} piece={p} />
-                ))}
-                {ahead > 0 && <small>+{ahead}</small>}
-              </span>
-              <TimerChip
-                seconds={clock(i)}
-                label={t`Tempo di ${ph({ name: name(id) })}`}
-                active={i === view.turn && !over}
-              />
+            <span key={side} className="chess-taken" aria-label={t`Pezzi catturati`}>
+              {taken.length > 0 && <PieceImg piece={pieceOf('k', side)} className="chess-badge" />}
+              {taken.map((p, k) => (
+                <PieceImg key={k} piece={p} />
+              ))}
+              {ahead > 0 && <small>+{ahead}</small>}
             </span>
           );
         })}
@@ -183,12 +194,12 @@ export function ChessTable({
           <span>{t`${ph({ name: name(view.players[offerer]) })} propone la patta`}</span>
           {canAnswer && (
             <>
-              <button className="btn small primary" onClick={() => onDraw!('accept', responder!)}>
+              <Button className="btn small primary" onClick={() => onDraw!('accept', responder!)}>
                 {t`Accetta`}
-              </button>
-              <button className="btn small" onClick={() => onDraw!('decline', responder!)}>
+              </Button>
+              <Button className="btn small" onClick={() => onDraw!('decline', responder!)}>
                 {t`Rifiuta`}
-              </button>
+              </Button>
             </>
           )}
         </div>
@@ -205,14 +216,14 @@ export function ChessTable({
       {(canOffer && canPlay) || resignSide !== null ? (
         <div className="row chess-actions">
           {canOffer && canPlay && (
-            <button className="btn small" onClick={() => onDraw!('offer', view.turn)}>
+            <Button className="btn small" onClick={() => onDraw!('offer', view.turn)}>
               <Handshake size={16} aria-hidden /> {t`Proponi la patta`}
-            </button>
+            </Button>
           )}
           {resignSide !== null && (
-            <button className="btn small" onClick={() => setResigning(resignSide)}>
+            <Button className="btn small" onClick={() => setResigning(resignSide)}>
               <Flag size={16} aria-hidden /> {t`Abbandona`}
-            </button>
+            </Button>
           )}
         </div>
       ) : null}

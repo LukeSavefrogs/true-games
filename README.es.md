@@ -6,7 +6,7 @@ Juegos de cartas, de mesa y rompecabezas para jugar con amigos en línea, contra
 
 ## Para jugadores
 
-- [Jugar](docs/user/es/games.md): catálogo, modos de juego, revancha, maratón
+- [Jugar](docs/user/es/games.md): catálogo, modos de juego, revancha, maratón, torneo
 - [Puntos, niveles y misiones](docs/user/es/points.md)
 - [Cuenta y ajustes](docs/user/es/account.md): amigos, idioma, audio
 - [Novedades](CHANGELOG.es.md): qué cambió en cada versión
@@ -35,3 +35,4 @@ Abre http://localhost:5173. Solo necesitas Docker.
 - Ajedrez: reglas de [chess.js](https://github.com/jhlywa/chess.js) (BSD-2-Clause), ordenador de [Stockfish](https://github.com/nmrugg/stockfish.js) (GPL-3.0), piezas en [CREDITS.md](client/src/games/chess/pieces/CREDITS.md).
 - Sonidos: listados en [CREDITS.md](client/src/assets/sounds/CREDITS.md).
 - Fuentes: Montserrat y Shantell Sans de [Fontsource](https://fontsource.org/) (SIL OFL).
+- Paquetes: la build recoge la licencia de cada uno en `licenses.txt`, en el sitio en `/licenses.txt`.

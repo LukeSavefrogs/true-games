@@ -6,6 +6,7 @@ import Cherries from '~icons/noto/cherries';
 import GreenApple from '~icons/noto/green-apple';
 import RedApple from '~icons/noto/red-apple';
 import Strawberry from '~icons/noto/strawberry';
+import { Potion, ShieldBadge, ShieldHalo } from './SnakeShield';
 import { findSnakeSkin, type SnakeSkin, type SnakeSkinId } from './skins';
 
 export const FRUIT_ICONS: Record<SnakeFruitKind, ComponentType<SVGProps<SVGSVGElement>>> = {
@@ -36,7 +37,8 @@ export function SnakeBoard({ state, glideMs, skin: skinId = 'mint' }: Props) {
   const uid = useId();
   const glide = { transition: glideMs ? `transform ${glideMs}ms linear` : 'none' };
   // A segment that went through a wall jumps to the other side instead of
-  // gliding back across the whole arena.
+  // gliding back across the whole arena. (A head whose step was taken again
+  // towards a turn moves one cell diagonally: it still glides.)
   // The previous body is kept in state (updated during render, as React
   // suggests for values from the previous render), not read from a ref.
   const [seen, setSeen] = useState({ body, before: body });
@@ -44,8 +46,12 @@ export function SnakeBoard({ state, glideMs, skin: skinId = 'mint' }: Props) {
   const before = seen.body === body ? seen.before : seen.body;
   const jumped = (i: number) => {
     const from = before[i];
-    return !!from && Math.abs(from.x - body[i].x) + Math.abs(from.y - body[i].y) > 1;
+    return !!from && Math.max(Math.abs(from.x - body[i].x), Math.abs(from.y - body[i].y)) > 1;
   };
+  const place = (i: number) => ({
+    ...(jumped(i) ? { transition: 'none' } : glide),
+    transform: `translate(${body[i].x}px, ${body[i].y}px)`,
+  });
   return (
     <svg
       className={state.over ? 'snake-board over' : 'snake-board'}
@@ -63,9 +69,15 @@ export function SnakeBoard({ state, glideMs, skin: skinId = 'mint' }: Props) {
           <stop offset="0" stopColor="#ffe9a8" stopOpacity="0.8" />
           <stop offset="1" stopColor="#ffe9a8" stopOpacity="0" />
         </radialGradient>
+        <radialGradient id={`${uid}potion`}>
+          <stop offset="0" stopColor="#5fe3dc" stopOpacity="0.9" />
+          <stop offset="1" stopColor="#5fe3dc" stopOpacity="0" />
+        </radialGradient>
       </defs>
       <rect width={cols} height={rows} className="snake-cell-b" />
       <rect width={cols} height={rows} fill={`url(#${uid}check)`} />
+
+      {state.shieldMs > 0 && <ShieldHalo length={body.length} place={place} ms={state.shieldMs} />}
 
       {fruits.map((f) => {
         const Icon = FRUIT_ICONS[f.kind];
@@ -77,15 +89,19 @@ export function SnakeBoard({ state, glideMs, skin: skinId = 'mint' }: Props) {
         );
       })}
 
+      {state.potion && (
+        <g key={`potion-${state.potion.x}-${state.potion.y}`} className="snake-fruit">
+          <circle cx={state.potion.x + 0.5} cy={state.potion.y + 0.5} r={0.7} fill={`url(#${uid}potion)`} />
+          <Potion x={state.potion.x + 0.05} y={state.potion.y + 0.05} width={0.9} height={0.9} />
+        </g>
+      )}
+
       {/* Drawn tail first, so the head stays on top. */}
       {body
-        .map((c, i) => ({ c, i }))
+        .map((_, i) => i)
         .reverse()
-        .map(({ c, i }) => (
-          <g
-            key={i}
-            style={{ ...(jumped(i) ? { transition: 'none' } : glide), transform: `translate(${c.x}px, ${c.y}px)` }}
-          >
+        .map((i) => (
+          <g key={i} style={place(i)}>
             {i === 0 ? (
               <Head skin={skin} uid={uid} angle={ANGLE[state.dir]} />
             ) : (
@@ -93,6 +109,8 @@ export function SnakeBoard({ state, glideMs, skin: skinId = 'mint' }: Props) {
             )}
           </g>
         ))}
+
+      {state.shieldMs > 0 && <ShieldBadge state={state} transition={place(0).transition} />}
     </svg>
   );
 }

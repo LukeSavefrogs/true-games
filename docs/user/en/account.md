@@ -8,7 +8,15 @@ Tap **Log in** to sign up with a username, email and password. Points you made a
 
 - **Forgot your password?**: we email you a link, valid for 30 minutes. Choosing a new password logs you out everywhere else.
 - After signing up, confirm your email with the link we send you. You can play anyway.
-- You can change your username from the profile, if the new one is free.
+- You can change your username from the profile, if the new one is free. Links to your old profile page stop working.
+
+## Public profile
+
+Every account has a page at `/user/` followed by the username, e.g. `/user/anna`. To send the link, tap the share icon (**Share profile**) at the top right of the profile.
+
+Anyone with the link can open it, even without an account. It shows your avatar, level, place in the leaderboard, the day you signed up and your results in each online game. Your email, your latest games and whether you're online are not shown.
+
+With an account you can tap **Add friend** on another player's page. You also get there by tapping a name in the leaderboard or in **Friends**.
 
 ## Friends
 
@@ -20,7 +28,7 @@ Open **Friends** to search players by name and send requests. You see whether yo
 
 ## Notifications
 
-In the profile, under **Notifications**, turn on **Notifications on this device** to get game invitations and friend requests even with the app closed. Turn them on on each device you use. Below the switch, choose what to receive: **Game invitations**, **Friend requests** and **Accepted requests**. The choice is the same on all your devices. Friends can then invite you even when you're offline. Until you do, the games page and **Friends** suggest it: **Not now** hides the suggestion for two weeks.
+In the profile, under **Notifications**, turn on **Notifications on this device** to get game invitations, friend requests and new games even with the app closed. Turn them on on each device you use. Below the switch, choose what to receive: **Game invitations**, **Friend requests**, **Accepted requests** and **New games** (a notification when a new version of the site brings new games). The choice is the same on all your devices. Friends can then invite you even when you're offline. Until you do, the games page and **Friends** suggest it: **Not now** hides the suggestion for two weeks.
 
 On iPhone and iPad, first add the app to the Home Screen, then turn them on from the app.
 
@@ -34,7 +42,7 @@ Change sound effects and music, each with its own volume, in the profile, under 
 
 ## Installing the app
 
-The home page offers to install the app. On iPhone and iPad it explains how to do it from the Share menu. The installed app updates by itself, never during a game.
+The home page offers to install the app. On iPhone and iPad it explains how to do it from the Share menu. The installed app updates by itself, never during a game: if a new version arrives while you play, a notice tells you it will update when you leave the game.
 
 ## What's new
 

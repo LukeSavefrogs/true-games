@@ -8,6 +8,50 @@ test('online room: two players play Tris', async ({ browser }) => {
   await play(second, first, 5);
 });
 
+test('online room: the marks are drawn on a small phone too', async ({ browser }) => {
+  const { first, second } = await startTris(browser);
+  await first.setViewportSize({ width: 360, height: 640 });
+  await play(first, second, 1);
+  await expect(first.locator('.tris-cell svg')).toBeVisible();
+});
+
+test('online room: players and reactions stay at hand during a game', async ({ browser }) => {
+  const { anna, bruno, code } = await startTris(browser);
+  // The bar has the players of the game, and whose turn it is: no second list on the table.
+  const seats = anna.locator('.seat');
+  await expect(seats).toHaveText([/Anna/, /Bruno/]);
+  await expect(anna.locator('.game-bar .seat.active')).toHaveCount(1);
+  // On a phone the rest is one tap away: what the room needs, and the whole names.
+  const list = anna.locator('.bar-list');
+  await expect(list).toBeHidden();
+  await anna.getByRole('button', { name: 'Giocatori' }).click();
+  await expect(list.getByText('Bruno')).toBeVisible();
+  await expect(list.getByRole('button', { name: code })).toBeVisible();
+  await list.getByRole('button', { name: /Regole/ }).click();
+  await expect(anna.getByRole('dialog', { name: /Regole/ })).toBeVisible();
+  await anna.getByRole('button', { name: 'Chiudi' }).click();
+  await anna.keyboard.press('Escape');
+  await expect(list).toBeHidden();
+  // The sound is always at hand.
+  await anna.getByRole('button', { name: "Disattiva l'audio" }).click();
+  await expect(anna.getByRole('button', { name: "Attiva l'audio" })).toBeVisible();
+  // A reaction says who sent it, inside the bar.
+  await bruno.getByRole('button', { name: 'Reazioni' }).click();
+  await bruno.getByRole('button', { name: '🔥' }).click();
+  await expect(anna.locator('.bar-said')).toContainText('Bruno');
+  // Each shape of the bar shows them once, also when the phone turns.
+  await anna.setViewportSize({ width: 740, height: 360 });
+  await expect(seats).toHaveCount(2);
+  // On a computer the names are always in sight, beside the game.
+  await anna.setViewportSize({ width: 1366, height: 768 });
+  await expect(list.getByText('Bruno')).toBeVisible();
+  const bar = (await anna.locator('.game-bar').boundingBox())!;
+  const board = (await anna.locator('.tris-board').boundingBox())!;
+  expect(bar.x + bar.width).toBeLessThan(board.x);
+  await expect(seats).toHaveCount(2);
+  await bruno.close();
+});
+
 test('online room: a player who reloads the page is back in the game', async ({ browser }) => {
   const { first, second, code } = await startTris(browser);
   await play(first, second, 1);
@@ -15,6 +59,65 @@ test('online room: a player who reloads the page is back in the game', async ({ 
   await expect(second).toHaveURL(new RegExp(`/room/${code}$`));
   await expect(second.locator('.tris-cell:not(.mark-none)')).toHaveCount(1);
   await play(second, first, 5);
+});
+
+test('online room: another tab of the host does not close it', async ({ browser }) => {
+  const anna = await (await browser.newContext()).newPage();
+  await open(anna, '/game/tris');
+  await anna.getByLabel('Il tuo nome').fill('Anna');
+  await anna.getByRole('button', { name: 'Crea una stanza' }).click();
+  await expect(anna).toHaveURL(/\/room\/\w{4}$/);
+  const link = anna.url();
+  const other = await anna.context().newPage();
+  // Outside the room it asks to leave, over HTTP or already over the WebSocket.
+  const isLeave = (data: unknown) => String(data).includes('"room:leave"');
+  const left = Promise.any([
+    other.waitForRequest((r) => isLeave(r.postData())),
+    other.waitForEvent('websocket').then((ws) => ws.waitForEvent('framesent', (f) => isLeave(f.payload))),
+  ]);
+  await open(other, '/game/tris');
+  await left;
+
+  const bruno = await (await browser.newContext()).newPage();
+  await open(bruno, link);
+  await bruno.getByRole('textbox').fill('Bruno');
+  await bruno.getByRole('button', { name: 'Entra nella stanza' }).click();
+  await expect(bruno.getByText('Anna')).toBeVisible();
+  await expect(anna.getByRole('button', { name: 'Inizia la partita' })).toBeVisible();
+});
+
+test('online room: a game goes on from another page after a reload', async ({ browser }) => {
+  const { first, second } = await startTris(browser);
+  await play(first, second, 1);
+  await first.getByRole('button', { name: 'Giocatori' }).click();
+  await first.getByRole('link', { name: 'Classifica' }).click();
+  await first.reload();
+  await first.getByRole('link', { name: 'Torna alla partita' }).click();
+  await play(second, first, 5);
+});
+
+test('online room: after closing its tab, a new one goes back to the game', async ({ browser }) => {
+  const { first, second, code } = await startTris(browser);
+  await play(first, second, 1);
+  const tab = await first.context().newPage();
+  await first.close();
+  await open(tab, '/game/tris');
+  await tab.getByRole('link', { name: 'Torna alla partita' }).click();
+  await expect(tab).toHaveURL(new RegExp(`/room/${code}$`));
+  await play(second, tab, 5);
+});
+
+test('online room: leaving works from a tab that lost the seat', async ({ browser }) => {
+  const { first, second, code } = await startTris(browser);
+  const tab = await first.context().newPage();
+  await open(tab, `/room/${code}`);
+  await expect(tab.locator('.tris-cell')).toHaveCount(9);
+  await first.getByRole('button', { name: 'Esci' }).click();
+  await first
+    .getByRole('alertdialog')
+    .getByRole('button', { name: /Abbandona|Esci/ })
+    .click();
+  await expect(second.locator('.tris-cell')).toHaveCount(0);
 });
 
 test('online room: rematch when both players ask for it', async ({ browser }) => {
@@ -47,7 +150,7 @@ test('online room: going back mid-game asks first', async ({ browser }) => {
   const { first, second } = await startTris(browser);
   await play(first, second, 1);
   await first.evaluate(() => history.back()); // the browser's back button
-  await expect(first.getByRole('dialog', { name: 'Abbandonare la partita?' })).toBeVisible();
+  await expect(first.getByRole('alertdialog', { name: 'Abbandonare la partita?' })).toBeVisible();
   await first.getByRole('button', { name: 'Continua a giocare' }).click();
   await play(second, first, 5);
 });

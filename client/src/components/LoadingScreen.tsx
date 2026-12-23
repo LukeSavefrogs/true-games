@@ -1,6 +1,7 @@
 import { t } from '@lingui/core/macro';
 import { useEffect, useState } from 'react';
 import { skipLoading } from '../net/session';
+import { Button } from './ui/Button';
 
 // After this long (ms), explain the wait and offer to go on without the server.
 const SLOW_MS = 8_000;
@@ -33,9 +34,9 @@ export function LoadingScreen() {
               ? t`Sei offline: puoi giocare su questo dispositivo.`
               : t`Il server si sta avviando, può volerci fino a un minuto.`}
           </p>
-          <button type="button" className="btn" onClick={skipLoading}>
+          <Button className="btn" onClick={skipLoading}>
             {t`Continua senza aspettare`}
-          </button>
+          </Button>
         </>
       )}
     </div>

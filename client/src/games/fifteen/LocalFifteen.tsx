@@ -7,14 +7,13 @@ import { playSound } from '../../audio';
 import { EndScreen } from '../../components/EndScreen';
 import { LeaveGameDialog } from '../../components/LeaveGameDialog';
 import { SuspendedGuard } from '../../components/SuspendedGuard';
+import { dialogOpen } from '../../components/dialogOpen';
 import { reportSolo } from '../../net/solo';
 import { formatClock } from '../soloRecords';
 import { BoardFifteen } from './BoardFifteen';
 import { BEST_KEY, fifteenResult, readBest, readSaved, SAVED_KEY, store, type Best, type Saved } from './saved';
+import { Button } from '../../components/ui/Button';
 import './fifteen.css';
-
-/** A modal (e.g. the rules) is open over the game. */
-const dialogOpen = () => document.querySelector('dialog[open]') !== null;
 
 /** From the last move to the end screen. */
 const END_DELAY_MS = 700;
@@ -166,12 +165,12 @@ function GameFifteen() {
           <span>{t`Mosse`}</span>
           <b>{state.moves}</b>
         </div>
-        <button
+        <Button
           className="btn fifteen-new"
           onClick={() => (moved.current && !state.solved ? setConfirmNew(true) : newGame())}
         >
           <RotateCcw size={17} /> {t`Nuova partita`}
-        </button>
+        </Button>
       </div>
 
       <div className="fifteen-wrap">
@@ -182,22 +181,20 @@ function GameFifteen() {
           solved={state.solved}
           label={state.solved ? t`Gioco del 15 risolto` : t`Gioco del 15: riordina le tessere da 1 a 15`}
         />
-        {showEnd && (
-          <div className="fifteen-end">
-            <EndScreen
-              inline
-              outcome="win"
-              title={newRecord ? t`Nuovo record!` : t`Risolto!`}
-              detail={t`${state.moves} mosse in ${formatClock(seconds)}`}
-              rematch={
-                <button className="btn primary" onClick={restart}>
-                  <RotateCcw size={18} /> {t`Nuova partita`}
-                </button>
-              }
-            />
-          </div>
-        )}
       </div>
+
+      {showEnd && (
+        <EndScreen
+          outcome="win"
+          title={newRecord ? t`Nuovo record!` : t`Risolto!`}
+          detail={t`${state.moves} mosse in ${formatClock(seconds)}`}
+          rematch={
+            <Button className="btn primary" onClick={restart}>
+              <RotateCcw size={18} /> {t`Nuova partita`}
+            </Button>
+          }
+        />
+      )}
 
       <div className="card fifteen-foot">
         <p className="fifteen-hint">{t`Trascina o tocca una tessera per muoverla!`}</p>

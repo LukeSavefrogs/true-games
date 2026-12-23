@@ -4,6 +4,7 @@ import { getErrorMessage, type FallbackProps } from 'react-error-boundary';
 import { Link, useNavigate } from 'react-router';
 import Compass from '~icons/noto/compass';
 import FaceSpiralEyes from '~icons/noto/face-with-spiral-eyes';
+import { Button } from './ui/Button';
 
 type Props = {
   /** A Noto emoji drawing, shown large above the title. */
@@ -38,9 +39,9 @@ export function BackButton() {
   const idx = (window.history.state as { idx?: number } | null)?.idx ?? 0;
   if (idx <= 0) return null;
   return (
-    <button type="button" className="btn" onClick={() => navigate(-1)}>
+    <Button className="btn" onClick={() => navigate(-1)}>
       {t`Torna indietro`}
-    </button>
+    </Button>
   );
 }
 
@@ -74,9 +75,9 @@ export function CrashFallback({ error, resetErrorBoundary }: FallbackProps) {
       title={t`Qualcosa è andato storto`}
       message={t`Si è verificato un errore imprevisto. Riprova, o torna alla lista dei giochi.`}
     >
-      <button type="button" className="btn primary" onClick={resetErrorBoundary}>
+      <Button className="btn primary" onClick={resetErrorBoundary}>
         {t`Riprova`}
-      </button>
+      </Button>
       <Link to="/games" className="btn">
         {t`Vai ai giochi`}
       </Link>

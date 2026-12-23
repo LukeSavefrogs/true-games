@@ -4,6 +4,8 @@ import { randomInt } from '../random';
 
 export type FarkleMode = 'quick' | 'classic';
 export type FarkleTimer = 'none' | 'turn20' | 'turn40';
+/** "basic": no straight, three pairs or two triplets. */
+export type FarkleComboSet = 'all' | 'basic';
 
 export const FARKLE_DICE = 6;
 /**
@@ -26,6 +28,15 @@ export const FARKLE_OPTIONS: readonly GameOption[] = [
     choices: [
       { value: 'quick', label: msg('Rapida: 4.000 punti') },
       { value: 'classic', label: msg('Classica: 10.000 punti, ingresso a 500') },
+    ],
+  },
+  {
+    id: 'combos',
+    label: msg('Combinazioni'),
+    default: 'all',
+    choices: [
+      { value: 'all', label: msg('Tutte') },
+      { value: 'basic', label: msg('Essenziali: senza scala, tre coppie e due tris') },
     ],
   },
   {
@@ -53,6 +64,13 @@ export const FARKLE_COMBOS = [
   'two-triplets',
 ] as const;
 export type FarkleCombo = (typeof FARKLE_COMBOS)[number];
+
+/** Combinations of six dice, left out of the basic set. */
+const SPECIAL_COMBOS: readonly FarkleCombo[] = ['straight', 'three-pairs', 'two-triplets'];
+
+/** Rows of the scoring table in a set. */
+export const farkleComboRows = (set: FarkleComboSet = 'all') =>
+  FARKLE_COMBOS.filter((k) => set === 'all' || !SPECIAL_COMBOS.includes(k));
 
 /** Fixed points of each combination (three of a kind depends on the face). */
 export const FARKLE_POINTS = {
@@ -115,7 +133,7 @@ function scoreFace(face: number, n: number): FarkleScore | null {
  * Points of a group of dice set aside together, using every die in the best
  * way; null if any die doesn't score (or the group is empty).
  */
-export function farkleScore(dice: readonly number[]): FarkleScore | null {
+export function farkleScore(dice: readonly number[], set: FarkleComboSet = 'all'): FarkleScore | null {
   if (!dice.length) return null;
   const c = counts(dice);
   let best: FarkleScore | null = { points: 0, parts: [] };
@@ -124,7 +142,7 @@ export function farkleScore(dice: readonly number[]): FarkleScore | null {
     const s = scoreFace(face, c[face]);
     best = s && { points: best.points + s.points, parts: [...best.parts, ...s.parts] };
   }
-  if (dice.length === FARKLE_DICE) {
+  if (set === 'all' && dice.length === FARKLE_DICE) {
     const sorted = [...dice].sort();
     const shape = c.slice(1).filter(Boolean).sort().join('');
     const whole = (combo: FarkleCombo, points: number) => {
@@ -138,7 +156,7 @@ export function farkleScore(dice: readonly number[]): FarkleScore | null {
 }
 
 /** Combinations that can be made with some of `dice` (to light up the table). */
-export function farkleCombos(dice: readonly number[]): FarkleCombo[] {
+export function farkleCombos(dice: readonly number[], set: FarkleComboSet = 'all'): FarkleCombo[] {
   const c = counts(dice);
   const most = Math.max(...c);
   const shape = c.slice(1).filter(Boolean).sort().join('');
@@ -154,18 +172,21 @@ export function farkleCombos(dice: readonly number[]): FarkleCombo[] {
     'three-pairs': six && shape === '222',
     'two-triplets': six && shape === '33',
   };
-  return FARKLE_COMBOS.filter((k) => found[k]);
+  return farkleComboRows(set).filter((k) => found[k]);
 }
 
 /** A roll with nothing that scores. */
-export const farkleIsFarkle = (dice: readonly number[]) => farkleCombos(dice).length === 0;
+export const farkleIsFarkle = (dice: readonly number[], set?: FarkleComboSet) => farkleCombos(dice, set).length === 0;
 
 /** Every group of dice (positions in `dice`) that can be set aside, with its points. */
-export function farkleSelections(dice: readonly number[]): { picks: number[]; points: number }[] {
+export function farkleSelections(dice: readonly number[], set?: FarkleComboSet): { picks: number[]; points: number }[] {
   const out: { picks: number[]; points: number }[] = [];
   for (let mask = 1; mask < 1 << dice.length; mask++) {
     const picks = dice.map((_, i) => i).filter((i) => mask & (1 << i));
-    const s = farkleScore(picks.map((i) => dice[i]));
+    const s = farkleScore(
+      picks.map((i) => dice[i]),
+      set,
+    );
     if (s) out.push({ picks, points: s.points });
   }
   return out;
@@ -179,6 +200,8 @@ export interface FarkleState {
   target: number;
   entry: number;
   timer: FarkleTimer;
+  /** Missing in games saved before the option existed: all. */
+  combos?: FarkleComboSet;
   /** Points banked by each player. */
   banked: number[];
   turn: number;
@@ -234,7 +257,7 @@ function endTurn(s: FarkleState, now: number): FarkleState {
 function roll(s: FarkleState, n: number, now: number, hot: boolean): FarkleState {
   const dice = rollDice(n);
   const rolled = { ...s, dice, rolls: s.rolls + 1 };
-  if (farkleIsFarkle(dice))
+  if (farkleIsFarkle(dice, s.combos))
     return endTurn(
       { ...rolled, last: { player: s.turn, event: 'farkle', points: s.turnPoints, at: rolled.rolls } },
       now,
@@ -261,7 +284,7 @@ function keep(
   event: FarkleEvent = 'bank',
 ): FarkleState {
   const chosen = picks.map((i) => s.dice[i]);
-  const points = farkleScore(chosen)!.points;
+  const points = farkleScore(chosen, s.combos)!.points;
   const rest = s.dice.filter((_, i) => !picks.includes(i));
   const kept = { ...s, dice: rest, kept: [...s.kept, { dice: chosen, points }], turnPoints: s.turnPoints + points };
   if (then === 'bank') return bank(kept, now, event);
@@ -280,12 +303,14 @@ export const farkle: TurnBasedGame<FarkleState, FarkleMove> = {
   setup(players, options?: GameOptions) {
     const mode = pick<FarkleMode>(options?.mode, ['quick', 'classic'], 'quick');
     const timer = pick<FarkleTimer>(options?.timer, ['none', 'turn20', 'turn40'], 'none');
+    const combos = pick<FarkleComboSet>(options?.combos, ['all', 'basic'], 'all');
     const list = players.slice(0, 4);
     return {
       players: list,
       mode,
       ...FARKLE_MODES[mode],
       timer,
+      combos,
       banked: list.map(() => 0),
       turn: 0,
       dice: [],
@@ -322,7 +347,10 @@ export const farkle: TurnBasedGame<FarkleState, FarkleMove> = {
     ) {
       return fail(msg('Scegli almeno un dado'));
     }
-    const score = farkleScore(picks.map((i) => s.dice[i as number]));
+    const score = farkleScore(
+      picks.map((i) => s.dice[i as number]),
+      s.combos,
+    );
     if (!score) return fail(msg('Ogni dado messo da parte deve fare punti'));
     if (m.then === 'bank' && !farkleCanBank(s, s.turnPoints + score.points)) {
       return fail(msg('Per entrare in gioco servono almeno 500 punti in un turno'));
@@ -348,7 +376,7 @@ export const farkle: TurnBasedGame<FarkleState, FarkleMove> = {
     if (s.winners || s.deadline === null || s.deadline > now) return s;
     if (s.phase === 'roll') return roll({ ...s, kept: [], turnPoints: 0 }, FARKLE_DICE, now, false);
     // Out of time while choosing: the best dice are set aside and banked, if allowed.
-    const best = farkleSelections(s.dice).sort((a, b) => b.points - a.points)[0];
+    const best = farkleSelections(s.dice, s.combos).sort((a, b) => b.points - a.points)[0];
     if (farkleCanBank(s, s.turnPoints + best.points)) return keep(s, best.picks, 'bank', now, 'timeout');
     return endTurn({ ...s, last: { player: s.turn, event: 'timeout', points: 0, at: s.rolls } }, now);
   },
@@ -384,7 +412,7 @@ const BANK_AT: Record<FarkleLevel, number[]> = {
  */
 export function farkleCpuMove(s: FarkleState, level: FarkleLevel = 'media'): FarkleMove {
   if (s.phase === 'roll') return { type: 'roll' };
-  const options = farkleSelections(s.dice).map((o) => {
+  const options = farkleSelections(s.dice, s.combos).map((o) => {
     const left = s.dice.length - o.picks.length;
     const value = level === 'facile' ? o.points * 10 + o.picks.length : o.points + DICE_VALUE[left];
     return { ...o, left, value: value + Math.random() };

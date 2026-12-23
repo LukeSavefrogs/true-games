@@ -2,7 +2,7 @@ import { t } from '@lingui/core/macro';
 import type { Account, Lang, MsgParams } from '@veroplay/shared';
 import { useSyncExternalStore } from 'react';
 import { getLang, setLang } from '../i18n';
-import { socket } from './socket';
+import { socket, socketAuth } from './socket';
 import { getToken, saveName, setToken } from './storage';
 
 /*
@@ -56,7 +56,7 @@ async function api<T>(
 
 /** Reconnects the socket with the current token, so the server sees the new identity. */
 function reconnect() {
-  socket.auth = { token: getToken() };
+  socket.auth = socketAuth();
   if (socket.connected) socket.disconnect().connect();
 }
 
@@ -69,7 +69,7 @@ socket.on('session:revoked', () => {
   // (the reset happened here): only drop the token this socket was using.
   const revoked = (socket.auth as { token?: string }).token;
   if (getToken() === revoked) setToken();
-  socket.auth = { token: getToken() };
+  socket.auth = socketAuth();
   // The server closes the old connection: open a new one with the current token.
   socket.disconnect().connect();
   void loadAccount();

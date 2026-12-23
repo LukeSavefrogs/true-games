@@ -2,11 +2,11 @@
 
 ## Encontrar un juego
 
-Toca **Explora nuestros juegos** para abrir el catálogo.
+Toca **Explora nuestros juegos** y elige a qué jugar: **Todos los juegos**, **Tablero**, **Cartas y Dados**, **Arcade**, **Casual** o **Lógica**. Un juego puede estar en más de una. **Categorías** te devuelve a la elección.
 
-- Toca la estrella de un juego para marcarlo como favorito: los favoritos siempre quedan arriba.
-- **Ordenar** cambia el orden de los demás juegos: más recientes, alfabético o los que más juegas.
-- Busca un juego por nombre, o muestra solo los juegos para cierto número de jugadores.
+- Toca la estrella de un juego para marcarlo como favorito: los favoritos quedan arriba, salvo en los dos órdenes **Más jugados**.
+- El botón con dos flechas muestra el orden de los demás juegos. Tócalo para elegir **Más recientes**, **Orden alfabético**, **Más jugados por ti** o **Más jugados por todos**: tu elección se guarda en este dispositivo.
+- Busca un juego por nombre, o por otro nombre con el que se conoce. **Filtros** muestra solo los juegos para cierto número de jugadores o de una categoría (cartas, tablero, dados, estrategia, rompecabezas, palabras, arcade, rápidos, fiesta).
 
 Cada juego tiene sus **Reglas**, antes de la partida y durante ella.
 
@@ -15,7 +15,7 @@ Cada juego tiene sus **Reglas**, antes de la partida y durante ella.
 - **En línea**: crea una sala y comparte el enlace, o invita a tus amigos. Las partidas en línea dan puntos.
 - **Contra el ordenador**: en tu dispositivo, al nivel que elijas.
 - **En el mismo dispositivo**: dos jugadores por turnos en una sola pantalla.
-- **Solo**: juegos individuales como Snake, Sudoku, 2048 y Gioco del 15.
+- **Solo**: juegos individuales como Snake, Sudoku, 2048, Gioco del 15, Atrapa el topo, Lluvia de bloques y Puzle de bloques.
 
 Solo puede quedar a medias una partida individual. Si empiezas otra partida, la app pregunta antes y luego cierra la que estaba a medias como perdida.
 
@@ -29,9 +29,25 @@ El resultado aparece sobre la mesa. Toca la flecha para hacerlo pequeño y ver l
 
 ## Maratón
 
-Un desafío entre dos jugadores en 3 o 5 juegos distintos. Toca **Maratón** bajo el título del catálogo.
+Un desafío entre dos jugadores en 3 o 5 juegos distintos. Toca **Maratón** junto a las categorías.
 
-1. Por turnos, cada jugador elige un juego.
+1. Por turnos, cada jugador elige un juego. Los juegos sin ganador, como Secretos de papel y DrawPass, no están en la lista.
 2. Se juegan en orden. Gana el maratón quien gane más partidas.
 
 En línea, quien gana recibe un bonus de 15 puntos (3 juegos) o 25 puntos (5 juegos), si las partidas duraron de media al menos un minuto.
+
+## Torneo
+
+Una competición en línea por eliminación directa para 6 o 14 jugadores, todos con el mismo juego. Toca **Torneo**, junto a **Maratón**.
+
+1. Elige el juego y el número de jugadores, luego crea la sala y comparte el código.
+2. En la sala, quien la creó puede cambiar las reglas. Cuando está completa, toca **Empezar el torneo**.
+3. El cuadro se sortea. Dos jugadores se saltan la primera ronda.
+4. Tus duelos se abren solos. Si ganas avanzas, si pierdes quedas fuera.
+5. Mientras esperas, o cuando estás fuera, toca una partida en curso en el cuadro para verla.
+
+- En caso de empate se vuelve a jugar. Tras 3 empates decide la suerte.
+- Si dejas un duelo, o no llegas en 3 minutos, lo pierdes. Lo mismo si es tu turno y no mueves en 5 minutos.
+- Mientras sigas en el torneo no puedes entrar en otras partidas en línea.
+
+Cada partida da sus puntos habituales. Quien gana el torneo recibe un bonus de 25 puntos (6 jugadores) o 50 puntos (14 jugadores), si sus partidas duraron de media al menos un minuto.

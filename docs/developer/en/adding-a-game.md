@@ -2,14 +2,15 @@
 
 ## Steps
 
-1. **Rules**: `shared/src/games/<game>.ts`, implementing `TurnBasedGame` (`shared/src/game.ts`). Register it in `shared/src/registry.ts`. For chance (shuffles, dice, the computer's random choices) use `shuffle`, `randomInt` and `randomItem` from `shared/src/random.ts`: they take an optional `Rng`, so tests can pass `seededRng(seed)` and always get the same game.
+1. **Rules**: `shared/src/games/<game>.ts`, implementing `TurnBasedGame` (`shared/src/game.ts`). Register it in `shared/src/registry.ts`, and give it one or more categories in `CATEGORY` (same file, e.g. cards, board, dice, strategy, puzzle, words, arcade, quick, party). The home page's cards (`SECTIONS` in `client/src/games/categories.ts`) list games by these categories. For chance (shuffles, dice, the computer's random choices) use `shuffle`, `randomInt` and `randomItem` from `shared/src/random.ts`: they take an optional `Rng`, so tests can pass `seededRng(seed)` and always get the same game.
 2. **Tests**: `shared/src/games/<game>.test.ts`, plus a case in `shared/src/playthrough.test.ts`, where the computer plays whole games. Each game there runs with a different seed chosen by [fast-check](https://fast-check.dev): if one fails, the error names the seed, so you can replay that exact game.
 3. **Screen**: `client/src/games/<game>/`, registered in `client/src/games/index.ts` with `lazyGame(() => import(...))`, so its code downloads only when the game opens. It has:
-   - the picture in `art`: `client/src/assets/games/<game>.webp`, 640×480;
-   - the rules in `Rules`, with the three sections of `RulesSections` (Goal, How to play, How to win).
-4. **Missions**: add the game to `GAME_PACE` in `shared/src/missions.ts` (a test checks it).
+   - the picture in `art`: `client/src/assets/games/<game>.webp`, 640×480 (see the [`game-cover` skill](../../../.claude/skills/game-cover/SKILL.md));
+   - the rules in `Rules`, with the three sections of `RulesSections` (Goal, How to play, How to win);
+   - the other names players may search for, in any language, in `SEARCH_ALIASES` (`client/src/games/search.ts`). They are never shown.
+4. **Missions**: add the game to `GAME_PACE` in `shared/src/missions.ts` (a test checks it). Skip this for a game without a winner.
 5. **Texts and sounds**: see [Translations](translations.md) and [Sounds](sounds.md).
-6. **Date added**: set `ADDED_AT` in `shared/src/registry.ts` to the merge time, in a last commit right before merging. The "Newest" order prefers the date from git and uses `ADDED_AT` only when the history is missing.
+6. **Date added**: set `ADDED_AT` in `shared/src/registry.ts` to the merge time, in a last commit right before merging. The "Newest" order prefers the date from git and uses `ADDED_AT` only when the history is missing. When the release with the game goes live, players with notifications on get a notification about it, with no extra step: the server announces every game of `ADDED_AT` it hasn't announced yet.
 
 Copy an existing game that looks like yours. Linea 4 (`forza4`) is a good small example.
 
@@ -25,9 +26,27 @@ The `TurnBasedGame` interface covers all of these. Look at the example game to s
 | Computer in online rooms | `setup` fills empty seats with `cpu1`, `cpu2`…; they play through `deadline`/`expire` | Burraco |
 | Real time | `realtime: true`; the server moves the game forward with `deadline`/`expire` | Air Hockey |
 | Teams | `teams` returns each seat's team | Briscola, Scopa |
-| Options | `options`: yes/no or a choice of values | most games |
+| Options | `options`: yes/no or a choice of values. `shownIf` hides one, by the other values or the number of players | most games |
+| No winner | list it in `NO_WINNER_GAMES` (`shared/src/registry.ts`) and return `winners: []` from `result`: everyone gets the points of a draw, and it stays out of marathons and win missions | DrawPass, Paper Secrets |
+| Online only | set `localModes: []` and leave out `Local` in `client/src/games/index.ts` | DrawPass, Paper Secrets |
 
 Show the time left with `TimerChip` and `useCountdown` (`client/src/components/TimerChip.tsx`). A game can add a **Details** button to the end screen with `useEndDetails` (`client/src/components/endDetails.ts`), e.g. for the points of the last hand.
+
+Show the players with `Seats` (`client/src/components/Seats.tsx`): it puts them in the bar of the game, or on the table where there is no room. Pass `keepGrid` if players are tapped or aimed at to play, and `info` for what is read once, such as the round: it goes below the list of the players. Open a window over the game with `Dialog` (`client/src/components/Dialog.tsx`), or with `PlayerDialog` for one about a player.
+
+Build buttons, choices, settings and fields with the components in `client/src/components/ui/`, made with [Base UI](https://base-ui.com): they already work with the keyboard and screen readers.
+
+| You need | Use |
+| --- | --- |
+| A button | `Button`: the lint refuses `<button>`. In a form, write `type="submit"` |
+| One of a few options | `Choice`, with `inGame` if it is on the screen while playing, so the arrow keys stay to the game |
+| One of many options | `SelectField` |
+| A setting to turn on or off | `SwitchRow` |
+| Rows to tick | `CheckMark` |
+| A value to drag | `SliderField` |
+| A line of text | `TextField` in a `Form` of Base UI |
+
+If the game listens to the keyboard, ignore the keys while a window is open: check `dialogOpen()` (`client/src/components/dialogOpen.ts`).
 
 In the local modes, keep the game's state (setup choices, the game, the score) with `useSaved` instead of `useState`, and wrap the table in `<SaveScope name="game">` (`client/src/games/saveLocal.tsx`). A reload then brings the game back; leaving the page forgets it.
 
@@ -35,7 +54,7 @@ In the local modes, keep the game's state (setup choices, the game, the score) w
 
 Single-player games (Snake, 2048, Gioco del 15) run only on the device: no rooms and no points, only their own missions.
 
-- Their rules are not a `TurnBasedGame`. List them in `SOLO_GAMES` (`shared/src/registry.ts`).
+- Their rules are not a `TurnBasedGame`. List them in `SOLO_GAMES` and give them one or more categories in `CATEGORY` (`shared/src/registry.ts`).
 - In `client/src/games/index.ts` set `solo: true`, with only the local mode `solo`.
 - An online game can also have a single-player mode: list it in `SOLO_MODE_GAMES` (e.g. Sudoku, Solitario Sfida).
 - When a single-player game gets an online mode, set its `ONLINE_SINCE` (`shared/src/registry.ts`) to the merge time, like `ADDED_AT`: daily missions use the online mode only from then.

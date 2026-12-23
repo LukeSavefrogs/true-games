@@ -25,6 +25,8 @@ describe('marathon', () => {
     expect(ids).toContain('tris');
     expect(ids).toContain('briscola');
     expect(ids).not.toContain('snake');
+    // Nobody can win it.
+    expect(ids).not.toContain('drawpass');
   });
 
   it('alternates the picks and refuses repeated or unknown games', () => {

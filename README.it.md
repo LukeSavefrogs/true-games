@@ -6,7 +6,7 @@ Giochi di carte, da tavolo e rompicapi da fare con gli amici online, contro il c
 
 ## Per chi gioca
 
-- [Giocare](docs/user/it/games.md): catalogo, modalità di gioco, rivincita, maratona
+- [Giocare](docs/user/it/games.md): catalogo, modalità di gioco, rivincita, maratona, torneo
 - [Punti, livelli e missioni](docs/user/it/points.md)
 - [Account e impostazioni](docs/user/it/account.md): amici, lingua, audio
 - [Novità](CHANGELOG.it.md): cosa è cambiato in ogni versione
@@ -35,3 +35,4 @@ Apri http://localhost:5173. Serve solo Docker.
 - Scacchi: regole di [chess.js](https://github.com/jhlywa/chess.js) (BSD-2-Clause), computer di [Stockfish](https://github.com/nmrugg/stockfish.js) (GPL-3.0), pezzi in [CREDITS.md](client/src/games/chess/pieces/CREDITS.md).
 - Suoni: elencati in [CREDITS.md](client/src/assets/sounds/CREDITS.md).
 - Font: Montserrat e Shantell Sans da [Fontsource](https://fontsource.org/) (SIL OFL).
+- Pacchetti: la build elenca la licenza di ognuno in `licenses.txt`, sul sito in `/licenses.txt`.

@@ -52,6 +52,15 @@
 .lucide {
   flex-shrink: 0;
 }
+/* Only for screen readers. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .with-icon {
   display: inline-flex;
   align-items: center;
@@ -63,8 +72,27 @@ h2.with-icon {
   display: flex;
 }
 body {
+  position: relative;
   margin: 0;
   min-height: 100dvh;
+}
+/* On touch screens the text of controls can't be selected; for any other text,
+   tapToSearch.ts stops only the selection made by a tap. */
+@media (hover: none) and (pointer: coarse) {
+  a,
+  button,
+  label,
+  summary,
+  [role^="menuitem"],
+  [role="option"] {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  input,
+  textarea {
+    -webkit-user-select: text;
+    user-select: text;
+  }
 }
 /* The background stays still on its own layer: with background-attachment: fixed
    the browser repaints the whole page at every scroll frame. */
@@ -94,7 +122,7 @@ button {
   color: inherit;
   cursor: pointer;
 }
-button:disabled {
+button:is(:disabled, [data-disabled]) {
   cursor: default;
 }
 input {
@@ -135,24 +163,34 @@ input:focus {
 .password-input button:hover {
   color: var(--text);
 }
+/* Hides game secrets without type=password, which password managers grab */
+input.masked {
+  -webkit-text-security: disc;
+}
 
+/* Isolated: windows and menus, at the end of the page, are over all of it whatever its z-index. */
 .app {
-  max-width: 640px;
+  isolation: isolate;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 0 1rem calc(2rem + env(safe-area-inset-bottom));
 }
-/* Catalogue and game pages: wider on a computer, so boards and cards aren't lost in the middle. */
-.app.wide {
-  max-width: 1200px;
+/* Pages made of forms: title and cards share the reading width, in the middle. */
+.form-page {
+  max-width: 640px;
+  margin-inline: auto;
 }
 /*
- * Forms and lists on those pages (lobby, marathon) keep the reading width. No weight
+ * Forms and lists elsewhere (e.g. the lobby) keep the reading width too. No weight
  * (:where), so a game's own sizes win; the bars of a board (inside .game-area) follow it.
  */
 @media (min-width: 900px) {
-  :where(.app.wide :is(.card, .room-head, .players):not(.game-area *)) {
+  :where(.app :is(.card, .room-head, .players):not(.game-area *)) {
     max-width: 640px;
     margin-inline: auto;
+  }
+  :is(.leaderboard-page, .profile-page, .friends-page, .changelog-page) .card {
+    max-width: none;
   }
 }
 /*
@@ -198,6 +236,7 @@ input:focus {
 h1,
 h2,
 .game-card strong,
+.section-card strong,
 .outcome-text,
 .status,
 .turn-card,
@@ -469,7 +508,7 @@ h2,
 }
 @media (hover: hover) {
   /* :where() keeps this at the weight of .btn, so variants (.danger, .sc-call...) keep their colors. */
-  :where(.btn):hover:not(:disabled) {
+  :where(.btn):hover:not(:disabled, [data-disabled]) {
     border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
     background: color-mix(in srgb, var(--lavender) 22%, var(--bg-2));
   }
@@ -480,7 +519,7 @@ h2,
     color: var(--text);
   }
 }
-.btn:active:not(:disabled) {
+.btn:active:not(:disabled, [data-disabled]) {
   transform: scale(0.97);
 }
 /* Primary: a watercolor wash with a printed offset shadow, pressed in when clicked. */
@@ -500,7 +539,7 @@ h2,
     filter 0.15s;
 }
 @media (hover: hover) {
-  .btn.primary:hover:not(:disabled) {
+  .btn.primary:hover:not(:disabled, [data-disabled]) {
     background: var(--wash) border-box;
     border-color: transparent;
     filter: saturate(1.25);
@@ -508,7 +547,7 @@ h2,
     box-shadow: 3px 4px 0 color-mix(in srgb, var(--outline) 35%, transparent);
   }
 }
-.btn.primary:active:not(:disabled) {
+.btn.primary:active:not(:disabled, [data-disabled]) {
   transform: translate(2px, 3px);
   box-shadow: 0 0 0 transparent;
 }
@@ -519,20 +558,20 @@ h2,
   box-shadow: 0 6px 20px var(--glow);
 }
 @media (hover: hover) {
-  .btn.primary.welcome-cta:hover:not(:disabled) {
+  .btn.primary.welcome-cta:hover:not(:disabled, [data-disabled]) {
     transform: translateY(-2px);
     box-shadow: 0 10px 26px var(--glow);
   }
 }
-.btn.primary.welcome-cta:active:not(:disabled) {
+.btn.primary.welcome-cta:active:not(:disabled, [data-disabled]) {
   transform: scale(0.97);
   box-shadow: 0 3px 10px var(--glow);
 }
-.btn:disabled {
+.btn:is(:disabled, [data-disabled]) {
   opacity: 0.45;
 }
 /* Disabled primary: an empty dashed outline, instead of a faded (muddy on dark) wash. */
-.btn.primary:disabled {
+.btn.primary:is(:disabled, [data-disabled]) {
   opacity: 1;
   background: var(--bg-2);
   color: var(--muted);
@@ -549,7 +588,10 @@ h2,
   .account-toggle,
   .theme-toggle,
   .sound-toggle,
-  .reaction-toggle
+  .reaction-toggle,
+  .filter-toggle,
+  .filter-pills button,
+  .link-btn
 ):focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
@@ -589,6 +631,127 @@ h2,
   transform: translateY(-3px);
   border-color: var(--accent);
 }
+/* The sections of the catalog: "all" stands out, the others and the marathon are the same size. */
+.section-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+/* Filled with the color of its art, the same in both themes: the text is always ink. */
+.section-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 24px;
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 0.15s;
+}
+.section-card:hover {
+  transform: translateY(-3px);
+}
+.section-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.section-card.all {
+  grid-column: 1 / -1;
+  flex-direction: row-reverse;
+  align-items: center;
+  background: linear-gradient(120deg, #f9cfe2, #e3d0f8 50%, #bfeee9);
+}
+.section-card.board {
+  background: #bfece6;
+}
+.section-card.cards-dice {
+  background: #dccbf7;
+}
+.section-card.arcade {
+  background: #cbeac6;
+}
+.section-card.logic {
+  background: #f9e2a0;
+}
+.section-card.casual {
+  background: #fccdd5;
+}
+/* The ways to play several games (marathon, tournament) share one place of the grid. */
+.section-modes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+.section-card.mode {
+  flex: 1;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 0.7rem 0;
+  background: light-dark(var(--ink), #443c5e);
+  color: #fffdf9;
+}
+.section-card.mode svg {
+  width: 1.7rem;
+  height: 1.7rem;
+  margin: 0 1rem;
+  color: #f2d28a;
+}
+.section-card.mode .section-text {
+  padding-bottom: 0;
+}
+/* Multiplied, the white paper of the art takes the color of the card. */
+.section-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  mix-blend-mode: multiply;
+}
+.section-card.all img {
+  width: 55%;
+}
+.section-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0 1rem 0.9rem;
+  font-size: 0.9rem;
+}
+.section-card.all .section-text {
+  flex: 1;
+  padding: 1rem 0 1rem 1rem;
+}
+.section-text strong {
+  font-size: 1.25rem;
+  line-height: 1.15;
+}
+.section-card.all strong {
+  font-size: 1.5rem;
+}
+@media (min-width: 700px) {
+  .section-grid {
+    grid-template-columns: 1.5fr repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .section-card.all {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+  }
+  .section-card.all img {
+    width: 100%;
+  }
+  .section-card.all .section-text {
+    flex: none;
+    padding: 0 1.5rem 1rem;
+  }
+  .section-card.all strong {
+    font-size: 2rem;
+  }
+}
 /* Watercolor illustration across the top of the card, and above the title of the game page. */
 .game-art {
   display: block;
@@ -616,6 +779,26 @@ h2,
   :root:not([data-theme]) :is(.game-art, .game-hero) {
     --art-dim: 0.85;
   }
+}
+/* The game's categories under its tagline, as quiet pills. */
+.game-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.2rem 0 1.2rem;
+  padding: 0;
+  list-style: none;
+}
+.game-categories li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--lavender) 35%, var(--card));
+  border: 1px solid var(--line);
+  font-size: 0.85rem;
+  font-weight: 600;
 }
 .game-hero {
   display: block;
@@ -677,20 +860,14 @@ h2,
   border-color: color-mix(in srgb, var(--gold) 55%, var(--line));
 }
 
-.catalog-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-}
-.catalog-head h1 {
+.catalog-title {
   font-size: 1.4rem;
   margin: 0.5rem 0;
 }
-.sort-menu {
-  position: relative;
-}
 .sort-toggle {
+  /* On the right even when it goes to a new line. */
+  margin-left: auto;
+  align-self: flex-start;
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
@@ -699,14 +876,16 @@ h2,
   border: 1px solid var(--line);
   background: var(--card);
   font-weight: 600;
+  white-space: nowrap;
 }
 .sort-toggle[aria-expanded="true"] {
   border-color: var(--accent);
 }
-/* Ways to play several games (e.g. the marathon), under the title: pills like "Ordina". */
+/* Under the title: ways to play several games (e.g. the marathon), and the sort button on the right. */
 .catalog-modes {
   display: flex;
   flex-wrap: wrap;
+  justify-content: space-between;
   gap: 0.5rem;
   margin: 0 0 0.8rem;
 }
@@ -725,17 +904,20 @@ h2,
 .pill-link:hover {
   border-color: var(--accent);
 }
-/* Search by title and number of players, above the games. */
+/* Search by title, with the "Filtri" button and its panel (players, category). */
 .catalog-filters {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 0.8rem;
+  position: relative;
   margin: 0 0 0.9rem;
+}
+.filter-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 .catalog-search {
   position: relative;
-  flex: 1 1 14rem;
+  flex: 1 1 auto;
+  min-width: 0;
   display: flex;
   align-items: center;
 }
@@ -750,36 +932,99 @@ h2,
   border-radius: 999px;
   background: var(--card);
 }
-.player-filter {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  flex: 0 1 auto;
-}
-.player-filter .segmented {
-  margin: 0;
-  flex-wrap: nowrap;
-  padding: 0.2rem;
-}
-.player-filter .segmented button {
+.filter-toggle {
   flex: 0 0 auto;
-  min-width: 2.2rem;
-  padding: 0.35rem 0.6rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  font-weight: 600;
+}
+.filter-toggle[aria-expanded="true"],
+.filter-toggle.on {
+  border-color: var(--accent);
+}
+.filter-toggle.on {
+  background: color-mix(in srgb, var(--lavender) 35%, var(--card));
+}
+.filter-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.3rem;
+  height: 1.3rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 0.75rem;
+}
+.filter-positioner {
+  width: min(var(--anchor-width), 26rem);
+}
+.filter-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgb(45 40 67 / 0.22);
+}
+.filter-panel h2 {
+  margin: 0.2rem 0 0;
+  font-size: 0.8rem;
+  font-family: inherit;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+.filter-panel :is(.segmented, .chips) {
+  margin: 0;
+}
+.filter-panel .segmented button {
+  min-width: 0;
+  padding-inline: 0.3rem;
   font-weight: 600;
   text-transform: none;
 }
-@media (max-width: 480px) {
-  .player-filter {
-    flex: 1 1 100%;
-  }
-  .player-filter .segmented {
-    flex: 1;
-  }
-  .player-filter .segmented button {
-    flex: 1;
-    min-width: 0;
-    padding-inline: 0.3rem;
-  }
+.filter-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.4rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--line);
+}
+.filter-foot .link-btn {
+  align-self: center;
+  padding: 0.3rem 0;
+  font-size: inherit;
+  font-weight: 600;
+}
+.filter-foot .link-btn:disabled {
+  color: var(--muted);
+}
+/* The active filters under the search, removed with a tap. */
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+.filter-pills button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.5rem 0.3rem 0.7rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--lavender);
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 600;
 }
 .catalog-empty {
   display: flex;
@@ -788,22 +1033,15 @@ h2,
   gap: 0.6rem;
   margin: 1.5rem 0;
 }
-/* Above the pinned players (15) and the chat button (20). */
 .sort-list {
-  position: absolute;
-  right: 0;
-  top: calc(100% + 0.4rem);
-  z-index: 30;
   min-width: 12rem;
-  display: flex;
-  flex-direction: column;
   padding: 0.3rem;
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 12px;
   box-shadow: 0 8px 24px rgb(45 40 67 / 0.18);
 }
-.sort-list button {
+.sort-item {
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -811,19 +1049,25 @@ h2,
   border: none;
   background: none;
   border-radius: 8px;
-  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
 }
-.sort-list button:hover {
+.sort-item[data-disabled] {
+  opacity: 0.55;
+  cursor: default;
+}
+.sort-item[data-highlighted] {
   background: var(--bg-2);
 }
-.sort-list .sort-check {
+.sort-check {
+  display: inline-flex;
   visibility: hidden;
   color: var(--accent);
 }
-.sort-list [aria-pressed="true"] {
+.sort-item[data-checked] {
   font-weight: 600;
 }
-.sort-list [aria-pressed="true"] .sort-check {
+.sort-item[data-checked] .sort-check {
   visibility: visible;
 }
 
@@ -957,7 +1201,7 @@ h2,
   }
 }
 /* Card tables, Hangman and Farkle keep a phone-like width on a computer: stretched, they'd fall apart. */
-.app.wide
+.app
   .game-area:not(.watch *):has(
     .sp-board,
     .bc-table,
@@ -987,6 +1231,12 @@ h2,
   font-size: 1.2rem;
   font-weight: 700;
   margin: 0;
+}
+/* Room for two lines, so what's below doesn't move when the text gets longer. */
+.status.steady {
+  min-height: 2lh;
+  justify-content: center;
+  text-align: center;
 }
 .status.done {
   color: var(--gold);
@@ -1054,7 +1304,7 @@ h2,
   inset: 0;
   z-index: 40;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: center;
   padding: 1rem 0.8rem calc(1rem + env(safe-area-inset-bottom));
   background: rgb(45 40 67 / 0.3);
@@ -1068,11 +1318,6 @@ h2,
   margin: 0;
   box-shadow: 0 12px 40px rgb(45 40 67 / 0.3);
   animation: end-rise 0.3s ease-out;
-}
-@media (min-height: 700px) {
-  .end-overlay {
-    align-items: center;
-  }
 }
 .end-minimize {
   position: absolute;
@@ -1143,7 +1388,7 @@ h2,
   opacity: 0.85;
 }
 .btn.primary.rematch-btn.asked,
-.btn.primary.rematch-btn.asked:hover:not(:disabled) {
+.btn.primary.rematch-btn.asked:hover:not(:disabled, [data-disabled]) {
   background: color-mix(in srgb, var(--ok) 18%, var(--card));
   color: var(--text);
   border-color: var(--ok);
@@ -1279,6 +1524,23 @@ h2,
 .room-head .back {
   margin: 0;
 }
+.room-head > :is(.back, .row) {
+  flex: none;
+}
+/* The name gives way to the buttons: on two lines, then cut. */
+.room-name {
+  min-width: 0;
+}
+.room-name svg {
+  flex: none;
+}
+.room-name > span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .room-code {
   display: inline-flex;
   align-items: center;
@@ -1293,7 +1555,8 @@ h2,
 .players {
   list-style: none;
   padding: 0;
-  margin: 0.8rem 0;
+  /* Only above and below: on a computer the sides center it (see .form-page). */
+  margin-block: 0.8rem;
   display: flex;
   gap: 0.5rem;
   flex-wrap: wrap;
@@ -1372,28 +1635,19 @@ h2,
     animation: none;
   }
 }
-/* During a game the players stay pinned at the top, with their bubbles below them. */
-.players.pinned {
-  position: sticky;
-  top: 0;
-  z-index: 15;
-  margin: 0 -1rem 0.8rem;
-  padding: 0.5rem 1rem;
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter: blur(8px);
+/* In line with the players above. */
+.room-spectators {
+  display: flex;
+  margin-bottom: 0.8rem;
 }
-.players.pinned .reaction-bubble {
-  bottom: auto;
-  top: calc(100% + 6px);
-}
-.players.pinned .reaction-bubble::after {
-  top: auto;
-  bottom: 100%;
-  border-top-color: transparent;
-  border-bottom-color: var(--accent);
+@media (min-width: 900px) {
+  .room-spectators {
+    max-width: 640px;
+    margin-inline: auto;
+  }
 }
 /* Room to scroll the board out from under the chat button. */
-main:has(.reactions) {
+main:has(.reactions):not(:has(.game-bar)) {
   padding-bottom: 5rem;
 }
 .reactions {
@@ -1401,10 +1655,9 @@ main:has(.reactions) {
   z-index: 20;
   right: max(1rem, env(safe-area-inset-right));
   bottom: max(1rem, env(safe-area-inset-bottom));
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.5rem;
+}
+.reaction-place {
+  display: contents;
 }
 .reaction-toggle {
   width: 3rem;
@@ -1420,6 +1673,9 @@ main:has(.reactions) {
   cursor: pointer;
 }
 .reaction-box {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 0.5rem);
   width: min(20rem, calc(100vw - 2rem));
   max-height: min(24rem, 60dvh);
   overflow-y: auto;
@@ -1504,6 +1760,10 @@ main:has(.reactions) {
   padding: 0.6rem 0.5rem;
   border-bottom: 1px solid var(--line);
 }
+/* Only the player column may wrap: numbers stay on one line. */
+.board:has(.player-cell) td:not(:has(.player-cell)) {
+  white-space: nowrap;
+}
 .board tr.me td {
   background: color-mix(in srgb, var(--accent) 20%, transparent);
 }
@@ -1544,6 +1804,11 @@ main:has(.reactions) {
   border-radius: 10px;
   border-left: 4px solid var(--muted);
 }
+@media (min-width: 900px) {
+  .stat-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
 .recent li.win {
   border-left-color: var(--ok);
 }
@@ -1551,9 +1816,6 @@ main:has(.reactions) {
   border-left-color: var(--bad);
 }
 
-.account-menu {
-  position: relative;
-}
 .account-toggle {
   position: relative;
   width: 38px;
@@ -1569,12 +1831,7 @@ main:has(.reactions) {
 .account-toggle[aria-expanded="true"] {
   border-color: var(--accent);
 }
-/* Same layer as the sort menu: above the pinned players and the chat button. */
 .account-panel {
-  position: absolute;
-  right: 0;
-  top: calc(100% + 0.5rem);
-  z-index: 30;
   width: min(17rem, calc(100vw - 2rem));
   display: flex;
   flex-direction: column;
@@ -1701,19 +1958,6 @@ main:has(.reactions) {
 }
 .audio-channel .game-option .with-icon {
   white-space: nowrap;
-}
-.audio-channel input[type="range"] {
-  width: 100%;
-  padding: 0;
-  border: none;
-  background: none;
-  accent-color: var(--accent);
-}
-.audio-channel input[type="range"]:focus {
-  outline: none;
-}
-.audio-channel input[type="range"]:focus-visible {
-  outline: 2px solid var(--accent);
 }
 /* Narrow phones: the slider gets its own full-width row under the name. */
 @media (max-width: 420px) {
@@ -1855,15 +2099,7 @@ main:has(.reactions) {
   align-items: flex-start;
   cursor: pointer;
 }
-.game-option input {
-  margin-top: 3px;
-  width: 18px;
-  height: 18px;
-  padding: 0;
-  flex: none;
-  accent-color: var(--accent);
-}
-.game-option input:disabled {
+.game-option:has([data-disabled]) {
   cursor: default;
 }
 .game-option small {
@@ -1875,24 +2111,188 @@ main:has(.reactions) {
   gap: 4px;
   cursor: default;
 }
-.game-option select {
-  font: inherit;
-  color: var(--text);
-  background: var(--bg-2);
+
+/* Controls built on Base UI (components/ui) */
+.switch {
+  flex: none;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  width: 38px;
+  height: 22px;
+  margin-top: 1px;
+  padding: 2px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text) 30%, var(--card));
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.switch[data-checked] {
+  background: var(--accent);
+}
+.switch-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 1px 2px rgb(45 40 67 / 0.3);
+  transition: translate 0.15s;
+}
+.switch-thumb[data-checked] {
+  translate: 16px 0;
+}
+.switch[data-disabled],
+.slider[data-disabled] {
+  opacity: 0.5;
+}
+.switch[data-disabled] {
+  cursor: default;
+}
+.check {
+  flex: none;
+  box-sizing: border-box;
+  display: inline-grid;
+  place-items: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  border: 1.5px solid color-mix(in srgb, var(--text) 50%, transparent);
+  border-radius: 5px;
+  background: var(--card);
+}
+.check[data-checked] {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+.check-mark {
+  display: grid;
+  color: var(--on-accent);
+}
+:is(.switch, .check, .select):focus-visible,
+.slider-thumb:has(:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.select {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
   width: 100%;
+  padding: 0.5rem 0.7rem;
   border: 1px solid var(--line);
   border-radius: 10px;
-  padding: 0.5rem 0.7rem;
+  background: var(--bg-2);
+  text-align: left;
+}
+.select-value {
+  min-width: 0;
+}
+.select-icon {
+  display: inline-flex;
+  flex: none;
+  color: var(--muted);
+}
+.select-list {
+  box-sizing: border-box;
+  min-width: var(--anchor-width);
+  max-width: var(--available-width);
+  max-height: var(--available-height);
+  overflow-y: auto;
+  padding: 0.3rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgb(45 40 67 / 0.18);
+}
+.select-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.6rem 0.7rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.select-item[data-highlighted] {
+  background: var(--bg-2);
+}
+.select-item[data-selected] {
+  font-weight: 600;
+}
+.select-check {
+  display: inline-flex;
+  flex: none;
+  color: var(--accent);
+}
+.slider {
+  --fill: var(--accent);
+  width: 100%;
+}
+.slider-control {
+  display: flex;
+  align-items: center;
+  /* Room for the finger, and for half a thumb at the ends. */
+  padding: 0.7rem 9px;
+  cursor: pointer;
+  touch-action: none;
+}
+.slider-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--text) 22%, var(--card));
+}
+.slider-fill {
+  border-radius: 3px;
+  background: var(--fill);
+}
+.slider-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--fill);
+}
+@media (prefers-reduced-motion: reduce) {
+  .switch,
+  .switch-thumb {
+    transition: none;
+  }
 }
 
 /* Account profile */
 .profile-card {
+  position: relative;
   padding: 0;
   overflow: hidden;
 }
 .profile-cover {
   height: 84px;
   background: var(--wash);
+}
+.profile-share {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.profile-share:hover {
+  color: var(--accent);
+}
+/* Ink: the cover is pastel in both themes, where the dark theme's accent would not show. */
+.profile-share:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
 }
 .profile-head {
   display: flex;
@@ -1935,6 +2335,17 @@ main:has(.reactions) {
 }
 .icon-btn:hover {
   color: var(--text);
+}
+.profile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+.profile-actions .error {
+  width: 100%;
 }
 .profile-stats {
   display: grid;
@@ -1993,10 +2404,22 @@ main:has(.reactions) {
   background: var(--bg-2);
   overflow: hidden;
 }
-.level-bar-track span {
-  display: block;
-  height: 100%;
+.progress-fill {
   background: var(--wash);
+}
+/* On a computer: who you are and the settings on the left, missions and rewards on the right. */
+@media (min-width: 900px) {
+  .profile-page {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+    /* The settings stay right under the summary, however tall the right column is. */
+    grid-template-rows: auto 1fr;
+    column-gap: 1rem;
+  }
+  .profile-progress {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
 }
 .profile-meta {
   text-align: center;
@@ -2012,6 +2435,38 @@ main:has(.reactions) {
 .btn.grow {
   flex: 1;
 }
+/* Windows open at the end of the page (Dialog.tsx), over everything in .app. */
+.window {
+  position: fixed;
+  inset: 0;
+  width: fit-content;
+  height: fit-content;
+  max-width: calc(100% - 2rem - 6px);
+  max-height: calc(100% - 2rem - 6px);
+  margin: auto;
+  overflow: auto;
+}
+.window.card {
+  margin: auto;
+}
+.window:focus {
+  outline: none;
+}
+.window-body,
+.contents {
+  display: contents;
+}
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgb(45 40 67 / 0.45);
+}
+/* iOS: fixed leaves out the strip under the browser's bars. */
+@supports (-webkit-touch-callout: none) {
+  .modal-backdrop {
+    position: absolute;
+  }
+}
 .modal {
   width: min(92vw, 420px);
   border: 1px solid var(--line);
@@ -2021,6 +2476,8 @@ main:has(.reactions) {
   padding: 1.2rem;
   /* A dialog inherits from where it is rendered (e.g. a centered lobby card). */
   text-align: start;
+  /* Scrolling past its end doesn't move the page. */
+  overscroll-behavior: contain;
 }
 .rules-btn {
   display: inline-flex;
@@ -2035,6 +2492,25 @@ main:has(.reactions) {
 @media (max-width: 420px) {
   .room-head .rules-label {
     display: none;
+  }
+  .room-head > .row {
+    flex-wrap: nowrap;
+    gap: 0.35rem;
+  }
+  .room-head :is(.room-code, .rules-btn) {
+    padding-inline: 0.55rem;
+  }
+  .room-head .room-code {
+    letter-spacing: 0.1em;
+  }
+  .room-name svg {
+    display: none;
+  }
+}
+/* The buttons go on a line of their own. */
+@media (max-width: 340px) {
+  .room-head {
+    flex-wrap: wrap;
   }
 }
 .rules-row {
@@ -2218,9 +2694,6 @@ main:has(.reactions) {
 .rules-tris .mark-1 {
   color: var(--o);
 }
-.modal::backdrop {
-  background: rgb(45 40 67 / 0.45);
-}
 .modal h2 {
   margin: 0 0 0.3rem;
 }
@@ -2309,9 +2782,23 @@ main:has(.reactions) {
   padding-left: 0.35rem;
 }
 .player-cell {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 0.5rem;
+}
+.player-cell > :first-child {
+  flex-shrink: 0;
+}
+/* Name, level and title wrap under each other on narrow screens. */
+.player-cell-text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.4rem;
+  min-width: 0;
+}
+.player-name {
+  overflow-wrap: anywhere;
 }
 
 /* Frames around the avatar (shared/src/rewards.ts): richer as the level grows */
@@ -2672,13 +3159,10 @@ main:has(.reactions) {
   background: var(--bg-2);
   overflow: hidden;
 }
-.mission-track span {
-  display: block;
-  height: 100%;
-  background: var(--wash);
+.mission-track .progress-fill {
   transition: width 0.4s;
 }
-.mission.done .mission-track span {
+.mission.done .progress-fill {
   background: var(--ok);
 }
 .mission-reward {
@@ -2703,6 +3187,9 @@ main:has(.reactions) {
 .topbar nav a {
   position: relative;
 }
+.topbar nav a.discord-link {
+  padding: 0;
+}
 .nav-badge {
   position: absolute;
   top: -4px;
@@ -2726,6 +3213,12 @@ main:has(.reactions) {
   flex-direction: column;
   gap: 0.5rem;
 }
+@media (min-width: 900px) {
+  .friends-page .people {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 .person {
   display: flex;
   align-items: center;
@@ -2745,6 +3238,13 @@ main:has(.reactions) {
   flex-direction: column;
   gap: 0.1rem;
   overflow-wrap: anywhere;
+}
+.person-name {
+  font-weight: 700;
+}
+.person-name:hover,
+.player-cell:hover .player-name {
+  text-decoration: underline;
 }
 .person-meta {
   display: flex;
@@ -2861,7 +3361,7 @@ main:has(.reactions) {
 body:has(.end-pill) .toasts {
   bottom: calc(4.5rem + env(safe-area-inset-bottom));
 }
-body:has(.reactions) .toasts {
+body:has(.reactions):not(:has(.game-bar)) .toasts {
   bottom: calc(5.5rem + env(safe-area-inset-bottom));
 }
 
@@ -2890,6 +3390,16 @@ body:has(.reactions) .toasts {
   }
 }
 
+/* How long a game has lasted */
+.game-clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
 /* What's new (changelog) */
 .changelog-current {
   font-size: 0.9rem;
@@ -2916,12 +3426,37 @@ body:has(.reactions) .toasts {
 .changelog-release li + li {
   margin-top: 0.35rem;
 }
+.changelog-release li p {
+  margin: 0;
+}
+.changelog-release li p + p {
+  margin-top: 0.3rem;
+}
 .changelog-release code {
   font-size: 0.88em;
   padding: 0.05rem 0.3rem;
   border-radius: 4px;
   background: var(--bg-2);
   overflow-wrap: anywhere;
+}
+/* On a computer: version and date on the left, so the lines of text don't get too long. */
+@media (min-width: 900px) {
+  .changelog-release {
+    display: grid;
+    grid-template-columns: 14rem minmax(0, 1fr);
+    column-gap: 2rem;
+    padding: 1.5rem;
+  }
+  .changelog-release > * {
+    grid-column: 2;
+  }
+  .changelog-release > .changelog-version {
+    grid-column: 1;
+    grid-row: 1 / span 20;
+  }
+  .changelog-version + div h3 {
+    margin-top: 0;
+  }
 }
 
 /* Loading screen while the account and favorites load (net/session.ts) */
@@ -3013,5 +3548,11 @@ body:has(.reactions) .toasts {
 @media (max-width: 480px) {
   .leaderboard-tabs button {
     padding-inline: 0.3rem;
+  }
+}
+/* Browsers without the `lh` unit: about two lines. */
+@supports not (height: 1lh) {
+  .status.steady {
+    min-height: 2.8em;
   }
 }

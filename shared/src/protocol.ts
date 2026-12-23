@@ -2,6 +2,7 @@ import type { Lang, MsgParams } from './i18n';
 import type { GameOptions, GameResult, PlayerId } from './game';
 import type { Progress } from './avatars';
 import type { MarathonLength } from './marathon';
+import type { Bracket, TournamentSize } from './tournament';
 import type { MissionStatus } from './missions';
 import type { Reaction } from './reactions';
 import type { Outcome } from './points';
@@ -62,9 +63,13 @@ export interface RoomView {
   teams: number[] | null;
   /** Set in marathon rooms, where `gameId` is the game being played (or the next one). */
   marathon: MarathonView | null;
+  /** Set in tournament rooms: the players wait and follow the bracket here, and play each match in its own room. */
+  tournament: TournamentView | null;
+  /** Set in the room of a tournament's match. */
+  match: MatchView | null;
   /** After a game: players who asked for the rematch, which starts once all of them do. */
   rematch: PlayerId[];
-  /** After a game: players who left the room since it ended (their names stay on the table). */
+  /** Players who left the room after the game, or during it once they were out (their names stay on the table). */
   gone: PlayerInfo[];
 }
 
@@ -80,6 +85,30 @@ export interface MarathonView {
   points: Record<PlayerId, number>;
   /** Set once the marathon is over: `bonus` goes to the winner, if any. */
   outcome: { winner: PlayerId | null; bonus: number } | null;
+}
+
+/** A tournament room: who entered, the bracket once it starts and, at the end, who won. */
+export interface TournamentView {
+  size: TournamentSize;
+  /** Everyone who entered, also while they play their match elsewhere. */
+  entrants: PlayerInfo[];
+  /** Null until the host starts it. */
+  bracket: Bracket | null;
+  /** Set once the final is decided: `bonus` goes to the winner (0 for lightning games). */
+  outcome: { winner: PlayerId; bonus: number } | null;
+}
+
+/** The room of a tournament's match: where it belongs in the bracket. */
+export interface MatchView {
+  /** Code of the tournament room, to go back to the bracket. */
+  tournament: string;
+  round: number;
+  rounds: number;
+  /** Draws played so far: the match is played again. */
+  draws: number;
+  /** Set once the match is decided (also without a game, if a player left). */
+  winner: PlayerId | null;
+  forfeit: boolean;
 }
 
 export interface StatLine {
@@ -131,6 +160,17 @@ export interface PlayerStats {
   progress: Progress;
 }
 
+/** An account's public page (`/user/<username>`): what anyone can see, so no email, recent games or status. */
+export interface PublicProfile extends UserCard {
+  /** Equipped title and avatar frame ids, null for none. */
+  title: string | null;
+  frame: string | null;
+  /** Registration date, `YYYY-MM-DD HH:MM:SS` UTC. */
+  createdAt: string;
+  total: PlayerStats['total'];
+  perGame: PlayerStats['perGame'];
+}
+
 /** What a friend is doing: only confirmed friends can see it. */
 /** `playing` is an online room in play; `playingLocal` a game on the device (it can still be invited). */
 export type Presence = 'online' | 'playing' | 'playingLocal' | 'offline';
@@ -168,6 +208,8 @@ export interface GameInvite {
   gameId: GameId;
   /** A marathon room: `gameId` is not the game you will play. */
   marathon: boolean;
+  /** A tournament room. Missing from older servers. */
+  tournament?: boolean;
   code: string;
   /** Invited to play in their team (games in couples). */
   team: boolean;
@@ -177,7 +219,7 @@ export interface GameInvite {
 export const REINVITE_MS = 30 * 1000;
 
 /** Kinds of push notification a player can turn on or off. */
-export const PUSH_KINDS = ['invite', 'friend-request', 'friend-accepted'] as const;
+export const PUSH_KINDS = ['invite', 'friend-request', 'friend-accepted', 'new-game'] as const;
 export type PushKind = (typeof PUSH_KINDS)[number];
 
 /** A push notification, as the service worker shows it (texts already translated). */
@@ -198,25 +240,46 @@ export interface PushSubscriptionJSON {
   keys: { p256dh: string; auth: string };
 }
 
-/** Per-player data used to order the home catalog. */
+/** A game finished on the device against the CPU or with friends on the same screen. */
+export interface LocalGame {
+  /** Random id made by the client: a game sent twice is saved once. */
+  id: string;
+  gameId: GameId;
+  mode: 'cpu' | 'local';
+}
+
+/** Data used to order the home catalog. */
 export interface CatalogPrefs {
   /** Starred games, oldest first. */
   favorites: string[];
-  /** Online games played, by game id. */
+  /** Games the player played, online or on the device, by game id. */
   plays: Record<string, number>;
+  /** The same, for all the players together; null until the server has counted them. */
+  allPlays: Record<string, number> | null;
 }
 
 export interface ClientToServer {
-  /** With `marathon`, a marathon room (`gameId` is ignored); `lang` is for games with words. */
+  /**
+   * With `marathon`, a marathon room (`gameId` is ignored); `lang` is for
+   * games with words. With `tournament`, a tournament room of `size` players.
+   */
   'room:create': (
-    p: { gameId: string; name: string; marathon?: { length: unknown; lang?: unknown } },
+    p: {
+      gameId: string;
+      name: string;
+      marathon?: { length: unknown; lang?: unknown };
+      tournament?: { size: unknown };
+    },
     ack: (r: Ack<{ code: string }>) => void,
   ) => void;
   'room:join': (p: { code: string; name: string }, ack: (r: Ack<{ code: string; you: PlayerId }>) => void) => void;
   /** Watches a room without taking a seat (spectator screen). */
   'room:watch': (p: { code: string }, ack: (r: Ack<{ code: string }>) => void) => void;
-  /** Leaves the room, either as a player or as a spectator. */
-  'room:leave': () => void;
+  /**
+   * Leaves the room, either as a player or as a spectator. With its `code`, on
+   * purpose: from any tab. Without, the player's seat in another tab is kept.
+   */
+  'room:leave': (p?: { code: string }) => void;
   /** The host changes the rule variants (not during the game). */
   'room:options': (p: { options: unknown }, ack: (r: Ack) => void) => void;
   'game:start': (ack: (r: Ack) => void) => void;
@@ -224,6 +287,8 @@ export interface ClientToServer {
   'game:rematch': (p: { want: boolean }, ack: (r: Ack) => void) => void;
   /** Marathon rooms: adds a game to the queue, in your turn to pick. */
   'marathon:pick': (p: { gameId: string; options?: GameOptions }, ack: (r: Ack) => void) => void;
+  /** Tournament rooms: the host changes the game, before the start (its rules go back to the standard ones). */
+  'tournament:game': (p: { gameId: string }, ack: (r: Ack) => void) => void;
   /** Without `ack` for real-time games: the server doesn't reply. */
   'game:move': (move: unknown, ack?: (r: Ack) => void) => void;
   /** Sends an emoji or a preset phrase to the other players in the room. */
@@ -243,6 +308,8 @@ export interface ClientToServer {
     ack: (r: Ack<{ rows: RecordRow[]; mine: MyRecord | null }>) => void,
   ) => void;
   'stats:me': (ack: (r: Ack<{ stats: PlayerStats }>) => void) => void;
+  /** Public page of an account, by username (any case); null if there is none. Guests can ask too. */
+  'profile:get': (p: { username: string }, ack: (r: Ack<{ profile: PublicProfile | null }>) => void) => void;
   /** Today's daily missions and the long-term ones, with their progress. */
   'missions:me': (ack: (r: Ack<{ missions: MissionStatus[] }>) => void) => void;
   /**
@@ -254,6 +321,12 @@ export interface ClientToServer {
     p: { results: unknown[]; name?: string },
     ack: (r: Ack<{ saved: string[]; refused: string[] }>) => void,
   ) => void;
+  /**
+   * Games finished on the device against the CPU or on the same screen
+   * (LocalGames, at most SOLO_BATCH), to know which are played most. The
+   * reply lists the ids saved and the ones refused (invalid).
+   */
+  'local:finished': (p: { results: unknown[] }, ack: (r: Ack<{ saved: string[]; refused: string[] }>) => void) => void;
   'catalog:prefs': (ack: (r: Ack<{ prefs: CatalogPrefs }>) => void) => void;
   /** Stars or unstars a game for the current player. */
   'catalog:favorite': (p: { gameId: string; favorite: boolean }, ack: (r: Ack) => void) => void;
@@ -284,10 +357,18 @@ export interface ClientToServer {
   'presence:local': (p: { playing: boolean }) => void;
 }
 
+/** A game of the player left without a tab (`gameId` is null between the games of a marathon). */
+export interface AwayGame {
+  code: string;
+  gameId: GameId | null;
+}
+
 export interface ServerToClient {
   'room:update': (room: RoomView) => void;
   /** The room no longer exists (all players have left). */
   'room:closed': (code: string) => void;
+  /** The player has a game to go back to, or no longer has one (null). */
+  'game:away': (game: AwayGame | null) => void;
   /** Friends or requests changed: reload the list. */
   'friends:changed': () => void;
   /** A friend went online, offline, into or out of a game (online or on their device). */
@@ -295,6 +376,8 @@ export interface ServerToClient {
   'friends:invited': (invite: GameInvite) => void;
   /** A friend turned down your invite. */
   'friends:declined': (p: { name: string }) => void;
+  /** Your next tournament match is ready in room `code`. */
+  'tournament:match': (p: { code: string; tournament: string }) => void;
   /** A player in the room sent a reaction. */
   'room:reaction': (p: { code: string; playerId: PlayerId; reaction: Reaction }) => void;
   /** The player finished a game (online or single-player): their missions may have moved on (`completed` were just completed). */

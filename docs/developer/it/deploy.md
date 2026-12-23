@@ -20,11 +20,12 @@ Il servizio gratuito si addormenta quando nessuno lo usa: la prima visita dopo r
 
 ## Pubblicare una versione
 
-1. In una pull request, sposta le voci `[Unreleased]` dei tre changelog sotto la nuova versione, e aggiorna `version` in ogni `package.json` e in `package-lock.json`. L'app mostra questa versione.
+1. In una pull request, sposta le voci `[Unreleased]` dei tre changelog sotto la nuova versione, e aggiorna `version` in ogni `package.json` e in `package-lock.json`. L'app mostra questa versione. La [skill `release`](../../../.claude/skills/release/SKILL.md) elenca tutti i passaggi e i comandi.
 2. Quando è su `main`, crea la release `vX.Y.Z` su GitHub. Le note si riempiono da `CHANGELOG.md` (`.github/workflows/release-notes.yml`).
 3. Pubblicare la release fa il deploy (`.github/workflows/deploy.yml`). Un push su `main` non fa il deploy. Le pre-release non vanno in deploy.
+4. Prima del deploy, il workflow rilancia tutti i test e il controllo dell'immagine sul commit della release. Se uno fallisce, non va in deploy nulla: correggi e pubblica una nuova release.
 
-Per un deploy a mano: Actions → Deploy → **Run workflow**, da `main` o da un tag di release.
+Per un deploy a mano: Actions → Deploy → **Run workflow**, da `main` o da un tag di release. Spunta **skip_tests** solo in emergenza, per fare il deploy senza lanciare i test.
 
 Per aggiornare le note delle release dopo aver cambiato il changelog: Actions → Release notes → **Run workflow** da `main`, con il **tag** di una release (es. `v0.6.0`) o **all** per tutte. Spunta **dry_run** per vedere solo le modifiche nel riepilogo del workflow.
 
@@ -56,7 +57,9 @@ Le partite sopravvivono comunque a un deploy: il vecchio server salva le stanze 
 
 ## Anteprime delle pull request
 
-Ogni pull request ha un'anteprima su Render, con un database SQLite usa e getta: i dati di prova non arrivano mai in produzione. Le anteprime hanno `ENVIRONMENT=preview` e stampano le email solo nel log.
+Aggiungi l'etichetta `render-preview` a una pull request per avere un'anteprima su Render, con un database SQLite usa e getta: i dati di prova non arrivano mai in produzione. Le anteprime hanno `ENVIRONMENT=preview` e stampano le email solo nel log.
+
+Finché c'è l'etichetta, ogni push ricostruisce l'anteprima e consuma i minuti di build gratuiti del mese, gli stessi della produzione. Quando finiscono, non si possono pubblicare neanche le release: aggiungi l'etichetta solo quando vuoi provare le modifiche, e toglila per cancellare l'anteprima.
 
 Quando una pull request viene unita o chiusa, il workflow **Preview cleanup** (`.github/workflows/preview-cleanup.yml`) cancella i suoi deployment e il suo environment su GitHub. Lancialo a mano per ripulire tutte le pull request chiuse (spunta **dry_run** per vedere solo l'elenco).
 
@@ -75,7 +78,8 @@ Senza, il workflow cancella solo i deployment. Il token scade: rinnovalo quando 
 | `PUSH_PUBLIC_KEY`, `PUSH_PRIVATE_KEY` | Chiavi delle notifiche push. Creale una volta con `npx web-push generate-vapid-keys` e non cambiarle: chiavi nuove spengono le notifiche su tutti i dispositivi. Senza, in produzione non parte nessuna notifica; sviluppo e anteprime usano chiavi temporanee |
 | `PUSH_SUBJECT` | Contatto per i servizi push dei browser: `mailto:tu@example.com` o l'indirizzo del sito (predefinito: `MAIL_APP_URL` se inizia con `https://`) |
 | `ENVIRONMENT` | `production` (predefinito) o `preview`; le anteprime sono sempre `preview` |
+| `VITE_DISCORD_URL` | Invito al server Discord (`https://discord.gg/...`): mostra un pulsante Discord nella barra in alto. Letto quando si crea l'immagine (`docker build --build-arg`; Render lo passa da solo). Se manca: nessun pulsante |
 
 ## Aggiornamenti dell'app
 
-L'app installata cerca una nuova versione ogni ora e quando torna sullo schermo. Si aggiorna da sola, ma mai durante una partita o mentre il giocatore scrive.
+L'app installata cerca una nuova versione ogni ora e quando torna sullo schermo. Si aggiorna da sola, ma mai durante una partita o mentre il giocatore scrive. Fuori dalle partite, una nuova versione pronta prima che il giocatore tocchi la pagina viene installata subito, quindi di solito basta aprire l'app e aspettare per averla. Durante una partita, un avviso dice al giocatore che si aggiornerà quando esce.

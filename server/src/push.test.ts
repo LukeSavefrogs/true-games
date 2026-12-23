@@ -23,7 +23,7 @@ process.env.DATABASE_URL = `file:${join(dir, 'test.db')}`;
 // Like docker-compose: an http site must not stop the server (push subjects are https: or mailto:).
 process.env.MAIL_APP_URL = 'http://localhost:5173';
 const db = await import('./db');
-const { notify, pushEndpoint, pushMessage } = await import('./push');
+const { announceNewGames, notify, pushEndpoint, pushMessage } = await import('./push');
 
 const keys = { p256dh: 'key', auth: 'secret' };
 
@@ -62,6 +62,19 @@ describe('push notifications', () => {
     expect((await pushMessage({ kind: 'friend-request', name: 'Anna' }, 'es')).body).toBe(
       'Anna quiere añadirte a sus amigos',
     );
+  });
+
+  it('names the new games, in the player language', async () => {
+    expect(await pushMessage({ kind: 'new-game', games: ['blocks'] }, 'en')).toEqual({
+      title: 'New game on TRUESAVE',
+      body: 'You can now play “Block Rain”',
+      url: '/game/blocks',
+      tag: 'new-game',
+    });
+    expect(await pushMessage({ kind: 'new-game', games: ['fifteen', 'blocks'] }, 'es')).toMatchObject({
+      body: 'Ahora puedes jugar a “Rompecabezas del 15” y “Lluvia de bloques”',
+      url: '/games',
+    });
   });
 
   it('reaches every device of the account and drops the expired ones', async () => {
@@ -131,5 +144,32 @@ describe('push notifications', () => {
       });
     }
     expect((await db.pushTargets('bruno', 'invite')).targets).toHaveLength(db.MAX_PUSH_DEVICES);
+  });
+
+  it('sends again the games a stopped server did not finish', async () => {
+    const start = Date.now() - 3 * db.ANNOUNCE_STALE_MS;
+    // A server claims them and stops before sending.
+    const first = await db.claimNewGames(start);
+    expect(first.games).toContain('blocks');
+    expect(first.retryIn).toBeNull();
+    // Another server, a minute later: still being sent, look again later.
+    const second = await db.claimNewGames(start + 60_000);
+    expect(second.games).toEqual([]);
+    expect(second.retryIn).toBe(db.ANNOUNCE_STALE_MS - 60_000);
+    // Once the claim is stale, it takes them over.
+    expect((await db.claimNewGames(start + db.ANNOUNCE_STALE_MS)).games).toEqual(first.games);
+  });
+
+  it('announces the new games once, to whoever keeps them on', async () => {
+    await db.setPushKind('bruno', 'new-game', false);
+    sent.length = 0;
+    // The migration recorded the games up to v0.8.2: Block Rain and later ones are new.
+    expect(await announceNewGames()).toBe(1);
+    expect(sent.map((s) => s.endpoint)).toEqual(['https://fcm.googleapis.com/fcm/send/tablet']);
+    const message = JSON.parse(sent[0].payload);
+    expect(message.tag).toBe('new-game');
+    expect(message.body).toMatch(/^You can now play “Block Rain”/);
+    expect(message.body).not.toContain('Snake');
+    expect(await announceNewGames()).toBe(0);
   });
 });

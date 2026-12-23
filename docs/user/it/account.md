@@ -8,7 +8,15 @@ Tocca **Accedi** per registrarti con nome utente, email e password. I punti fatt
 
 - **Password dimenticata?**: ti mandiamo per email un link, valido 30 minuti. Scegliendo la nuova password esci da tutti gli altri dispositivi.
 - Dopo la registrazione, conferma l'email con il link che ti mandiamo. Puoi giocare lo stesso.
-- Puoi cambiare il nome utente dal profilo, se il nuovo è libero.
+- Puoi cambiare il nome utente dal profilo, se il nuovo è libero. I link alla tua vecchia pagina del profilo non funzionano più.
+
+## Profilo pubblico
+
+Ogni account ha una pagina all'indirizzo `/user/` seguito dal nome utente, es. `/user/anna`. Per mandare il link, tocca l'icona di condivisione (**Condividi profilo**) in alto a destra nel profilo.
+
+Chi ha il link può aprirla, anche senza account. Mostra avatar, livello, posizione in classifica, il giorno in cui ti sei registrato e i tuoi risultati in ogni gioco online. Non mostra la tua email, le tue ultime partite e se sei online.
+
+Con un account puoi toccare **Aggiungi agli amici** nella pagina di un altro giocatore. Ci arrivi anche toccando un nome in classifica o in **Amici**.
 
 ## Amici
 
@@ -20,7 +28,7 @@ Apri **Amici** per cercare i giocatori per nome e mandare richieste. Vedi se i t
 
 ## Notifiche
 
-Nel profilo, in **Notifiche**, attiva **Notifiche su questo dispositivo** per ricevere inviti a giocare e richieste di amicizia anche con l'app chiusa. Attivale su ogni dispositivo che usi. Sotto l'interruttore scegli cosa ricevere: **Inviti a giocare**, **Richieste di amicizia** e **Richieste accettate**. La scelta vale su tutti i tuoi dispositivi. Così gli amici possono invitarti anche quando sei offline. Finché non lo fai, la pagina dei giochi e **Amici** te lo propongono: **Non ora** nasconde la proposta per due settimane.
+Nel profilo, in **Notifiche**, attiva **Notifiche su questo dispositivo** per ricevere inviti a giocare, richieste di amicizia e nuovi giochi anche con l'app chiusa. Attivale su ogni dispositivo che usi. Sotto l'interruttore scegli cosa ricevere: **Inviti a giocare**, **Richieste di amicizia**, **Richieste accettate** e **Nuovi giochi** (una notifica quando una nuova versione del sito porta nuovi giochi). La scelta vale su tutti i tuoi dispositivi. Così gli amici possono invitarti anche quando sei offline. Finché non lo fai, la pagina dei giochi e **Amici** te lo propongono: **Non ora** nasconde la proposta per due settimane.
 
 Su iPhone e iPad aggiungi prima l'app alla schermata Home, poi attivale dall'app.
 
@@ -34,7 +42,7 @@ Regola effetti sonori e musica, ognuno con il suo volume, nel profilo, in **Audi
 
 ## Installare l'app
 
-La pagina iniziale propone di installare l'app. Su iPhone e iPad spiega come farlo dal menu Condividi. L'app installata si aggiorna da sola, mai durante una partita.
+La pagina iniziale propone di installare l'app. Su iPhone e iPad spiega come farlo dal menu Condividi. L'app installata si aggiorna da sola, mai durante una partita: se arriva una nuova versione mentre giochi, un avviso ti dice che si aggiornerà quando esci dalla partita.
 
 ## Novità
 

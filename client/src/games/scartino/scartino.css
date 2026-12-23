@@ -94,31 +94,6 @@ button.sc-card:disabled {
 .sc-card.dim {
   opacity: 0.45;
 }
-.sc-seats {
-  display: flex;
-  gap: 0.4rem;
-  justify-content: center;
-}
-.sc-seats .sc-seat {
-  flex: 0 1 auto;
-  min-width: 0;
-  padding: 0.35rem 0.5rem;
-}
-.sc-seat {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.3rem;
-  padding: 0.4rem 0.7rem;
-  border-radius: 12px;
-  background: var(--card);
-  border: 2px solid var(--line);
-  border-left: 5px solid var(--side);
-  transition: border-color 0.2s;
-}
-.sc-seat.active {
-  border-color: var(--side);
-}
 .sc-deck {
   display: flex;
   flex-direction: column;
@@ -308,69 +283,6 @@ button.sc-card:disabled {
   font-size: calc(var(--card-w) * 0.34);
 }
 
-/* Players and play direction */
-.sc-seats {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 0.25rem;
-}
-.sc-seat-wrap {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-}
-.sc-flow {
-  color: var(--muted);
-}
-.sc-seat {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.3rem 0.65rem;
-  border-radius: 999px;
-  background: var(--card);
-  border: 2px solid transparent;
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-.sc-seat::before {
-  content: "";
-  width: 0.65rem;
-  height: 0.65rem;
-  border-radius: 50%;
-  background: var(--seat);
-}
-.sc-seat.active {
-  border-color: var(--seat);
-  color: var(--text);
-  font-weight: 700;
-}
-.sc-seat.won {
-  border-color: var(--gold);
-  color: var(--gold);
-}
-.sc-seat small {
-  opacity: 0.8;
-}
-.sc-count {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  font-weight: 700;
-  color: var(--text);
-}
-.sc-called {
-  font-style: normal;
-  font-weight: 800;
-  font-size: 0.75rem;
-  padding: 0.05rem 0.4rem;
-  border-radius: 6px;
-  background: var(--gold);
-  color: var(--on-accent);
-}
-
 /* Table */
 .sc-table {
   display: flex;
@@ -437,7 +349,7 @@ button.sc-card:disabled {
 }
 
 .sc-note {
-  min-height: 1.3em;
+  min-height: 2lh;
   margin: 0;
   color: var(--muted);
   justify-content: center;
@@ -663,5 +575,11 @@ button.sc-card:disabled {
 @media (prefers-reduced-motion: reduce) {
   .sc-pending {
     animation: none;
+  }
+}
+/* Browsers without the `lh` unit: about two lines. */
+@supports not (height: 1lh) {
+  .sc-note {
+    min-height: 2.8em;
   }
 }

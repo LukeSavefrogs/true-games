@@ -127,7 +127,7 @@ export const missionRewards = sqliteTable(
     playerId: text('player_id')
       .notNull()
       .references(() => players.id),
-    /** Mission id; daily ones carry their day (`daily:YYYY-MM-DD:…`). Other bonuses: `marathon:<uuid>`. */
+    /** Mission id; daily ones carry their day (`daily:YYYY-MM-DD:…`). Other bonuses: `marathon:<uuid>`, `tournament:<uuid>`. */
     missionId: text('mission_id').notNull(),
     points: integer('points').notNull(),
     completedAt: text('completed_at').notNull(),
@@ -154,6 +154,24 @@ export const soloResults = sqliteTable(
     score: integer('score').notNull(),
     /** Active play time. */
     seconds: integer('seconds').notNull(),
+    playedAt: text('played_at').notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.playerId, t.id] })],
+);
+
+/**
+ * Games finished on the device against the CPU or with friends on the same
+ * screen, as reported by the client: they only tell which games are played
+ * most. `id` is the client's, so a game sent twice is saved once. No foreign
+ * key: a guest can play before the server knows them as a player.
+ */
+export const localGames = sqliteTable(
+  'local_games',
+  {
+    playerId: text('player_id').notNull(),
+    id: text('id').notNull(),
+    gameId: text('game_id').notNull(),
+    mode: text('mode', { enum: ['cpu', 'local'] }).notNull(),
     playedAt: text('played_at').notNull(),
   },
   (t) => [primaryKey({ columns: [t.playerId, t.id] })],
@@ -202,6 +220,18 @@ export const roomSnapshots = sqliteTable('room_snapshots', {
 export const gameReleases = sqliteTable('game_releases', {
   gameId: text('game_id').primaryKey(),
   liveAt: text('live_at').notNull(),
+});
+
+/**
+ * Games already announced to the players with a push notification: a game
+ * missing here at start is new in this release (see `announceNewGames`).
+ */
+export const gameAnnouncements = sqliteTable('game_announcements', {
+  gameId: text('game_id').primaryKey(),
+  /** When a server took it to send the notification (see ANNOUNCE_STALE_MS). */
+  claimedAt: text('claimed_at').notNull(),
+  /** When the notification went out; null while it's being sent. */
+  sentAt: text('sent_at'),
 });
 
 /**

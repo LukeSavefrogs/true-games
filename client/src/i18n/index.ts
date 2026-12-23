@@ -60,3 +60,12 @@ export const locale = () => LOCALES[getLang()];
 
 /** Readable list of names: "A, B e C" / "A, B and C". */
 export const listNames = (names: string[]) => new Intl.ListFormat(locale(), { type: 'conjunction' }).format(names);
+
+/** `YYYY-MM-DD HH:MM:SS` UTC -> "13 dicembre 2026". */
+export function formatDate(utc: string) {
+  return new Date(`${utc.replace(' ', 'T')}Z`).toLocaleDateString(locale(), {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  });
+}

@@ -5,14 +5,14 @@ import { findGame } from '../games';
 import { tr } from '../i18n';
 import { answerInvite, dismissDeclined, useFriends } from '../net/friends';
 import { Avatar } from './Avatar';
+import { Button } from './ui/Button';
 
 /** Invites from friends, on any page, and friends who turned yours down. */
 export function InviteToasts() {
   const { invites, declined, playing } = useFriends();
   const navigate = useNavigate();
-  if (invites.length === 0 && declined.length === 0) return null;
   return (
-    <div className="toasts" role="status" aria-live="polite">
+    <>
       {invites.map((invite) => {
         const game = tr(findGame(invite.gameId)?.name ?? invite.gameId);
         const name = invite.from.name;
@@ -24,13 +24,15 @@ export function InviteToasts() {
                 <Swords size={16} />{' '}
                 {invite.marathon
                   ? t`${ph({ name })} ti sfida a una maratona`
-                  : invite.team
-                    ? t`${ph({ name })} ti vuole in squadra a ${ph({ game })}`
-                    : t`${ph({ name })} ti sfida a ${ph({ game })}`}
+                  : invite.tournament
+                    ? t`${ph({ name })} ti invita a un torneo di ${ph({ game })}`
+                    : invite.team
+                      ? t`${ph({ name })} ti vuole in squadra a ${ph({ game })}`
+                      : t`${ph({ name })} ti sfida a ${ph({ game })}`}
               </b>
             </span>
             <span className="toast-actions">
-              <button
+              <Button
                 className="btn small primary"
                 disabled={playing}
                 title={playing ? t`Finisci prima la partita in corso` : undefined}
@@ -40,10 +42,10 @@ export function InviteToasts() {
                 }}
               >
                 <Check size={16} /> {t`Accetta`}
-              </button>
-              <button className="btn small" onClick={() => answerInvite(invite, false)}>
+              </Button>
+              <Button className="btn small" onClick={() => answerInvite(invite, false)}>
                 <X size={16} /> {t`Rifiuta`}
-              </button>
+              </Button>
             </span>
           </div>
         );
@@ -55,11 +57,11 @@ export function InviteToasts() {
               <span key={name}>{t`${ph({ name })} ha rifiutato l'invito`}</span>
             ))}
           </span>
-          <button className="icon-btn" onClick={dismissDeclined} aria-label={t`Chiudi`}>
+          <Button className="icon-btn" onClick={dismissDeclined} aria-label={t`Chiudi`}>
             <X size={18} />
-          </button>
+          </Button>
         </div>
       )}
-    </div>
+    </>
   );
 }

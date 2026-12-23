@@ -1,4 +1,4 @@
-import { ph, plural, t } from '@lingui/core/macro';
+import { ph, t } from '@lingui/core/macro';
 import {
   SUDOKU_DUEL_MAX_MISTAKES,
   sudokuCol,
@@ -14,6 +14,9 @@ import { playSound, useOnIncrease } from '../../audio';
 import { tr } from '../../i18n';
 import { duelGrid, gridLocked, gridPlaced, SudokuBoard } from './SudokuBoard';
 import { formatTime, LEVEL_NAMES } from './SudokuLocal';
+import { Seats } from '../../components/Seats';
+import { dialogOpen } from '../../components/dialogOpen';
+import { Button } from '../../components/ui/Button';
 import './sudoku.css';
 
 export function SudokuOnline({ room, me, sendMove }: OnlineGameProps) {
@@ -22,9 +25,6 @@ export function SudokuOnline({ room, me, sendMove }: OnlineGameProps) {
   const name = (id: PlayerId) => room.players.find((p) => p.id === id)?.name ?? '?';
   return <SudokuDuel view={view} name={name} canPlay={me !== null && view.me >= 0} onMove={sendMove} />;
 }
-
-/** A modal (e.g. the rules) is open over the game. */
-const dialogOpen = () => document.querySelector('dialog[open]') !== null;
 
 interface DuelProps {
   view: SudokuDuelView;
@@ -127,8 +127,6 @@ export function SudokuDuel({ view, name, canPlay, onMove }: DuelProps) {
     return () => window.removeEventListener('keydown', onKey);
   });
 
-  const label = (id: PlayerId, i: number) => (i === view.me ? t`${ph({ name: name(id) })} (tu)` : name(id));
-
   return (
     <div className="game-area sudoku-area">
       <div className="card sudoku-bar">
@@ -138,24 +136,26 @@ export function SudokuDuel({ view, name, canPlay, onMove }: DuelProps) {
         </span>
       </div>
 
-      <div className="sudoku-duel-players">
-        {view.players.map((id, i) => {
-          const prog = view.progress[i];
-          return (
-            <div key={id} className={`sudoku-duel-player s${i}`}>
-              <span className="with-icon sudoku-duel-name">
-                <i className={`sudoku-dot s${i}`} aria-hidden /> {label(id, i)}
-              </span>
-              <span className="sudoku-duel-found" title={t`Caselle trovate`}>
-                {plural(prog.found, { one: '# casella', other: '# caselle' })}
-              </span>
-              <span className={`with-icon sudoku-mistakes${prog.mistakes ? ' some' : ''}`} title={t`Errori`}>
-                <X size={14} aria-hidden /> {prog.mistakes}/{SUDOKU_DUEL_MAX_MISTAKES}
-              </span>
-            </div>
-          );
+      <Seats
+        seats={view.players.map((id, i) => {
+          const { found, mistakes } = view.progress[i];
+          return {
+            id,
+            color: `var(--sudoku-s${i})`,
+            value: (
+              <>
+                {found}
+                <span className={`with-icon sudoku-mistakes${mistakes ? ' some' : ''}`} title={t`Errori`}>
+                  <X size={14} aria-hidden /> {mistakes}/{SUDOKU_DUEL_MAX_MISTAKES}
+                </span>
+              </>
+            ),
+            valueLabel: t`Caselle trovate`,
+          };
         })}
-      </div>
+        name={name}
+        you={view.players[view.me]}
+      />
 
       <div className="sudoku-wrap">
         <SudokuBoard grid={grid} selected={selected} onSelect={setSelected} shake={shake} flash={flash} me={view.me} />
@@ -164,11 +164,11 @@ export function SudokuDuel({ view, name, canPlay, onMove }: DuelProps) {
       {canPlay && (
         <>
           <div className="sudoku-tools">
-            <button className="sudoku-tool" onClick={erase} disabled={!active || selected === null}>
+            <Button className="sudoku-tool" onClick={erase} disabled={!active || selected === null}>
               <Eraser size={22} aria-hidden />
               <span>{t`Cancella`}</span>
-            </button>
-            <button
+            </Button>
+            <Button
               className={`sudoku-tool${pencil ? ' on' : ''}`}
               aria-pressed={pencil}
               onClick={() => setPencil(!pencil)}
@@ -177,7 +177,7 @@ export function SudokuDuel({ view, name, canPlay, onMove }: DuelProps) {
               <Pencil size={22} aria-hidden />
               <span>{t`Matita`}</span>
               <small className="sudoku-badge">{pencil ? t`ON` : t`OFF`}</small>
-            </button>
+            </Button>
           </div>
 
           <div
@@ -188,7 +188,7 @@ export function SudokuDuel({ view, name, canPlay, onMove }: DuelProps) {
             {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => {
               const left = 9 - gridPlaced(grid, d);
               return (
-                <button
+                <Button
                   key={d}
                   onClick={() => input(d)}
                   disabled={!active || left === 0}
@@ -196,7 +196,7 @@ export function SudokuDuel({ view, name, canPlay, onMove }: DuelProps) {
                 >
                   {d}
                   <small aria-hidden>{left || ''}</small>
-                </button>
+                </Button>
               );
             })}
           </div>

@@ -1,6 +1,6 @@
 import type { PlayerId } from './game';
 import { msg } from './i18n';
-import { games, getGame, type GameId } from './registry';
+import { games, getGame, hasWinner, type GameId } from './registry';
 
 /*
  * Marathon: two players draft a queue of 3 or 5 different games, taking
@@ -29,11 +29,16 @@ export const marathonBonus = (length: MarathonLength, games: number, seconds: nu
 export const isMarathonLength = (value: unknown): value is MarathonLength =>
   MARATHON_LENGTHS.includes(value as MarathonLength);
 
-/** Games that two players can play: the ones a marathon is drafted from. */
+/** Games that two players can play and one can win: the ones a marathon is drafted from. */
 export function marathonGames(): GameId[] {
   return (Object.keys(games) as GameId[]).filter((id) => {
     const g = getGame(id);
-    return g.minPlayers <= MARATHON_PLAYERS && g.maxPlayers >= MARATHON_PLAYERS && !g.checkPlayers?.(MARATHON_PLAYERS);
+    return (
+      hasWinner(id) &&
+      g.minPlayers <= MARATHON_PLAYERS &&
+      g.maxPlayers >= MARATHON_PLAYERS &&
+      !g.checkPlayers?.(MARATHON_PLAYERS)
+    );
   });
 }
 

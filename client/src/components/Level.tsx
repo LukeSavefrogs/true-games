@@ -1,5 +1,6 @@
 import { ph, t } from '@lingui/core/macro';
 import { levelProgress, rewardTier } from '@veroplay/shared';
+import { ProgressBar } from './ui/ProgressBar';
 
 /** Small "Liv. N" pill, next to a player's name, coloured by the milestone reached. */
 export function LevelBadge({ level }: { level: number }) {
@@ -22,16 +23,12 @@ export function LevelBar({ points }: { points: number }) {
           {t`${ph({ current })}/${ph({ needed })} punti al livello ${ph({ next: level + 1 })}`}
         </small>
       </div>
-      <span
+      <ProgressBar
         className="level-bar-track"
-        role="progressbar"
-        aria-label={t`Progresso verso il livello ${ph({ next: level + 1 })}`}
-        aria-valuemin={0}
-        aria-valuemax={needed}
-        aria-valuenow={current}
-      >
-        <span style={{ width: `${(current / needed) * 100}%` }} />
-      </span>
+        label={t`Progresso verso il livello ${ph({ next: level + 1 })}`}
+        value={current}
+        max={needed}
+      />
     </div>
   );
 }

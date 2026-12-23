@@ -1,7 +1,8 @@
 import { t, ph } from '@lingui/core/macro';
 import { teamOf, type BriscolaView, type BriscolaCard, type PlayerId } from '@veroplay/shared';
 import { Hand, Layers, PartyPopper, Spade } from 'lucide-react';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
+import { SeatLabel, Seats } from '../../components/Seats';
 import { BRISCOLA } from '../../components/cards/timing';
 import { useTurnGap } from '../../components/cards/useTurnGap';
 import { CardMotion } from '../../components/cards/CardMotion';
@@ -12,18 +13,20 @@ import { CardBack, cardKey, PlayingCard, SUIT_NAMES, SuitIcon } from './cards';
 
 export const teamColor = (player: number) => (teamOf(player) === 0 ? 'var(--x)' : 'var(--o)');
 
-/** True for a moment after each trick, so the played cards can be seen. */
-export function useTrickHold(tricks: number) {
-  const [held, setHeld] = useState<number | null>(null);
-  const first = useRef(tricks);
+/**
+ * True for `ms` after each trick (e.g. while the played cards are shown).
+ * Known in the same render as the trick: a render without it would take the
+ * cards off the table and fly them in again.
+ */
+export function useTrickHold(tricks: number, ms: number) {
+  // The last trick already shown (a game opened mid-way doesn't hold).
+  const [shown, setShown] = useState(tricks);
   useEffect(() => {
-    if (tricks === first.current || tricks === 0) return;
-    first.current = -1;
-    setHeld(tricks);
-    const timer = setTimeout(() => setHeld(null), BRISCOLA.trickHoldMs);
+    if (tricks === shown) return;
+    const timer = setTimeout(() => setShown(tricks), ms);
     return () => clearTimeout(timer);
-  }, [tricks]);
-  return held === tricks;
+  }, [tricks, shown, ms]);
+  return tricks !== shown && tricks !== 0;
 }
 
 interface Props {
@@ -72,7 +75,9 @@ export function BriscolaMatchDialog({
 
 /** Table, trump card, deck and hand: shared by local and online games. */
 export function BriscolaTable({ view, name, you, canPlay: canMove, onPlay, handCover, paused = false }: Props) {
-  const held = useTrickHold(view.tricks);
+  const held = useTrickHold(view.tricks, BRISCOLA.trickHoldMs);
+  // No card can be played until the trick is collected and the drawn cards have landed.
+  const drawing = useTrickHold(view.tricks, BRISCOLA.drawLandMs);
   // A short pause after each card, before the next player can play.
   const settling = useTurnGap(view.turn);
   const canPlay = canMove && !settling;
@@ -145,23 +150,28 @@ export function BriscolaTable({ view, name, you, canPlay: canMove, onPlay, handC
     <CardMotion
       trigger={`${view.tricks}-${view.table.length}`}
       reset={view.me}
-      from={(key) => (key.startsWith('b') || view.hand?.some((c) => cardKey(c) === key) ? 'deck' : null)}
+      // Cards drawn after a trick leave the deck once the trick is collected.
+      from={(key) =>
+        key.startsWith('b') || view.hand?.some((c) => cardKey(c) === key)
+          ? { spot: 'deck', delay: held ? BRISCOLA.drawDelayMs : 0 }
+          : null
+      }
     >
-      <div className="bc-players">
-        {view.players.map((id, i) => (
-          <span
-            key={id}
-            className={i === view.turn && current ? 'active' : ''}
-            style={{ ['--c' as string]: teamColor(i) }}
-          >
-            {who(i)}
-            {id === you && name(id) !== t`Tu` && <small>{t`(tu)`}</small>}
-            <small className="with-icon" title={t`Carte prese`}>
+      <Seats
+        seats={view.players.map((id, i) => ({
+          id,
+          color: teamColor(i),
+          active: i === view.turn && !!current,
+          value: (
+            <>
               <Layers size={13} /> {view.takenCounts[i]}
-            </small>
-          </span>
-        ))}
-      </div>
+            </>
+          ),
+          valueLabel: t`Carte prese`,
+        }))}
+        name={name}
+        you={you}
+      />
       {view.match && <MatchBar match={view.match} sides={briscolaSides(view, name, you)} />}
       <p className={`status with-icon ${view.over ? 'done' : ''}`}>{status}</p>
       {!view.over && view.points && (
@@ -181,9 +191,7 @@ export function BriscolaTable({ view, name, you, canPlay: canMove, onPlay, handC
         {view.players.map((id, i) =>
           rel(i) === 0 && view.me >= 0 ? null : (
             <div key={id} className={`bc-seat ${seatOf(i)}`} data-spot={seat(i)}>
-              <span className="bc-seat-name" style={{ ['--c' as string]: teamColor(i) }}>
-                {who(i)}
-              </span>
+              <SeatLabel id={id} name={who(i)} color={teamColor(i)} />
               <div className="bc-backs" data-zone={`backs-${i}`}>
                 {Array.from({ length: view.handCounts[i] }, (_, k) => (
                   <CardBack key={k} small card={`b${i}-${k}`} />
@@ -250,8 +258,8 @@ export function BriscolaTable({ view, name, you, canPlay: canMove, onPlay, handC
               key={cardKey(c)}
               data-card={cardKey(c)}
               card={c}
-              disabled={!canPlay || held}
-              className={canPlay && !held ? 'playable' : ''}
+              disabled={!canPlay || drawing}
+              className={canPlay && !drawing ? 'playable' : ''}
               onClick={() => onPlay(c)}
             />
           ))}

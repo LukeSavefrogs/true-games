@@ -1,5 +1,6 @@
 import { ph, t } from '@lingui/core/macro';
 import { DieFace } from '../../components/dice';
+import { Button } from '../../components/ui/Button';
 
 interface DieProps {
   value: number;
@@ -13,8 +14,7 @@ interface DieProps {
 /** A die on the tray: tap it to lock it (or unlock it). */
 export function Die({ value, held, rolling, canHold, onToggle }: DieProps) {
   return (
-    <button
-      type="button"
+    <Button
       className={`fd-slot ${held ? 'held' : ''}`}
       disabled={!canHold}
       aria-pressed={held}
@@ -29,6 +29,6 @@ export function Die({ value, held, rolling, canHold, onToggle }: DieProps) {
         {t`BLOCCATO`}
       </span>
       <DieFace value={value} rolling={rolling && !held} />
-    </button>
+    </Button>
   );
 }

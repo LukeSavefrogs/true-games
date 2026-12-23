@@ -1,0 +1,311 @@
+/*
+ * Pioggia di blocchi: pastel watercolor blocks, one color per piece. Each
+ * square is a soft wash, lighter at its top left, with a darker rim.
+ */
+:root {
+  --blk-I: light-dark(#f3a7c6, #d97aa3);
+  --blk-O: light-dark(#8fd9cf, #5fb8ad);
+  --blk-T: light-dark(#f6bf98, #d9946a);
+  --blk-S: light-dark(#c4aef0, #9d84d4);
+  --blk-Z: light-dark(#9cc8f0, #6fa2d2);
+  --blk-J: light-dark(#f2dc8c, #cdb45e);
+  --blk-L: light-dark(#b5d99a, #8cb872);
+  --blocks-cell-a: light-dark(#f7f1ea, #2f2944);
+  --blocks-cell-b: light-dark(#fcf8f3, #332d49);
+  --blocks-frame: light-dark(#dccfe8, #5b4f72);
+}
+
+.blocks-setup {
+  width: min(94vw, 460px);
+}
+.blocks-setup .segmented {
+  justify-content: center;
+  margin-bottom: 0.2rem;
+}
+.blocks-trophy {
+  color: var(--gold);
+}
+
+.blocks-area {
+  width: min(100%, 520px);
+  margin-inline: auto;
+  gap: 0.6rem;
+  /* Height left for the well: the screen without the header, bar and controls. */
+  --blocks-chrome: 15rem;
+}
+.blocks-area.blocks-buttons {
+  --blocks-chrome: 19.5rem;
+}
+
+.blocks-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+  width: 100%;
+  padding: 0.65rem 1rem;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+.blocks-bar .with-icon {
+  gap: 0.3rem;
+}
+
+.blocks-zone {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  width: 100%;
+}
+
+.blocks-table {
+  /* Swipes here never scroll the page. */
+  touch-action: none;
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  justify-content: center;
+  width: 100%;
+}
+
+.blocks-frame {
+  position: relative;
+  /* Half as wide as tall, as big as the screen lets it. */
+  width: min(100vw - 7.5rem, (100dvh - var(--blocks-chrome)) / 2, 340px);
+  min-width: 150px;
+  padding: clamp(4px, 1.4vw, 8px);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(circle at 15% 8%, var(--bloom-rose), transparent 45%),
+    radial-gradient(circle at 90% 96%, var(--bloom-mint), transparent 45%), var(--card);
+  border: 1px solid var(--line);
+  box-shadow:
+    inset 0 0 0 clamp(3px, 1vw, 6px) var(--blocks-frame),
+    0 4px 14px rgb(45 40 67 / 0.08);
+  /* Drags move the piece instead of scrolling the page. */
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.blocks-well {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  grid-template-rows: repeat(20, 1fr);
+  aspect-ratio: 1 / 2;
+  gap: 1px;
+  padding: clamp(2px, 0.8vw, 5px);
+  border-radius: 10px;
+  background: var(--blocks-cell-b);
+}
+.blocks-well > span {
+  border-radius: 3px;
+}
+.blocks-well > .blk-empty:nth-child(2n) {
+  background: var(--blocks-cell-a);
+}
+
+/* A square of a piece: a soft wash with a lighter corner and a darker rim. */
+.blk {
+  --c: var(--blk-I);
+  border-radius: 3px;
+  background:
+    radial-gradient(circle at 28% 24%, rgb(255 255 255 / 0.55), transparent 55%),
+    radial-gradient(circle at 75% 80%, color-mix(in srgb, var(--c) 70%, #000 8%), transparent 70%), var(--c);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--c) 70%, #5a4a6e),
+    inset -1px -2px 0 rgb(45 40 67 / 0.12);
+}
+.blk-I {
+  --c: var(--blk-I);
+}
+.blk-O {
+  --c: var(--blk-O);
+}
+.blk-T {
+  --c: var(--blk-T);
+}
+.blk-S {
+  --c: var(--blk-S);
+}
+.blk-Z {
+  --c: var(--blk-Z);
+}
+.blk-J {
+  --c: var(--blk-J);
+}
+.blk-L {
+  --c: var(--blk-L);
+}
+/* Where the piece would land: just a dashed outline of its color. */
+.blk-ghost {
+  --c: var(--blk-I);
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c) 80%, transparent);
+  background: color-mix(in srgb, var(--c) 14%, transparent);
+}
+
+/* Full rows light up and fade away. */
+.blocks-well > .clearing {
+  animation: blocks-clear 280ms ease-out forwards;
+}
+@keyframes blocks-clear {
+  0% {
+    filter: brightness(1);
+  }
+  40% {
+    filter: brightness(1.5);
+    transform: scale(1.05);
+  }
+  100% {
+    filter: brightness(1.6);
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blocks-well > .clearing {
+    animation: none;
+    opacity: 0.35;
+  }
+}
+
+.blocks-side {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  align-items: stretch;
+  align-self: stretch;
+  width: 5.6rem;
+  /* The next piece's box, and the faster button as big as it. */
+  --blocks-box: 4.85rem;
+}
+/* At the bottom, by the thumb: held down, the piece falls faster. */
+.blocks-fast {
+  margin-top: auto;
+  height: var(--blocks-box);
+}
+.blocks-next {
+  height: var(--blocks-box);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.4rem 0.7rem;
+}
+.blocks-next .hint {
+  margin: 0;
+  font-size: 0.8rem;
+}
+.blocks-piece {
+  display: grid;
+  grid-template-columns: repeat(var(--w), 1rem);
+  grid-template-rows: repeat(var(--h), 1rem);
+  gap: 1px;
+  min-height: 2rem;
+  align-content: center;
+}
+.blocks-fast {
+  justify-content: center;
+}
+
+.blocks-pause {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 0.6rem;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--bg) 55%, transparent);
+  backdrop-filter: blur(2px);
+}
+.blocks-pause .card {
+  padding: 1rem 1.2rem;
+}
+.blocks-pause h3 {
+  margin: 0;
+}
+
+.blocks-pad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-areas:
+    "left rotate right"
+    "down drop drop";
+  gap: 0.45rem;
+  width: min(100%, 340px);
+  margin-inline: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.blocks-key {
+  display: grid;
+  place-items: center;
+  height: 3.1rem;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--text);
+  box-shadow: 0 2px 6px rgb(45 40 67 / 0.08);
+  cursor: pointer;
+}
+.blocks-key:active {
+  background: color-mix(in srgb, var(--accent) 14%, var(--card));
+}
+.blocks-key-left {
+  grid-area: left;
+}
+.blocks-key-rotate {
+  grid-area: rotate;
+}
+.blocks-key-right {
+  grid-area: right;
+}
+.blocks-key-down {
+  grid-area: down;
+}
+.blocks-key-drop {
+  grid-area: drop;
+}
+
+.blocks-hint {
+  margin: 0;
+  text-align: center;
+}
+/* With a mouse the keyboard is at hand: its keys instead of the touches. */
+.blocks-keys-hint {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .blocks-touch-hint {
+    display: none;
+  }
+  .blocks-keys-hint {
+    display: block;
+  }
+}
+
+/* The rules: small wells drawn from text. */
+.rules-blocks {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 14px);
+  gap: 1px;
+  padding: 3px;
+  border-radius: 6px;
+  background: var(--blocks-cell-b);
+  border: 1px solid var(--line);
+}
+.rules-blocks > span {
+  height: 14px;
+  border-radius: 2px;
+}
+.rules-blocks > span:not(.blk) {
+  background: var(--blocks-cell-a);
+}
+.rules-blocks-pieces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  justify-content: center;
+}

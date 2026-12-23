@@ -14,7 +14,9 @@ import {
   type PlayerId,
 } from '@veroplay/shared';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { Choice } from '../../components/ui/Choice';
 import type { LocalMode } from '..';
+import { varyCpuPause, MEMORY } from '../cpuTiming';
 import { SaveScope, useSaved } from '../saveLocal';
 import { useMarathon } from '../../marathon/context';
 import { SetupButton } from '../../marathon/SetupButton';
@@ -22,6 +24,7 @@ import { LocalEnd } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { tr } from '../../i18n';
 import { MemoryTable } from './MemoryTable';
+import { Button } from '../../components/ui/Button';
 
 /** How likely the computer is to remember each card it sees. */
 const DIFFICULTY = {
@@ -36,7 +39,6 @@ const DIFFICULTY_NAMES: Record<Difficulty, MessageDescriptor> = {
   difficile: msg`Difficile`,
 };
 /** Pause of the computer before turning a card. */
-const CPU_PAUSE_MS = 700;
 
 export function MemoryLocal({ mode }: { mode: LocalMode }) {
   const [options, setOptions] = useSaved<GameOptions>('options', () => defaultOptions(MEMORY_OPTIONS));
@@ -51,18 +53,20 @@ export function MemoryLocal({ mode }: { mode: LocalMode }) {
         <div className="card stack center mem-setup">
           <h2>{vsCpu ? t`Allenamento contro il computer` : t`Partita a due sullo stesso dispositivo`}</h2>
           {vsCpu && (
-            <div className="segmented" role="group" aria-label={t`Difficoltà`}>
-              {(Object.keys(DIFFICULTY) as Difficulty[]).map((d) => (
-                <button key={d} className={d === difficulty ? 'active' : ''} onClick={() => setDifficulty(d)}>
-                  {tr(DIFFICULTY_NAMES[d])}
-                </button>
-              ))}
-            </div>
+            <Choice
+              label={t`Difficoltà`}
+              options={(Object.keys(DIFFICULTY) as Difficulty[]).map((d) => ({
+                value: d,
+                label: tr(DIFFICULTY_NAMES[d]),
+              }))}
+              value={difficulty}
+              onChange={setDifficulty}
+            />
           )}
           <GameOptionsForm defs={MEMORY_OPTIONS} values={options} onChange={setOptions} />
-          <button className="btn primary" onClick={() => setPlaying(true)}>
+          <Button className="btn primary" onClick={() => setPlaying(true)}>
             {t`Inizia`}
-          </button>
+          </Button>
         </div>
       </div>
     );
@@ -128,7 +132,7 @@ function MemoryGame({ vsCpu, options, difficulty, onChange }: GameProps) {
   // The computer waits for the last attempt to be shown, then turns its cards one by one.
   useEffect(() => {
     if (!vsCpu || current !== 'cpu') return;
-    const wait = (state.flipped.length === 0 && state.last ? MEMORY_REVEAL_MS : 0) + CPU_PAUSE_MS;
+    const wait = (state.flipped.length === 0 && state.last ? MEMORY_REVEAL_MS : 0) + varyCpuPause(MEMORY.cpuFlipMs);
     const timer = setTimeout(
       () => advance(memory.applyMove(state, { cell: memoryCpuMove(view, recall.current) }, 'cpu')),
       wait,

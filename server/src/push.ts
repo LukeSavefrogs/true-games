@@ -1,6 +1,14 @@
 import { generateVAPIDKeys, sendNotification, setVapidDetails, WebPushError } from 'web-push';
-import { GAME_NAMES, msg, type GameId, type PushMessage } from '@veroplay/shared';
-import { dropPushSubscription, pushTargets } from './db';
+import { DEFAULT_LANG, GAME_NAMES, msg, type GameId, type PushMessage, type SoloGameId } from '@veroplay/shared';
+import {
+  ANNOUNCE_STALE_MS,
+  claimNewGames,
+  dropPushSubscription,
+  markAnnounced,
+  pushAudience,
+  pushTargets,
+  renewClaim,
+} from './db';
 import { isPreview } from './env';
 import { translate } from './translate';
 
@@ -78,33 +86,48 @@ export function pushEndpoint(value: unknown): string | null {
 export type PushEvent =
   | { kind: 'friend-request'; name: string }
   | { kind: 'friend-accepted'; name: string }
-  | { kind: 'invite'; name: string; gameId: GameId; code: string; marathon: boolean; team: boolean };
+  | {
+      kind: 'invite';
+      name: string;
+      gameId: GameId;
+      code: string;
+      marathon: boolean;
+      tournament?: boolean;
+      team: boolean;
+    }
+  | { kind: 'new-game'; games: readonly (GameId | SoloGameId)[] };
 
 /** The notification for an event, in the player's language. */
 export async function pushMessage(event: PushEvent, lang: Parameters<typeof translate>[0]): Promise<PushMessage> {
-  const { name } = event;
   switch (event.kind) {
-    case 'friend-request':
+    case 'friend-request': {
+      const { name } = event;
       return {
         title: await translate(lang, msg('Nuova richiesta di amicizia')),
         body: await translate(lang, msg('{name} vuole aggiungerti agli amici'), { name }),
         url: '/friends',
         tag: `friend-request-${name}`,
       };
-    case 'friend-accepted':
+    }
+    case 'friend-accepted': {
+      const { name } = event;
       return {
         title: await translate(lang, msg('Nuovo amico')),
         body: await translate(lang, msg('{name} ha accettato la tua richiesta di amicizia'), { name }),
         url: '/friends',
         tag: `friend-accepted-${name}`,
       };
+    }
     case 'invite': {
+      const { name } = event;
       const game = await translate(lang, GAME_NAMES[event.gameId]);
       const body = event.marathon
         ? msg('{name} ti invita a giocare una maratona')
-        : event.team
-          ? msg('{name} ti invita a giocare in coppia a {game}')
-          : msg('{name} ti invita a giocare a {game}');
+        : event.tournament
+          ? msg('{name} ti invita a un torneo di {game}')
+          : event.team
+            ? msg('{name} ti invita a giocare in coppia a {game}')
+            : msg('{name} ti invita a giocare a {game}');
       return {
         title: await translate(lang, msg('Invito a giocare')),
         body: await translate(lang, body, { name, game }),
@@ -112,6 +135,18 @@ export async function pushMessage(event: PushEvent, lang: Parameters<typeof tran
         tag: `invite-${event.code}`,
         // Invited again: the player may have missed the first one.
         renotify: true,
+      };
+    }
+    case 'new-game': {
+      // Quoted, so names like "Gioco del 15" read as names in the sentence.
+      const names = await Promise.all(event.games.map(async (g) => `“${await translate(lang, GAME_NAMES[g])}”`));
+      const games = new Intl.ListFormat(lang ?? DEFAULT_LANG, { type: 'conjunction' }).format(names);
+      const one = names.length === 1;
+      return {
+        title: await translate(lang, one ? msg('Nuovo gioco su TRUESAVE') : msg('Nuovi giochi su TRUESAVE')),
+        body: await translate(lang, msg('Ora puoi giocare a {games}'), { games }),
+        url: one ? `/game/${event.games[0]}` : '/games',
+        tag: 'new-game',
       };
     }
   }
@@ -122,6 +157,7 @@ const TTL: Record<PushEvent['kind'], number> = {
   'friend-request': 24 * 3600,
   'friend-accepted': 24 * 3600,
   invite: 10 * 60,
+  'new-game': 3 * 24 * 3600,
 };
 
 /**
@@ -162,6 +198,42 @@ export async function notify(userId: string, event: PushEvent): Promise<number> 
     return sent.filter(Boolean).length;
   } catch (e) {
     console.error('Push notification failed', e);
+    return 0;
+  }
+}
+
+/** Accounts notified at the same time when announcing new games. */
+const ANNOUNCE_BATCH = 10;
+
+/**
+ * Tells every account with notifications on about the games new in this
+ * release (run at start), or about those a stopped server didn't finish
+ * sending; returns how many devices got it. Never throws.
+ */
+export async function announceNewGames(): Promise<number> {
+  try {
+    const { games, retryIn } = await claimNewGames();
+    // Another server is sending some games: if it stops halfway, send them here.
+    if (retryIn !== null) setTimeout(() => void announceNewGames(), retryIn + 1000).unref();
+    if (games.length === 0) return 0;
+    let sent = 0;
+    if (keys) {
+      const accounts = await pushAudience('new-game');
+      for (let i = 0; i < accounts.length; i += ANNOUNCE_BATCH) {
+        const batch = accounts.slice(i, i + ANNOUNCE_BATCH);
+        const counts = await Promise.all(batch.map((id) => notify(id, { kind: 'new-game', games })));
+        sent += counts.reduce((a, b) => a + b, 0);
+        await renewClaim(games);
+      }
+      console.log(`Push: new games announced (${games.join(', ')}) to ${sent} devices`);
+    }
+    // Marked even without keys: turning notifications on later must not announce old games.
+    await markAnnounced(games);
+    return sent;
+  } catch (e) {
+    // Claimed but not sent (e.g. the database dropped the connection): try again once the claim is stale.
+    console.error('Push: new games not announced, trying again later', e);
+    setTimeout(() => void announceNewGames(), ANNOUNCE_STALE_MS + 1000).unref();
     return 0;
   }
 }

@@ -12,10 +12,12 @@ import {
   type PlayerId,
   type ScartinoMove,
   type ScartinoState,
+  randomItem,
 } from '@veroplay/shared';
 import { Copy, Eye, Megaphone } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { LocalMode } from '..';
+import { CPU_THINK_MS, varyCpuPause } from '../cpuTiming';
 import { SaveScope, useCountOnce, useSaved } from '../saveLocal';
 import { useMarathon } from '../../marathon/context';
 import { SetupButton } from '../../marathon/SetupButton';
@@ -24,7 +26,8 @@ import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { tr } from '../../i18n';
 import { COLOR_NAMES, ColorShape } from './ScartinoCard';
 import { ScartinoTable, seatColor } from './ScartinoTable';
-import { CPU_DELAY_MS, SCARTINO } from '../../components/cards/timing';
+import { FLIGHT, SCARTINO } from '../../components/cards/timing';
+import { Button } from '../../components/ui/Button';
 
 export function ScartinoLocal({ mode }: { mode: LocalMode }) {
   const vsCpu = mode === 'cpu';
@@ -42,9 +45,9 @@ export function ScartinoLocal({ mode }: { mode: LocalMode }) {
           <h2>{vsCpu ? t`Quanti avversari?` : t`Quanti giocatori?`}</h2>
           <div className="row">
             {counts.map((n) => (
-              <button key={n} className="btn" style={{ minWidth: 48 }} onClick={() => setCount(n)}>
+              <Button key={n} className="btn" style={{ minWidth: 48 }} onClick={() => setCount(n)}>
                 {n}
-              </button>
+              </Button>
             ))}
           </div>
           <p className="hint">
@@ -104,7 +107,14 @@ function ScartinoLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
   // CPU turn.
   useEffect(() => {
     if (!vsCpu || !current || !isCpu(current)) return;
-    const delay = state.rules.twinCard ? SCARTINO.cpuMoveWithTwinRuleMs : CPU_DELAY_MS;
+    const base = FLIGHT.durationMs + (state.rules.twinCard ? SCARTINO.cpuTwinRuleExtraMs : 0);
+    // After a +2/+4, the drawn cards fly only once the card played has landed.
+    const l = state.last;
+    const drew =
+      l?.kind === 'play' && l.drew
+        ? SCARTINO.penaltyDrawDelayMs + (Math.min(l.drew, 8) - 1) * SCARTINO.drawStaggerMs
+        : 0;
+    const delay = base + drew + varyCpuPause(CPU_THINK_MS);
     const timer = setTimeout(() => play(scartinoCpuMove(scartinoView(state, current)), current), delay);
     return () => clearTimeout(timer);
   }, [state, current, vsCpu]);
@@ -130,7 +140,7 @@ function ScartinoLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
     const timer = setTimeout(() => {
       const s = stateRef.current;
       const cpus = s.players.filter(isCpu);
-      const cpu = cpus[Math.floor(Math.random() * cpus.length)];
+      const cpu = randomItem(cpus);
       const target = scartinoCatchable(scartinoView(s, cpu));
       if (target !== null) play({ type: 'catch', target }, cpu);
     }, SCARTINO.cpuCatchMissedCallMs);
@@ -227,17 +237,16 @@ function PassScreen({ state, to, name, onShow, onMove }: PassProps) {
     <div className="card stack center sc-pass" style={{ ['--seat' as string]: seatColor(i) }}>
       <h2>{t`Passa il dispositivo a ${ph({ name: name(to) })}`}</h2>
       <p className="hint">{t`Le carte restano coperte finché ${ph({ name: name(to) })} non tocca il pulsante.`}</p>
-      <button type="button" className="btn primary" onClick={onShow}>
+      <Button className="btn primary" onClick={onShow}>
         <Eye size={18} /> {t`Sono ${ph({ name: name(to) })}: mostra le carte`}
-      </button>
+      </Button>
       {forgot.map((id) => (
-        <button key={id} type="button" className="btn sc-call" onClick={() => onMove({ type: 'call' }, id)}>
+        <Button key={id} className="btn sc-call" onClick={() => onMove({ type: 'call' }, id)}>
           <Megaphone size={20} /> {name(id)}: Scartino!
-        </button>
+        </Button>
       ))}
       {twinners.length > 0 && twin === null && (
-        <button
-          type="button"
+        <Button
           className="btn sc-twin"
           onClick={() => {
             setMiss(null);
@@ -245,16 +254,16 @@ function PassScreen({ state, to, name, onShow, onMove }: PassProps) {
           }}
         >
           <Copy size={18} /> {t`Gemella!`}
-        </button>
+        </Button>
       )}
       {twin === 'who' && (
         <div className="stack center">
           <p className="hint">{t`Chi ha la carta gemella?`}</p>
           <div className="row" style={{ flexWrap: 'wrap', justifyContent: 'center' }}>
             {twinners.map((id) => (
-              <button key={id} type="button" className="btn" onClick={() => tryTwin(id)}>
+              <Button key={id} className="btn" onClick={() => tryTwin(id)}>
                 {name(id)}
-              </button>
+              </Button>
             ))}
           </div>
         </div>
@@ -262,14 +271,13 @@ function PassScreen({ state, to, name, onShow, onMove }: PassProps) {
       {twin !== null && twin !== 'who' && (
         <div className="sc-picker-grid">
           {COLOR_NAMES.map((n, color) => (
-            <button
+            <Button
               key={color}
-              type="button"
               className={`sc-color k${color}`}
               onClick={() => onMove({ type: 'twin', card: twin.card, color }, twin.player)}
             >
               <ColorShape color={color} size={20} /> {tr(n)}
-            </button>
+            </Button>
           ))}
         </div>
       )}

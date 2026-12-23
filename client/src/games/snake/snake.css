@@ -33,9 +33,6 @@
 .snake-trophy {
   color: var(--gold);
 }
-.snake-mute {
-  margin-left: auto;
-}
 
 .snake-arena {
   position: relative;
@@ -164,28 +161,56 @@
   transform-box: fill-box;
   transform-origin: center;
 }
-@keyframes snake-pop {
+/* The potion's shield: same colours with every skin. */
+.snake-shield {
+  /* Fades in: the halo starts while the snake is still gliding to the potion. */
+  animation: snake-shield-on 0.3s ease-out;
+}
+.snake-shield-glow {
+  fill: #2fd6d0;
+  opacity: 0.35;
+}
+.snake-shield-edge {
+  fill: light-dark(#12b5b8, #3fe6df);
+}
+.snake-shield-gap {
+  fill: light-dark(#dcfbf8, #1d4a58);
+}
+.snake-shield.ending {
+  animation: snake-shield-end 0.5s ease-in-out infinite alternate;
+}
+.snake-shield-badge {
+  pointer-events: none;
+}
+.snake-shield-badge rect {
+  fill: light-dark(#ffffff, #23203a);
+  fill-opacity: 0.88;
+  stroke: light-dark(#12b5b8, #3fe6df);
+}
+.snake-shield-badge path {
+  fill: #23cfc6;
+  stroke: light-dark(#0c7f86, #c9fffa);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+.snake-shield-badge text {
+  fill: light-dark(#0b6f76, #c9fffa);
+  font-size: 12px;
+  font-weight: 700;
+}
+@keyframes snake-shield-on {
   from {
-    transform: scale(0.3);
     opacity: 0;
   }
 }
-
-.snake-end {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: 0.8rem;
-  background: color-mix(in srgb, var(--bg) 45%, transparent);
-  border-radius: var(--radius);
-  animation: snake-fade 0.3s ease-out;
+@keyframes snake-shield-end {
+  to {
+    opacity: 0.2;
+  }
 }
-.snake-end .end-screen {
-  max-width: 360px;
-}
-@keyframes snake-fade {
+@keyframes snake-pop {
   from {
+    transform: scale(0.3);
     opacity: 0;
   }
 }

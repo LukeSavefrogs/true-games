@@ -11,7 +11,9 @@ import {
   type PlayerId,
 } from '@veroplay/shared';
 import { useEffect, useMemo } from 'react';
+import { Choice } from '../../components/ui/Choice';
 import type { LocalMode } from '..';
+import { varyCpuPause, FORZA4 } from '../cpuTiming';
 import { SaveScope, useSaved } from '../saveLocal';
 import { useMarathon } from '../../marathon/context';
 import { SetupButton } from '../../marathon/SetupButton';
@@ -19,6 +21,7 @@ import { LocalEnd } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { tr } from '../../i18n';
 import { Forza4Table } from './Forza4Table';
+import { Button } from '../../components/ui/Button';
 
 /** How far the computer looks ahead, and how often it plays at random. */
 const DIFFICULTY = {
@@ -46,18 +49,20 @@ export function Forza4Local({ mode }: { mode: LocalMode }) {
         <div className="card stack center f4-setup">
           <h2>{vsCpu ? t`Allenamento contro il computer` : t`Partita a due sullo stesso dispositivo`}</h2>
           {vsCpu && (
-            <div className="segmented" role="group" aria-label={t`Difficoltà`}>
-              {(Object.keys(DIFFICULTY) as Difficulty[]).map((d) => (
-                <button key={d} className={d === difficulty ? 'active' : ''} onClick={() => setDifficulty(d)}>
-                  {tr(DIFFICULTY_NAMES[d])}
-                </button>
-              ))}
-            </div>
+            <Choice
+              label={t`Difficoltà`}
+              options={(Object.keys(DIFFICULTY) as Difficulty[]).map((d) => ({
+                value: d,
+                label: tr(DIFFICULTY_NAMES[d]),
+              }))}
+              value={difficulty}
+              onChange={setDifficulty}
+            />
           )}
           <GameOptionsForm defs={FORZA4_OPTIONS} values={options} onChange={setOptions} />
-          <button className="btn primary" onClick={() => setPlaying(true)}>
+          <Button className="btn primary" onClick={() => setPlaying(true)}>
             {t`Inizia`}
-          </button>
+          </Button>
         </div>
       </div>
     );
@@ -111,7 +116,7 @@ function Forza4Game({ vsCpu, options, difficulty, onChange }: GameProps) {
     const timer = setTimeout(() => {
       const { depth, mistakes } = DIFFICULTY[difficulty];
       advance(forza4.applyMove(state, { col: forza4CpuMove(state, depth, mistakes) }, 'cpu'));
-    }, 600);
+    }, varyCpuPause(FORZA4.cpuMoveMs));
     return () => clearTimeout(timer);
   }, [state, current, vsCpu, difficulty]);
 

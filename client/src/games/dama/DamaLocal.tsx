@@ -13,7 +13,9 @@ import {
   type PlayerId,
 } from '@veroplay/shared';
 import { useEffect, useMemo } from 'react';
+import { Choice } from '../../components/ui/Choice';
 import type { LocalMode } from '..';
+import { CPU_DRAW_ANSWER_MS, CPU_THINK_MS, varyCpuPause } from '../cpuTiming';
 import { SaveScope, useSaved } from '../saveLocal';
 import { LocalEnd } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
@@ -21,6 +23,8 @@ import { tr } from '../../i18n';
 import { useMarathon } from '../../marathon/context';
 import { SetupButton } from '../../marathon/SetupButton';
 import { DamaTable, type DrawAnswer } from './DamaTable';
+import { damaReplayMs } from './DamaBoard';
+import { Button } from '../../components/ui/Button';
 
 /** How far the computer looks ahead, and how often it plays at random. */
 const DIFFICULTY = {
@@ -48,18 +52,20 @@ export function DamaLocal({ mode }: { mode: LocalMode }) {
         <div className="card stack center dama-setup">
           <h2>{vsCpu ? t`Allenamento contro il computer` : t`Partita a due sullo stesso dispositivo`}</h2>
           {vsCpu && (
-            <div className="segmented" role="group" aria-label={t`Difficoltà`}>
-              {(Object.keys(DIFFICULTY) as Difficulty[]).map((d) => (
-                <button key={d} className={d === difficulty ? 'active' : ''} onClick={() => setDifficulty(d)}>
-                  {tr(DIFFICULTY_NAMES[d])}
-                </button>
-              ))}
-            </div>
+            <Choice
+              label={t`Difficoltà`}
+              options={(Object.keys(DIFFICULTY) as Difficulty[]).map((d) => ({
+                value: d,
+                label: tr(DIFFICULTY_NAMES[d]),
+              }))}
+              value={difficulty}
+              onChange={setDifficulty}
+            />
           )}
           <GameOptionsForm defs={DAMA_OPTIONS} values={options} onChange={setOptions} />
-          <button className="btn primary" onClick={() => setPlaying(true)}>
+          <Button className="btn primary" onClick={() => setPlaying(true)}>
             {t`Inizia`}
-          </button>
+          </Button>
         </div>
       </div>
     );
@@ -114,13 +120,13 @@ function DamaGame({ vsCpu, options, difficulty, onChange }: GameProps) {
     if (check.ok) advance(dama.applyMove(state, check.move, player));
   }
 
-  // The computer thinks after a short pause, so the last move can be seen.
+  // The computer thinks after a short pause, once the last move has been replayed.
   useEffect(() => {
     if (!vsCpu || current !== 'cpu') return;
     const timer = setTimeout(() => {
       const { depth, mistakes } = DIFFICULTY[difficulty];
       advance(dama.applyMove(state, { path: damaCpuMove(state, depth, mistakes) }, 'cpu'));
-    }, 700);
+    }, damaReplayMs(state.last) + varyCpuPause(CPU_THINK_MS));
     return () => clearTimeout(timer);
   }, [state, current, vsCpu, difficulty]);
 
@@ -130,7 +136,7 @@ function DamaGame({ vsCpu, options, difficulty, onChange }: GameProps) {
     const timer = setTimeout(() => {
       const answer = damaCpuAcceptsDraw(state, cpuSide as DamaSide) ? 'accept' : 'decline';
       advance(dama.applyMove(state, { draw: answer }, 'cpu'));
-    }, 1200);
+    }, varyCpuPause(CPU_DRAW_ANSWER_MS));
     return () => clearTimeout(timer);
   }, [state, vsCpu, cpuSide, result]);
 

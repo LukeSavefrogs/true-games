@@ -111,7 +111,7 @@ describe('rooms', () => {
     lobby.disconnect('b', 's-b');
     expect(room.view(null).players[1].connected).toBe(false);
     vi.advanceTimersByTime(29_000);
-    expect(lobby.connect('b', 's-b2')).toBe(room);
+    expect(lobby.join('b', 's-b2', 'b', null, room.code).ok).toBe(true);
     vi.advanceTimersByTime(60_000);
     expect(room.players).toHaveLength(2);
     lobby.disconnect('b', 's-b2');
@@ -119,12 +119,136 @@ describe('rooms', () => {
     expect(room.players.map((p) => p.id)).toEqual(['host']);
   });
 
+  it('keeps a waiting room open while everyone is away, e.g. sharing its link', () => {
+    const { lobby, hooks } = setup();
+    const room = created(lobby);
+    lobby.disconnect('host', 's-host');
+    vi.advanceTimersByTime(5 * 60_000);
+    expect(join(lobby, room, 'b').ok).toBe(true);
+    expect(lobby.join('host', 's-host2', 'Host', null, room.code).ok).toBe(true);
+    expect(room.hostId).toBe('host');
+    // Both away: neither is dropped early because the other left first.
+    lobby.disconnect('host', 's-host2');
+    vi.advanceTimersByTime(10_000);
+    lobby.disconnect('b', 's-b');
+    vi.advanceTimersByTime(29 * 60_000);
+    expect(room.players).toHaveLength(2);
+    vi.advanceTimersByTime(60_000);
+    expect(hooks.closed).toHaveBeenCalledWith(room);
+    expect(join(lobby, room, 'c')).toEqual({ ok: false, error: 'Stanza non trovata' });
+  });
+
   it('ignores disconnections of old sockets', () => {
     const { lobby } = setup();
     const room = created(lobby);
-    lobby.connect('host', 's-new');
+    lobby.join('host', 's-new', 'Host', null, room.code);
     lobby.disconnect('host', 's-host');
     expect(room.players[0].socketId).toBe('s-new');
+  });
+
+  describe('tabs and devices', () => {
+    const onTab = (gameId = 'tris', marathon?: object) => {
+      const { lobby } = setup();
+      const res = lobby.create('host', 's-host', 'Host', null, gameId, marathon, 'tab');
+      if (!res.ok) throw new Error(res.error);
+      return { lobby, room: res.value };
+    };
+
+    it.each(['lobby', 'playing'])('only the seated tab leaves the room (%s)', (status) => {
+      const { lobby, room } = onTab();
+      join(lobby, room, 'b');
+      if (status === 'playing') lobby.start('host');
+      for (const away of [false, true]) {
+        if (away) lobby.disconnect('host', 's-host');
+        // Another device, or a client older than the tab ids.
+        for (const other of ['other', null]) {
+          expect(lobby.connect('host', 's-other', other)).toBeUndefined();
+          lobby.leave('host', other);
+          expect(lobby.roomOf('host')).toBe(room);
+          expect(room.status).toBe(status);
+        }
+      }
+      lobby.leave('host', 'tab');
+      expect(lobby.roomOf('host')).toBeUndefined();
+    });
+
+    it.each([false, true])('leaves on reconnecting after an exit made offline (old socket gone: %s)', (gone) => {
+      for (const kind of ['waiting', 'playing', 'marathon']) {
+        const { lobby, room } = onTab('tris', kind === 'marathon' ? { length: 5 } : undefined);
+        join(lobby, room, 'b');
+        if (kind === 'playing') lobby.start('host');
+        if (kind === 'marathon') expect(lobby.pick('host', 'tris')).toBeNull();
+        if (gone) lobby.disconnect('host', 's-host');
+        expect(lobby.connect('host', 's-new', 'tab')).toBe(room);
+        lobby.leave('host', 'tab');
+        expect(room.players.map((p) => p.id)).toEqual(['b']);
+        expect(lobby.create('host', 's-new', 'Host', null, 'tris', undefined, 'tab').ok).toBe(true);
+      }
+    });
+
+    it('gives up a game whose tab is gone to start another', () => {
+      const { lobby, room } = onTab();
+      join(lobby, room, 'b');
+      lobby.start('host');
+      expect(lobby.create('host', 's2', 'Host', null, 'tris', undefined, 'other').ok).toBe(false);
+      lobby.disconnect('host', 's-host');
+      expect(lobby.create('host', 's2', 'Host', null, 'tris', undefined, 'other').ok).toBe(true);
+      expect(room.status).toBe('lobby');
+    });
+
+    it('leaves on purpose from a tab that lost the seat', () => {
+      const { lobby, room } = onTab();
+      join(lobby, room, 'b');
+      lobby.start('host');
+      lobby.join('host', 's2', 'Host', null, room.code, 'other');
+      lobby.leave('host', 'tab', 'ZZZZ');
+      expect(room.status).toBe('playing');
+      lobby.leave('host', 'tab', room.code);
+      expect(lobby.roomOf('host')).toBeUndefined();
+      expect(room.status).toBe('lobby');
+    });
+
+    it('knows the game to go back to, while no tab is in it', () => {
+      const { lobby, room } = onTab();
+      join(lobby, room, 'b');
+      lobby.disconnect('host', 's-host');
+      expect(lobby.awayGame('host')).toBeNull(); // only waiting
+      lobby.start('host');
+      expect(lobby.awayGame('host')).toEqual({ code: room.code, gameId: 'tris' });
+      expect(lobby.awayGame('b')).toBeNull();
+      expect(lobby.awayGame('nobody')).toBeNull();
+      lobby.join('host', 's2', 'Host', null, room.code, 'other');
+      expect(lobby.awayGame('host')).toBeNull();
+
+      const marathon = onTab('tris', { length: 5 });
+      join(marathon.lobby, marathon.room, 'b');
+      marathon.lobby.pick('host', 'tris');
+      marathon.lobby.disconnect('host', 's-host');
+      expect(marathon.lobby.awayGame('host')).toEqual({ code: marathon.room.code, gameId: null });
+    });
+
+    it('remembers the tab after a restart', () => {
+      const { lobby, room } = onTab();
+      const next = setup().lobby;
+      expect(next.restore(JSON.parse(JSON.stringify(room.snapshot())))).toBe(true);
+      next.leave('host', 'other');
+      expect(next.connect('host', 's2', 'tab')?.code).toBe(room.code);
+      expect(lobby.roomOf('host')).toBe(room);
+    });
+  });
+
+  it('frees the seat of who is still away once someone is back', () => {
+    const { lobby } = setup();
+    const room = created(lobby);
+    join(lobby, room, 'b');
+    lobby.disconnect('b', 's-b');
+    lobby.disconnect('host', 's-host');
+    vi.advanceTimersByTime(5 * 60_000);
+    expect(room.players).toHaveLength(2);
+    lobby.connect('host', 's-host2');
+    vi.advanceTimersByTime(30_000);
+    expect(room.players.map((p) => p.id)).toEqual(['host']);
+    expect(join(lobby, room, 'c').ok).toBe(true);
   });
 
   it('counts spectators', () => {
@@ -257,6 +381,31 @@ describe('games', () => {
     expect(lobby.rematch('host', true)).toBeNull();
     expect(room.status).toBe('lobby');
     expect(room.view('host').gone).toEqual([]);
+  });
+
+  it.each(['boardrent', 'habanero'])('goes on when a player already out of %s leaves', (gameId) => {
+    const { lobby, hooks } = setup();
+    const room = created(lobby, gameId);
+    join(lobby, room, 'b');
+    join(lobby, room, 'c');
+    join(lobby, room, 'd');
+    lobby.start('host');
+    const state = room.state as { players: string[]; alive: boolean[] };
+    state.alive[state.players.indexOf('c')] = false;
+    state.alive[state.players.indexOf('host')] = false;
+    lobby.leave('c');
+    expect(room.status).toBe('playing');
+    expect(room.view('b').gone).toEqual([expect.objectContaining({ id: 'c', name: 'c' })]);
+    // The room is full until the end, but whoever left is free to play elsewhere.
+    expect(join(lobby, room, 'c').ok).toBe(false);
+    expect(lobby.create('c', 's-c', 'c', null, 'tris').ok).toBe(true);
+    // The host can leave too: somebody else becomes the host.
+    lobby.leave('host');
+    expect([room.status, room.hostId]).toEqual(['playing', 'b']);
+    expect(hooks.finished).not.toHaveBeenCalled();
+    // Who is still playing interrupts the game, as always.
+    lobby.leave('b');
+    expect([room.status, room.state, room.gone]).toEqual(['lobby', null, []]);
   });
 
   it('pauses the game clock while nobody moves (anti-AFK)', () => {
@@ -847,6 +996,28 @@ describe('restart', () => {
   });
 });
 
+describe('drawpass', () => {
+  it('gives the reveal to the host of the room, also after a rematch, and the same points to everyone', () => {
+    const { lobby } = setup();
+    const room = created(lobby, 'drawpass');
+    for (const p of ['b', 'c']) join(lobby, room, p);
+    for (let round = 0; round < 2; round++) {
+      lobby.start('host');
+      for (let turn = 0; turn < 3; turn++)
+        for (const p of ['host', 'b', 'c'])
+          expect(
+            lobby.move(p, turn === 1 ? { turn, strokes: [{ c: 1, w: 0, p: [1, 1] }] } : { turn, text: p }),
+          ).toBeNull();
+      expect(lobby.move('b', { nav: 'next' })).toMatch(/host/);
+      for (let i = 0; i < 9; i++) expect(lobby.move('host', { nav: 'next' })).toBeNull();
+      expect(room.status).toBe('finished');
+      expect(room.result).toEqual({ winners: [] });
+      expect(new Set(Object.values(room.awarded!)).size).toBe(1);
+      for (const p of ['host', 'b', 'c']) lobby.rematch(p, true);
+    }
+  });
+});
+
 describe('game states', () => {
   // Saved as JSON across a restart: no Map, Set, Date or class instances.
   it.each(Object.keys(games))('%s survives a JSON round trip', (gameId) => {
@@ -859,5 +1030,263 @@ describe('game states', () => {
       state = game.setup(ids.slice(0, game.minPlayers), defaultOptions(game.options));
     }
     expect(JSON.parse(JSON.stringify(state))).toEqual(state);
+  });
+});
+
+describe('tournaments', () => {
+  const tournament = (size = 6) => {
+    const hooks = {
+      changed: vi.fn(),
+      finished: vi.fn(),
+      closed: vi.fn(),
+      reacted: vi.fn(),
+      tournamentWon: vi.fn(),
+      matchReady: vi.fn(),
+    };
+    const lobby = new Lobby(hooks);
+    const res = lobby.create('p0', 's-p0', 'p0', null, 'tris', undefined, null, { size });
+    if (!res.ok) throw new Error(res.error);
+    const hub = res.value;
+    for (let i = 1; i < size; i++) expect(join(lobby, hub, `p${i}`).ok).toBe(true);
+    return { hooks, lobby, hub };
+  };
+  /** Rooms of the matches waiting to be decided. */
+  const open = (lobby: Lobby, hub: Room) => {
+    const rooms = new Set<Room>();
+    for (const e of hub.tournament!.entrants) {
+      const r = lobby.roomOf(e.id);
+      if (r?.match && !r.match.winner) rooms.add(r);
+    }
+    return [...rooms];
+  };
+  const arrive = (lobby: Lobby, room: Room) => {
+    for (const p of [...room.players]) expect(join(lobby, room, p.id).ok).toBe(true);
+    expect(room.status).toBe('playing');
+  };
+  const turnOf = (room: Room) => {
+    const { players, turn } = room.state as TrisState;
+    return players[turn];
+  };
+  /** Plays a game of Tris: won by whoever starts, or a draw. */
+  const playTris = (lobby: Lobby, room: Room, cells = [0, 3, 1, 4, 2]) => {
+    for (const cell of cells) expect(lobby.move(turnOf(room), { cell })).toBeNull();
+    expect(room.status).toBe('finished');
+  };
+  const DRAW = [0, 1, 2, 4, 3, 5, 7, 6, 8];
+
+  it('needs a valid size and game, and starts when full, by the host', () => {
+    const { lobby } = setup();
+    expect(lobby.create('x', 's', 'X', null, 'tris', undefined, null, { size: 5 }).ok).toBe(false);
+    const res = lobby.create('p0', 's-p0', 'p0', null, 'tris', undefined, null, { size: 6 });
+    if (!res.ok) throw new Error(res.error);
+    expect(lobby.setTournamentGame('p0', 'forza4')).toBeNull();
+    expect(res.value.gameId).toBe('forza4');
+    expect(lobby.setTournamentGame('p0', 'snake')).not.toBeNull();
+    join(lobby, res.value, 'p1');
+    expect(lobby.setTournamentGame('p1', 'tris')).not.toBeNull();
+    expect(lobby.start('p0')).toBe('Il torneo non è ancora al completo');
+    for (const p of ['p2', 'p3', 'p4', 'p5']) join(lobby, res.value, p);
+    expect(join(lobby, res.value, 'p6').ok).toBe(false);
+    expect(lobby.start('p1')).not.toBeNull();
+    expect(lobby.start('p0')).toBeNull();
+  });
+
+  it.each([
+    [6, 5, 25],
+    [14, 13, 50],
+  ])('plays a tournament of %i through to the winner', (size, matches, bonus) => {
+    const { hooks, lobby, hub } = tournament(size);
+    lobby.start('p0');
+    let played = 0;
+    while (!hub.tournament!.outcome) {
+      const rooms = open(lobby, hub);
+      expect(rooms.length).toBeGreaterThan(0);
+      for (const room of rooms) arrive(lobby, room);
+      // Long enough for the bonus.
+      vi.advanceTimersByTime(60_000);
+      for (const room of rooms) {
+        playTris(lobby, room);
+        played++;
+      }
+      vi.advanceTimersByTime(10_000);
+    }
+    const { winner } = hub.tournament!.outcome!;
+    expect(played).toBe(matches);
+    expect(hooks.finished).toHaveBeenCalledTimes(matches);
+    expect(hub.tournament!.outcome).toEqual({ winner, bonus });
+    expect(hooks.tournamentWon).toHaveBeenCalledExactlyOnceWith(hub, winner, winner, bonus);
+    // Players can come back to see the bracket, others can't enter.
+    expect(join(lobby, hub, 'p1').ok).toBe(true);
+    expect(join(lobby, hub, 'stranger').ok).toBe(false);
+    vi.advanceTimersByTime(31 * 60_000);
+    expect(lobby.has(hub.code)).toBe(false);
+  });
+
+  it('gives no bonus for lightning games', () => {
+    const { hooks, lobby, hub } = tournament();
+    lobby.start('p0');
+    while (!hub.tournament!.outcome) {
+      for (const room of open(lobby, hub)) {
+        arrive(lobby, room);
+        playTris(lobby, room);
+      }
+      vi.advanceTimersByTime(10_000);
+    }
+    expect(hub.tournament!.outcome!.bonus).toBe(0);
+    expect(hooks.tournamentWon).not.toHaveBeenCalled();
+  });
+
+  it('plays a draw again, then decides by lot', () => {
+    const { lobby, hub } = tournament();
+    lobby.start('p0');
+    const [room] = open(lobby, hub);
+    arrive(lobby, room);
+    for (let i = 1; i <= 3; i++) {
+      playTris(lobby, room, DRAW);
+      expect(room.match!.draws).toBe(i);
+      if (i < 3) {
+        expect(room.match!.winner).toBeNull();
+        vi.advanceTimersByTime(5_000);
+        expect(room.status).toBe('playing');
+      }
+    }
+    expect(room.match!.winner).not.toBeNull();
+  });
+
+  it('gives the match to who stays, or who shows up', () => {
+    const { lobby, hub } = tournament();
+    lobby.start('p0');
+    const [left, absent] = open(lobby, hub);
+    arrive(lobby, left);
+    const [quitter, stays] = left.players.map((p) => p.id);
+    lobby.leave(quitter);
+    expect(left.match).toMatchObject({ winner: stays, forfeit: true });
+    const [here] = absent.players.map((p) => p.id);
+    join(lobby, absent, here);
+    vi.advanceTimersByTime(3 * 60_000);
+    expect(absent.match).toMatchObject({ winner: here, forfeit: true });
+  });
+
+  it('gives no bonus to who never had to play', () => {
+    const { hooks, lobby, hub } = tournament();
+    lobby.start('p0');
+    while (!hub.tournament!.outcome) {
+      for (const room of open(lobby, hub)) lobby.leave(room.players[0].id);
+      vi.advanceTimersByTime(10_000);
+    }
+    expect(hub.tournament!.outcome!.bonus).toBe(0);
+    expect(hooks.tournamentWon).not.toHaveBeenCalled();
+  });
+
+  it('takes the match from who stops moving', () => {
+    const { lobby, hub } = tournament();
+    lobby.start('p0');
+    const [room] = open(lobby, hub);
+    arrive(lobby, room);
+    vi.advanceTimersByTime(4 * 60_000);
+    lobby.move(turnOf(room), { cell: 0 });
+    const idle = turnOf(room);
+    vi.advanceTimersByTime(4 * 60_000);
+    expect(room.match!.winner).toBeNull();
+    vi.advanceTimersByTime(60_000);
+    expect(room.match).toMatchObject({ winner: room.players.find((p) => p.id !== idle)!.id, forfeit: true });
+  });
+
+  it('ends a real-time match nobody plays', () => {
+    const { lobby, hub } = tournament();
+    lobby.setTournamentGame('p0', 'airhockey');
+    lobby.start('p0');
+    const [room] = open(lobby, hub);
+    arrive(lobby, room);
+    const active = room.players[0].id;
+    vi.advanceTimersByTime(1_000);
+    expect(lobby.move(active, { x: 0.5, y: 0.8 })).toBeNull();
+    vi.advanceTimersByTime(3 * 60_000);
+    expect(room.status).toBe('playing');
+    vi.advanceTimersByTime(8 * 60_000);
+    expect(room.match!.winner).toBe(active);
+  });
+
+  it('is left only on purpose while a match is to be decided', () => {
+    const { lobby, hub } = tournament();
+    lobby.start('p0');
+    const [room] = open(lobby, hub);
+    const [a, b] = room.players.map((p) => p.id);
+    lobby.join(a, 's-a', a, null, room.code, 'tab');
+    lobby.leave(a, 'tab');
+    expect(room.match!.winner).toBeNull();
+    lobby.leave(a, 'tab', room.code);
+    expect(room.match!.winner).toBe(b);
+  });
+
+  it('starts a match when the second player reconnects from another page', () => {
+    const { lobby, hub } = tournament();
+    lobby.start('p0');
+    const [room] = open(lobby, hub);
+    const [a, b] = room.players.map((p) => p.id);
+    lobby.join(a, 's-a', a, null, room.code, 'tab');
+    lobby.disconnect(a, 's-a');
+    join(lobby, room, b);
+    expect(room.status).toBe('lobby');
+    lobby.connect(a, 's-a2', 'tab');
+    expect(room.status).toBe('playing');
+  });
+
+  it('remembers after a restart who had already moved', () => {
+    const { lobby, hub } = tournament();
+    lobby.setTournamentGame('p0', 'airhockey');
+    lobby.start('p0');
+    const [room] = open(lobby, hub);
+    arrive(lobby, room);
+    const active = room.players[0].id;
+    lobby.move(active, { x: 0.5, y: 0.8 });
+    const saved = JSON.parse(JSON.stringify(lobby.freeze()));
+    const next = setup().lobby;
+    for (const s of saved) next.restore(s);
+    const back = next.roomOf(active)!;
+    for (const p of [...back.players]) join(next, back, p.id);
+    expect([...back.lastMoves.keys()]).toEqual([active]);
+    vi.advanceTimersByTime(6 * 60_000);
+    expect(back.match!.winner).toBe(active);
+  });
+
+  it('keeps who is still in it out of other games', () => {
+    const { lobby, hub } = tournament();
+    const other = created(lobby);
+    lobby.start('p0');
+    const [room] = open(lobby, hub);
+    const [out, still] = room.players.map((p) => p.id);
+    lobby.leave(out);
+    expect(join(lobby, other, still)).toEqual({ ok: false, error: 'Sei ancora in gara in un torneo' });
+    expect(lobby.create(still, 's', still, null, 'tris').ok).toBe(false);
+    expect(join(lobby, other, out).ok).toBe(true);
+  });
+
+  it.each(['tris', 'forza4', 'rps'])('goes on after a restart between two rounds of %s', (game) => {
+    const { lobby, hub } = tournament();
+    lobby.setTournamentGame('p0', game);
+    lobby.start('p0');
+    for (const room of open(lobby, hub)) lobby.leave(room.players[0].id);
+    const saved = JSON.parse(JSON.stringify(lobby.freeze()));
+    const next = setup().lobby;
+    for (const s of saved) next.restore(s);
+    vi.advanceTimersByTime(30_000);
+    expect(hub.tournament!.entrants.filter((p) => next.roomOf(p.id)?.match?.round === 1)).toHaveLength(4);
+  });
+
+  it('goes on after a restart', () => {
+    const { lobby, hub } = tournament();
+    lobby.start('p0');
+    const [room] = open(lobby, hub);
+    arrive(lobby, room);
+    const saved = JSON.parse(JSON.stringify(lobby.freeze()));
+    const next = setup().lobby;
+    for (const s of saved) expect(next.restore(s)).toBe(true);
+    const back = next.roomOf(room.players[0].id)!;
+    expect(back.code).toBe(room.code);
+    for (const p of back.players) join(next, back, p.id);
+    playTris(next, back);
+    vi.advanceTimersByTime(30_000);
+    expect(next.roomOf(back.match!.winner!)!.match!.round).toBe(1);
   });
 });

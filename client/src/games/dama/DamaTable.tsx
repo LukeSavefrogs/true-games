@@ -2,9 +2,11 @@ import { ph, t } from '@lingui/core/macro';
 import { damaMoves, type DamaSide, type DamaView, type PlayerId } from '@veroplay/shared';
 import { Handshake } from 'lucide-react';
 import { useMemo, type ReactNode } from 'react';
+import { Seats } from '../../components/Seats';
 import { TimerChip, useCountdown } from '../../components/TimerChip';
 import { SLOW_IDLE, TurnBanner } from '../../components/TurnBanner';
 import { DamaBoard, PieceIcon, sideColor } from './DamaBoard';
+import { Button } from '../../components/ui/Button';
 import './dama.css';
 
 export type DrawAnswer = 'offer' | 'accept' | 'decline';
@@ -39,7 +41,6 @@ export function DamaTable({ view, name, you, tagYou = false, canPlay, onPlay, on
   const clockLeft = useCountdown(view.clockLeft && !over ? view.clockLeft[view.turn] : null, tick);
   const clock = (i: number) =>
     !view.clockLeft ? null : i === view.turn && !over ? clockLeft : Math.ceil(view.clockLeft[i] / 1000);
-  const label = (id: PlayerId) => (tagYou && id === you ? t`${ph({ name: name(id) })} (tu)` : name(id));
   const legal = useMemo(() => (canPlay && !over ? damaMoves(view.board, view.turn, view) : []), [canPlay, over, view]);
   const counts = [0, 1].map(
     (side) => view.board.filter((p) => p && (side === 0 ? p === 'w' || p === 'W' : p === 'b' || p === 'B')).length,
@@ -84,18 +85,27 @@ export function DamaTable({ view, name, you, tagYou = false, canPlay, onPlay, on
 
   return (
     <>
-      <div className="scoreline dama-players">
-        {view.players.map((id, i) => (
-          <span key={id} className={`with-icon ${id === current ? 'active' : ''}`}>
-            <PieceIcon side={i as DamaSide} size={16} /> {label(id)} <small className="dama-count">×{counts[i]}</small>
-            <TimerChip
-              seconds={clock(i)}
-              label={t`Tempo di ${ph({ name: name(id) })}`}
-              active={i === view.turn && !over}
-            />
-          </span>
-        ))}
-      </div>
+      <Seats
+        seats={view.players.map((id, i) => ({
+          id,
+          color: sideColor(i),
+          active: id === current,
+          icon: <PieceIcon side={i as DamaSide} size={16} />,
+          value: (
+            <>
+              {counts[i]}
+              <TimerChip
+                seconds={clock(i)}
+                label={t`Tempo di ${ph({ name: name(id) })}`}
+                active={i === view.turn && !over}
+              />
+            </>
+          ),
+          valueLabel: t`Pezzi`,
+        }))}
+        name={name}
+        you={tagYou ? you : null}
+      />
       {extra}
       {!over && (
         <p className="status with-icon">
@@ -113,12 +123,12 @@ export function DamaTable({ view, name, you, tagYou = false, canPlay, onPlay, on
           <span>{t`${ph({ name: name(view.players[offerer]) })} propone la patta`}</span>
           {canAnswer && (
             <>
-              <button className="btn small primary" onClick={() => onDraw!('accept', responder!)}>
+              <Button className="btn small primary" onClick={() => onDraw!('accept', responder!)}>
                 {t`Accetta`}
-              </button>
-              <button className="btn small" onClick={() => onDraw!('decline', responder!)}>
+              </Button>
+              <Button className="btn small" onClick={() => onDraw!('decline', responder!)}>
                 {t`Rifiuta`}
-              </button>
+              </Button>
             </>
           )}
         </div>
@@ -132,9 +142,9 @@ export function DamaTable({ view, name, you, tagYou = false, canPlay, onPlay, on
         showForced={view.capture === 'forced'}
       />
       {canOffer && canPlay && (
-        <button className="btn small dama-draw" onClick={() => onDraw!('offer', view.turn)}>
+        <Button className="btn small dama-draw" onClick={() => onDraw!('offer', view.turn)}>
           <Handshake size={16} aria-hidden /> {t`Proponi la patta`}
-        </button>
+        </Button>
       )}
       <TurnBanner
         idle={SLOW_IDLE}

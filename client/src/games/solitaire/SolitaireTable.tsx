@@ -20,8 +20,10 @@ import {
   type ReactNode,
 } from 'react';
 import { playSound } from '../../audio';
+import { Seats } from '../../components/Seats';
 import { TimerChip, useCountdown } from '../../components/TimerChip';
 import { CardBack, CardFace, SUITS } from './SolitaireCard';
+import { Button } from '../../components/ui/Button';
 import './solitaire.css';
 
 interface Props {
@@ -82,41 +84,33 @@ export function SolitaireTable({ view, name, tagYou = false, disabled, onMove, t
   const me = Math.max(0, view.me);
   const other = 1 - me;
   // Alone (single-player mode) there's no race, only your progress.
-  const racers = view.progress.length > 1 ? [me, other] : [me];
-  const label = (i: number) => {
-    const id = view.players[i];
-    return tagYou && i === view.me ? t`${ph({ name: name(id) })} (tu)` : name(id);
-  };
+  const alone = view.progress.length === 1;
+  const mine = view.progress[me];
   return (
     <div className="sol-area">
-      <div className="sol-race" aria-label={t`Avanzamento`}>
-        {racers.map((i) => {
-          const p = view.progress[i];
-          return (
-            <div
-              key={i}
-              className={`sol-racer ${i === me && view.me >= 0 ? 'you' : ''} ${view.winners?.includes(i) ? 'won' : ''}`}
-            >
-              <span className="sol-racer-name">
-                {label(i)}
-                {p.stuck && <Flag size={14} aria-label={t`Senza mosse`} />}
-              </span>
-              <span
-                className="sol-bar"
-                role="progressbar"
-                aria-valuemin={0}
-                aria-valuemax={SOL_CARDS}
-                aria-valuenow={p.foundations}
-              >
-                <span style={{ width: `${(p.foundations / SOL_CARDS) * 100}%` }} />
-              </span>
-              <span className="sol-racer-stats">
-                <b>{p.foundations}</b>/{SOL_CARDS} · {plural(p.score, { one: '# punto', other: '# punti' })}
-              </span>
-            </div>
-          );
-        })}
-      </div>
+      {!alone && (
+        <Seats
+          seats={[me, other].map((i) => {
+            const p = view.progress[i];
+            return {
+              id: view.players[i],
+              color: i === 0 ? 'var(--x)' : 'var(--o)',
+              won: view.winners?.includes(i),
+              value: (
+                <>
+                  {p.stuck && <Flag size={14} aria-label={t`Senza mosse`} />}
+                  {p.foundations}/{SOL_CARDS}
+                </>
+              ),
+              valueLabel: t`Avanzamento`,
+              tag: <span className="muted">{plural(p.score, { one: '# punto', other: '# punti' })}</span>,
+              progress: p.foundations / SOL_CARDS,
+            };
+          })}
+          name={name}
+          you={tagYou ? view.players[view.me] : null}
+        />
+      )}
       {extra}
       <p className="status with-icon sol-status">
         {view.draw === 1 ? t`Pescata: 1 carta` : t`Pescata: 3 carte`}
@@ -125,6 +119,14 @@ export function SolitaireTable({ view, name, tagYou = false, disabled, onMove, t
           label={view.minutes !== null ? t`Tempo rimasto` : t`Tempo per completare le scale`}
         />
       </p>
+      {alone && (
+        <p className="hint">
+          <span title={t`Avanzamento`}>
+            {mine.foundations}/{SOL_CARDS}
+          </span>{' '}
+          · {plural(mine.score, { one: '# punto', other: '# punti' })}
+        </p>
+      )}
 
       {view.board ? (
         <SolitaireBoard
@@ -293,8 +295,7 @@ function SolitaireBoard({ view, board: b, name, disabled, onMove, actions }: Boa
     <>
       <div className={`sol-table ${locked ? 'locked' : ''}`}>
         <div className="sol-top">
-          <button
-            type="button"
+          <Button
             className="sol-slot sol-stock"
             data-pile="s"
             onClick={() => send({ type: 'draw' })}
@@ -305,7 +306,7 @@ function SolitaireBoard({ view, board: b, name, disabled, onMove, actions }: Boa
           >
             {b.stock.length > 0 ? <CardBack /> : <RotateCcw className="sol-recycle" aria-hidden />}
             {b.stock.length > 0 && <span className="sol-count">{b.stock.length}</span>}
-          </button>
+          </Button>
           <div className="sol-slot sol-waste" data-pile="w" style={{ '--fan': wasteShown.length } as CSSProperties}>
             {wasteShown.map((c, i) => {
               const top = i === wasteShown.length - 1;
@@ -383,19 +384,19 @@ function SolitaireBoard({ view, board: b, name, disabled, onMove, actions }: Boa
 
       {view.me >= 0 && !over && (
         <div className="sol-actions">
-          <button className="btn" onClick={() => send({ type: 'undo' })} disabled={locked || !view.canUndo}>
+          <Button className="btn" onClick={() => send({ type: 'undo' })} disabled={locked || !view.canUndo}>
             <Undo2 size={18} /> {t`Annulla mossa`}
-          </button>
+          </Button>
           {view.canFinish && (
-            <button className="btn primary" onClick={() => send({ type: 'finish' })} disabled={locked}>
+            <Button className="btn primary" onClick={() => send({ type: 'finish' })} disabled={locked}>
               <WandSparkles size={18} /> {t`Completamento automatico`}
-            </button>
+            </Button>
           )}
           {/* Alone, giving up is up to the game (e.g. "Abbandona"). */}
           {view.progress.length > 1 && (
-            <button className="btn" onClick={() => send({ type: 'stuck' })} disabled={locked || view.stuck}>
+            <Button className="btn" onClick={() => send({ type: 'stuck' })} disabled={locked || view.stuck}>
               <Flag size={18} /> {t`Non ho più mosse`}
-            </button>
+            </Button>
           )}
           {actions}
         </div>

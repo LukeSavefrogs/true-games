@@ -68,6 +68,14 @@ describe('farkle scoring', () => {
     expect(farkleIsFarkle([2, 3])).toBe(true);
   });
 
+  it('leaves the six-dice combinations out of the basic set', () => {
+    expect(farkleScore([1, 2, 3, 4, 5, 6], 'basic')).toBeNull();
+    expect(farkleScore([2, 2, 3, 3, 6, 6], 'basic')).toBeNull();
+    expect(farkleScore([2, 2, 2, 3, 3, 3], 'basic')?.points).toBe(500);
+    expect(farkleCombos([1, 2, 3, 4, 5, 6], 'basic')).toEqual(['one', 'five']);
+    expect(farkleIsFarkle([2, 2, 3, 3, 6, 6], 'basic')).toBe(true);
+  });
+
   it('labels the options with the right numbers', () => {
     const label = (id: string, value: string) =>
       FARKLE_OPTIONS.find((o) => o.id === id)!.choices!.find((c) => c.value === value)!.label;
@@ -111,6 +119,18 @@ describe('farkle turns', () => {
     expect(s.last?.event).toBe('hot-dice');
     expect(s.dice).toHaveLength(6);
     expect(s.turnPoints).toBe(1500);
+  });
+
+  it('ends the turn on three pairs with the basic combinations', () => {
+    rigRolls([2, 2, 3, 3, 6, 6]);
+    expect(play(setup(2, { combos: 'basic' }), { type: 'roll' }).last?.event).toBe('farkle');
+    expect(play(setup(), { type: 'roll' }).phase).toBe('pick');
+  });
+
+  it('plays games saved without the option with every combination', () => {
+    rigRolls([2, 2, 3, 3, 6, 6]);
+    const { combos: _, ...saved } = setup();
+    expect(play(saved, { type: 'roll' }).phase).toBe('pick');
   });
 
   it('refuses dice that do not score', () => {

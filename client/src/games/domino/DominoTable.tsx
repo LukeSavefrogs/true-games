@@ -16,16 +16,19 @@ import {
   type DominoTile,
   type DominoView,
 } from '@veroplay/shared';
-import { Layers } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { playSound, useOnIncrease } from '../../audio';
+import { Window } from '../../components/Dialog';
+import { SeatLabel, Seats } from '../../components/Seats';
 import { useTurnGap } from '../../components/cards/useTurnGap';
 import { useEndDetails } from '../../components/endDetails';
 import { TimerChip, useCountdown } from '../../components/TimerChip';
+import { usePointerDrag } from '../../components/usePointerDrag';
 import { listNames } from '../../i18n';
 import { TileBack, TileShape, TileSvg, tileName } from './DominoTile';
 import { bounds, ghostAt, layLine, type Placed } from './layout';
 import { useSaved } from '../saveLocal';
+import { Button } from '../../components/ui/Button';
 import './domino.css';
 
 const COLORS = ['var(--x)', 'var(--o)', 'var(--gold)', 'var(--accent)'];
@@ -50,6 +53,8 @@ interface Props {
   onMove: (move: DominoMove) => void;
   /** Changes when the clock restarts without a move (the local game after a summary). */
   clock?: number;
+  /** The player using this device, if it's always the same one. */
+  you?: string | null;
 }
 
 /** Room for the line on each side of the center (half tiles), from the board's width. */
@@ -68,7 +73,7 @@ function useHalfWidth() {
   return { ref, half };
 }
 
-export function DominoTable({ view, name, canPlay: canMove, onMove, clock = 0 }: Props) {
+export function DominoTable({ view, name, canPlay: canMove, onMove, clock = 0, you }: Props) {
   // A short pause after each move, before the next player can play.
   const settling = useTurnGap(view.turn);
   const canPlay = canMove && !settling;
@@ -95,8 +100,37 @@ export function DominoTable({ view, name, canPlay: canMove, onMove, clock = 0 }:
     onMove({ type: 'play', tile, end });
   }
 
+  // Dragging a tile: over the board, the nearest free end takes it.
+  const { drag, start, justDragged } = usePointerDrag<DominoTile, DominoTile, DominoEnd>({
+    pick: (tile) => {
+      setPicked(null);
+      return tile;
+    },
+    resolve(x, y) {
+      const board = ref.current?.getBoundingClientRect();
+      if (!board || x < board.left || x > board.right || y < board.top || y > board.bottom) return null;
+      let best: DominoEnd | null = null;
+      let bestDist = Infinity;
+      for (const el of ref.current!.querySelectorAll<SVGElement>('[data-end]')) {
+        const r = el.getBoundingClientRect();
+        const dist = Math.hypot(x - (r.left + r.right) / 2, y - (r.top + r.bottom) / 2);
+        if (dist < bestDist) {
+          best = el.dataset.end as DominoEnd;
+          bestDist = dist;
+        }
+      }
+      return best;
+    },
+    drop(end, tile) {
+      if (!canPlay || !hand.some((h) => sameTile(h, tile))) return;
+      if (dominoTileEnds(view, tile).includes(end)) play(tile, end);
+    },
+  });
+  // The tile whose ends are shown: the one dragged, or else the one tapped.
+  const shown = drag?.item ?? picked;
+
   function pick(tile: DominoTile) {
-    if (!canPlay) return;
+    if (!canPlay || justDragged()) return;
     const fits = dominoTileEnds(view, tile);
     if (!fits.length) return;
     if (fits.length === 1) return play(tile, fits[0]);
@@ -106,9 +140,9 @@ export function DominoTable({ view, name, canPlay: canMove, onMove, clock = 0 }:
   // The line, and the free spots where a tile can go.
   const tiles = layLine(view, half);
   const ghosts: { end: DominoEnd; place: Placed; tile: DominoTile | null }[] = [];
-  if (canPlay && picked) {
-    for (const end of dominoTileEnds(view, picked))
-      ghosts.push({ end, place: ghostAt(view, half, picked, end, ends), tile: picked });
+  if (canPlay && shown) {
+    for (const end of dominoTileEnds(view, shown))
+      ghosts.push({ end, place: ghostAt(view, half, shown, end, ends), tile: shown });
   } else if (canPlay && ends) {
     for (const end of ['left', 'right'] as const) {
       const value = end === 'left' ? ends[0] : ends[1];
@@ -123,68 +157,68 @@ export function DominoTable({ view, name, canPlay: canMove, onMove, clock = 0 }:
   const lastKey = view.last?.kind === 'play' && view.last.tile ? tileKey(view.last.tile) : null;
 
   const others = view.players.map((_, k) => ((me ?? 0) + k) % view.players.length).filter((i) => i !== me);
-  const sides = Array.from({ length: dominoSideCount(view) }, (_, i) => i);
   const target = dominoTarget(view.options);
+  const status = !current
+    ? t`Fine partita`
+    : current === you
+      ? t`Tocca a te`
+      : t`Tocca a ${ph({ name: name(view.turn) })}…`;
 
   return (
     <div className="domino">
-      <div className="dm-scores" style={{ ['--sides' as string]: sides.length }}>
-        {sides.map((side) => (
-          <div key={side} className="dm-score" style={{ ['--side' as string]: sideColor(side) }}>
-            <span className="dm-score-name">{sideName(view, name, side)}</span>
-            <b>{view.scores[side]}</b>
-          </div>
-        ))}
-        <span className="dm-round muted">
-          {target === null ? t`Mano secca` : t`Mano ${ph({ round: view.round })} · si gioca a ${ph({ target })}`}
-          {view.pairs && <> · {t`a coppie`}</>}
-        </span>
+      <Seats
+        seats={view.players.map((id, i) => ({
+          id,
+          color: sideColor(dominoSide(view, i)),
+          active: i === turnSeat,
+          value: view.scores[dominoSide(view, i)],
+          valueLabel: t`Punti`,
+        }))}
+        name={(id) => name(view.players.indexOf(id))}
+        you={me === null ? null : view.players[me]}
+        info={
+          <>
+            {target === null ? t`Mano secca` : t`Mano ${ph({ round: view.round })} · si gioca a ${ph({ target })}`}
+            {view.pairs && <> · {me === null ? t`a coppie` : t`in coppia con ${ph({ name: name((me + 2) % 4) })}`}</>}
+          </>
+        }
+      />
+      <p className={`status with-icon ${current ? '' : 'done'}`}>
+        {status}
         {turnSeat !== null && seconds !== null && (
-          <span className="dm-timer">
-            <TimerChip seconds={seconds} label={t`Tempo per la mossa`} active={turnSeat === me} />
-          </span>
+          <TimerChip seconds={seconds} label={t`Tempo per la mossa`} active={turnSeat === me} />
         )}
-      </div>
-
-      <div className="dm-seats">
-        {others.map((seat) => (
-          <div
-            key={seat}
-            className={`dm-seat ${seat === turnSeat ? 'active' : ''}`}
-            style={{ ['--side' as string]: sideColor(dominoSide(view, seat)) }}
-          >
-            <span className="dm-seat-name">{name(seat)}</span>
-            {view.pairs && me !== null && dominoSide(view, me) === dominoSide(view, seat) && (
-              <span className="dm-partner muted">{t`compagno`}</span>
-            )}
-            <span className="dm-backs" aria-label={t`${ph({ n: view.handCounts[seat] })} tessere`}>
-              {Array.from({ length: view.handCounts[seat] }, (_, i) => (
-                <TileBack key={i} />
-              ))}
-              {view.handCounts[seat] === 0 && <span className="muted">—</span>}
-            </span>
-          </div>
-        ))}
-      </div>
+      </p>
 
       <div
         className="dm-board turn-halo"
         ref={ref}
         style={{ ['--turn-color' as string]: turnSeat !== null ? sideColor(dominoSide(view, turnSeat)) : undefined }}
       >
+        <div className="dm-seats">
+          {others.map((seat) => (
+            <div key={seat} className="dm-seat">
+              <SeatLabel id={view.players[seat]} name={name(seat)} color={sideColor(dominoSide(view, seat))} />
+              <span className="dm-backs" aria-label={t`${ph({ n: view.handCounts[seat] })} tessere`}>
+                {Array.from({ length: view.handCounts[seat] }, (_, i) => (
+                  <TileBack key={i} />
+                ))}
+                {view.handCounts[seat] === 0 && <span className="muted">—</span>}
+              </span>
+            </div>
+          ))}
+        </div>
         {(view.stockCount > 0 || view.players.length === 2) && (
-          <button
+          <Button
             className={`dm-stock ${mustDraw ? 'ready' : ''}`}
             disabled={!mustDraw}
             onClick={() => onMove({ type: 'draw' })}
             title={t`Pozzo`}
           >
             {view.stockCount > 0 ? <TileBack horizontal /> : <span className="dm-stock-empty" />}
-            <span className="with-icon">
-              <Layers size={13} /> {view.stockCount}
-            </span>
+            <span className="dm-count">{view.stockCount}</span>
             {mustDraw && <b>{t`Pesca`}</b>}
-          </button>
+          </Button>
         )}
         <div className="dm-line">
           {!view.center && !ghosts.length && (
@@ -207,7 +241,8 @@ export function DominoTable({ view, name, canPlay: canMove, onMove, clock = 0 }:
                 g.tile ? (
                   <g
                     key={g.end}
-                    className="dm-ghost"
+                    className={`dm-ghost ${drag?.target === g.end ? 'over' : ''}`}
+                    data-end={g.end}
                     role="button"
                     aria-label={g.end === 'left' ? t`Attacca a sinistra` : t`Attacca a destra`}
                     onClick={() => play(g.tile!, g.end)}
@@ -234,27 +269,21 @@ export function DominoTable({ view, name, canPlay: canMove, onMove, clock = 0 }:
       <LastMove view={view} name={name} />
 
       {me !== null && (
-        <div
-          className={`dm-me ${me === turnSeat ? 'active' : ''}`}
-          style={{ ['--side' as string]: sideColor(dominoSide(view, me)) }}
-        >
-          <span className="dm-seat-name">
-            {name(me)}
-            {view.pairs && <span className="muted"> · {t`in coppia con ${ph({ name: name((me + 2) % 4) })}`}</span>}
-          </span>
+        <div className="dm-me">
           <div className="dm-hand">
             {hand.map((tile) => {
               const ok = playable.some((p) => sameTile(p, tile));
               return (
-                <button
+                <Button
                   key={tileKey(tile)}
-                  className={`dm-hand-tile ${ok ? 'playable' : ''} ${picked && sameTile(picked, tile) ? 'picked' : ''} ${canPlay && !ok ? 'dim' : ''}`}
+                  className={`dm-hand-tile ${ok ? 'playable' : ''} ${picked && sameTile(picked, tile) ? 'picked' : ''} ${canPlay && !ok ? 'dim' : ''} ${drag && sameTile(drag.item, tile) ? 'lifted' : ''}`}
                   disabled={!ok}
+                  onPointerDown={ok ? (e) => start(e, tile) : undefined}
                   onClick={() => pick(tile)}
                   aria-label={tileName(tile)}
                 >
                   <TileSvg tile={tile} />
-                </button>
+                </Button>
               );
             })}
             {hand.length === 0 && <span className="muted">{t`Nessuna tessera`}</span>}
@@ -267,9 +296,14 @@ export function DominoTable({ view, name, canPlay: canMove, onMove, clock = 0 }:
                   ? t`Nessuna tessera si attacca: pesca dal pozzo.`
                   : !view.center
                     ? t`Apri con la tessera evidenziata.`
-                    : t`Tocca una tessera evidenziata da giocare.`}
+                    : t`Tocca o trascina una tessera evidenziata.`}
             </p>
           )}
+        </div>
+      )}
+      {drag && (
+        <div className="dm-dragged" style={{ left: drag.x, top: drag.y }} aria-hidden>
+          <TileSvg tile={drag.item} />
         </div>
       )}
     </div>
@@ -339,7 +373,6 @@ export function SummaryDialog({
 }) {
   const s = view.summary!;
   const done = view.winners !== null;
-  const sides = Array.from({ length: dominoSideCount(view) }, (_, i) => i);
   let headline: string;
   if (s.kind === 'domino') headline = t`Domino! ${ph({ name: name(s.seat!) })} ha finito le tessere.`;
   else
@@ -348,44 +381,47 @@ export function SummaryDialog({
         ? t`Chiusura: nessuno può giocare e i pallini sono pari.`
         : t`Chiusura: nessuno può giocare, vince chi ha meno pallini.`;
   return (
-    <div className="dm-overlay" role="dialog" aria-modal aria-label={t`Fine mano ${ph({ round: s.round })}`}>
-      <div className="card dm-summary stack">
-        <h2>{done ? t`Fine partita` : t`Fine mano ${ph({ round: s.round })}`}</h2>
-        <p className="dm-headline">{headline}</p>
-        <ul className="dm-left-hands">
-          {s.hands.map((h, seat) => (
-            <li key={seat} style={{ ['--side' as string]: sideColor(dominoSide(view, seat)) }}>
-              <span className="dm-seat-name">{name(seat)}</span>
-              <span className="dm-mini">
-                {h.map((tile) => (
-                  <TileSvg key={tileKey(tile)} tile={tile} />
-                ))}
-                {h.length === 0 && <span className="muted">—</span>}
-              </span>
-              <span className="muted">{t`${ph({ n: handPips(h) })} pallini`}</span>
-            </li>
+    <Window
+      label={t`Fine mano ${ph({ round: s.round })}`}
+      className="card dm-summary stack"
+      keepOnTapOutside
+      onClose={onClose}
+    >
+      <h2>{done ? t`Fine partita` : t`Fine mano ${ph({ round: s.round })}`}</h2>
+      <p className="dm-headline">{headline}</p>
+      <ul className="dm-left-hands">
+        {s.hands.map((h, seat) => (
+          <li key={seat} style={{ ['--side' as string]: sideColor(dominoSide(view, seat)) }}>
+            <SeatLabel id={view.players[seat]} name={name(seat)} color={sideColor(dominoSide(view, seat))} />
+            <span className="dm-mini">
+              {h.map((tile) => (
+                <TileSvg key={tileKey(tile)} tile={tile} />
+              ))}
+              {h.length === 0 && <span className="muted">—</span>}
+            </span>
+            <span className="muted">{t`${ph({ n: handPips(h) })} pallini`}</span>
+          </li>
+        ))}
+      </ul>
+      <table>
+        <tbody>
+          {Array.from({ length: dominoSideCount(view) }, (_, side) => side).map((side) => (
+            <tr key={side} className={s.side === side ? 'dm-won' : ''}>
+              <th scope="row" style={{ color: sideColor(side) }}>
+                {sideName(view, name, side)}
+              </th>
+              <td>{s.side === side ? <span className="dm-pt">+{s.points}</span> : '—'}</td>
+              <td>
+                <b>{s.scores[side]}</b>
+              </td>
+            </tr>
           ))}
-        </ul>
-        <table>
-          <tbody>
-            {sides.map((side) => (
-              <tr key={side} className={s.side === side ? 'dm-won' : ''}>
-                <th scope="row" style={{ color: sideColor(side) }}>
-                  {sideName(view, name, side)}
-                </th>
-                <td>{s.side === side ? <span className="dm-pt">+{s.points}</span> : '—'}</td>
-                <td>
-                  <b>{s.scores[side]}</b>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        <p className="hint">{t`Chi vince la mano prende i pallini rimasti agli avversari.`}</p>
-        <button className="btn primary" onClick={onClose} autoFocus>
-          {done ? t`Chiudi` : t`Continua`}
-        </button>
-      </div>
-    </div>
+        </tbody>
+      </table>
+      <p className="hint">{t`Chi vince la mano prende i pallini rimasti agli avversari.`}</p>
+      <Button className="btn primary" onClick={onClose}>
+        {done ? t`Chiudi` : t`Continua`}
+      </Button>
+    </Window>
   );
 }

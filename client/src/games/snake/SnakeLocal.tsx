@@ -4,7 +4,10 @@ import {
   isSnakeDir,
   SNAKE_COLS,
   SNAKE_SPEEDS,
+  SNAKE_TURN_GRACE,
   snakeCanTurn,
+  snakeElapse,
+  snakeRetakeStep,
   snakeRows,
   snakeSetup,
   snakeStep,
@@ -16,15 +19,24 @@ import {
 } from '@veroplay/shared';
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Palette, Trophy } from 'lucide-react';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type TouchEvent } from 'react';
+import { Choice } from '../../components/ui/Choice';
 import { playSound } from '../../audio';
-import { MuteButton } from '../../components/AudioSettings';
 import { EndScreen } from '../../components/EndScreen';
+import { dialogOpen } from '../../components/dialogOpen';
 import { listNames, tr } from '../../i18n';
 import { reportSolo } from '../../net/solo';
-import { addSnakeGame, newlyDone, parseSnakeStats, unlockedSkins, type SnakeStats } from './missions';
+import {
+  addSnakeGame,
+  newlyDone,
+  parseSnakeStats,
+  unlockedSkins,
+  type SnakeGameResult,
+  type SnakeStats,
+} from './missions';
 import { FRUIT_ICONS, SnakeBoard } from './SnakeBoard';
 import { SnakeCollection } from './SnakeCollection';
 import { DEFAULT_SNAKE_SKIN, findSnakeSkin, SNAKE_SKINS, type SnakeSkinId } from './skins';
+import { Button } from '../../components/ui/Button';
 import './snake.css';
 
 type Controls = 'swipe' | 'buttons';
@@ -61,10 +73,7 @@ const KEYS: Record<string, SnakeDir> = {
 };
 
 /** Swipe length (px) that counts as a direction. */
-const SWIPE_PX = 24;
-
-/** A modal (e.g. the rules) is open over the game. */
-const dialogOpen = () => document.querySelector('dialog[open]') !== null;
+const SWIPE_PX = 16;
 
 const readNumber = (key: string) => Number(localStorage.getItem(key)) || 0;
 const readControls = (): Controls => (localStorage.getItem(CONTROLS_KEY) === 'buttons' ? 'buttons' : 'swipe');
@@ -97,7 +106,7 @@ export function SnakeLocal() {
   };
 
   /** Saves a finished game; returns the skins it unlocked. */
-  const finish = (game: { speed: SnakeSpeed; eaten: number; seconds: number }) => {
+  const finish = (game: SnakeGameResult) => {
     const before = readStats();
     const after = addSnakeGame(before, game);
     localStorage.setItem(STATS_KEY, JSON.stringify(after));
@@ -116,18 +125,12 @@ export function SnakeLocal() {
         <div className="card stack center snake-setup">
           <h2>{t`Partita in solitaria`}</h2>
           <p className="hint">{t`Velocità`}</p>
-          <div className="segmented" role="group" aria-label={t`Velocità`}>
-            {SNAKE_SPEEDS.map((s) => (
-              <button
-                key={s}
-                className={s === speed ? 'active' : ''}
-                aria-pressed={s === speed}
-                onClick={() => setSpeed(s)}
-              >
-                {tr(SPEED_NAMES[s])}
-              </button>
-            ))}
-          </div>
+          <Choice
+            label={t`Velocità`}
+            options={SNAKE_SPEEDS.map((s) => ({ value: s, label: tr(SPEED_NAMES[s]) }))}
+            value={speed}
+            onChange={setSpeed}
+          />
           <p className="hint">{tr(SPEED_HINTS[speed])}</p>
           {stats.best[speed] > 0 && (
             <p className="hint with-icon">
@@ -137,9 +140,9 @@ export function SnakeLocal() {
           <p className="hint">{t`Comandi`}</p>
           <ControlsSwitch value={controls} onChange={changeControls} />
           <SnakeCollection stats={stats} skin={skin} onSkin={changeSkin} />
-          <button className="btn primary" onClick={() => setPlaying(true)}>
+          <Button className="btn primary" onClick={() => setPlaying(true)}>
             {t`Inizia`}
-          </button>
+          </Button>
         </div>
       </div>
     );
@@ -160,13 +163,14 @@ export function SnakeLocal() {
 function ControlsSwitch({ value, onChange }: { value: Controls; onChange: (c: Controls) => void }) {
   const names: Record<Controls, string> = { swipe: t`Swipe`, buttons: t`Tasti` };
   return (
-    <div className="segmented snake-controls" role="group" aria-label={t`Comandi`}>
-      {(['swipe', 'buttons'] as const).map((c) => (
-        <button key={c} className={c === value ? 'active' : ''} aria-pressed={c === value} onClick={() => onChange(c)}>
-          {names[c]}
-        </button>
-      ))}
-    </div>
+    <Choice
+      inGame
+      className="segmented snake-controls"
+      label={t`Comandi`}
+      options={(['swipe', 'buttons'] as const).map((c) => ({ value: c, label: names[c] }))}
+      value={value}
+      onChange={onChange}
+    />
   );
 }
 
@@ -178,7 +182,7 @@ interface GameProps {
   skin: SnakeSkinId;
   onControls: (c: Controls) => void;
   /** Saves a finished game for the missions; returns the skins it unlocked. */
-  onFinish: (game: { speed: SnakeSpeed; eaten: number; seconds: number }) => SnakeSkinId[];
+  onFinish: (game: SnakeGameResult) => SnakeSkinId[];
   onChange: () => void;
 }
 
@@ -187,6 +191,8 @@ function SnakeGame({ speed, record: initialRecord, controls, skin, onControls, o
   const current = useRef(state);
   /** Turns asked but not made yet, so quick double turns aren't lost. */
   const queue = useRef<SnakeDir[]>([]);
+  /** The state before the last step of the clock, and when that step was made. */
+  const lastStep = useRef<{ before: SnakeState; at: number } | null>(null);
   /** Active play time, in milliseconds: the steps made, without pauses. */
   const played = useRef(0);
   const [started, setStarted] = useState(false);
@@ -244,6 +250,25 @@ function SnakeGame({ speed, record: initialRecord, controls, skin, onControls, o
       setStarted(true);
       return;
     }
+    const step = lastStep.current;
+    if (step && queue.current.length === 0) {
+      const elapsed = performance.now() - step.at;
+      if (elapsed < stepMsRef.current * SNAKE_TURN_GRACE) {
+        // Early in a step the head still looks like it's in the cell it
+        // left: the snake turns from there, as the player sees it.
+        const again = snakeRetakeStep(step.before, s, dir);
+        if (again) {
+          lastStep.current = null;
+          landRef.current(step.before, again);
+          return;
+        }
+      } else if (dir !== s.dir && snakeCanTurn(s.dir, dir)) {
+        // Late in a step it looks almost in the next cell: the turning
+        // step starts now, instead of at the next beat of the clock.
+        stepNowRef.current(dir, Math.min(elapsed, stepMsRef.current));
+        return;
+      }
+    }
     const last = queue.current.at(-1) ?? s.dir;
     if (dir === last || !snakeCanTurn(last, dir) || queue.current.length >= 3) return;
     queue.current.push(dir);
@@ -263,35 +288,73 @@ function SnakeGame({ speed, record: initialRecord, controls, skin, onControls, o
 
   // The game clock: one step every few milliseconds, faster as it eats in "Classica".
   const stepMs = snakeStepMs(speed, state.eaten);
+  const stepMsRef = useRef(stepMs);
+  stepMsRef.current = stepMs;
+
+  /** Shows a new state after a step, with its sounds and, if over, the end of the game. */
+  const land = (before: SnakeState, next: SnakeState) => {
+    show(next);
+    if (next.over) {
+      const seconds = Math.round(played.current / 1000);
+      reportSolo({ gameId: 'snake', level: speed, won: false, score: next.eaten, seconds });
+      setNewSkins(
+        finishRef.current({ speed, eaten: next.eaten, seconds, potions: next.potions, crossings: next.crossings }),
+      );
+      if (next.eaten > recordRef.current) {
+        recordRef.current = next.eaten;
+        setRecord(next.eaten);
+        setNewRecord(true);
+      }
+      // Then the end screen plays its jingle (a fanfare for a new record).
+      playSound('crash');
+    } else if (next.eaten > before.eaten) {
+      playSound('eat');
+    } else if (next.potions > before.potions) {
+      playSound('gulp');
+    }
+  };
+  const landRef = useRef(land);
+  landRef.current = land;
+
+  const clock = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  /** Makes a step now, towards `dir`, after `ms` of play; the next one comes a whole step later. */
+  const stepNow = (dir: SnakeDir | undefined, ms: number) => {
+    clearTimeout(clock.current);
+    if (current.current.over) return;
+    const before = snakeElapse(current.current, ms);
+    lastStep.current = { before, at: performance.now() };
+    played.current += ms;
+    const next = snakeStep(before, dir);
+    land(before, next);
+    if (!next.over) clock.current = setTimeout(() => tickRef.current(), snakeStepMs(speed, next.eaten));
+  };
+  const stepNowRef = useRef(stepNow);
+  stepNowRef.current = stepNow;
+
+  const tick = () => {
+    // Stands still while the rules are open or the tab is hidden.
+    if (document.hidden || dialogOpen()) {
+      // A turn right after the pause waits for the clock: the pause isn't play time.
+      lastStep.current = null;
+      clock.current = setTimeout(() => tickRef.current(), stepMsRef.current);
+      return;
+    }
+    stepNowRef.current(queue.current.shift(), stepMsRef.current);
+  };
+  const tickRef = useRef(tick);
+  tickRef.current = tick;
+
   useEffect(() => {
     if (!started || state.over) return;
-    const timer = setInterval(() => {
-      // Stands still while the rules are open or the tab is hidden.
-      if (document.hidden || dialogOpen()) return;
-      const before = current.current;
-      const next = snakeStep(before, queue.current.shift());
-      played.current += stepMs;
-      show(next);
-      if (next.over) {
-        const seconds = Math.round(played.current / 1000);
-        reportSolo({ gameId: 'snake', level: speed, won: false, score: next.eaten, seconds });
-        setNewSkins(finishRef.current({ speed, eaten: next.eaten, seconds }));
-        if (next.eaten > recordRef.current) {
-          recordRef.current = next.eaten;
-          setRecord(next.eaten);
-          setNewRecord(true);
-        }
-        // Then the end screen plays its jingle (a fanfare for a new record).
-        playSound('crash');
-      } else if (next.eaten > before.eaten) {
-        playSound('eat');
-      }
-    }, stepMs);
-    return () => clearInterval(timer);
-  }, [started, state.over, stepMs]);
+    // The clock goes on by itself: it only starts and stops here.
+    clock.current = setTimeout(() => tickRef.current(), stepMsRef.current);
+    return () => clearTimeout(clock.current);
+  }, [started, state.over]);
 
   function restart() {
     queue.current = [];
+    lastStep.current = null;
     played.current = 0;
     setNewRecord(false);
     setNewSkins([]);
@@ -328,7 +391,6 @@ function SnakeGame({ speed, record: initialRecord, controls, skin, onControls, o
         <span className="with-icon">
           <Trophy size={18} className="snake-trophy" aria-hidden /> {t`Record`}: <b>{best}</b>
         </span>
-        <MuteButton className="snake-mute" />
       </div>
 
       <div
@@ -339,29 +401,27 @@ function SnakeGame({ speed, record: initialRecord, controls, skin, onControls, o
         onTouchEnd={() => (touch.current = null)}
       >
         <SnakeBoard state={state} glideMs={started && !state.over ? stepMs : 0} skin={skin} />
-        {state.over && (
-          <div className="snake-end">
-            <EndScreen
-              inline
-              outcome={newRecord ? 'win' : 'loss'}
-              title={newRecord ? t`Nuovo record!` : t`Partita finita`}
-              detail={plural(state.eaten, { one: 'Hai mangiato # frutto', other: 'Hai mangiato # frutti' })}
-              onRematch={restart}
-            >
-              {newSkins.length > 0 && (
-                <p className="snake-unlocked">
-                  <Palette size={16} aria-hidden />{' '}
-                  {plural(newSkins.length, { one: 'Nuova skin sbloccata', other: 'Nuove skin sbloccate' })}:{' '}
-                  <b>{listNames(newSkins.map((id) => tr(findSnakeSkin(id).name)))}</b>
-                </p>
-              )}
-              <button className="btn" onClick={onChange}>
-                {t`Cambia velocità`}
-              </button>
-            </EndScreen>
-          </div>
-        )}
       </div>
+
+      {state.over && (
+        <EndScreen
+          outcome={newRecord ? 'win' : 'loss'}
+          title={newRecord ? t`Nuovo record!` : t`Partita finita`}
+          detail={plural(state.eaten, { one: 'Hai mangiato # frutto', other: 'Hai mangiato # frutti' })}
+          onRematch={restart}
+        >
+          {newSkins.length > 0 && (
+            <p className="snake-unlocked">
+              <Palette size={16} aria-hidden />{' '}
+              {plural(newSkins.length, { one: 'Nuova skin sbloccata', other: 'Nuove skin sbloccate' })}:{' '}
+              <b>{listNames(newSkins.map((id) => tr(findSnakeSkin(id).name)))}</b>
+            </p>
+          )}
+          <Button className="btn" onClick={onChange}>
+            {t`Cambia velocità`}
+          </Button>
+        </EndScreen>
+      )}
 
       <div ref={foot} className="snake-foot">
         {controls === 'buttons' && (
@@ -391,7 +451,7 @@ const PAD_ICONS = { up: ChevronUp, down: ChevronDown, left: ChevronLeft, right: 
 function PadButton({ dir, label, onTurn }: { dir: SnakeDir; label: string; onTurn: (d: SnakeDir) => void }) {
   const Icon = PAD_ICONS[dir];
   return (
-    <button
+    <Button
       className={`snake-key snake-key-${dir}`}
       aria-label={label}
       // On press, not on release: a turn must be quick.
@@ -403,6 +463,6 @@ function PadButton({ dir, label, onTurn }: { dir: SnakeDir; label: string; onTur
       onClick={(e) => e.detail === 0 && onTurn(dir)}
     >
       <Icon size={20} />
-    </button>
+    </Button>
   );
 }

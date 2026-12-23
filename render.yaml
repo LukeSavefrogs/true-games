@@ -13,10 +13,11 @@ services:
     # No deploy on every push to main: a published GitHub release deploys
     # its commit through the deploy hook (.github/workflows/deploy.yml).
     autoDeployTrigger: "off"
-    # A preview for every pull request, with a throwaway SQLite database
+    # A preview only for pull requests with the "render-preview" label (every
+    # build uses the monthly build minutes), with a throwaway SQLite database
     # (lives as long as the instance): never touches the production database.
     previews:
-      generation: automatic
+      generation: manual
     envVars:
       # production here, preview in previews (the server infers it anyway
       # from IS_PULL_REQUEST, which Render sets on PR previews).
@@ -54,4 +55,8 @@ services:
         sync: false
         previewValue: ""
       - key: PUSH_SUBJECT
+        sync: false
+      # Invite to the Discord server, read when the client is built
+      # (empty: no Discord button).
+      - key: VITE_DISCORD_URL
         sync: false

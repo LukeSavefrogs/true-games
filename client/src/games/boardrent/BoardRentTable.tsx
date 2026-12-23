@@ -1,0 +1,877 @@
+import { Form } from '@base-ui/react/form';
+import { NumberField } from '@base-ui/react/number-field';
+import { Radio } from '@base-ui/react/radio';
+import { RadioGroup } from '@base-ui/react/radio-group';
+import { ph, plural, t } from '@lingui/core/macro';
+import {
+  BOARD_RENT_CARDS,
+  BOARD_RENT_JAIL_FEE,
+  BOARD_RENT_JAIL_TRIES,
+  BOARD_RENT_MAX_COUNTERS,
+  BOARD_RENT_MIN_RAISE,
+  BOARD_RENT_COLORS,
+  BOARD_RENT_PAWNS,
+  boardRentActor,
+  boardRentDrawError,
+  boardRentLook,
+  boardRentNextBid,
+  boardRentProperty,
+  boardRentTimes,
+  boardRentWorth,
+  type BoardRentEvent,
+  type BoardRentLook,
+  type BoardRentMove,
+  type BoardRentTrade,
+  type BoardRentView,
+  type PlayerId,
+} from '@veroplay/shared';
+import {
+  ArrowLeftRight,
+  Building2,
+  CircleQuestionMark,
+  Dices,
+  Gavel,
+  Gift,
+  Hammer,
+  HandCoins,
+  Handshake,
+  Pause,
+  KeyRound,
+  PartyPopper,
+  ShoppingCart,
+  TrendingUp,
+} from 'lucide-react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { playSound, type SoundName } from '../../audio';
+import { Seats } from '../../components/Seats';
+import { DieFace, useTumble } from '../../components/dice';
+import { GameClock } from '../../components/GameClock';
+import { TimerChip, useCountdown } from '../../components/TimerChip';
+import { SLOW_IDLE, TurnBanner } from '../../components/TurnBanner';
+import { tr } from '../../i18n';
+import {
+  BoardRentBoard,
+  Buildings,
+  colorName,
+  LooksContext,
+  money,
+  Pawn,
+  pawnName,
+  squareName,
+} from './BoardRentBoard';
+import {
+  BuildDialog,
+  DealtDialog,
+  DeedDialog,
+  EstateDialog,
+  Goods,
+  RaiseDialog,
+  RedeemDialog,
+  TradeDialog,
+} from './BoardRentDialogs';
+import { BoardRentNotice } from './BoardRentNotice';
+import { deckName, eventText, levelText, rentsText, timesText } from './log';
+import { BOARD_RENT_BUILT_MS, BOARD_RENT_PAID_MS, BOARD_RENT_RENTS_MS } from './timing';
+import { useMoveAnimation } from './useMoveAnimation';
+import { Button } from '../../components/ui/Button';
+import './boardrent.css';
+
+interface Props {
+  view: BoardRentView;
+  name: (id: PlayerId) => string;
+  /** The player on this device, null for spectators. */
+  you: PlayerId | null;
+  onMove: (move: BoardRentMove) => void;
+  /** Changes at every update, to start the countdown again. */
+  tick: unknown;
+  /** Called with true while a roll is being shown. */
+  onBusy?: (busy: boolean) => void;
+  /** The game is over for who is looking, even if others are still in it. */
+  ended?: boolean;
+}
+
+type Open =
+  | { kind: 'deed'; at: number }
+  | { kind: 'estate'; player: number }
+  | { kind: 'build' }
+  | { kind: 'dealt' }
+  | { kind: 'raise' }
+  | { kind: 'redeem' }
+  | { kind: 'trade'; counter?: BoardRentTrade };
+
+/** Sounds of what happens on the table, besides dice and steps. */
+const EVENT_SOUNDS: Partial<Record<BoardRentEvent['kind'], SoundName>> = {
+  buy: 'right',
+  won: 'right',
+  salary: 'coin',
+  rent: 'coin',
+  tax: 'coin',
+  jailed: 'capture',
+  build: 'hammer',
+  sell: 'hammer',
+  raise: 'coin',
+  trade: 'match',
+  bankrupt: 'wrong',
+};
+
+/** Cards and the way out of prison sound only when money changes hands. */
+function eventSound(event: BoardRentEvent): SoundName | undefined {
+  if (event.kind === 'card') return event.gains.some((gain) => gain !== 0) ? 'coin' : undefined;
+  if (event.kind === 'freed') return event.how === 'fee' ? 'coin' : undefined;
+  return EVENT_SOUNDS[event.kind];
+}
+
+/** Plays the sound of the last new event. */
+function useEventSounds({ log, seq }: BoardRentView) {
+  const heard = useRef(seq);
+  useEffect(() => {
+    const fresh = log.filter((l) => l.id > heard.current);
+    heard.current = seq;
+    const sound = fresh.map((l) => eventSound(l.event)).findLast((s) => s !== undefined);
+    if (sound) playSound(sound);
+  }, [log, seq]);
+}
+
+/** What another player has just built, in a row: shown for a while, without stopping the game. */
+function useBuilt({ log, seq, me }: BoardRentView) {
+  const [seen, setSeen] = useState(seq);
+  const last = log.at(-1);
+  const isNew = last?.event.kind === 'build' && last.event.player !== me && last.id > seen;
+  const [shown, setShown] = useState<{ id: number; player: number; levels: Map<number, number> } | null>(null);
+  if (isNew) {
+    const { player } = last.event as { player: number };
+    const levels = new Map<number, number>();
+    for (const { event } of log.slice(
+      log.findLastIndex((l) => l.event.kind !== 'build' || l.event.player !== player) + 1,
+    ))
+      if (event.kind === 'build') levels.set(event.at, event.level);
+    setSeen(last.id);
+    setShown({ id: last.id, player, levels });
+  } else if (seq < seen) {
+    // A new game.
+    setSeen(seq);
+    setShown(null);
+  }
+  useEffect(() => {
+    if (!shown) return;
+    const id = setTimeout(() => setShown(null), BOARD_RENT_BUILT_MS);
+    return () => clearTimeout(id);
+  }, [shown]);
+  return shown;
+}
+
+type NewsEvent = Extract<BoardRentEvent, { kind: 'rents' | 'drawRefused' }>;
+
+/** News for everyone (the rents have grown, a draw was refused): shown for a while, without stopping the game. */
+function useNews({ log, seq }: BoardRentView) {
+  const [seen, setSeen] = useState(seq);
+  const [shown, setShown] = useState<NewsEvent | null>(null);
+  const fresh = log.findLast((l) => l.id > seen && (l.event.kind === 'rents' || l.event.kind === 'drawRefused'));
+  if (seq !== seen) {
+    setSeen(seq);
+    if (fresh) setShown(fresh.event as NewsEvent);
+    else if (seq < seen) setShown(null);
+  }
+  useEffect(() => {
+    if (!shown) return;
+    const id = setTimeout(() => setShown(null), BOARD_RENT_RENTS_MS);
+    return () => clearTimeout(id);
+  }, [shown]);
+  return shown;
+}
+
+type RentEvent = Extract<BoardRentEvent, { kind: 'rent' }>;
+
+/** The last rent you have paid or collected: shown for a while, without stopping the game. */
+function usePaid({ log, seq, me }: BoardRentView) {
+  const [seen, setSeen] = useState(seq);
+  const [shown, setShown] = useState<{ id: number; event: RentEvent } | null>(null);
+  if (seq !== seen) {
+    const fresh = log.findLast(
+      (l) => l.id > seen && l.event.kind === 'rent' && (l.event.player === me || l.event.to === me),
+    );
+    setSeen(seq);
+    if (fresh) setShown({ id: fresh.id, event: fresh.event as RentEvent });
+    else if (seq < seen) setShown(null);
+  }
+  useEffect(() => {
+    if (!shown) return;
+    const id = setTimeout(() => setShown(null), BOARD_RENT_PAID_MS);
+    return () => clearTimeout(id);
+  }, [shown]);
+  return shown?.event ?? null;
+}
+
+/** The card drawn with the last roll, if any. */
+function drawnCard(view: BoardRentView) {
+  for (const { event } of view.log.toReversed()) {
+    if (event.kind === 'roll' || event.kind === 'stuck') return null;
+    if (event.kind === 'card') return event;
+  }
+  return null;
+}
+
+/** Board, players, actions and log: shared by games online and against the CPU. */
+export function BoardRentTable({ view, name, you, onMove, tick, onBusy, ended = view.phase === 'over' }: Props) {
+  const { rolling, busy, settled, pos, notice, dismiss } = useMoveAnimation(view);
+  useEffect(() => onBusy?.(busy), [busy, onBusy]);
+  useEventSounds(settled);
+  const built = useBuilt(settled);
+  const news = useNews(settled);
+  const paid = usePaid(settled);
+  const tumble = useTumble(rolling, 2);
+  const seconds = useCountdown(view.timeLeft, tick);
+  const [open, setOpen] = useState<Open | null>(null);
+  // Who got which properties is shown once, after the pawns are chosen (in a rematch too).
+  const [dealtSeen, setDealtSeen] = useState(false);
+  const [lastSeq, setLastSeq] = useState(view.seq);
+  if (view.seq !== lastSeq) {
+    setLastSeq(view.seq);
+    if (view.seq < lastSeq) setDealtSeen(false);
+  }
+  if (!dealtSeen && view.phase !== 'pick' && view.rolls === 0 && view.log.some((l) => l.event.kind === 'dealt')) {
+    setDealtSeen(true);
+    setOpen({ kind: 'dealt' });
+  }
+
+  const nameOf = (i: number) => name(view.players[i]);
+  const { me } = settled;
+  const playing = me >= 0 && settled.alive[me];
+  const actor = boardRentActor(settled);
+  const over = settled.phase === 'over';
+  const dice = rolling ? tumble : view.dice;
+  const card = drawnCard(settled);
+  const focus = busy ? null : (settled.auction?.at ?? (settled.phase === 'buy' ? settled.pos[settled.turn] : null));
+  const canRoll =
+    playing && !busy && settled.phase === 'roll' && settled.turn === me && !settled.trade && !settled.draw;
+  const faces = [0, 1].map((i) => <DieFace key={i} value={dice?.[i] ?? 1} rolling={rolling} />);
+  const close = () => setOpen(null);
+  const dialogProps = { view: settled, name: nameOf, busy, onMove, onClose: close };
+
+  const looks = view.players.map((_, i) => boardRentLook(view, i));
+  return (
+    <LooksContext value={looks}>
+      <div className="br-table">
+        <div className="br-players">
+          <Seats
+            seats={view.players.map((id, i) => ({
+              id,
+              color: `var(--br-p${looks[i].color})`,
+              active: i === settled.turn && !over,
+              out: !settled.alive[i],
+              icon: <Pawn player={i} look={looks[i]} />,
+              value: settled.alive[i] ? money(settled.cash[i]) : t`Fuori`,
+              tag:
+                settled.jail[i] > 0 ? (
+                  <span className="br-jailed" role="img" aria-label={t`In prigione`} title={t`In prigione`} />
+                ) : undefined,
+            }))}
+            name={name}
+            you={you}
+            keepGrid
+            onSelect={(player) => setOpen({ kind: 'estate', player })}
+          />
+        </div>
+
+        <div className="br-board-wrap">
+          <BoardRentBoard
+            view={settled}
+            pos={pos}
+            name={nameOf}
+            focus={focus}
+            built={built ? [...built.levels.keys()] : []}
+            onOpen={(at) => setOpen({ kind: 'deed', at })}
+          >
+            <div className="br-decks" aria-hidden>
+              {(['chance', 'chest'] as const).map((deck) => (
+                <span key={deck} className={`br-deck ${deck}`}>
+                  {deck === 'chance' ? <CircleQuestionMark /> : <Gift />}
+                  {deckName(deck)}
+                </span>
+              ))}
+            </div>
+            <div className="br-center">
+              {!busy && card && (
+                <span className={`br-drawn ${card.deck}`}>
+                  <b>{deckName(card.deck)}</b>
+                  {tr(BOARD_RENT_CARDS[card.deck][card.card].text)}
+                </span>
+              )}
+            </div>
+            {canRoll ? (
+              <Button className="br-dice" aria-label={t`Lancia i dadi`} onClick={() => onMove({ type: 'roll' })}>
+                {faces}
+              </Button>
+            ) : (
+              <span className="br-dice">{faces}</span>
+            )}
+            {!busy && !over && seconds !== null && <TimerChip seconds={seconds} label={t`Tempo rimasto`} />}
+          </BoardRentBoard>
+          <div className="br-toasts">
+            {paid && (
+              <div className={`br-built br-paid ${paid.to === me ? 'in' : ''}`} role="status">
+                <b>
+                  <HandCoins size={20} aria-hidden />
+                  {paid.player === me
+                    ? t`Hai pagato ${ph({ amount: money(paid.amount) })} a ${ph({ name: nameOf(paid.to) })}`
+                    : t`${ph({ name: nameOf(paid.player) })} ti ha pagato ${ph({ amount: money(paid.amount) })}`}
+                </b>
+                <span>
+                  <Pawn player={paid.player} /> → <Pawn player={paid.to} />{' '}
+                  {t`Affitto di ${ph({ square: squareName(paid.at) })}`}
+                </span>
+              </div>
+            )}
+            {built && (
+              <div className="br-built" role="status">
+                <b>
+                  <Pawn player={built.player} /> {t`${ph({ name: nameOf(built.player) })} ha costruito`}
+                </b>
+                {[...built.levels].map(([at, level]) => (
+                  <span key={at}>
+                    {squareName(at)} <Buildings level={level} /> <small>{levelText(level)}</small>
+                  </span>
+                ))}
+              </div>
+            )}
+            {news && !built && (
+              <div className="br-built" role="status">
+                <b>
+                  {news.kind === 'rents' ? (
+                    <>
+                      <TrendingUp size={20} aria-hidden /> {rentsText(news.laps, news.times)}
+                    </>
+                  ) : (
+                    <>
+                      <Handshake size={20} aria-hidden /> {t`Patta rifiutata: si continua`}
+                    </>
+                  )}
+                </b>
+              </div>
+            )}
+          </div>
+          {notice && (
+            <BoardRentNotice
+              key={notice.id}
+              notice={notice}
+              me={view.me}
+              name={nameOf}
+              over={view.phase === 'over'}
+              onDone={dismiss}
+            />
+          )}
+        </div>
+
+        <div className="card br-panel">
+          {(view.playedMs !== null || view.progressive) && (
+            <div className="br-hud">
+              {view.progressive && (
+                <span className="br-times" title={t`Moltiplicatore degli affitti`}>
+                  <TrendingUp size={14} aria-hidden /> {t`Affitti ${ph({ times: timesText(boardRentTimes(settled)) })}`}
+                </span>
+              )}
+              {view.playedMs !== null && <GameClock ms={view.playedMs} running={!ended} tick={tick} />}
+            </div>
+          )}
+          {busy ? (
+            <p className="status">
+              {rolling
+                ? t`I dadi rotolano…`
+                : view.move?.player === me
+                  ? t`Ti muovi…`
+                  : t`${ph({ name: nameOf(view.move?.player ?? view.turn) })} si muove…`}
+            </p>
+          ) : (
+            <Panel view={settled} nameOf={nameOf} onMove={onMove} onOpen={setOpen} />
+          )}
+          {playing && !over && (
+            <div className="br-tools">
+              <Button className="btn small" onClick={() => setOpen({ kind: 'estate', player: me })}>
+                <Building2 size={16} /> {t`Proprietà`}
+              </Button>
+              <Button className="btn small" onClick={() => setOpen({ kind: 'trade' })}>
+                <ArrowLeftRight size={16} /> {t`Scambi`}
+              </Button>
+              <Button className="btn small" onClick={() => setOpen({ kind: 'build' })}>
+                <Hammer size={16} /> {t`Costruisci`}
+              </Button>
+              {settled.phase !== 'pick' && (
+                <Button
+                  className="btn small"
+                  disabled={busy || boardRentDrawError(settled, me) !== null}
+                  title={tr(boardRentDrawError(settled, me) ?? '')}
+                  onClick={() => onMove({ type: 'offerDraw' })}
+                >
+                  <Handshake size={16} /> {t`Proponi patta`}
+                </Button>
+              )}
+            </div>
+          )}
+        </div>
+
+        {settled.log.length > 0 && (
+          <details className="card br-log">
+            <summary>{t`Cosa è successo (${ph({ n: settled.log.length })})`}</summary>
+            <ol aria-live="polite">
+              {settled.log.toReversed().map(({ id, event }) => (
+                <li key={id}>{eventText(event, nameOf)}</li>
+              ))}
+            </ol>
+          </details>
+        )}
+
+        {open?.kind === 'deed' && <DeedDialog key="deed" {...dialogProps} at={open.at} />}
+        {open?.kind === 'estate' && (
+          <EstateDialog
+            key="estate"
+            {...dialogProps}
+            player={open.player}
+            onOpen={(at) => setOpen({ kind: 'deed', at })}
+            onRaise={() => setOpen({ kind: 'raise' })}
+            onRedeem={() => setOpen({ kind: 'redeem' })}
+          />
+        )}
+        {open?.kind === 'redeem' && playing && !over && <RedeemDialog key="redeem" {...dialogProps} />}
+        {open?.kind === 'raise' && playing && !over && <RaiseDialog key="raise" {...dialogProps} />}
+        {open?.kind === 'build' && <BuildDialog key="build" {...dialogProps} />}
+        {open?.kind === 'dealt' && <DealtDialog key="dealt" {...dialogProps} />}
+        {open?.kind === 'trade' && playing && !over && (
+          <TradeDialog key="trade" {...dialogProps} counter={open.counter} />
+        )}
+
+        <TurnBanner
+          current={actor === null ? null : view.players[actor]}
+          // A spectator is nobody's turn: no message for them.
+          you={you ?? 'watching'}
+          idle={SLOW_IDLE}
+          paused={busy}
+          name={name}
+          color={(id) => `var(--br-p${boardRentLook(view, view.players.indexOf(id)).color})`}
+          icon={(id) => <Pawn player={view.players.indexOf(id)} className="big" />}
+        />
+      </div>
+    </LooksContext>
+  );
+}
+
+interface PanelProps {
+  view: BoardRentView;
+  nameOf: (player: number) => string;
+  onMove: (move: BoardRentMove) => void;
+  onOpen: (open: Open) => void;
+}
+
+/** What is going on, and the moves you can make now. */
+function Panel({ view, nameOf, onMove, onOpen }: PanelProps) {
+  const { me, phase, turn } = view;
+  if (phase === 'over') {
+    return (
+      <p className="status done with-icon">
+        {view.winner === null
+          ? t`Patta!`
+          : view.winner === me
+            ? t`Hai vinto!`
+            : t`Vince ${ph({ name: nameOf(view.winner) })}!`}{' '}
+        {view.winner === null ? <Handshake size={20} /> : <PartyPopper size={20} />}
+      </p>
+    );
+  }
+  if (phase === 'pick') return <Picker key={String(view.ready?.[me])} view={view} nameOf={nameOf} onMove={onMove} />;
+  if (view.draw) return <DrawOffer view={view} nameOf={nameOf} onMove={onMove} />;
+  if (view.trade) return <TradeOffer view={view} nameOf={nameOf} onMove={onMove} onOpen={onOpen} />;
+  if (phase === 'auction') return <Auction view={view} nameOf={nameOf} onMove={onMove} />;
+
+  const actor = boardRentActor(view)!;
+  if (phase === 'debt') {
+    const { player, to, amount } = view.debts[0];
+    const who = to === null ? t`alla banca` : t`a ${ph({ name: nameOf(to) })}`;
+    if (player !== me)
+      return (
+        <p className="status">{t`${ph({ name: nameOf(player) })} deve trovare ${ph({ amount: money(amount) })}…`}</p>
+      );
+    return (
+      <>
+        <p className="status">{t`Devi pagare ${ph({ amount: money(amount) })} ${who}`}</p>
+        <p className="hint">
+          {t`Ti mancano ${ph({ missing: money(amount - view.cash[me]) })}: vendi case o ipoteca. Puoi ricavare in tutto ${ph({ worth: money(boardRentWorth(view, me) - view.cash[me]) })}.`}
+        </p>
+        <Button className="btn primary br-wide" onClick={() => onOpen({ kind: 'raise' })}>
+          <HandCoins size={18} /> {t`Scegli cosa vendere o ipotecare`}
+        </Button>
+      </>
+    );
+  }
+  if (phase === 'buy') return <ForSale view={view} nameOf={nameOf} onMove={onMove} onOpen={onOpen} />;
+  if (actor !== me) return <p className="status">{t`Tocca a ${ph({ name: nameOf(turn) })}…`}</p>;
+
+  if (phase === 'end') {
+    return (
+      <>
+        <p className="status">{t`Costruisci, scambia o passa il turno`}</p>
+        <Button className="btn primary br-wide" onClick={() => onMove({ type: 'end' })}>
+          {t`Fine turno`}
+        </Button>
+      </>
+    );
+  }
+  const roll = (
+    <Button className="btn primary br-wide" onClick={() => onMove({ type: 'roll' })}>
+      <Dices size={18} /> {t`Lancia i dadi`}
+    </Button>
+  );
+  if (!view.jail[me]) {
+    return (
+      <>
+        <p className="status">{view.again ? t`Doppio: tira ancora!` : t`Tocca a te`}</p>
+        {roll}
+      </>
+    );
+  }
+  return (
+    <>
+      <p className="status">{t`Sei in prigione`}</p>
+      <p className="hint">
+        {t`Esci con un doppio (tentativo ${ph({ n: view.jail[me] })} di ${ph({ tries: BOARD_RENT_JAIL_TRIES })}) o subito pagando.`}
+      </p>
+      {roll}
+      <div className="br-buttons">
+        <Button
+          className="btn"
+          disabled={view.cash[me] < BOARD_RENT_JAIL_FEE}
+          onClick={() => onMove({ type: 'payJail' })}
+        >
+          {t`Paga ${ph({ amount: money(BOARD_RENT_JAIL_FEE) })}`}
+        </Button>
+        {view.freeCards[me].length > 0 && (
+          <Button className="btn" onClick={() => onMove({ type: 'useCard' })}>
+            <KeyRound size={16} /> {t`Usa la carta`}
+          </Button>
+        )}
+      </div>
+    </>
+  );
+}
+
+/** The property for sale or at auction: name, price and rent. */
+function MiniDeed({ at, children }: { at: number; children?: ReactNode }) {
+  const sq = boardRentProperty(at);
+  return (
+    <div className="br-mini">
+      <span className={`br-mini-strip ${sq.kind === 'street' ? `g-${sq.group}` : `k-${sq.kind}`}`} aria-hidden />
+      <div>
+        <b>{squareName(at)}</b>
+        <small>{t`Prezzo: ${ph({ price: money(sq.price) })}`}</small>
+        {sq.kind === 'street' && <small>{t`Rendita: ${ph({ rent: money(sq.rent[0]) })}`}</small>}
+        {children}
+      </div>
+    </div>
+  );
+}
+
+function ForSale({ view, nameOf, onMove, onOpen }: PanelProps) {
+  const { turn, me } = view;
+  const at = view.pos[turn];
+  const { price } = boardRentProperty(at);
+  if (turn !== me) {
+    return (
+      <>
+        <MiniDeed at={at} />
+        <p className="status">{t`${ph({ name: nameOf(turn) })} decide se comprare…`}</p>
+      </>
+    );
+  }
+  const short = view.cash[me] < price;
+  return (
+    <>
+      <div className="br-sale">
+        <MiniDeed at={at}>
+          <Button className="rules-link" onClick={() => onOpen({ kind: 'deed', at })}>
+            {t`Vedi il contratto`}
+          </Button>
+        </MiniDeed>
+        <div className="br-sale-buttons">
+          <Button className="btn primary" disabled={short} onClick={() => onMove({ type: 'buy' })}>
+            <ShoppingCart size={18} /> {t`Compra (${ph({ price: money(price) })})`}
+          </Button>
+          <Button className="btn" onClick={() => onMove({ type: 'auction' })}>
+            <Gavel size={18} /> {t`Asta`}
+          </Button>
+        </div>
+      </div>
+      {short && boardRentWorth(view, me) > view.cash[me] && (
+        <>
+          <p className="hint">{t`Ti mancano ${ph({ missing: money(price - view.cash[me]) })} per comprarla.`}</p>
+          <Button className="btn br-wide" onClick={() => onOpen({ kind: 'raise' })}>
+            <HandCoins size={18} /> {t`Vendi o ipoteca altre proprietà`}
+          </Button>
+        </>
+      )}
+    </>
+  );
+}
+
+/** Raises offered by the buttons of an auction. */
+const RAISES = [BOARD_RENT_MIN_RAISE, 50, 100];
+
+function Auction({ view, nameOf, onMove }: Omit<PanelProps, 'onOpen'>) {
+  const a = view.auction!;
+  const { me } = view;
+  const bidding = me >= 0 && a.active[me] && a.bidder !== me;
+  const others = a.active.flatMap((on, i) => (on && i !== a.bidder ? [nameOf(i)] : []));
+  const holder = a.holder ?? null;
+  const least = boardRentNextBid(a);
+  const [raise, setRaise] = useState<number | null>(null);
+  // A new bid closes the raise being written.
+  const [bid, setBid] = useState(a.bid);
+  if (bid !== a.bid) {
+    setBid(a.bid);
+    setRaise(null);
+  }
+  /** Writes a raise: the time stops for the others, if nobody else has stopped it. */
+  const startRaise = () => {
+    setRaise(Math.min(least, view.cash[me]));
+    if (holder === null && !a.held?.[me]) onMove({ type: 'hold' });
+  };
+  const stopRaise = () => {
+    setRaise(null);
+    if (holder === me) onMove({ type: 'release' });
+  };
+  return (
+    <>
+      <MiniDeed at={a.at} />
+      <p className="status with-icon">
+        <Gavel size={18} />
+        {a.bidder === null
+          ? t`Asta: nessuna offerta`
+          : a.bidder === me
+            ? t`La tua offerta: ${ph({ amount: money(a.bid) })}`
+            : t`${ph({ name: nameOf(a.bidder) })} offre ${ph({ amount: money(a.bid) })}`}
+      </p>
+      {holder !== null && holder !== me && (
+        <p className="hint with-icon">
+          <Pause size={16} /> {t`${ph({ name: nameOf(holder) })} sta rilanciando…`}
+        </p>
+      )}
+      {bidding && raise !== null ? (
+        <Form
+          className="br-raise-bid"
+          onSubmit={(e) => {
+            e.preventDefault();
+            onMove({ type: 'bid', amount: raise });
+          }}
+        >
+          <NumberField.Root
+            className="contents"
+            min={least}
+            max={view.cash[me]}
+            // Out of range the button is off, and says how much was written.
+            allowOutOfRange
+            step={BOARD_RENT_MIN_RAISE}
+            format={{ useGrouping: false, maximumFractionDigits: 0 }}
+            value={raise}
+            onValueChange={(n) => setRaise(Math.floor(n ?? 0))}
+          >
+            <NumberField.Decrement
+              className="br-step"
+              disabled={raise - BOARD_RENT_MIN_RAISE < least}
+              aria-label={t`Meno`}
+            >
+              −
+            </NumberField.Decrement>
+            <NumberField.Input aria-label={t`La tua offerta`} />
+            <NumberField.Increment
+              className="br-step"
+              disabled={raise + BOARD_RENT_MIN_RAISE > view.cash[me]}
+              aria-label={t`Più`}
+            >
+              +
+            </NumberField.Increment>
+          </NumberField.Root>
+          <Button type="submit" className="btn primary" disabled={raise < least || raise > view.cash[me]}>
+            {t`Offri ${ph({ amount: money(raise) })}`}
+          </Button>
+          <Button className="btn" onClick={stopRaise}>
+            {t`Annulla`}
+          </Button>
+        </Form>
+      ) : bidding ? (
+        <>
+          <div className="br-buttons">
+            {RAISES.map((step) => {
+              const amount = a.bid + step;
+              return (
+                <Button
+                  key={step}
+                  className="btn"
+                  disabled={
+                    amount < boardRentNextBid(a) || amount > view.cash[me] || (holder !== null && holder !== me)
+                  }
+                  onClick={() => onMove({ type: 'bid', amount })}
+                >
+                  {t`Offri ${ph({ amount: money(amount) })}`}
+                </Button>
+              );
+            })}
+          </div>
+          <div className="br-buttons">
+            <Button
+              className="btn"
+              disabled={least > view.cash[me] || (holder !== null && holder !== me)}
+              onClick={startRaise}
+            >
+              {t`Rilancia…`}
+            </Button>
+            <Button className="btn" onClick={() => onMove({ type: 'pass' })}>
+              {t`Passa`}
+            </Button>
+          </div>
+        </>
+      ) : (
+        <p className="hint">{t`Ancora in gara: ${ph({ names: others.join(', ') })}`}</p>
+      )}
+    </>
+  );
+}
+
+function TradeOffer({ view, nameOf, onMove, onOpen }: PanelProps) {
+  const { id, from, to, give, get, counters } = view.trade!;
+  const { me } = view;
+  return (
+    <>
+      <p className="status">
+        {to === me
+          ? counters
+            ? t`${ph({ name: nameOf(from) })} rilancia`
+            : t`${ph({ name: nameOf(from) })} ti propone uno scambio`
+          : from === me
+            ? t`Aspetti la risposta di ${ph({ name: nameOf(to) })}…`
+            : t`${ph({ from: nameOf(from) })} propone uno scambio a ${ph({ to: nameOf(to) })}`}
+      </p>
+      <div className="br-trade-sides">
+        {to === me ? (
+          <>
+            <Goods view={view} goods={give} title={t`Ricevi`} />
+            <Goods view={view} goods={get} title={t`Dai`} />
+          </>
+        ) : (
+          <>
+            <Goods view={view} goods={give} title={from === me ? t`Dai` : t`Dà ${ph({ name: nameOf(from) })}`} />
+            <Goods view={view} goods={get} title={from === me ? t`Ricevi` : t`Dà ${ph({ name: nameOf(to) })}`} />
+          </>
+        )}
+      </div>
+      {to === me && (
+        <div className="br-buttons">
+          <Button className="btn primary" onClick={() => onMove({ type: 'answer', id, accept: true })}>
+            {t`Accetta`}
+          </Button>
+          <Button className="btn" onClick={() => onMove({ type: 'answer', id, accept: false })}>
+            {t`Rifiuta`}
+          </Button>
+          {counters < BOARD_RENT_MAX_COUNTERS && (
+            <Button className="btn" onClick={() => onOpen({ kind: 'trade', counter: view.trade! })}>
+              {t({ message: 'Rilancia', context: 'trade' })}
+            </Button>
+          )}
+        </div>
+      )}
+      {from === me && (
+        <Button className="btn br-wide" onClick={() => onMove({ type: 'cancelTrade' })}>
+          {t`Ritira la proposta`}
+        </Button>
+      )}
+    </>
+  );
+}
+
+/** Choosing pawn and colour, before the first roll. */
+function Picker({ view, nameOf, onMove }: Omit<PanelProps, 'onOpen'>) {
+  const { me } = view;
+  const look = boardRentLook(view, me);
+  const setLook = (next: BoardRentLook) => onMove({ type: 'look', ...next });
+  const waiting = view.players.flatMap((_, i) => (view.ready?.[i] ? [] : [nameOf(i)]));
+  if (me < 0 || view.ready?.[me])
+    return <p className="status">{t`Aspetti la scelta di ${ph({ names: waiting.join(', ') })}…`}</p>;
+  /** Who has taken it among the others, even one still choosing. */
+  const owner = (key: keyof BoardRentLook, value: number) =>
+    view.players.findIndex((_, i) => i !== me && boardRentLook(view, i)[key] === value);
+  /** One row of choices: the free ones stand out, the taken ones show who has them. */
+  const choices = (key: keyof BoardRentLook, count: number, label: string, name: (n: number) => string) => {
+    const free = Array.from({ length: count }, (_, n) => n).filter((n) => owner(key, n) < 0).length;
+    return (
+      <fieldset className="br-pick">
+        <legend>
+          {label} · {plural(free, { one: '# disponibile', other: '# disponibili' })}
+        </legend>
+        <RadioGroup
+          className="br-pick-row"
+          aria-label={label}
+          value={look[key]}
+          onValueChange={(n) => setLook({ ...look, [key]: n })}
+        >
+          {Array.from({ length: count }, (_, n) => {
+            const by = owner(key, n);
+            const title = by < 0 ? name(n) : t`${ph({ choice: name(n) })}: presa da ${ph({ name: nameOf(by) })}`;
+            return (
+              <Radio.Root
+                key={n}
+                value={n}
+                disabled={by >= 0}
+                title={title}
+                aria-label={title}
+                className={by < 0 ? 'br-choice' : 'br-choice taken'}
+              >
+                {key === 'pawn' ? (
+                  <Pawn player={me} look={{ pawn: n, color: look.color }} />
+                ) : (
+                  <span className={`br-color p${n}`} />
+                )}
+                {by >= 0 && <Pawn player={by} look={boardRentLook(view, by)} className="br-taken-by" />}
+              </Radio.Root>
+            );
+          })}
+        </RadioGroup>
+      </fieldset>
+    );
+  };
+  return (
+    <>
+      <p className="status with-icon">
+        <Pawn player={me} look={look} className="big" /> {t`Scegli pedina e colore`}
+      </p>
+      {choices('pawn', BOARD_RENT_PAWNS, t`Pedina`, pawnName)}
+      {choices('color', BOARD_RENT_COLORS, t`Colore`, colorName)}
+      <Button className="btn primary br-wide" onClick={() => onMove({ type: 'ready' })}>
+        {t`Conferma`}
+      </Button>
+    </>
+  );
+}
+
+/** A draw offered to everyone. */
+function DrawOffer({ view, nameOf, onMove }: Omit<PanelProps, 'onOpen'>) {
+  const { from, accepted } = view.draw!;
+  const { me } = view;
+  const asked = me >= 0 && me !== from && view.alive[me] && accepted[me] === null;
+  const waiting = accepted.flatMap((a, i) => (a === null && i !== from && view.alive[i] ? [nameOf(i)] : []));
+  return (
+    <>
+      <p className="status with-icon">
+        <Handshake size={18} />
+        {from === me ? t`Hai proposto la patta` : t`${ph({ name: nameOf(from) })} propone la patta`}
+      </p>
+      {asked ? (
+        <div className="br-buttons">
+          <Button className="btn primary" onClick={() => onMove({ type: 'answerDraw', accept: true })}>
+            {t`Accetta`}
+          </Button>
+          <Button className="btn" onClick={() => onMove({ type: 'answerDraw', accept: false })}>
+            {t`Rifiuta`}
+          </Button>
+        </div>
+      ) : (
+        <p className="hint">{t`Aspetti la risposta di ${ph({ names: waiting.join(', ') })}…`}</p>
+      )}
+    </>
+  );
+}

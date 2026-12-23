@@ -60,6 +60,33 @@ describe('checkSoloResult', () => {
     expect(checkSoloResult({ ...fifteen, score: 5000, seconds: 100 })).toBeNull();
   });
 
+  it('accepts an Acchiappa la talpa game, but not impossible points or a timed game too long', () => {
+    const mole = { ...result, gameId: 'mole', level: 'medium', won: false, score: 180, seconds: 60 };
+    expect(checkSoloResult(mole)).toEqual(mole);
+    expect(checkSoloResult({ ...mole, level: 'lives', seconds: 300 })).not.toBeNull();
+    expect(checkSoloResult({ ...mole, level: null })).toBeNull();
+    expect(checkSoloResult({ ...mole, won: true })).toBeNull();
+    expect(checkSoloResult({ ...mole, seconds: 300 })).toBeNull();
+    expect(checkSoloResult({ ...mole, score: 5000 })).toBeNull();
+  });
+
+  it('accepts a Blocks game, but not points faster than the pieces can fall', () => {
+    const blocks = { ...result, gameId: 'blocks', level: 'easy', won: false, score: 12000, seconds: 600 };
+    expect(checkSoloResult(blocks)).toEqual(blocks);
+    expect(checkSoloResult({ ...blocks, level: null })).toBeNull();
+    expect(checkSoloResult({ ...blocks, won: true })).toBeNull();
+    expect(checkSoloResult({ ...blocks, score: 1_000_000, seconds: 10 })).toBeNull();
+  });
+
+  it('accepts a Block Puzzle game on a known board, but not impossible points', () => {
+    const puzzle = { ...result, gameId: 'blockpuzzle', level: '9', won: false, score: 2500, seconds: 600 };
+    expect(checkSoloResult(puzzle)).toEqual(puzzle);
+    expect(checkSoloResult({ ...puzzle, level: '7' })).toBeNull();
+    expect(checkSoloResult({ ...puzzle, level: null })).toBeNull();
+    expect(checkSoloResult({ ...puzzle, won: true })).toBeNull();
+    expect(checkSoloResult({ ...puzzle, score: 900_000, seconds: 10 })).toBeNull();
+  });
+
   it('rejects impossible results', () => {
     // Snake can't be won, and can't eat a fruit faster than its quickest step.
     expect(checkSoloResult({ ...result, won: true })).toBeNull();

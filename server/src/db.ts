@@ -1,14 +1,16 @@
 import { mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
+import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 import { createClient } from '@libsql/client';
-import { and, asc, count, desc, eq, inArray, notInArray, or, sql, type SQL } from 'drizzle-orm';
+import { and, asc, count, desc, eq, inArray, isNull, notInArray, or, sql, type SQL } from 'drizzle-orm';
 import { drizzle as drizzleLibsql, type LibSQLDatabase } from 'drizzle-orm/libsql';
 import { migrate as migrateLibsql } from 'drizzle-orm/libsql/migrator';
 import { drizzle as drizzlePg } from 'drizzle-orm/node-postgres';
 import { migrate as migratePg } from 'drizzle-orm/node-postgres/migrator';
 import pg from 'pg';
 import {
+  ADDED_AT,
   dayOf,
   evaluateMissions,
   fitSoloBudget,
@@ -24,6 +26,7 @@ import {
   type GameOptions,
   type GameId,
   type Lang,
+  type LocalGame,
   type LeaderboardRow,
   type MyRecord,
   type MissionStatus,
@@ -32,15 +35,17 @@ import {
   type PlayerStats,
   type SoloResult,
   type Progress,
+  type PublicProfile,
   type PushKind,
   type RecordRow,
+  type SoloGameId,
   type SoloResultGameId,
   type StatLine,
   type UserCard,
   type UserHit,
 } from '@veroplay/shared';
 import { isPreview } from './env';
-import { newReleases } from './releases';
+import { newGames, newReleases } from './releases';
 import * as pgSchema from './schema/pg';
 import * as sqliteSchema from './schema/sqlite';
 
@@ -105,6 +110,7 @@ const {
   players,
   results,
   soloResults,
+  localGames,
   users,
   sessions,
   favorites,
@@ -112,6 +118,7 @@ const {
   missionRewards,
   roomSnapshots,
   gameReleases,
+  gameAnnouncements,
   passwordResets,
   emailVerifications,
   pushSubscriptions,
@@ -151,6 +158,81 @@ async function trackReleases() {
   // Read back what was stored: another server starting now may have won the insert.
   const stored = fresh.length > 0 ? await db.select().from(gameReleases) : saved;
   liveAt = { ...ONLINE_ADDED_AT, ...Object.fromEntries(stored.map((r) => [r.gameId, r.liveAt])) };
+}
+
+/**
+ * A game claimed longer ago than this and still not sent belongs to a server
+ * that stopped while sending: another server sends it again. The sender
+ * renews its claim between batches (`renewClaim`).
+ */
+export const ANNOUNCE_STALE_MS = 10 * 60 * 1000;
+
+/**
+ * Claims the games to announce, oldest first: the new ones (recorded now) and
+ * those whose sending stopped halfway. A game claimed by another server is
+ * skipped, so two servers never send it together; `retryIn` says when to look
+ * again if a claim may still turn stale.
+ */
+export async function claimNewGames(
+  now = Date.now(),
+): Promise<{ games: (GameId | SoloGameId)[]; retryIn: number | null }> {
+  const saved = await db.select().from(gameAnnouncements);
+  const claimedAt = new Date(now).toISOString();
+  const mine = new Set<string>();
+  const fresh = newGames(
+    saved.map((r) => r.gameId),
+    ADDED_AT,
+  );
+  if (fresh.length > 0) {
+    const inserted = await db
+      .insert(gameAnnouncements)
+      .values(fresh.map((gameId) => ({ gameId, claimedAt })))
+      .onConflictDoNothing()
+      .returning({ gameId: gameAnnouncements.gameId });
+    for (const r of inserted) mine.add(r.gameId);
+  }
+  let retryIn: number | null = null;
+  for (const r of saved) {
+    if (r.sentAt !== null || !(r.gameId in ADDED_AT)) continue;
+    const age = now - Date.parse(r.claimedAt);
+    if (age < ANNOUNCE_STALE_MS) {
+      retryIn = Math.min(retryIn ?? ANNOUNCE_STALE_MS, ANNOUNCE_STALE_MS - age);
+      continue;
+    }
+    // Taken only if nobody else took it since it was read.
+    const taken = await db
+      .update(gameAnnouncements)
+      .set({ claimedAt })
+      .where(
+        and(
+          eq(gameAnnouncements.gameId, r.gameId),
+          eq(gameAnnouncements.claimedAt, r.claimedAt),
+          isNull(gameAnnouncements.sentAt),
+        ),
+      )
+      .returning({ gameId: gameAnnouncements.gameId });
+    if (taken.length > 0) mine.add(r.gameId);
+  }
+  const games = newGames([], ADDED_AT).filter((g) => mine.has(g)) as (GameId | SoloGameId)[];
+  return { games, retryIn };
+}
+
+/** Keeps the claim on games still being sent, so no other server takes them over. */
+export async function renewClaim(games: readonly string[]) {
+  if (games.length === 0) return;
+  await db
+    .update(gameAnnouncements)
+    .set({ claimedAt: new Date().toISOString() })
+    .where(and(inArray(gameAnnouncements.gameId, [...games]), isNull(gameAnnouncements.sentAt)));
+}
+
+/** Marks the games as announced, once their notification went out. */
+export async function markAnnounced(games: readonly string[]) {
+  if (games.length === 0) return;
+  await db
+    .update(gameAnnouncements)
+    .set({ sentAt: new Date().toISOString() })
+    .where(inArray(gameAnnouncements.gameId, [...games]));
 }
 
 // Portable sums: in PostgreSQL SUM returns bigint, which arrives as a string.
@@ -437,6 +519,24 @@ export async function playerStats(id: PlayerId): Promise<PlayerStats> {
   return { playerId: id, total: { ...totals, rank, bonus }, perGame, recent, progress: await playerProgress(id) };
 }
 
+/** What anyone can see of an account, by username (any case); null if there is none. */
+export async function publicProfile(username: string): Promise<PublicProfile | null> {
+  const [user] = await db
+    .select({
+      id: users.id,
+      name: users.username,
+      avatar: users.avatar,
+      title: users.title,
+      frame: users.frame,
+      createdAt: users.createdAt,
+    })
+    .from(users)
+    .where(eq(users.usernameKey, username.trim().toLowerCase()));
+  if (!user) return null;
+  const { total, perGame } = await playerStats(user.id);
+  return { ...user, total, perGame };
+}
+
 /** Level from all the player's points, missions' bonus included. */
 export async function playerLevel(id: PlayerId): Promise<number> {
   return levelFor((await totalPoints([id])).get(id) ?? 0);
@@ -498,6 +598,16 @@ export async function recordSolo(id: PlayerId, name: string, games: readonly Sol
     added = rows.length;
   }
   return { saved: accepted.map((g) => g.id), refused: rejected.map((g) => g.id), added, playedAt };
+}
+
+/** Saves games finished on the device against the CPU or on the same screen (once per id). */
+export async function recordLocal(id: PlayerId, games: readonly LocalGame[]) {
+  if (games.length === 0) return;
+  const playedAt = now();
+  await db
+    .insert(localGames)
+    .values(games.map((g) => ({ ...g, playerId: id, playedAt })))
+    .onConflictDoNothing();
 }
 
 /**
@@ -698,21 +808,60 @@ export async function removeFriend(me: string, other: string): Promise<boolean> 
 
 // --- Catalog ---
 
-/** Starred games and number of online games played per game, for the home catalog. */
+/** How long everyone's play counts are reused: they scan every result, and only order the catalog. */
+const PLAYS_TTL_MS = 5 * 60_000;
+/** How long the catalog waits for the first count: favorites, and the app's loading screen, come first. */
+const PLAYS_WAIT_MS = 1000;
+let allPlays: Record<string, number> | null = null;
+let countedAt = 0;
+let counting: Promise<void> | null = null;
+
+/** Times each game was played by `id`, or by anyone: online (one per player), alone, or on the device (one per game). */
+async function countPlays(id?: PlayerId): Promise<Record<string, number>> {
+  const tables = await Promise.all(
+    [results, soloResults, localGames].map((table) =>
+      db
+        .select({ gameId: table.gameId, n: count() })
+        .from(table)
+        .where(id === undefined ? undefined : eq(table.playerId, id))
+        .groupBy(table.gameId),
+    ),
+  );
+  const counts: Record<string, number> = {};
+  for (const r of tables.flat()) counts[r.gameId] = (counts[r.gameId] ?? 0) + Number(r.n);
+  return counts;
+}
+
+/**
+ * Everyone's `countPlays`. Once they're older than PLAYS_TTL_MS they are
+ * counted again in the background: meanwhile, or if it fails, the last ones do.
+ * Null if there are none yet.
+ */
+async function globalPlays(): Promise<Record<string, number> | null> {
+  if (!allPlays || Date.now() - countedAt >= PLAYS_TTL_MS) {
+    counting ??= countPlays()
+      .then((counts) => {
+        allPlays = counts;
+        countedAt = Date.now();
+      })
+      .catch((e) => console.error("Counting everyone's games failed", e))
+      .finally(() => void (counting = null));
+    if (!allPlays) await Promise.race([counting, sleep(PLAYS_WAIT_MS, undefined, { ref: false })]);
+  }
+  return allPlays;
+}
+
+/** The player's starred games and play counts, and everyone's, for the home catalog. */
 export async function catalogPrefs(id: PlayerId): Promise<CatalogPrefs> {
   const starred = await db
     .select({ gameId: favorites.gameId })
     .from(favorites)
     .where(eq(favorites.playerId, id))
     .orderBy(asc(favorites.createdAt));
-  const played = await db
-    .select({ gameId: results.gameId, n: count() })
-    .from(results)
-    .where(eq(results.playerId, id))
-    .groupBy(results.gameId);
   return {
     favorites: starred.map((r) => r.gameId),
-    plays: Object.fromEntries(played.map((r) => [r.gameId, Number(r.n)])),
+    plays: await countPlays(id),
+    allPlays: await globalPlays(),
   };
 }
 
@@ -1096,6 +1245,15 @@ export async function notifiable(ids: readonly string[], kind: PushKind): Promis
     .innerJoin(users, eq(users.id, pushSubscriptions.userId))
     .where(inArray(pushSubscriptions.userId, [...ids]));
   return new Set(rows.filter((r) => !parseOff(r.pushOff).includes(kind)).map((r) => r.userId));
+}
+
+/** Every account that gets this kind of notification on at least one device. */
+export async function pushAudience(kind: PushKind): Promise<string[]> {
+  const rows = await db
+    .selectDistinct({ userId: pushSubscriptions.userId, pushOff: users.pushOff })
+    .from(pushSubscriptions)
+    .innerJoin(users, eq(users.id, pushSubscriptions.userId));
+  return rows.filter((r) => !parseOff(r.pushOff).includes(kind)).map((r) => r.userId);
 }
 
 /** True if this device (endpoint) gets this account's notifications. */

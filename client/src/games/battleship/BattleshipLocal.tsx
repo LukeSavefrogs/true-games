@@ -14,13 +14,16 @@ import {
   type PlayerId,
 } from '@veroplay/shared';
 import { useEffect, useMemo } from 'react';
+import { Choice } from '../../components/ui/Choice';
 import type { LocalMode } from '..';
+import { BATTLESHIP, varyCpuPause } from '../cpuTiming';
 import { SaveScope, useSaved } from '../saveLocal';
 import { LocalEnd } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { tr } from '../../i18n';
 import { BattleshipTable } from './BattleshipTable';
 import { SetupButton } from '../../marathon/SetupButton';
+import { Button } from '../../components/ui/Button';
 
 const LEVELS: BattleshipLevel[] = ['facile', 'media', 'difficile'];
 const LEVEL_NAMES: Record<BattleshipLevel, MessageDescriptor> = {
@@ -40,17 +43,16 @@ export function BattleshipLocal(_: { mode: LocalMode }) {
       <div className="game-area">
         <div className="card stack center bs-setup">
           <h2>{t`Allenamento contro il computer`}</h2>
-          <div className="segmented" role="group" aria-label={t`Difficoltà`}>
-            {LEVELS.map((l) => (
-              <button key={l} className={l === level ? 'active' : ''} onClick={() => setLevel(l)}>
-                {tr(LEVEL_NAMES[l])}
-              </button>
-            ))}
-          </div>
+          <Choice
+            label={t`Difficoltà`}
+            options={LEVELS.map((l) => ({ value: l, label: tr(LEVEL_NAMES[l]) }))}
+            value={level}
+            onChange={setLevel}
+          />
           <GameOptionsForm defs={BATTLESHIP_OPTIONS} values={options} onChange={setOptions} />
-          <button className="btn primary" onClick={() => setPlaying(true)}>
+          <Button className="btn primary" onClick={() => setPlaying(true)}>
             {t`Inizia`}
-          </button>
+          </Button>
         </div>
       </div>
     );
@@ -106,7 +108,7 @@ function BattleshipGame({
       const me = state.players.indexOf('cpu');
       const cell = battleshipCpuShot(battleshipView(state, 'cpu').seas[1 - me], state.land, level);
       advance(battleship.applyMove(state, { fire: cell }, 'cpu'));
-    }, 800);
+    }, varyCpuPause(BATTLESHIP.cpuShotMs));
     return () => clearTimeout(timer);
   }, [state, current, level]);
 

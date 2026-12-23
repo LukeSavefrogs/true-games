@@ -1,0 +1,326 @@
+/* The players of a game (Seats): cells on the table, chips in the closed bar, rows in its list. */
+.seats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4em;
+  width: 100%;
+}
+.seat {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  min-width: 0;
+  box-sizing: border-box;
+  border: 2px solid transparent;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  text-align: start;
+}
+.seat.active {
+  border-color: var(--seat);
+}
+.seat.won {
+  border-color: var(--gold);
+}
+.seat.out {
+  opacity: 0.55;
+}
+.seat.out .seat-name {
+  text-decoration: line-through;
+}
+.seat.offline .seat-mark {
+  opacity: 0.4;
+}
+.seat-mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+/* An initial takes the color of the player; a chosen picture keeps its own, with a ring. */
+.seat-mark .avatar {
+  background: var(--seat);
+  color: var(--on-accent);
+  box-shadow: 0 0 0 2px var(--seat);
+}
+/* Dark initials on light colors (e.g. the white pieces). */
+@supports (color: oklch(from red l c h)) {
+  .seat-mark .avatar {
+    color: oklch(from var(--seat) clamp(0.25, (0.72 - l) * 1000, 1) 0 0);
+  }
+}
+/* The mark of the player in the game: X, a disc, a pawn… */
+.seat-badge {
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  display: grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--card);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.seat-badge > * {
+  width: 11px !important;
+  height: 11px !important;
+  margin: 0;
+}
+.seats-info {
+  margin: 0.2rem 0.5rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.seat-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-width: 0;
+  max-width: 100%;
+}
+.seat-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.seat-name small {
+  color: var(--muted);
+}
+.seat-value {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15em;
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.seat-value .with-icon {
+  gap: 0.1em;
+}
+.seat.alert .seat-value {
+  padding: 0 0.4em;
+  border-radius: 0.5em;
+  background: var(--bad);
+  color: var(--on-accent);
+}
+.seat-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2em;
+  flex: none;
+  color: var(--gold);
+  font-size: 0.75em;
+  font-weight: 800;
+}
+.seat-progress {
+  position: absolute;
+  right: 0.8em;
+  bottom: 0;
+  left: 0.8em;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--bg-2);
+  overflow: hidden;
+}
+.seat-progress > span {
+  display: block;
+  height: 100%;
+  background: var(--seat);
+  transition: width 0.5s ease;
+}
+.seat .timer-chip {
+  padding: 0;
+  background: none;
+  font-size: inherit;
+}
+.seat .timer-chip.urgent {
+  color: var(--bad);
+  background: none;
+}
+.seat .timer-chip .lucide {
+  width: 0.9em;
+  height: 0.9em;
+}
+
+.seat:is(.cell, .chip) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: center;
+  gap: 0 0.5em;
+  height: 2.9em;
+  padding: 0 0.25em 0 0.4em;
+  border-radius: 0.9em;
+  font-size: 0.85em;
+  line-height: 1.2;
+}
+/* The name over the figure, beside the face; a lone name sits in the middle. */
+.seat:is(.cell, .chip) > * {
+  grid-column: 2;
+  margin: 0;
+}
+.seat:is(.cell, .chip) > .seat-mark {
+  grid-area: 1 / 1 / span 2;
+}
+.seat:is(.cell, .chip) > .seat-value {
+  justify-self: start;
+}
+.seat:is(.cell, .chip) > .seat-name:last-child {
+  grid-row: span 2;
+  align-self: center;
+}
+/* What is beside the name and the figure, at the end of their line. */
+.seat.cell > :is(.seat-tag, .lucide) {
+  grid-area: 1 / 2;
+  justify-self: end;
+}
+/* On a phone the cells line up, so a name is always found in the same place. */
+@media (max-width: 559px) {
+  .seats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .seats:is([data-count="2"], [data-count="4"]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* In the row at the top. */
+.seat.chip {
+  flex: 1 1 0;
+  height: 2.6rem;
+  font-size: 0.8rem;
+}
+.seat.chip :is(.seat-name small, .seat-tag),
+.seat.chip > .lucide {
+  display: none;
+}
+/* Three or four on a phone: the figure goes below the avatar, and the names are in the list. */
+@media (max-width: 559px) {
+  .bar-chips:has(.seat:nth-child(3)) .seat.chip {
+    /* A long figure takes some width from the others. */
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    padding: 0 2px;
+    font-size: 0.72rem;
+    line-height: 1;
+  }
+  .bar-chips:has(.seat:nth-child(3)) .seat-mark {
+    zoom: 0.75;
+  }
+  .bar-chips:has(.seat:nth-child(3)) .seat.chip > .seat-value {
+    margin: 0;
+  }
+  .bar-chips:has(.seat:nth-child(3)) .seat-progress {
+    display: none;
+  }
+  .bar-chips:has(.seat:nth-child(3)) .seat-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+}
+/* The thin column has no room beside the avatars: the figure goes below. */
+@media (min-width: 560px) and (orientation: landscape) and (max-width: 1099px) {
+  .seat.chip {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 2.6rem;
+    height: auto;
+    padding: 5px 0 1px;
+    border-width: 0;
+    font-size: 0.72rem;
+  }
+  .seat.chip > .seat-name {
+    display: none;
+  }
+  .seat.chip .timer-chip .lucide {
+    display: none;
+  }
+  /* No room for a frame around it all: the turn is a ring around the face. */
+  .seat.chip.active .avatar {
+    box-shadow:
+      0 0 0 2px var(--card),
+      0 0 0 5px var(--seat);
+  }
+}
+/* A phone on its side is low: the figure goes over the foot of the avatar. */
+@media (min-width: 560px) and (max-width: 1099px) and (max-height: 500px) and (orientation: landscape) {
+  .seat.chip {
+    height: 1.9rem;
+    padding: 0;
+    background: none;
+  }
+  .seat.chip .seat-mark {
+    margin-top: -0.35rem;
+  }
+  .seat.chip .seat-value {
+    position: absolute;
+    bottom: -0.1rem;
+    padding: 0 0.25rem;
+    border-radius: 0.4rem;
+    background: var(--card);
+    box-shadow: 0 0 0 1px var(--line);
+    font-size: 0.62rem;
+    line-height: 1.25;
+  }
+  .seat.chip .seat-progress {
+    display: none;
+  }
+  /* Five or six of them, down to the last pixel. */
+  .bar-chips:has(.seat:nth-child(5)) {
+    gap: 0;
+  }
+  .bar-chips:has(.seat:nth-child(5)) .seat.chip {
+    height: 1.65rem;
+  }
+  .bar-chips:has(.seat:nth-child(5)) ~ .bar-chevron {
+    display: none;
+  }
+}
+
+.seat.row {
+  flex-wrap: wrap;
+  width: 100%;
+  min-height: 2.5rem;
+  padding: 0.3rem 0.5rem;
+  border-radius: 12px;
+}
+.seat.row .seat-name {
+  max-width: 100%;
+}
+.seat.row .reaction-bubble {
+  inset: 50% 0 auto auto;
+  translate: 0 -50%;
+  max-width: calc(100% - 2.2rem);
+}
+.seat.row .reaction-bubble::after {
+  display: none;
+}
+button.seat {
+  cursor: pointer;
+}
+button.seat:hover {
+  background: var(--bg-2);
+}
+button.seat:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Spectator screens: above the table, like the players. */
+.watch .seats-info {
+  align-self: center;
+  text-align: center;
+}

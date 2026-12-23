@@ -21,7 +21,13 @@ function DominoOnlineGame({ view, room, me, sendMove }: OnlineGameProps & { view
 
   return (
     <div className="game-area">
-      <DominoTable view={view} name={name} canPlay={!!me && current === me && !summary.open} onMove={sendMove} />
+      <DominoTable
+        view={view}
+        name={name}
+        canPlay={!!me && current === me && !summary.open}
+        onMove={sendMove}
+        you={me}
+      />
       {!summary.open && (
         <TurnBanner
           current={current}

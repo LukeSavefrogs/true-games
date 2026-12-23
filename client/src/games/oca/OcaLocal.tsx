@@ -2,6 +2,7 @@ import { t } from '@lingui/core/macro';
 import { oca, ocaCpuMove, type OcaMove, type OcaState, type PlayerId } from '@veroplay/shared';
 import { useEffect, useState } from 'react';
 import type { LocalMode } from '..';
+import { CPU_ROLL_MS, varyCpuPause } from '../cpuTiming';
 import { SaveScope, useSaved } from '../saveLocal';
 import { LocalEnd } from '../../components/EndScreen';
 import { tr } from '../../i18n';
@@ -9,9 +10,7 @@ import { useMarathon } from '../../marathon/context';
 import { SetupButton } from '../../marathon/SetupButton';
 import { COLOR_NAMES } from '../ludo/geometry';
 import { OcaTable } from './OcaTable';
-
-/** Pause of the computer before rolling, once the last move has been shown. */
-const CPU_DELAY = 700;
+import { Button } from '../../components/ui/Button';
 
 export function OcaLocal({ mode }: { mode: LocalMode }) {
   const vsCpu = mode === 'cpu';
@@ -26,9 +25,9 @@ export function OcaLocal({ mode }: { mode: LocalMode }) {
           <h2>{t`Quanti giocatori?`}</h2>
           <div className="row">
             {[2, 3, 4].map((n) => (
-              <button key={n} className="btn" style={{ minWidth: 64 }} onClick={() => setCount(n)}>
+              <Button key={n} className="btn" style={{ minWidth: 64 }} onClick={() => setCount(n)}>
                 {n}
-              </button>
+              </Button>
             ))}
           </div>
           <p className="hint">{t`Lancia i due dadi e arriva per primo alla casella 63, con il numero esatto.`}</p>
@@ -71,7 +70,7 @@ function OcaLocalGame({ ids, vsCpu, onChange }: { ids: PlayerId[]; vsCpu: boolea
 
   useEffect(() => {
     if (!vsCpu || busy || !current || !isCpu(current)) return;
-    const timer = setTimeout(() => play(ocaCpuMove(), current), CPU_DELAY);
+    const timer = setTimeout(() => play(ocaCpuMove(), current), varyCpuPause(CPU_ROLL_MS));
     return () => clearTimeout(timer);
   }, [state, current, vsCpu, busy]);
 

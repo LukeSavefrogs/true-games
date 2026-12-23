@@ -1,0 +1,399 @@
+/* Acchiappa la talpa: a soft green meadow with nine earthy holes. */
+:root {
+  --mole-grass: light-dark(#cfe8c0, #2c4536);
+  --mole-grass-2: light-dark(#b7dba8, #233a2c);
+  --mole-grass-edge: light-dark(#a9cf98, #3d5c48);
+  --mole-dirt: light-dark(#b98a63, #6e4f3a);
+  --mole-dirt-dark: light-dark(#9c6f4c, #57402f);
+}
+
+.mole-setup {
+  width: min(94vw, 460px);
+}
+.mole-setup h2 {
+  margin: 0.2rem 0;
+}
+.mole-setup .segmented {
+  width: 100%;
+  justify-content: center;
+  margin-bottom: 0.2rem;
+}
+.mole-setup .segmented button {
+  white-space: nowrap;
+}
+.mole-setup .segmented button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+/* Room for the longest hint, so the card doesn't jump between levels. */
+.mole-level-hint {
+  min-height: 3.9em;
+  margin: 0.2rem 0 0;
+}
+.mole-trophy {
+  color: var(--gold);
+}
+.mole-legend-title {
+  margin-bottom: 0;
+}
+.mole-legend {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.4rem;
+  width: 100%;
+  margin: 0.2rem 0 0.6rem;
+  padding: 0;
+  list-style: none;
+}
+.mole-legend li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.mole-legend svg {
+  width: 64px;
+  height: 64px;
+}
+.mole-legend b {
+  color: var(--text);
+  font-size: 0.82rem;
+}
+.mole-start {
+  width: 100%;
+}
+
+.mole-area {
+  width: min(100%, max(460px, var(--board-max) - 6rem));
+  margin-inline: auto;
+  gap: 0.7rem;
+}
+
+/* Points, time or lives, combo and sound. */
+.mole-bar {
+  display: flex;
+  gap: 0.45rem;
+  width: 100%;
+  align-items: stretch;
+}
+.mole-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.7rem;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  font-size: clamp(0.82rem, 3.6vw, 0.98rem);
+  white-space: nowrap;
+}
+.mole-chip b {
+  font-variant-numeric: tabular-nums;
+  font-size: 1.08em;
+}
+.mole-hearts {
+  gap: 2px;
+}
+.mole-hearts .on {
+  color: var(--bad);
+  fill: currentColor;
+}
+.mole-hearts .off {
+  color: var(--line);
+  transition: color 0.3s;
+}
+.mole-combo {
+  margin-left: auto;
+  color: var(--muted);
+  opacity: 0.55;
+  transition:
+    opacity 0.2s,
+    color 0.2s;
+}
+.mole-combo.on {
+  opacity: 1;
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+}
+
+.mole-timebar {
+  width: 100%;
+  height: 8px;
+  margin-top: -0.2rem;
+  border-radius: 99px;
+  background: var(--bg-2);
+  overflow: hidden;
+}
+.mole-timebar i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--mint), var(--lavender));
+  transform-origin: left;
+}
+
+.mole-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.mole-meadow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2%;
+  width: 100%;
+  padding: 4%;
+  border-radius: 20px;
+  border: 2px solid var(--mole-grass-edge);
+  background:
+    radial-gradient(60% 40% at 20% 10%, rgb(255 255 255 / 0.35), transparent 70%),
+    linear-gradient(180deg, var(--mole-grass), var(--mole-grass-2));
+  box-shadow: 0 8px 22px rgb(45 40 67 / 0.16);
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.mole-hole {
+  position: relative;
+  aspect-ratio: 1;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.mole-meadow.idle .mole-hole {
+  cursor: default;
+}
+.mole-hole:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -2px;
+  border-radius: 16px;
+}
+.mole-hole svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.mole-mound {
+  fill: var(--mole-dirt);
+}
+.mole-mound-dark {
+  fill: var(--mole-dirt-dark);
+}
+
+/* Down in the hole by default; out when up. */
+.mole-body {
+  transform: translateY(100px);
+  transition: transform 0.12s ease-in;
+}
+.mole-body.up {
+  transform: none;
+  transition: transform 0.12s ease-out;
+}
+.mole-paws {
+  opacity: 0;
+  transition: opacity 0.08s;
+}
+.mole-paws.up {
+  opacity: 1;
+}
+
+.mole-float {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50% 0;
+  font-weight: 800;
+  font-size: clamp(1rem, 4.5vw, 1.3rem);
+  white-space: nowrap;
+  color: var(--ok);
+  text-shadow: 0 1px 0 var(--card);
+  pointer-events: none;
+  animation: mole-float 0.8s ease-out forwards;
+}
+.mole-float.bad {
+  color: var(--bad);
+}
+@keyframes mole-float {
+  from {
+    opacity: 1;
+    transform: translateY(10%);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-90%);
+  }
+}
+
+.mole-foot {
+  width: 100%;
+  margin: 0;
+  padding: 0.7rem 1rem;
+  text-align: center;
+}
+.mole-foot .hint {
+  margin: 0;
+}
+.mole-foot .mole-record {
+  margin-top: 0.3rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mole-body,
+  .mole-body.up {
+    transition: none;
+  }
+  .mole-float {
+    animation-name: mole-fade-out;
+  }
+}
+@keyframes mole-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+.rules-mole {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Online: each player's color (as in the other duels: aqua and rose). */
+:root {
+  --mole-s0: var(--x);
+  --mole-s1: var(--o);
+}
+.mole-ring {
+  fill: none;
+  stroke-width: 5;
+  stroke: var(--mole-s0);
+}
+.mole-ring.s1 {
+  stroke: var(--mole-s1);
+}
+.mole-float.s0 {
+  color: var(--mole-s0);
+}
+.mole-float.s1 {
+  color: var(--mole-s1);
+}
+.mole-float.bad.s0,
+.mole-float.bad.s1 {
+  color: var(--bad);
+}
+
+.mole-duel-player {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  min-width: 0;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--mole-s0);
+  border-radius: 12px;
+  background: var(--card);
+}
+.mole-duel-player.s1 {
+  border-left-color: var(--mole-s1);
+}
+.mole-duel-name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-weight: 700;
+}
+.mole-duel-score {
+  font-variant-numeric: tabular-nums;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+.mole-duel-score small {
+  margin-left: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* "3, 2, 1" before the first mole. */
+.mole-countdown {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--bg) 35%, transparent);
+  pointer-events: none;
+}
+.mole-countdown b {
+  font-size: clamp(3rem, 18vw, 5.5rem);
+  color: var(--text);
+  text-shadow: 0 2px 0 var(--card);
+}
+
+/* 1 vs 1 on one device: a meadow each. On a phone they're stacked and the
+   top one is turned round, to face the player across the table; on wider
+   screens they sit side by side. */
+.mole-local {
+  width: min(100%, 900px);
+}
+.mole-local-bar {
+  align-items: center;
+}
+.mole-local-bar .btn {
+  margin-left: auto;
+  padding: 0.45rem 0.7rem;
+}
+.mole-local-fields {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+}
+.mole-local-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  /* Both meadows fit on screen without scrolling. */
+  width: min(100%, calc((100dvh - 15rem) / 2 - 2.6rem));
+  min-width: 220px;
+}
+.mole-local-field.s1 {
+  rotate: 180deg;
+}
+.mole-local-field .mole-meadow {
+  gap: 1%;
+  padding: 3%;
+}
+.mole-local-combo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  margin-left: auto;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--muted);
+  opacity: 0.55;
+}
+.mole-local-combo.on {
+  color: var(--accent);
+  opacity: 1;
+}
+@media (min-width: 760px) {
+  .mole-local-fields {
+    flex-direction: row-reverse;
+    align-items: flex-start;
+  }
+  .mole-local-field {
+    width: calc(50% - 0.35rem);
+  }
+  .mole-local-field.s1 {
+    rotate: none;
+  }
+}

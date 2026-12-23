@@ -32,7 +32,7 @@ If `main` got a new migration while your PR was open, a test fails (`server/src/
 
 ## Copying the data
 
-To copy players, results, missions and accounts into another, empty database:
+To copy players, results, games played on the device, missions, accounts and the games already released and announced into another, empty database:
 
 ```sh
 docker compose run --rm deps npm run db:copy -w server -- file:/app/data/veroplay.db libsql://….turso.io

@@ -19,13 +19,16 @@ import {
 } from '@veroplay/shared';
 import { Eraser, Lightbulb, Pencil, Play, Timer, Trophy, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { Choice } from '../../components/ui/Choice';
 import { playSound } from '../../audio';
 import { EndScreen } from '../../components/EndScreen';
 import { tr } from '../../i18n';
 import { SuspendedGuard } from '../../components/SuspendedGuard';
+import { dialogOpen } from '../../components/dialogOpen';
 import { reportSolo } from '../../net/solo';
 import { readSaved, SAVED_KEY, sudokuFound, store, type Saved } from './saved';
 import { soloGrid, SudokuBoard } from './SudokuBoard';
+import { Button } from '../../components/ui/Button';
 import './sudoku.css';
 
 const RECORDS_KEY = 'veroplay:sudoku-records';
@@ -65,9 +68,6 @@ export function formatTime(seconds: number) {
   return h ? `${h}:${String(m).padStart(2, '0')}:${s}` : `${m}:${s}`;
 }
 
-/** A modal (e.g. the rules) is open over the game. */
-const dialogOpen = () => document.querySelector('dialog[open]') !== null;
-
 export function SudokuLocal() {
   const [level, setLevel] = useState<SudokuLevel>('easy');
   const [game, setGame] = useState<Saved | 'new' | null>(null);
@@ -94,34 +94,28 @@ export function SudokuLocal() {
       <div className="card stack center sudoku-setup">
         <h2>{t`Partita in solitaria`}</h2>
         {saved && (
-          <button className="btn sudoku-resume" onClick={() => setGame(saved)}>
+          <Button className="btn sudoku-resume" onClick={() => setGame(saved)}>
             <Play size={18} /> {t`Continua la partita`} · {tr(LEVEL_NAMES[saved.state.level])} ·{' '}
             {formatTime(saved.seconds)}
-          </button>
+          </Button>
         )}
         {saved && <p className="hint">{t`Se giochi a un altro gioco, la partita in sospeso finisce come persa.`}</p>}
         <p className="hint">{t`Difficoltà`}</p>
-        <div className="segmented" role="group" aria-label={t`Difficoltà`}>
-          {SUDOKU_LEVELS.map((l) => (
-            <button
-              key={l}
-              className={l === level ? 'active' : ''}
-              aria-pressed={l === level}
-              onClick={() => setLevel(l)}
-            >
-              {tr(LEVEL_NAMES[l])}
-            </button>
-          ))}
-        </div>
+        <Choice
+          label={t`Difficoltà`}
+          options={SUDOKU_LEVELS.map((l) => ({ value: l, label: tr(LEVEL_NAMES[l]) }))}
+          value={level}
+          onChange={setLevel}
+        />
         <p className="hint">{tr(LEVEL_HINTS[level])}</p>
         {records[level] !== undefined && (
           <p className="hint with-icon">
             <Trophy size={16} className="sudoku-trophy" aria-hidden /> {t`Record`}: {formatTime(records[level])}
           </p>
         )}
-        <button className="btn primary" onClick={() => setGame('new')}>
+        <Button className="btn primary" onClick={() => setGame('new')}>
           {saved ? t`Nuova partita` : t`Inizia`}
-        </button>
+        </Button>
       </div>
     </div>
   );
@@ -319,33 +313,31 @@ function SudokuGame({ level, resume, onChange }: GameProps) {
 
       <div className="sudoku-wrap">
         <SudokuBoard grid={soloGrid(state)} selected={selected} onSelect={setSelected} shake={shake} glow={glow} />
-        {state.over && (
-          <div className="sudoku-end">
-            <EndScreen
-              inline
-              outcome={state.over === 'won' ? 'win' : 'loss'}
-              title={state.over === 'lost' ? t`Partita finita` : newRecord ? t`Nuovo record!` : t`Sudoku risolto!`}
-              detail={
-                state.over === 'won'
-                  ? t`Tempo: ${formatTime(seconds)}`
-                  : plural(state.mistakes, { one: 'Hai fatto # errore', other: 'Hai fatto # errori' })
-              }
-              onRematch={restart}
-            >
-              <button className="btn" onClick={onChange}>
-                {t`Cambia difficoltà`}
-              </button>
-            </EndScreen>
-          </div>
-        )}
       </div>
 
+      {state.over && (
+        <EndScreen
+          outcome={state.over === 'won' ? 'win' : 'loss'}
+          title={state.over === 'lost' ? t`Partita finita` : newRecord ? t`Nuovo record!` : t`Sudoku risolto!`}
+          detail={
+            state.over === 'won'
+              ? t`Tempo: ${formatTime(seconds)}`
+              : plural(state.mistakes, { one: 'Hai fatto # errore', other: 'Hai fatto # errori' })
+          }
+          onRematch={restart}
+        >
+          <Button className="btn" onClick={onChange}>
+            {t`Cambia difficoltà`}
+          </Button>
+        </EndScreen>
+      )}
+
       <div className="sudoku-tools">
-        <button className="sudoku-tool" onClick={erase} disabled={!!state.over || selected === null}>
+        <Button className="sudoku-tool" onClick={erase} disabled={!!state.over || selected === null}>
           <Eraser size={22} aria-hidden />
           <span>{t`Cancella`}</span>
-        </button>
-        <button
+        </Button>
+        <Button
           className={`sudoku-tool${pencil ? ' on' : ''}`}
           aria-pressed={pencil}
           onClick={() => setPencil(!pencil)}
@@ -354,8 +346,8 @@ function SudokuGame({ level, resume, onChange }: GameProps) {
           <Pencil size={22} aria-hidden />
           <span>{t`Matita`}</span>
           <small className="sudoku-badge">{pencil ? t`ON` : t`OFF`}</small>
-        </button>
-        <button
+        </Button>
+        <Button
           className={`sudoku-tool${state.hints ? ' charged' : ''}`}
           onClick={hint}
           disabled={!canHint}
@@ -370,14 +362,14 @@ function SudokuGame({ level, resume, onChange }: GameProps) {
           <small className="sudoku-badge" key={state.hints}>
             {state.hints}
           </small>
-        </button>
+        </Button>
       </div>
 
       <div className={`sudoku-pad${pencil ? ' pencil' : ''}`} role="group" aria-label={pencil ? t`Appunti` : t`Numeri`}>
         {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => {
           const left = 9 - sudokuPlaced(state, d);
           return (
-            <button
+            <Button
               key={d}
               onClick={() => input(d)}
               disabled={!!state.over || left === 0}
@@ -385,7 +377,7 @@ function SudokuGame({ level, resume, onChange }: GameProps) {
             >
               {d}
               <small aria-hidden>{left || ''}</small>
-            </button>
+            </Button>
           );
         })}
       </div>

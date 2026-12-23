@@ -117,8 +117,22 @@
     {
       "idx": 16,
       "version": "6",
-      "when": 1797493739382,
-      "tag": "20261217074859_add_result_options",
+      "when": 1797600380233,
+      "tag": "20261218132620_add_game_announcements",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "6",
+      "when": 1797611086999,
+      "tag": "20261218162446_add_local_games",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "6",
+      "when": 1798040503982,
+      "tag": "20261223154143_add_result_options",
       "breakpoints": true
     }
   ]

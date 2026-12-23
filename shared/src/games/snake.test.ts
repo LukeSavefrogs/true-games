@@ -4,9 +4,13 @@ import {
   SNAKE_FRUITS,
   SNAKE_MAX_FRUITS,
   SNAKE_MAX_ROWS,
+  SNAKE_POTION_AFTER,
+  SNAKE_SHIELD_MS,
   SNAKE_START_LENGTH,
   SNAKE_WRAP_AFTER,
   snakeCanTurn,
+  snakeElapse,
+  snakeRetakeStep,
   snakeRows,
   snakeSetup,
   snakeStep,
@@ -158,6 +162,93 @@ describe('snake', () => {
     const s = snakeStep({ ...start, fruits: [], body, dir: 'right' }, 'down');
     expect(s.over).toBe(false);
     expect(s.body[0]).toEqual({ x: 5, y: 6 });
+  });
+
+  it('takes a straight step again towards a turn asked early in it', () => {
+    const before = withFruits(start, []);
+    const after = snakeStep(before, 'right');
+    const again = snakeRetakeStep(before, after, 'up');
+    expect(again?.body[0]).toEqual({ x: 4, y: 5 });
+    expect(again?.dir).toBe('up');
+    expect(again?.body.slice(1)).toEqual(after.body.slice(1));
+  });
+
+  it("doesn't take again a turn, a meal, a crash or a step for no turn", () => {
+    const before = withFruits(start, []);
+    const turned = snakeStep(before, 'up');
+    expect(snakeRetakeStep(before, turned, 'down')).toBeNull();
+    expect(snakeRetakeStep(before, snakeStep(before, 'right'), 'right')).toBeNull();
+    expect(snakeRetakeStep(before, snakeStep(before, 'right'), 'left')).toBeNull();
+    const fed = withFruits(start, [{ x: 5, y: 6, kind: 'banana' }]);
+    expect(snakeRetakeStep(fed, snakeStep(fed, 'right', seededRng(3)), 'up')).toBeNull();
+    const edge = withFruits({ ...start, body: [{ x: SNAKE_COLS - 1, y: 6 }] }, []);
+    expect(snakeRetakeStep(edge, snakeStep(edge, 'right'), 'up')).toBeNull();
+  });
+
+  describe('shield potion', () => {
+    /** About to bite its body if it turns down. */
+    const coiled: SnakeState = {
+      ...start,
+      fruits: [],
+      body: [
+        { x: 5, y: 5 },
+        { x: 4, y: 5 },
+        { x: 4, y: 6 },
+        { x: 5, y: 6 },
+        { x: 6, y: 6 },
+        { x: 7, y: 6 },
+        { x: 8, y: 6 },
+      ],
+      dir: 'right',
+    };
+    const eatAt = (eaten: number, over: Partial<SnakeState> = {}, roll = 0) =>
+      snakeStep({ ...start, fruits: [{ x: 5, y: 6, kind: 'banana' }], eaten, ...over }, 'right', () => roll);
+
+    it('shows up now and then, only after enough fruits', () => {
+      expect(eatAt(SNAKE_POTION_AFTER - 2).potion).toBeNull();
+      const s = eatAt(SNAKE_POTION_AFTER - 1);
+      expect(s.potion).not.toBeNull();
+      const taken = [...s.body, ...s.fruits];
+      expect(taken.some((c) => c.x === s.potion?.x && c.y === s.potion?.y)).toBe(false);
+      expect(eatAt(SNAKE_POTION_AFTER, {}, 0.9).potion).toBeNull();
+    });
+
+    it('is one at a time, and none while the shield is on', () => {
+      const potion = { x: 0, y: 0 };
+      const s = eatAt(40, { potion });
+      expect(s.potion).toBe(potion);
+      expect(s.fruits.some((f) => f.x === 0 && f.y === 0)).toBe(false);
+      expect(eatAt(40, { shieldMs: 1000 }).potion).toBeNull();
+    });
+
+    it('gives the shield without growing the snake', () => {
+      const before = { ...start, fruits: [], potion: { x: 5, y: 6 } };
+      const s = snakeStep(before, 'right');
+      expect(s).toMatchObject({ potion: null, shieldMs: SNAKE_SHIELD_MS, potions: 1, eaten: 0 });
+      expect(s.body).toHaveLength(SNAKE_START_LENGTH);
+      expect(snakeRetakeStep(before, s, 'up')).toBeNull();
+    });
+
+    it('lets the snake through its body until the time is up', () => {
+      const shielded = { ...coiled, shieldMs: SNAKE_SHIELD_MS };
+      const s = snakeStep(snakeElapse(shielded, SNAKE_SHIELD_MS - 1), 'down');
+      expect(s).toMatchObject({ over: false, shieldMs: 1, crossings: 1 });
+      expect(s.body[0]).toEqual({ x: 5, y: 6 });
+      expect(snakeStep(snakeElapse(shielded, SNAKE_SHIELD_MS), 'down').over).toBe(true);
+    });
+
+    it('can end over the body: only entering another body cell is deadly', () => {
+      const over = snakeElapse(snakeStep({ ...coiled, shieldMs: 100 }, 'down'), 100);
+      expect(over).toMatchObject({ over: false, shieldMs: 0 });
+      const out = snakeStep(over, 'down');
+      expect(out).toMatchObject({ over: false, crossings: 1 });
+      expect(snakeStep(over, 'right').over).toBe(true);
+    });
+
+    it("doesn't protect from the walls", () => {
+      const body = [{ x: SNAKE_COLS - 1, y: 5 }];
+      expect(snakeStep({ ...start, fruits: [], body, shieldMs: 1000 }, 'right').over).toBe(true);
+    });
   });
 
   it('speeds up only in the classic mode, up to the hard pace', () => {

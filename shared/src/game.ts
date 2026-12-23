@@ -20,8 +20,11 @@ export interface GameOption {
   description?: string;
   default: boolean | string;
   choices?: readonly OptionChoice[];
-  /** Hides the variant when it doesn't apply to the other chosen values. */
-  shownIf?: (values: GameOptions) => boolean;
+  /**
+   * Hides the variant when it doesn't apply to the other chosen values, or to
+   * the number of players in the room (undefined outside online rooms).
+   */
+  shownIf?: (values: GameOptions, players?: number) => boolean;
 }
 
 /** Values of the chosen variants, by id. */
@@ -64,8 +67,11 @@ export interface TurnBasedGame<S, M> {
    * `options`, as with the default variants.
    */
   teams?(count: number, options?: GameOptions): number[] | null;
-  /** `options` always holds a value for every declared variant. */
-  setup(players: PlayerId[], options?: GameOptions): S;
+  /**
+   * `options` always holds a value for every declared variant; `host` is the
+   * player who leads the room, for games where they have a role of their own.
+   */
+  setup(players: PlayerId[], options?: GameOptions, host?: PlayerId): S;
   currentPlayer(state: S): PlayerId | null;
   /** Validates a move from outside (untrusted). */
   checkMove(state: S, move: unknown, player: PlayerId): MoveCheck<M>;
@@ -73,6 +79,12 @@ export interface TurnBasedGame<S, M> {
   result(state: S): GameResult | null;
   /** Players taking part in the game (to award points). */
   participants(state: S): PlayerId[];
+  /**
+   * Elimination games: true once `player` is out while the others play on, so
+   * they can leave without interrupting the game. It must work on the players'
+   * view too.
+   */
+  isOut?(state: S, player: PlayerId): boolean;
   /**
    * State visible to `viewer` (null = spectator): hides secret information,
    * such as the other players' hands or the deck.

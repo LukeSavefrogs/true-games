@@ -1,18 +1,19 @@
 import { t } from '@lingui/core/macro';
-import { useEffect, useRef } from 'react';
+import { lazy, Suspense, useEffect, useRef } from 'react';
 import { Link, Navigate, NavLink, Route, Routes, useLocation, useParams } from 'react-router';
 import { Trophy } from 'lucide-react';
 import { ErrorBoundary } from 'react-error-boundary';
 import { AccountMenu } from './components/AccountMenu';
 import { ActiveGameBanner } from './components/ActiveGameBanner';
 import { MuteButton } from './components/AudioSettings';
+import { DiscordLink } from './components/DiscordLink';
 import { InviteToasts } from './components/InviteToasts';
 import { PushNavigation } from './components/PushSettings';
 import { useLang } from './i18n';
 import { leaveIdleRoom } from './net/activeGame';
 import { socket } from './net/socket';
 import { AccountPage } from './pages/AccountPage';
-import { ChangelogPage } from './pages/ChangelogPage';
+import { CatalogPage } from './pages/CatalogPage';
 import { FriendsPage } from './pages/FriendsPage';
 import { GamePage } from './pages/GamePage';
 import { Home } from './pages/Home';
@@ -20,19 +21,20 @@ import { LeaderboardPage } from './pages/LeaderboardPage';
 import { LocalPage } from './pages/LocalPage';
 import { MarathonLocal } from './marathon/MarathonLocal';
 import { MarathonPage } from './marathon/MarathonPage';
+import { TournamentPage } from './tournament/TournamentPage';
 import { ResetPasswordPage } from './pages/ResetPasswordPage';
 import { RoomPage } from './pages/RoomPage';
+import { UserPage } from './pages/UserPage';
 import { VerifyEmailPage } from './pages/VerifyEmailPage';
 import { WatchPage } from './pages/WatchPage';
 import { WelcomePage } from './pages/WelcomePage';
-import { AutoUpdate } from './components/AutoUpdate';
+import { AutoUpdate, UpdateToast } from './components/AutoUpdate';
 import { CrashFallback, NotFoundPage } from './components/ErrorState';
 import { LoadingScreen } from './components/LoadingScreen';
 import { useSessionLoading } from './net/session';
 
-/** Pages with game boards or the catalogue use the screen's width on a computer; reading pages stay narrow. */
-const WIDE = /^\/(games|game|room|watch|marathon)(\/|$)/i;
-const isWide = (pathname: string) => WIDE.test(pathname);
+// Lazy: the Markdown renderer is only needed on this page.
+const ChangelogPage = lazy(() => import('./pages/ChangelogPage').then((m) => ({ default: m.ChangelogPage })));
 
 export function App() {
   useLeaveOutsideRooms();
@@ -43,7 +45,7 @@ export function App() {
   return (
     <>
       {loading && <LoadingScreen />}
-      <div className={isWide(pathname) ? 'app wide' : 'app'} inert={loading}>
+      <div className="app" inert={loading}>
         <header className="topbar">
           <Link to="/" className="brand">
             <img src="/logo.png" alt="TRUESAVE" /> <span className="brand-name">TRUESAVE</span>
@@ -52,12 +54,16 @@ export function App() {
             <NavLink to="/leaderboard" className="with-icon" aria-label={t`Classifica`} title={t`Classifica`}>
               <Trophy size={18} /> <span className="nav-label">{t`Classifica`}</span>
             </NavLink>
+            <DiscordLink />
             <MuteButton />
             <AccountMenu />
           </nav>
         </header>
         <AutoUpdate />
-        <InviteToasts />
+        <div className="toasts" role="status" aria-live="polite">
+          <UpdateToast />
+          <InviteToasts />
+        </div>
         <PushNavigation />
         <main>
           <ActiveGameBanner />
@@ -67,15 +73,25 @@ export function App() {
             <Routes>
               <Route path="/" element={<WelcomePage />} />
               <Route path="/games" element={<Home />} />
+              <Route path="/games/:section" element={<CatalogPage />} />
               <Route path="/leaderboard" element={<LeaderboardPage />} />
               <Route path="/account" element={<AccountPage />} />
               <Route path="/reset-password" element={<ResetPasswordPage />} />
               <Route path="/verify-email" element={<VerifyEmailPage />} />
               <Route path="/friends" element={<FriendsPage />} />
-              <Route path="/changelog" element={<ChangelogPage />} />
+              <Route path="/user/:username" element={<UserPage />} />
+              <Route
+                path="/changelog"
+                element={
+                  <Suspense fallback={null}>
+                    <ChangelogPage />
+                  </Suspense>
+                }
+              />
               <Route path="/game/:gameId" element={<GamePage />} />
               <Route path="/game/:gameId/:mode" element={<LocalPage />} />
               <Route path="/marathon" element={<MarathonPage />} />
+              <Route path="/tournament" element={<TournamentPage />} />
               <Route path="/marathon/local/:length" element={<MarathonLocal />} />
               <Route path="/room/:code" element={<RoomPage />} />
               <Route path="/watch/:code" element={<WatchPage />} />
@@ -99,7 +115,8 @@ export function App() {
 /**
  * On every (re)connection the server puts players back in their last room:
  * outside a room's page (and the spectator screen) leave it again, so a
- * closed game tab doesn't keep you seated (accounts stay connected everywhere).
+ * room left by this tab doesn't keep you seated (accounts stay connected everywhere).
+ * The server ignores it if you were seated from another tab or device.
  * A game in progress in this tab is kept, to go back to it.
  */
 function useLeaveOutsideRooms() {

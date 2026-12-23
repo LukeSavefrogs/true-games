@@ -19,6 +19,7 @@ import { GameOptionsForm } from '../components/GameOptionsForm';
 import { findOnlineGame, onlineGameList } from '../games';
 import { getLang, tr } from '../i18n';
 import { MarathonDraft, MarathonQueue, MarathonScore } from './MarathonParts';
+import { Button } from '../components/ui/Button';
 import './marathon.css';
 
 const winsOf = (m: MarathonView, players: RoomView['players']) =>
@@ -99,12 +100,12 @@ export function MarathonLobby({
           onChange={(options) => setConfig({ ...config, options })}
         />
         <div className="row">
-          <button className="btn" onClick={() => setConfig(null)}>
+          <Button className="btn" onClick={() => setConfig(null)}>
             <ArrowLeft size={18} /> {t`Cambia gioco`}
-          </button>
-          <button className="btn primary" onClick={confirm}>
+          </Button>
+          <Button className="btn primary" onClick={confirm}>
             <Check size={18} /> {t`Conferma`}
-          </button>
+          </Button>
         </div>
       </div>
     );
@@ -135,12 +136,12 @@ export function MarathonLobby({
       <MarathonQueue picks={m.picks} results={m.results} name={name} />
       <NextRules m={m} />
       {next && (
-        <button className="btn primary" onClick={onStart}>
+        <Button className="btn primary" onClick={onStart}>
           <Play size={18} />{' '}
           {m.results.length
             ? t`Riprendi con ${ph({ game: tr(next.name) })}`
             : t`Inizia con ${ph({ game: tr(next.name) })}`}
-        </button>
+        </Button>
       )}
     </div>
   );
@@ -182,9 +183,9 @@ export function MarathonEnd({
         onBack={onBack}
         rematch={
           next && (
-            <button className="btn primary" onClick={onStart} disabled={!enough}>
+            <Button className="btn primary" onClick={onStart} disabled={!enough}>
               <Play size={18} /> {t`Prossima partita: ${ph({ game: tr(next.name) })}`}
-            </button>
+            </Button>
           )
         }
       >
@@ -216,9 +217,9 @@ export function MarathonEnd({
       detail={detail}
       onBack={onBack}
       rematch={
-        <button className="btn primary" onClick={onStart} disabled={!enough}>
+        <Button className="btn primary" onClick={onStart} disabled={!enough}>
           <RotateCcw size={18} /> {t`Nuova maratona`}
-        </button>
+        </Button>
       }
     >
       {queue}

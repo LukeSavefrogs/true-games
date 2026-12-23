@@ -2,11 +2,11 @@
 
 ## Trovare un gioco
 
-Tocca **Sfoglia i nostri giochi** per aprire il catalogo.
+Tocca **Sfoglia i nostri giochi**, poi scegli a cosa giocare: **Tutti i giochi**, **Tavolo**, **Carte e Dadi**, **Arcade**, **Casual** o **Logica**. Un gioco può essere in più di una. **Categorie** ti riporta alla scelta.
 
-- Tocca la stellina di un gioco per metterlo tra i preferiti: i preferiti restano sempre in cima.
-- **Ordina** cambia l'ordine degli altri giochi: più recenti, alfabetico o quelli che giochi di più.
-- Cerca un gioco per nome, o mostra solo i giochi per un certo numero di giocatori.
+- Tocca la stellina di un gioco per metterlo tra i preferiti: i preferiti restano in cima, tranne nei due ordini **Più giocati**.
+- Il pulsante con due frecce mostra l'ordine degli altri giochi. Toccalo per scegliere **Più recenti**, **Ordine alfabetico**, **Più giocati da te** o **Più giocati da tutti**: la scelta resta salvata su questo dispositivo.
+- Cerca un gioco per nome, o con un altro nome con cui è conosciuto. **Filtri** mostra solo i giochi per un certo numero di giocatori o di una categoria (carte, tavolo, dadi, strategia, rompicapo, parole, arcade, rapidi, party).
 
 Ogni gioco ha le sue **Regole**, prima della partita e durante.
 
@@ -15,7 +15,7 @@ Ogni gioco ha le sue **Regole**, prima della partita e durante.
 - **Online**: crea una stanza e condividi il link, oppure invita i tuoi amici. Le partite online danno punti.
 - **Contro il computer**: sul tuo dispositivo, al livello che scegli.
 - **Sullo stesso dispositivo**: due giocatori a turno su un solo schermo.
-- **Da solo**: giochi in singolo come Snake, Sudoku, 2048 e Gioco del 15.
+- **Da solo**: giochi in singolo come Snake, Sudoku, 2048, Gioco del 15, Acchiappa la talpa, Pioggia di blocchi e Puzzle di blocchi.
 
 Può restare a metà una sola partita in singolo. Se inizi un'altra partita, l'app chiede prima conferma, poi chiude quella a metà come persa.
 
@@ -29,9 +29,25 @@ Il risultato appare sopra il tavolo. Tocca la freccia per rimpicciolirlo e guard
 
 ## Maratona
 
-Una sfida tra due giocatori su 3 o 5 giochi diversi. Tocca **Maratona** sotto il titolo del catalogo.
+Una sfida tra due giocatori su 3 o 5 giochi diversi. Tocca **Maratona** accanto alle categorie.
 
-1. A turno, ogni giocatore sceglie un gioco.
+1. A turno, ogni giocatore sceglie un gioco. I giochi senza un vincitore, come Segreti di carta e DrawPass, non sono nella lista.
 2. Si giocano in ordine. Vince la maratona chi vince più partite.
 
 Online chi vince riceve un bonus di 15 punti (3 giochi) o 25 punti (5 giochi), se le partite sono durate in media almeno un minuto.
+
+## Torneo
+
+Una sfida online a eliminazione diretta per 6 o 14 giocatori, tutti sullo stesso gioco. Tocca **Torneo**, accanto a **Maratona**.
+
+1. Scegli il gioco e il numero di giocatori, poi crea la stanza e condividi il codice.
+2. Nella stanza, chi l'ha creata può cambiare le regole. Quando è al completo, tocca **Inizia il torneo**.
+3. Il tabellone è a sorte. Due giocatori saltano il primo turno.
+4. Le tue sfide si aprono da sole. Se vinci vai avanti, se perdi esci.
+5. Mentre aspetti, o quando sei fuori, tocca una partita in corso nel tabellone per guardarla.
+
+- In caso di pareggio si rigioca. Dopo 3 pareggi decide la sorte.
+- Se lasci una sfida, o non arrivi entro 3 minuti, la perdi. Lo stesso se tocca a te e non muovi per 5 minuti.
+- Finché sei in gara non puoi entrare in altre partite online.
+
+Ogni partita dà i soliti punti. Chi vince il torneo riceve un bonus di 25 punti (6 giocatori) o 50 punti (14 giocatori), se le sue partite sono durate in media almeno un minuto.

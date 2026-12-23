@@ -8,10 +8,14 @@ import {
   type PlayerId,
   type RoomView,
   type SoloGameId,
+  type BoardRentView,
 } from '@veroplay/shared';
 import {
   Bird,
+  Blocks,
   Brain,
+  Brush,
+  ScrollText,
   ChessKnight,
   CircleDot,
   Club,
@@ -20,11 +24,14 @@ import {
   Dice5,
   Disc3,
   Dices,
+  Flame,
   GalleryHorizontalEnd,
   Grid2x2,
   Grid3x3,
   GripHorizontal,
+  Hammer,
   HandGrab,
+  Landmark,
   Layers,
   LayoutGrid,
   PencilLine,
@@ -35,23 +42,31 @@ import {
   Spade,
   Worm,
   type LucideIcon,
+  ToyBrick,
 } from 'lucide-react';
 import type { ComponentType } from 'react';
 import g2048Art from '../assets/games/2048.webp';
 import fifteenArt from '../assets/games/fifteen.webp';
+import blocksArt from '../assets/games/blocks.webp';
+import blockPuzzleArt from '../assets/games/blockpuzzle.webp';
 import airhockeyArt from '../assets/games/airhockey.webp';
 import battleshipArt from '../assets/games/battleship.webp';
+import boardrentArt from '../assets/games/boardrent.webp';
 import briscolaArt from '../assets/games/briscola.webp';
 import burracoArt from '../assets/games/burraco.webp';
 import chessArt from '../assets/games/chess.webp';
 import dominoArt from '../assets/games/domino.webp';
+import drawpassArt from '../assets/games/drawpass.webp';
+import segretiArt from '../assets/games/segreti.webp';
 import damaArt from '../assets/games/dama.webp';
 import farkleArt from '../assets/games/farkle.webp';
 import fivediceArt from '../assets/games/fivedice.webp';
+import habaneroArt from '../assets/games/habanero.webp';
 import forza4Art from '../assets/games/forza4.webp';
 import hangmanArt from '../assets/games/hangman.webp';
 import kabooArt from '../assets/games/kaboo.webp';
 import ludoArt from '../assets/games/ludo.webp';
+import moleArt from '../assets/games/mole.webp';
 import memoryArt from '../assets/games/memory.webp';
 import ocaArt from '../assets/games/oca.webp';
 import rpsArt from '../assets/games/rps.webp';
@@ -63,6 +78,8 @@ import snakeArt from '../assets/games/snake.webp';
 import sudokuArt from '../assets/games/sudoku.webp';
 import trisArt from '../assets/games/tris.webp';
 import { lazyGame } from './lazyGame';
+import { HABANERO } from '../components/cards/timing';
+import { BOARD_RENT_MOVE_MS } from './boardrent/timing';
 import { OCA_MOVE_MS } from './oca/timing';
 
 // Game screens are downloaded only when opened (see lazyGame).
@@ -70,12 +87,22 @@ const Local2048 = lazyGame(() => import('./2048/Local2048').then((m) => m.Local2
 const Rules2048 = lazyGame(() => import('./2048/Rules2048').then((m) => m.Rules2048));
 const LocalFifteen = lazyGame(() => import('./fifteen/LocalFifteen').then((m) => m.LocalFifteen));
 const RulesFifteen = lazyGame(() => import('./fifteen/RulesFifteen').then((m) => m.RulesFifteen));
+const BlocksLocal = lazyGame(() => import('./blocks/BlocksLocal').then((m) => m.BlocksLocal));
+const BlocksRules = lazyGame(() => import('./blocks/BlocksRules').then((m) => m.BlocksRules));
+const BlockPuzzleLocal = lazyGame(() => import('./blockpuzzle/BlockPuzzleLocal').then((m) => m.BlockPuzzleLocal));
+const BlockPuzzleRules = lazyGame(() => import('./blockpuzzle/BlockPuzzleRules').then((m) => m.BlockPuzzleRules));
+const LocalMole = lazyGame(() => import('./mole/LocalMole').then((m) => m.LocalMole));
+const MoleOnline = lazyGame(() => import('./mole/MoleOnline').then((m) => m.MoleOnline));
+const RulesMole = lazyGame(() => import('./mole/RulesMole').then((m) => m.RulesMole));
 const AirHockeyLocal = lazyGame(() => import('./airhockey/AirHockeyLocal').then((m) => m.AirHockeyLocal));
 const AirHockeyOnline = lazyGame(() => import('./airhockey/AirHockeyOnline').then((m) => m.AirHockeyOnline));
 const AirHockeyRules = lazyGame(() => import('./airhockey/AirHockeyRules').then((m) => m.AirHockeyRules));
 const BattleshipLocal = lazyGame(() => import('./battleship/BattleshipLocal').then((m) => m.BattleshipLocal));
 const BattleshipOnline = lazyGame(() => import('./battleship/BattleshipOnline').then((m) => m.BattleshipOnline));
 const BattleshipRules = lazyGame(() => import('./battleship/BattleshipRules').then((m) => m.BattleshipRules));
+const BoardRentLocal = lazyGame(() => import('./boardrent/BoardRentLocal').then((m) => m.BoardRentLocal));
+const BoardRentOnline = lazyGame(() => import('./boardrent/BoardRentOnline').then((m) => m.BoardRentOnline));
+const BoardRentRules = lazyGame(() => import('./boardrent/BoardRentRules').then((m) => m.BoardRentRules));
 const BriscolaLocal = lazyGame(() => import('./briscola/BriscolaLocal').then((m) => m.BriscolaLocal));
 const BriscolaOnline = lazyGame(() => import('./briscola/BriscolaOnline').then((m) => m.BriscolaOnline));
 const BriscolaRules = lazyGame(() => import('./briscola/BriscolaRules').then((m) => m.BriscolaRules));
@@ -88,6 +115,10 @@ const ChessRules = lazyGame(() => import('./chess/ChessRules').then((m) => m.Che
 const DominoLocal = lazyGame(() => import('./domino/DominoLocal').then((m) => m.DominoLocal));
 const DominoOnline = lazyGame(() => import('./domino/DominoOnline').then((m) => m.DominoOnline));
 const DominoRules = lazyGame(() => import('./domino/DominoRules').then((m) => m.DominoRules));
+const DrawPassOnline = lazyGame(() => import('./drawpass/DrawPassOnline').then((m) => m.DrawPassOnline));
+const DrawPassRules = lazyGame(() => import('./drawpass/DrawPassRules').then((m) => m.DrawPassRules));
+const SegretiOnline = lazyGame(() => import('./segreti/SegretiOnline').then((m) => m.SegretiOnline));
+const SegretiRules = lazyGame(() => import('./segreti/SegretiRules').then((m) => m.SegretiRules));
 const DamaLocal = lazyGame(() => import('./dama/DamaLocal').then((m) => m.DamaLocal));
 const DamaOnline = lazyGame(() => import('./dama/DamaOnline').then((m) => m.DamaOnline));
 const DamaRules = lazyGame(() => import('./dama/DamaRules').then((m) => m.DamaRules));
@@ -97,6 +128,9 @@ const FarkleRules = lazyGame(() => import('./farkle/FarkleRules').then((m) => m.
 const FiveDiceLocal = lazyGame(() => import('./fivedice/FiveDiceLocal').then((m) => m.FiveDiceLocal));
 const FiveDiceOnline = lazyGame(() => import('./fivedice/FiveDiceOnline').then((m) => m.FiveDiceOnline));
 const FiveDiceRules = lazyGame(() => import('./fivedice/FiveDiceRules').then((m) => m.FiveDiceRules));
+const HabaneroLocal = lazyGame(() => import('./habanero/HabaneroLocal').then((m) => m.HabaneroLocal));
+const HabaneroOnline = lazyGame(() => import('./habanero/HabaneroOnline').then((m) => m.HabaneroOnline));
+const HabaneroRules = lazyGame(() => import('./habanero/HabaneroRules').then((m) => m.HabaneroRules));
 const Forza4Local = lazyGame(() => import('./forza4/Forza4Local').then((m) => m.Forza4Local));
 const Forza4Online = lazyGame(() => import('./forza4/Forza4Online').then((m) => m.Forza4Online));
 const Forza4Rules = lazyGame(() => import('./forza4/Forza4Rules').then((m) => m.Forza4Rules));
@@ -165,8 +199,9 @@ interface BaseGameUi {
    * history isn't there (shallow clone, uncommitted game).
    */
   addedAt: string;
+  /** Empty for a game played only in online rooms (no `Local` then). */
   localModes: LocalMode[];
-  Local: ComponentType<{ mode: LocalMode }>;
+  Local?: ComponentType<{ mode: LocalMode }>;
   /** Illustrated rules (goal, how to play, how to win), shown before and during the game. */
   Rules: ComponentType;
 }
@@ -181,6 +216,8 @@ export interface OnlineGameUi extends BaseGameUi {
    * show it first (e.g. the reveal of the last round).
    */
   endDelayMs?: number;
+  /** How long the game lasted (ms), from its final state: shown on the end screen. */
+  playedMs?: (state: unknown) => number | null;
 }
 
 /** A single-player game, only on the device: no rooms, results or points. */
@@ -379,6 +416,19 @@ const games: Entry<GameUi>[] = [
     Rules: FiveDiceRules,
   },
   {
+    id: 'habanero',
+    name: msg`Habanero`,
+    icon: Flame,
+    art: habaneroArt,
+    tagline: msg`Gioca le carte, pesca e non restare col peperoncino in bocca.`,
+    players: msg`2–6 giocatori`,
+    localModes: ['cpu'],
+    Local: HabaneroLocal,
+    Online: HabaneroOnline,
+    Rules: HabaneroRules,
+    endDelayMs: HABANERO.shoutMs,
+  },
+  {
     id: 'solitaire',
     name: msg`Solitario Sfida`,
     icon: Club,
@@ -441,6 +491,21 @@ const games: Entry<GameUi>[] = [
     endDelayMs: OCA_MOVE_MS,
   },
   {
+    id: 'boardrent',
+    name: msg`Board Rent`,
+    icon: Landmark,
+    art: boardrentArt,
+    tagline: msg`Compra proprietà, costruisci alberghi e manda gli altri in bancarotta.`,
+    players: msg`2–6 giocatori`,
+    localModes: ['cpu'],
+    Local: BoardRentLocal,
+    Online: BoardRentOnline,
+    Rules: BoardRentRules,
+    // The last roll is shown before the end screen.
+    endDelayMs: BOARD_RENT_MOVE_MS,
+    playedMs: (state) => (state as BoardRentView).playedMs,
+  },
+  {
     id: 'snake',
     solo: true,
     name: msg`Snake`,
@@ -489,6 +554,42 @@ const games: Entry<GameUi>[] = [
     Rules: RulesFifteen,
   },
   {
+    id: 'blocks',
+    solo: true,
+    name: msg`Pioggia di blocchi`,
+    icon: Blocks,
+    art: blocksArt,
+    tagline: msg`Incastra i blocchi che cadono, completa le righe e batti il record.`,
+    players: msg`1 giocatore`,
+    localModes: ['solo'],
+    Local: BlocksLocal,
+    Rules: BlocksRules,
+  },
+  {
+    id: 'blockpuzzle',
+    solo: true,
+    name: msg`Puzzle di blocchi`,
+    icon: ToyBrick,
+    art: blockPuzzleArt,
+    tagline: msg`Sistema i blocchi di legno, completa righe e colonne e batti il record.`,
+    players: msg`1 giocatore`,
+    localModes: ['solo'],
+    Local: BlockPuzzleLocal,
+    Rules: BlockPuzzleRules,
+  },
+  {
+    id: 'mole',
+    name: msg`Acchiappa la talpa`,
+    icon: Hammer,
+    art: moleArt,
+    tagline: msg`Colpisci le talpe che spuntano dalle buche, ma non il coniglio.`,
+    players: msg`1 o 2 giocatori`,
+    localModes: ['solo', 'local'],
+    Local: LocalMole,
+    Online: MoleOnline,
+    Rules: RulesMole,
+  },
+  {
     id: 'domino',
     name: msg`Domino`,
     icon: GripHorizontal,
@@ -499,6 +600,28 @@ const games: Entry<GameUi>[] = [
     Local: DominoLocal,
     Online: DominoOnline,
     Rules: DominoRules,
+  },
+  {
+    id: 'drawpass',
+    name: msg`DrawPass`,
+    icon: Brush,
+    art: drawpassArt,
+    tagline: msg`Scrivi, disegna, indovina: il telefono senza fili a colpi di pennello.`,
+    players: msg`2–10 giocatori`,
+    localModes: [],
+    Online: DrawPassOnline,
+    Rules: DrawPassRules,
+  },
+  {
+    id: 'segreti',
+    name: msg`Segreti di carta`,
+    icon: ScrollText,
+    art: segretiArt,
+    tagline: msg`Rispondi, piega il foglio e passalo: alla fine leggete storie assurde.`,
+    players: msg`2–10 giocatori`,
+    localModes: [],
+    Online: SegretiOnline,
+    Rules: SegretiRules,
   },
 ];
 

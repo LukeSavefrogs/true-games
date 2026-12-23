@@ -1,3 +1,5 @@
+import { Field } from '@base-ui/react/field';
+import { Form } from '@base-ui/react/form';
 import { ph, t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { HANGMAN_HINT_MAX, HANGMAN_WORD_MAX, hangmanCheckWord, type HangmanView } from '@veroplay/shared';
@@ -6,8 +8,11 @@ import { useState, type FormEvent } from 'react';
 import type { OnlineGameProps } from '..';
 import { tr } from '../../i18n';
 import { HangmanDrawing } from './HangmanDrawing';
+import { Seats } from '../../components/Seats';
 import { TimerChip, useCountdown } from '../../components/TimerChip';
 import { HangmanProgress, HangmanTable } from './HangmanTable';
+import { TextField } from '../../components/ui/TextField';
+import { Button } from '../../components/ui/Button';
 import './hangman.css';
 
 export function HangmanOnline({ room, me, sendMove }: OnlineGameProps) {
@@ -18,9 +23,31 @@ export function HangmanOnline({ room, me, sendMove }: OnlineGameProps) {
   const name = (i: number) => room.players.find((p) => p.id === view.players[i])?.name ?? '?';
   const you = (i: number) => (i === view.me ? t`${ph({ name: name(i) })} (tu)` : name(i));
 
+  // Who writes the word has no board: only the letters of who guesses count.
+  const seats = (
+    <Seats
+      seats={view.players.map((id, i) => {
+        const board = view.boards.find((b) => b.player === i);
+        return {
+          id,
+          color: i === 0 ? 'var(--x)' : 'var(--o)',
+          active:
+            view.phase === 'choose' ? i === view.setter : view.phase === 'guess' && view.setter !== null && !!board,
+          value: board && `${board.found}/${board.total}`,
+          valueLabel: board && t`Lettere trovate`,
+          alert: board?.misses === 5,
+        };
+      })}
+      name={(id) => name(view.players.indexOf(id))}
+      you={me}
+      onTable
+    />
+  );
+
   if (view.phase === 'choose') {
     return (
       <div className="game-area">
+        {seats}
         {view.me === view.setter ? (
           <WordForm view={view} seconds={chooseLeft} onSend={sendMove} />
         ) : (
@@ -43,6 +70,7 @@ export function HangmanOnline({ room, me, sendMove }: OnlineGameProps) {
     const guessing = board.player === view.me;
     return (
       <div className="game-area">
+        {seats}
         <p className="status">
           {over ? (
             <EndLine view={view} />
@@ -69,6 +97,7 @@ export function HangmanOnline({ room, me, sendMove }: OnlineGameProps) {
   const others = view.boards.filter((b) => b !== mine);
   return (
     <div className="game-area">
+      {seats}
       <p className="status">
         {over ? <EndLine view={view} /> : mine ? t`Sfida simultanea: trova la parola per primo!` : t`Sfida simultanea`}
       </p>
@@ -122,7 +151,7 @@ function WordForm({ view, seconds, onSend }: FormProps) {
   }
 
   return (
-    <form className="card stack hm-word-form" onSubmit={submit}>
+    <Form className="card stack hm-word-form" onSubmit={submit}>
       <div className="row hm-form-head">
         <h2>{t`Scegli la parola segreta`}</h2>
         <TimerChip seconds={seconds} label={t`Tempo per scegliere`} />
@@ -131,37 +160,44 @@ function WordForm({ view, seconds, onSend }: FormProps) {
         {t`L'avversario dovrà indovinarla prima di sbagliare 6 lettere.`}
         {seconds !== null && ` ${t`Se il tempo finisce, la sceglie il sistema.`}`}
       </p>
-      <label htmlFor="hm-word">{t`Parola o frase`}</label>
-      <div className="password-input">
-        <input
-          id="hm-word"
-          type={show ? 'text' : 'password'}
-          value={word}
-          maxLength={HANGMAN_WORD_MAX}
-          autoComplete="off"
-          autoCapitalize="characters"
-          spellCheck={false}
-          onChange={(e) => setWord(e.target.value)}
-        />
-        <button type="button" onClick={() => setShow(!show)} aria-label={show ? t`Nascondi` : t`Mostra`}>
-          {show ? <EyeOff size={18} /> : <Eye size={18} />}
-        </button>
-      </div>
-      {check && !check.ok && <p className="error">{tr(check.error)}</p>}
-      <label htmlFor="hm-hint">{t`Indizio (facoltativo)`}</label>
-      <input
-        id="hm-hint"
+      <TextField
+        label={t`Parola o frase`}
+        error={check && !check.ok ? tr(check.error) : null}
+        control={
+          <div className="password-input">
+            <Field.Control
+              className={show ? undefined : 'masked'}
+              value={word}
+              maxLength={HANGMAN_WORD_MAX}
+              autoComplete="off"
+              autoCorrect="off"
+              data-1p-ignore
+              data-lpignore="true"
+              data-bwignore
+              data-form-type="other"
+              autoCapitalize="characters"
+              spellCheck={false}
+              onValueChange={setWord}
+            />
+            <Button onClick={() => setShow(!show)} aria-label={show ? t`Nascondi` : t`Mostra`}>
+              {show ? <EyeOff size={18} /> : <Eye size={18} />}
+            </Button>
+          </div>
+        }
+      />
+      <TextField
+        label={t`Indizio (facoltativo)`}
         value={hint}
         maxLength={HANGMAN_HINT_MAX}
-        onChange={(e) => setHint(e.target.value)}
+        onValueChange={setHint}
         placeholder={t`Es. un animale`}
       />
-      <button className="btn primary" disabled={!check?.ok}>
+      <Button type="submit" className="btn primary" disabled={!check?.ok}>
         {t`Conferma la parola`}
-      </button>
-      <button type="button" className="btn" onClick={() => onSend({ random: true })}>
+      </Button>
+      <Button className="btn" onClick={() => onSend({ random: true })}>
         <Dices size={18} /> {t`Parola a caso`}
-      </button>
-    </form>
+      </Button>
+    </Form>
   );
 }

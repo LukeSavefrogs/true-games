@@ -2,6 +2,7 @@ import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import type { BriscolaCard, BriscolaSuit } from '@veroplay/shared';
 import { cardImage, piacentinaName } from '../../components/cards/piacentine';
+import { Button } from '../../components/ui/Button';
 import './briscola.css';
 
 /** Suit names (capitalized, on their own): translate with tr() at render. */
@@ -87,9 +88,9 @@ export function PlayingCard({
     );
   }
   return (
-    <button className={cls} onClick={onClick} disabled={disabled} aria-label={cardName(card)} data-card={key}>
+    <Button className={cls} onClick={onClick} disabled={disabled} aria-label={cardName(card)} data-card={key}>
       {body}
-    </button>
+    </Button>
   );
 }
 

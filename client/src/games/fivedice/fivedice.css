@@ -1,8 +1,12 @@
 .fd-table,
-.fd-rules-body {
-  /* Players: rose and mint, as in the watercolor palette. */
+.fd-rules-body,
+.player-dialog,
+.game-bar {
+  /* Players: rose, mint, lavender and gold, as in the watercolor palette. */
   --fd-p0: light-dark(#cc4f8c, #f4a6c9);
   --fd-p1: light-dark(#1f8f84, #8ee3d8);
+  --fd-p2: light-dark(#7b55c2, #c9a6f2);
+  --fd-p3: light-dark(#a8741a, #f2d28a);
   /* Header and total rows: pale lavender; three of a kind, four of a kind, chance: pale gold; bonus: pale mint. */
   --fd-head: light-dark(#efe8f7, #3a3254);
   --fd-sum: light-dark(#fbefd6, #4a3f35);
@@ -18,49 +22,19 @@
   margin-inline: auto;
 }
 
-/* Header: you and the opponent at the sides, the round and the rolls in the middle. */
-.fd-head {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  grid-template-areas: "a mid b";
-  align-items: center;
-  gap: 0.5rem;
-  width: 100%;
-  padding: 0.55rem 0.7rem;
-  border-radius: var(--radius);
-  background: var(--card);
-  border: 1px solid var(--line);
-}
-.fd-head:not(.many) > .fd-who:first-child {
-  grid-area: a;
-}
-.fd-head > .fd-who.right {
-  grid-area: b;
-  flex-direction: row-reverse;
-  text-align: right;
-}
-/* 3 or 4 players: two rows of players, the round below. */
-.fd-head.many {
-  grid-template-columns: 1fr 1fr;
-  grid-template-areas: none;
-}
-.fd-head.many > .fd-who {
-  grid-area: auto;
-}
-.fd-head.many > .fd-round {
-  grid-area: auto / 1 / auto / -1;
-}
+/* The round and the rolls, in the tray. */
 .fd-round {
-  grid-area: mid;
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.1rem;
+  justify-content: center;
+  gap: 0.1rem 1rem;
+  margin: 0;
   color: var(--muted);
+  font-size: 0.85rem;
 }
 .fd-round b {
   color: var(--text);
-  font-size: 1.1rem;
 }
 .fd-dots {
   display: inline-flex;
@@ -76,35 +50,6 @@
 .fd-dots i.on {
   background: var(--accent);
 }
-.fd-who {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-width: 0;
-  padding: 0.25rem 0.4rem;
-  border-radius: 12px;
-  border: 2px solid transparent;
-}
-.fd-who.active {
-  border-color: var(--c);
-  background: color-mix(in srgb, var(--c) 10%, transparent);
-}
-.fd-who-text {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  line-height: 1.2;
-}
-.fd-who-text b {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.fd-who-text small {
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-}
-
 /* The score sheet: combinations on the left, the two players side by side. */
 .fd-sheet-wrap {
   width: 100%;
@@ -177,6 +122,12 @@
 .fd-sheet td.fresh {
   animation: fd-fresh 1.6s ease-out;
 }
+@keyframes fd-more {
+  from,
+  80% {
+    opacity: 1;
+  }
+}
 @keyframes fd-fresh {
   from {
     background: color-mix(in srgb, var(--ok) 35%, transparent);
@@ -219,14 +170,44 @@
 .fd-pick:not(:disabled):focus-visible {
   background: color-mix(in srgb, var(--gold) 18%, transparent);
 }
+.fd-sheet .mine {
+  background: color-mix(in srgb, var(--fd-me, var(--accent)) 9%, transparent);
+  font-weight: 700;
+}
+.fd-sheet thead th:has(.fd-who) {
+  padding: 0;
+}
+.fd-who {
+  width: 100%;
+  min-height: 2rem;
+  padding: 0.2rem 0.3rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.fd-who:hover {
+  background: color-mix(in srgb, var(--c) 12%, transparent);
+}
+.fd-who:focus-visible {
+  outline: 2px solid var(--c);
+  outline-offset: -2px;
+}
+.fd-sheet thead .seat-label {
+  justify-content: center;
+}
 .fd-pick:disabled {
   opacity: 1;
   cursor: default;
 }
 
-/* The tray: during your roll it lights up and a tap on it rolls the free dice. */
+/* The tray: during your roll it lights up and a tap on it rolls the free dice.
+   The sheet is taller than most screens: the dice stay in sight over its end. */
 .fd-tray {
-  position: relative;
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -257,12 +238,10 @@
   margin: 0;
   line-height: 1.3;
   text-align: center;
-  color: var(--muted);
-  font-size: 0.92rem;
-}
-.fd-tray.ready .fd-hint {
-  color: var(--text);
+  /* Like the title of the other games (.status). */
+  font-family: "Shantell Sans", system-ui, sans-serif;
   font-weight: 700;
+  font-size: 1.1rem;
 }
 .fd-extra {
   margin: 0;
@@ -333,23 +312,22 @@ button.fd-slot:not(:disabled) {
   border: 0;
 }
 
-.fd-box-name {
+.fd-info {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
-}
-.fd-info {
-  display: inline-grid;
-  place-items: center;
-  width: 1.5rem;
-  height: 1.5rem;
-  margin: -0.3rem 0;
-  padding: 0;
+  gap: 0.35rem;
+  max-width: 100%;
+  margin: -0.2rem -0.2rem;
+  padding: 0.2rem;
   border: 0;
-  border-radius: 50%;
+  border-radius: 6px;
   background: none;
-  color: var(--muted);
+  color: inherit;
+  font: inherit;
   cursor: pointer;
+}
+.fd-info .lucide {
+  color: var(--muted);
 }
 .fd-info:hover,
 .fd-info:focus-visible {
@@ -381,20 +359,52 @@ button.fd-slot:not(:disabled) {
   --die-size: 30px;
 }
 
+/* Wide but low screens: the dice beside the sheet. */
+@media (min-width: 560px) and (max-height: 899px) and (orientation: landscape) {
+  .fd-table {
+    display: grid;
+    grid-template: auto minmax(0, 1fr) auto / minmax(0, 560px) var(--fd-beside, 19rem);
+    justify-content: center;
+    align-items: start;
+    max-width: none;
+  }
+  .fd-table > .seats {
+    grid-area: 1 / 1 / auto / -1;
+  }
+  .fd-sheet-wrap {
+    grid-area: 2 / 1 / -1 / auto;
+  }
+  .fd-tray {
+    --die-size: 42px;
+    grid-area: 2 / 2;
+    top: 0.5rem;
+    bottom: auto;
+  }
+  .fd-dice {
+    gap: 0.6rem;
+  }
+  .fd-rules {
+    grid-area: 3 / 2;
+  }
+}
+
+/* The bar of the room has the rules already. */
+.room.playing .fd-rules {
+  display: none;
+}
 @media (max-width: 480px) {
   .fd-dice {
     gap: 0.6rem;
   }
+}
+/* Also beside the dice, on a phone on its side. */
+@media (max-width: 480px), (max-width: 1099px) and (max-height: 500px) and (orientation: landscape) {
   .fd-sheet {
     font-size: 0.88rem;
   }
   .fd-sheet th,
   .fd-sheet td {
     padding: 0.24rem 0.35rem;
-  }
-  .fd-head:not(.many) {
-    grid-template-columns: 1fr 1fr;
-    grid-template-areas: "a b" "mid mid";
   }
   .fd-sheet.cols-4 {
     font-size: 0.8rem;
@@ -408,6 +418,216 @@ button.fd-slot:not(:disabled) {
     min-width: 0;
     letter-spacing: 0;
     padding-inline: 0.15rem;
+  }
+}
+
+/*
+ * On a phone held upright the sheet takes the height between the players and the dice, and
+ * scrolls inside it. The room goes to your column, to tap in full. The dice never move:
+ * always the same box, at the same distance from the bottom.
+ */
+@media (max-width: 559px) and (orientation: portrait) {
+  :root {
+    --fd-tray: 11.7rem;
+    --fd-foot: calc(0.6rem + env(safe-area-inset-bottom));
+  }
+  /* What comes after the table (on one device) scrolls out from under the dice. */
+  .app:has(.fd-table):not(:has(.watch)) {
+    padding-bottom: calc(var(--fd-tray) + var(--fd-foot) + 0.8rem);
+  }
+  .app:has(.room.playing .fd-table) {
+    padding-bottom: calc(var(--fd-tray) + var(--fd-foot) + 0.3rem);
+  }
+  .fd-table {
+    --fd-others: 0rem;
+    --fd-above: 5.9rem;
+    --fd-room: max(9rem, 100dvh - var(--fd-above) - var(--fd-others) - var(--fd-tray) - var(--fd-foot) - 0.4rem);
+    --fd-row: clamp(32px, var(--fd-room) / 15 - 0.2px, 44px);
+    gap: 0.4rem;
+  }
+  .room.playing .fd-table {
+    --fd-above: calc(4rem + env(safe-area-inset-top));
+  }
+  /* The totals are with the names, above. */
+  .fd-sheet tfoot {
+    display: none;
+  }
+  .fd-tray {
+    box-sizing: border-box;
+    justify-content: space-between;
+    gap: 0;
+    height: var(--fd-tray);
+    padding-block: 0.4rem 0.6rem;
+  }
+  /* For one thumb: free space below the dice, to tap and roll. */
+  .fd-dice {
+    margin-bottom: 3.45rem;
+  }
+  .fd-tray:not(.watch *) {
+    position: fixed;
+    right: 1rem;
+    bottom: var(--fd-foot);
+    left: 1rem;
+    width: auto;
+  }
+  /* Two lines at most, whatever they say; the news of another 5 Dice takes their place. */
+  .fd-hint,
+  .fd-extra {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 1.92rem;
+    min-height: 0;
+    font-size: 0.85rem;
+    line-height: 1.12;
+  }
+  .fd-tray:has(.fd-extra) .fd-hint {
+    display: none;
+  }
+  .fd-round {
+    font-size: 0.75rem;
+  }
+}
+/* The same columns beside the dice, on a phone on its side. */
+@media (max-width: 559px) and (orientation: portrait),
+  (max-width: 1099px) and (max-height: 500px) and (orientation: landscape) {
+  .fd-sheet-wrap {
+    max-height: calc(var(--fd-room, 100dvh - 1.2rem));
+    padding: 0;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+  }
+  /* Whose column is whose, also while scrolling. */
+  .fd-sheet thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    box-shadow: 0 1px 0 var(--line);
+  }
+  .fd-sheet thead th.mine {
+    background: color-mix(in srgb, var(--fd-me, var(--accent)) 14%, var(--fd-head));
+  }
+  /* There is more below: it fades until the end. */
+  @supports (animation-timeline: scroll()) {
+    .fd-sheet-wrap::after {
+      content: "";
+      position: sticky;
+      bottom: 0;
+      z-index: 1;
+      display: block;
+      height: 1.6rem;
+      margin-top: -1.6rem;
+      background: linear-gradient(transparent, var(--card));
+      opacity: 0;
+      pointer-events: none;
+      animation: fd-more linear both;
+      animation-timeline: scroll(nearest);
+    }
+  }
+  .fd-sheet,
+  .fd-sheet.cols-4 {
+    font-size: 0.8rem;
+    line-height: 1.1;
+  }
+  .fd-sheet tr {
+    height: var(--fd-row, 32px);
+  }
+  .fd-sheet :is(th, td),
+  .fd-sheet.cols-4 :is(th, td) {
+    height: inherit;
+    padding: 0 0.3rem;
+  }
+  .fd-sheet tr > :first-child {
+    padding-left: 0.6rem;
+    border-left: 0;
+  }
+  .fd-sheet tr > :last-child {
+    border-right: 0;
+  }
+  .fd-sheet :is(td, thead th:not(:first-child)) {
+    width: 4rem;
+  }
+  .fd-sheet:is(.cols-3, .cols-4) :is(td, thead th:not(:first-child)) {
+    width: 2.2rem;
+  }
+  .fd-sheet .mine:is(td, thead th:not(:first-child)) {
+    width: 5.4rem;
+    font-size: 1rem;
+  }
+  .fd-sheet:is(.cols-3, .cols-4) .mine:is(td, thead th:not(:first-child)) {
+    width: 4.9rem;
+  }
+  /* Among three or four, faces and bare figures for the others. */
+  .fd-sheet:is(.cols-3, .cols-4) thead .seat-name,
+  .fd-sheet:is(.cols-3, .cols-4) td:not(.mine) .fd-of,
+  .fd-info .lucide {
+    display: none;
+  }
+  .fd-info {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+  }
+  .fd-sheet .fd-pick {
+    min-width: 0;
+    padding: 0;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+  .fd-sheet .fd-free {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+  }
+  .fd-sheet td.mine:has(.fd-pick) {
+    padding: 2px;
+  }
+  .fd-sheet .mine .fd-pick {
+    display: block;
+    width: 100%;
+    height: calc(var(--fd-row, 32px) - 5px);
+    padding: 0;
+  }
+}
+
+/* A phone on its side: the dice take the whole height beside the sheet, bigger and on two rows. */
+@media (min-width: 560px) and (max-width: 1099px) and (max-height: 500px) and (orientation: landscape) {
+  .fd-table:not(.watch *) {
+    --fd-full: calc(100dvh - 1rem);
+  }
+  /* The players are in the bar: no empty row above, so the margins match. */
+  .room.playing .fd-table {
+    row-gap: 0;
+  }
+  .fd-table:not(.watch *) .fd-sheet-wrap {
+    max-height: var(--fd-full);
+    overflow: hidden auto;
+  }
+  .fd-table:not(.watch *) .fd-tray {
+    --die-size: 4.2rem;
+    box-sizing: border-box;
+    justify-content: space-evenly;
+    height: var(--fd-full);
+    padding: 0.6rem;
+  }
+  .fd-table:not(.watch *) .fd-dice {
+    flex-wrap: wrap;
+    gap: 0.3rem 0.9rem;
+  }
+}
+/* The smallest ones: a narrower box, two dice to a row. */
+@media (min-width: 560px) and (max-width: 679px) and (max-height: 500px) and (orientation: landscape) {
+  .fd-table:not(.watch *) {
+    --fd-beside: 9.5rem;
+  }
+  .fd-table:not(.watch *) .fd-tray {
+    --die-size: 2.7rem;
+    padding: 0.4rem;
+  }
+  .fd-table:not(.watch *) .fd-hint {
+    height: 2.8rem;
+    font-size: 0.74rem;
+    line-height: 1.12;
   }
 }
 

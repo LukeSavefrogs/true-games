@@ -104,25 +104,6 @@ svg.kb-pip {
   border: 2px dashed var(--line);
 }
 
-/* Players */
-.kb-seats {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.35rem;
-}
-.kb-seat {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.3rem 0.65rem;
-  border-radius: 999px;
-  background: var(--card);
-  border: 2px solid transparent;
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-.kb-seat::before,
 .kb-who::before {
   content: "";
   display: inline-block;
@@ -130,22 +111,6 @@ svg.kb-pip {
   height: 0.65rem;
   border-radius: 50%;
   background: var(--seat);
-}
-.kb-seat.active {
-  border-color: var(--seat);
-  color: var(--text);
-  font-weight: 700;
-}
-.kb-seat.won {
-  border-color: var(--gold);
-  color: var(--gold);
-}
-.kb-seat small {
-  opacity: 0.8;
-}
-.kb-total {
-  color: var(--text);
-  font-variant-numeric: tabular-nums;
 }
 .kb-called {
   font-style: normal;
@@ -198,11 +163,25 @@ svg.kb-pip {
   --card-w: 44px;
 }
 .kb-player {
+  position: relative;
   padding: 0.4rem;
   border-radius: 12px;
   border: 2px solid transparent;
   background: color-mix(in srgb, var(--seat) 10%, transparent);
   transition: border-color 0.2s;
+}
+/* Whose cards they are, on the corner of the box. */
+.kb-player > .seat-mark {
+  position: absolute;
+  top: -9px;
+  left: -9px;
+  z-index: 1;
+  pointer-events: none;
+}
+.kb-player > .seat-mark .avatar {
+  box-shadow:
+    0 0 0 2px var(--seat),
+    0 0 0 4px var(--bg-2);
 }
 .kb-player.active {
   border-color: var(--seat);
@@ -247,8 +226,10 @@ button.kb-slot.picked {
 }
 
 .kb-center {
-  display: flex;
-  align-items: flex-end;
+  /* Fixed columns: a label changing (e.g. "In mano a te") doesn't move the piles. */
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 5.5rem));
+  align-items: end;
   justify-content: center;
   gap: 1rem;
   --card-w: 60px;
@@ -284,9 +265,14 @@ button.kb-slot.picked {
   transform: rotate(4deg);
 }
 .kb-label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-size: 0.78rem;
   color: var(--muted);
 }
+
 .kb-landed {
   animation: kb-land var(--card-land) ease-out;
 }
@@ -295,7 +281,7 @@ button.kb-slot.picked {
 }
 
 .kb-note {
-  min-height: 1.3em;
+  min-height: 2lh;
   margin: 0;
   color: var(--muted);
   justify-content: center;
@@ -303,12 +289,17 @@ button.kb-slot.picked {
 }
 .kb-snap-hint {
   margin: 0;
+  min-height: 2lh;
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
   text-align: center;
 }
+.kb-snap-hint.off {
+  visibility: hidden;
+}
 .kb-actions {
+  min-height: 3rem;
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
@@ -519,5 +510,12 @@ button.kb-slot.picked {
   }
   .kb-shout span {
     animation: none;
+  }
+}
+/* Browsers without the `lh` unit: about two lines. */
+@supports not (height: 1lh) {
+  .kb-note,
+  .kb-snap-hint {
+    min-height: 2.8em;
   }
 }

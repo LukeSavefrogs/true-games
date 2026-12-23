@@ -12,11 +12,13 @@ import {
 import { Dices, Flame, Landmark, PiggyBank, RotateCcw } from 'lucide-react';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { playSound, useOnIncrease } from '../../audio';
+import { Seats } from '../../components/Seats';
 import { TimerChip, useCountdown } from '../../components/TimerChip';
 import { TurnBanner } from '../../components/TurnBanner';
 import { FarkleCombos, formatPoints } from './FarkleCombos';
 import { DieFace, useRolling, useTumble } from '../../components/dice';
 import { Die } from './FarkleDice';
+import { Button } from '../../components/ui/Button';
 import './farkle.css';
 
 export const farkleColor = (seat: number) => `var(--fk-${seat})`;
@@ -47,7 +49,6 @@ export function FarkleTable({ view, name, you, tagYou = false, controls, onMove,
   const rolling = useRolling(view.rolls);
   const mine = current !== null && controls(current) && !rolling;
   const turnLeft = useCountdown(view.turnLeft, tick);
-  const label = (id: PlayerId) => (tagYou && id === you ? t`${ph({ name: name(id) })} (tu)` : name(id));
   const isYou = (seat: number) => view.players[seat] === you;
 
   // The dice chosen, by position: cleared at every roll and turn.
@@ -60,15 +61,18 @@ export function FarkleTable({ view, name, you, tagYou = false, controls, onMove,
   const tumble = useTumble(rolling, view.dice.length || FARKLE_DICE);
 
   const chosen = picks.map((i) => view.dice[i]);
-  const score = useMemo(() => (picks.length ? farkleScore(chosen) : null), [picks.join(), view.dice.join()]);
+  const score = useMemo(
+    () => (picks.length ? farkleScore(chosen, view.combos) : null),
+    [picks.join(), view.dice.join(), view.combos],
+  );
   const available = useMemo(
-    () => (picking || farkled ? farkleCombos(view.dice) : []),
-    [view.dice.join(), picking, farkled],
+    () => (picking || farkled ? farkleCombos(view.dice, view.combos) : []),
+    [view.dice.join(), picking, farkled, view.combos],
   );
   // Dice that score in some group: the others are dimmed.
   const useful = useMemo(
-    () => new Set(picking ? farkleSelections(view.dice).flatMap((o) => o.picks) : []),
-    [view.dice.join(), picking],
+    () => new Set(picking ? farkleSelections(view.dice, view.combos).flatMap((o) => o.picks) : []),
+    [view.dice.join(), picking, view.combos],
   );
   const total = view.turnPoints + (score?.points ?? 0);
   const canBank = !!score && farkleCanBank(view, total);
@@ -149,22 +153,19 @@ export function FarkleTable({ view, name, you, tagYou = false, controls, onMove,
 
   return (
     <div className="fk-table">
-      <div className="fk-players">
-        {view.players.map((id, i) => (
-          <div
-            key={id}
-            className={`fk-player ${i === view.turn && !over ? 'active' : ''}`}
-            style={{ ['--c' as string]: farkleColor(i) }}
-          >
-            <span className="fk-name">{label(id)}</span>
-            <b>{formatPoints(view.banked[i])}</b>
-            <span className="fk-bar" aria-hidden>
-              <span style={{ width: `${Math.min(100, (view.banked[i] / view.target) * 100)}%` }} />
-            </span>
-            {view.finalBy === i && <small className="fk-tag">{t`Traguardo!`}</small>}
-          </div>
-        ))}
-      </div>
+      <Seats
+        seats={view.players.map((id, i) => ({
+          id,
+          color: farkleColor(i),
+          active: i === view.turn && !over,
+          value: formatPoints(view.banked[i]),
+          valueLabel: t`Punti`,
+          tag: view.finalBy === i ? t`Traguardo!` : undefined,
+          progress: view.banked[i] / view.target,
+        }))}
+        name={name}
+        you={tagYou ? you : null}
+      />
       <p className="hint fk-goal">
         {view.entry
           ? t`Traguardo: ${ph({ target: formatPoints(view.target) })} punti · per entrare servono ${ph({ entry: formatPoints(view.entry) })} punti in un turno`
@@ -211,7 +212,7 @@ export function FarkleTable({ view, name, you, tagYou = false, controls, onMove,
           */}
           <div className="fk-stage">
             <div className={`fk-layer ${toRoll ? '' : 'off'}`} aria-hidden={!toRoll} inert={!toRoll}>
-              <button
+              <Button
                 className={`fk-tray fk-roll dice-roll ${farkled ? 'farkle' : ''} ${canRoll ? 'ready' : farkled ? '' : 'waiting'} ${shown.length ? '' : 'idle'}`}
                 disabled={!canRoll}
                 onClick={() => onMove({ type: 'roll' })}
@@ -225,7 +226,7 @@ export function FarkleTable({ view, name, you, tagYou = false, controls, onMove,
                 {(toRoll && shown.length ? shown : Array<number>(FARKLE_DICE).fill(1)).map((v, i) => (
                   <DieFace key={i} value={v} />
                 ))}
-              </button>
+              </Button>
               <p className={`dice-hint ${canRoll ? '' : 'off'}`} aria-hidden="true">
                 {t`Tocca i dadi per lanciarli`}
               </p>
@@ -267,17 +268,17 @@ export function FarkleTable({ view, name, you, tagYou = false, controls, onMove,
           </div>
           {/* Always in place, side by side: off when it isn't your choice. */}
           <div className="fk-actions">
-            <button className="btn" disabled={!active || !score} onClick={() => keep('roll')}>
+            <Button className="btn" disabled={!active || !score} onClick={() => keep('roll')}>
               {active && hotDice ? <Flame size={18} className="fk-hot" /> : <RotateCcw size={18} />}{' '}
               {!active ? t`Rilancia` : plural(left, { one: 'Rilancia # dado', other: 'Rilancia # dadi' })}
-            </button>
-            <button className="btn primary" disabled={!active || !canBank} onClick={() => keep('bank')}>
+            </Button>
+            <Button className="btn primary" disabled={!active || !canBank} onClick={() => keep('bank')}>
               <PiggyBank size={18} /> {t`Metti in banca`}
-            </button>
+            </Button>
           </div>
         </div>
 
-        <FarkleCombos available={rolling ? [] : available} picked={score} />
+        <FarkleCombos set={view.combos} available={rolling ? [] : available} picked={score} />
       </div>
 
       <TurnBanner

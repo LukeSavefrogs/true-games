@@ -14,14 +14,17 @@ import {
   type PlayerId,
 } from '@veroplay/shared';
 import { useEffect, useState } from 'react';
+import { Choice } from '../../components/ui/Choice';
 import type { LocalMode } from '..';
+import { CPU_THINK_MS, varyCpuPause } from '../cpuTiming';
 import { SaveScope, useSaved } from '../saveLocal';
-import { CPU_DELAY_MS } from '../../components/cards/timing';
+import { FLIGHT } from '../../components/cards/timing';
 import { useTurnGap } from '../../components/cards/useTurnGap';
 import { LocalEnd } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { TurnBanner } from '../../components/TurnBanner';
 import { DominoTable, sideColor, sideName, SummaryDialog, useSummary } from './DominoTable';
+import { Button } from '../../components/ui/Button';
 
 /** Against the computer only: the hands are secret, so there is no game on one device. */
 export function DominoLocal(_: { mode: LocalMode }) {
@@ -36,18 +39,19 @@ export function DominoLocal(_: { mode: LocalMode }) {
       <div className="game-area">
         <div className="card stack center dm-setup">
           <h2>{t`Allenamento contro il computer`}</h2>
-          <div className="segmented" role="group" aria-label={t`Giocatori`}>
-            <button className={count === 2 ? 'active' : ''} onClick={() => setCount(2)}>
-              {t`1 contro 1`}
-            </button>
-            <button className={count === 4 ? 'active' : ''} onClick={() => setCount(4)}>
-              {t`4 giocatori`}
-            </button>
-          </div>
+          <Choice
+            label={t`Giocatori`}
+            options={[
+              { value: 2, label: t`1 contro 1` },
+              { value: 4, label: t`4 giocatori` },
+            ]}
+            value={count}
+            onChange={setCount}
+          />
           <GameOptionsForm defs={defs} values={rules} onChange={setRules} />
-          <button className="btn primary" onClick={() => setPlaying(true)}>
+          <Button className="btn primary" onClick={() => setPlaying(true)}>
             {t`Inizia`}
-          </button>
+          </Button>
           <p className="hint">
             {t`Attacca le tessere con lo stesso numero delle estremità libere. Chi resta senza tessere vince la mano e prende i pallini degli avversari.`}
           </p>
@@ -105,7 +109,10 @@ function DominoLocalGame({ ids, rules, onChange }: { ids: PlayerId[]; rules: Gam
   // The computers play after a pause, while the summary is closed.
   useEffect(() => {
     if (!current || !isCpu(current) || summary.open) return;
-    const timer = setTimeout(() => play(dominoCpuMove(dominoView(state, current)), current), CPU_DELAY_MS);
+    const timer = setTimeout(
+      () => play(dominoCpuMove(dominoView(state, current)), current),
+      FLIGHT.durationMs + varyCpuPause(CPU_THINK_MS),
+    );
     return () => clearTimeout(timer);
   }, [state, current, summary.open]);
 
@@ -149,6 +156,7 @@ function DominoLocalGame({ ids, rules, onChange }: { ids: PlayerId[]; rules: Gam
         canPlay={current === 'tu' && !summary.open}
         onMove={(m) => play(m, 'tu')}
         clock={clock}
+        you="tu"
       />
       {!summary.open && (
         <TurnBanner
@@ -161,9 +169,9 @@ function DominoLocalGame({ ids, rules, onChange }: { ids: PlayerId[]; rules: Gam
       )}
       {summary.open && <SummaryDialog view={view} name={name} onClose={closeSummary} />}
       {result && <LocalEnd result={result} name={nameOf} you="tu" onRematch={rematch} />}
-      <button className="btn" onClick={onChange}>
+      <Button className="btn" onClick={onChange}>
         {t`Cambia avversari o regole`}
-      </button>
+      </Button>
       <p className="hint">{t`Le partite contro il computer non assegnano punti in classifica.`}</p>
     </div>
   );

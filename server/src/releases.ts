@@ -17,3 +17,13 @@ export function newReleases(saved: readonly string[], addedAt: Readonly<Record<s
     .filter((g) => !saved.includes(g))
     .map((gameId) => ({ gameId, liveAt: first && pushed(gameId) ? addedAt[gameId] : now }));
 }
+
+/**
+ * The games not announced yet, oldest first. The migration that made the
+ * table recorded the games released up to v0.8.2, so they aren't announced.
+ */
+export function newGames(saved: readonly string[], addedAt: Readonly<Record<string, string>>) {
+  return Object.keys(addedAt)
+    .filter((g) => !saved.includes(g))
+    .sort((a, b) => Date.parse(addedAt[a]) - Date.parse(addedAt[b]));
+}

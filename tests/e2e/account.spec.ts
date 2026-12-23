@@ -10,7 +10,7 @@ async function register(page: Page, username: string, email: string, password: s
   const ip = Array.from({ length: 4 }, () => 1 + Math.floor(Math.random() * 250)).join('.');
   await page.setExtraHTTPHeaders({ 'x-forwarded-for': ip });
   await open(page, '/account');
-  await page.getByRole('button', { name: 'Registrati' }).click();
+  await page.getByRole('tab', { name: 'Registrati' }).click();
   await page.locator('#username').fill(username);
   await page.locator('#email').fill(email);
   await page.locator('#new-password').fill(password);
@@ -22,7 +22,7 @@ async function login(page: Page, user: string, password: string) {
   await open(page, '/account');
   await page.locator('#login').fill(user);
   await page.locator('#password').fill(password);
-  await page.getByRole('button', { name: 'Accedi', exact: true }).last().click();
+  await page.getByRole('button', { name: 'Accedi', exact: true }).click();
   await expect(page).toHaveURL(/\/games$/);
 }
 
@@ -42,7 +42,7 @@ test('registration sends a welcome email whose link confirms the address', async
 test('favorites of an account follow it to another device', async ({ page, browser }) => {
   const dario = unique('dario');
   await register(page, dario, `${dario}@example.com`, 'password-dario');
-  await open(page, '/games');
+  await open(page, '/games/all');
   await page.getByRole('button', { name: 'Aggiungi Tris ai preferiti' }).click();
   await expect(page.getByRole('button', { name: 'Togli Tris dai preferiti' })).toBeVisible();
 
@@ -51,7 +51,7 @@ test('favorites of an account follow it to another device', async ({ page, brows
   await expect(page.getByRole('button', { name: 'Togli Tris dai preferiti' })).toBeVisible();
   const other = await (await browser.newContext()).newPage();
   await login(other, dario, 'password-dario');
-  await open(other, '/games');
+  await open(other, '/games/all');
   await expect(other.getByRole('button', { name: 'Togli Tris dai preferiti' })).toBeVisible();
 });
 
@@ -80,6 +80,57 @@ test('a forgotten password is reset through the emailed link', async ({ page, br
   await open(old, '/account');
   await old.locator('#login').fill(elena);
   await old.locator('#password').fill('password-elena');
-  await old.getByRole('button', { name: 'Accedi', exact: true }).last().click();
+  await old.getByRole('button', { name: 'Accedi', exact: true }).click();
   await expect(old.locator('.error')).toBeVisible();
+});
+
+test('a profile link shows the stats to a guest, and lets an account ask for friendship', async ({ page, browser }) => {
+  const fabio = unique('fabio');
+  const giada = unique('giada');
+  await register(page, fabio, `${fabio}@example.com`, 'password-fabio');
+
+  const guest = await (await browser.newContext()).newPage();
+  await open(guest, `/user/${fabio.toUpperCase()}`); // any case
+  await expect(guest.getByRole('heading', { name: fabio })).toBeVisible();
+  await expect(guest.getByText('Non ancora in classifica')).toBeVisible();
+  await expect(guest.getByText(`${fabio}@example.com`)).toHaveCount(0);
+
+  // Where the browser can't share, the link is copied.
+  await guest.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+  await guest.evaluate(() => Object.defineProperty(navigator, 'share', { value: undefined }));
+  await guest.getByRole('button', { name: 'Condividi profilo' }).click();
+  await expect(guest.getByRole('button', { name: 'Link copiato' })).toBeVisible();
+  await expect(guest.getByRole('status').filter({ hasText: 'Link copiato' })).toHaveCount(1); // announced
+  expect(await guest.evaluate(() => navigator.clipboard.readText())).toMatch(new RegExp(`/user/${fabio}$`));
+
+  // With an account, from the same page.
+  await register(guest, giada, `${giada}@example.com`, 'password-giada');
+  await open(guest, `/user/${fabio}`);
+  await guest.getByRole('button', { name: 'Aggiungi agli amici' }).click();
+  await expect(guest.getByText('Richiesta inviata')).toBeVisible();
+
+  // The other player accepts from the profile, and both see it at once.
+  await open(page, `/user/${giada}`);
+  await page.getByRole('button', { name: 'Accetta richiesta' }).click();
+  await expect(page.locator('.profile-actions').getByText('Amici', { exact: true })).toBeVisible();
+  await expect(guest.locator('.profile-actions').getByText('Amici', { exact: true })).toBeVisible();
+});
+
+test('signing in from a profile goes back to it', async ({ page, browser }) => {
+  const ivo = unique('ivo');
+  await register(page, ivo, `${ivo}@example.com`, 'password-ivo');
+
+  const guest = await (await browser.newContext()).newPage();
+  await open(guest, `/user/${ivo}`);
+  await guest.getByRole('link', { name: 'Accedi per aggiungere agli amici' }).click();
+  await guest.locator('#login').fill(ivo);
+  await guest.locator('#password').fill('password-ivo');
+  await guest.getByRole('button', { name: 'Accedi', exact: true }).click();
+  await expect(guest).toHaveURL(new RegExp(`/user/${ivo}$`));
+  await expect(guest.getByRole('link', { name: 'Modifica profilo' })).toBeVisible();
+});
+
+test('a profile link to nobody says so', async ({ page }) => {
+  await open(page, '/user/nessuno_qui');
+  await expect(page.getByText('Giocatore non trovato')).toBeVisible();
 });

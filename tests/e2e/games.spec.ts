@@ -8,7 +8,9 @@ test('every game and device mode opens', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(`${page.url()}: ${e.message}`));
 
-  await open(page, '/games');
+  await open(page, '/games/all');
+  // Reading the links doesn't wait for them to show.
+  await expect(page.locator('a[href^="/game/"]').first()).toBeVisible();
   const games = await page
     .locator('a[href^="/game/"]')
     .evaluateAll((links) => [

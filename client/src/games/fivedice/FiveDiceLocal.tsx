@@ -9,14 +9,17 @@ import {
   type PlayerId,
 } from '@veroplay/shared';
 import { useEffect } from 'react';
+import { Choice } from '../../components/ui/Choice';
 import type { LocalMode } from '..';
+import { CPU_ROLL_MS, CPU_THINK_MS, varyCpuPause } from '../cpuTiming';
+import { DICE_ROLL_MS } from '../../components/dice';
 import { SaveScope, useSaved } from '../saveLocal';
 import { LocalEnd } from '../../components/EndScreen';
 import { tr } from '../../i18n';
 import { SetupButton } from '../../marathon/SetupButton';
-import { DICE_ROLL_MS } from '../../components/dice';
 import { FiveDiceRules } from './FiveDiceRules';
 import { FiveDiceTable } from './FiveDiceTable';
+import { Button } from '../../components/ui/Button';
 import './fivedice.css';
 
 const LEVEL_NAMES: Record<FiveDiceLevel, MessageDescriptor> = {
@@ -24,9 +27,6 @@ const LEVEL_NAMES: Record<FiveDiceLevel, MessageDescriptor> = {
   media: msg`Media`,
   difficile: msg`Difficile`,
 };
-
-/** The computer waits for the dice to stop, then thinks a moment. */
-const CPU_DELAY = { roll: 800, think: DICE_ROLL_MS + 1000 };
 
 /** Against the computer only: 5 Dice has no game for several people on one device. */
 export function FiveDiceLocal(_: { mode: LocalMode }) {
@@ -39,23 +39,27 @@ export function FiveDiceLocal(_: { mode: LocalMode }) {
       <div className="game-area">
         <div className="card stack center">
           <h2>{t`Allenamento contro il computer`}</h2>
-          <div className="segmented" role="group" aria-label={t`Giocatori`}>
-            {([2, 3, 4] as const).map((n) => (
-              <button key={n} className={n === players ? 'active' : ''} onClick={() => setPlayers(n)}>
-                {n === 2 ? t`1 contro 1` : t`Tu e ${ph({ cpus: n - 1 })} computer`}
-              </button>
-            ))}
-          </div>
-          <div className="segmented" role="group" aria-label={t`Difficoltà`}>
-            {(Object.keys(LEVEL_NAMES) as FiveDiceLevel[]).map((d) => (
-              <button key={d} className={d === level ? 'active' : ''} onClick={() => setLevel(d)}>
-                {tr(LEVEL_NAMES[d])}
-              </button>
-            ))}
-          </div>
-          <button className="btn primary" onClick={() => setPlaying(true)}>
+          <Choice
+            label={t`Giocatori`}
+            options={([2, 3, 4] as const).map((n) => ({
+              value: n,
+              label: <>{n === 2 ? t`1 contro 1` : t`Tu e ${ph({ cpus: n - 1 })} computer`}</>,
+            }))}
+            value={players}
+            onChange={setPlayers}
+          />
+          <Choice
+            label={t`Difficoltà`}
+            options={(Object.keys(LEVEL_NAMES) as FiveDiceLevel[]).map((d) => ({
+              value: d,
+              label: tr(LEVEL_NAMES[d]),
+            }))}
+            value={level}
+            onChange={setLevel}
+          />
+          <Button className="btn primary" onClick={() => setPlaying(true)}>
             {t`Inizia`}
-          </button>
+          </Button>
         </div>
       </div>
     );
@@ -98,7 +102,7 @@ function FiveDiceGame({ ids, level, onChange }: { ids: PlayerId[]; level: FiveDi
     if (!current || !isCpu(current)) return;
     const timer = setTimeout(
       () => advance(fivedice.applyMove(state, fiveDiceCpuMove(state, level), current)),
-      state.rolls ? CPU_DELAY.think : CPU_DELAY.roll,
+      state.rolls ? DICE_ROLL_MS + varyCpuPause(CPU_THINK_MS) : varyCpuPause(CPU_ROLL_MS),
     );
     return () => clearTimeout(timer);
   }, [state, current, level]);

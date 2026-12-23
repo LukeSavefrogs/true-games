@@ -2,11 +2,11 @@
 
 ## Finding a game
 
-Tap **Browse our games** to open the catalogue.
+Tap **Browse our games**, then choose what to play: **All games**, **Board**, **Cards and Dice**, **Arcade**, **Casual** or **Logic**. A game can be in more than one. **Categories** takes you back to the choice.
 
-- Tap the star on a game to make it a favorite: favorites always stay at the top.
-- **Sort** orders the other games: newest, alphabetical, or the ones you play most.
-- Search a game by name, or show only the games for a number of players.
+- Tap the star on a game to make it a favorite: favorites stay at the top, except in the two **Most played** orders.
+- The button with two arrows shows the order of the other games. Tap it to choose **Newest**, **Alphabetical**, **Most played by you** or **Most played by all**: your choice is remembered on this device.
+- Search a game by name, or by another name it is known by. **Filters** shows only the games for a number of players or of a category (cards, board, dice, strategy, puzzles, words, arcade, quick, party).
 
 Every game has its **Rules**, before the game and during it.
 
@@ -15,7 +15,7 @@ Every game has its **Rules**, before the game and during it.
 - **Online**: create a room and share the link, or invite your friends. Online games give points.
 - **Against the computer**: on your device, at the level you choose.
 - **On the same device**: two players take turns on one screen.
-- **Alone**: single-player games such as Snake, Sudoku, 2048 and Gioco del 15.
+- **Alone**: single-player games such as Snake, Sudoku, 2048, Gioco del 15, Catch the Mole, Block Rain and Block Puzzle.
 
 Only one single-player game can stay unfinished. If you start another game, the app asks first, then closes the unfinished one as lost.
 
@@ -29,9 +29,25 @@ The result shows over the table. Tap the arrow to make it smaller and look at th
 
 ## Marathon
 
-A challenge between two players over 3 or 5 different games. Tap **Marathon** under the catalogue's title.
+A challenge between two players over 3 or 5 different games. Tap **Marathon** next to the categories.
 
-1. Each player picks a game in turn.
+1. Each player picks a game in turn. Games without a winner, such as Paper Secrets and DrawPass, are not in the list.
 2. You play them in order. Whoever wins the most games wins the marathon.
 
 Online, the winner gets a bonus of 15 points (3 games) or 25 points (5 games), if the games lasted at least a minute each on average.
+
+## Tournament
+
+An online knockout for 6 or 14 players, all on the same game. Tap **Tournament**, next to **Marathon**.
+
+1. Choose the game and the number of players, then create the room and share its code.
+2. In the room, whoever created it can change the rules. When the room is full, they tap **Start the tournament**.
+3. The bracket is drawn at random. Two players skip the first round.
+4. Your matches open by themselves. Win to go on, lose and you're out.
+5. While you wait, or once you're out, tap a match in progress in the bracket to watch it.
+
+- A draw is played again. After 3 draws, the match is decided at random.
+- If you leave a match, or don't arrive within 3 minutes, you lose it. The same if you don't move for 5 minutes when it's your turn.
+- Until you're out, you can't enter other online games.
+
+Every game gives its usual points. The winner of the tournament gets a bonus of 25 points (6 players) or 50 points (14 players), if their games lasted at least a minute each on average.

@@ -32,7 +32,7 @@ Se su `main` è arrivata una nuova migrazione mentre la tua PR era aperta, un te
 
 ## Copiare i dati
 
-Per copiare giocatori, risultati, missioni e account in un altro database vuoto:
+Per copiare giocatori, risultati, partite giocate sul dispositivo, missioni, account e i giochi già usciti e annunciati in un altro database vuoto:
 
 ```sh
 docker compose run --rm deps npm run db:copy -w server -- file:/app/data/veroplay.db libsql://….turso.io

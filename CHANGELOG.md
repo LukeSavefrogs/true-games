@@ -4,298 +4,326 @@
 
 All notable changes to this project will be documented in this file.
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- **DrawPass** _(new game)_: the telephone game with drawings, online for 2 to 10 players. Write a phrase (or let the game make one up), draw the one you get, guess what others drew, then look through the albums together to see how each phrase changed.
+- **Tournament** _(new mode)_: an online knockout for 6 or 14 players, with any game for two. The winner earns 25 or 50 bonus points. While you wait, or once out, you can watch the other matches from the bracket. Tap **Tournament**, next to **Marathon**.
+
 ### Changed
 
-- **Hangman**: 100 words per category in every language, up from 48,
-  so the same words come back less often.
+- **Rooms**: during a game, online or on your device, a slim bar takes the place of the row with the players, so the game has more space and the chat button never covers it. Tap the avatars, or the name of the game when you play alone, to see the names, the rules, the room code and the spectator screen. It also shows the points, cards or time of each player, once instead of twice. On a computer the bar is beside the game, with the names always in sight.
+- **Burraco**: the target is next to the points of each team, and the number of the hand is in the list of the players, so the table has more space.
+- **Game of the Goose**: the list of the players shows the square each one has reached. On a computer, or with the phone on its side, the dice are beside the board, always in sight.
+- **Ludo**: on a computer, or with the phone on its side, the die is beside the board, always in sight.
+- **Change!**: each group of cards has the picture of its player on the corner.
+- **Scopa, Dominoes and Rubamazzo**: the table looks like the other card games, with the players on it and whose turn it is at the top.
+- **Keyboard and screen readers**: every window, menu, list and setting can be used without a mouse or a touch, and closing a window takes you back to where you were.
+- **Game rules and settings**: what you turn on and off is now a switch, and the lists look the same on every device.
+
+### Fixed
+
+- **Timed challenges**: the short versions of a game no longer complete its challenge: a single hand of Scopa or Domino, Rapid Burraco, quick Air Hockey and Rock, Paper, Scissors, or Chess with a short clock.
+- **5 Dice**: the dice stay in sight on every screen, below the score sheet or beside it, and on a phone the sheet scrolls inside its own box, with your column bigger than the others. Tap the face over a column to see whose it is, with their points.
+- **Rooms**: on a computer, the row with the players is now in line with the rest of the page.
+- **Rooms**: on small phones the code of the room no longer goes off the screen.
+
+## [0.13.0] - 2026-12-21
+
+### Added
+
+- **Paper Secrets** _(new game)_: the folded paper game, online for 2 to 10 players. Answer a question (who, where, when, what they said…), fold the sheet and pass it on without seeing what the others wrote, then unfold the sheets together and read the absurd stories. With **Show names**, the host reveals who wrote what.
+- **Board Rent**: two options for quicker games, also one against one. **Deal half the properties at random** gives half the properties to the players for free at the start, and **Progressive rents** makes rents 1.5× once everyone has completed a lap and 2× after 5 laps.
+- **Board Rent**: before the game, everyone chooses a pawn and a colour that nobody else has.
+- **Board Rent**: **Offer a draw** ends the game with no winner if all the other players accept.
+- **Board Rent**: **Lift mortgages** lifts several mortgages at once, showing the total before you confirm.
+- **Board Rent**: at an auction, **Raise…** lets you write your own bid, and the time stops while you write it.
+- **Discord**: a button in the top bar takes you to the site's Discord server.
+
+### Changed
+
+- **Game catalogue**: it now opens on six cards, **All games**, **Board**, **Cards and Dice**, **Arcade**, **Casual** and **Logic**. Choose one to see its games. The **Filters** also have a new **Party** category.
+- **Board Rent**: a rent you pay or collect shows in a short banner over the board, without stopping the game, and the list of what happened is folded away under **What happened**.
+- **Board Rent**: cards and payments show over the board without blocking it, and close by themselves after a few seconds or with a tap.
+
+### Fixed
+
+- **Dialogs**: scrolling inside a window no longer moves the page behind it.
+- **App updates**: if the site stays blank after an update, it now repairs itself and reloads. If it is already blank, close the app and open it again.
+
+## [0.12.1] - 2026-12-19
+
+### Added
+
+- **Board Rent**: sell houses and mortgage properties together from **Sell and mortgage**, even when you don't have enough money for the property you stopped on.
+- **Board Rent**: a clock shows how long the game has lasted, at the end too.
+
+### Changed
+
+- **Board Rent**: the two decks of cards are now in the middle of the board, with the dice below.
+
+### Fixed
+
+- **Board Rent**: on the way out of prison, the fee is paid and the bars go up before the pawn moves, not once it has stopped.
+- **App updates**: on a slow connection, the app now updates as soon as the new version is ready, if you haven't touched the page yet.
+- **App updates**: opening the app while the site is being updated no longer risks leaving a blank page.
+- **Online rooms**: a room stays open for 30 minutes while you are away, so friends who open its link no longer get "Room not found" because you switched to another app to send it. Opening the site on another device or tab no longer takes you out of the room either. If you close the tab during a game, **Back to the game** takes you back to it.
+
+## [0.12.0] - 2026-12-19
+
+### Added
+
+- **Board Rent** _(new game)_: buy properties, build houses and hotels and charge rent to bankrupt the others. For 2 to 6 players, online or against the CPU, with auctions, trades and mortgages. Tap a property to see its contract.
+
+### Changed
+
+- **Catch the Mole** and **15 Puzzle**: new covers in the game catalogue.
+
+### Fixed
+
+- **Habanero**: online, a player who is already out can leave the room, or lose the connection, without stopping the game for the others.
+
+## [0.11.0] - 2026-12-18
+
+### Added
+
+- **Habanero**: now for up to 6 players, online or against the CPU. From 4 players on the deck grows with the table and has three new cards, "High Flame" (a player draws 2 cards, unless they raise or spit), "Hand in the Pot" (name a card and steal it) and "Garlic Clove" (every opponent discards a card).
+- **Snake**: new Shield Potion, which shows up now and then from the 30th fruit on and lets the snake go through its own body for 8 seconds. Three new missions unlock three new skins.
+- **Farkle**: new **Combinations** option, where "Essential" leaves out the straight, three pairs and two triplets, for fewer Hot Dice and big turns.
+- **Profile**: every account now has its own page to share, with level, stats and points in each game. Anyone with the link can see it, even without an account, and send a friend request from there. Open it from the names in the leaderboard and friends too.
+
+### Fixed
+
+- **Farkle** and **5 Dice**: three of a kind is no longer called "Tic-Tac-Toe" in English and "Tres en raya" in Spanish.
+- **Phones and tablets**: tapping a button, a card or a description no longer selects its words or opens Chrome's search panel.
+- **Habanero**: the cover in the game catalogue no longer shows Italian text when the site is in English or Spanish.
+
+## [0.10.0] - 2026-12-18
+
+### Added
+
+- **Block Puzzle** _(new game)_: a single-player wooden puzzle. Place the pieces anywhere on the board to fill rows and columns (and 3×3 boxes on the 9×9 board), by dragging or tapping.
+- **Game search**: you can now find a game by the other names it is known by too, e.g. "Four in a Row" for **Line 4**.
+
+### Changed
+
+- **Computer screens**: every page now has the same width, so the top bar no longer moves from one page to another. The profile has two columns, and the leaderboard, friends and **What's new** use the whole page. Phones held upright look as before.
+- **Game catalogue**: the sort button now shows the order in use, and your choice is remembered when you open the site again. You can now order by the games **Most played by you** or **Most played by all**, where favorites don't go first, and games against the CPU, on the same device and single-player count too.
+
+### Fixed
+
+- **Block Rain**, **Snake**, **Sudoku**, **2048**, **15 Puzzle** and **Catch the Mole**: the end-of-game result now shows in the middle of the screen, like in the other games, instead of over the board.
+- **Rock, Paper, Scissors**: against the CPU, the final sound no longer plays before the last round is revealed.
+
+## [0.9.0] - 2026-12-18
+
+### Added
+
+- **Block Rain** _(new game)_: a single-player game where you fit the falling blocks together to fill whole lines, with three difficulties.
+- **Notifications**: when a new version brings new games, players with notifications on get a notification about them. Turn it off under **New games** in the profile.
+- **Habanero** _(new game)_: a card game for 2 to 4 players, online or against the CPU (three levels, up to three opponents). Play your action cards and then draw, and whoever draws a "Habanero" without a "Glass of Milk" is out. The last one left wins, and "Spit" cancels a card even outside your turn.
+
+### Fixed
+
+- **Hangman**: the secret word no longer brings up the browser's saved passwords or the password manager's offer to save it.
+
+## [0.8.2] - 2026-12-18
+
+### Fixed
+
+- **Updates**: outside a game, reloading the page now loads the new version of the site instead of keeping the old one. During a game, a notice says it will update when you leave the game.
+
+## [0.8.1] - 2026-12-18
+
+### Added
+
+- **Dominoes**: drag a tile onto the table to play it, or tap it as before.
+
+### Changed
+
+- The CPU takes more time to think before each move, in every game, and its pauses vary a little, so its moves are easier to follow.
+- **End screen**: a tap outside the result no longer hides it; shrink it with its arrow button (or Esc).
+
+### Fixed
+
+- **Italian Checkers**: a multiple capture now shows every jump, one after the other, so you can see why your pieces were taken. The moving piece slides over the board instead of under the light squares.
+- **Leaderboard**: long titles and names no longer push the table off the screen on phones, since level and title wrap under the name.
+- **End screen**: the result now always shows in the middle of the screen, also on short phones or when the browser bar is visible.
+
+## [0.8.0] - 2026-12-17
+
+### Added
+
+- **Catch the Mole** _(new game)_: an arcade game where you tap the moles, not the bunny. Alone (60 seconds or **Three lives**) or 1 vs 1, online or on the same device.
+- **Catalog**: games are grouped into categories, a game also in several, shown on its page; the **Filters** panel by the search picks several player counts and categories.
+
+### Changed
+
+- **Card games and Dominoes**: shorter waits between turns. You can play almost right away when the turn passes to you, and the CPU moves shortly after the last card lands.
+- **Hangman**: 100 words per category in every language, up from 48, so the same words come back less often.
+- **Snake**: turns respond faster, in about 60 ms instead of up to 190 ms.
+
+### Fixed
+
+- **Card games**: the table, the piles and your hand stay still when texts change or cards fly in, and cards landing together no longer overlap wrongly for a moment.
 
 ## [0.7.1] - 2026-12-17
 
 ### Fixed
 
-- **Friends**: 30 seconds after an invite, **Invite again** sends it
-  again, in case the friend missed or dismissed it.
-- **Online games**: taps made while the server isn't answering are no
-  longer played later; a card says the connection is lost and it comes
-  back in a few seconds.
+- **Friends**: 30 seconds after an invite, **Invite again** sends it again, in case the friend missed or dismissed it.
+- **Online games**: taps made while the server isn't answering are no longer played later; a card says the connection is lost and it comes back in a few seconds.
 
 ## [0.7.0] - 2026-12-16
 
 ### Added
 
-- **5 Dice**: new dice game for 2–4 players, online or against the
-  computer: three rolls a turn, lock the dice you want to keep and fill
-  the 13 boxes of the score sheet.
-- **Notifications**: turn them on in the profile to get game invitations
-  and friend requests even with the app closed, and choose which ones you
-  want. Friends can then invite you even when you're offline.
-- **Games on this device**: reloading the page no longer loses a game
-  against the computer or with friends on the same screen: it goes on
-  where you left it.
+- **5 Dice** _(new game)_: dice game for 2–4 players, online or against the CPU. You get three rolls a turn, lock the dice you want to keep and fill the 13 boxes of the score sheet.
+- **Notifications**: turn them on in the profile to get game invitations and friend requests even with the app closed, and choose which ones you want. Friends can then invite you even when you're offline.
+- **Games on this device**: reloading the page no longer loses a game against the CPU or with friends on the same screen, and it goes on where you left it.
 
 ### Changed
 
-- **Dice**: Ludo, Farkle, 5 Dice and Game of the Goose now share the
-  same ivory dice, in both themes, with the same roll and the same "your
-  turn" glow. Someone else's turn always fades the dice.
-- **Faster start**: the site opens sooner, because each game downloads
-  only when you open it.
-- **Computer screens**: the catalogue shows more games per row, a game's
-  page puts the picture beside the ways to play and boards (Chess, Line 4,
-  Sudoku and others) grow with the window. Phones look as before.
-- **Game names**: Four in a Row is now called Line 4, Memory is now At a
-  Glance and Kaboo is now Change! Rules, records and missions stay the
-  same.
-- **Snake**: in Classic mode the snake stops speeding up once it reaches
-  the Hard speed, so long games stay playable.
-- **"Your turn"**: tapping anywhere on the screen closes the reminder
-  without making a move. It now waits 10 seconds instead of 5, and 30 in
-  Burraco, Chess and Italian Checkers, so it doesn't break your thinking.
+- **Dice**: Ludo, Farkle, 5 Dice and Game of the Goose now share the same ivory dice, in both themes, with the same roll and the same "your turn" glow. Someone else's turn always fades the dice.
+- **Faster start**: the site opens sooner.
+- **Computer screens**: the catalogue shows more games per row, a game's page puts the picture beside the ways to play and boards (Chess, Line 4, Sudoku and others) grow with the window. Phones look as before.
+- **Game names**: Four in a Row is now called Line 4, Memory is now At a Glance and Kaboo is now Change! Rules, records and missions stay the same.
+- **Snake**: in Classic mode the snake stops speeding up once it reaches the Hard speed, so long games stay playable.
+- **"Your turn"**: tapping anywhere on the screen closes the reminder without making a move. It now waits 10 seconds instead of 5, and 30 in Burraco, Chess and Italian Checkers, so it doesn't break your thinking.
 
 ### Fixed
 
-- **Timed challenges**: the short versions of a game no longer complete
-  its challenge: a single hand of Scopa or Domino, Rapid Burraco, quick
-  Air Hockey and Rock, Paper, Scissors, or Chess with a short clock.
-
-- **Top bar**: the Leaderboard icon shows its name when you hover over
-  it, like the sound and profile icons.
-- **Online games**: the phone's or browser's back button now asks before
-  leaving a game in progress, as it already did in games on this device.
+- **Top bar**: the Leaderboard icon shows its name when you hover over it, like the sound and profile icons.
+- **Online games**: the phone's or browser's back button now asks before leaving a game in progress, as it already did in games on this device.
 
 ## [0.6.0] - 2026-12-16
 
 ### Added
 
-- **Burraco**: Italian rules for 2, 3 or 4 players (1 vs 1, alone or in
-  pairs), online or against the computer, to 1005, 1505 or 2005 points,
-  with automatic scores and cards you drag to meld, add or discard.
-- **Game catalog**: search games by title (even with a few typos) and
-  filter them by number of players (1 for single-player games, up to 6).
-- **Hangman**: choose the on-screen keyboard, in alphabetical order or
-  QWERTY like a computer keyboard; the choice is remembered.
+- **Burraco** _(new game)_: Italian rules for 2, 3 or 4 players (1 vs 1, alone or in pairs), online or against the CPU, to 1005, 1505 or 2005 points, with automatic scores and cards you drag to meld, add or discard.
+- **Game catalog**: search games by title (even with a few typos) and filter them by number of players (1 for single-player games, up to 6).
+- **Hangman**: choose the on-screen keyboard, in alphabetical order or QWERTY like a computer keyboard; the choice is remembered.
 
 ### Changed
 
-- **Games on the device**: leaving a game in progress (the arrow, the
-  browser's back button or "Change opponents or rules") asks first, so
-  a game against the computer or on the same screen isn't lost by
-  mistake.
-- **Small fixes around the site**: tab labels keep their own capitals
-  ("Gioco del 15", not "Gioco Del 15"); the Records tab shows one
-  message when empty; on phones the leaderboard's games sit in one row to
-  swipe; personal stats add the win rate; game pictures are a little
-  dimmer in the dark theme; audio setting names no longer wrap; a room code
-  that isn't found explains why and lets you type another one.
-- **Rematch**: online, the rematch needs every player to ask for it, and
-  the end screen shows who already did (pressing again takes it back).
-  Then the room goes back to the lobby, where the host can change the
-  rules and start; the end screen no longer shows the rules. If a player
-  leaves after the game, the others stay on the result, with that player's
-  name still on the table and the rematch disabled.
+- **Games on the device**: leaving a game in progress (the arrow, the browser's back button or **Change opponents or rules**) asks first, so a game against the CPU or on the same screen isn't lost by mistake.
+- **Small fixes around the site**: on phones the leaderboard's games sit in one row to swipe; personal stats add the win rate; a room code that isn't found explains why and lets you type another one.
+- **Rematch**: online, the rematch needs every player to ask for it, and the end screen shows who already did (pressing again takes it back). Then the room goes back to the lobby, where the host can change the rules and start; the end screen no longer shows the rules. If a player leaves after the game, the others stay on the result, with that player's name still on the table and the rematch disabled.
 
 ### Fixed
 
-- **Leaderboard**: opened directly (link or reload), it no longer says
-  "Server unreachable" with the server up; if loading fails, a
-  "Try again" button reloads it.
-- **Light theme**: with Chrome's "Dark theme" for websites on (Android),
-  the dice and other light details no longer turn dark and unreadable:
-  the app keeps the theme chosen in the menu.
-- **Rubamazzo**: the table always has room for two rows of cards, so it
-  no longer grows when the fifth card arrives; a single row sits in the
-  middle.
+- **Leaderboard**: opened directly (link or reload), it no longer says "Server unreachable" with the server up; if loading fails, a **Try again** button reloads it.
+- **Light theme**: with Chrome's "Dark theme" for websites on (Android), the dice and other light details no longer turn dark and unreadable, since the app keeps the theme chosen in the menu.
+- **Rubamazzo**: the table always has room for two rows of cards, so it no longer grows when the fifth card arrives; a single row sits in the middle.
 
 ## [0.5.0] - 2026-12-15
 
 ### Added
 
-- **15 Puzzle**: a new single-player sliding puzzle with pastel tiles in
-  a wooden tray. Tap, drag or swipe the tiles (or use the arrow keys) to
-  put them back in order from 1 to 15; every shuffle can be solved. Time
-  and moves on screen, your records, the game saved to resume and
-  single-player missions, like solving it in 80 moves or under a minute.
+- **15 Puzzle** _(new game)_: a single-player sliding puzzle. Tap, drag or swipe the tiles (or use the arrow keys) to put them back in order from 1 to 15; every shuffle can be solved.
 
 ## [0.4.1] - 2026-12-15
 
 ### Changed
 
-- **Error pages**: "page not found", a missing game, mode or room, and
-  unexpected crashes now show a centered page with a drawing, a short
-  explanation and buttons to go back to the games, on phones and desktop.
-  A crash no longer blanks the whole app: the top bar stays and "Try
-  again" reloads just the page.
+- **Error pages**: "page not found", a missing game, mode or room, and unexpected crashes now show a centered page with a drawing, a short explanation and buttons to go back to the games, on phones and desktop. A crash no longer blanks the whole app, the top bar stays and **Try again** reloads just the page.
 
 ### Fixed
 
-- **Farkle**: the table keeps the same size whether you roll the dice
-  or choose them, so the page no longer jumps when the buttons appear.
-  "Roll again" and "Bank" now sit side by side and stay visible, off
-  when it isn't your choice.
+- **Farkle**: the table keeps the same size whether you roll the dice or choose them, so the page no longer jumps when the buttons appear.
+
+  **Roll again** and **Bank** now sit side by side and stay visible, off when it isn't your choice.
 
 ## [0.4.0] - 2026-12-15
 
 ### Added
 
-- **Chess**: online, on one device or against the computer (three
-  levels, no points), with the full rules, Bullet, Blitz or Rapid clocks
-  and optional hints for the legal moves.
-- **Game of the Goose**: 2 to 4 players online or on one device, or
-  1 vs 1 against the computer, racing to square 63 past geese, ladders,
-  the well, the prison and the skeleton.
-- **Sudoku 1 vs 1 online**: two players fill the same grid at the same
-  time, each cell goes to whoever finds it first and whoever finds more
-  wins; 5 mistakes each, and the game earns points like every online one.
-- **Password recovery**: "Forgot your password?" on the login page
-  emails a link, valid for 30 minutes, to choose a new password.
-- **Email confirmation**: a welcome email at registration with a link to
-  confirm the address; the profile shows whether it's confirmed.
-- **Scopa**: choose the game length before playing: first to 11 points
-  (as before), a single hand (equal points end in a draw) or best of 3
-  (the first to win 2 hands; a tied hand doesn't count).
-- **2048**: a new single-player puzzle with watercolor tiles, swipe,
-  arrow or WASD controls, undo, a guided tutorial, a saved game to resume
-  and single-player missions.
-- **Records by difficulty**: a new Record tab in the leaderboard ranks
-  the best results of Snake, Sudoku, Solitaire and 2048, one ranking per
-  level, among all players or just friends.
+- **Chess** _(new game)_: online, on one device or against the CPU (three levels, no points), with the full rules, Bullet, Blitz or Rapid clocks and optional hints for the legal moves.
+- **Game of the Goose** _(new game)_: 2 to 4 players online or on one device, or 1 vs 1 against the CPU, racing to square 63 past geese, ladders, the well, the prison and the skeleton.
+- **Sudoku**: new "1 vs 1 online" mode, where two players fill the same grid at the same time, each cell goes to whoever finds it first and whoever finds more wins; 5 mistakes each, and the game earns points like every online one.
+- **Password recovery**: **Forgot your password?** on the login page emails a link, valid for 30 minutes, to choose a new password.
+- **Email confirmation**: a welcome email at registration with a link to confirm the address; the profile shows whether it's confirmed.
+- **Scopa**: choose the game length before playing, between first to 11 points (as before), a single hand (equal points end in a draw) or best of 3 (the first to win 2 hands; a tied hand doesn't count).
+- **2048** _(new game)_: a single-player puzzle, with swipe, arrow or WASD controls, undo and a guided tutorial.
+- **Records by difficulty**: a new Record tab in the leaderboard ranks the best results of Snake, Sudoku, Solitaire and 2048, one ranking per level, among all players or just friends.
 
 ### Changed
 
-- **Snake**: a record for each speed, shown before and during the game;
-  the old single record counts as Classic's.
-- **Best of 3** in Briscola and Rubamazzo: before the game choose a single
-  hand or a match won by the first to win 2 hands (a tied hand doesn't
-  count).
-- **Ludo**: the die sits below the board, within thumb reach, and
-  shows clearly when you can tap it to roll.
+- **Snake**: a record for each speed, shown before and during the game; the old single record counts as Classic's.
+- **Briscola and Rubamazzo**: new "best of 3" match. Before the game, choose a single hand or a match won by the first to win 2 hands (a tied hand doesn't count).
+- **Ludo**: the die sits below the board, within thumb reach, and shows clearly when you can tap it to roll.
 - **Farkle**: the dice are tapped to roll, instead of a separate button.
-- **Updates**: a new version waits, up to 30 minutes, until few players
-  are in an online game.
+- **Updates**: a new version waits, up to 30 minutes, until few players are in an online game.
 
 ## [0.3.0] - 2026-12-15
 
 ### Added
 
-- **Dominoes**: 2 or 4 players, alone or in pairs, online or against the
-  computer, with playable tiles highlighted and a single hand or a match
-  to 50 or 100.
-- **Server updates**: games in progress are saved and resume by themselves
-  after an update.
-- **Harder missions**: single-player missions tied to a difficulty level,
-  with bigger rewards; games at a lower level don't count.
-- **Italian Checkers**: online, on one device or against the computer,
-  with forced or optional captures and an optional time limit.
-- **Marathon**: a best-of-3 or best-of-5 series of different games between
-  two players, picked in turn with their rules, on one device or online,
-  with a bonus for the winner.
-- **Solitaire Challenge**: a Klondike race for two on the same deck,
-  online or against the computer. Also playable alone, drawing 1 or 3
-  cards, with its own missions.
-- **Snake skins**: ten skins for the snake, each unlocked by one of
-  Snake's own missions (no points), and picked from the new "Skin" button.
-- **Farkle**: new dice game for 2–4 players, online, on one device or
-  against the computer: bank your points or roll again and risk a Farkle.
-- **Titles and frames**: unlocked at level milestones (5 to 5000), fancier
-  at each step. Choose them in the profile; they show in the leaderboard
-  and next to your name in games.
-- **Sudoku**: new single-player game with four levels, notes, hints earned
-  by completing a box and a best time per level; the game in progress is
-  saved.
-- **Sound**: effects for buttons, turns and every game's moves, plus
-  optional music. Set them in the profile's "Audio" section or mute them
-  from the top bar.
-- **Single-player missions**: for Snake, Sudoku and Solitaire Challenge,
-  in a new profile tab, worth bonus points. Games played offline count
-  once you're back online.
-- **App version**: shown next to "What's new" in the avatar menu and on
-  the "What's new" page.
+- **Dominoes** _(new game)_: 2 or 4 players, alone or in pairs, online or against the CPU, with playable tiles highlighted and a single hand or a match to 50 or 100.
+- **Server updates**: games in progress are saved and resume by themselves after an update.
+- **Harder missions**: single-player missions tied to a difficulty level, with bigger rewards; games at a lower level don't count.
+- **Italian Checkers** _(new game)_: online, on one device or against the CPU, with forced or optional captures and an optional time limit.
+- **Marathon** _(new mode)_: a best-of-3 or best-of-5 series of different games between two players, picked in turn with their rules, on one device or online, with a bonus for the winner.
+- **Solitaire Challenge** _(new game)_: a Klondike race for two on the same deck, online or against the CPU. Also playable alone, drawing 1 or 3 cards, with its own missions.
+- **Snake**: ten new skins for the snake, each unlocked by one of Snake's own missions (no points), and picked from the new **Skin** button.
+- **Farkle** _(new game)_: dice game for 2–4 players, online, on one device or against the CPU, where you bank your points or roll again and risk a Farkle.
+- **Titles and frames**: unlocked at level milestones (5 to 5000), fancier at each step. Choose them in the profile; they show in the leaderboard and next to your name in games.
+- **Sudoku** _(new game)_: single-player game with four levels, notes, hints earned by completing a box and a best time per level; the game in progress is saved.
+- **Sound**: effects for buttons, turns and every game's moves, plus optional music. Set them in the profile's **Audio** section or mute them from the top bar.
+- **Single-player missions**: for Snake, Sudoku and Solitaire Challenge, in a new profile tab, worth bonus points. Games played offline count once you're back online.
+- **App version**: shown next to **What's new** in the avatar menu and on the **What's new** page.
 
 ### Changed
 
 - **Server**: uses much less memory (about 85 MB instead of 220 MB).
-- **End of game**: the result shows over the table, without scrolling, and
-  can be shrunk to look at the board.
-- **Friends**: they see you "In a game" also against the computer, alone
-  or on one device.
+- **End of game**: the result shows over the table, without scrolling, and can be shrunk to look at the board.
+- **Friends**: they see you **In a game** also against the CPU, alone or on one device.
 - **Deploys**: the app is updated only when a new release is published.
-- **Daily missions**: a new game enters them from the day after it goes
-  live.
-- **Solo games**: a Sudoku or Solitaire game left halfway ends as lost
-  when you start another game (after asking), so it counts for missions
-  right away.
-- **Snake**: after 20 fruits the snake goes through the walls and comes
-  out on the other side; the arena's frame turns dashed to show it.
+- **Daily missions**: a new game enters them from the day after it goes live.
+- **Solo games**: a Sudoku or Solitaire game left halfway ends as lost when you start another game (after asking), so it counts for missions right away.
+- **Snake**: after 20 fruits the snake goes through the walls and comes out on the other side; the arena's frame turns dashed to show it.
 
 ### Fixed
 
-- **"Your turn"**: tapping the message no longer passes the tap to the
-  board below.
-- **Hangman**: long words fit on phones, shrinking or wrapping instead of
-  widening the page.
+- **"Your turn"**: tapping the message no longer passes the tap to the board below.
+- **Hangman**: long words fit on phones, shrinking or wrapping instead of widening the page.
 - **Invite friends**: names are aligned next to the avatar again.
-- **Favorites**: no longer missing when the app opens while the server is
-  still starting up; a loading screen shows until they arrive.
-- **Daily missions**: they no longer change during the day when a new game
-  is released.
+- **Favorites**: no longer missing when the app opens while the server is still starting up; a loading screen shows until they arrive.
+- **Daily missions**: they no longer change during the day when a new game is released.
 
 ## [0.2.0] - 2026-12-14
 
 ### Added
 
-- **Snake**: the first single-player game, with swipe or arrow controls,
-  classic speed that grows with every fruit or a fixed level, and a
-  personal record.
-- **Air Hockey**: real-time 1 vs 1, online or against the computer, first
-  to 5, 7 or 10 goals, on six tables or a random one.
-- **Battleship**: online or against the computer, with the fleet placed
-  by hand or at random, maps with islands, and optional extra shot on a
-  hit and time limit.
-- **Change!**: a memory and bluff card game for 2–4 players, with card
-  powers, quick discard and "Change!" to close with the lowest total.
-- **Line 4**: online, against the computer or two on one device,
-  with bigger grids, a row-removal mode and timers.
-- **At a Glance**: online, against the computer or two on one device, with
-  three grid sizes, six picture themes and an optional timer.
-- **Rock, Paper, Scissors**: online or against the computer, with Lizard
-  & Spock, best of 3/5/7 and a timer.
-- **Scartino**: the new "Special finish" variant allows closing on a
-  special card.
-- **Card games**: in Briscola, Scopa, Rubamazzo and Scartino cards move
-  with an animation, and the next player waits a moment before moving.
-- **Game pages**: an illustrated cover and illustrated rules for every
-  game.
-- **What's new**: a "Novità" page in the avatar menu, with this changelog
-  in your language.
-- **Game in progress**: a banner takes you back to it while you browse
-  other pages.
+- **Snake** _(new game)_: the first single-player game, with swipe or arrow controls, classic speed that grows with every fruit or a fixed level, and a personal record.
+- **Air Hockey** _(new game)_: real-time 1 vs 1, online or against the CPU, first to 5, 7 or 10 goals, on six tables or a random one.
+- **Battleship** _(new game)_: online or against the CPU, with the fleet placed by hand or at random, maps with islands, and optional extra shot on a hit and time limit.
+- **Change!** _(new game)_: a memory and bluff card game for 2–4 players, with card powers, quick discard and **Change!** to close with the lowest total.
+- **Line 4** _(new game)_: online, against the CPU or two on one device, with bigger grids, a row-removal mode and timers.
+- **At a Glance** _(new game)_: online, against the CPU or two on one device, with three grid sizes, six picture themes and an optional timer.
+- **Rock, Paper, Scissors** _(new game)_: online or against the CPU, with Lizard & Spock, best of 3/5/7 and a timer.
+- **Scartino**: the new **Special finish** variant allows closing on a special card.
+- **Card games**: in Briscola, Scopa, Rubamazzo and Scartino cards move with an animation, and the next player waits a moment before moving.
+- **Game pages**: an illustrated cover and illustrated rules for every game.
+- **What's new**: a **Novità** page in the avatar menu, with this changelog in your language.
+- **Game in progress**: a banner takes you back to it while you browse other pages.
 - **Link previews**: shared links show a card with the logo.
 
 ### Changed
 
-- **Battleship**: drag ships onto the sea, double tap to rotate
-  them, or use the arrows and R on a keyboard.
+- **Battleship**: drag ships onto the sea, double tap to rotate them, or use the arrows and R on a keyboard.
 - **Battleship**: watercolor look and a new cover.
-- **Look**: new pastel logo and a watercolor theme, in light and dark
-  mode, with bundled fonts that work offline.
-- **Top bar**: only the leaderboard and the avatar; the avatar's menu has
-  profile, friends, language and theme.
+- **Look**: new pastel logo and a watercolor theme, in light and dark mode.
+- **Top bar**: only the leaderboard and the avatar; the avatar's menu has profile, friends, language and theme.
 - **Buttons**: they react to hover, press and keyboard focus.
-- **Welcome screen**: laid out on separate lines, with a highlighted
-  "Sfoglia i nostri giochi" button.
-- **Profile**: Missions and Avatar sections can be folded, and avatars
-  show how they were unlocked.
-- **"Tocca a te"**: appears only after 5 seconds of inactivity on your
-  turn, and no longer blocks taps.
-- **Updates**: a new version of the app installs by itself outside games,
-  without asking.
-- **Online games**: leaving with the back button asks for confirmation
-  first.
+- **Welcome screen**: laid out on separate lines, with a highlighted **Sfoglia i nostri giochi** button.
+- **Profile**: Missions and Avatar sections can be folded, and avatars show how they were unlocked.
+- **"Tocca a te"**: appears only after 5 seconds of inactivity on your turn, and no longer blocks taps.
+- **Updates**: a new version of the app installs by itself outside games, without asking.
+- **Online games**: leaving with the back button asks for confirmation first.
 - **Scartino**: the last card must be a number.
 - **Docs**: README and changelog also in English and Spanish.
 
@@ -303,68 +331,41 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Scrolling**: smoother on every page.
 - **"Newest" order**: now really shows the latest games first.
-- **Profile and friends**: the pages no longer stay blank when the server
-  can't be reached.
+- **Profile and friends**: the pages no longer stay blank when the server can't be reached.
 - **Friends list**: it showed a lower level, leaving out mission points.
-- **Rooms**: creating one from a game page opened directly gave "Stanza
-  non trovata".
+- **Rooms**: creating one from a game page opened directly gave "Stanza non trovata".
 
 ## [0.1.0] - 2026-12-13
 
 ### Added
 
-- **App**: installable (PWA), with a game catalogue playable offline
-  against the computer or on the same device.
+- **App**: installable, with a game catalogue playable offline against the CPU or on the same device.
 - **Online rooms**: a 4-letter code, a shareable link and rematches.
-- **Games**: Tic-Tac-Toe, Ludo, Rubamazzo, Scopa, Briscola, Hangman and
-  Scartino, an original card game; computer opponents for each, and rule
-  variants for the card games and Hangman.
+- **Games**: Tic-Tac-Toe, Ludo, Rubamazzo, Scopa, Briscola, Hangman and Scartino, an original card game; CPU opponents for each, and rule variants for the card games and Hangman.
 - **Spectator screen**: shows a game on a TV, joinable with a QR code.
-- **Accounts**: optional; guests keep playing, and registering keeps their
-  points.
-- **Profile**: points, endless levels, stats, favorite game and avatars
-  unlocked by playing.
-- **Missions**: daily, long-term and timed challenges that give bonus
-  points and avatars.
+- **Accounts**: optional; guests keep playing, and registering keeps their points.
+- **Profile**: points, endless levels, stats, favorite game and avatars unlocked by playing.
+- **Missions**: daily, long-term and timed challenges that give bonus points and avatars.
 - **Leaderboards**: global, per game, personal and among friends.
 - **Friends**: requests, online status and invites to any game.
 - **Reactions**: emoji and preset phrases in online games.
-- **Catalogue**: favorite games pinned at the top, and sorting by newest,
-  A–Z or most played.
+- **Catalogue**: favorite games pinned at the top, and sorting by newest, A–Z or most played.
 - **Languages**: English and Spanish besides Italian.
-- **Screens**: welcome screen, turn banner, end screens and rules in every
-  game.
+- **Screens**: welcome screen, turn banner, end screens and rules in every game.
 - **Theme**: light and dark.
-- **For developers**: Docker setup, SQLite, Turso or PostgreSQL databases,
-  Render deploy, automated tests and release notes from this changelog.
 
 ### Changed
 
-- **Points**: they depend on how long a game lasted, up to 50 for a win,
-  25 for a draw and 10 for a loss.
+- **Points**: they depend on how long a game lasted, up to 50 for a win, 25 for a draw and 10 for a loss.
 - **Leaderboard**: lists only registered players.
 - **Rematch**: any player can start it, not only the host.
 - **Name**: the app is now TRUESAVE, with a new logo.
-- **Italian cards**: Briscola, Scopa and Rubamazzo use real Piacentine
-  cards.
-- **Interface**: icons instead of emoji, and English page addresses (old
-  ones redirect).
+- **Italian cards**: Briscola, Scopa and Rubamazzo use real Piacentine cards.
+- **Interface**: icons instead of emoji.
 
 ### Fixed
 
 - **Installed app**: it no longer stays on an old version until restarted.
 - **Turn banner**: tapping it no longer makes a move underneath.
-- **Scopa**: its cards no longer use Scartino's card styles.
-- **Rubamazzo**: the layout no longer jumps when the hand or table
-  empties.
-
-[unreleased]: https://github.com/LukeSavefrogs/true-games/compare/v0.7.1...HEAD
-[0.7.1]: https://github.com/LukeSavefrogs/true-games/compare/v0.7.0...v0.7.1
-[0.7.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.6.0...v0.7.0
-[0.6.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.5.0...v0.6.0
-[0.5.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.4.1...v0.5.0
-[0.4.1]: https://github.com/LukeSavefrogs/true-games/compare/v0.4.0...v0.4.1
-[0.4.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.3.0...v0.4.0
-[0.3.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.2.0...v0.3.0
-[0.2.0]: https://github.com/LukeSavefrogs/true-games/compare/v0.1.0...v0.2.0
-[0.1.0]: https://github.com/LukeSavefrogs/true-games/releases/tag/v0.1.0
+- **Scopa**: its cards look like Scopa cards again, instead of Scartino ones.
+- **Rubamazzo**: the layout no longer jumps when the hand or table empties.

@@ -1,3 +1,5 @@
+import { Popover } from '@base-ui/react/popover';
+import { Toggle } from '@base-ui/react/toggle';
 import { t } from '@lingui/core/macro';
 import {
   REACTION_COOLDOWN_MS,
@@ -7,8 +9,9 @@ import {
   type Reaction,
 } from '@veroplay/shared';
 import { Bell, BellOff, MessageCircle } from 'lucide-react';
-import { useEffect, useId, useLayoutEffect, useRef, useState, type ComponentType, type SVGProps } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ComponentType, type SVGProps } from 'react';
 import { tr } from '../i18n';
+import { Button } from './ui/Button';
 
 // Noto Emoji by Google, Apache License 2.0: https://github.com/googlefonts/noto-emoji
 import ClappingHands from '~icons/noto/clapping-hands';
@@ -34,6 +37,13 @@ const DRAWINGS: Record<Emoji, ComponentType<SVGProps<SVGSVGElement>>> = {
 };
 
 const isEmoji = (r: Reaction): r is Emoji => Object.hasOwn(DRAWINGS, r);
+
+/** A reaction inside a line of text. */
+export function ReactionContent({ reaction }: { reaction: Reaction }) {
+  if (!isEmoji(reaction)) return tr(REACTION_PHRASES[reaction]);
+  const Drawing = DRAWINGS[reaction];
+  return <Drawing width="1.6em" height="1.6em" role="img" aria-label={reaction} />;
+}
 
 /** Speech bubble with a reaction, shown next to the player who sent it. */
 export function ReactionBubble({ reaction }: { reaction: Reaction }) {
@@ -85,20 +95,6 @@ export function ReactionPicker({
   const [open, setOpen] = useState(false);
   const [cooling, setCooling] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
-  const boxId = useId();
-
-  useEffect(() => {
-    if (!open) return;
-    const close = (e: Event) => {
-      if (e instanceof KeyboardEvent ? e.key === 'Escape' : !ref.current?.contains(e.target as Node)) setOpen(false);
-    };
-    document.addEventListener('pointerdown', close);
-    document.addEventListener('keydown', close);
-    return () => {
-      document.removeEventListener('pointerdown', close);
-      document.removeEventListener('keydown', close);
-    };
-  }, [open]);
 
   useEffect(() => {
     if (!cooling) return;
@@ -115,46 +111,44 @@ export function ReactionPicker({
 
   return (
     <div className="reactions" ref={ref}>
-      {open && (
-        <div className="reaction-box" id={boxId} role="dialog" aria-label={t`Reazioni`}>
-          <div className="reaction-emoji">
-            {REACTION_EMOJI.map((e) => {
-              const Drawing = DRAWINGS[e];
-              return (
-                <button key={e} type="button" onClick={() => send(e)} disabled={cooling} aria-label={e}>
-                  <Drawing width="1.6em" height="1.6em" aria-hidden />
-                </button>
-              );
-            })}
-          </div>
-          {REACTION_GROUPS.map((g) => (
-            <section key={g.title} className="reaction-group">
-              <h3>{tr(g.title)}</h3>
-              <div className="reaction-phrases">
-                {g.phrases.map((id) => (
-                  <button key={id} type="button" onClick={() => send(id)} disabled={cooling}>
-                    {tr(REACTION_PHRASES[id])}
-                  </button>
-                ))}
+      <Popover.Root open={open} onOpenChange={setOpen}>
+        <Popover.Trigger className="reaction-toggle" aria-label={t`Reazioni`} title={t`Reazioni`}>
+          <MessageCircle size={22} />
+        </Popover.Trigger>
+        <Popover.Portal container={ref} className="reaction-place">
+          {/* Its place is in the styles: beside the button or beside the bar of the game. */}
+          <Popover.Positioner className="reaction-place">
+            <Popover.Popup className="reaction-box" aria-label={t`Reazioni`}>
+              <div className="reaction-emoji">
+                {REACTION_EMOJI.map((e) => {
+                  const Drawing = DRAWINGS[e];
+                  return (
+                    <Button key={e} onClick={() => send(e)} disabled={cooling} aria-label={e}>
+                      <Drawing width="1.6em" height="1.6em" aria-hidden />
+                    </Button>
+                  );
+                })}
               </div>
-            </section>
-          ))}
-          <button type="button" className="reaction-mute" aria-pressed={muted} onClick={() => onMute(!muted)}>
-            {muted ? <BellOff size={16} /> : <Bell size={16} />}
-            {muted ? t`Reazioni degli altri silenziate` : t`Silenzia le reazioni degli altri`}
-          </button>
-        </div>
-      )}
-      <button
-        type="button"
-        className="reaction-toggle"
-        aria-expanded={open}
-        aria-controls={boxId}
-        title={t`Reazioni`}
-        onClick={() => setOpen((o) => !o)}
-      >
-        <MessageCircle size={22} />
-      </button>
+              {REACTION_GROUPS.map((g) => (
+                <section key={g.title} className="reaction-group">
+                  <h3>{tr(g.title)}</h3>
+                  <div className="reaction-phrases">
+                    {g.phrases.map((id) => (
+                      <Button key={id} onClick={() => send(id)} disabled={cooling}>
+                        {tr(REACTION_PHRASES[id])}
+                      </Button>
+                    ))}
+                  </div>
+                </section>
+              ))}
+              <Toggle className="reaction-mute" pressed={muted} onPressedChange={onMute}>
+                {muted ? <BellOff size={16} /> : <Bell size={16} />}
+                {muted ? t`Reazioni degli altri silenziate` : t`Silenzia le reazioni degli altri`}
+              </Toggle>
+            </Popover.Popup>
+          </Popover.Positioner>
+        </Popover.Portal>
+      </Popover.Root>
     </div>
   );
 }

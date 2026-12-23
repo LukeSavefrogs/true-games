@@ -2,9 +2,13 @@ import { t } from '@lingui/core/macro';
 import type { Ack, ClientToServer, ServerToClient } from '@veroplay/shared';
 import { io, type Socket } from 'socket.io-client';
 import { getToken } from './storage';
+import { getTab } from './tab';
+
+/** Who is connecting: this browser's token and this tab. */
+export const socketAuth = () => ({ token: getToken(), tab: getTab() });
 
 export const socket: Socket<ServerToClient, ClientToServer> = io({
-  auth: { token: getToken() },
+  auth: socketAuth(),
   autoConnect: false,
 });
 
@@ -52,6 +56,7 @@ export async function request<T extends object>(send: (s: typeof socket) => Prom
   }
 }
 
-export function leaveRoom() {
-  if (socket.connected) socket.emit('room:leave');
+/** With the room's `code`, on purpose: even if you are seated from another tab. */
+export function leaveRoom(code?: string) {
+  if (socket.connected) socket.emit('room:leave', code ? { code } : undefined);
 }

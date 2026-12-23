@@ -1,19 +1,37 @@
-import { useEffect, useRef } from 'react';
+import { t } from '@lingui/core/macro';
+import { RefreshCw, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router';
 
-import { applyUpdate, isBusy, useUpdateReady } from '../pwa';
+import { applyUpdate, useUpdateReady } from '../pwa';
+import { canReload, isBusy } from '../reloadPaths';
+import { Button } from './ui/Button';
 
 /** True if the player has typed something in a field of the page, which a reload would lose. */
 const hasTypedText = () =>
   [...document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input, textarea')].some(
-    (f) => !['checkbox', 'radio', 'hidden'].includes(f.type) && f.value !== '',
+    // Base UI's switches and lists hide an input of their own.
+    (f) => !['checkbox', 'radio', 'hidden'].includes(f.type) && !f.closest('[aria-hidden="true"]') && f.value !== '',
   );
 
+let touched = false;
+for (const type of ['pointerdown', 'keydown', 'wheel', 'touchstart']) {
+  window.addEventListener(type, () => (touched = true), { capture: true, once: true, passive: true });
+}
+
 /**
- * Installs a new version of the app by itself, outside games, at a moment the
+ * True from when the page opens until the player does something. A reload
+ * doesn't install a waiting version (the old one keeps serving the page), so
+ * one found now is installed at once. No time limit: on a slow connection the
+ * download takes a while.
+ */
+const untouched = () => !touched;
+
+/**
+ * Installs a new version of the app by itself, where it can (see canReload), at a moment the
  * reload goes unnoticed: on the next page change, or while the app is in the
  * background (unless something is typed in a field). Never while the player is
- * using a page.
+ * using a page. A version found before the player touches the page is installed at once.
  */
 export function AutoUpdate() {
   const ready = useUpdateReady();
@@ -23,17 +41,38 @@ export function AutoUpdate() {
   useEffect(() => {
     const moved = previous.current !== pathname;
     previous.current = pathname;
-    if (ready && moved && !isBusy(pathname)) applyUpdate();
+    if (ready && (moved || untouched()) && canReload(pathname)) applyUpdate();
   }, [ready, pathname]);
 
   useEffect(() => {
     if (!ready) return;
     const onHide = () => {
-      if (document.visibilityState === 'hidden' && !isBusy(location.pathname) && !hasTypedText()) applyUpdate();
+      if (document.visibilityState === 'hidden' && canReload(location.pathname) && !hasTypedText()) applyUpdate();
     };
     document.addEventListener('visibilitychange', onHide);
     return () => document.removeEventListener('visibilitychange', onHide);
   }, [ready]);
 
   return null;
+}
+
+/** Tells a player in a game that a new version is ready and installs when the game is left. */
+export function UpdateToast() {
+  const ready = useUpdateReady();
+  const { pathname } = useLocation();
+  const [closed, setClosed] = useState(false);
+  if (!ready || closed || !isBusy(pathname)) return null;
+  return (
+    <div className="toast">
+      <span className="toast-text">
+        <b className="with-icon">
+          <RefreshCw size={16} /> {t`È pronta una nuova versione del sito`}
+        </b>
+        <span>{t`Si aggiornerà da sola quando esci dalla partita.`}</span>
+      </span>
+      <Button className="icon-btn" onClick={() => setClosed(true)} aria-label={t`Chiudi`}>
+        <X size={18} />
+      </Button>
+    </div>
+  );
 }

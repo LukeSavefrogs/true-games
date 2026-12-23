@@ -13,14 +13,24 @@ import {
   type DamaState,
 } from '@veroplay/shared';
 import { Crown } from 'lucide-react';
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { playSound, useOnIncrease } from '../../audio';
 import { tr } from '../../i18n';
+import { Button } from '../../components/ui/Button';
 
 /** Italian keys: translate with t() at render. */
 export const SIDE_NAMES = [msg`bianco`, msg`rosso`] as const;
 
 export const sideColor = (side: number) => (side === 0 ? 'var(--dama-0)' : 'var(--dama-1)');
+
+/** Time of one step of the last move's slide: a whole move, or one jump of a capture. */
+export const DAMA_STEP_MS = 320;
+
+const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/** How long the last move takes to replay on the board (no replay with reduced motion). */
+export const damaReplayMs = (last: DamaState['last']) =>
+  last && !reducedMotion() ? (last.path.length - 1) * DAMA_STEP_MS : 0;
 
 /** Name of a cell as on a real board: column a–h, row 1–8 from white's side. */
 export const cellName = (cell: number) => `${String.fromCharCode(97 + damaCol(cell))}${damaRow(cell) + 1}`;
@@ -67,10 +77,49 @@ export function DamaBoard({ state, legal, onPlay, flip = false, halo, showForced
   const [selected, setSelected] = useState<{ moves: number; path: number[] }>({ moves: state.moves, path: [] });
   const sel = selected.moves === state.moves ? selected.path : [];
 
+  const dir = flip ? -1 : 1;
+  const moved = useRef<HTMLElement>(null);
+  const sounds = useRef<number[]>([]);
   useOnIncrease(state.moves, () => {
+    // A new move cuts short the sounds of the previous one.
+    sounds.current.forEach(clearTimeout);
+    sounds.current = [];
     if (!last) return;
-    playSound(last.captured.length ? 'capture' : 'place', last.captured.length ? 0.9 : 0.8);
+    if (!last.captured.length) return playSound('place', 0.8);
+    if (reducedMotion()) return playSound('capture', 0.9);
+    // One capture sound for each jump, as the piece lands past the captured one.
+    sounds.current = last.captured.map((_, i) =>
+      window.setTimeout(() => playSound('capture', 0.9), (i + 0.6) * DAMA_STEP_MS),
+    );
   });
+  useLayoutEffect(() => () => sounds.current.forEach(clearTimeout), []);
+
+  // The piece that just moved retraces its path from the start, one landing at a time.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: replays only when a new move arrives
+  useLayoutEffect(() => {
+    const el = moved.current;
+    if (!el || !last || reducedMotion()) return;
+    const end = last.path[last.path.length - 1];
+    // Offset from the end cell, in piece widths (a piece is 78% of its cell).
+    const at = (col: number, row: number, scale = 1) =>
+      `translate(${(col - damaCol(end)) * dir * 128}%, ${(damaRow(end) - row) * dir * 128}%) scale(${scale})`;
+    const steps = last.path.length - 1;
+    const jumps = last.captured.length > 0;
+    const frames: Keyframe[] = [];
+    last.path.forEach((cell, i) => {
+      const prev = last.path[i - 1];
+      if (jumps && prev !== undefined) {
+        // Halfway through a jump the piece rises a little over the one it takes.
+        const col = (damaCol(prev) + damaCol(cell)) / 2;
+        const row = (damaRow(prev) + damaRow(cell)) / 2;
+        frames.push({ transform: at(col, row, 1.18), offset: (i - 0.5) / steps, easing: 'ease-in' });
+      }
+      frames.push({ transform: at(damaCol(cell), damaRow(cell)), offset: i / steps, easing: 'ease-out' });
+    });
+    const anim = el.animate(frames, { duration: steps * DAMA_STEP_MS });
+    return () => anim.cancel();
+    // Replays only when a new move arrives.
+  }, [state.moves]);
 
   const extends_ = (m: DamaPlay, prefix: number[]) =>
     prefix.every((c, i) => m.path[i] === c) && m.path.length > prefix.length;
@@ -98,15 +147,15 @@ export function DamaBoard({ state, legal, onPlay, flip = false, halo, showForced
     setSelected({ moves: state.moves, path: [] });
   }
 
-  const from = last?.path[0];
   const to = last?.path[last.path.length - 1];
+  // Every cell the last move went through, so its route stays visible.
+  const route = new Set(last?.path ?? []);
   const order = Array.from({ length: DAMA_SIZE * DAMA_SIZE }, (_, i) => {
     // Top row first on screen: row 7 for white, row 0 when flipped.
     const r = flip ? Math.floor(i / DAMA_SIZE) : DAMA_SIZE - 1 - Math.floor(i / DAMA_SIZE);
     const c = flip ? DAMA_SIZE - 1 - (i % DAMA_SIZE) : i % DAMA_SIZE;
     return r * DAMA_SIZE + c;
   });
-  const dir = flip ? -1 : 1;
 
   return (
     <div className="dama-frame turn-halo" style={{ ['--turn-color' as string]: halo }}>
@@ -120,13 +169,14 @@ export function DamaBoard({ state, legal, onPlay, flip = false, halo, showForced
             sel[0] === cell ? 'selected' : '',
             sel.includes(cell) && sel[0] !== cell ? 'hop' : '',
             targets.has(cell) ? 'target' : '',
-            cell === from || cell === to ? 'last' : '',
+            route.has(cell) ? 'last' : '',
+            cell === to ? 'moving' : '',
             forced.has(cell) && !sel.length ? 'forced' : '',
             starts.has(cell) ? 'movable' : '',
           ];
           const name = cellName(cell);
           return (
-            <button
+            <Button
               key={cell}
               className={classes.join(' ')}
               onClick={() => tap(cell)}
@@ -138,15 +188,13 @@ export function DamaBoard({ state, legal, onPlay, flip = false, halo, showForced
             >
               {piece && (
                 <i
-                  // A new key replays the slide of the piece that just moved.
+                  // A new key per move: the crown animation replays on the new piece.
                   key={cell === to ? `moved-${state.moves}` : 'piece'}
-                  className={`dama-piece dama-p${damaSide(piece)} ${damaIsKing(piece) ? 'king' : ''} ${cell === to ? 'arrived' : ''} ${doomed.has(cell) ? 'doomed' : ''} ${cell === to && last?.promoted ? 'crowned' : ''}`}
+                  ref={cell === to ? moved : undefined}
+                  className={`dama-piece dama-p${damaSide(piece)} ${damaIsKing(piece) ? 'king' : ''} ${doomed.has(cell) ? 'doomed' : ''} ${cell === to && last?.promoted ? 'crowned' : ''}`}
                   style={
-                    cell === to && from !== undefined
-                      ? {
-                          ['--dx' as string]: (damaCol(from) - damaCol(to)) * dir,
-                          ['--dy' as string]: (damaRow(to) - damaRow(from)) * dir,
-                        }
+                    cell === to && last?.promoted
+                      ? { ['--crown-delay' as string]: `${damaReplayMs(last)}ms` }
                       : undefined
                   }
                 >
@@ -158,12 +206,14 @@ export function DamaBoard({ state, legal, onPlay, flip = false, halo, showForced
                 <i
                   key={`gone-${state.moves}`}
                   className={`dama-piece dama-p${damaSide(last!.taken[lastIdx])} gone ${damaIsKing(last!.taken[lastIdx]) ? 'king' : ''}`}
+                  // It stays until the moving piece jumps over it.
+                  style={{ animationDelay: `${(lastIdx + 0.5) * DAMA_STEP_MS}ms` }}
                   aria-hidden
                 >
                   {damaIsKing(last!.taken[lastIdx]) && <Crown aria-hidden />}
                 </i>
               )}
-            </button>
+            </Button>
           );
         })}
       </div>

@@ -1,0 +1,455 @@
+/* DrawPass: one column, so the sheet is as big as a phone held upright allows. */
+.dp-area > * {
+  width: 100%;
+  max-width: 560px;
+}
+/* The sheet, and what goes with it: below, or beside it where the screen is low. The
+   sheet leaves room for the rest, so there is no scrolling while drawing. */
+.dp-turn .dp-paper {
+  max-width: max(240px, min(100%, 100dvh - 23.5rem));
+  margin-inline: auto;
+}
+.dp-reveal .dp-paper {
+  max-width: max(240px, min(100%, 100dvh - 17rem));
+  margin-inline: auto;
+}
+/* Small phones: tighter, for a bigger sheet. */
+@media (max-width: 559px) and (max-height: 720px) {
+  .room .dp-turn {
+    gap: 0.5rem;
+    padding: 0.6rem 0.8rem;
+  }
+  .room .dp-turn .dp-paper {
+    max-width: max(220px, min(100%, 100dvh - 21.25rem));
+  }
+  .room .dp-turn .dp-sentence {
+    padding: 0.45rem 0.7rem;
+    font-size: 1.05rem;
+  }
+  .room .dp-tool {
+    height: 2.5rem;
+  }
+}
+@media (max-width: 559px) {
+  /* The warning takes the place of the title: the sheet never moves under the finger. */
+  .room .dp-turn.hurry h2 {
+    display: none;
+  }
+  .room .dp-hurry {
+    flex: 1;
+  }
+  .room .dp-tools {
+    --tools: 5;
+    gap: 0.6rem;
+  }
+}
+.dp-work,
+.dp-side {
+  display: contents;
+}
+@media (min-width: 560px) and (min-height: 501px) and (max-height: 999px) and (orientation: landscape) {
+  .room .dp-area:has(.dp-side):has(.dp-paper) {
+    --sheet: clamp(240px, 100dvh - 17.25rem, 560px);
+  }
+  .room .dp-area:has(.dp-side):has(.dp-paper) > * {
+    max-width: calc(var(--sheet) + 19rem);
+  }
+  .room .dp-work:has(.dp-paper) {
+    display: grid;
+    grid-template-columns: var(--sheet) minmax(0, 1fr);
+    align-items: center;
+    gap: 1rem;
+  }
+  .room .dp-work:has(.dp-paper) .dp-side {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+  .room .dp-work .dp-paper {
+    max-width: none;
+  }
+}
+/* A phone on its side: the sheet takes the whole height, with everything else beside it. */
+@media (min-width: 560px) and (max-height: 500px) and (orientation: landscape) {
+  .room .dp-area {
+    --sheet: max(230px, 100dvh - 5.25rem);
+    gap: 0.4rem;
+  }
+  .room .dp-area:has(.dp-paper) > * {
+    max-width: calc(var(--sheet) + 20rem);
+  }
+  .room .dp-turn:has(.dp-paper) {
+    display: grid;
+    grid-template: repeat(4, auto) 1fr / var(--sheet) minmax(0, 1fr);
+    gap: 0.4rem 0.8rem;
+    padding: 0.6rem;
+  }
+  .room .dp-turn:has(.dp-paper) > *,
+  .room .dp-turn:has(.dp-paper) .dp-side > * {
+    grid-column: 2;
+  }
+  .room .dp-turn .dp-paper {
+    grid-area: 1 / 1 / -1 / 2;
+    max-width: none;
+  }
+  .room .dp-turn .dp-sentence {
+    padding: 0.4rem 0.6rem;
+    font-size: 1rem;
+  }
+  .room .dp-side .dp-tool {
+    height: 2.5rem;
+  }
+  .room .dp-side .btn {
+    align-self: end;
+  }
+  .room .dp-turn.hurry h2 {
+    display: none;
+  }
+  .room .dp-hurry {
+    flex: 1;
+  }
+}
+/* Beside the sheet: the color and the brushes, then the rest below. */
+@media (min-width: 560px) and (max-height: 999px) and (orientation: landscape) {
+  .room .dp-side .dp-tools {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+.dp-status {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.dp-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.8rem;
+}
+.dp-head h2 {
+  flex: 1;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.dp-count {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.dp-hurry {
+  color: var(--bad);
+}
+.dp-turn.hurry {
+  border-color: var(--bad);
+}
+
+/* The paper stays white in the dark theme too: the colors are made for it. */
+.dp-paper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 0 0 2px var(--lavender);
+}
+.dp-sheet {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+}
+.dp-sheet svg {
+  display: block;
+}
+
+.dp-sentence {
+  margin: 0;
+  padding: 0.7rem 0.9rem;
+  border-radius: 12px;
+  background: var(--lavender);
+  color: var(--ink);
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.dp-missing {
+  margin: 0;
+  padding: 0.7rem 0.9rem;
+  border: 2px dashed var(--line);
+  border-radius: 12px;
+  text-align: center;
+}
+.dp-left {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+/* In the reveal a sentence takes as much room as a drawing: the buttons below never move. */
+.dp-reveal :is(.dp-sentence, .dp-missing),
+.watch .dp-summary :is(.dp-sentence, .dp-missing) {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  width: 100%;
+  aspect-ratio: 1;
+}
+.dp-reveal :is(.dp-sentence, .dp-missing) {
+  max-width: max(240px, min(100%, 100dvh - 17rem));
+  margin-inline: auto;
+  font-size: 1.6rem;
+  line-height: 1.25;
+}
+
+.dp-tools {
+  display: grid;
+  grid-template-columns: repeat(var(--tools, 8), 1fr);
+  gap: 0.3rem;
+}
+.dp-pop-place {
+  z-index: 30;
+}
+.dp-pop {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.7rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgb(45 40 67 / 0.22);
+}
+.dp-colors {
+  grid-template-columns: repeat(6, 2.6rem);
+}
+.dp-widths {
+  grid-template-columns: repeat(3, 4rem);
+}
+.dp-more {
+  gap: 0;
+  padding: 0.3rem;
+}
+.dp-more [role="menuitem"] {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.8rem;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.dp-more [data-highlighted] {
+  background: var(--bg-2);
+}
+.dp-more [data-disabled] {
+  opacity: 0.5;
+  cursor: default;
+}
+.dp-color {
+  aspect-ratio: 1;
+  padding: 0;
+  /* White in both themes, or the dark color would vanish on the dark card. */
+  border: 3px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--line);
+}
+.dp-color[aria-pressed="true"] {
+  box-shadow: 0 0 0 3px var(--accent);
+}
+.dp-tool {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg-2);
+  color: var(--text);
+}
+.dp-tool:is([aria-pressed="true"], .on) {
+  background: var(--lavender);
+  border-color: var(--accent);
+  color: var(--ink);
+}
+.dp-tool:disabled {
+  opacity: 0.5;
+}
+/* A white edge, so every color stands out on the buttons in both themes. */
+.dp-dot {
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #fff;
+}
+
+.dp-ready {
+  color: var(--ok);
+}
+
+.dp-step {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  animation: pop 0.25s ease-out;
+}
+.dp-step figcaption {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.dp-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+.dp-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.dp-tabs button {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg-2);
+}
+.dp-tabs button[aria-pressed="true"] {
+  background: var(--lavender);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.dp-example .dp-paper {
+  width: 8rem;
+}
+.dp-example .dp-sentence {
+  font-size: 0.95rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dp-step {
+    animation: none;
+  }
+}
+
+/* Spectator screen: as big as fits beside the players, or above them on an upright screen. */
+.watch .dp-area {
+  width: min(58vw, 86vh - 8em);
+}
+.watch .dp-area > *,
+.watch .dp-area :is(.dp-paper, .dp-sentence, .dp-missing) {
+  max-width: none;
+}
+.watch .dp-area h2 {
+  font-size: 1.4em;
+}
+.watch .dp-area :is(.dp-sentence, .dp-missing) {
+  font-size: 1.6em;
+}
+.watch .dp-area .hint {
+  font-size: 0.8em;
+}
+/* Even the longest guess fits its square. */
+.watch .dp-reveal .dp-step {
+  container-type: inline-size;
+}
+.watch .dp-reveal :is(.dp-sentence, .dp-missing) {
+  padding: 5cqi;
+  font-size: min(1.6em, 8.5cqi);
+  line-height: 1.2;
+}
+/* The whole album at a glance. */
+.watch .dp-area:has(.dp-summary) {
+  width: min(62vw, 88vh);
+}
+.watch .dp-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+}
+.watch .dp-summary > :not(.dp-step) {
+  grid-column: 1 / -1;
+}
+.watch .dp-summary :is(.dp-sentence, .dp-missing) {
+  padding: 5cqi;
+  font-size: 8.5cqi; /* the longest guess fits its square */
+  line-height: 1.2;
+}
+.watch .dp-summary .dp-step {
+  container-type: inline-size;
+}
+@media (max-aspect-ratio: 1 / 1) {
+  .watch .dp-area {
+    width: min(92vw, 58vh);
+  }
+  .watch .dp-area:has(.dp-summary) {
+    width: 92vw;
+  }
+}
+/* On a phone held upright the album is one column, to scroll. */
+@media (max-aspect-ratio: 1 / 1) and (max-width: 599px) {
+  .watch .dp-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* On a phone on its side the page takes the whole height, with its words beside it. */
+@media (min-aspect-ratio: 1 / 1) and (max-height: 500px) {
+  .watch-game:has(.dp-area) {
+    align-items: flex-start;
+  }
+  .watch .dp-area,
+  .watch .dp-area:has(.dp-summary) {
+    width: 62vw;
+    flex-shrink: 0;
+  }
+  .watch .dp-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .watch .dp-area {
+    --page: calc(100dvh - 6.5rem);
+  }
+  .room .dp-area {
+    --page: max(230px, 100dvh - 3.6rem);
+  }
+  .room .dp-area > .dp-reveal {
+    max-width: calc(var(--page) + 20rem);
+    padding: 0.7rem;
+  }
+  :is(.watch, .room) .dp-reveal .dp-nav {
+    grid-template-columns: 1fr;
+    align-self: end;
+  }
+  :is(.watch, .room) .dp-reveal .dp-paper {
+    max-width: none;
+  }
+  :is(.watch, .room) .dp-reveal {
+    display: grid;
+    grid-template-columns: var(--page) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: 1rem;
+  }
+  :is(.watch, .room) .dp-reveal > *,
+  :is(.watch, .room) .dp-reveal figcaption {
+    grid-column: 2;
+  }
+  :is(.watch, .room) .dp-reveal .dp-step {
+    display: contents;
+  }
+  :is(.watch, .room) .dp-reveal .dp-step > :not(figcaption) {
+    grid-column: 1;
+    grid-row: 1 / -1;
+  }
+  :is(.watch, .room) .dp-reveal :is(.dp-sentence, .dp-missing) {
+    padding: calc(var(--page) * 0.05);
+    font-size: calc(var(--page) * 0.085); /* as in the albums: the longest guess fits */
+    line-height: 1.2;
+  }
+  :is(.watch, .room) .dp-reveal .dp-head {
+    display: block;
+  }
+  :is(.watch, .room) .dp-reveal h2 {
+    font-size: 1.1em;
+  }
+  :is(.watch, .room) .dp-reveal .hint {
+    align-self: end;
+    text-align: left;
+  }
+}

@@ -13,6 +13,7 @@ import {
 import { Hand } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { LocalMode } from '..';
+import { CPU_THINK_MS, varyCpuPause } from '../cpuTiming';
 import { SaveScope, useSaved } from '../saveLocal';
 import { useMarathon } from '../../marathon/context';
 import { SetupButton } from '../../marathon/SetupButton';
@@ -21,7 +22,8 @@ import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { listNames } from '../../i18n';
 import { matchKey, useHandSummary } from '../../components/cards/match';
 import { BriscolaMatchDialog, BriscolaTable } from './BriscolaTable';
-import { BRISCOLA, CPU_DELAY_MS, TURN_GAP_MS } from '../../components/cards/timing';
+import { BRISCOLA, FLIGHT } from '../../components/cards/timing';
+import { Button } from '../../components/ui/Button';
 
 export function BriscolaLocal({ mode }: { mode: LocalMode }) {
   const vsCpu = mode === 'cpu';
@@ -37,9 +39,9 @@ export function BriscolaLocal({ mode }: { mode: LocalMode }) {
           <h2>{vsCpu ? t`Quanti avversari?` : t`Quanti giocatori?`}</h2>
           <div className="row">
             {(vsCpu ? [1, 3] : [2, 4]).map((k) => (
-              <button key={k} className="btn" style={{ minWidth: 64 }} onClick={() => setCount(k)}>
+              <Button key={k} className="btn" style={{ minWidth: 64 }} onClick={() => setCount(k)}>
                 {k}
-              </button>
+              </Button>
             ))}
           </div>
           <p className="hint">
@@ -104,9 +106,12 @@ function BriscolaLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
 
   useEffect(() => {
     if (!vsCpu || !current || !isCpu(current) || summary.open) return;
-    // After a trick, wait for the table to be collected.
-    const delay = state.table.length === 0 && state.tricks > 0 ? BRISCOLA.trickHoldMs + TURN_GAP_MS : CPU_DELAY_MS;
-    const timer = setTimeout(() => play(briscolaCpuMove(briscolaView(state, current)), current), delay);
+    // After a trick, wait for the table to be collected and the drawn cards to land.
+    const landed = state.table.length === 0 && state.tricks > 0 ? BRISCOLA.drawLandMs : FLIGHT.durationMs;
+    const timer = setTimeout(
+      () => play(briscolaCpuMove(briscolaView(state, current)), current),
+      landed + varyCpuPause(CPU_THINK_MS),
+    );
     return () => clearTimeout(timer);
   }, [state, current, vsCpu, summary.open]);
 
@@ -123,10 +128,10 @@ function BriscolaLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
   const view = briscolaView(state, viewer);
   const hidden = !vsCpu && current !== null && revealed !== current;
   const cover = hidden ? (
-    <button className="btn primary bc-pass" onClick={() => setRevealed(current)}>
+    <Button className="btn primary bc-pass" onClick={() => setRevealed(current)}>
       <Hand size={20} /> {t`Passa il dispositivo a ${ph({ name: name(current) })}`}
       <small>{t`Tocca per vedere le carte`}</small>
-    </button>
+    </Button>
   ) : undefined;
 
   const teams = ['a', 'b'];

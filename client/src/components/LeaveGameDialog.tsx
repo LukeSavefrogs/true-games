@@ -1,6 +1,8 @@
 import { t } from '@lingui/core/macro';
 import { LogOut } from 'lucide-react';
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
+import { Window } from './Dialog';
+import { Button } from './ui/Button';
 
 interface Props {
   open: boolean;
@@ -18,22 +20,11 @@ interface Props {
 
 /** Asks before leaving a game in progress (by default an online one, which is interrupted for everyone). */
 export function LeaveGameDialog({ open, title, onLeave, onStay, message, hint, leaveLabel }: Props) {
-  const dialog = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
-    const d = dialog.current;
-    if (!d) return;
-    if (open && !d.open) d.showModal();
-    else if (!open && d.open) d.close();
-  }, [open]);
+  const stay = useRef<HTMLButtonElement>(null);
+  if (!open) return null;
   return (
-    <dialog
-      ref={dialog}
-      className="modal"
-      aria-label={title ?? t`Abbandonare la partita?`}
-      // Esc and a click outside keep playing.
-      onClose={onStay}
-      onClick={(e) => e.target === dialog.current && dialog.current.close()}
-    >
+    // Esc and a tap outside keep playing.
+    <Window label={title ?? t`Abbandonare la partita?`} alert initialFocus={stay} onClose={onStay}>
       <div className="stack">
         <h2>{title ?? t`Abbandonare la partita?`}</h2>
         <p>{message ?? t`Se esci, la partita viene interrotta per tutti i giocatori.`}</p>
@@ -44,14 +35,14 @@ export function LeaveGameDialog({ open, title, onLeave, onStay, message, hint, l
           </p>
         )}
         <div className="row">
-          <button className="btn grow" autoFocus onClick={onStay}>
+          <Button ref={stay} className="btn grow" onClick={onStay}>
             {t`Continua a giocare`}
-          </button>
-          <button className="btn danger grow" onClick={onLeave}>
+          </Button>
+          <Button className="btn danger grow" onClick={onLeave}>
             <LogOut size={18} /> {leaveLabel ?? t`Esci`}
-          </button>
+          </Button>
         </div>
       </div>
-    </dialog>
+    </Window>
   );
 }

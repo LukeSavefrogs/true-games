@@ -2,14 +2,15 @@
 
 ## Pasos
 
-1. **Reglas**: `shared/src/games/<juego>.ts`, que implementa `TurnBasedGame` (`shared/src/game.ts`). Regístralo en `shared/src/registry.ts`. Para el azar (barajar, dados, elecciones al azar del ordenador) usa `shuffle`, `randomInt` y `randomItem` de `shared/src/random.ts`: aceptan un `Rng` opcional, así las pruebas pueden pasar `seededRng(semilla)` y obtener siempre la misma partida.
+1. **Reglas**: `shared/src/games/<juego>.ts`, que implementa `TurnBasedGame` (`shared/src/game.ts`). Regístralo en `shared/src/registry.ts`, y dale una o más categorías en `CATEGORY` (mismo archivo, p. ej. cards, board, dice, strategy, puzzle, words, arcade, quick, party). Las tarjetas de la página de inicio (`SECTIONS` en `client/src/games/categories.ts`) muestran los juegos según estas categorías. Para el azar (barajar, dados, elecciones al azar del ordenador) usa `shuffle`, `randomInt` y `randomItem` de `shared/src/random.ts`: aceptan un `Rng` opcional, así las pruebas pueden pasar `seededRng(semilla)` y obtener siempre la misma partida.
 2. **Pruebas**: `shared/src/games/<juego>.test.ts`, más un caso en `shared/src/playthrough.test.ts`, donde el ordenador juega partidas enteras. Cada partida usa allí una semilla distinta elegida por [fast-check](https://fast-check.dev): si una falla, el error indica la semilla, así puedes repetir justo esa partida.
 3. **Pantalla**: `client/src/games/<juego>/`, registrada en `client/src/games/index.ts` con `lazyGame(() => import(...))`, así su código se descarga solo cuando se abre el juego. Tiene:
-   - la imagen en `art`: `client/src/assets/games/<juego>.webp`, 640×480;
-   - las reglas en `Rules`, con las tres secciones de `RulesSections` (Objetivo, Cómo se juega, Cómo se gana).
-4. **Misiones**: añade el juego a `GAME_PACE` en `shared/src/missions.ts` (una prueba lo comprueba).
+   - la imagen en `art`: `client/src/assets/games/<juego>.webp`, 640×480 (consulta la [skill `game-cover`](../../../.claude/skills/game-cover/SKILL.md));
+   - las reglas en `Rules`, con las tres secciones de `RulesSections` (Objetivo, Cómo se juega, Cómo se gana);
+   - los otros nombres con los que los jugadores pueden buscarlo, en cualquier idioma, en `SEARCH_ALIASES` (`client/src/games/search.ts`). Nunca se muestran.
+4. **Misiones**: añade el juego a `GAME_PACE` en `shared/src/missions.ts` (una prueba lo comprueba). Sáltate este paso en un juego sin ganador.
 5. **Textos y sonidos**: ver [Traducciones](translations.md) y [Sonidos](sounds.md).
-6. **Fecha de alta**: pon `ADDED_AT` en `shared/src/registry.ts` a la hora del merge, en un último commit justo antes del merge. El orden "Más recientes" prefiere la fecha de git y usa `ADDED_AT` solo cuando falta el historial.
+6. **Fecha de alta**: pon `ADDED_AT` en `shared/src/registry.ts` a la hora del merge, en un último commit justo antes del merge. El orden "Más recientes" prefiere la fecha de git y usa `ADDED_AT` solo cuando falta el historial. Cuando sale la release con el juego, quien tiene las notificaciones activadas recibe una notificación que lo anuncia, sin más pasos: el servidor anuncia cada juego de `ADDED_AT` que aún no ha anunciado.
 
 Copia un juego existente parecido al tuyo. Línea 4 (`forza4`) es un buen ejemplo pequeño.
 
@@ -25,9 +26,27 @@ La interfaz `TurnBasedGame` los cubre todos. Mira el juego de ejemplo para ver c
 | Ordenador en salas en línea | `setup` llena los asientos libres con `cpu1`, `cpu2`…; juegan mediante `deadline`/`expire` | Burraco |
 | Tiempo real | `realtime: true`; el servidor hace avanzar el juego con `deadline`/`expire` | Air Hockey |
 | Equipos | `teams` dice el equipo de cada asiento | Briscola, Scopa |
-| Opciones | `options`: sí/no o una elección entre valores | casi todos |
+| Opciones | `options`: sí/no o una elección entre valores. `shownIf` oculta una, según los otros valores o el número de jugadores | casi todos |
+| Sin ganador | añádelo a `NO_WINNER_GAMES` (`shared/src/registry.ts`) y devuelve `winners: []` en `result`: todos reciben los puntos de un empate, y queda fuera de los maratones y de las misiones de victorias | DrawPass, Secretos de papel |
+| Solo en línea | pon `localModes: []` y no pongas `Local` en `client/src/games/index.ts` | DrawPass, Secretos de papel |
 
 Muestra el tiempo restante con `TimerChip` y `useCountdown` (`client/src/components/TimerChip.tsx`). Un juego puede añadir un botón **Detalles** a la pantalla final con `useEndDetails` (`client/src/components/endDetails.ts`), por ejemplo para los puntos de la última mano.
+
+Muestra los jugadores con `Seats` (`client/src/components/Seats.tsx`): los pone en la barra de la partida, o en la mesa donde no hay espacio. Pasa `keepGrid` si para jugar se toca o se apunta a los jugadores, e `info` para lo que se lee una vez, como el número de la ronda: va debajo de la lista de jugadores. Abre una ventana sobre el juego con `Dialog` (`client/src/components/Dialog.tsx`), o con `PlayerDialog` si trata de un jugador.
+
+Crea botones, opciones, ajustes y campos con los componentes de `client/src/components/ui/`, hechos con [Base UI](https://base-ui.com): ya funcionan con el teclado y con los lectores de pantalla.
+
+| Necesitas | Usa |
+| --- | --- |
+| Un botón | `Button`: el lint rechaza `<button>`. En un formulario escribe `type="submit"` |
+| Una entre pocas opciones | `Choice`, con `inGame` si está en la pantalla mientras se juega, así las flechas quedan para el juego |
+| Una entre muchas opciones | `SelectField` |
+| Un ajuste que se activa o desactiva | `SwitchRow` |
+| Filas para marcar | `CheckMark` |
+| Un valor que se arrastra | `SliderField` |
+| Una línea de texto | `TextField` en un `Form` de Base UI |
+
+Si el juego escucha el teclado, ignora las teclas mientras hay una ventana abierta: comprueba `dialogOpen()` (`client/src/components/dialogOpen.ts`).
 
 En los modos en el dispositivo, guarda el estado de la partida (opciones iniciales, partida, marcador) con `useSaved` en lugar de `useState`, y pon la mesa dentro de `<SaveScope name="game">` (`client/src/games/saveLocal.tsx`). Así, al recargar la página la partida sigue; al salir de la página se olvida.
 
@@ -35,7 +54,7 @@ En los modos en el dispositivo, guarda el estado de la partida (opciones inicial
 
 Los juegos individuales (Snake, 2048, Gioco del 15) se ejecutan solo en el dispositivo: sin salas ni puntos, solo sus propias misiones.
 
-- Sus reglas no son un `TurnBasedGame`. Añádelos a `SOLO_GAMES` (`shared/src/registry.ts`).
+- Sus reglas no son un `TurnBasedGame`. Añádelos a `SOLO_GAMES` y dales una o más categorías en `CATEGORY` (`shared/src/registry.ts`).
 - En `client/src/games/index.ts` pon `solo: true`, con solo el modo local `solo`.
 - Un juego en línea también puede tener un modo individual: añádelo a `SOLO_MODE_GAMES` (p. ej. Sudoku, Solitario Sfida).
 - Cuando un juego individual gana un modo en línea, pon su `ONLINE_SINCE` (`shared/src/registry.ts`) a la hora del merge, como `ADDED_AT`: las misiones diarias usan el modo en línea solo desde entonces.

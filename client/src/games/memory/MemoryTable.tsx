@@ -2,6 +2,7 @@ import { plural, ph, t } from '@lingui/core/macro';
 import type { MemoryView, PlayerId, Seat } from '@veroplay/shared';
 import type { ReactNode } from 'react';
 import { playSound, useOnIncrease } from '../../audio';
+import { Seats } from '../../components/Seats';
 import { TimerChip, useCountdown } from '../../components/TimerChip';
 import { TurnBanner } from '../../components/TurnBanner';
 import { MemoryBoard } from './MemoryBoard';
@@ -41,7 +42,6 @@ export function MemoryTable({ view, name, you, tagYou = false, canPlay, onPlay, 
   });
   const current = over ? null : view.players[view.turn];
   const turnLeft = useCountdown(view.turnLeft, tick);
-  const label = (id: PlayerId) => (tagYou && id === you ? t`${ph({ name: name(id) })} (tu)` : name(id));
 
   let notice = '';
   if (view.auto) notice = t`Tempo scaduto: turno perso`;
@@ -51,16 +51,18 @@ export function MemoryTable({ view, name, you, tagYou = false, canPlay, onPlay, 
 
   return (
     <>
-      <div className="scoreline mem-players">
-        {view.players.map((id, i) => (
-          <span key={id} className={`with-icon ${id === current ? 'active' : ''}`}>
-            <SeatIcon seat={i} /> {label(id)}
-            <b className={`mem-pile mem-s${i}`} title={plural(view.scores[i], { one: '# coppia', other: '# coppie' })}>
-              {view.scores[i]}
-            </b>
-          </span>
-        ))}
-      </div>
+      <Seats
+        seats={view.players.map((id, i) => ({
+          id,
+          color: seatColor(i),
+          active: id === current,
+          icon: <SeatIcon seat={i} />,
+          value: view.scores[i],
+          valueLabel: plural(view.scores[i], { one: '# coppia', other: '# coppie' }),
+        }))}
+        name={name}
+        you={tagYou ? you : null}
+      />
       {extra}
       {!over && (
         <p className="status with-icon">

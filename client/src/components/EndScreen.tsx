@@ -7,8 +7,10 @@ import { playSound } from '../audio';
 import { listNames } from '../i18n';
 import { useMarathon } from '../marathon/context';
 import { useGameOverHere } from '../net/localPlay';
+import { dialogOpen } from './dialogOpen';
 import { useEndDetailsAction } from './endDetails';
 import { OutcomeIcon, OutcomeTitle, outcomeText } from './OutcomeTitle';
+import { Button } from './ui/Button';
 
 interface Props {
   outcome: Outcome;
@@ -21,6 +23,8 @@ interface Props {
   /** Starts a new game against the same players; without it, `rematch` is shown instead. */
   onRematch?: () => void;
   rematchDisabled?: boolean;
+  /** Replaces "Rivincita" on its button. */
+  rematchLabel?: string;
   /** Online: you asked for the rematch and wait for the others (pressing again takes it back). */
   rematchAsked?: boolean;
   /** Online: how many asked for the rematch, e.g. "1/2", also on the minimized result. */
@@ -29,8 +33,8 @@ interface Props {
   rematch?: ReactNode;
   /** Called before going back to the catalog (e.g. to leave the room). */
   onBack?: () => void;
-  /** Shown where it is, for games that already lay it over their board (Snake, Sudoku). */
-  inline?: boolean;
+  /** Nowhere else to go (e.g. the next game starts by itself): no "Torna ai giochi". */
+  stay?: boolean;
 }
 
 /** End of game: the outcome, "Rivincita" and "Torna ai giochi". */
@@ -41,11 +45,12 @@ export function EndScreen({
   children,
   onRematch,
   rematchDisabled,
+  rematchLabel,
   rematchAsked,
   rematchCount,
   rematch,
   onBack,
-  inline,
+  stay,
 }: Props) {
   // A jingle when the game ends: a fanfare, a sad tune or a neutral one.
   useEffect(() => playSound(outcome), [outcome]);
@@ -56,85 +61,81 @@ export function EndScreen({
   // The game's own details of the result (e.g. the points of the last deal).
   const details = useEndDetailsAction();
   useEffect(() => {
-    if (inline || !open) return;
+    if (!open) return;
     const onKey = (e: KeyboardEvent) => {
       // Esc belongs to a dialog open over it (invites, a game's details), not to the result.
       if (e.key !== 'Escape' || e.defaultPrevented) return;
-      if (document.querySelector('dialog[open], [role="dialog"][aria-modal]')) return;
+      if (dialogOpen()) return;
       setOpen(false);
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
-  }, [inline, open]);
+  }, [open]);
 
-  if (!inline && !open) {
+  if (!open) {
     return (
-      <button
-        type="button"
-        className={`end-pill end-${outcome}`}
-        onClick={() => setOpen(true)}
-        aria-label={t`Mostra il risultato`}
-      >
+      <Button className={`end-pill end-${outcome}`} onClick={() => setOpen(true)} aria-label={t`Mostra il risultato`}>
         <OutcomeIcon outcome={outcome} size={20} />
         <span>{title ?? outcomeText(outcome)}</span>
         {rematchCount && (
-          <span className="rematch-count with-icon" title={t`Hanno chiesto la rivincita`}>
+          <span
+            className="rematch-count with-icon"
+            title={rematchLabel ? t`Hanno chiesto una nuova partita` : t`Hanno chiesto la rivincita`}
+          >
             <RotateCcw size={14} /> {rematchCount}
           </span>
         )}
         <ChevronUp size={18} />
-      </button>
+      </Button>
     );
   }
   const card = (
     <div className={`card stack center end-screen end-${outcome}`} role="status">
-      {!inline && (
-        <button
-          type="button"
-          className="end-minimize"
-          onClick={() => setOpen(false)}
-          title={t`Riduci per vedere il tavolo`}
-          aria-label={t`Riduci per vedere il tavolo`}
-        >
-          <ChevronDown size={20} />
-        </button>
-      )}
+      <Button
+        className="end-minimize"
+        onClick={() => setOpen(false)}
+        title={t`Riduci per vedere il tavolo`}
+        aria-label={t`Riduci per vedere il tavolo`}
+      >
+        <ChevronDown size={20} />
+      </Button>
       <OutcomeTitle outcome={outcome} title={title}>
         {detail}
       </OutcomeTitle>
       {children}
       <div className="end-actions">
         {onRematch ? (
-          <button
+          <Button
             className={`btn primary rematch-btn${rematchAsked ? ' asked' : ''}`}
             onClick={onRematch}
             disabled={rematchDisabled}
+            focusableWhenDisabled
             aria-pressed={rematchAsked}
             title={rematchAsked ? t`Tocca di nuovo per annullare` : undefined}
           >
-            {rematchAsked ? <Check size={18} /> : <RotateCcw size={18} />} {t`Rivincita`}
+            {rematchAsked ? <Check size={18} /> : <RotateCcw size={18} />} {rematchLabel ?? t`Rivincita`}
             {rematchCount && <span className="rematch-count">{rematchCount}</span>}
-          </button>
+          </Button>
         ) : (
           rematch
         )}
         {details && (
-          <button className="btn" onClick={details}>
+          <Button className="btn" onClick={details}>
             <ListOrdered size={18} /> {t`Dettagli`}
-          </button>
+          </Button>
         )}
-        <Link to="/games" className="btn" onClick={onBack}>
-          <LayoutGrid size={18} /> {t`Torna ai giochi`}
-        </Link>
+        {!stay && (
+          <Link to="/games" className="btn" onClick={onBack}>
+            <LayoutGrid size={18} /> {t`Torna ai giochi`}
+          </Link>
+        )}
       </div>
     </div>
   );
-  if (inline) return card;
   return (
-    // A tap outside the card shrinks it, like the button.
-    <div className="end-overlay" onClick={(e) => e.target === e.currentTarget && setOpen(false)}>
-      {card}
-    </div>
+    // Only the button (or Esc) shrinks it: a stray tap at the end of the
+    // game must not hide the result.
+    <div className="end-overlay">{card}</div>
   );
 }
 
@@ -176,9 +177,9 @@ export function LocalEnd({
   if (marathon) {
     // In a marathon there's no rematch: the result counts and the next game follows.
     const next = (
-      <button className="btn primary" onClick={() => marathon.done(result)}>
+      <Button className="btn primary" onClick={() => marathon.done(result)}>
         {t`Continua la maratona`} <ChevronRight size={18} />
-      </button>
+      </Button>
     );
     return <EndScreen outcome={outcome} title={title} detail={detail} rematch={next} />;
   }

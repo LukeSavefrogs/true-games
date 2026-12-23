@@ -1,5 +1,6 @@
 import { loadBuffer, onAudioState, running } from './engine';
 import { getAudioSettings } from './settings';
+import { randomItem } from '@veroplay/shared';
 
 /** URL of every file in assets/sounds, by name (e.g. `card-1`). */
 const FILES = Object.fromEntries(
@@ -47,10 +48,22 @@ const SOUNDS = {
   /** Snake: a bite into a fruit, a thump against a wall or itself. */
   eat: files('bite-1', 'bite-2', 'bite-3', 'bite-4', 'bite-5', 'bite-6', 'bite-7'),
   crash: files('thump-1', 'thump-2', 'thump-3'),
+  /** Acchiappa la talpa: a mole whacked. */
+  whack: files('thump-1', 'thump-2', 'thump-3'),
   /** Battaglia Navale: missed shot, hit, sunk. */
   splash: files('splash'),
   hit: files('hit'),
   sunk: files('sunk'),
+  /** Habanero: the deck shuffled, the top cards looked at, a Habanero drawn, the milk drunk (also Snake's potion). */
+  shuffle: files('shuffle'),
+  fan: files('fan'),
+  flame: files('flame'),
+  gulp: files('gulp'),
+  /** Puzzle di blocchi: a wooden piece set on the board. */
+  wood: files('wood-1', 'wood-2', 'wood-3'),
+  /** Board Rent: money paid or received, a house or hotel built. */
+  coin: files('coin-1', 'coin-2', 'coin-3'),
+  hammer: files('hammer'),
 } satisfies Record<string, string[]>;
 
 export type SoundName = keyof typeof SOUNDS;
@@ -78,6 +91,9 @@ function preload() {
 }
 onAudioState(preload);
 
+/** Repeated sounds: a slightly different pitch every time, so they don't sound mechanical. */
+const VARIED = new Set<SoundName>(['card', 'step', 'puck', 'eat', 'wood', 'coin', 'hammer']);
+
 /** Last time each sound started: the same one twice within MIN_GAP plays once. */
 const lastAt = new Map<SoundName, number>();
 const MIN_GAP = 0.035;
@@ -93,7 +109,7 @@ export function playSound(name: SoundName, delayMs = 0, volume = 1) {
   const s = getAudioSettings();
   if (!e || s.muted || !s.sfx || s.sfxVolume === 0) return;
   const takes = SOUNDS[name];
-  const buffer = buffers.get(takes[Math.floor(Math.random() * takes.length)]);
+  const buffer = buffers.get(randomItem(takes));
   if (!buffer) {
     preload();
     return;
@@ -104,9 +120,7 @@ export function playSound(name: SoundName, delayMs = 0, volume = 1) {
   lastAt.set(name, t);
   const src = e.ctx.createBufferSource();
   src.buffer = buffer;
-  // Repeated sounds: a slightly different pitch every time, so they don't sound mechanical.
-  if (name === 'card' || name === 'step' || name === 'puck' || name === 'eat')
-    src.playbackRate.value = 0.92 + Math.random() * 0.16;
+  if (VARIED.has(name)) src.playbackRate.value = 0.92 + Math.random() * 0.16;
   const gain = e.ctx.createGain();
   gain.gain.value = Math.min(1, Math.max(0, volume));
   src.connect(gain).connect(e.sfx);

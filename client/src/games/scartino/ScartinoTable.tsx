@@ -9,24 +9,16 @@ import {
   type ScartinoMove,
   type ScartinoView,
 } from '@veroplay/shared';
-import {
-  ChevronLeft,
-  ChevronRight,
-  Copy,
-  Hand,
-  Layers,
-  Megaphone,
-  PartyPopper,
-  RotateCcw,
-  RotateCw,
-} from 'lucide-react';
-import { useState, type ReactNode } from 'react';
-import { SCARTINO } from '../../components/cards/timing';
+import { Copy, Hand, Layers, Megaphone, PartyPopper, RotateCcw, RotateCw } from 'lucide-react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { Seats } from '../../components/Seats';
+import { FLIGHT, SCARTINO, TURN_GAP_MS } from '../../components/cards/timing';
 import { useTurnGap } from '../../components/cards/useTurnGap';
 import { CardMotion, type ExtraFlight } from '../../components/cards/CardMotion';
 import { TurnBanner } from '../../components/TurnBanner';
 import { tr } from '../../i18n';
 import { CardBack, CardFace, cardName, COLOR_NAMES, ColorShape } from './ScartinoCard';
+import { Button } from '../../components/ui/Button';
 
 /** Color of each seat at the table (for turn, glow and messages). */
 const SEAT_COLORS = ['var(--x)', 'var(--o)', 'var(--ok)', 'var(--gold)', 'var(--accent-2)', 'var(--accent)'];
@@ -52,7 +44,26 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
   const me = v.me;
   const mine = canAct && me >= 0;
   // A short pause when the turn passes, before the next player can play.
-  const settling = useTurnGap(v.turn);
+  // After a +2/+4 the next player also waits for the drawn cards to land.
+  const drawn = v.last?.kind === 'play' && v.last.drew ? Math.min(v.last.drew, 8) : 0;
+  const penaltyLandMs = drawn
+    ? SCARTINO.penaltyDrawDelayMs + (drawn - 1) * SCARTINO.drawStaggerMs + FLIGHT.durationMs
+    : 0;
+  const settling = useTurnGap(v.turn, Math.max(TURN_GAP_MS, penaltyLandMs));
+  // Cards you draw because of a +2/+4 join the hand only when they leave the deck,
+  // so the hand doesn't open gaps for them while the card played is still flying.
+  const [released, setReleased] = useState(v.seq);
+  const holding = drawn > 0 && v.last?.kind === 'play' && v.last.victim === me && released !== v.seq;
+  const shownIds = useRef(v.hand.map((c) => c.id));
+  useEffect(() => {
+    if (!holding) return;
+    const timer = setTimeout(() => setReleased(v.seq), SCARTINO.penaltyDrawDelayMs);
+    return () => clearTimeout(timer);
+  }, [holding, v.seq]);
+  useEffect(() => {
+    if (!holding) shownIds.current = v.hand.map((c) => c.id);
+  });
+  const shownHand = holding ? v.hand.filter((c) => shownIds.current.includes(c.id)) : v.hand;
   const myTurn = mine && v.turn === me && v.winner === null && !settling;
   const playable = mine && !settling ? scartinoPlayable(v) : [];
   const twins = mine ? scartinoTwins(v) : [];
@@ -171,7 +182,7 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
     status = isYou(v.turn) ? t`Tocca a te` : t`Tocca a ${ph({ name: who(v.turn) })}…`;
   }
 
-  const hand = [...v.hand].sort((a, b) => sortKey(a) - sortKey(b));
+  const hand = [...shownHand].sort((a, b) => sortKey(a) - sortKey(b));
   const canCall =
     mine &&
     v.winner === null &&
@@ -184,9 +195,10 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
     v.rules.specialFinish && t`Chiusura speciale`,
   ].filter(Boolean);
   const catchable = mine && v.winner === null ? v.exposed.flatMap((e, i) => (e && i !== me ? [i] : [])) : [];
-  const Arrow = v.direction === 1 ? ChevronRight : ChevronLeft;
   const Spin = v.direction === 1 ? RotateCw : RotateCcw;
   // Animations: a card played comes from whoever plays it, cards drawn by the others fly to them face down.
+  // Cards drawn by the others because of a +2/+4 wait for the card played to land (yours wait in `holding`).
+  const penalty = l?.kind === 'play' && l.drew ? SCARTINO.penaltyDrawDelayMs : 0;
   const motionFrom = (key: string) => (l?.kind === 'play' && key === `${l.card.id}` ? `seat-${l.player}` : 'deck');
   const motionExtra = () => {
     const drew: [number, number][] =
@@ -204,7 +216,7 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
             like: '[data-spot="deck"] .sc-card',
             from: 'deck',
             to: `seat-${p}`,
-            delay: k * SCARTINO.drawStaggerMs,
+            delay: penalty + k * SCARTINO.drawStaggerMs,
           })),
     );
   };
@@ -212,37 +224,36 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
   const tilt = Math.min(4, 40 / Math.max(hand.length, 1));
 
   return (
-    <CardMotion trigger={v.seq} reset={me} from={motionFrom} extra={motionExtra}>
-      <div className="sc-seats">
-        {v.players.map((id, i) => (
-          <span key={id} className="sc-seat-wrap">
-            {i > 0 && <Arrow size={14} className="sc-flow" aria-hidden />}
-            <span
-              className={`sc-seat ${i === v.turn && v.winner === null ? 'active' : ''} ${i === v.winner ? 'won' : ''}`}
-              style={{ ['--seat' as string]: seatColor(i) }}
-              data-spot={`seat-${i}`}
-            >
-              {name(id)}
-              {id === you && name(id) !== t`Tu` && <small>{t`(tu)`}</small>}
-              <b className="sc-count">
-                <Layers size={13} /> {v.counts[i]}
-              </b>
-              {v.called[i] && v.counts[i] === 1 && <em className="sc-called">Scartino!</em>}
-            </span>
-          </span>
-        ))}
-      </div>
+    <CardMotion trigger={`${v.seq}-${holding}`} reset={me} from={motionFrom} extra={motionExtra}>
+      <Seats
+        seats={v.players.map((id, i) => ({
+          id,
+          color: seatColor(i),
+          active: i === v.turn && v.winner === null,
+          won: i === v.winner,
+          value: (
+            <>
+              <Layers size={13} /> {v.counts[i]}
+            </>
+          ),
+          valueLabel: t`Carte in mano`,
+          tag: v.called[i] && v.counts[i] === 1 ? 'Scartino!' : undefined,
+          alert: v.counts[i] === 1 && v.winner === null,
+          spot: `seat-${i}`,
+        }))}
+        name={name}
+        you={you}
+      />
 
       {rules.length > 0 && <p className="sc-rules">{t`Regole: ${ph({ rules: rules.join(' · ') })}`}</p>}
 
-      <p className={`status with-icon ${v.winner !== null ? 'done' : ''}`}>{status}</p>
+      <p className={`status with-icon steady ${v.winner !== null ? 'done' : ''}`}>{status}</p>
 
       <div
         className="sc-table turn-halo"
         style={{ ['--turn-color' as string]: current ? seatColor(v.turn) : undefined }}
       >
-        <button
-          type="button"
+        <Button
           className="sc-deck"
           data-spot="deck"
           disabled={!canDraw}
@@ -253,7 +264,7 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
           <span className="sc-pile-label">
             {v.pending > 0 ? t`Pesca ${ph({ n: v.pending })}` : t`Pesca`} · {v.deckCount}
           </span>
-        </button>
+        </Button>
         <div className="sc-discard" data-zone="discard">
           <CardFace key={v.top.id} card={v.top} chosen={v.color} className="sc-landed" tracked />
           {v.pending > 0 && (
@@ -275,24 +286,24 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
 
       <div className="sc-actions">
         {canCall && (
-          <button type="button" className="btn sc-call" onClick={() => onMove({ type: 'call' })}>
+          <Button className="btn sc-call" onClick={() => onMove({ type: 'call' })}>
             <Megaphone size={22} /> Scartino!
-          </button>
+          </Button>
         )}
         {twins.length > 0 && (
-          <button type="button" className="btn sc-twin" onClick={() => play(v.hand.find((c) => c.id === twins[0])!)}>
+          <Button className="btn sc-twin" onClick={() => play(v.hand.find((c) => c.id === twins[0])!)}>
             <Copy size={18} /> {t`Gemella!`}
-          </button>
+          </Button>
         )}
         {catchable.map((i) => (
-          <button key={i} type="button" className="btn sc-catch" onClick={() => onMove({ type: 'catch', target: i })}>
+          <Button key={i} className="btn sc-catch" onClick={() => onMove({ type: 'catch', target: i })}>
             <Hand size={18} /> {t`Cogli ${ph({ name: name(v.players[i]) })}!`}
-          </button>
+          </Button>
         ))}
         {myTurn && v.drawn !== null && (
-          <button type="button" className="btn" onClick={() => onMove({ type: 'pass' })}>
+          <Button className="btn" onClick={() => onMove({ type: 'pass' })}>
             {t`Tieni la carta e passa`}
-          </button>
+          </Button>
         )}
       </div>
 
@@ -328,9 +339,8 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
             <h2>{t`Scegli il colore`}</h2>
             <div className="sc-picker-grid">
               {COLOR_NAMES.map((n, color) => (
-                <button
+                <Button
                   key={color}
-                  type="button"
                   className={`sc-color k${color}`}
                   onClick={() => {
                     const { id, twin } = picking;
@@ -339,10 +349,10 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
                   }}
                 >
                   <ColorShape color={color} size={20} /> {tr(n)}
-                </button>
+                </Button>
               ))}
             </div>
-            <button type="button" className="btn" onClick={() => setPicking(null)}>{t`Annulla`}</button>
+            <Button className="btn" onClick={() => setPicking(null)}>{t`Annulla`}</Button>
           </div>
         </div>
       )}

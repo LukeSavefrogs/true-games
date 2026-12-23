@@ -3,10 +3,13 @@ import { t, ph, msg } from '@lingui/core/macro';
 import { tris, trisCpuMove, type Mark, type PlayerId, type TrisState } from '@veroplay/shared';
 import { PartyPopper } from 'lucide-react';
 import { useEffect, type ReactNode } from 'react';
+import { Choice } from '../../components/ui/Choice';
 import type { LocalMode } from '..';
+import { varyCpuPause, TRIS } from '../cpuTiming';
 import { useSaved } from '../saveLocal';
 import { useMarathon } from '../../marathon/context';
 import { LocalEnd } from '../../components/EndScreen';
+import { Seats } from '../../components/Seats';
 import { TurnBanner } from '../../components/TurnBanner';
 import { tr } from '../../i18n';
 import { MarkIcon, markColor, TrisBoard } from './TrisBoard';
@@ -55,7 +58,7 @@ export function TrisLocal({ mode }: { mode: LocalMode }) {
     const timer = setTimeout(() => {
       const cell = trisCpuMove(state.board, state.turn, DIFFICULTY[difficulty]);
       advance(tris.applyMove(state, { cell }, 'cpu'));
-    }, 450);
+    }, varyCpuPause(TRIS.cpuMoveMs));
     return () => clearTimeout(timer);
   }, [state, current, vsCpu, difficulty]);
 
@@ -87,14 +90,23 @@ export function TrisLocal({ mode }: { mode: LocalMode }) {
 
   return (
     <div className="game-area">
+      <Seats
+        seats={state.players.map((id, i) => ({
+          id,
+          color: markColor(i),
+          active: id === current,
+          won: result?.winners.includes(id),
+          icon: <MarkIcon mark={i as Mark} size={16} />,
+        }))}
+        name={(id) => names[id]}
+      />
       {vsCpu && (
-        <div className="segmented">
-          {(Object.keys(DIFFICULTY) as Difficulty[]).map((d) => (
-            <button key={d} className={d === difficulty ? 'active' : ''} onClick={() => setDifficulty(d)}>
-              {tr(DIFFICULTY_NAMES[d])}
-            </button>
-          ))}
-        </div>
+        <Choice
+          label={t`Difficoltà`}
+          options={(Object.keys(DIFFICULTY) as Difficulty[]).map((d) => ({ value: d, label: tr(DIFFICULTY_NAMES[d]) }))}
+          value={difficulty}
+          onChange={setDifficulty}
+        />
       )}
       <div className="scoreline">
         {ids.map((id) => (

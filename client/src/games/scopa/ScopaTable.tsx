@@ -1,3 +1,5 @@
+import { Radio } from '@base-ui/react/radio';
+import { RadioGroup } from '@base-ui/react/radio-group';
 import { t, ph } from '@lingui/core/macro';
 import {
   sameCard,
@@ -15,14 +17,17 @@ import {
   type ScopaSummary,
   type ScopaView,
 } from '@veroplay/shared';
-import { Brush, Check, Layers, X } from 'lucide-react';
+import { Brush, Check, X } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { Window } from '../../components/Dialog';
+import { SeatLabel, SeatMark, Seats } from '../../components/Seats';
 import { SCOPA } from '../../components/cards/timing';
 import { useTurnGap } from '../../components/cards/useTurnGap';
 import { useHandSummary } from '../../components/cards/match';
 import { CardMotion } from '../../components/cards/CardMotion';
 import { CardBack, cardKey, cardName, RANK_LABEL, ScopaCardView, SuitIcon } from './ScopaCard';
 import { listNames, tr } from '../../i18n';
+import { Button } from '../../components/ui/Button';
 import './scopa.css';
 
 export const sideColor = (side: number) => (side === 0 ? 'var(--x)' : 'var(--o)');
@@ -36,6 +41,8 @@ interface Props {
   onMove: (move: ScopaMove) => void;
   /** Content shown instead of the hand (e.g. the "passa il dispositivo" cover). */
   handCover?: ReactNode;
+  /** The player using this device, if it's always the same one. */
+  you?: string | null;
 }
 
 /** Name of a team: the player, or the two teammates. */
@@ -47,7 +54,7 @@ export function sideName(view: ScopaView, name: (seat: number) => string, side: 
   return listNames(names);
 }
 
-export function ScopaTable({ view, name, canPlay: canMove, onMove, handCover }: Props) {
+export function ScopaTable({ view, name, canPlay: canMove, onMove, handCover, you }: Props) {
   // A short pause after each play, before the next player can play.
   const settling = useTurnGap(view.turn);
   const canPlay = canMove && !settling;
@@ -123,6 +130,11 @@ export function ScopaTable({ view, name, canPlay: canMove, onMove, handCover }: 
   const start = me ?? 0;
   const others = view.players.map((_, k) => (start + k) % view.players.length).filter((i) => i !== me);
   const teams = view.players.length === 4;
+  const status = !current
+    ? t`Fine partita`
+    : current === you
+      ? t`Tocca a te`
+      : t`Tocca a ${ph({ name: name(view.turn) })}…`;
 
   // Animations: cards come from the deck or from whoever plays them, captures go to the taker.
   const last = view.last;
@@ -148,48 +160,42 @@ export function ScopaTable({ view, name, canPlay: canMove, onMove, handCover }: 
       extra={motionExtra}
     >
       <div className="scopa">
-        <div className="sp-scores">
-          {[0, 1].map((side) => (
-            <div key={side} className="sp-score" style={{ ['--side' as string]: sideColor(side) }}>
-              <span className="sp-score-name">{sideName(view, name, side)}</span>
-              {mode === 'best3' ? (
-                <>
-                  <b>{view.match?.wins[side] ?? 0}</b>
-                  <span className="muted">{t`smazzate vinte`}</span>
-                </>
-              ) : (
-                <b>{view.scores[side]}</b>
-              )}
-              <span className="muted">
-                {t`prese ${ph({ captures: view.captureCounts[side] })} · scope ${ph({ sweeps: view.scope[side] })}`}
-              </span>
-            </div>
-          ))}
-          <span className="sp-round muted">
-            {mode === 'single'
-              ? t`Partita secca: vince chi fa più punti in questa smazzata`
-              : mode === 'best3'
-                ? t`Smazzata ${ph({ round: view.round })} · al meglio di 3, vince chi ne vince ${ph({ wins: MATCH_WINS })}`
-                : t`Smazzata ${ph({ round: view.round })} · si gioca a ${ph({ target: SCOPA_TARGET })}`}
-            {variants.length > 0 && <> · {variants.join(', ')}</>}
-          </span>
-        </div>
-
-        <div className="sp-seats">
-          {others.map((seat) => (
-            <Seat key={seat} view={view} seat={seat} name={name(seat)} teams={teams} active={seat === turnSeat} />
-          ))}
-        </div>
+        <Seats
+          seats={view.players.map((id, i) => ({
+            id,
+            color: sideColor(scopaSide(i)),
+            active: i === turnSeat,
+            value: mode === 'best3' ? (view.match?.wins[scopaSide(i)] ?? 0) : view.scores[scopaSide(i)],
+            valueLabel: mode === 'best3' ? t`smazzate vinte` : t`Punti`,
+          }))}
+          name={(id) => name(view.players.indexOf(id))}
+          you={me === null ? null : view.players[me]}
+          info={
+            <>
+              {mode === 'single'
+                ? t`Partita secca: vince chi fa più punti in questa smazzata`
+                : mode === 'best3'
+                  ? t`Smazzata ${ph({ round: view.round })} · al meglio di 3, vince chi ne vince ${ph({ wins: MATCH_WINS })}`
+                  : t`Smazzata ${ph({ round: view.round })} · si gioca a ${ph({ target: SCOPA_TARGET })}`}
+              {variants.length > 0 && <> · {variants.join(', ')}</>}
+              {teams && me !== null && <> · {t`in coppia con ${ph({ name: name((me + 2) % 4) })}`}</>}
+            </>
+          }
+        />
+        <p className={`status with-icon ${current ? '' : 'done'}`}>{status}</p>
 
         <div
           className="sp-board turn-halo"
           style={{ ['--turn-color' as string]: turnSeat !== null ? sideColor(scopaSide(turnSeat)) : undefined }}
         >
+          <div className="sp-seats">
+            {others.map((seat) => (
+              <Seat key={seat} view={view} seat={seat} name={name(seat)} />
+            ))}
+          </div>
           <div className="sp-deck" title={t`Carte nel mazzo`} data-spot="deck">
             {view.deckCount > 0 ? <CardBack small /> : <span className="sp-card small sp-empty" />}
-            <span className="with-icon muted">
-              <Layers size={13} /> {view.deckCount}
-            </span>
+            <span className="sp-count">{view.deckCount}</span>
           </div>
           <div className="sp-table" data-zone="table" data-spot="table">
             {view.table.length === 0 && <span className="muted sp-empty-table">{t`Tavola vuota`}</span>}
@@ -206,18 +212,21 @@ export function ScopaTable({ view, name, canPlay: canMove, onMove, handCover }: 
           </div>
         </div>
 
+        <div className="sp-taken hint">
+          {[0, 1].map((side) => (
+            <span key={side} title={sideName(view, name, side)} style={{ ['--seat' as string]: sideColor(side) }}>
+              {view.players.map((id, i) =>
+                scopaSide(i) === side ? <SeatMark key={id} id={id} name={name(i)} size={18} /> : null,
+              )}
+              {t`prese ${ph({ captures: view.captureCounts[side] })} · scope ${ph({ sweeps: view.scope[side] })}`}
+            </span>
+          ))}
+        </div>
+
         <LastMove view={view} name={name} />
 
         {me !== null && (
-          <div
-            className={`sp-me ${me === turnSeat ? 'active' : ''}`}
-            style={{ ['--side' as string]: sideColor(scopaSide(me)) }}
-            data-spot={`seat-${me}`}
-          >
-            <span className="sp-seat-name">
-              {name(me)}{' '}
-              {teams && <span className="muted">· {t`in coppia con ${ph({ name: name((me + 2) % 4) })}`}</span>}
-            </span>
+          <div className="sp-me" data-spot={`seat-${me}`}>
             {handCover ?? (
               <div className="sp-hand" data-zone="hand">
                 {view.hand?.map((c) => (
@@ -233,20 +242,31 @@ export function ScopaTable({ view, name, canPlay: canMove, onMove, handCover }: 
                 {view.hand?.length === 0 && <span className="muted">{t`Nessuna carta`}</span>}
               </div>
             )}
-            {canPlay && !picked && !handCover && <p className="hint">{t`Tocca una carta da giocare.`}</p>}
+            {/* Always there, so the hand doesn't move when it comes and goes. */}
+            {!handCover && (
+              <p className={`hint ${canPlay && !picked ? '' : 'off'}`} aria-hidden={!canPlay || !!picked}>
+                {t`Tocca una carta da giocare.`}
+              </p>
+            )}
           </div>
         )}
         {picked && (
           <div className="sp-actions card" ref={actions}>
             {options.length > 1 && (
-              <div className="sp-options" role="radiogroup" aria-label={t`Scegli la presa`}>
+              <RadioGroup
+                className="sp-options"
+                aria-label={t`Scegli la presa`}
+                value={picked.option}
+                onValueChange={(option) => setPicked({ ...picked, option })}
+              >
                 {options.map((o, i) => (
-                  <button
+                  <Radio.Root
                     key={i}
-                    role="radio"
-                    aria-checked={i === picked.option}
+                    value={i}
+                    nativeButton
+                    // biome-ignore lint/correctness/noRestrictedElements: Radio takes care of it
+                    render={<button type="button" />}
                     className={`btn small ${i === picked.option ? 'primary' : ''}`}
-                    onClick={() => setPicked({ ...picked, option: i })}
                   >
                     {o.length === 0 && t`Cala`}
                     {o.map((c, k) => (
@@ -255,18 +275,18 @@ export function ScopaTable({ view, name, canPlay: canMove, onMove, handCover }: 
                         <SuitIcon suit={c.suit} size={14} />
                       </span>
                     ))}
-                  </button>
+                  </Radio.Root>
                 ))}
-              </div>
+              </RadioGroup>
             )}
             <p className="sp-action-text">{actionText()}</p>
             <div className="row">
-              <button className="btn" onClick={() => setPicked(null)}>
+              <Button className="btn" onClick={() => setPicked(null)}>
                 <X size={16} /> {t`Annulla`}
-              </button>
-              <button className="btn primary" onClick={confirm}>
+              </Button>
+              <Button className="btn primary" onClick={confirm}>
                 {take.length ? <Check size={16} /> : <Brush size={16} />} {take.length ? t`Prendi` : t`Cala`}
-              </button>
+              </Button>
             </div>
           </div>
         )}
@@ -275,29 +295,10 @@ export function ScopaTable({ view, name, canPlay: canMove, onMove, handCover }: 
   );
 }
 
-function Seat({
-  view,
-  seat,
-  name,
-  teams,
-  active,
-}: {
-  view: ScopaView;
-  seat: number;
-  name: string;
-  teams: boolean;
-  active: boolean;
-}) {
-  const side = scopaSide(seat);
-  const partner = teams && view.seat !== null && scopaSide(view.seat) === side;
+function Seat({ view, seat, name }: { view: ScopaView; seat: number; name: string }) {
   return (
-    <div
-      className={`sp-seat ${active ? 'active' : ''}`}
-      style={{ ['--side' as string]: sideColor(side) }}
-      data-spot={`seat-${seat}`}
-    >
-      <span className="sp-seat-name">{name}</span>
-      {partner && <span className="sp-partner muted">{t`compagno`}</span>}
+    <div className="sp-seat" data-spot={`seat-${seat}`}>
+      <SeatLabel id={view.players[seat]} name={name} color={sideColor(scopaSide(seat))} />
       <span className="sp-backs" data-zone={`backs-${seat}`}>
         {Array.from({ length: view.handCounts[seat] }, (_, i) => (
           <CardBack key={i} small card={`b${seat}-${i}`} />
@@ -430,51 +431,54 @@ export function SummaryDialog({
   const done = scopaOver(view);
   const tiedHand = mode === 'best3' && s.handWinner === null;
   return (
-    <div className="sp-overlay" role="dialog" aria-modal aria-label={t`Fine smazzata ${ph({ round: s.round })}`}>
-      <div className="card sp-summary stack">
-        <h2>{done ? t`Fine partita` : t`Fine smazzata ${ph({ round: s.round })}`}</h2>
-        {tiedHand && <p className="sp-hand-result">{t`Smazzata pari: non la vince nessuno, se ne gioca un'altra.`}</p>}
-        {mode === 'best3' && !done && s.handWinner != null && (
-          <p className="sp-hand-result" style={{ color: sideColor(s.handWinner) }}>
-            {t`Smazzata vinta da ${ph({ side: sideName(view, name, s.handWinner) })}`}
-          </p>
-        )}
-        <table>
-          <thead>
-            <tr>
-              <th />
-              {[0, 1].map((side) => (
-                <th key={side} style={{ color: sideColor(side) }}>
-                  {sideName(view, name, side)}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map(([label, cell]) => (
-              <tr key={label}>
-                <th scope="row">{label}</th>
-                <td>{cell(0)}</td>
-                <td>{cell(1)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        <p className="hint">
-          {view.options.napola
-            ? t`Punti: più di 20 carte, più di 5 denari, settebello, primiera (serve almeno una carta per seme), napola e ogni scopa.`
-            : t`Punti: più di 20 carte, più di 5 denari, settebello, primiera (serve almeno una carta per seme) e ogni scopa.`}{' '}
-          {mode === 'single'
-            ? t`Vince chi fa più punti; a pari punti la partita finisce pari.`
-            : mode === 'best3'
-              ? t`Vince la smazzata chi fa più punti; vince la partita chi ne vince ${ph({ wins: MATCH_WINS })}. Una smazzata pari non conta.`
-              : t`Vince chi arriva per primo a ${ph({ target: SCOPA_TARGET })}; se si è pari si continua.`}
+    <Window
+      label={t`Fine smazzata ${ph({ round: s.round })}`}
+      className="card sp-summary stack"
+      keepOnTapOutside
+      onClose={onClose}
+    >
+      <h2>{done ? t`Fine partita` : t`Fine smazzata ${ph({ round: s.round })}`}</h2>
+      {tiedHand && <p className="sp-hand-result">{t`Smazzata pari: non la vince nessuno, se ne gioca un'altra.`}</p>}
+      {mode === 'best3' && !done && s.handWinner != null && (
+        <p className="sp-hand-result" style={{ color: sideColor(s.handWinner) }}>
+          {t`Smazzata vinta da ${ph({ side: sideName(view, name, s.handWinner) })}`}
         </p>
-        <button className="btn primary" onClick={onClose} autoFocus>
-          {done ? t`Chiudi` : t`Continua`}
-        </button>
-      </div>
-    </div>
+      )}
+      <table>
+        <thead>
+          <tr>
+            <th />
+            {[0, 1].map((side) => (
+              <th key={side} style={{ color: sideColor(side) }}>
+                {sideName(view, name, side)}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(([label, cell]) => (
+            <tr key={label}>
+              <th scope="row">{label}</th>
+              <td>{cell(0)}</td>
+              <td>{cell(1)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="hint">
+        {view.options.napola
+          ? t`Punti: più di 20 carte, più di 5 denari, settebello, primiera (serve almeno una carta per seme), napola e ogni scopa.`
+          : t`Punti: più di 20 carte, più di 5 denari, settebello, primiera (serve almeno una carta per seme) e ogni scopa.`}{' '}
+        {mode === 'single'
+          ? t`Vince chi fa più punti; a pari punti la partita finisce pari.`
+          : mode === 'best3'
+            ? t`Vince la smazzata chi fa più punti; vince la partita chi ne vince ${ph({ wins: MATCH_WINS })}. Una smazzata pari non conta.`
+            : t`Vince chi arriva per primo a ${ph({ target: SCOPA_TARGET })}; se si è pari si continua.`}
+      </p>
+      <Button className="btn primary" onClick={onClose}>
+        {done ? t`Chiudi` : t`Continua`}
+      </Button>
+    </Window>
   );
 }
 

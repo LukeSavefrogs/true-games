@@ -6,7 +6,7 @@ Card games, board games and puzzles to play with friends online, against the com
 
 ## For players
 
-- [Playing](docs/user/en/games.md): catalogue, game modes, rematch, marathon
+- [Playing](docs/user/en/games.md): catalogue, game modes, rematch, marathon, tournament
 - [Points, levels and missions](docs/user/en/points.md)
 - [Account and settings](docs/user/en/account.md): friends, language, sound
 - [What's new](CHANGELOG.md): what changed in each version
@@ -35,3 +35,4 @@ Open http://localhost:5173. You only need Docker.
 - Chess: rules by [chess.js](https://github.com/jhlywa/chess.js) (BSD-2-Clause), computer by [Stockfish](https://github.com/nmrugg/stockfish.js) (GPL-3.0), pieces in [CREDITS.md](client/src/games/chess/pieces/CREDITS.md).
 - Sounds: listed in [CREDITS.md](client/src/assets/sounds/CREDITS.md).
 - Fonts: Montserrat and Shantell Sans from [Fontsource](https://fontsource.org/) (SIL OFL).
+- Packages: the build lists the license of each one in `licenses.txt`, on the site at `/licenses.txt`.

@@ -21,7 +21,7 @@ The `https://….trycloudflare.com` address shows in the tunnel's logs and chang
 ## Folders
 
 - `shared/`: game rules, points, missions. Used by both client and server.
-- `server/`: Node and Socket.IO. Rooms, online games, database.
+- `server/`: Node and Socket.IO. Rooms, online games, database. What players send (account forms, socket messages) is checked with [Zod](https://zod.dev) schemas in `server/src/schemas.ts`: add one for each new message.
 - `client/`: the React app (Vite, installable as a PWA).
 - `docs/`: this documentation.
 
@@ -48,16 +48,27 @@ npm run e2e                       # builds, starts a server on an empty database
 
 On GitHub, CI runs the typecheck, the lint, the tests, the builds and the end-to-end tests on every pull request. The sound check and the workflow check run only when those files change.
 
+## Playing with bots
+
+To try an online game or a tournament alone, create the room and fill it with bots. Give the room code and how many you want (5 if you leave it out):
+
+```sh
+docker compose exec server npm run bots -w server -- ABCD 5
+```
+
+They stay until you stop the command. They can't play every game: in the others they leave and you win. The games they know are in `server/src/scripts/bots.ts`.
+
 ## Settings for development
 
 | Variable | What it does | Default |
 | --- | --- | --- |
-| `VITE_TURN_GAP_MS` | Pause in card games before the next player can move | `2000` |
+| `VITE_TURN_GAP_MS` | Pause in card games before the next player can move | `500` |
 | `VITE_TURN_REMINDER_MS` | How long a player can stay idle before "Your turn" shows, in every game (unset: 10 s, 30 s in slow games) | none |
+| `VITE_CPU_PAUSE_LONGER_PERCENT` | How much longer, in percent, a computer's pause can be (at random) | `20` |
 
-Both are read when the client is built, e.g. `VITE_TURN_GAP_MS=3000 docker compose up`. In production pass them to `docker build --build-arg` (on Render, set them on the service).
+They are read when the client is built, e.g. `VITE_TURN_GAP_MS=3000 docker compose up`. In production pass them to `docker build --build-arg` (on Render, set them on the service). Every setting, with its check and its default, is in `client/src/env.ts`.
 
-All the other card game timings (card flights, computer pauses, highlights) are in `client/src/components/cards/timing.ts`.
+All the other card game timings (card flights, highlights) are in `client/src/components/cards/timing.ts`, and the computer's pauses in every game in `client/src/games/cpuTiming.ts`.
 
 ## Next steps
 

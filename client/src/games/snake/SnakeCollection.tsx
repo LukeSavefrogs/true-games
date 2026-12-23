@@ -1,12 +1,14 @@
 import { plural, t } from '@lingui/core/macro';
 import type { SnakeSpeed, SnakeState } from '@veroplay/shared';
-import { Check, CircleCheck, Lock, Palette, Target, X } from 'lucide-react';
-import { useRef, useState, type ReactNode } from 'react';
+import { Check, CircleCheck, Lock, Palette, Target } from 'lucide-react';
+import { useState } from 'react';
+import { Dialog } from '../../components/Dialog';
 import { formatMinutes } from '../../components/unlock';
 import { tr } from '../../i18n';
 import { SNAKE_MISSIONS, snakeProgress, unlockedSkins, type SnakeGoal, type SnakeStats } from './missions';
 import { SnakeBoard } from './SnakeBoard';
 import { findSnakeSkin, SNAKE_SKINS, type SnakeSkinId } from './skins';
+import { Button } from '../../components/ui/Button';
 
 /*
  * Snake's "Missioni" and "Skin" buttons, each opening its own window: the
@@ -33,6 +35,15 @@ export function snakeGoalText(goal: SnakeGoal): string {
         : plural(goal.count, { one: 'Mangia # frutto in una partita', other: 'Mangia # frutti in una partita' });
     case 'survive':
       return t`Resisti ${formatMinutes(Math.round(goal.seconds / 60))} in una partita`;
+    case 'potions':
+      return goal.count === 1
+        ? t`Raccogli la tua prima Pozione Scudo`
+        : plural(goal.count, {
+            one: 'Raccogli # Pozione Scudo in una partita',
+            other: 'Raccogli # Pozioni Scudo in una partita',
+          });
+    case 'cross':
+      return t`Attraversa il tuo corpo grazie allo scudo`;
   }
 }
 
@@ -57,6 +68,10 @@ const SAMPLE: SnakeState = {
   dir: 'right',
   fruits: [{ x: 3, y: 0, kind: 'strawberry' }],
   eaten: 0,
+  potion: null,
+  shieldMs: 0,
+  potions: 0,
+  crossings: 0,
   over: false,
 };
 
@@ -65,36 +80,6 @@ export function SkinSample({ skin }: { skin: SnakeSkinId }) {
     <span className="snake-sample" aria-hidden>
       <SnakeBoard state={SAMPLE} glideMs={0} skin={skin} />
     </span>
-  );
-}
-
-function Modal({
-  open,
-  title,
-  onClose,
-  children,
-}: {
-  open: (d: HTMLDialogElement | null) => void;
-  title: string;
-  onClose: () => void;
-  children: ReactNode;
-}) {
-  return (
-    <dialog
-      ref={open}
-      className="modal rules-modal snake-modal"
-      aria-label={title}
-      onClick={(e) => e.target === e.currentTarget && onClose()}
-      onClose={onClose}
-    >
-      <div className="rules-head">
-        <h2>{title}</h2>
-        <button className="icon-btn" onClick={onClose} aria-label={t`Chiudi`}>
-          <X size={18} />
-        </button>
-      </div>
-      {children}
-    </dialog>
   );
 }
 
@@ -107,32 +92,23 @@ interface Props {
 /** The two buttons and their windows. */
 export function SnakeCollection({ stats, skin, onSkin }: Props) {
   const [shown, setShown] = useState<'missions' | 'skins' | null>(null);
-  const dialog = useRef<HTMLDialogElement>(null);
-  const close = () => {
-    dialog.current?.close();
-    setShown(null);
-  };
-  // Opens the dialog as soon as React mounts it.
-  const mount = (d: HTMLDialogElement | null) => {
-    dialog.current = d;
-    if (d && !d.open) d.showModal();
-  };
+  const close = () => setShown(null);
   const done = SNAKE_MISSIONS.filter((m) => snakeProgress(stats, m.goal).done).length;
   const unlocked = unlockedSkins(stats);
 
   return (
     <>
       <div className="snake-collection">
-        <button className="btn" onClick={() => setShown('missions')}>
+        <Button className="btn" onClick={() => setShown('missions')}>
           <Target size={18} /> {t`Missioni`} <small>{`${done}/${SNAKE_MISSIONS.length}`}</small>
-        </button>
-        <button className="btn" onClick={() => setShown('skins')}>
+        </Button>
+        <Button className="btn" onClick={() => setShown('skins')}>
           <Palette size={18} /> {t`Skin`} <small>{`${unlocked.size}/${SNAKE_SKINS.length}`}</small>
-        </button>
+        </Button>
       </div>
 
       {shown === 'missions' && (
-        <Modal open={mount} title={t`Missioni di Snake`} onClose={close}>
+        <Dialog title={t`Missioni di Snake`} className="rules-modal snake-modal" onClose={close}>
           <p className="hint">{t`Sfide di Snake, salvate su questo dispositivo: non danno punti, ma ognuna sblocca una skin per il serpente.`}</p>
           <ul className="mission-list">
             {SNAKE_MISSIONS.map((m) => {
@@ -164,11 +140,11 @@ export function SnakeCollection({ stats, skin, onSkin }: Props) {
               );
             })}
           </ul>
-        </Modal>
+        </Dialog>
       )}
 
       {shown === 'skins' && (
-        <Modal open={mount} title={t`Skin del serpente`} onClose={close}>
+        <Dialog title={t`Skin del serpente`} className="rules-modal snake-modal" onClose={close}>
           <p className="hint">{t`Completa le missioni di Snake per sbloccare nuove skin.`}</p>
           <ul className="snake-skins">
             {SNAKE_SKINS.map((s) => {
@@ -177,7 +153,7 @@ export function SnakeCollection({ stats, skin, onSkin }: Props) {
               const active = s.id === skin;
               return (
                 <li key={s.id}>
-                  <button
+                  <Button
                     className={`snake-skin${active ? ' active' : ''}${open ? '' : ' locked'}`}
                     aria-pressed={active}
                     disabled={!open}
@@ -192,12 +168,12 @@ export function SnakeCollection({ stats, skin, onSkin }: Props) {
                         <Lock size={12} aria-hidden /> {snakeGoalText(mission.goal)}
                       </small>
                     )}
-                  </button>
+                  </Button>
                 </li>
               );
             })}
           </ul>
-        </Modal>
+        </Dialog>
       )}
     </>
   );
