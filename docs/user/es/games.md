@@ -31,7 +31,7 @@ El resultado aparece sobre la mesa. Toca la flecha para hacerlo pequeño y ver l
 
 Un desafío entre dos jugadores en 3 o 5 juegos distintos. Toca **Maratón** junto a las categorías.
 
-1. Por turnos, cada jugador elige un juego. Los juegos sin ganador, como Secretos de papel y DrawPass, no están en la lista.
+1. Por turnos, cada jugador elige un juego. Secretos de papel y DrawPass no están en la lista.
 2. Se juegan en orden. Gana el maratón quien gane más partidas.
 
 En línea, quien gana recibe un bonus de 15 puntos (3 juegos) o 25 puntos (5 juegos), si las partidas duraron de media al menos un minuto.

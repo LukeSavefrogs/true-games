@@ -27,7 +27,10 @@ La interfaz `TurnBasedGame` los cubre todos. Mira el juego de ejemplo para ver c
 | Tiempo real | `realtime: true`; el servidor hace avanzar el juego con `deadline`/`expire` | Air Hockey |
 | Equipos | `teams` dice el equipo de cada asiento | Briscola, Scopa |
 | Opciones | `options`: sí/no o una elección entre valores. `shownIf` oculta una, según los otros valores o el número de jugadores | casi todos |
-| Sin ganador | añádelo a `NO_WINNER_GAMES` (`shared/src/registry.ts`) y devuelve `winners: []` en `result`: todos reciben los puntos de un empate, y queda fuera de los maratones y de las misiones de victorias | DrawPass, Secretos de papel |
+| Modos que explicar | da a cada opción una `tagline` y los `steps`: se convierte en una tarjeta | DrawPass |
+| Texto escrito por el anfitrión | una opción con `text`: `clean` lo ordena, `redact` dice qué ven los demás. Nunca se guarda en la base de datos | DrawPass |
+| Cambios en directo, muchos por segundo | `stream` devuelve el pequeño cambio que enviar en lugar de toda la sala, `follow` lo aplica a la vista | DrawPass (Sketch & Guess) |
+| Sin ganador | añádelo a `NO_WINNER_GAMES` (`shared/src/registry.ts`) y devuelve `winners: []` en `result`: todos reciben los puntos de un empate, y queda fuera de los maratones y de las misiones de victorias. Si solo algunos modos no tienen ganador, añade también `hasWinner(options)` | DrawPass, Secretos de papel |
 | Solo en línea | pon `localModes: []` y no pongas `Local` en `client/src/games/index.ts` | DrawPass, Secretos de papel |
 
 Muestra el tiempo restante con `TimerChip` y `useCountdown` (`client/src/components/TimerChip.tsx`). Un juego puede añadir un botón **Detalles** a la pantalla final con `useEndDetails` (`client/src/components/endDetails.ts`), por ejemplo para los puntos de la última mano.

@@ -31,7 +31,7 @@ The result shows over the table. Tap the arrow to make it smaller and look at th
 
 A challenge between two players over 3 or 5 different games. Tap **Marathon** next to the categories.
 
-1. Each player picks a game in turn. Games without a winner, such as Paper Secrets and DrawPass, are not in the list.
+1. Each player picks a game in turn. Paper Secrets and DrawPass are not in the list.
 2. You play them in order. Whoever wins the most games wins the marathon.
 
 Online, the winner gets a bonus of 15 points (3 games) or 25 points (5 games), if the games lasted at least a minute each on average.
