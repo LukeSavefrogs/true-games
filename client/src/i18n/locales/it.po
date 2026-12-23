@@ -140,6 +140,16 @@ msgstr "Lingua non supportata"
 
 #. js-lingui-explicit-id
 #: ../server/src/auth.ts
+msgid "Devi accedere per cambiare la visibilità"
+msgstr "Devi accedere per cambiare la visibilità"
+
+#. js-lingui-explicit-id
+#: ../server/src/auth.ts
+msgid "Visibilità sconosciuta"
+msgstr "Visibilità sconosciuta"
+
+#. js-lingui-explicit-id
+#: ../server/src/auth.ts
 msgid "Servizio non disponibile, riprova"
 msgstr "Servizio non disponibile, riprova"
 
@@ -4205,6 +4215,11 @@ msgid "#{rank} in classifica · {0, plural, one {# punto} other {# punti}}"
 msgstr "#{rank} in classifica · {0, plural, one {# punto} other {# punti}}"
 
 #: src/components/ProfileCard.tsx
+#: src/pages/LeaderboardPage.tsx
+msgid "Visibile solo a te"
+msgstr "Visibile solo a te"
+
+#: src/components/ProfileCard.tsx
 msgid "partite"
 msgstr "partite"
 
@@ -4382,6 +4397,19 @@ msgid "Invita amici"
 msgstr "Invita amici"
 
 #: src/components/RoomInvites.tsx
+#: src/components/ShareProfile.tsx
+msgid "Link copiato"
+msgstr "Link copiato"
+
+#: src/components/RoomInvites.tsx
+msgid "Condividi tramite link"
+msgstr "Condividi tramite link"
+
+#: src/components/RoomInvites.tsx
+msgid "oppure"
+msgstr "oppure"
+
+#: src/components/RoomInvites.tsx
 msgid "Nelle partite a coppie, «In squadra» mette l'amico nella tua squadra."
 msgstr "Nelle partite a coppie, «In squadra» mette l'amico nella tua squadra."
 
@@ -4394,6 +4422,14 @@ msgstr "Aggiungi amici"
 #: src/components/RoomInvites.tsx
 msgid "Nessun amico da invitare."
 msgstr "Nessun amico da invitare."
+
+#: src/components/RoomInvites.tsx
+msgid "Cerca un amico"
+msgstr "Cerca un amico"
+
+#: src/components/RoomInvites.tsx
+msgid "Nessun amico trovato."
+msgstr "Nessun amico trovato."
 
 #: src/components/RoomInvites.tsx
 msgid "Invitato"
@@ -4418,6 +4454,14 @@ msgstr "Invita"
 #: src/components/RoomInvites.tsx
 msgid "In squadra"
 msgstr "In squadra"
+
+#: src/components/RoomInvites.tsx
+msgid "Notifiche attive"
+msgstr "Notifiche attive"
+
+#: src/components/RoomInvites.tsx
+msgid "Riceve l'invito con una notifica, anche ad app chiusa."
+msgstr "Riceve l'invito con una notifica, anche ad app chiusa."
 
 #: src/components/RoomPlayers.tsx
 #: src/games/rubamazzo/RubamazzoTable.tsx
@@ -4457,16 +4501,8 @@ msgid "Il profilo di {name}"
 msgstr "Il profilo di {name}"
 
 #: src/components/ShareProfile.tsx
-msgid "Copia il link del profilo"
-msgstr "Copia il link del profilo"
-
-#: src/components/ShareProfile.tsx
 msgid "Condividi profilo"
 msgstr "Condividi profilo"
-
-#: src/components/ShareProfile.tsx
-msgid "Link copiato"
-msgstr "Link copiato"
 
 #: src/components/SortMenu.tsx
 msgid "Ordina: {order}"
@@ -4553,6 +4589,34 @@ msgstr "Tocca a {name}"
 #: src/games/boardrent/BoardRentNotice.tsx
 msgid "Tocca per chiudere"
 msgstr "Tocca per chiudere"
+
+#: src/components/VisibilitySettings.tsx
+msgid "Pubblico"
+msgstr "Pubblico"
+
+#: src/components/VisibilitySettings.tsx
+msgid "Privato"
+msgstr "Privato"
+
+#: src/components/VisibilitySettings.tsx
+msgid "Invisibile"
+msgstr "Invisibile"
+
+#: src/components/VisibilitySettings.tsx
+msgid "Chiunque può cercarti per nome e aprire la tua pagina."
+msgstr "Chiunque può cercarti per nome e aprire la tua pagina."
+
+#: src/components/VisibilitySettings.tsx
+msgid "Nessuno può cercarti per nome o aprire la tua pagina, nemmeno i tuoi amici. Resti in classifica."
+msgstr "Nessuno può cercarti per nome o aprire la tua pagina, nemmeno i tuoi amici. Resti in classifica."
+
+#: src/components/VisibilitySettings.tsx
+msgid "Come privato, e non compari in nessuna classifica, nemmeno in quella degli amici."
+msgstr "Come privato, e non compari in nessuna classifica, nemmeno in quella degli amici."
+
+#: src/components/VisibilitySettings.tsx
+msgid "Visibilità del profilo"
+msgstr "Visibilità del profilo"
 
 #: src/components/cards/match.tsx
 msgid "Mano {round} · al meglio di 3"
@@ -13238,6 +13302,10 @@ msgstr "Server non raggiungibile"
 msgid "Non è stato possibile attivare le notifiche su questo browser"
 msgstr "Non è stato possibile attivare le notifiche su questo browser"
 
+#: src/net/share.ts
+msgid "Gioca con me! Stanza {code}"
+msgstr "Gioca con me! Stanza {code}"
+
 #: src/pages/AccountPage.tsx
 msgid "Account"
 msgstr "Account"
@@ -13254,6 +13322,11 @@ msgstr "Accedi"
 #: src/pages/LeaderboardPage.tsx
 msgid "Registrati"
 msgstr "Registrati"
+
+#: src/pages/AccountPage.tsx
+#: src/pages/UserPage.tsx
+msgid "Profilo invisibile: non sei in classifica"
+msgstr "Profilo invisibile: non sei in classifica"
 
 #: src/pages/AccountPage.tsx
 msgid "Gioca una partita online per entrare in classifica"
@@ -13602,6 +13675,14 @@ msgid "per entrarci: i punti che hai già fatto su questo dispositivo restano tu
 msgstr "per entrarci: i punti che hai già fatto su questo dispositivo restano tuoi."
 
 #: src/pages/LeaderboardPage.tsx
+msgid "Il tuo profilo è invisibile: non compari nelle classifiche."
+msgstr "Il tuo profilo è invisibile: non compari nelle classifiche."
+
+#: src/pages/LeaderboardPage.tsx
+msgid "Cambia"
+msgstr "Cambia"
+
+#: src/pages/LeaderboardPage.tsx
 #: src/pages/RecordsBoard.tsx
 msgid "Qui ti confronti solo con i tuoi amici."
 msgstr "Qui ti confronti solo con i tuoi amici."
@@ -13609,6 +13690,11 @@ msgstr "Qui ti confronti solo con i tuoi amici."
 #: src/pages/LeaderboardPage.tsx
 msgid "Nessuna partita online ancora. Sii il primo!"
 msgstr "Nessuna partita online ancora. Sii il primo!"
+
+#. placeholder {0}: place.points
+#: src/pages/LeaderboardPage.tsx
+msgid "La tua posizione: #{rank} · {0, plural, one {# punto} other {# punti}}"
+msgstr "La tua posizione: #{rank} · {0, plural, one {# punto} other {# punti}}"
 
 #: src/pages/LeaderboardPage.tsx
 msgid "Vittorie / Pareggi / Sconfitte"
@@ -13668,6 +13754,10 @@ msgid "Il tuo record"
 msgstr "Il tuo record"
 
 #: src/pages/RecordsBoard.tsx
+msgid "Posizione visibile solo a te"
+msgstr "Posizione visibile solo a te"
+
+#: src/pages/RecordsBoard.tsx
 msgid "Nessun record ancora qui: gioca una partita e sii il primo!"
 msgstr "Nessun record ancora qui: gioca una partita e sii il primo!"
 
@@ -13723,10 +13813,6 @@ msgstr "Gli altri dispositivi collegati all'account verranno disconnessi."
 #: src/pages/RoomPage.tsx
 msgid "Entra nella stanza"
 msgstr "Entra nella stanza"
-
-#: src/pages/RoomPage.tsx
-msgid "Gioca con me! Stanza {code}"
-msgstr "Gioca con me! Stanza {code}"
 
 #: src/pages/RoomPage.tsx
 msgid "Il codice potrebbe essere sbagliato, o la partita è già finita."
@@ -13799,6 +13885,14 @@ msgid "Sei fuori dalla partita: se esci, gli altri continuano a giocare."
 msgstr "Sei fuori dalla partita: se esci, gli altri continuano a giocare."
 
 #: src/pages/UserPage.tsx
+msgid "Profilo nascosto"
+msgstr "Profilo nascosto"
+
+#: src/pages/UserPage.tsx
+msgid "Questo giocatore ha scelto di non mostrare il suo profilo."
+msgstr "Questo giocatore ha scelto di non mostrare il suo profilo."
+
+#: src/pages/UserPage.tsx
 msgid "Giocatore non trovato"
 msgstr "Giocatore non trovato"
 
@@ -13809,6 +13903,10 @@ msgstr "Il link potrebbe essere sbagliato, o il giocatore ha cambiato nome utent
 #: src/pages/UserPage.tsx
 msgid "Non ancora in classifica"
 msgstr "Non ancora in classifica"
+
+#: src/pages/UserPage.tsx
+msgid "Solo tu vedi questa pagina: il tuo profilo non è pubblico."
+msgstr "Solo tu vedi questa pagina: il tuo profilo non è pubblico."
 
 #: src/pages/UserPage.tsx
 msgid "Su TRUESAVE dal {date}"

@@ -1,0 +1,1 @@
+ALTER TABLE "users" ADD COLUMN "visibility" text DEFAULT 'public' NOT NULL;

@@ -14,16 +14,28 @@ Tap **Log in** to sign up with a username, email and password. Points you made a
 
 Every account has a page at `/user/` followed by the username, e.g. `/user/anna`. To send the link, tap the share icon (**Share profile**) at the top right of the profile.
 
-Anyone with the link can open it, even without an account. It shows your avatar, level, place in the leaderboard, the day you signed up and your results in each online game. Your email, your latest games and whether you're online are not shown.
+Anyone with the link can open it, even without an account, unless you [hide it](#profile-visibility). It shows your avatar, level, place in the leaderboard, the day you signed up and your results in each online game. Your email, your latest games and whether you're online are not shown.
 
 With an account you can tap **Add friend** on another player's page. You also get there by tapping a name in the leaderboard or in **Friends**.
+
+## Profile visibility
+
+In the profile, under **Profile visibility**, choose who can find you. Every account starts as **Public**.
+
+- **Public**: anyone can search for you by name and open your page.
+- **Private**: you don't show up in the search, and your page says the profile is hidden. You stay in the leaderboard.
+- **Invisible**: like **Private**, and you don't appear in any leaderboard or record list. You keep your points and level, and only you see the place you would have.
+
+This applies to your friends too. You stay in their list, and you can still play together.
 
 ## Friends
 
 Open **Friends** to search players by name and send requests. You see whether your friends are online or in a game.
 
 - **Invite / Challenge**: pick a game and its rules; your friend gets an invite.
-- In a room, **Invite friends** calls more friends. In team games you can put them on your team.
+- In a room, **Invite friends** calls more friends. In team games you can put them on your team. With many friends, search them by name.
+- **Share via link**, at the top of the same window, sends the link to the room to anyone with WhatsApp, Telegram or another app. Where sharing isn't available, the link is copied.
+- You can invite an offline friend only if they are marked **Notifications on**: they get the invite with a notification. Send the link to the others.
 - If a friend missed or dismissed your invite, send it again after 30 seconds with **Invite again**.
 
 ## Notifications

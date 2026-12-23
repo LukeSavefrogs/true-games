@@ -1,9 +1,8 @@
-import { Input } from '@base-ui/react/input';
 import type { MessageDescriptor } from '@lingui/core';
 import { t, ph, msg } from '@lingui/core/macro';
 
 import { type CatalogPrefs, CATEGORY, type GameCategory, playerCounts } from '@veroplay/shared';
-import { ArrowLeft, Search, Star } from 'lucide-react';
+import { ArrowLeft, Star } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useNavigationType, useParams } from 'react-router';
 import soonArt from '../assets/games/soon.webp';
@@ -17,6 +16,7 @@ import { locale, tr } from '../i18n';
 import { leaveIdleRoom } from '../net/activeGame';
 import { loadCatalogPrefs, toggleFavorite, useCatalogPrefs } from '../net/catalog';
 import { Button } from '../components/ui/Button';
+import { SearchField } from '../components/ui/SearchField';
 
 type Sort = 'recent' | 'name' | 'played' | 'popular';
 
@@ -192,18 +192,7 @@ function Catalog({ section }: { section: SectionId }) {
         onCategories={changeCategories}
         results={games.length}
       >
-        <label className="catalog-search">
-          <Search size={18} aria-hidden />
-          <Input
-            type="search"
-            autoComplete="off"
-            enterKeyHint="search"
-            aria-label={t`Cerca un gioco`}
-            placeholder={t`Cerca un gioco`}
-            value={query}
-            onValueChange={changeQuery}
-          />
-        </label>
+        <SearchField label={t`Cerca un gioco`} value={query} onValueChange={changeQuery} />
       </FilterMenu>
       {error && <p className="error">{error}</p>}
       {games.length === 0 && (

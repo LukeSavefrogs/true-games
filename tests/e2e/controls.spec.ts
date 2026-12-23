@@ -26,6 +26,16 @@ async function boardRent(page: Page, state: object) {
   await expect(page.locator('.loading-screen')).toHaveCount(0, { timeout: 20_000 });
 }
 
+test('Board Rent: a tap chooses the pawn and the colour', async ({ page }) => {
+  await boardRent(page, { phase: 'pick', ready: [false, true] });
+  for (const group of ['Pedina', 'Colore']) {
+    const choice = page.getByRole('radiogroup', { name: group }).getByRole('radio').nth(4);
+    await expect(choice).not.toBeChecked();
+    await choice.click();
+    await expect(choice).toBeChecked();
+  }
+});
+
 test('Board Rent: a trade with too much money is stopped, not lowered', async ({ page }) => {
   await boardRent(page, { phase: 'roll' });
   await page.getByRole('button', { name: 'Scambi' }).click();

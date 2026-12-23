@@ -141,6 +141,16 @@ msgstr "Language not supported"
 
 #. js-lingui-explicit-id
 #: ../server/src/auth.ts
+msgid "Devi accedere per cambiare la visibilità"
+msgstr "You must log in to change the visibility"
+
+#. js-lingui-explicit-id
+#: ../server/src/auth.ts
+msgid "Visibilità sconosciuta"
+msgstr "Unknown visibility"
+
+#. js-lingui-explicit-id
+#: ../server/src/auth.ts
 msgid "Servizio non disponibile, riprova"
 msgstr "Service unavailable, try again"
 
@@ -4206,6 +4216,11 @@ msgid "#{rank} in classifica · {0, plural, one {# punto} other {# punti}}"
 msgstr "#{rank} on the leaderboard · {0, plural, one {# point} other {# points}}"
 
 #: src/components/ProfileCard.tsx
+#: src/pages/LeaderboardPage.tsx
+msgid "Visibile solo a te"
+msgstr "Only visible to you"
+
+#: src/components/ProfileCard.tsx
 msgid "partite"
 msgstr "games"
 
@@ -4383,6 +4398,19 @@ msgid "Invita amici"
 msgstr "Invite friends"
 
 #: src/components/RoomInvites.tsx
+#: src/components/ShareProfile.tsx
+msgid "Link copiato"
+msgstr "Link copied"
+
+#: src/components/RoomInvites.tsx
+msgid "Condividi tramite link"
+msgstr "Share via link"
+
+#: src/components/RoomInvites.tsx
+msgid "oppure"
+msgstr "or"
+
+#: src/components/RoomInvites.tsx
 msgid "Nelle partite a coppie, «In squadra» mette l'amico nella tua squadra."
 msgstr "In team games, “On my team” puts your friend on your team."
 
@@ -4395,6 +4423,14 @@ msgstr "Add friends"
 #: src/components/RoomInvites.tsx
 msgid "Nessun amico da invitare."
 msgstr "No friends to invite."
+
+#: src/components/RoomInvites.tsx
+msgid "Cerca un amico"
+msgstr "Search for a friend"
+
+#: src/components/RoomInvites.tsx
+msgid "Nessun amico trovato."
+msgstr "No friends found."
 
 #: src/components/RoomInvites.tsx
 msgid "Invitato"
@@ -4419,6 +4455,14 @@ msgstr "Invite"
 #: src/components/RoomInvites.tsx
 msgid "In squadra"
 msgstr "On my team"
+
+#: src/components/RoomInvites.tsx
+msgid "Notifiche attive"
+msgstr "Notifications on"
+
+#: src/components/RoomInvites.tsx
+msgid "Riceve l'invito con una notifica, anche ad app chiusa."
+msgstr "They get the invite with a notification, even with the app closed."
 
 #: src/components/RoomPlayers.tsx
 #: src/games/rubamazzo/RubamazzoTable.tsx
@@ -4458,16 +4502,8 @@ msgid "Il profilo di {name}"
 msgstr "{name}'s profile"
 
 #: src/components/ShareProfile.tsx
-msgid "Copia il link del profilo"
-msgstr "Copy the profile link"
-
-#: src/components/ShareProfile.tsx
 msgid "Condividi profilo"
 msgstr "Share profile"
-
-#: src/components/ShareProfile.tsx
-msgid "Link copiato"
-msgstr "Link copied"
 
 #: src/components/SortMenu.tsx
 msgid "Ordina: {order}"
@@ -4554,6 +4590,34 @@ msgstr "{name}'s turn"
 #: src/games/boardrent/BoardRentNotice.tsx
 msgid "Tocca per chiudere"
 msgstr "Tap to close"
+
+#: src/components/VisibilitySettings.tsx
+msgid "Pubblico"
+msgstr "Public"
+
+#: src/components/VisibilitySettings.tsx
+msgid "Privato"
+msgstr "Private"
+
+#: src/components/VisibilitySettings.tsx
+msgid "Invisibile"
+msgstr "Invisible"
+
+#: src/components/VisibilitySettings.tsx
+msgid "Chiunque può cercarti per nome e aprire la tua pagina."
+msgstr "Anyone can search for you by name and open your page."
+
+#: src/components/VisibilitySettings.tsx
+msgid "Nessuno può cercarti per nome o aprire la tua pagina, nemmeno i tuoi amici. Resti in classifica."
+msgstr "Nobody can search for you by name or open your page, not even your friends. You stay in the leaderboard."
+
+#: src/components/VisibilitySettings.tsx
+msgid "Come privato, e non compari in nessuna classifica, nemmeno in quella degli amici."
+msgstr "Like private, and you don't appear in any leaderboard, not even your friends'."
+
+#: src/components/VisibilitySettings.tsx
+msgid "Visibilità del profilo"
+msgstr "Profile visibility"
 
 #: src/components/cards/match.tsx
 msgid "Mano {round} · al meglio di 3"
@@ -13239,6 +13303,10 @@ msgstr "Server unreachable"
 msgid "Non è stato possibile attivare le notifiche su questo browser"
 msgstr "Couldn't turn on notifications in this browser"
 
+#: src/net/share.ts
+msgid "Gioca con me! Stanza {code}"
+msgstr "Play with me! Room {code}"
+
 #: src/pages/AccountPage.tsx
 msgid "Account"
 msgstr "Account"
@@ -13255,6 +13323,11 @@ msgstr "Log in"
 #: src/pages/LeaderboardPage.tsx
 msgid "Registrati"
 msgstr "Sign up"
+
+#: src/pages/AccountPage.tsx
+#: src/pages/UserPage.tsx
+msgid "Profilo invisibile: non sei in classifica"
+msgstr "Invisible profile: you're not in the leaderboard"
 
 #: src/pages/AccountPage.tsx
 msgid "Gioca una partita online per entrare in classifica"
@@ -13603,6 +13676,14 @@ msgid "per entrarci: i punti che hai già fatto su questo dispositivo restano tu
 msgstr "to join it: the points you already scored on this device stay yours."
 
 #: src/pages/LeaderboardPage.tsx
+msgid "Il tuo profilo è invisibile: non compari nelle classifiche."
+msgstr "Your profile is invisible: you don't appear in the leaderboards."
+
+#: src/pages/LeaderboardPage.tsx
+msgid "Cambia"
+msgstr "Change"
+
+#: src/pages/LeaderboardPage.tsx
 #: src/pages/RecordsBoard.tsx
 msgid "Qui ti confronti solo con i tuoi amici."
 msgstr "Here you compare yourself with your friends only."
@@ -13610,6 +13691,11 @@ msgstr "Here you compare yourself with your friends only."
 #: src/pages/LeaderboardPage.tsx
 msgid "Nessuna partita online ancora. Sii il primo!"
 msgstr "No online games yet. Be the first!"
+
+#. placeholder {0}: place.points
+#: src/pages/LeaderboardPage.tsx
+msgid "La tua posizione: #{rank} · {0, plural, one {# punto} other {# punti}}"
+msgstr "Your place: #{rank} · {0, plural, one {# point} other {# points}}"
 
 #: src/pages/LeaderboardPage.tsx
 msgid "Vittorie / Pareggi / Sconfitte"
@@ -13669,6 +13755,10 @@ msgid "Il tuo record"
 msgstr "Your record"
 
 #: src/pages/RecordsBoard.tsx
+msgid "Posizione visibile solo a te"
+msgstr "Place only visible to you"
+
+#: src/pages/RecordsBoard.tsx
 msgid "Nessun record ancora qui: gioca una partita e sii il primo!"
 msgstr "No records here yet: play a game and be the first!"
 
@@ -13724,10 +13814,6 @@ msgstr "Other devices logged in to the account will be logged out."
 #: src/pages/RoomPage.tsx
 msgid "Entra nella stanza"
 msgstr "Join the room"
-
-#: src/pages/RoomPage.tsx
-msgid "Gioca con me! Stanza {code}"
-msgstr "Play with me! Room {code}"
 
 #: src/pages/RoomPage.tsx
 msgid "Il codice potrebbe essere sbagliato, o la partita è già finita."
@@ -13800,6 +13886,14 @@ msgid "Sei fuori dalla partita: se esci, gli altri continuano a giocare."
 msgstr "You are out of the game: if you leave, the others keep playing."
 
 #: src/pages/UserPage.tsx
+msgid "Profilo nascosto"
+msgstr "Hidden profile"
+
+#: src/pages/UserPage.tsx
+msgid "Questo giocatore ha scelto di non mostrare il suo profilo."
+msgstr "This player chose not to show their profile."
+
+#: src/pages/UserPage.tsx
 msgid "Giocatore non trovato"
 msgstr "Player not found"
 
@@ -13810,6 +13904,10 @@ msgstr "The link may be wrong, or the player changed their username."
 #: src/pages/UserPage.tsx
 msgid "Non ancora in classifica"
 msgstr "Not in the leaderboard yet"
+
+#: src/pages/UserPage.tsx
+msgid "Solo tu vedi questa pagina: il tuo profilo non è pubblico."
+msgstr "Only you can see this page: your profile isn't public."
 
 #: src/pages/UserPage.tsx
 msgid "Su TRUESAVE dal {date}"

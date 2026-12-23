@@ -529,7 +529,8 @@ h2,
   .reaction-toggle,
   .filter-toggle,
   .filter-pills button,
-  .link-btn
+  .link-btn,
+  .notifiable
 ):focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
@@ -893,20 +894,20 @@ h2,
   align-items: center;
   gap: 0.5rem;
 }
-.catalog-search {
+.search-field {
   position: relative;
   flex: 1 1 auto;
   min-width: 0;
   display: flex;
   align-items: center;
 }
-.catalog-search svg {
+.search-field svg {
   position: absolute;
   left: 0.8rem;
   color: var(--muted);
   pointer-events: none;
 }
-.catalog-search input {
+.search-field input {
   padding: 0.55rem 0.9rem 0.55rem 2.4rem;
   border-radius: 999px;
   background: var(--card);
@@ -3077,11 +3078,13 @@ main:has(.reactions):not(:has(.game-bar)) {
 .missions h2 {
   margin: 0;
 }
-.missions .segmented {
+.missions .segmented,
+.visibility .segmented {
   margin-bottom: 0;
   flex-wrap: nowrap;
 }
-.missions .segmented button {
+.missions .segmented button,
+.visibility .segmented button {
   flex: 1 1 0;
   flex-direction: column;
   gap: 0.1rem;
@@ -3292,12 +3295,93 @@ main:has(.reactions):not(:has(.game-bar)) {
     display: none;
   }
 }
+.share-link {
+  width: 100%;
+}
+/* "or" between two ways to do the same thing, with a line on each side. */
+.or {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0.8rem 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.or::before,
+.or::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--line);
+}
+.hint + .search-field {
+  margin-top: 0.6rem;
+}
+/* Inviting friends: plain rows with a line between them. A long list scrolls by itself, with the search above it always in sight. */
+.room-invites {
+  gap: 0;
+  max-height: max(12rem, 45dvh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* Room for the outline of the focused button, which would be cut. */
+  margin: 0.3rem -0.4rem 0;
+  padding: 0 0.4rem;
+}
+.room-invites .person {
+  flex-shrink: 0;
+  /* The buttons go below the name where they don't fit beside it. */
+  flex-wrap: wrap;
+  padding: 0.55rem 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+.room-invites > .muted {
+  padding: 0.55rem 0;
+}
+.room-invites .person + .person {
+  border-top: 1px solid var(--line);
+}
+.room-invites .person-main {
+  flex-basis: 7rem;
+}
+.room-invites .person-actions {
+  margin-left: auto;
+}
+.person-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.6rem;
+}
 .presence {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
   font-size: 0.8rem;
   color: var(--muted);
+}
+.notifiable {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: help;
+}
+.notifiable span {
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+/* A short explanation, over what it explains. */
+.tip {
+  max-width: min(17rem, calc(100vw - 1rem));
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--text);
+  font-size: 0.85rem;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.2);
+}
+.tip p {
+  margin: 0;
 }
 .presence-dot {
   width: 9px;
@@ -3552,6 +3636,10 @@ body:has(.reactions):not(:has(.game-bar)) .toasts {
   align-items: center;
   gap: 0.6rem;
   margin-bottom: 1rem;
+}
+/* A line of its own under the place of an invisible player. */
+.only-you {
+  display: block;
 }
 .records-trophy {
   color: var(--gold);

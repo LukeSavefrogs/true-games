@@ -13,6 +13,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **DrawPass** _(new game)_: the telephone game with drawings, online for 2 to 10 players. Write a phrase (or let the game make one up), draw the one you get, guess what others drew, then look through the albums together to see how each phrase changed.
 - **Tournament** _(new mode)_: an online knockout for 6 or 14 players, with any game for two. The winner earns 25 or 50 bonus points. While you wait, or once out, you can watch the other matches from the bracket. Tap **Tournament**, next to **Marathon**.
 - **Board Rent**: new theme, **Kingdom of Sweets**, where you buy pastry shops, pay in Chocolate Drops and build Cupcakes and 3-tier Wedding Cakes. The host picks it with **Choose a theme** before the game, and the rules stay the same.
+- **Profile visibility**: choose who can find you, in the profile. **Private** hides you from the search and hides your page, **Invisible** also takes you out of every leaderboard, where only you see the place you would have. Profiles stay **Public** until you change it.
 
 ### Changed
 
@@ -24,6 +25,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Scopa, Dominoes and Rubamazzo**: the table looks like the other card games, with the players on it and whose turn it is at the top.
 - **Keyboard and screen readers**: every window, menu, list and setting can be used without a mouse or a touch, and closing a window takes you back to where you were.
 - **Game rules and settings**: what you turn on and off is now a switch, and the lists look the same on every device.
+- **Invite friends**: **Share via link** sends the link to the room to anyone, with WhatsApp, Telegram or another app. Offline friends who get your invite with a notification are marked **Notifications on**. You can also search your friends by name.
 - **Home page**: the site opens straight on the choice of the games, without the welcome screen. On phones, the name of the site is next to the logo on all but the smallest screens.
 - **Game list**: the search and **Filters** stay in sight while you scroll the games.
 - **Missions**: every online game now has three milestones, and three timed challenges if it has a winner, instead of one. In the profile they are grouped by game, tap a game to open or close its missions.

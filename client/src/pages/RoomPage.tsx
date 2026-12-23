@@ -29,6 +29,7 @@ import { MarathonBanner, MarathonEnd, MarathonLobby } from '../marathon/Marathon
 import { useAccount } from '../net/account';
 import { socket } from '../net/socket';
 import { currentActiveGame, currentAwayGame, leaveGame, leaveIdleRoom, setActiveGame } from '../net/activeGame';
+import { shareRoom } from '../net/share';
 import { getName } from '../net/storage';
 import { useRoom } from '../net/useRoom';
 import {
@@ -162,14 +163,9 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   }
 
   async function share() {
-    const url = `${location.origin}/room/${code}`;
-    if (navigator.share) {
-      await navigator.share({ title: 'TRUESAVE', text: t`Gioca con me! Stanza ${code}`, url }).catch(() => {});
-    } else {
-      await navigator.clipboard?.writeText(url);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1500);
-    }
+    if (!(await shareRoom(code))) return;
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1500);
   }
 
   if (error && (!room || !me)) {
