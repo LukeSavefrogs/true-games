@@ -571,12 +571,13 @@ button.hb-pile:not(:disabled) {
   outline-color: var(--gold);
   background: color-mix(in srgb, var(--gold) 18%, var(--card));
 }
-.seat.can-drop {
-  border-style: dashed;
-  border-color: var(--seat);
+/* An outline: beside the thin bar the players have no border. */
+.seat:is(.can-drop, .drop) {
+  outline: 2px dashed var(--seat);
+  outline-offset: -2px;
 }
 .seat.drop {
-  border-style: solid;
+  outline-style: solid;
   background: color-mix(in srgb, var(--seat) 25%, var(--card));
   color: var(--text);
 }
