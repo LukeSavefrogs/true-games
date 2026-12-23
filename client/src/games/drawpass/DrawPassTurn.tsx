@@ -12,7 +12,7 @@ import {
   type DrawPassView,
 } from '@veroplay/shared';
 import { Send } from 'lucide-react';
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent, type PointerEvent } from 'react';
 import { ReactSketchCanvas, type CanvasPath, type ReactSketchCanvasRef } from 'react-sketch-canvas';
 import useSessionStorageState from 'use-session-storage-state';
 import { TimerChip } from '../../components/TimerChip';
@@ -154,6 +154,15 @@ function DrawTurn({ view, sendMove }: TurnProps) {
     saving.current = setTimeout(() => setDraft({ strokes: pack() }), 300);
   };
 
+  // The finger on the sheet: the library's history breaks if it changes during a stroke.
+  const drawing = useRef<number | null>(null);
+  const liftFinger = (e: PointerEvent) => {
+    if (e.pointerId === drawing.current) drawing.current = null;
+  };
+  const afterStroke = (change: () => void) => () => {
+    if (drawing.current === null) change();
+  };
+
   const addStep = () => {
     setSteps((n) => n + 1);
     setUndone(0);
@@ -180,7 +189,14 @@ function DrawTurn({ view, sendMove }: TurnProps) {
         <p className="dp-sentence">{text}</p>
       )}
       <div className="dp-work">
-        <Paper label={t`Foglio da disegno`}>
+        <Paper
+          label={t`Foglio da disegno`}
+          onPointerDown={(e) => {
+            if (e.pointerType !== 'mouse' || e.button === 0) drawing.current = e.pointerId;
+          }}
+          onPointerUp={liftFinger}
+          onPointerCancel={liftFinger}
+        >
           <ReactSketchCanvas
             ref={canvas}
             width="100%"
@@ -190,7 +206,10 @@ function DrawTurn({ view, sendMove }: TurnProps) {
             strokeColor={DRAWPASS_COLORS[pen]}
             strokeWidth={strokeWidth(pen, width)}
             onChange={onChange}
-            onStroke={addStep}
+            onStroke={() => {
+              drawing.current = null;
+              addStep();
+            }}
           />
         </Paper>
         <div className="dp-side">
@@ -206,29 +225,29 @@ function DrawTurn({ view, sendMove }: TurnProps) {
             onErasing={setErasing}
             onUndo={
               steps > 0
-                ? () => {
+                ? afterStroke(() => {
                     canvas.current?.undo();
                     setSteps(steps - 1);
                     setUndone(undone + 1);
-                  }
+                  })
                 : undefined
             }
             onRedo={
               undone > 0
-                ? () => {
+                ? afterStroke(() => {
                     canvas.current?.redo();
                     setSteps(steps + 1);
                     setUndone(undone - 1);
-                  }
+                  })
                 : undefined
             }
             onClear={
               empty
                 ? undefined
-                : () => {
+                : afterStroke(() => {
                     canvas.current?.clearCanvas();
                     addStep();
-                  }
+                  })
             }
           />
           <Button className="btn primary" disabled={empty} onClick={send}>

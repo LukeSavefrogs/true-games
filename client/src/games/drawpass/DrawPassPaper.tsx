@@ -6,7 +6,7 @@ import {
   DRAWPASS_WIDTHS,
 } from '@veroplay/shared';
 import type { DrawPassStroke } from '@veroplay/shared';
-import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useLayoutEffect, useMemo, useRef, useState, type ReactNode, type DOMAttributes } from 'react';
 import { Canvas, type CanvasPath } from 'react-sketch-canvas';
 
 /** Width of a stroke on the paper, in its own units. */
@@ -32,7 +32,14 @@ export function fromPath({ paths, strokeColor, strokeWidth: width }: CanvasPath)
  * DRAWPASS_SIZE pixels wide and scaled with CSS, so drawings have the same
  * coordinates on every screen (also when a phone is turned).
  */
-export function Paper({ children, label }: { children: ReactNode; label: string }) {
+export function Paper({
+  children,
+  label,
+  ...pointer
+}: { children: ReactNode; label: string } & Pick<
+  DOMAttributes<HTMLDivElement>,
+  'onPointerDown' | 'onPointerUp' | 'onPointerCancel'
+>) {
   const ref = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0);
   useLayoutEffect(() => {
@@ -44,7 +51,7 @@ export function Paper({ children, label }: { children: ReactNode; label: string 
     return () => observer.disconnect();
   }, []);
   return (
-    <div className="dp-paper" ref={ref} role="img" aria-label={label}>
+    <div className="dp-paper" ref={ref} role="img" aria-label={label} {...pointer}>
       <div className="dp-sheet" style={{ width: DRAWPASS_SIZE, height: DRAWPASS_SIZE, transform: `scale(${scale})` }}>
         {children}
       </div>
