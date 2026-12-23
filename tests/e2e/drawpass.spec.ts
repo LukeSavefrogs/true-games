@@ -14,11 +14,11 @@ const sentence = (page: Page) => page.locator('.dp-area .dp-sentence');
 // The strokes on the sheet (the canvas also draws its own background).
 const strokes = (page: Page) => page.locator('.dp-area .dp-paper path');
 
-/** Three players in a room, the host first. */
-async function roomOfThree(browser: Browser) {
+/** Players in a room, the host first. */
+async function roomOf(browser: Browser, ...names: string[]) {
   const pages: Page[] = [];
   let code = '';
-  for (const name of ['Anna', 'Bruno', 'Carla']) {
+  for (const name of names) {
     const page = await (await browser.newContext()).newPage();
     await open(page, '/game/drawpass');
     await page.getByLabel('Il tuo nome').fill(name);
@@ -224,16 +224,16 @@ test('online room: two players play DrawPass to the final albums', async ({ brow
 
 test('DrawPass: what is on the sheet is sent when the time ends', async ({ browser }) => {
   test.setTimeout(240_000);
-  const pages = await roomOfThree(browser);
+  const pages = await roomOf(browser, 'Anna', 'Bruno', 'Carla');
   const [anna, bruno, carla] = pages;
   await expect(anna.getByText('Carla')).toBeVisible();
   // Three players: as many turns as players, nothing to choose.
   await expect(anna.getByText('Numero di turni')).toHaveCount(0);
   // The sentences can come from the game: then it starts from the drawing.
   await choosePhrases(anna, 'Generate dal gioco');
-  await expect(anna.getByRole('combobox', { name: /^Lingua delle frasi/ })).toHaveText('Italiano');
+  await expect(anna.getByRole('combobox', { name: /^Lingua/ })).toHaveText('Italiano');
   await choosePhrases(anna, 'Scritte dai giocatori');
-  await expect(anna.getByRole('combobox', { name: /^Lingua delle frasi/ })).toHaveCount(0);
+  await expect(anna.getByRole('combobox', { name: /^Lingua/ })).toHaveCount(0);
   await anna.getByRole('button', { name: 'Inizia la partita' }).click();
 
   // Anna and Bruno only type; Carla does nothing.
@@ -258,7 +258,7 @@ test('DrawPass: what is on the sheet is sent when the time ends', async ({ brows
 });
 
 test('DrawPass: three players draw the sentences of the game', async ({ browser }) => {
-  const pages = await roomOfThree(browser);
+  const pages = await roomOf(browser, 'Anna', 'Bruno', 'Carla');
   await expect(pages[0].getByText('Carla')).toBeVisible();
   await choosePhrases(pages[0], 'Generate dal gioco');
   await pages[0].getByRole('button', { name: 'Inizia la partita' }).click();
@@ -291,4 +291,95 @@ test('DrawPass: three players draw the sentences of the game', async ({ browser 
   await expect(tool('Ripeti la modifica annullata')).toBeDisabled();
   await tool("Annulla l'ultima modifica").click();
   await expect(strokes(page)).toHaveCount(1);
+});
+
+test('Sketch & Guess: guess the drawing while it is made', async ({ browser }) => {
+  test.setTimeout(120_000);
+  const pages = await roomOf(browser, 'Anna', 'Bruno', 'Carla');
+  const [anna, bruno, carla] = pages;
+  await expect(anna.getByText('Carla')).toBeVisible();
+
+  // The host picks the mode from its card: the others see it, but can't change it.
+  const mode = (page: Page, name: RegExp) => page.getByRole('radio', { name });
+  await expect(mode(anna, /^Classica/)).toBeChecked();
+  await anna.getByText('Sfida di velocità e indovinelli').click();
+  await expect(mode(bruno, /^Sketch & Guess/)).toBeChecked();
+  await expect(bruno.getByText('Più sei veloce a indovinare')).toBeVisible();
+  await bruno.getByText('Il disegno a catena').click();
+  await expect(mode(bruno, /^Sketch & Guess/)).toBeChecked();
+  await expect(anna.getByRole('combobox', { name: /^Frasi da disegnare/ })).toHaveCount(0);
+  await anna.getByRole('combobox', { name: /^Numero di giri/ }).click();
+  await anna.getByRole('option', { name: '2', exact: true }).click();
+  await expect(bruno.getByRole('combobox', { name: /^Numero di giri/ })).toHaveText('2');
+  // The others know how many words the host has written, not which ones.
+  await anna.getByLabel('Parole personalizzate').fill('Zanzariera, Portaombrelli');
+  await expect(bruno.getByText('Parole personalizzate: 2')).toBeVisible();
+  await expect(bruno.getByText('Zanzariera')).toHaveCount(0);
+  const tv = await (await browser.newContext({ viewport: { width: 1280, height: 720 } })).newPage();
+  await open(tv, `/watch/${anna.url().split('/').pop()}`);
+  await anna.getByRole('button', { name: 'Inizia la partita' }).click();
+
+  for (let turn = 0; turn < 6; turn++) {
+    const drawer = pages[turn % 3];
+    const [first, second] = pages.filter((p) => p !== drawer);
+    const drawerName = ['Anna', 'Bruno', 'Carla'][turn % 3];
+    await expect(first.getByText(`Turno di ${drawerName}: sta scegliendo la parola…`)).toBeVisible({ timeout: 15_000 });
+    await drawer.locator('.sk-choices button').first().click();
+    const word = await sentence(drawer).innerText();
+    await expect(drawer.getByLabel('La tua risposta')).toHaveCount(0);
+    await expect(first.getByText(word, { exact: true })).toHaveCount(0);
+    await expect(first.getByRole('img', { name: /^Parola di \d+ letter/ })).toBeVisible();
+
+    if (turn === 0) {
+      await expect(drawer.getByText(`Tocca a te! Disegna "${word}"`)).toBeVisible();
+      await expect(first.getByText('Guarda il disegno e scrivi la parola in chat')).toBeVisible();
+      // The stroke is seen while the finger is still on the sheet, then undo and a reload.
+      const box = (await drawer.locator('.dp-area .dp-paper').boundingBox())!;
+      await drawer.mouse.move(box.x + 40, box.y + 40);
+      await drawer.mouse.down();
+      await drawer.mouse.move(box.x + 200, box.y + 200, { steps: 8 });
+      for (const page of [first, second, tv]) await expect(strokes(page)).toHaveCount(1);
+      await drawer.mouse.up();
+      await drawLine(drawer, 0.7, 0.3);
+      await expect(strokes(first)).toHaveCount(2);
+      await drawer.getByRole('button', { name: "Annulla l'ultima modifica" }).click();
+      await expect(strokes(first)).toHaveCount(1);
+      await drawer.reload();
+      await expect(strokes(drawer)).toHaveCount(1);
+      await drawLine(drawer, 0.2, 0.8);
+      await expect(strokes(first)).toHaveCount(2);
+      // Small phones, upright and on their side: what to look at and where to write, without scrolling.
+      const screen = first.viewportSize()!;
+      for (const size of [
+        { width: 360, height: 640 },
+        { width: 640, height: 360 },
+      ]) {
+        await first.setViewportSize(size);
+        await expect(first.locator('.dp-area .dp-paper')).toBeInViewport({ ratio: 1 });
+        await expect(first.getByLabel('La tua risposta')).toBeInViewport({ ratio: 1 });
+      }
+      await first.setViewportSize(screen);
+      // A wrong answer is for everyone, a near one only for its author (and the drawer).
+      await first.getByLabel('La tua risposta').fill('qwertyuiop');
+      await first.keyboard.press('Enter');
+      await expect(second.getByRole('log')).toContainText('qwertyuiop');
+      await first.getByLabel('La tua risposta').fill(`${word}x`);
+      await first.getByRole('button', { name: 'Invia' }).click();
+      await expect(first.getByText('Fuochino!')).toBeVisible();
+      await expect(second.getByText('Fuochino!')).toHaveCount(0);
+    }
+    await first.getByLabel('La tua risposta').fill(word.toUpperCase());
+    await first.getByRole('button', { name: 'Invia' }).click();
+    await expect(first.getByText('Hai indovinato!')).toBeVisible();
+    await expect(first.getByLabel('La tua risposta')).toHaveCount(0);
+    await expect(second.getByRole('log')).toContainText('ha indovinato!');
+    await expect(second.getByText(word, { exact: true })).toHaveCount(0);
+    await second.getByLabel('La tua risposta').fill(word);
+    await second.getByRole('button', { name: 'Invia' }).click();
+    for (const page of [...pages, tv]) await expect(page.getByText(`La parola era "${word}"`)).toBeVisible();
+  }
+  for (const page of [...pages, tv]) {
+    await expect(page.getByText('Classifica finale')).toBeVisible({ timeout: 15_000 });
+    await expect(page.locator('.sk-podium li')).toHaveCount(3);
+  }
 });
