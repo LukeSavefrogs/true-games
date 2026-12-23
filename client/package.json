@@ -11,6 +11,7 @@
     "i18n:extract": "lingui extract --clean"
   },
   "dependencies": {
+    "@base-ui/react": "^1.10.0",
     "@fontsource/montserrat": "^5.3.1",
     "@fontsource/shantell-sans": "^5.3.1",
     "@icons-pack/react-simple-icons": "^13.16.0",
