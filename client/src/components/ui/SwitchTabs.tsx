@@ -25,7 +25,13 @@ export function SwitchTabs<T extends string | number>({
     <Tabs.Root className="contents" value={value} onValueChange={(v) => onChange(v as T)}>
       <Tabs.List className={className} aria-label={label}>
         {tabs.map((tab) => (
-          <Tabs.Tab key={tab.value} value={tab.value} className={({ active }) => (active ? 'active' : undefined)}>
+          <Tabs.Tab
+            key={tab.value}
+            value={tab.value}
+            className={({ active }) => (active ? 'active' : undefined)}
+            // Base UI says nothing about the tab already open: a tap on it goes back to its first page.
+            onClick={() => tab.value === value && onChange(tab.value)}
+          >
             {tab.label}
           </Tabs.Tab>
         ))}
