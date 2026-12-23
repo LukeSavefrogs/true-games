@@ -135,3 +135,4 @@ export const subscribePayload = z.object({
   subscription: z.object({ endpoint, keys: z.object({ p256dh: pushKey, auth: pushKey }) }),
 });
 export const presencePayload = z.object({ playing: flag });
+export const unavailablePayload = z.object({ unavailable: z.boolean() });

@@ -186,8 +186,8 @@ export interface PublicProfile extends UserCard {
 }
 
 /** What a friend is doing: only confirmed friends can see it. */
-/** `playing` is an online room in play; `playingLocal` a game on the device (it can still be invited). */
-export type Presence = 'online' | 'playing' | 'playingLocal' | 'offline';
+/** `playing` is an online room in play; `playingLocal` a game on the device (it can still be invited); `unavailable` hides them both. */
+export type Presence = 'online' | 'playing' | 'playingLocal' | 'unavailable' | 'offline';
 
 /** A registered player, as shown in the friends page. */
 export interface UserCard {
@@ -373,6 +373,8 @@ export interface ClientToServer {
   'push:unsubscribe': (p: { endpoint: string }, ack: (r: Ack) => void) => void;
   /** This tab started or stopped a game played on the device (CPU, alone, same screen): friends see you "in partita". */
   'presence:local': (p: { playing: boolean }) => void;
+  /** "Non disponibile" on or off, for all the player's tabs and devices, until the last one closes. */
+  'presence:unavailable': (p: { unavailable: boolean }, ack: (r: Ack) => void) => void;
 }
 
 /** A game of the player left without a tab (`gameId` is null between the games of a marathon). */
@@ -391,6 +393,8 @@ export interface ServerToClient {
   'friends:changed': () => void;
   /** A friend went online, offline, into or out of a game (online or on their device). */
   'friends:presence': (p: { id: PlayerId; status: Presence }) => void;
+  /** You are "Non disponibile" or not: changed on another tab or device, or already set when this one connected. */
+  'presence:unavailable': (p: { unavailable: boolean }) => void;
   'friends:invited': (invite: GameInvite) => void;
   /** A friend turned down your invite. */
   'friends:declined': (p: { name: string }) => void;

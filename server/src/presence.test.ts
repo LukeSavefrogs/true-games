@@ -93,3 +93,58 @@ describe('presence list', () => {
     ]);
   });
 });
+
+describe('unavailable', () => {
+  it('hides what the player does from friends, not from the counts', () => {
+    const playing = new Set<string>();
+    const changed = vi.fn();
+    const presence = new Presence((id) => playing.has(id), changed);
+    presence.connect('a', 's1');
+    presence.setUnavailable('a', true);
+    playing.add('a');
+    presence.refresh('a');
+    presence.setLocal('a', 's1', true);
+    expect(presence.status('a')).toBe('unavailable');
+    expect(presence.list()).toEqual([{ id: 'a', status: 'playing' }]);
+
+    presence.setUnavailable('a', false);
+    expect(changed.mock.calls).toEqual([
+      ['a', 'online'],
+      ['a', 'unavailable'],
+      ['a', 'playing'],
+    ]);
+  });
+
+  it('ends when the last tab closes', () => {
+    const presence = new Presence(() => false, vi.fn());
+    presence.connect('a', 's1');
+    presence.connect('a', 's2');
+    presence.setUnavailable('a', true);
+    presence.disconnect('a', 's1');
+    expect(presence.status('a')).toBe('unavailable');
+    presence.disconnect('a', 's2');
+    expect(presence.status('a')).toBe('offline');
+    presence.connect('a', 's3');
+    expect(presence.status('a')).toBe('online');
+  });
+
+  it('comes back with a tab that lost the connection, never shown as online', () => {
+    const changed = vi.fn();
+    const presence = new Presence(() => false, changed);
+    presence.connect('a', 's1', true);
+    expect(changed.mock.calls).toEqual([['a', 'unavailable']]);
+  });
+
+  it('is not turned on again by a tab that missed the change', () => {
+    const presence = new Presence(() => false, vi.fn());
+    presence.connect('a', 's1');
+    presence.connect('a', 's2', true);
+    expect(presence.isUnavailable('a')).toBe(false);
+  });
+
+  it('is ignored for players not connected', () => {
+    const presence = new Presence(() => false, vi.fn());
+    presence.setUnavailable('a', true);
+    expect(presence.status('a')).toBe('offline');
+  });
+});
