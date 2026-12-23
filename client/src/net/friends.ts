@@ -3,6 +3,7 @@ import { useSyncExternalStore } from 'react';
 import { tError } from '../i18n';
 import { currentAccount, subscribeAccount } from './account';
 import { connectOnce, request, socket } from './socket';
+import { rememberUnavailable } from './unavailable';
 
 /*
  * Friends of the logged-in account, kept up to date in real time: while
@@ -65,6 +66,20 @@ export async function inviteFriend(userId: string, team = false): Promise<string
   return res.ok ? null : tError(res);
 }
 
+function keepUnavailable(unavailable: boolean) {
+  rememberUnavailable(unavailable);
+  // Sent again when the connection comes back.
+  socket.auth = { ...socket.auth, unavailable };
+}
+
+/** Turns "Non disponibile" on or off; returns the error to show, if any. */
+export async function setUnavailable(unavailable: boolean): Promise<string | null> {
+  const res: Ack = await request((s) => s.emitWithAck('presence:unavailable', { unavailable }));
+  if (!res.ok) return tError(res);
+  keepUnavailable(unavailable);
+  return null;
+}
+
 const dropInvite = (invite: GameInvite) => set({ invites: state.invites.filter((i) => i !== invite) });
 
 /** Answers an invite: if accepted, the caller opens the room. */
@@ -81,6 +96,7 @@ export function setPlaying(playing: boolean) {
 }
 
 socket.on('connect', () => void loadFriends());
+socket.on('presence:unavailable', ({ unavailable }) => keepUnavailable(unavailable));
 socket.on('friends:changed', () => void loadFriends());
 socket.on('friends:presence', ({ id, status }: { id: string; status: Presence }) => {
   if (!state.view) return;

@@ -13,6 +13,7 @@ import { LanguageChoice } from '../components/LanguagePicker';
 import { Missions } from '../components/Missions';
 import { FavoriteGame, ProfileCard } from '../components/ProfileCard';
 import { RewardPicker } from '../components/RewardPicker';
+import { UnavailableSwitch } from '../components/UnavailableSwitch';
 import { VisibilitySection } from '../components/VisibilitySettings';
 import { PasswordInput } from '../components/PasswordInput';
 import { formatDate, tError } from '../i18n';
@@ -118,6 +119,8 @@ function Profile({ account }: { account: Account }) {
             </Button>
           }
         />
+
+        <UnavailableSwitch />
 
         {!account.emailVerified && <EmailNotice />}
 

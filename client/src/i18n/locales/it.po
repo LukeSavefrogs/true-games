@@ -256,6 +256,11 @@ msgstr "Richiesta non inviata, riprova"
 
 #. js-lingui-explicit-id
 #: ../server/src/index.ts
+msgid "Questo giocatore non è disponibile: riprova più tardi"
+msgstr "Questo giocatore non è disponibile: riprova più tardi"
+
+#. js-lingui-explicit-id
+#: ../server/src/index.ts
 msgid "Risposta non salvata, riprova"
 msgstr "Risposta non salvata, riprova"
 
@@ -278,6 +283,11 @@ msgstr "Invito non inviato, riprova"
 #: ../server/src/index.ts
 msgid "Puoi invitare solo i tuoi amici"
 msgstr "Puoi invitare solo i tuoi amici"
+
+#. js-lingui-explicit-id
+#: ../server/src/index.ts
+msgid "Il tuo amico non è disponibile"
+msgstr "Il tuo amico non è disponibile"
 
 #. js-lingui-explicit-id
 #: ../server/src/index.ts
@@ -3876,6 +3886,12 @@ msgid "In partita"
 msgstr "In partita"
 
 #: src/components/PresenceTag.tsx
+#: src/components/UnavailableSwitch.tsx
+#: src/pages/FriendsPage.tsx
+msgid "Non disponibile"
+msgstr "Non disponibile"
+
+#: src/components/PresenceTag.tsx
 msgid "Offline"
 msgstr "Offline"
 
@@ -4259,6 +4275,10 @@ msgstr "Tocca a {name}"
 #: src/games/boardrent/BoardRentNotice.tsx
 msgid "Tocca per chiudere"
 msgstr "Tocca per chiudere"
+
+#: src/components/UnavailableSwitch.tsx
+msgid "Gli amici non vedono se sei online o in partita, e nessuno può mandarti inviti o richieste di amicizia. Si disattiva quando chiudi il sito."
+msgstr "Gli amici non vedono se sei online o in partita, e nessuno può mandarti inviti o richieste di amicizia. Si disattiva quando chiudi il sito."
 
 #: src/components/VisibilitySettings.tsx
 msgid "Pubblico"
@@ -13005,6 +13025,14 @@ msgid "Ultime novità"
 msgstr "Ultime novità"
 
 #: src/pages/FriendsPage.tsx
+msgid "Sta già giocando"
+msgstr "Sta già giocando"
+
+#: src/pages/FriendsPage.tsx
+msgid "Non è online"
+msgstr "Non è online"
+
+#: src/pages/FriendsPage.tsx
 msgid "Con un account puoi aggiungere amici, vedere quando sono online e sfidarli."
 msgstr "Con un account puoi aggiungere amici, vedere quando sono online e sfidarli."
 
@@ -13048,14 +13076,6 @@ msgstr "{online} online su {total}"
 #: src/pages/FriendsPage.tsx
 msgid "Non hai ancora amici: cercali per nickname qui sopra."
 msgstr "Non hai ancora amici: cercali per nickname qui sopra."
-
-#: src/pages/FriendsPage.tsx
-msgid "Sta già giocando"
-msgstr "Sta già giocando"
-
-#: src/pages/FriendsPage.tsx
-msgid "Non è online"
-msgstr "Non è online"
 
 #: src/pages/FriendsPage.tsx
 msgid "Invita / Sfida"
