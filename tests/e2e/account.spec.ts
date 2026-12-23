@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { open } from './helpers';
 import { lastMailTo, linkIn } from './mail';
+import { play } from './room';
 
 /** A new user name each run, so repeated runs and retries don't clash. */
 const unique = (name: string) => name + Math.random().toString(36).slice(2, 7);
@@ -158,4 +159,87 @@ test('a private profile is hidden from everyone but its owner', async ({ page, b
   await expect(page.getByRole('button', { name: 'Condividi profilo' })).toBeVisible();
   await open(guest, `/user/${lea}`);
   await expect(guest.getByRole('heading', { name: lea })).toBeVisible();
+});
+
+test('an invisible player is not in the search, at their link or in the leaderboards', async ({ page, browser }) => {
+  test.slow(); // four players and many pages
+  const nico = unique('nico');
+  const olga = unique('olga');
+  const pino = unique('pino');
+  const newPage = async () => (await browser.newContext()).newPage();
+  const [friend, stranger, guest] = [await newPage(), await newPage(), await newPage()];
+  await register(page, nico, `${nico}@example.com`, 'password-nico');
+  await register(friend, olga, `${olga}@example.com`, 'password-olga');
+  await register(stranger, pino, `${pino}@example.com`, 'password-pino');
+
+  // Nico and Olga are friends, and finish an online game: both are ranked.
+  await open(friend, `/user/${nico}`);
+  await friend.getByRole('button', { name: 'Aggiungi agli amici' }).click();
+  await open(page, `/user/${olga}`);
+  await page.getByRole('button', { name: 'Accetta richiesta' }).click();
+  await expect(page.locator('.profile-actions').getByText('Amici', { exact: true })).toBeVisible();
+  await open(page, '/game/tris');
+  await page.getByRole('button', { name: 'Crea una stanza' }).click();
+  await expect(page).toHaveURL(/\/room\/\w{4}$/);
+  await open(friend, new URL(page.url()).pathname);
+  await page.getByRole('button', { name: 'Inizia la partita' }).click();
+  const turn = (who: Page) => who.getByText('Tocca a te').isVisible();
+  await expect.poll(async () => (await turn(page)) || (await turn(friend))).toBe(true);
+  const [first, second] = (await turn(page)) ? [page, friend] : [friend, page];
+  for (const [i, cell] of [1, 4, 2, 5].entries()) {
+    await (i % 2 ? play(second, first, cell) : play(first, second, cell));
+  }
+  await first.getByRole('button', { name: 'Casella 3', exact: true }).click();
+
+  const search = async (who: Page, text: string) => {
+    await open(who, '/friends');
+    await who.getByRole('searchbox').fill(text);
+  };
+  const found = (who: Page) => who.locator('section', { has: who.getByRole('searchbox') }).locator('.person-name');
+  /** Opens a ranking and waits for Olga, who is always in it. */
+  const ranking = async (who: Page, tab: 'Globale' | 'Amici', game?: string) => {
+    await open(who, '/leaderboard');
+    await who.getByRole('tab', { name: tab }).click();
+    if (game) await who.getByRole('button', { name: game, exact: true }).click();
+    await expect(who.locator('.board .player-name', { hasText: olga })).toBeVisible();
+    return who.locator('.board .player-name', { hasText: nico });
+  };
+
+  // While public, everyone finds him: the checks below look in the right places.
+  await search(stranger, nico);
+  await expect(found(stranger)).toHaveText([nico]);
+  await expect(await ranking(guest, 'Globale')).toBeVisible();
+  await expect(await ranking(friend, 'Amici')).toBeVisible();
+  await open(guest, `/user/${nico}`);
+  await expect(guest.getByRole('heading', { name: nico })).toBeVisible();
+
+  await open(page, '/account');
+  await page.getByRole('button', { name: 'Invisibile' }).click();
+  await expect(page.getByText('Profilo invisibile: non sei in classifica')).toBeVisible();
+
+  // Not found by name: whole, in part or in capitals, by friends either.
+  for (const who of [stranger, friend]) {
+    for (const text of [nico, nico.slice(0, -1), nico.toUpperCase()]) {
+      await search(who, text);
+      await expect(who.getByText('Nessun giocatore trovato')).toBeVisible();
+      await expect(found(who)).toHaveCount(0);
+    }
+  }
+  // The link shows nothing of him.
+  for (const who of [guest, stranger, friend]) {
+    for (const name of [nico, nico.toUpperCase()]) {
+      await open(who, `/user/${name}`);
+      await expect(who.getByText('Profilo nascosto')).toBeVisible();
+      await expect(who.locator('.profile-page')).toHaveCount(0);
+    }
+  }
+  // In no ranking, not even in the ones he sees himself.
+  for (const who of [guest, stranger, friend, page]) {
+    await expect(await ranking(who, 'Globale')).toHaveCount(0);
+    await expect(await ranking(who, 'Globale', 'Tris')).toHaveCount(0);
+  }
+  for (const who of [friend, page]) {
+    await expect(await ranking(who, 'Amici')).toHaveCount(0);
+    await expect(await ranking(who, 'Amici', 'Tris')).toHaveCount(0);
+  }
 });
