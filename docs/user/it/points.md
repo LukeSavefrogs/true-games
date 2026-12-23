@@ -43,4 +43,4 @@ Scegli l'avatar nel profilo. Cinque sono liberi; gli altri si sbloccano giocando
 
 ## Classifica
 
-La **Classifica** mette in ordine i giocatori con un account, in generale o per gioco. La scheda **Amici** mostra solo te e i tuoi amici. La scheda **Record** mostra i migliori risultati in singolo, per gioco e livello.
+La **Classifica** mette in ordine i giocatori con un account, in generale o per gioco, tranne chi ha il [profilo invisibile](account.md#visibilità-del-profilo). La scheda **Amici** mostra solo te e i tuoi amici. La scheda **Record** mostra i migliori risultati in singolo, per gioco e livello.
