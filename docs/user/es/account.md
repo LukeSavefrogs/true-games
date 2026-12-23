@@ -14,9 +14,19 @@ Toca **Iniciar sesión** para registrarte con nombre de usuario, correo y contra
 
 Cada cuenta tiene una página en `/user/` seguido del nombre de usuario, p. ej. `/user/anna`. Para enviar el enlace, toca el icono de compartir (**Compartir perfil**) arriba a la derecha en el perfil.
 
-Quien tenga el enlace puede abrirla, incluso sin cuenta. Muestra tu avatar, nivel, puesto en la clasificación, el día en que te registraste y tus resultados en cada juego online. No muestra tu correo, tus últimas partidas ni si estás en línea.
+Quien tenga el enlace puede abrirla, incluso sin cuenta, salvo que la [ocultes](#visibilidad-del-perfil). Muestra tu avatar, nivel, puesto en la clasificación, el día en que te registraste y tus resultados en cada juego online. No muestra tu correo, tus últimas partidas ni si estás en línea.
 
 Con una cuenta puedes tocar **Añadir a amigos** en la página de otro jugador. También llegas tocando un nombre en la clasificación o en **Amigos**.
+
+## Visibilidad del perfil
+
+En el perfil, en **Visibilidad del perfil**, elige quién puede encontrarte. Cada cuenta empieza como **Público**.
+
+- **Público**: cualquiera puede buscarte por nombre y abrir tu página.
+- **Privado**: no apareces en la búsqueda, y tu página dice que el perfil está oculto. Sigues en la clasificación.
+- **Invisible**: como **Privado**, y no apareces en ninguna clasificación ni lista de récords. Conservas tus puntos y tu nivel, y solo tú ves el puesto que tendrías.
+
+También vale para tus amigos. Sigues en su lista y podéis jugar juntos como antes.
 
 ## Amigos
 

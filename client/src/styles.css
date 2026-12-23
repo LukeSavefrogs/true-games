@@ -3078,11 +3078,13 @@ main:has(.reactions):not(:has(.game-bar)) {
 .missions h2 {
   margin: 0;
 }
-.missions .segmented {
+.missions .segmented,
+.visibility .segmented {
   margin-bottom: 0;
   flex-wrap: nowrap;
 }
-.missions .segmented button {
+.missions .segmented button,
+.visibility .segmented button {
   flex: 1 1 0;
   flex-direction: column;
   gap: 0.1rem;
@@ -3592,6 +3594,10 @@ body:has(.reactions):not(:has(.game-bar)) .toasts {
   align-items: center;
   gap: 0.6rem;
   margin-bottom: 1rem;
+}
+/* A line of its own under the place of an invisible player. */
+.only-you {
+  display: block;
 }
 .records-trophy {
   color: var(--gold);

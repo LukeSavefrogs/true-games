@@ -134,6 +134,13 @@
       "when": 1798040503982,
       "tag": "20261223154143_add_result_options",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "6",
+      "when": 1798050732155,
+      "tag": "20261223183212_add_user_visibility",
+      "breakpoints": true
     }
   ]
 }

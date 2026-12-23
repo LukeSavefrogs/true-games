@@ -12,6 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - **DrawPass** _(new game)_: the telephone game with drawings, online for 2 to 10 players. Write a phrase (or let the game make one up), draw the one you get, guess what others drew, then look through the albums together to see how each phrase changed.
 - **Tournament** _(new mode)_: an online knockout for 6 or 14 players, with any game for two. The winner earns 25 or 50 bonus points. While you wait, or once out, you can watch the other matches from the bracket. Tap **Tournament**, next to **Marathon**.
+- **Profile visibility**: choose who can find you, in the profile. **Private** hides you from the search and hides your page, **Invisible** also takes you out of every leaderboard, where only you see the place you would have. Profiles stay **Public** until you change it.
 
 ### Changed
 
@@ -27,6 +28,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Home page**: the site opens straight on the choice of the games, without the welcome screen. On phones, the name of the site is next to the logo on all but the smallest screens.
 - **Game list**: the search and **Filters** stay in sight while you scroll the games.
 - **Missions**: every online game now has three milestones, and three timed challenges if it has a winner, instead of one. In the profile they are grouped by game, tap a game to open or close its missions.
+- **Board Rent**: each deck now has 16 cards instead of 12. Among the new ones, one takes you to the next utility, where you pay 10 times a new throw of the dice, and one takes you back to Vicolo Corto. The card to Corso Roma now takes you to Via Marconi.
 
 ### Fixed
 

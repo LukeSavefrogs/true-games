@@ -50,6 +50,21 @@ describe('public profile', () => {
     ]);
   });
 
+  it('hides the page of an account that is not public, except to its owner', async () => {
+    for (const visibility of ['private', 'invisible'] as const) {
+      await db.setVisibility('anna', visibility);
+      expect(await db.publicProfile('Anna_1')).toBe('hidden');
+      expect(await db.publicProfile('Anna_1', 'guest')).toBe('hidden');
+      expect(await db.publicProfile('Anna_1', 'anna')).toMatchObject({
+        id: 'anna',
+        // Their own place, also when invisible: only they get it.
+        total: { rank: 1 },
+      });
+    }
+    await db.setVisibility('anna', 'public');
+    expect(await db.publicProfile('Anna_1')).toMatchObject({ id: 'anna' });
+  });
+
   it('finds accounts by username only, not guests or emails', async () => {
     expect(await db.publicProfile('nobody')).toBeNull();
     expect(await db.publicProfile('Ospite')).toBeNull();
