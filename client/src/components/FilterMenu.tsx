@@ -66,7 +66,14 @@ export function FilterMenu<C extends string>({
           </Popover.Trigger>
         </div>
         <Popover.Portal>
-          <Popover.Positioner anchor={rowRef} align="end" sideOffset={6} className="filter-positioner">
+          <Popover.Positioner
+            anchor={rowRef}
+            align="end"
+            sideOffset={6}
+            // The row may be floating: the panel stays with it while the page scrolls.
+            positionMethod="fixed"
+            className="filter-positioner"
+          >
             <Popover.Popup className="filter-panel" aria-label={t`Filtri`}>
               <h2>{t`Giocatori`}</h2>
               <ToggleGroup

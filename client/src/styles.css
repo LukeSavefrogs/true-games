@@ -945,6 +945,10 @@ h2,
 .filter-panel {
   display: flex;
   flex-direction: column;
+  /* Scrolls by itself on short screens: it can be taller than the space under the search. */
+  max-height: var(--available-height);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   gap: 0.55rem;
   padding: 1rem;
   background: var(--card);

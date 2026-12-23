@@ -56,6 +56,17 @@ test('the search and the filters stay in sight, and a new search shows its first
   await expect(page.locator('.catalog-filters')).not.toHaveClass(/stuck/);
 });
 
+test('with the phone on its side, the whole filter panel can be reached', async ({ page }) => {
+  await page.setViewportSize({ width: 800, height: 360 });
+  await open(page, '/games/all');
+  await page.locator('.game-card').last().scrollIntoViewIfNeeded();
+  await page.getByRole('button', { name: 'Filtri' }).click();
+  const show = page.getByRole('button', { name: /^Mostra \d+ giochi$/ });
+  await show.scrollIntoViewIfNeeded();
+  // Not exactly 1: scrolling stops at whole pixels.
+  await expect(show).toBeInViewport({ ratio: 0.95 });
+});
+
 test('a section opens at the top, even from a card further down', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 500 });
   await open(page, '/games');
