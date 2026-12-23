@@ -12,6 +12,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 
 - **DrawPass** _(nuovo gioco)_: il telefono senza fili con i disegni, online da 2 a 10 giocatori. Scrivi una frase (o falla generare al gioco), disegna quella che ricevi, indovina i disegni degli altri, poi sfogliate insieme gli album per scoprire com'è cambiata ogni frase.
 - **Torneo** _(nuova modalità)_: una sfida online a eliminazione diretta per 6 o 14 giocatori, con qualsiasi gioco per due. Chi vince guadagna 25 o 50 punti bonus. Mentre aspetti, o quando sei fuori, puoi guardare le altre partite dal tabellone. Tocca **Torneo**, accanto a **Maratona**.
+- **Board Rent**: nuovo tema, **Italia**, dove viaggi dal Vicolo del Borgo al Colosseo, paghi in Fiorini e costruisci Trattorie e Palazzi d'Epoca. Lo sceglie l'host con **Scegli tema** prima della partita, e le regole restano le stesse. Sul tabellone ci sono un borgo sulle colline al tramonto, foglie d'ulivo che fluttuano, trattorie fumanti e palazzi illuminati, e le carte sembrano vecchi biglietti del treno e cartoline.
 - **Visibilità del profilo**: scegli chi può trovarti, nel profilo. **Privato** ti toglie dalla ricerca e nasconde la tua pagina, **Invisibile** ti toglie anche da tutte le classifiche, dove solo tu vedi la posizione che avresti. I profili restano **Pubblici** finché non lo cambi.
 
 ### Modificato
