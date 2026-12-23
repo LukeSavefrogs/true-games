@@ -84,6 +84,37 @@ describe('friends', () => {
   });
 });
 
+describe('visibility', () => {
+  it('is public until changed', async () => {
+    expect((await db.accountById('anna'))?.visibility).toBe('public');
+  });
+
+  it('leaves private accounts out of the search, but not of the rankings', async () => {
+    await db.setVisibility('carla', 'private');
+    // Not even their friends find them.
+    expect(await db.searchUsers('anna', 'carla')).toEqual([]);
+    expect(await db.searchUsers('bruno', 'carla')).toEqual([]);
+    expect((await db.leaderboard(null)).map((r) => r.name)).toEqual(['Carla', 'Bruno_99']);
+    expect((await db.friendLinks('anna')).friends.map((f) => f.name)).toEqual(['Carla']);
+  });
+
+  it('leaves invisible accounts out of every ranking, and moves the others up', async () => {
+    await db.setVisibility('carla', 'invisible');
+    expect(await db.searchUsers('anna', 'carla')).toEqual([]);
+    for (const game of [null, 'tris']) {
+      expect((await db.leaderboard(game)).map((r) => r.name)).toEqual(['Bruno_99']);
+    }
+    const friends = ['anna', 'carla'];
+    expect((await db.leaderboard(null, 50, friends)).map((r) => r.name)).toEqual(['Anna']);
+    expect((await db.playerStats('bruno')).total.rank).toBe(1);
+    // Without games they aren't added at the bottom either.
+    await db.setVisibility('anna', 'invisible');
+    expect(await db.leaderboard(null, 50, friends)).toEqual([]);
+    await db.setVisibility('anna', 'public');
+    await db.setVisibility('carla', 'public');
+  });
+});
+
 describe('crossed requests', () => {
   it('keeps one row per couple when both ask at the same time', async () => {
     await account('dario', 'Dario');

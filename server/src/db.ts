@@ -3,7 +3,7 @@ import { dirname } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 import { createClient } from '@libsql/client';
-import { and, asc, count, desc, eq, inArray, isNull, notInArray, or, sql, type SQL } from 'drizzle-orm';
+import { and, asc, count, desc, eq, inArray, isNull, ne, notInArray, or, sql, type SQL } from 'drizzle-orm';
 import { drizzle as drizzleLibsql, type LibSQLDatabase } from 'drizzle-orm/libsql';
 import { migrate as migrateLibsql } from 'drizzle-orm/libsql/migrator';
 import { drizzle as drizzlePg } from 'drizzle-orm/node-postgres';
@@ -43,6 +43,7 @@ import {
   type StatLine,
   type UserCard,
   type UserHit,
+  type Visibility,
 } from '@veroplay/shared';
 import { isPreview } from './env';
 import { newGames, newReleases } from './releases';
@@ -245,6 +246,9 @@ const bonusTable = () =>
     .groupBy(missionRewards.playerId)
     .as('bonus_t');
 
+/** Accounts shown in the rankings: all but the invisible ones. */
+const inRankings = () => ne(users.visibility, 'invisible');
+
 const stats = () => ({
   points: total(sql`${results.points}`),
   wins: total(sql`CASE WHEN ${results.outcome} = 'win' THEN 1 ELSE 0 END`),
@@ -337,6 +341,7 @@ async function totalPoints(ids: PlayerId[]): Promise<Map<PlayerId, number>> {
 /**
  * Ranking of registered players only: guests' results are kept but not ranked.
  * The overall one adds the missions' bonus; a game's one counts that game only.
+ * Invisible accounts are left out of all of them.
  * With `only`, just those accounts, also the ones without games (friends ranking).
  */
 export async function leaderboard(gameId: string | null, limit = 50, only?: string[]): Promise<LeaderboardRow[]> {
@@ -358,7 +363,13 @@ export async function leaderboard(gameId: string | null, limit = 50, only?: stri
     .from(results)
     .innerJoin(users, eq(users.id, results.playerId))
     .leftJoin(b, eq(b.playerId, users.id))
-    .where(and(gameId === null ? undefined : eq(results.gameId, gameId), only ? inArray(users.id, only) : undefined))
+    .where(
+      and(
+        inRankings(),
+        gameId === null ? undefined : eq(results.gameId, gameId),
+        only ? inArray(users.id, only) : undefined,
+      ),
+    )
     .groupBy(users.id, users.username, users.avatar, users.title, users.frame)
     .orderBy(desc(points), desc(s.wins), asc(users.username))
     .limit(limit);
@@ -369,7 +380,7 @@ export async function leaderboard(gameId: string | null, limit = 50, only?: stri
       ? await db
           .select({ id: users.id, name: users.username, avatar: users.avatar, title: users.title, frame: users.frame })
           .from(users)
-          .where(inArray(users.id, missing))
+          .where(and(inRankings(), inArray(users.id, missing)))
       : [];
     const rest = unranked
       .sort((a, b) => a.name.localeCompare(b.name))
@@ -396,7 +407,7 @@ export async function leaderboard(gameId: string | null, limit = 50, only?: stri
 /**
  * Best single-player results of `gameId` at `level`, one per player: the
  * highest score or the shortest won game (SOLO_RULES' `record`), ties to
- * whoever got there first. Like the leaderboard, registered players only,
+ * whoever got there first. Like the leaderboard, registered and not invisible players only,
  * or just `only`; `mine` is `me`'s record, also a guest's.
  */
 export async function soloRecords(
@@ -440,7 +451,7 @@ export async function soloRecords(
       .innerJoin(users, eq(users.id, best.playerId))
       // The games that reached the record, for when it was first reached.
       .innerJoin(soloResults, and(eq(soloResults.playerId, best.playerId), games, sql`${column} = ${best.value}`))
-      .where(only ? inArray(users.id, only) : undefined)
+      .where(and(inRankings(), only ? inArray(users.id, only) : undefined))
       .groupBy(users.id, users.username, users.avatar, users.title, users.frame, sql`${best.value}`)
       .orderBy(byScore ? desc(best.value) : asc(best.value), asc(firstAt), asc(users.username))
       .limit(limit);
@@ -459,13 +470,13 @@ export async function soloRecords(
       .from(soloResults)
       .where(and(games, eq(soloResults.playerId, me), eq(column, own.value)));
     let rank: number | null = null;
-    if (await accountById(me)) {
+    if (await isRanked(me)) {
       // Ties share the place; ranked among accounts, as the rows.
       const [ahead] = await db
         .select({ n: count() })
         .from(best)
         .innerJoin(users, eq(users.id, best.playerId))
-        .where(and(better(own.value), only ? inArray(users.id, only) : undefined));
+        .where(and(inRankings(), better(own.value), only ? inArray(users.id, only) : undefined));
       rank = (ahead?.n ?? 0) + 1;
     }
     mine = { value: own.value, playedAt: first?.at ?? own.playedAt ?? '', rank };
@@ -473,6 +484,12 @@ export async function soloRecords(
 
   const totals = await totalPoints(rows.map((r) => r.playerId));
   return { rows: rows.map((r) => ({ ...r, level: levelFor(totals.get(r.playerId) ?? 0) })), mine };
+}
+
+/** Whether the player can have a place in the rankings: an account, not invisible. */
+async function isRanked(id: PlayerId) {
+  const account = await accountById(id);
+  return account !== null && account.visibility !== 'invisible';
 }
 
 export async function playerStats(id: PlayerId): Promise<PlayerStats> {
@@ -486,15 +503,16 @@ export async function playerStats(id: PlayerId): Promise<PlayerStats> {
     ? { ...row, points: row.points + bonus }
     : { points: bonus, wins: 0, draws: 0, losses: 0 };
 
-  // Only registered players have a rank.
+  // Only registered players have a rank, unless invisible.
   let rank: number | null = null;
-  if (totals.wins + totals.draws + totals.losses > 0 && (await accountById(id))) {
+  if (totals.wins + totals.draws + totals.losses > 0 && (await isRanked(id))) {
     const b = bonusTable();
     const perPlayer = db
       .select({ pts: sql<number>`SUM(${results.points}) + COALESCE(MAX(${b.bonus}), 0)`.as('pts') })
       .from(results)
       .innerJoin(users, eq(users.id, results.playerId))
       .leftJoin(b, eq(b.playerId, results.playerId))
+      .where(inRankings())
       .groupBy(results.playerId)
       .as('t');
     const [better] = await db.select({ n: count() }).from(perPlayer).where(sql`${perPlayer.pts} > ${totals.points}`);
@@ -519,10 +537,14 @@ export async function playerStats(id: PlayerId): Promise<PlayerStats> {
   return { playerId: id, total: { ...totals, rank, bonus }, perGame, recent, progress: await playerProgress(id) };
 }
 
-/** What anyone can see of an account, by username (any case); null if there is none. */
-export async function publicProfile(username: string): Promise<PublicProfile | null> {
-  const [user] = await db
+/**
+ * What anyone can see of an account, by username (any case); null if there is
+ * none, 'hidden' if it isn't public. `viewer` always sees their own.
+ */
+export async function publicProfile(username: string, viewer?: PlayerId): Promise<PublicProfile | 'hidden' | null> {
+  const [row] = await db
     .select({
+      visibility: users.visibility,
       id: users.id,
       name: users.username,
       avatar: users.avatar,
@@ -532,7 +554,9 @@ export async function publicProfile(username: string): Promise<PublicProfile | n
     })
     .from(users)
     .where(eq(users.usernameKey, username.trim().toLowerCase()));
-  if (!user) return null;
+  if (!row) return null;
+  const { visibility, ...user } = row;
+  if (visibility !== 'public' && user.id !== viewer) return 'hidden';
   const { total, perGame } = await playerStats(user.id);
   return { ...user, total, perGame };
 }
@@ -734,7 +758,7 @@ export async function friendLinks(id: string) {
   };
 }
 
-/** Accounts whose username contains `query`, shortest first, with their relation to `me`. */
+/** Public accounts whose username contains `query`, shortest first, with their relation to `me`. */
 export async function searchUsers(me: string, query: string, limit = 10): Promise<UserHit[]> {
   const key = query.trim().toLowerCase();
   if (key.length < 2) return [];
@@ -742,7 +766,13 @@ export async function searchUsers(me: string, query: string, limit = 10): Promis
   const rows = await db
     .select({ id: users.id, name: users.username, avatar: users.avatar })
     .from(users)
-    .where(and(sql`${users.usernameKey} LIKE ${pattern} ESCAPE '\\'`, sql`${users.id} <> ${me}`))
+    .where(
+      and(
+        eq(users.visibility, 'public'),
+        sql`${users.usernameKey} LIKE ${pattern} ESCAPE '\\'`,
+        sql`${users.id} <> ${me}`,
+      ),
+    )
     .orderBy(sql`length(${users.usernameKey})`, asc(users.usernameKey))
     .limit(limit);
   const links = await linksOf(me);
@@ -894,6 +924,7 @@ const accountColumns = {
   title: users.title,
   frame: users.frame,
   lang: users.lang,
+  visibility: users.visibility,
   createdAt: users.createdAt,
   emailVerifiedAt: users.emailVerifiedAt,
 };
@@ -947,7 +978,7 @@ export async function accountTaken(username: string, email: string) {
 
 /** Creates the account and logs this device in. */
 export async function createAccount(
-  account: Omit<AccountRecord, 'avatar' | 'title' | 'frame' | 'createdAt' | 'emailVerified'>,
+  account: Omit<AccountRecord, 'avatar' | 'title' | 'frame' | 'visibility' | 'createdAt' | 'emailVerified'>,
   tokenHash: string,
 ): Promise<Account> {
   const createdAt = now();
@@ -975,6 +1006,7 @@ export async function createAccount(
     title: null,
     frame: null,
     lang: account.lang,
+    visibility: 'public',
     createdAt,
     emailVerified: false,
   };
@@ -991,6 +1023,11 @@ export async function renameAccount(id: string, username: string) {
 /** Saves the language of the site. */
 export async function setLang(id: string, lang: Lang) {
   await db.update(users).set({ lang }).where(eq(users.id, id));
+}
+
+/** Saves who can find the account. */
+export async function setVisibility(id: string, visibility: Visibility) {
+  await db.update(users).set({ visibility }).where(eq(users.id, id));
 }
 
 /** Equips an avatar (null for the default); the caller checks it is unlocked. */

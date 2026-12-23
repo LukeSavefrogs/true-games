@@ -112,4 +112,13 @@ describe('single-player records', () => {
     ]);
     expect(res.mine).toMatchObject({ value: 512, rank: 2 });
   });
+
+  it('leaves invisible accounts out, and moves the others up', async () => {
+    await db.setVisibility('bruno', 'invisible');
+    const res = await db.soloRecords('snake', 'easy', 'anna');
+    expect(res.rows.map((r) => r.name)).toEqual(['Anna', 'Carla']);
+    expect(res.mine).toMatchObject({ value: 40, rank: 1 });
+    expect((await db.soloRecords('snake', 'easy', 'bruno')).mine).toMatchObject({ value: 55, rank: null });
+    await db.setVisibility('bruno', 'public');
+  });
 });

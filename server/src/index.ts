@@ -513,7 +513,8 @@ io.on('connection', (socket) => {
     // Not a possible username: nobody has it.
     if (!input) return reply(ack, { ok: true, profile: null });
     try {
-      reply(ack, { ok: true, profile: await publicProfile(input.username) });
+      const profile = await publicProfile(input.username, playerId);
+      reply(ack, profile === 'hidden' ? { ok: true, profile: null, hidden: true } : { ok: true, profile });
     } catch (e) {
       console.error('Profile unavailable', e);
       reply(ack, { ok: false, error: msg('Profilo non disponibile') });

@@ -10,6 +10,13 @@ import type { GameId } from './registry';
 
 export type Ack<T extends object = object> = ({ ok: true } & T) | { ok: false; error: string; params?: MsgParams };
 
+/**
+ * Who can find an account: `public` anyone; `private` nobody finds its page or
+ * its name in the search; `invisible` it is out of every ranking too.
+ */
+export const VISIBILITIES = ['public', 'private', 'invisible'] as const;
+export type Visibility = (typeof VISIBILITIES)[number];
+
 /** Registered account, as the client sees it. */
 export interface Account {
   username: string;
@@ -21,6 +28,7 @@ export interface Account {
   frame: string | null;
   /** Language of the site, null until chosen. */
   lang: Lang | null;
+  visibility: Visibility;
   /** Registration date, `YYYY-MM-DD HH:MM:SS` UTC. */
   createdAt: string;
   /** Whether the email was confirmed with the link sent at registration. */
@@ -309,7 +317,11 @@ export interface ClientToServer {
   ) => void;
   'stats:me': (ack: (r: Ack<{ stats: PlayerStats }>) => void) => void;
   /** Public page of an account, by username (any case); null if there is none. Guests can ask too. */
-  'profile:get': (p: { username: string }, ack: (r: Ack<{ profile: PublicProfile | null }>) => void) => void;
+  /** `profile` is null if nobody has the username, or if `hidden`: its owner doesn't show the page. */
+  'profile:get': (
+    p: { username: string },
+    ack: (r: Ack<{ profile: PublicProfile | null; hidden?: boolean }>) => void,
+  ) => void;
   /** Today's daily missions and the long-term ones, with their progress. */
   'missions:me': (ack: (r: Ack<{ missions: MissionStatus[] }>) => void) => void;
   /**
