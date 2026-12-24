@@ -18,7 +18,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Profile visibility**: choose who can find you, in the profile. **Private** hides you from the search and hides your page, **Invisible** also takes you out of every leaderboard, where only you see the place you would have. Profiles stay **Public** until you change it.
 - **Unavailable**: a new switch in the profile, to play without being disturbed. Your friends see **Unavailable** in red instead of whether you're online or in a game, and nobody can send you invites or friend requests. It turns off when you close the site.
 - **Change host**: whoever hosts a room can pass the role to another player, who then chooses the rules and starts the game. While you wait for the game, tap the crown next to their name.
-- **Paper Secrets**: **Export as image** saves a story as a picture of its sheet, to keep it or send it to your friends. The names are in it only if the host shows them.
+- **Paper Secrets**: **Export as image** turns a story into a picture of its sheet, to download or share with your friends. The names are in it only if the host shows them.
 
 ### Changed
 
