@@ -25,7 +25,7 @@ const ranks = (cards: BurracoCard[]) => cards.map((x) => x.rank);
 
 /** A 1 against 1 hand in play: a's turn, before drawing. */
 function playing(over: Partial<BurracoState> = {}): BurracoState {
-  const s = burraco.setup(['a', 'b'], { format: '1v1', target: 'classica', timer: 'none' });
+  const s = burraco.setup(['a', 'b'], { format: '1v1', target: 'classic', timer: 'none' });
   return {
     ...s,
     turn: 0,
@@ -359,7 +359,7 @@ describe('burraco time and computer', () => {
 
   it('plays whole games between computer players', () => {
     for (const format of ['1v1', '3', '2v2']) {
-      let s = burraco.setup(['a'], { format, target: 'classica' });
+      let s = burraco.setup(['a'], { format, target: 'classic' });
       s = { ...s, cpu: s.cpu.map(() => true) };
       let steps = 0;
       while (!burraco.result(s) && steps < 20000) {
@@ -391,7 +391,7 @@ describe('burraco time and computer', () => {
 describe('burraco in 3', () => {
   /** A hand in 3 in play: a's turn, before drawing. */
   function three(over: Partial<BurracoState> = {}): BurracoState {
-    const s = burraco.setup(['a', 'b', 'c'], { format: '3', target: 'classica', timer: 'none' });
+    const s = burraco.setup(['a', 'b', 'c'], { format: '3', target: 'classic', timer: 'none' });
     return {
       ...s,
       turn: 0,
@@ -509,7 +509,7 @@ describe('burraco in 3', () => {
     const end = apply(s, { type: 'discard', card: s.hands[1][0].id });
     expect(end.phase).toBe('over');
     expect(burraco.result(end)).toEqual({ winners: ['b', 'c'] });
-    const long = burraco.setup(['a', 'b', 'c'], { format: '3', target: 'lunga' });
+    const long = burraco.setup(['a', 'b', 'c'], { format: '3', target: 'long' });
     expect(long.target).toBe(2005);
   });
 });

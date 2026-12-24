@@ -22,15 +22,15 @@ import { Button } from '../../components/ui/Button';
 import './airhockey.css';
 
 const LEVELS: Record<AirHockeyLevel, MessageDescriptor> = {
-  facile: msg`Facile`,
-  media: msg`Medio`,
-  difficile: msg`Difficile`,
+  easy: msg`Facile`,
+  medium: msg`Medio`,
+  hard: msg`Difficile`,
 };
 
 /** Practice against the computer: difficulty and options first, then the match. */
 export function AirHockeyLocal(_: { mode: LocalMode }) {
   const [options, setOptions] = useState<GameOptions>(() => defaultOptions(AIRHOCKEY_OPTIONS));
-  const [level, setLevel] = useState<AirHockeyLevel>('media');
+  const [level, setLevel] = useState<AirHockeyLevel>('medium');
   const [playing, setPlaying] = useState(false);
 
   if (!playing) {

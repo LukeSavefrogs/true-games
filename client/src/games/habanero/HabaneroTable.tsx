@@ -1,12 +1,12 @@
 import type { MessageDescriptor } from '@lingui/core';
 import { t, ph, msg, plural } from '@lingui/core/macro';
 import {
-  habaneroCanSputa,
+  habaneroCanSpit,
   habaneroFlameDraws,
   habaneroFlameTargets,
   habaneroWaitingFor,
   HABANERO_FLAME_DRAWS,
-  HABANERO_SPUTA_MS,
+  HABANERO_SPIT_MS,
   habaneroTargets,
   isHabaneroAction,
   type HabaneroCard,
@@ -69,7 +69,7 @@ interface Props {
   onMove: (move: HabaneroMove) => void;
   /** Changes with every update, to restart the countdown. */
   tick: unknown;
-  /** Without a Sputa you let the cards pass by yourself (games against the computer). */
+  /** Without a Spit you let the cards pass by yourself (games against the computer). */
   autoPass?: boolean;
 }
 
@@ -77,9 +77,9 @@ interface Props {
 type HandTarget = { kind: 'table' } | { kind: 'seat'; seat: number };
 
 /** Cards played against an opponent. */
-const isAimed = (kind: HabaneroKind) => kind === 'ruba' || kind === 'fiamma' || kind === 'mano';
+const isAimed = (kind: HabaneroKind) => kind === 'steal' || kind === 'flame' || kind === 'hand';
 
-/** The cards you drew (more than one after a Fiamma Alta) or stole, shown big in the middle for a moment. */
+/** The cards you drew (more than one after a High Flame) or stole, shown big in the middle for a moment. */
 interface Reveal {
   cards: HabaneroCard[];
   stolen: boolean;
@@ -112,7 +112,7 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
   /** The card in the popup that asks whom it is played against (and the opponent it was dropped on). */
   const [picking, setPicking] = useState<{ card: number; seat: number | null } | null>(null);
   const [shout, setShout] = useState<Shout | null>(null);
-  /** Order chosen for Impiattamento (old indices). */
+  /** Order chosen for Plating (old indices). */
   const [order, setOrder] = useState<number[]>([]);
   /** Place chosen for the Habanero (0 = top). */
   const [pos, setPos] = useState(0);
@@ -123,7 +123,7 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
   // A new turn starts only after a pause, to follow the last move.
   const settling = useTurnGap(v.turn);
   const playing = myTurn && v.phase === 'play' && !settling;
-  /** You are the victim of a Fiamma Alta: draw, raise or Sputa. */
+  /** You are the victim of a High Flame: draw, raise or Spit. */
   const flamed = mine && v.phase === 'flame' && v.actor === me;
   /** You have to throw a card away. */
   const discarding = mine && v.discarding.includes(me);
@@ -131,7 +131,7 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
   const robCard = playing && robbing !== null && v.hand.some((c) => c.id === robbing) ? robbing : null;
   /** You still have to answer the card on the table. */
   const canAnswer = mine && waiting.includes(me);
-  // Just after a Sputa no answer is taken for a moment: the buttons wait too.
+  // Just after a Spit no answer is taken for a moment: the buttons wait too.
   const [locked, setLocked] = useState(false);
   useLayoutEffect(() => {
     if (!v.lockLeft) return setLocked(false);
@@ -139,8 +139,8 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
     const timer = setTimeout(() => setLocked(false), v.lockLeft);
     return () => clearTimeout(timer);
   }, [v.seq]);
-  const canSputa = mine && habaneroCanSputa(v, me) && !locked && v.hand.some((c) => c.kind === 'sputa');
-  const canPass = canAnswer && (v.hand.some((c) => c.kind === 'sputa') || !autoPass);
+  const canSpit = mine && habaneroCanSpit(v, me) && !locked && v.hand.some((c) => c.kind === 'spit');
+  const canPass = canAnswer && (v.hand.some((c) => c.kind === 'spit') || !autoPass);
   const counted = useCountdown(v.timeLeft, tick);
   const selCard = v.hand.find((c) => c.id === selected) ?? null;
 
@@ -156,7 +156,7 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
         case 'discard':
           playSound('card');
           break;
-        case 'sputa':
+        case 'spit':
           playSound('swish');
           break;
         case 'shuffle':
@@ -336,7 +336,7 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
         return say(e.player, msg({ message: 'Tu scarti {card}' }), msg({ message: '{name} scarta {card}' }), {
           card: cardName(e.card.kind),
         });
-      case 'sputa':
+      case 'spit':
         return (
           <>
             <Hand size={16} />{' '}
@@ -417,7 +417,7 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
             ? t`Peschi dal fondo: ${ph({ card: cardName(e.card.kind) })}`
             : t`${ph({ name: name(v.players[e.player]) })} pesca dal fondo del mazzo`;
         }
-        // The cards drawn because of a Fiamma Alta share one sentence, on the first.
+        // The cards drawn because of a High Flame share one sentence, on the first.
         if (draws[0] !== e) return null;
         if (isYou(e.player) && e.card) {
           const names = draws.flatMap((d) => (d.card ? [cardName(d.card.kind)] : []));
@@ -448,8 +448,8 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
     }
   }
   const notes = v.events.map(sentence).filter(Boolean).slice(-3);
-  /** Cards to draw for the Fiamma Alta on the table. */
-  const flameDraws = v.pending?.card.kind === 'fiamma' ? habaneroFlameDraws(v.pending) : 0;
+  /** Cards to draw for the High Flame on the table. */
+  const flameDraws = v.pending?.card.kind === 'flame' ? habaneroFlameDraws(v.pending) : 0;
 
   const turnsNote = v.turnsLeft > 1 ? t`(turni da giocare: ${ph({ n: v.turnsLeft })})` : '';
   const inserting = mine && v.phase === 'insert' && v.actor === me;
@@ -467,9 +467,9 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
       );
   } else if (v.phase === 'pending' && v.pending) {
     const card = cardName(v.pending.card.kind);
-    const by = who(v.pending.sputa.length ? v.pending.sputa[v.pending.sputa.length - 1] : v.pending.player);
-    const last = v.pending.sputa.length ? cardName('sputa') : card;
-    if (canAnswer && v.hand.some((c) => c.kind === 'sputa'))
+    const by = who(v.pending.spit.length ? v.pending.spit[v.pending.spit.length - 1] : v.pending.player);
+    const last = v.pending.spit.length ? cardName('spit') : card;
+    if (canAnswer && v.hand.some((c) => c.kind === 'spit'))
       status = t`${ph({ name: by })}: ${ph({ card: last })}. Vuoi annullarla con uno Sputa?`;
     else if (canPass) status = t`${ph({ name: by })}: ${ph({ card: last })}. Non hai uno Sputa: lasciala passare`;
     else
@@ -503,10 +503,10 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
   const current = v.actor === null ? null : v.players[v.actor];
   const targets = habaneroTargets(v, me);
   const flameTargets = habaneroFlameTargets(v, me);
-  const targetsOf = (kind: HabaneroKind) => (kind === 'fiamma' ? flameTargets : targets);
-  /** This card of the hand can be used now (a Sputa apart). */
+  const targetsOf = (kind: HabaneroKind) => (kind === 'flame' ? flameTargets : targets);
+  /** This card of the hand can be used now (a Spit apart). */
   const usable = (kind: HabaneroKind) =>
-    discarding || (flamed && kind === 'fiamma') || (playing && isHabaneroAction(kind));
+    discarding || (flamed && kind === 'flame') || (playing && isHabaneroAction(kind));
   const known = v.top.some(Boolean) || v.traps.length > 0;
   const chance = v.deckCount ? Math.round((v.danger / v.deckCount) * 100) : 0;
   const order3 = v.arrange ? order.map((i) => v.arrange![i]).filter(Boolean) : [];
@@ -517,7 +517,7 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
   function aim(card: HabaneroCard, seat: number | null) {
     const only = flameTargets.length === 1 ? flameTargets[0] : null;
     const target = seat ?? only;
-    if (card.kind === 'fiamma' && target !== null) playFlame(card.id, target);
+    if (card.kind === 'flame' && target !== null) playFlame(card.id, target);
     else setPicking({ card: card.id, seat });
   }
   const playFlame = (card: number, target: number) => onMove({ type: flamed ? 'raise' : 'play', card, target });
@@ -530,15 +530,15 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
       onMove({ type: 'discard', card: id });
       return;
     }
-    if (card.kind === 'sputa') {
-      onMove({ type: 'sputa', card: id });
+    if (card.kind === 'spit') {
+      onMove({ type: 'spit', card: id });
       return;
     }
-    if (card.kind === 'fiamma' || card.kind === 'mano') {
+    if (card.kind === 'flame' || card.kind === 'hand') {
       aim(card, target.kind === 'seat' ? target.seat : null);
       return;
     }
-    if (card.kind === 'ruba') {
+    if (card.kind === 'steal') {
       const victim = target.kind === 'seat' ? target.seat : targets.length === 1 ? targets[0] : null;
       // More than one opponent to rob: the card opens, to choose whom.
       if (victim === null) setRobbing(id);
@@ -555,7 +555,7 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
       if (!card || !el) return null;
       const onTable = !!el.closest('.hb-table');
       if (discarding) return onTable ? { kind: 'table' } : null;
-      if (card.kind === 'sputa') return canSputa && onTable ? { kind: 'table' } : null;
+      if (card.kind === 'spit') return canSpit && onTable ? { kind: 'table' } : null;
       if (!usable(card.kind)) return null;
       const seat = el.closest<HTMLElement>('[data-seat]');
       if (isAimed(card.kind) && seat && targetsOf(card.kind).includes(Number(seat.dataset.seat)))
@@ -566,9 +566,9 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
   });
   const dragged = handDrag.drag ? v.hand.find((c) => c.id === handDrag.drag!.id) : undefined;
   // Only a card that can be played now lights up the places to drop it.
-  const droppable = !!dragged && (usable(dragged.kind) || (dragged.kind === 'sputa' && canSputa));
+  const droppable = !!dragged && (usable(dragged.kind) || (dragged.kind === 'spit' && canSpit));
 
-  /** Impiattamento: a card dragged onto another place swaps with it. */
+  /** Plating: a card dragged onto another place swaps with it. */
   const arrangeDrag = useCardDrag<number>({
     resolve(x, y) {
       const el = document.elementFromPoint(x, y)?.closest<HTMLElement>('[data-arrange]');
@@ -715,14 +715,14 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
             {v.phase === 'pending' && v.pending && (
               <>
                 <span className="hb-chain">
-                  {v.pending.sputa.map((p, i) => (
+                  {v.pending.spit.map((p, i) => (
                     <span key={i} className="hb-spit" style={{ ['--seat' as string]: seatColor(p) }} title={who(p)}>
                       <Hand size={13} />
                     </span>
                   ))}
                 </span>
                 <span className="hb-window" aria-hidden>
-                  <span key={v.seq} style={{ animationDuration: `${v.timeLeft ?? HABANERO_SPUTA_MS}ms` }} />
+                  <span key={v.seq} style={{ animationDuration: `${v.timeLeft ?? HABANERO_SPIT_MS}ms` }} />
                 </span>
               </>
             )}
@@ -862,10 +862,10 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
                 className="btn primary"
                 disabled={isAimed(selCard.kind) && !targetsOf(selCard.kind).length}
                 onClick={() => {
-                  if (selCard.kind === 'fiamma' || selCard.kind === 'mano') {
+                  if (selCard.kind === 'flame' || selCard.kind === 'hand') {
                     aim(selCard, null);
                     setSelected(null);
-                  } else if (selCard.kind !== 'ruba') playSelected();
+                  } else if (selCard.kind !== 'steal') playSelected();
                   else if (targets.length === 1) playSelected(targets[0]);
                   else {
                     // Whom to rob is picked above the hand, with the other buttons.
@@ -880,17 +880,17 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
             {playing && isAimed(selCard.kind) && !targetsOf(selCard.kind).length && (
               <span className="hint">{t`Nessun avversario ha carte da rubare`}</span>
             )}
-            {selCard.kind === 'sputa' && !canSputa && !discarding && (
+            {selCard.kind === 'spit' && !canSpit && !discarding && (
               <span className="hint">{t`Si gioca quando un avversario gioca una carta, anche fuori dal tuo turno`}</span>
             )}
-            {selCard.kind === 'latte' && !discarding && (
+            {selCard.kind === 'milk' && !discarding && (
               <span className="hint">{t`Si usa da sola se peschi un Habanero`}</span>
             )}
           </div>
         </Window>
       )}
 
-      {picking && pickCard && (pickCard.kind === 'fiamma' || pickCard.kind === 'mano') && (
+      {picking && pickCard && (pickCard.kind === 'flame' || pickCard.kind === 'hand') && (
         <HabaneroPick
           key={pickCard.id}
           kind={pickCard.kind}
@@ -916,11 +916,11 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
         <div className={`hb-bar ${flamed ? 'three' : ''}`}>
           {canPass ? (
             <>
-              {v.hand.some((c) => c.kind === 'sputa') && (
+              {v.hand.some((c) => c.kind === 'spit') && (
                 <Button
-                  disabled={!canSputa}
-                  className="btn hb-sputa"
-                  onClick={() => onMove({ type: 'sputa', card: v.hand.find((c) => c.kind === 'sputa')!.id })}
+                  disabled={!canSpit}
+                  className="btn hb-spit"
+                  onClick={() => onMove({ type: 'spit', card: v.hand.find((c) => c.kind === 'spit')!.id })}
                 >
                   <Hand size={22} /> {t`Sputa!`}
                 </Button>
@@ -934,15 +934,15 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
               <Button className="btn primary" onClick={() => onMove({ type: 'take' })}>
                 {t`Pesca ${ph({ n: flameDraws })} carte`}
               </Button>
-              {v.hand.some((c) => c.kind === 'fiamma') && (
-                <Button className="btn" onClick={() => aim(v.hand.find((c) => c.kind === 'fiamma')!, null)}>
+              {v.hand.some((c) => c.kind === 'flame') && (
+                <Button className="btn" onClick={() => aim(v.hand.find((c) => c.kind === 'flame')!, null)}>
                   <Flame size={18} /> {t`Rilancia (+${ph({ n: HABANERO_FLAME_DRAWS })})`}
                 </Button>
               )}
-              {v.hand.some((c) => c.kind === 'sputa') && (
+              {v.hand.some((c) => c.kind === 'spit') && (
                 <Button
-                  className="btn hb-sputa"
-                  onClick={() => onMove({ type: 'sputa', card: v.hand.find((c) => c.kind === 'sputa')!.id })}
+                  className="btn hb-spit"
+                  onClick={() => onMove({ type: 'spit', card: v.hand.find((c) => c.kind === 'spit')!.id })}
                 >
                   <Hand size={22} /> {t`Sputa!`}
                 </Button>
@@ -984,14 +984,14 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
                 key={c.id}
                 data-card={c.id}
                 onPointerDown={(e) => handDrag.start(e, c.id)}
-                className={`hb-slot ${handDrag.drag?.id === c.id ? 'dragging' : ''} ${selected === c.id ? 'picked' : ''} ${usable(c.kind) ? 'playable' : ''} ${canSputa && c.kind === 'sputa' ? 'playable' : ''}`}
+                className={`hb-slot ${handDrag.drag?.id === c.id ? 'dragging' : ''} ${selected === c.id ? 'picked' : ''} ${usable(c.kind) ? 'playable' : ''} ${canSpit && c.kind === 'spit' ? 'playable' : ''}`}
                 onClick={() => {
                   if (handDrag.justDragged()) return;
                   setRobbing(null);
-                  // When it can answer, a tap on a Sputa plays it, like the Sputa button.
-                  if (c.kind === 'sputa' && canSputa && !discarding) {
+                  // When it can answer, a tap on a Spit plays it, like the Spit button.
+                  if (c.kind === 'spit' && canSpit && !discarding) {
                     setSelected(null);
-                    onMove({ type: 'sputa', card: c.id });
+                    onMove({ type: 'spit', card: c.id });
                     return;
                   }
                   setSelected(selected === c.id ? null : c.id);

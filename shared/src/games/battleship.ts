@@ -420,7 +420,7 @@ export function battleshipView(s: BattleshipState, viewer: PlayerId | null, now 
 
 /* Computer: counts in how many ways the ships still afloat can lie over each cell and fires at the likeliest. */
 
-export type BattleshipLevel = 'facile' | 'media' | 'difficile';
+export type BattleshipLevel = 'easy' | 'medium' | 'hard';
 
 const neighbours = (cell: number) => {
   const n = BATTLESHIP_SIZE;
@@ -435,15 +435,15 @@ const neighbours = (cell: number) => {
 };
 
 /**
- * Next shot of the computer on the `target` sea (as it sees it). "facile"
- * fires at random, finishing a hit ship only now and then; "media" finishes
- * the ships it hits and otherwise fires at random on a checkerboard; "difficile"
+ * Next shot of the computer on the `target` sea (as it sees it). "easy"
+ * fires at random, finishing a hit ship only now and then; "medium" finishes
+ * the ships it hits and otherwise fires at random on a checkerboard; "hard"
  * always fires where a ship is most likely.
  */
 export function battleshipCpuShot(
   target: BattleshipSea,
   land: boolean[],
-  level: BattleshipLevel = 'media',
+  level: BattleshipLevel = 'medium',
   random = Math.random,
 ): number {
   const n = BATTLESHIP_SIZE;
@@ -454,7 +454,7 @@ export function battleshipCpuShot(
   // Hits on ships not sunk yet.
   const open = [...fired].filter(([c, hit]) => hit && !sunkCells.has(c)).map(([c]) => c);
 
-  if (level === 'facile' && (!open.length || random() < 0.5)) return any(free);
+  if (level === 'easy' && (!open.length || random() < 0.5)) return any(free);
 
   // Sizes still afloat: from the view, or from the fleet minus the ships sunk.
   const sizes =
@@ -478,7 +478,7 @@ export function battleshipCpuShot(
       }
     }
   }
-  if (!open.length && level === 'media') {
+  if (!open.length && level === 'medium') {
     const checker = free.filter((c) => (Math.floor(c / n) + (c % n)) % 2 === 0 && weight.has(c));
     return any(checker.length ? checker : free);
   }

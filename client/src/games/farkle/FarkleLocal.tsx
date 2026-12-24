@@ -28,15 +28,15 @@ import { Button } from '../../components/ui/Button';
 import './farkle.css';
 
 const LEVEL_NAMES: Record<FarkleLevel, MessageDescriptor> = {
-  facile: msg`Facile`,
-  media: msg`Media`,
-  difficile: msg`Difficile`,
+  easy: msg`Facile`,
+  medium: msg`Media`,
+  hard: msg`Difficile`,
 };
 
 export function FarkleLocal({ mode }: { mode: LocalMode }) {
   const vsCpu = mode === 'cpu';
   const [options, setOptions] = useSaved<GameOptions>('options', () => defaultOptions(FARKLE_OPTIONS));
-  const [level, setLevel] = useSaved<FarkleLevel>('level', 'media');
+  const [level, setLevel] = useSaved<FarkleLevel>('level', 'medium');
   const [players, setPlayers] = useSaved<2 | 3 | 4>('players', 2);
   // In a marathon: two players and standard rules, straight to the game.
   const marathon = useMarathon();
@@ -120,7 +120,7 @@ function FarkleGame({ ids, vsCpu, level, options, onChange }: GameProps) {
     setState(next);
     const r = farkle.result(next);
     if (r) {
-      const keys = r.winners.length ? r.winners : ['pari'];
+      const keys = r.winners.length ? r.winners : ['draw'];
       setScore((s) => ({ ...s, ...Object.fromEntries(keys.map((k) => [k, (s[k] ?? 0) + 1])) }));
     }
   }

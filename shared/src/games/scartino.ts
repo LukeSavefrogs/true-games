@@ -12,7 +12,7 @@ export const SCARTINO_COLORS = 4;
 export const SCARTINO_HAND = 7;
 export const SCARTINO_PENALTY = 2;
 
-export type ScartinoAction = 'salta' | 'inverti' | 'pesca2' | 'cambia' | 'cambia4';
+export type ScartinoAction = 'skip' | 'reverse' | 'draw2' | 'wild' | 'wild4';
 /** Number from 0 to 9 or action. */
 export type ScartinoFace = number | ScartinoAction;
 
@@ -136,7 +136,7 @@ export type ScartinoMove =
   | { type: 'catch'; target: number };
 
 export const isWild = (c: ScartinoCard) => c.color === null;
-const isDrawCard = (c: ScartinoCard) => c.face === 'pesca2' || c.face === 'cambia4';
+const isDrawCard = (c: ScartinoCard) => c.face === 'draw2' || c.face === 'wild4';
 const sameCard = (a: ScartinoCard, b: ScartinoCard) => a.color === b.color && a.face === b.face;
 
 /** 108-card deck: per color one 0, two of each number and action; 4+4 Cambia colore. */
@@ -145,9 +145,9 @@ export function scartinoDeck(): ScartinoCard[] {
   for (let color = 0; color < SCARTINO_COLORS; color++) {
     cards.push({ color, face: 0 });
     for (let n = 1; n <= 9; n++) cards.push({ color, face: n }, { color, face: n });
-    for (const a of ['salta', 'inverti', 'pesca2'] as const) cards.push({ color, face: a }, { color, face: a });
+    for (const a of ['skip', 'reverse', 'draw2'] as const) cards.push({ color, face: a }, { color, face: a });
   }
-  for (let i = 0; i < 4; i++) cards.push({ color: null, face: 'cambia' }, { color: null, face: 'cambia4' });
+  for (let i = 0; i < 4; i++) cards.push({ color: null, face: 'wild' }, { color: null, face: 'wild4' });
   return cards.map((c, id) => ({ id, ...c }));
 }
 
@@ -233,18 +233,18 @@ function discard(
   const n = s.players.length;
   let next = step(s, me);
   switch (card.face) {
-    case 'inverti':
+    case 'reverse':
       s.direction = s.direction === 1 ? -1 : 1;
       // With two, Inverti lets whoever discarded it play again.
       next = n === 2 ? me : step(s, me);
       break;
-    case 'salta':
+    case 'skip':
       event.victim = next;
       next = step(s, me, 2);
       break;
-    case 'pesca2':
-    case 'cambia4': {
-      const amount = card.face === 'pesca2' ? 2 : 4;
+    case 'draw2':
+    case 'wild4': {
+      const amount = card.face === 'draw2' ? 2 : 4;
       // With stacking the next player can respond: they draw only if they don't.
       if (s.rules.stacking) {
         s.pending += amount;
@@ -552,8 +552,8 @@ export function scartinoCpuMove(v: ScartinoView, forget = 0.15): ScartinoMove {
   const lastSpecial = !v.rules.specialFinish && v.hand.length === 2;
   const score = (c: ScartinoCard) => {
     if (lastSpecial && typeof c.face !== 'number') return 100;
-    if (c.face === 'cambia4') return threat || v.pending > 0 ? 50 : -20;
-    if (c.face === 'cambia') return -10;
+    if (c.face === 'wild4') return threat || v.pending > 0 ? 50 : -20;
+    if (c.face === 'wild') return -10;
     if (typeof c.face === 'number') return c.face + (c.color === v.color ? 2 : 0);
     // Actions: more useful when the next player is about to go out.
     return (threat ? 30 : 8) + (isDrawCard(c) ? 2 : 0);

@@ -654,13 +654,13 @@ export function kabooView(s: KabooState, viewer: PlayerId | null, now = Date.now
 /** Average value of a card: what the CPU expects from one it doesn't know. */
 export const KABOO_AVERAGE = kabooDeck().reduce((sum, c) => sum + kabooValue(c), 0) / KABOO_DECK_SIZE;
 
-export type KabooLevel = 'facile' | 'medio' | 'difficile';
+export type KabooLevel = 'easy' | 'medium' | 'hard';
 
 /** How well the CPU remembers what it has seen, and when it calls Kaboo. */
 const LEVELS: Record<KabooLevel, { memory: number; call: number; margin: number }> = {
-  facile: { memory: 0.6, call: 7, margin: 0 },
-  medio: { memory: 0.85, call: 5, margin: 1 },
-  difficile: { memory: 1, call: 4, margin: 2 },
+  easy: { memory: 0.6, call: 7, margin: 0 },
+  medium: { memory: 0.85, call: 5, margin: 1 },
+  hard: { memory: 1, call: 4, margin: 2 },
 };
 
 interface Guess {
@@ -689,7 +689,7 @@ export function kabooCpuLook(s: KabooState, player: PlayerId): KabooMove | null 
 }
 
 /** Quick discard of the CPU, if it remembers a card like the one on top. */
-export function kabooCpuSnap(s: KabooState, player: PlayerId, level: KabooLevel = 'medio'): KabooMove | null {
+export function kabooCpuSnap(s: KabooState, player: PlayerId, level: KabooLevel = 'medium'): KabooMove | null {
   const me = s.players.indexOf(player);
   const t = top(s);
   if (s.phase !== 'play' || !s.snapOpen || !t || me < 0 || s.caller === me) return null;
@@ -701,7 +701,7 @@ export function kabooCpuSnap(s: KabooState, player: PlayerId, level: KabooLevel 
  * Move of the CPU whose turn it is. It plays from its own knowledge
  * (`known`), never looking at cards it hasn't seen.
  */
-export function kabooCpuMove(s: KabooState, player: PlayerId, level: KabooLevel = 'medio'): KabooMove {
+export function kabooCpuMove(s: KabooState, player: PlayerId, level: KabooLevel = 'medium'): KabooMove {
   const me = s.players.indexOf(player);
   const { call, margin } = LEVELS[level];
   const own = recall(s, me, me, level);

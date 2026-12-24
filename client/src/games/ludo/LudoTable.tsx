@@ -34,7 +34,7 @@ export function LudoTable({ state, name, controls, you, onMove }: Props) {
     const p = { name: name(state.players[last.player]), value: last.value };
     const you2 = isYou(last.player);
     switch (last.event) {
-      case 'nessuna-mossa':
+      case 'no-move':
         if (last.value === 6) {
           note = you2
             ? t`Hai fatto ${ph({ value: p.value })}: nessuna mossa possibile, ritira!`
@@ -45,10 +45,10 @@ export function LudoTable({ state, name, controls, you, onMove }: Props) {
             : t`${ph({ name: p.name })} ha fatto ${ph({ value: p.value })}: nessuna mossa possibile`;
         }
         break;
-      case 'tre-sei':
+      case 'three-sixes':
         note = you2 ? t`Tre 6 di fila: perdi il turno` : t`Tre 6 di fila: ${ph({ name: p.name })} perde il turno`;
         break;
-      case 'mangiata':
+      case 'capture':
         note = (
           <>
             {you2 ? t`Hai mangiato una pedina!` : t`${ph({ name: p.name })} ha mangiato una pedina!`}{' '}
@@ -56,7 +56,7 @@ export function LudoTable({ state, name, controls, you, onMove }: Props) {
           </>
         );
         break;
-      case 'arrivata':
+      case 'home':
         note = (
           <>
             {you2 ? t`Una tua pedina è arrivata a casa` : t`Una pedina di ${ph({ name: p.name })} è arrivata a casa`}{' '}
@@ -64,7 +64,7 @@ export function LudoTable({ state, name, controls, you, onMove }: Props) {
           </>
         );
         break;
-      case 'uscita':
+      case 'exit':
         note = you2 ? t`Esci dalla base` : t`${ph({ name: p.name })} esce dalla base`;
         break;
       default:

@@ -29,15 +29,15 @@ import { SetupButton } from '../../marathon/SetupButton';
 import { Button } from '../../components/ui/Button';
 
 const LEVELS: Record<KabooLevel, MessageDescriptor> = {
-  facile: msg`Facile`,
-  medio: msg`Medio`,
-  difficile: msg`Difficile`,
+  easy: msg`Facile`,
+  medium: msg`Medio`,
+  hard: msg`Difficile`,
 };
 
 /** Training against 1–3 computer players: no points awarded. */
 export function KabooLocal(_: { mode: LocalMode }) {
   const [options, setOptions] = useSaved<GameOptions>('options', () => defaultOptions(KABOO_OPTIONS));
-  const [level, setLevel] = useSaved<KabooLevel>('level', 'medio');
+  const [level, setLevel] = useSaved<KabooLevel>('level', 'medium');
   const [count, setCount] = useSaved<number | null>('count', null);
 
   if (count === null) {

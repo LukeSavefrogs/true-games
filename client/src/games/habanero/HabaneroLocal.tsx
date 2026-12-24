@@ -5,7 +5,7 @@ import {
   habanero,
   habaneroCpuDiscard,
   habaneroCpuMove,
-  habaneroCpuSputa,
+  habaneroCpuSpit,
   habaneroWaitingFor,
   habaneroView,
   HABANERO_OPTIONS,
@@ -30,15 +30,15 @@ import { Button } from '../../components/ui/Button';
 import './habanero.css';
 
 const LEVELS: Record<HabaneroLevel, MessageDescriptor> = {
-  facile: msg`Facile`,
-  medio: msg`Medio`,
-  difficile: msg`Difficile`,
+  easy: msg`Facile`,
+  medium: msg`Medio`,
+  hard: msg`Difficile`,
 };
 
 /** Training against 1–5 computer players: no points awarded. */
 export function HabaneroLocal(_: { mode: LocalMode }) {
   const [options, setOptions] = useSaved<GameOptions>('options', () => defaultOptions(HABANERO_OPTIONS));
-  const [level, setLevel] = useSaved<HabaneroLevel>('level', 'medio');
+  const [level, setLevel] = useSaved<HabaneroLevel>('level', 'medium');
   const [count, setCount] = useSaved<number | null>('count', null);
 
   if (count === null) {
@@ -121,7 +121,7 @@ function HabaneroCpuGame({ ids, level, options }: GameProps) {
     return () => clearTimeout(timer);
   }, [!!result]);
 
-  // Time limits: the time to answer with a Sputa, and the move timer.
+  // Time limits: the time to answer with a Spit, and the move timer.
   useEffect(() => {
     const at = habanero.deadline!(state);
     if (at === null) return;
@@ -140,37 +140,37 @@ function HabaneroCpuGame({ ids, level, options }: GameProps) {
     return () => clearTimeout(timer);
   }, [state, current, level]);
 
-  // Everyone answers a card (or a Sputa): the CPUs with a Sputa or a pass,
-  // decided once per card or Sputa; you pass by yourself when you have no Sputa.
+  // Everyone answers a card (or a Spit): the CPUs with a Spit or a pass,
+  // decided once per card or Spit; you pass by yourself when you have no Spit.
   // Answer times are fixed once too, so another player's pass doesn't push them back.
-  const answers = useRef<{ key: string; sputa: PlayerId | null; at: Partial<Record<PlayerId, number>> }>({
+  const answers = useRef<{ key: string; spit: PlayerId | null; at: Partial<Record<PlayerId, number>> }>({
     key: '',
-    sputa: null,
+    spit: null,
     at: {},
   });
   useEffect(() => {
     const waiting = habaneroWaitingFor(state).map((i) => state.players[i]);
     if (!state.pending || !waiting.length) return;
-    const key = `${state.pending.card.id}-${state.pending.sputa.length}`;
+    const key = `${state.pending.card.id}-${state.pending.spit.length}`;
     if (answers.current.key !== key) {
-      const wanting = waiting.filter((id) => isCpu(id) && habaneroCpuSputa(state, id, level));
-      answers.current = { key, sputa: wanting.length ? randomItem(wanting) : null, at: {} };
+      const wanting = waiting.filter((id) => isCpu(id) && habaneroCpuSpit(state, id, level));
+      answers.current = { key, spit: wanting.length ? randomItem(wanting) : null, at: {} };
     }
     const { at } = answers.current;
     const timers = waiting.flatMap((id) => {
-      const hasSputa = state.hands[state.players.indexOf(id)].some((c) => c.kind === 'sputa');
-      if (!isCpu(id) && hasSputa) return [];
-      const sputa = id === answers.current.sputa ? habaneroCpuSputa(state, id, level, true) : null;
-      const range = sputa ? HABANERO.cpuSputaMs[level] : isCpu(id) ? HABANERO.cpuPassMs : null;
+      const hasSpit = state.hands[state.players.indexOf(id)].some((c) => c.kind === 'spit');
+      if (!isCpu(id) && hasSpit) return [];
+      const spit = id === answers.current.spit ? habaneroCpuSpit(state, id, level, true) : null;
+      const range = spit ? HABANERO.cpuSpitMs[level] : isCpu(id) ? HABANERO.cpuPassMs : null;
       at[id] ??= Date.now() + (range ? between(range) : HABANERO.autoPassMs);
-      // Just after a Sputa no answer is taken for a moment.
+      // Just after a Spit no answer is taken for a moment.
       const wait = Math.max(at[id], state.pending?.lockedUntil ?? 0) - Date.now();
-      return [setTimeout(() => play(sputa ?? { type: 'pass' }, id), Math.max(0, wait))];
+      return [setTimeout(() => play(spit ?? { type: 'pass' }, id), Math.max(0, wait))];
     });
     return () => timers.forEach(clearTimeout);
   }, [state.seq, level]);
 
-  // Spicchio d'Aglio: every CPU throws a card away, each at its own time
+  // Garlic Clove: every CPU throws a card away, each at its own time
   // (fixed once, so another player's discard doesn't push it back).
   const discards = useRef<Partial<Record<PlayerId, number>>>({});
   useEffect(() => {

@@ -17,7 +17,7 @@ export function MarathonPage() {
   useEffect(leaveIdleRoom, []);
 
   const create = (name: string) =>
-    // Games with words (e.g. L'Impiccato) are played in the host's language.
+    // Games with words (e.g. Hangman) are played in the host's language.
     request((s) => s.emitWithAck('room:create', { gameId: '', name, marathon: { length, lang: getLang() } }));
 
   return (

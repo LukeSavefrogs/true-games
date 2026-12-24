@@ -24,7 +24,7 @@ const MODES: Record<string, { label: MessageDescriptor; icon: LucideIcon }> = {
 async function createRoom(gameId: GameId, name: string) {
   const res = await request((s) => s.emitWithAck('room:create', { gameId, name }));
   if (res.ok && getGame(gameId).options?.some((o) => o.id === 'lang')) {
-    // Games with words (e.g. L'Impiccato) start in the host's language; it can be changed in the room.
+    // Games with words (e.g. Hangman) start in the host's language; it can be changed in the room.
     const options = { ...defaultOptions(getGame(gameId).options), lang: getLang() };
     await request((s) => s.emitWithAck('room:options', { options }));
   }
@@ -81,7 +81,7 @@ export function GamePage() {
             <h2>{game.solo ? t`Gioca da solo` : t`Gioca offline`}</h2>
             {game.localModes.map((m) => {
               const { label, icon: Icon } = MODES[m];
-              // An online game played alone (e.g. Solitario Sfida).
+              // An online game played alone (e.g. Solitaire).
               if (m === 'solo' && !game.solo) {
                 return (
                   <Link key={m} to={`/game/${game.id}/${m}`} className="btn">

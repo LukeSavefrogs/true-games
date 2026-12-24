@@ -248,14 +248,14 @@ describe('kaboo powers', () => {
       { type: 'discard' },
       'c',
     );
-    for (const level of ['facile', 'medio', 'difficile'] as const) {
+    for (const level of ['easy', 'medium', 'hard'] as const) {
       const move = kabooCpuMove(s, 'c', level);
       expect(move.type).toBe('peek');
       expect(kaboo.checkMove(s, move, 'c').ok).toBe(true);
     }
-    s = apply(s, kabooCpuMove(s, 'c', 'difficile'), 'c');
+    s = apply(s, kabooCpuMove(s, 'c', 'hard'), 'c');
     expect(s.power).toBe('swap');
-    expect(kaboo.checkMove(s, kabooCpuMove(s, 'c', 'difficile'), 'c').ok).toBe(true);
+    expect(kaboo.checkMove(s, kabooCpuMove(s, 'c', 'hard'), 'c').ok).toBe(true);
   });
 
   it('a CPU without cards skips the black King power', () => {
@@ -270,7 +270,7 @@ describe('kaboo powers', () => {
     );
     s.slots[2] = [null, null, null, null];
     s.slots[1] = [null, null, null, null];
-    expect(kabooCpuMove(s, 'c', 'difficile')).toEqual({ type: 'skip' });
+    expect(kabooCpuMove(s, 'c', 'hard')).toEqual({ type: 'skip' });
   });
 
   it('a power can be skipped, and a card taken from the discards has none', () => {
@@ -312,9 +312,9 @@ describe('kaboo quick discard', () => {
 
   it('the CPU snaps a card it remembers', () => {
     let s = apply(apply(playing({ deck: [c(5, 0)] }), { type: 'draw' }), { type: 'discard' });
-    expect(kabooCpuSnap(s, 'c', 'difficile')).toBeNull();
+    expect(kabooCpuSnap(s, 'c', 'hard')).toBeNull();
     s = { ...s, known: [[], [], [s.slots[2][3]!.id]] };
-    expect(kabooCpuSnap(s, 'c', 'difficile')).toEqual({ type: 'snap', slot: 3 });
+    expect(kabooCpuSnap(s, 'c', 'hard')).toEqual({ type: 'snap', slot: 3 });
   });
 });
 
@@ -413,19 +413,19 @@ describe('kaboo CPU', () => {
   it('swaps a remembered high card for a lower one', () => {
     let s = playing({ turn: 1, deck: [c(2)] });
     s = { ...s, known: [[], s.slots[1].map((x) => x!.id), []] };
-    s = apply(s, kabooCpuMove(s, 'b', 'difficile'), 'b');
+    s = apply(s, kabooCpuMove(s, 'b', 'hard'), 'b');
     expect(s.drawn?.rank).toBe(2);
-    const move = kabooCpuMove(s, 'b', 'difficile');
+    const move = kabooCpuMove(s, 'b', 'hard');
     expect(move.type).toBe('swap');
   });
 
   it('calls Kaboo with a low known total after the first round', () => {
     const s = playing({ turns: 3 });
     const known = { ...s, known: [s.slots[0].map((x) => x!.id), [], []] };
-    expect(kabooCpuMove(known, 'a', 'difficile')).toEqual({ type: 'draw' });
+    expect(kabooCpuMove(known, 'a', 'hard')).toEqual({ type: 'draw' });
     const low = { ...known, slots: [[c(1), c(0), c(13, 0), c(2)], ...s.slots.slice(1)] };
     low.known = [low.slots[0].map((x) => x!.id), [], []];
-    expect(kabooCpuMove(low, 'a', 'difficile')).toEqual({ type: 'kaboo' });
-    expect(kabooCpuMove({ ...low, turns: 0 }, 'a', 'difficile')).not.toEqual({ type: 'kaboo' });
+    expect(kabooCpuMove(low, 'a', 'hard')).toEqual({ type: 'kaboo' });
+    expect(kabooCpuMove({ ...low, turns: 0 }, 'a', 'hard')).not.toEqual({ type: 'kaboo' });
   });
 });

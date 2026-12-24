@@ -6,7 +6,7 @@ import type { GameId, SoloGameId } from './registry';
  * client's catalogs translate them (checked by a client test).
  */
 export const GAME_NAMES: Record<GameId | SoloGameId, string> = {
-  tris: 'Tris',
+  tictactoe: 'Tris',
   ludo: 'Ludo',
   rubamazzo: 'Rubamazzo',
   scopa: 'Scopa',
@@ -15,16 +15,16 @@ export const GAME_NAMES: Record<GameId | SoloGameId, string> = {
   hangman: "L'Impiccato",
   kaboo: 'Change!',
   rps: 'Sasso, Carta, Forbice',
-  forza4: 'Linea 4',
+  line4: 'Linea 4',
   battleship: 'Battaglia Navale',
   memory: "Colpo d'occhio",
   airhockey: 'Air Hockey',
   farkle: 'Farkle',
   solitaire: 'Solitario Sfida',
-  dama: 'Dama Italiana',
+  checkers: 'Dama Italiana',
   burraco: 'Burraco',
   chess: 'Scacchi',
-  oca: "Gioco dell'Oca",
+  goose: "Gioco dell'Oca",
   sudoku: 'Sudoku',
   domino: 'Domino',
   fivedice: '5 Dice',
@@ -36,6 +36,6 @@ export const GAME_NAMES: Record<GameId | SoloGameId, string> = {
   blockpuzzle: 'Puzzle di blocchi',
   habanero: 'Habanero',
   drawpass: 'DrawPass',
-  segreti: 'Segreti di carta',
+  papersecrets: 'Segreti di carta',
   boardrent: 'Board Rent',
 };

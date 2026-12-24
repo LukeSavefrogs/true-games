@@ -98,7 +98,7 @@ function RubamazzoLocalGame({ ids, rules, vsCpu, onChange }: GameProps) {
     if (winners) {
       setScore((sc) => {
         const out = { ...sc };
-        for (const w of winners.length ? winners : ['pari']) out[w] = (out[w] ?? 0) + 1;
+        for (const w of winners.length ? winners : ['draw']) out[w] = (out[w] ?? 0) + 1;
         return out;
       });
     }
@@ -139,9 +139,9 @@ function RubamazzoLocalGame({ ids, rules, vsCpu, onChange }: GameProps) {
             {name(id)}: <b>{score[id] ?? 0}</b>
           </span>
         ))}
-        {(score.pari ?? 0) > 0 && (
+        {(score.draw ?? 0) > 0 && (
           <span>
-            {t`Pari`}: <b>{score.pari}</b>
+            {t`Pari`}: <b>{score.draw}</b>
           </span>
         )}
       </div>

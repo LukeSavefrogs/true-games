@@ -18,7 +18,7 @@ export const MARATHON_PLAYERS = 2;
 
 /**
  * The bonus needs this much active play per game played, on average: a
- * marathon of lightning games (e.g. Tris won in seconds) doesn't earn it.
+ * marathon of lightning games (e.g. Tic-tac-toe won in seconds) doesn't earn it.
  */
 export const MARATHON_BONUS_MIN_SECONDS = 60;
 

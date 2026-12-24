@@ -23,14 +23,14 @@ import { Button } from '../../components/ui/Button';
 import './fivedice.css';
 
 const LEVEL_NAMES: Record<FiveDiceLevel, MessageDescriptor> = {
-  facile: msg`Facile`,
-  media: msg`Media`,
-  difficile: msg`Difficile`,
+  easy: msg`Facile`,
+  medium: msg`Media`,
+  hard: msg`Difficile`,
 };
 
 /** Against the computer only: 5 Dice has no game for several people on one device. */
 export function FiveDiceLocal(_: { mode: LocalMode }) {
-  const [level, setLevel] = useSaved<FiveDiceLevel>('level', 'media');
+  const [level, setLevel] = useSaved<FiveDiceLevel>('level', 'medium');
   const [players, setPlayers] = useSaved<2 | 3 | 4>('players', 2);
   const [playing, setPlaying] = useSaved('playing', false);
 
@@ -87,7 +87,7 @@ function FiveDiceGame({ ids, level, onChange }: { ids: PlayerId[]; level: FiveDi
     setState(next);
     const r = fivedice.result(next);
     if (r) {
-      const keys = r.winners.length ? r.winners : ['pari'];
+      const keys = r.winners.length ? r.winners : ['draw'];
       setScore((s) => ({ ...s, ...Object.fromEntries(keys.map((k) => [k, (s[k] ?? 0) + 1])) }));
     }
   }

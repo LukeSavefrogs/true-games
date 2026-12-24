@@ -20,29 +20,29 @@ export interface RewardDef<Id extends string = string> {
 const def = <const Id extends string>(id: Id, name: string, level: number): RewardDef<Id> => ({ id, name, level });
 
 export const TITLES = [
-  def('apprendista', msg('Apprendista'), 5),
-  def('sfidante', msg('Sfidante'), 10),
-  def('veterano', msg('Veterano'), 25),
-  def('stratega', msg('Stratega'), 50),
-  def('campione', msg('Campione'), 100),
-  def('maestro', msg('Maestro'), 250),
-  def('gran-maestro', msg('Gran Maestro'), 500),
-  def('leggenda', msg('Leggenda'), 1000),
-  def('mito', msg('Mito'), 2500),
-  def('immortale', msg('Immortale'), 5000),
+  def('apprentice', msg('Apprendista'), 5),
+  def('challenger', msg('Sfidante'), 10),
+  def('veteran', msg('Veterano'), 25),
+  def('strategist', msg('Stratega'), 50),
+  def('champion', msg('Campione'), 100),
+  def('master', msg('Maestro'), 250),
+  def('grandmaster', msg('Gran Maestro'), 500),
+  def('legend', msg('Leggenda'), 1000),
+  def('myth', msg('Mito'), 2500),
+  def('immortal', msg('Immortale'), 5000),
 ] as const;
 
 export const FRAMES = [
-  def('legno', msg('Legno'), 5),
-  def('bronzo', msg('Bronzo'), 10),
-  def('argento', msg('Argento'), 25),
-  def('oro', msg('Oro'), 50),
-  def('smeraldo', msg('Smeraldo'), 100),
-  def('zaffiro', msg('Zaffiro'), 250),
-  def('rubino', msg('Rubino'), 500),
-  def('ametista', msg('Ametista'), 1000),
-  def('diamante', msg('Diamante'), 2500),
-  def('cosmo', msg('Cosmo'), 5000),
+  def('wood', msg('Legno'), 5),
+  def('bronze', msg('Bronzo'), 10),
+  def('silver', msg('Argento'), 25),
+  def('gold', msg('Oro'), 50),
+  def('emerald', msg('Smeraldo'), 100),
+  def('sapphire', msg('Zaffiro'), 250),
+  def('ruby', msg('Rubino'), 500),
+  def('amethyst', msg('Ametista'), 1000),
+  def('diamond', msg('Diamante'), 2500),
+  def('cosmos', msg('Cosmo'), 5000),
 ] as const;
 
 export type TitleId = (typeof TITLES)[number]['id'];

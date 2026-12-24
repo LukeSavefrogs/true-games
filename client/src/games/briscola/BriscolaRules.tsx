@@ -21,7 +21,7 @@ export function BriscolaRules() {
             caption={t`La carta scoperta sotto il mazzo indica la briscola: qui Spade.`}
           >
             <CardBack />
-            <PlayingCard card={{ suit: 'spade', rank: 4 }} />
+            <PlayingCard card={{ suit: 'swords', rank: 4 }} />
           </RulesExample>
           <p>
             <Trans>
@@ -32,9 +32,9 @@ export function BriscolaRules() {
             </Trans>
           </p>
           <RulesExample className="bc-area" caption={t`Con briscola Spade, il 2 di spade batte l'asso di coppe.`}>
-            <PlayingCard card={{ suit: 'coppe', rank: 1 }} />
+            <PlayingCard card={{ suit: 'cups', rank: 1 }} />
             <RulesArrow />
-            <PlayingCard card={{ suit: 'spade', rank: 2 }} highlight />
+            <PlayingCard card={{ suit: 'swords', rank: 2 }} highlight />
           </RulesExample>
           <p>{t`Dalla più forte: Asso, 3, Re, Cavallo, Fante, poi 7, 6, 5, 4 e 2.`}</p>
         </>
@@ -44,7 +44,7 @@ export function BriscolaRules() {
           <p>{t`Finite le carte si contano i punti presi:`}</p>
           <RulesExample className="bc-area" caption={t`Le altre carte valgono 0.`}>
             {SCORING.map((rank) => {
-              const c: BriscolaCard = { suit: 'denari', rank };
+              const c: BriscolaCard = { suit: 'coins', rank };
               const points = BRISCOLA_VALUES[rank];
               return (
                 <span key={rank} className="rules-points">

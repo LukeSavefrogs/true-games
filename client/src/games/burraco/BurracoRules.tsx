@@ -40,9 +40,9 @@ const SOILED = [card(10, 0), card(11, 0), card(2, 2), card(13, 0), card(1, 0)];
 
 export function BurracoRules() {
   const hand = BURRACO_HAND;
-  const rapida = BURRACO_TARGETS.rapida;
-  const classica = BURRACO_TARGETS.classica;
-  const lunga = BURRACO_TARGETS.lunga;
+  const quick = BURRACO_TARGETS.quick;
+  const classic = BURRACO_TARGETS.classic;
+  const long = BURRACO_TARGETS.long;
   const big = BURRACO_POZZETTO_ALONE;
   const allAlone = BURRACO_ALL_ALONE;
   const clean = BURRACO_CLEAN;
@@ -55,8 +55,8 @@ export function BurracoRules() {
         <p>
           <Trans>
             Calare le carte in <b>scale</b> e <b>tris</b>, fare <b>burraco</b> (combinazioni di almeno 7 carte) e
-            arrivare per primi al traguardo: {classica} punti nella partita Classica, {rapida} nella Rapida e {lunga}{' '}
-            nella Lunga.
+            arrivare per primi al traguardo: {classic} punti nella partita Classica, {quick} nella Rapida e {long} nella
+            Lunga.
           </Trans>
         </p>
       }
@@ -154,7 +154,7 @@ export function BurracoRules() {
           </ul>
           <p>
             <Trans>
-              Vince chi arriva per primo al traguardo ({rapida}, {classica} o {lunga} punti); se più squadre lo superano
+              Vince chi arriva per primo al traguardo ({quick}, {classic} o {long} punti); se più squadre lo superano
               nella stessa smazzata vince chi ha più punti. Le partite con il computer non assegnano punti in
               classifica.
             </Trans>

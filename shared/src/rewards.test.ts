@@ -22,10 +22,10 @@ describe('level rewards', () => {
   });
 
   it('unlocks a reward from its level on', () => {
-    const veteran = getTitle('veterano')!;
+    const veteran = getTitle('veteran')!;
     expect(isRewardUnlocked(veteran, 24)).toBe(false);
     expect(isRewardUnlocked(veteran, 25)).toBe(true);
-    expect(getFrame('oro')?.level).toBe(50);
+    expect(getFrame('gold')?.level).toBe(50);
     expect(getFrame('chess')).toBeUndefined();
   });
 

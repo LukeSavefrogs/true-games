@@ -6,18 +6,9 @@ import { tr } from '../../i18n';
 import { CardBack, CardFace, CARDS } from './HabaneroCard';
 import './habanero.css';
 
-const ACTIONS: HabaneroKind[] = [
-  'digiuno',
-  'assaggia',
-  'sbirciata',
-  'impiattamento',
-  'raschia',
-  'rimescola',
-  'ruba',
-  'sputa',
-];
+const ACTIONS: HabaneroKind[] = ['fasting', 'taste', 'peek', 'plating', 'scrape', 'stir', 'steal', 'spit'];
 /** Only in the deck with many players. */
-const BIG_TABLE_ACTIONS: HabaneroKind[] = ['fiamma', 'mano', 'spicchio'];
+const BIG_TABLE_ACTIONS: HabaneroKind[] = ['flame', 'hand', 'garlic'];
 
 export function HabaneroRules() {
   const hand = HABANERO_HAND;
@@ -50,7 +41,7 @@ export function HabaneroRules() {
             <RulesArrow />
             <CardFace kind="habanero" compact />
             <RulesArrow />
-            <CardFace kind="latte" compact />
+            <CardFace kind="milk" compact />
           </RulesExample>
           <p>
             <Trans>
@@ -66,9 +57,9 @@ export function HabaneroRules() {
                 </span>
                 <span>
                   <b>{tr(CARDS[kind].name)}</b>: {tr(CARDS[kind].text)}
-                  {kind === 'sbirciata' && ` ${t`Le vedi solo tu, nello stesso ordine (${peek} carte).`}`}
-                  {kind === 'assaggia' && ` ${t`Se l’avevi subito, i turni si sommano: chi segue ne gioca 2 in più.`}`}
-                  {kind === 'sputa' &&
+                  {kind === 'peek' && ` ${t`Le vedi solo tu, nello stesso ordine (${peek} carte).`}`}
+                  {kind === 'taste' && ` ${t`Se l’avevi subito, i turni si sommano: chi segue ne gioca 2 in più.`}`}
+                  {kind === 'spit' &&
                     ` ${t`Si gioca anche fuori dal tuo turno, nei 3 secondi dopo la carta: se tutti gli altri la lasciano passare, fa effetto subito. Uno Sputa annulla anche un altro Sputa e fa ripartire i 3 secondi. Non ferma Habanero e Latte.`}`}
                 </span>
               </li>
@@ -87,10 +78,10 @@ export function HabaneroRules() {
                 </span>
                 <span>
                   <b>{tr(CARDS[kind].name)}</b>: {tr(CARDS[kind].text)}
-                  {kind === 'fiamma' &&
+                  {kind === 'flame' &&
                     ` ${t`Chi la riceve può pescare, annullarla con uno Sputa o rilanciare con un’altra Fiamma Alta: sceglie un altro giocatore, che deve pescare 2 carte in più. Se il rilancio viene annullato, la fiamma torna a chi ha rilanciato.`}`}
-                  {kind === 'mano' && ` ${t`Se non ce l’ha, non succede nulla.`}`}
-                  {kind === 'spicchio' && ` ${t`Le carte scartate non hanno effetto.`}`}
+                  {kind === 'hand' && ` ${t`Se non ce l’ha, non succede nulla.`}`}
+                  {kind === 'garlic' && ` ${t`Le carte scartate non hanno effetto.`}`}
                 </span>
               </li>
             ))}

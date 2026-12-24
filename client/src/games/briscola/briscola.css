@@ -1,9 +1,9 @@
 .bc-area {
   /* Card faces stay light even in dark theme: suits are always dark. */
-  --s-coppe: #c62f2f;
-  --s-denari: #b87800;
-  --s-spade: #2459c8;
-  --s-bastoni: #2f7a22;
+  --s-cups: #c62f2f;
+  --s-coins: #b87800;
+  --s-swords: #2459c8;
+  --s-clubs: #2f7a22;
   --card-w: 68px;
   --card-face: light-dark(#fffdf6, #f4f0e2);
   width: 100%;
@@ -46,17 +46,17 @@
 .bc-suit .bc-detail-fill {
   fill: var(--card-face);
 }
-.s-coppe.bc-suit {
-  color: var(--s-coppe);
+.s-cups.bc-suit {
+  color: var(--s-cups);
 }
-.s-denari.bc-suit {
-  color: var(--s-denari);
+.s-coins.bc-suit {
+  color: var(--s-coins);
 }
-.s-spade.bc-suit {
-  color: var(--s-spade);
+.s-swords.bc-suit {
+  color: var(--s-swords);
 }
-.s-bastoni.bc-suit {
-  color: var(--s-bastoni);
+.s-clubs.bc-suit {
+  color: var(--s-clubs);
 }
 
 .bc-card.highlight {

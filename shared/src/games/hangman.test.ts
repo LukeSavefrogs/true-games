@@ -67,7 +67,7 @@ describe('words', () => {
 
   it('picks from the chosen language', () => {
     for (let i = 0; i < 20; i++) {
-      expect(HANGMAN_WORDS.es.cibi).toContain(hangmanPickWord('cibi', false, 'es').word);
+      expect(HANGMAN_WORDS.es.food).toContain(hangmanPickWord('food', false, 'es').word);
     }
     const s = hangman.setup(['a', 'b'], { mode: 'system', category: 'film', lang: 'en' });
     expect(s.lang).toBe('en');
@@ -138,11 +138,11 @@ describe('custom word', () => {
 });
 
 describe('simultaneous challenge', () => {
-  const start = () => hangman.setup(['a', 'b'], { mode: 'system', category: 'animali' });
+  const start = () => hangman.setup(['a', 'b'], { mode: 'system', category: 'animals' });
 
   it('gives both players the same system word', () => {
     const s = start();
-    expect(HANGMAN_WORDS.it.animali).toContain(s.word);
+    expect(HANGMAN_WORDS.it.animals).toContain(s.word);
     expect(s.boards.map((b) => b.player)).toEqual([0, 1]);
     expect(hangman.currentPlayer(s)).toBeNull();
   });
@@ -181,7 +181,7 @@ describe('simultaneous challenge', () => {
   });
 
   it('hides the category picked from "Tutte" until the end: it would narrow the search', () => {
-    const s = hangman.setup(['a', 'b'], { mode: 'system', category: 'tutte' });
+    const s = hangman.setup(['a', 'b'], { mode: 'system', category: 'all' });
     expect(hangmanView(s, 'b').category).toBeNull();
     const over = hangmanView({ ...s, winners: [] }, 'b');
     expect(over.category).not.toBeNull();

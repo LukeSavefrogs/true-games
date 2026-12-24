@@ -24,7 +24,7 @@ import { Button } from '../../components/ui/Button';
 const SEAT_COLORS = ['var(--x)', 'var(--o)', 'var(--ok)', 'var(--gold)', 'var(--accent-2)', 'var(--accent)'];
 export const seatColor = (i: number) => SEAT_COLORS[i % SEAT_COLORS.length];
 
-const ORDER: Record<string, number> = { salta: 10, inverti: 11, pesca2: 12, cambia: 13, cambia4: 14 };
+const ORDER: Record<string, number> = { skip: 10, reverse: 11, draw2: 12, wild: 13, wild4: 14 };
 const sortKey = (c: ScartinoCard) => (c.color ?? 4) * 100 + (typeof c.face === 'number' ? c.face : ORDER[c.face]);
 
 interface Props {
@@ -110,7 +110,7 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
               : say(l.victim, msg`Tu salti il turno`, msg({ message: '{name} salta il turno' }));
           text = `${text}. ${skip}`;
         }
-        if (v.pending > 0 && (l.card.face === 'pesca2' || l.card.face === 'cambia4')) {
+        if (v.pending > 0 && (l.card.face === 'draw2' || l.card.face === 'wild4')) {
           text = `${text}. ${t`Accumulo: +${ph({ n: v.pending })}`}`;
         }
         note = text;
@@ -168,7 +168,7 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
     );
   } else if (myTurn) {
     const lead = isYou(me) ? t`Tocca a te` : name(v.players[me]);
-    const card = v.top.face === 'pesca2' ? t`un Pesca 2` : t`un +4`;
+    const card = v.top.face === 'draw2' ? t`un Pesca 2` : t`un +4`;
     status =
       v.pending > 0
         ? t`${lead}: rispondi con ${card} o pesca ${ph({ n: v.pending })}`

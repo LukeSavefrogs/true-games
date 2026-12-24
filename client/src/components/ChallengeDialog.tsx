@@ -20,7 +20,7 @@ export const hasTeams = (gameId: GameId, options?: GameOptions) => {
   return !!game.teams?.(game.maxPlayers, options);
 };
 
-/** Starting values of a game's variants: words in your language (L'Impiccato). */
+/** Starting values of a game's variants: words in your language (Hangman). */
 function startOptions(gameId: GameId): GameOptions {
   const game = getGame(gameId);
   const options = defaultOptions(game.options);

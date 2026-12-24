@@ -30,11 +30,11 @@ export function ScopaRules() {
             <li>{t`se non puoi prendere, la carta resta in tavola.`}</li>
           </ul>
           <RulesExample className="scopa" caption={t`Il 7 prende il 3 e il 4 insieme (3 + 4 = 7).`}>
-            <ScopaCardView card={card(7, 'bastoni')} />
+            <ScopaCardView card={card(7, 'clubs')} />
             <RulesArrow />
-            <ScopaCardView card={card(3, 'coppe')} />
+            <ScopaCardView card={card(3, 'cups')} />
             <span className="rules-plus">+</span>
-            <ScopaCardView card={card(4, 'spade')} />
+            <ScopaCardView card={card(4, 'swords')} />
           </RulesExample>
           <p>
             <Trans>
@@ -56,7 +56,7 @@ export function ScopaRules() {
             <li>{t`1 punto per la primiera migliore: si somma la carta più alta di ogni seme (prima il 7, poi 6, asso, 5…); serve almeno una carta per seme.`}</li>
           </ul>
           <RulesExample className="scopa" caption={t`Il settebello vale un punto da solo.`}>
-            <ScopaCardView card={card(7, 'denari')} />
+            <ScopaCardView card={card(7, 'coins')} />
           </RulesExample>
           <p>{t`Prima della partita scegli la durata:`}</p>
           <ul>

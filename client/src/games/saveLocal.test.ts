@@ -19,7 +19,7 @@ it('keeps after a reload only the saves of the game page shown', async () => {
   const storage = fakeStorage({
     'veroplay:play:test:farkle/cpu/game/state': '{}',
     'veroplay:play:test:farkle/cpu/playing': 'true',
-    'veroplay:play:test:tris/cpu/state': '{}',
+    'veroplay:play:test:tictactoe/cpu/state': '{}',
     'veroplay:play:test:tmp:1:game/state': '{}',
     'veroplay:play:0.0.1:farkle/cpu/playing': 'true',
     'veroplay:other': 'x',

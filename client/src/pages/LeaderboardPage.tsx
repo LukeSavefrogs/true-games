@@ -15,11 +15,11 @@ import { useAccount } from '../net/account';
 import { request } from '../net/socket';
 import { RecordsBoard } from './RecordsBoard';
 
-type Tab = 'globale' | 'amici' | 'personale' | 'record';
+type Tab = 'global' | 'friends' | 'personal' | 'record';
 
 export function LeaderboardPage() {
   const account = useAccount();
-  const [tab, setTab] = useState<Tab>('globale');
+  const [tab, setTab] = useState<Tab>('global');
   const [gameId, setGameId] = useState<string | null>(null);
   const [rows, setRows] = useState<LeaderboardRow[] | null>(null);
   // Your place when invisible: apart, as the others don't see you.
@@ -27,9 +27,9 @@ export function LeaderboardPage() {
   const [stats, setStats] = useState<PlayerStats | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
-  const friends = tab === 'amici';
+  const friends = tab === 'friends';
   const invisible = account?.visibility === 'invisible';
-  const place = invisible && (tab === 'globale' || friends) ? mine : null;
+  const place = invisible && (tab === 'global' || friends) ? mine : null;
 
   useEffect(() => {
     if (tab === 'record') return;
@@ -61,9 +61,9 @@ export function LeaderboardPage() {
         className="segmented leaderboard-tabs"
         label={t`Classifica`}
         tabs={[
-          { value: 'globale', label: t`Globale` },
-          { value: 'amici', label: t`Amici` },
-          { value: 'personale', label: t`Personale` },
+          { value: 'global', label: t`Globale` },
+          { value: 'friends', label: t`Amici` },
+          { value: 'personal', label: t`Personale` },
           { value: 'record', label: t`Record` },
         ]}
         value={tab}
@@ -77,13 +77,13 @@ export function LeaderboardPage() {
           </p>
         )}
 
-        {invisible && tab !== 'personale' && !place && (
+        {invisible && tab !== 'personal' && !place && (
           <p className="muted">
             {t`Il tuo profilo è invisibile: non compari nelle classifiche.`} <Link to="/account">{t`Cambia`}</Link>
           </p>
         )}
 
-        {tab === 'amici' && account && rows?.length === (invisible ? 0 : 1) && (
+        {tab === 'friends' && account && rows?.length === (invisible ? 0 : 1) && (
           <p className="muted">
             {t`Qui ti confronti solo con i tuoi amici.`} <Link to="/friends">{t`Aggiungi amici`}</Link>
           </p>
@@ -91,7 +91,7 @@ export function LeaderboardPage() {
 
         {tab === 'record' && <RecordsBoard />}
 
-        {(tab === 'globale' || tab === 'amici') && (
+        {(tab === 'global' || tab === 'friends') && (
           <>
             <Choice
               className="chips game-chips"
@@ -153,7 +153,7 @@ export function LeaderboardPage() {
           </>
         )}
 
-        {tab === 'personale' && stats && (
+        {tab === 'personal' && stats && (
           <>
             <section className="card">
               <LevelBar points={stats.total.points} />

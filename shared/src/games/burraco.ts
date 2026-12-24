@@ -35,7 +35,7 @@ export const BURRACO_DIRTY = 100;
 export const BURRACO_CLOSE = 100;
 /** Penalty for a team that never took its pozzetto. */
 export const BURRACO_NO_POZZETTO = 100;
-export const BURRACO_TARGETS = { rapida: 1005, classica: 1505, lunga: 2005 } as const;
+export const BURRACO_TARGETS = { quick: 1005, classic: 1505, long: 2005 } as const;
 export const BURRACO_TURN_SECONDS = { turn60: 60, turn90: 90, turn120: 120 } as const;
 /** Pause of a computer player before each step of its turn. */
 export const BURRACO_CPU_MS = 1600;
@@ -178,11 +178,11 @@ export const BURRACO_OPTIONS: readonly GameOption[] = [
   {
     id: 'target',
     label: msg('Traguardo'),
-    default: 'classica',
+    default: 'classic',
     choices: [
-      { value: 'rapida', label: msg('Rapida (1005 punti)') },
-      { value: 'classica', label: msg('Classica (1505 punti)') },
-      { value: 'lunga', label: msg('Lunga (2005 punti)') },
+      { value: 'quick', label: msg('Rapida (1005 punti)') },
+      { value: 'classic', label: msg('Classica (1505 punti)') },
+      { value: 'long', label: msg('Lunga (2005 punti)') },
     ],
   },
   {
@@ -875,7 +875,7 @@ export const burraco: TurnBasedGame<BurracoState, BurracoMove> = {
   setup(players, options?: GameOptions) {
     const format = pick<BurracoFormat>(options?.format, ['1v1', '3', '2v2'], '1v1');
     const { seats, cpu } = seatPlayers(players, format, String(options?.pairing ?? 'together'));
-    const target = BURRACO_TARGETS[pick<BurracoTarget>(options?.target, ['rapida', 'classica', 'lunga'], 'classica')];
+    const target = BURRACO_TARGETS[pick<BurracoTarget>(options?.target, ['quick', 'classic', 'long'], 'classic')];
     const timer = pick<BurracoTimer>(options?.timer, ['none', 'turn60', 'turn90', 'turn120'], 'none');
     const empty: BurracoState = {
       seats,

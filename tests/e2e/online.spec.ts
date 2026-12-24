@@ -1,15 +1,15 @@
 import { expect, test } from '@playwright/test';
 import { open } from './helpers';
-import { play, startTris } from './room';
+import { play, startTicTacToe } from './room';
 
 test('online room: two players play Tris', async ({ browser }) => {
-  const { first, second } = await startTris(browser);
+  const { first, second } = await startTicTacToe(browser);
   await play(first, second, 1);
   await play(second, first, 5);
 });
 
 test('the buttons to play online lead to what is missing', async ({ page }) => {
-  await open(page, '/game/tris');
+  await open(page, '/game/tictactoe');
   const name = page.getByLabel('Il tuo nome');
   const code = page.getByPlaceholder('CODICE');
   const error = page.getByText('Prima scrivi il tuo nome.');
@@ -28,29 +28,29 @@ test('the buttons to play online lead to what is missing', async ({ page }) => {
   await name.fill('Anna');
   await page.getByRole('button', { name: 'Entra', exact: true }).click();
   await expect(code).toBeFocused();
-  await expect(page).toHaveURL(/\/game\/tris$/);
+  await expect(page).toHaveURL(/\/game\/tictactoe$/);
 
   // A tournament also needs its game.
   await open(page, '/tournament');
   await page.getByLabel('Il tuo nome').fill('Anna');
   await page.getByRole('button', { name: 'Crea una stanza' }).click();
-  const tris = page.getByRole('button', { name: 'Tris', exact: true });
-  await expect(tris).toBeFocused();
-  await expect(tris).toBeInViewport();
+  const ticTacToe = page.getByRole('button', { name: 'Tris', exact: true });
+  await expect(ticTacToe).toBeFocused();
+  await expect(ticTacToe).toBeInViewport();
   await expect(page.locator('.error', { hasText: 'Prima scegli il gioco.' })).toBeInViewport();
-  await tris.click();
+  await ticTacToe.click();
   await expect(page.getByText('Prima scegli il gioco.')).toHaveCount(0);
 });
 
 test('online room: the marks are drawn on a small phone too', async ({ browser }) => {
-  const { first, second } = await startTris(browser);
+  const { first, second } = await startTicTacToe(browser);
   await first.setViewportSize({ width: 360, height: 640 });
   await play(first, second, 1);
-  await expect(first.locator('.tris-cell svg')).toBeVisible();
+  await expect(first.locator('.tictactoe-cell svg')).toBeVisible();
 });
 
 test('online room: players and reactions stay at hand during a game', async ({ browser }) => {
-  const { anna, bruno, code } = await startTris(browser);
+  const { anna, bruno, code } = await startTicTacToe(browser);
   // The bar has the players of the game, and whose turn it is: no second list on the table.
   const seats = anna.locator('.seat');
   await expect(seats).toHaveText([/Anna/, /Bruno/]);
@@ -80,24 +80,24 @@ test('online room: players and reactions stay at hand during a game', async ({ b
   await anna.setViewportSize({ width: 1366, height: 768 });
   await expect(list.getByText('Bruno')).toBeVisible();
   const bar = (await anna.locator('.game-bar').boundingBox())!;
-  const board = (await anna.locator('.tris-board').boundingBox())!;
+  const board = (await anna.locator('.tictactoe-board').boundingBox())!;
   expect(bar.x + bar.width).toBeLessThan(board.x);
   await expect(seats).toHaveCount(2);
   await bruno.close();
 });
 
 test('online room: a player who reloads the page is back in the game', async ({ browser }) => {
-  const { first, second, code } = await startTris(browser);
+  const { first, second, code } = await startTicTacToe(browser);
   await play(first, second, 1);
   await second.reload();
   await expect(second).toHaveURL(new RegExp(`/room/${code}$`));
-  await expect(second.locator('.tris-cell:not(.mark-none)')).toHaveCount(1);
+  await expect(second.locator('.tictactoe-cell:not(.mark-none)')).toHaveCount(1);
   await play(second, first, 5);
 });
 
 test('online room: another tab of the host does not close it', async ({ browser }) => {
   const anna = await (await browser.newContext()).newPage();
-  await open(anna, '/game/tris');
+  await open(anna, '/game/tictactoe');
   await anna.getByLabel('Il tuo nome').fill('Anna');
   await anna.getByRole('button', { name: 'Crea una stanza' }).click();
   await expect(anna).toHaveURL(/\/room\/\w{4}$/);
@@ -109,7 +109,7 @@ test('online room: another tab of the host does not close it', async ({ browser 
     other.waitForRequest((r) => isLeave(r.postData())),
     other.waitForEvent('websocket').then((ws) => ws.waitForEvent('framesent', (f) => isLeave(f.payload))),
   ]);
-  await open(other, '/game/tris');
+  await open(other, '/game/tictactoe');
   await left;
 
   const bruno = await (await browser.newContext()).newPage();
@@ -121,7 +121,7 @@ test('online room: another tab of the host does not close it', async ({ browser 
 });
 
 test('online room: a game goes on from another page after a reload', async ({ browser }) => {
-  const { first, second } = await startTris(browser);
+  const { first, second } = await startTicTacToe(browser);
   await play(first, second, 1);
   await first.getByRole('button', { name: 'Giocatori' }).click();
   await first.getByRole('link', { name: 'Classifica' }).click();
@@ -131,31 +131,31 @@ test('online room: a game goes on from another page after a reload', async ({ br
 });
 
 test('online room: after closing its tab, a new one goes back to the game', async ({ browser }) => {
-  const { first, second, code } = await startTris(browser);
+  const { first, second, code } = await startTicTacToe(browser);
   await play(first, second, 1);
   const tab = await first.context().newPage();
   await first.close();
-  await open(tab, '/game/tris');
+  await open(tab, '/game/tictactoe');
   await tab.getByRole('link', { name: 'Torna alla partita' }).click();
   await expect(tab).toHaveURL(new RegExp(`/room/${code}$`));
   await play(second, tab, 5);
 });
 
 test('online room: leaving works from a tab that lost the seat', async ({ browser }) => {
-  const { first, second, code } = await startTris(browser);
+  const { first, second, code } = await startTicTacToe(browser);
   const tab = await first.context().newPage();
   await open(tab, `/room/${code}`);
-  await expect(tab.locator('.tris-cell')).toHaveCount(9);
+  await expect(tab.locator('.tictactoe-cell')).toHaveCount(9);
   await first.getByRole('button', { name: 'Esci' }).click();
   await first
     .getByRole('alertdialog')
     .getByRole('button', { name: /Abbandona|Esci/ })
     .click();
-  await expect(second.locator('.tris-cell')).toHaveCount(0);
+  await expect(second.locator('.tictactoe-cell')).toHaveCount(0);
 });
 
 test('online room: rematch when both players ask for it', async ({ browser }) => {
-  const { anna, first, second } = await startTris(browser);
+  const { anna, first, second } = await startTicTacToe(browser);
   // First player wins on the top row.
   await play(first, second, 1);
   await play(second, first, 4);
@@ -168,20 +168,20 @@ test('online room: rematch when both players ask for it', async ({ browser }) =>
 });
 
 test('online room: a spectator sees the moves', async ({ browser }) => {
-  const { code, first, second } = await startTris(browser);
+  const { code, first, second } = await startTicTacToe(browser);
   const carlo = await (await browser.newContext()).newPage();
-  await open(carlo, '/game/tris');
+  await open(carlo, '/game/tictactoe');
   await carlo.getByPlaceholder('CODICE').fill(code);
   await carlo.getByRole('button', { name: 'Guarda', exact: true }).click();
   await expect(carlo).toHaveURL(new RegExp(`/watch/${code}$`));
-  await expect(carlo.locator('.tris-cell')).toHaveCount(9);
+  await expect(carlo.locator('.tictactoe-cell')).toHaveCount(9);
   await play(first, second, 1);
-  await expect(carlo.locator('.tris-cell:not(.mark-none)')).toHaveCount(1);
+  await expect(carlo.locator('.tictactoe-cell:not(.mark-none)')).toHaveCount(1);
   await expect(carlo.getByRole('button', { name: 'Casella 2', exact: true })).toBeDisabled();
 });
 
 test('online room: going back mid-game asks first', async ({ browser }) => {
-  const { first, second } = await startTris(browser);
+  const { first, second } = await startTicTacToe(browser);
   await play(first, second, 1);
   await first.evaluate(() => history.back()); // the browser's back button
   await expect(first.getByRole('alertdialog', { name: 'Abbandonare la partita?' })).toBeVisible();
@@ -190,7 +190,7 @@ test('online room: going back mid-game asks first', async ({ browser }) => {
 });
 
 test('online room: taps made while the server is silent are not played later', async ({ browser }) => {
-  const { first, second } = await startTris(browser);
+  const { first, second } = await startTicTacToe(browser);
   // Holds what the first player sends, like a stalling connection.
   let held: (() => void)[] | null = null;
   let moves = 0;
@@ -203,7 +203,7 @@ test('online room: taps made while the server is silent are not played later', a
     });
   });
   await first.reload(); // reconnects through the route
-  await expect(first.locator('.tris-cell')).toHaveCount(9);
+  await expect(first.locator('.tictactoe-cell')).toHaveCount(9);
 
   held = [];
   await first.getByRole('button', { name: 'Casella 1', exact: true }).click();
@@ -218,6 +218,6 @@ test('online room: taps made while the server is silent are not played later', a
   expect(moves).toBe(1);
   for (const send of held as (() => void)[]) send();
   held = null;
-  await expect(second.locator('.tris-cell:not(.mark-none)')).toHaveCount(1);
+  await expect(second.locator('.tictactoe-cell:not(.mark-none)')).toHaveCount(1);
   await expect(first.getByText('Il server non risponde')).toHaveCount(0);
 });

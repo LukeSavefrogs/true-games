@@ -5,11 +5,11 @@ import { PlayingCard } from './RubamazzoCard';
 import './rubamazzo.css';
 
 // Cards are numbers: suit * 10 + value - 1 (denari, coppe, spade, bastoni).
-const SEVEN_COPPE = 16;
-const SEVEN_SPADE = 26;
-const FIVE_DENARI = 4;
-const FIVE_BASTONI = 34;
-const KING_SPADE = 29;
+const SEVEN_CUPS = 16;
+const SEVEN_SWORDS = 26;
+const FIVE_COINS = 4;
+const FIVE_CLUBS = 34;
+const KING_SWORDS = 29;
 
 export function RubamazzoRules() {
   return (
@@ -29,10 +29,10 @@ export function RubamazzoRules() {
             </li>
           </ol>
           <RulesExample className="rm-area" caption={t`Il tuo 7 ruba il mazzetto con un 7 in cima.`}>
-            <PlayingCard card={SEVEN_COPPE} />
+            <PlayingCard card={SEVEN_CUPS} />
             <RulesArrow />
             <PlayingCard card={null} />
-            <PlayingCard card={SEVEN_SPADE} />
+            <PlayingCard card={SEVEN_SWORDS} />
           </RulesExample>
           <ol start={2}>
             <li>
@@ -42,10 +42,10 @@ export function RubamazzoRules() {
             </li>
           </ol>
           <RulesExample className="rm-area" caption={t`Il 5 prende il 5 in tavola.`}>
-            <PlayingCard card={FIVE_BASTONI} />
+            <PlayingCard card={FIVE_CLUBS} />
             <RulesArrow />
-            <PlayingCard card={FIVE_DENARI} />
-            <PlayingCard card={KING_SPADE} />
+            <PlayingCard card={FIVE_COINS} />
+            <PlayingCard card={KING_SWORDS} />
           </RulesExample>
           <ol start={3}>
             <li>{t`Altrimenti la carta resta in tavola.`}</li>
