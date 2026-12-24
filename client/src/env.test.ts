@@ -8,6 +8,7 @@ describe('envSchema', () => {
       VITE_TURN_REMINDER_MS: undefined,
       VITE_CPU_PAUSE_LONGER_PERCENT: 20,
       VITE_DISCORD_URL: undefined,
+      VITE_ONBOARDING_ENABLED: false,
     });
   });
 
@@ -23,6 +24,13 @@ describe('envSchema', () => {
       expect(env.VITE_TURN_GAP_MS).toBe(500);
       expect(env.VITE_TURN_REMINDER_MS).toBeUndefined();
     }
+  });
+
+  it('turns the onboarding on only when asked', () => {
+    for (const v of ['', ' ', 'false', '0', 'abc'])
+      expect(envSchema.parse({ VITE_ONBOARDING_ENABLED: v }).VITE_ONBOARDING_ENABLED).toBe(false);
+    for (const v of ['true', ' TRUE ', '1', 'on'])
+      expect(envSchema.parse({ VITE_ONBOARDING_ENABLED: v }).VITE_ONBOARDING_ENABLED).toBe(true);
   });
 
   it('reads https URLs, trimmed', () => {

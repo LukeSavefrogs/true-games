@@ -10,6 +10,16 @@ const ICONS: Record<Visibility, LucideIcon> = { public: Globe, private: Lock, in
 
 /** Visibility section of the profile: who can find the account. */
 export function VisibilitySection({ account }: { account: Account }) {
+  return (
+    <section className="card stack visibility">
+      <h2>{t`Visibilità del profilo`}</h2>
+      <VisibilityChoice account={account} />
+    </section>
+  );
+}
+
+/** The choice of the visibility, with what the chosen one does. */
+export function VisibilityChoice({ account }: { account: Account }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -33,8 +43,7 @@ export function VisibilitySection({ account }: { account: Account }) {
   };
 
   return (
-    <section className="card stack visibility">
-      <h2>{t`Visibilità del profilo`}</h2>
+    <>
       <Choice
         label={t`Visibilità del profilo`}
         options={VISIBILITIES.map((v) => {
@@ -60,6 +69,6 @@ export function VisibilitySection({ account }: { account: Account }) {
           {error}
         </p>
       )}
-    </section>
+    </>
   );
 }

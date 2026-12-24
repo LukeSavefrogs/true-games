@@ -3,20 +3,28 @@ import { Network, Trophy } from 'lucide-react';
 import { useEffect } from 'react';
 import { Link } from 'react-router';
 import { InstallBanner } from '../components/InstallBanner';
+import { OnboardingBanner } from '../components/OnboardingBanner';
 import { PushBanner } from '../components/PushBanner';
 import { gameList } from '../games';
 import { inSection, SECTION_IDS, SECTIONS } from '../games/categories';
 import { tr } from '../i18n';
 import { leaveIdleRoom } from '../net/activeGame';
+import { useOnboarding } from '../net/onboarding';
 
 /** The sections of the catalog, as cards: each opens its games. The marathon and the tournament share the last place. */
 export function Home() {
   // Leaving again on every connection is done by the App.
   useEffect(leaveIdleRoom, []);
+  const onboarding = useOnboarding();
   return (
     <>
-      <InstallBanner />
-      <PushBanner afterInstall />
+      {onboarding === 'invited' && <OnboardingBanner />}
+      {onboarding === 'none' && (
+        <>
+          <InstallBanner />
+          <PushBanner afterInstall />
+        </>
+      )}
       <h1 className="catalog-title">{t`A cosa vuoi giocare?`}</h1>
       <div className="section-grid">
         {SECTION_IDS.map((id) => {

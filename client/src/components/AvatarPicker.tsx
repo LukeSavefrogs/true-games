@@ -21,19 +21,8 @@ const NO_PROGRESS: Progress = { games: 0, wins: 0, playSeconds: 0, missions: [] 
 
 /** Gallery of the avatars: equips the unlocked ones, tells how to get the others. */
 export function AvatarPicker({ username, current, progress }: Props) {
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
   const p = progress ?? NO_PROGRESS;
   const unlocked = AVATARS.filter((a) => isUnlocked(a.unlock, p)).length;
-
-  async function equip(id: string | null) {
-    if (id === current) return;
-    setBusy(true);
-    setError(null);
-    const res = await changeAvatar(id);
-    setBusy(false);
-    if (!res.ok) setError(tError(res));
-  }
 
   return (
     <CollapsibleCard
@@ -48,6 +37,35 @@ export function AvatarPicker({ username, current, progress }: Props) {
       <p className="hint">
         {t`Gioca online per sbloccarne di nuovi: contano le partite, le vittorie, il tempo di gioco e le missioni.`}
       </p>
+      <AvatarGrid username={username} current={current} avatars={AVATARS} progress={p} />
+    </CollapsibleCard>
+  );
+}
+
+interface GridProps {
+  username: string;
+  /** Equipped avatar id, null for the initial. */
+  current: string | null;
+  avatars: readonly (typeof AVATARS)[number][];
+  progress?: Progress;
+}
+
+/** Equips one of the avatars, or the initial of the name. */
+export function AvatarGrid({ username, current, avatars, progress: p = NO_PROGRESS }: GridProps) {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function equip(id: string | null) {
+    if (id === current) return;
+    setBusy(true);
+    setError(null);
+    const res = await changeAvatar(id);
+    setBusy(false);
+    if (!res.ok) setError(tError(res));
+  }
+
+  return (
+    <>
       {error && <p className="error">{error}</p>}
       <Choice
         className="avatar-picker"
@@ -65,7 +83,7 @@ export function AvatarPicker({ username, current, progress }: Props) {
               </>
             ),
           },
-          ...AVATARS.map((a) => {
+          ...avatars.map((a) => {
             const open = isUnlocked(a.unlock, p);
             const selected = a.id === current;
             const { current: done, target } = unlockProgress(a.unlock, p);
@@ -96,7 +114,7 @@ export function AvatarPicker({ username, current, progress }: Props) {
         value={current ?? ''}
         onChange={(id) => void equip(id || null)}
       />
-    </CollapsibleCard>
+    </>
   );
 }
 

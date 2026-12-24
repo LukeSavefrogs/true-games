@@ -19,6 +19,7 @@
     "@lingui/react": "^6.13.0",
     "@veroplay/shared": "*",
     "canvas-confetti": "^1.9.4",
+    "driver.js": "^1.14.0",
     "fuse.js": "^7.5.0",
     "keep-a-changelog": "^3.3.0",
     "lucide-react": "^1.91.0",

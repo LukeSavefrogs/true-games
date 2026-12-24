@@ -10,6 +10,12 @@ Toca **Iniciar sesión** para registrarte con nombre de usuario, correo y contra
 - Después de registrarte, confirma tu correo con el enlace que te enviamos. Puedes jugar igualmente.
 - Puedes cambiar tu nombre de usuario desde el perfil, si el nuevo está libre. Los enlaces a tu antigua página de perfil dejan de funcionar.
 
+## Primeros pasos y tutorial
+
+Después de registrarte, la página de inicio te pregunta si quieres configurar tu perfil y dar una vuelta por el sitio. **Empecemos** te guía en la elección del avatar, la visibilidad del perfil, la instalación de la app y las notificaciones (las dos últimas solo donde el navegador lo permite). Puedes dejar cada paso como está y cambiarlo después desde el perfil. **No, gracias** oculta la invitación para siempre.
+
+La visita muestra dónde encontrar los juegos, cómo jugar con tus amigos, la clasificación y tu menú. Para volver a verla, incluso sin cuenta, toca **Tutorial** en el menú bajo tu avatar.
+
 ## Perfil público
 
 Cada cuenta tiene una página en `/user/` seguido del nombre de usuario, p. ej. `/user/anna`. Para enviar el enlace, toca el icono de compartir (**Compartir perfil**) arriba a la derecha en el perfil.

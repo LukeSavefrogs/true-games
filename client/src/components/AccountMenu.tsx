@@ -1,15 +1,17 @@
 import { Popover } from '@base-ui/react/popover';
 import { t, plural } from '@lingui/core/macro';
-import { ChevronRight, Languages, Sparkles, SunMoon, UserRound, Users } from 'lucide-react';
+import { ChevronRight, CircleHelp, Languages, Sparkles, SunMoon, UserRound, Users } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router';
+import { env } from '../env';
 import { useAccount } from '../net/account';
 import { useFriends } from '../net/friends';
 import { Avatar } from './Avatar';
 import { LanguageChoice } from './LanguagePicker';
 import { ThemeChoice } from './ThemeChoice';
+import { TOUR_STATE } from './Tour';
 
-/** Avatar button of the top bar, opening profile, friends, what's new, language and theme. */
+/** Avatar button of the top bar, opening profile, friends, what's new, the tour, language and theme. */
 export function AccountMenu() {
   const account = useAccount();
   const requests = useFriends().view?.incoming.length ?? 0;
@@ -67,6 +69,11 @@ export function AccountMenu() {
               <Sparkles size={18} /> {t`Novità`}
               <span className="account-version">v{__APP_VERSION__}</span>
             </Link>
+            {env.VITE_ONBOARDING_ENABLED && (
+              <Link to="/games" state={TOUR_STATE} className="account-row" onClick={() => setOpen(false)}>
+                <CircleHelp size={18} /> {t`Tutorial`}
+              </Link>
+            )}
             <div className="account-setting">
               <span className="with-icon">
                 <Languages size={18} /> {t`Lingua`}
