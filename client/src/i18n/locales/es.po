@@ -4789,25 +4789,8 @@ msgid "Il tuo nome"
 msgstr "Tu nombre"
 
 #: src/components/OnlinePlay.tsx
-msgid "Serve sia per creare una stanza sia per entrare in quella di un amico."
-msgstr "Sirve tanto para crear una sala como para entrar en la de un amigo."
-
-#: src/components/OnlinePlay.tsx
 msgid "Crea una stanza"
 msgstr "Crear una sala"
-
-#: src/components/OnlinePlay.tsx
-msgid "Avrai un codice da dare agli amici per farli entrare."
-msgstr "Recibirás un código para que tus amigos puedan entrar."
-
-#: src/components/OnlinePlay.tsx
-#: src/components/RoomInvites.tsx
-msgid "oppure"
-msgstr "o bien"
-
-#: src/components/OnlinePlay.tsx
-msgid "Hai già il codice di una stanza?"
-msgstr "¿Ya tienes el código de una sala?"
 
 #: src/components/OnlinePlay.tsx
 #: src/pages/RoomPage.tsx
@@ -4815,17 +4798,13 @@ msgid "Entra"
 msgstr "Entrar"
 
 #: src/components/OnlinePlay.tsx
+msgid "Guarda la partita su questo schermo, senza giocare"
+msgstr "Mira la partida en esta pantalla, sin jugar"
+
+#: src/components/OnlinePlay.tsx
 #: src/pages/WatchPage.tsx
 msgid "Guarda"
 msgstr "Mirar"
-
-#: src/components/OnlinePlay.tsx
-msgid "<0>Entra</0> per giocare, <1>Guarda</1> per seguire la partita su questo schermo senza giocare."
-msgstr "<0>Entrar</0> para jugar, <1>Mirar</1> para seguir la partida en esta pantalla sin jugar."
-
-#: src/components/OnlinePlay.tsx
-msgid "Per guardare il nome non serve."
-msgstr "Para mirar no hace falta el nombre."
 
 #: src/components/OutcomeTitle.tsx
 #: src/games/boardrent/BoardRentTable.tsx
@@ -5117,6 +5096,10 @@ msgstr "Enlace copiado"
 #: src/components/RoomInvites.tsx
 msgid "Condividi tramite link"
 msgstr "Compartir con un enlace"
+
+#: src/components/RoomInvites.tsx
+msgid "oppure"
+msgstr "o bien"
 
 #: src/components/RoomInvites.tsx
 msgid "Nelle partite a coppie, «In squadra» mette l'amico nella tua squadra."

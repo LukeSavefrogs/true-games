@@ -2,7 +2,7 @@ import { Form } from '@base-ui/react/form';
 import { Trans } from '@lingui/react/macro';
 import { t } from '@lingui/core/macro';
 import type { Ack } from '@veroplay/shared';
-import { Globe, Tv } from 'lucide-react';
+import { Globe, LogIn, Plus, Tv } from 'lucide-react';
 import { useState, type FormEvent, type ReactNode } from 'react';
 import { useNavigate } from 'react-router';
 import { tError } from '../i18n';
@@ -68,51 +68,41 @@ export function OnlinePlay({ create, missing, watch, children }: Props) {
           </Trans>
         </p>
       ) : (
-        <TextField
-          label={t`Il tuo nome`}
-          hint={t`Serve sia per creare una stanza sia per entrare in quella di un amico.`}
-          value={guestName}
-          maxLength={20}
-          onValueChange={setName}
-        />
+        <TextField label={t`Il tuo nome`} value={guestName} maxLength={20} onValueChange={setName} />
       )}
-      <div className="stack">
-        <Button
-          className="btn primary"
-          onClick={() => suspended.ask(() => void createRoom())}
-          disabled={noName || !!missing || busy}
-        >
-          {t`Crea una stanza`}
-        </Button>
-        <p className="hint">{missing ?? t`Avrai un codice da dare agli amici per farli entrare.`}</p>
-      </div>
-      <p className="or">{t`oppure`}</p>
-      <Form className="stack" onSubmit={join}>
-        <CodeField label={t`Hai già il codice di una stanza?`} value={code} onChange={setCode} />
-        <div className="row">
-          <Button type="submit" className="btn grow" disabled={noName || noCode}>
-            {t`Entra`}
-          </Button>
-          {watch && (
+      {/* The name above is for both ways to play: a new room, or a friend's one. */}
+      <div className="online-ways">
+        <div>
+          <div className="stack">
             <Button
-              className="btn grow"
-              disabled={noCode}
-              onClick={() => navigate(`/watch/${code.trim().toUpperCase()}`)}
+              className="btn primary grow"
+              onClick={() => suspended.ask(() => void createRoom())}
+              disabled={noName || !!missing || busy}
             >
-              <Tv size={18} /> {t`Guarda`}
+              <Plus size={18} /> {t`Crea una stanza`}
             </Button>
-          )}
+            {missing && <p className="hint">{missing}</p>}
+          </div>
+          <Form className="stack" onSubmit={join}>
+            <CodeField value={code} onChange={setCode} />
+            <div className="row">
+              <Button type="submit" className="btn grow" disabled={noName || noCode}>
+                <LogIn size={18} /> {t`Entra`}
+              </Button>
+              {watch && (
+                <Button
+                  className="btn grow"
+                  title={t`Guarda la partita su questo schermo, senza giocare`}
+                  disabled={noCode}
+                  onClick={() => navigate(`/watch/${code.trim().toUpperCase()}`)}
+                >
+                  <Tv size={18} /> {t`Guarda`}
+                </Button>
+              )}
+            </div>
+          </Form>
         </div>
-        {watch && (
-          <p className="hint">
-            <Trans>
-              <strong>Entra</strong> per giocare, <strong>Guarda</strong> per seguire la partita su questo schermo senza
-              giocare.
-            </Trans>{' '}
-            {!account && t`Per guardare il nome non serve.`}
-          </p>
-        )}
-      </Form>
+      </div>
       {error && <p className="error">{error}</p>}
       {suspended.dialog}
     </section>
