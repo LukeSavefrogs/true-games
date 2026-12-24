@@ -18,7 +18,7 @@ ARG VITE_CPU_PAUSE_LONGER_PERCENT
 # Invite to the Discord server (empty: no Discord button).
 ARG VITE_DISCORD_URL
 # Invite new accounts to set up, and the tour of the site (empty: on).
-ARG VITE_ONBOARDING
+ARG VITE_ONBOARDING_ENABLED
 RUN npm run build -w client && npm run build -w server
 
 # Only the packages the bundled server loads at run time (esbuild leaves

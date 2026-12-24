@@ -69,7 +69,7 @@ export function AccountMenu() {
               <Sparkles size={18} /> {t`Novità`}
               <span className="account-version">v{__APP_VERSION__}</span>
             </Link>
-            {env.VITE_ONBOARDING && (
+            {env.VITE_ONBOARDING_ENABLED && (
               <Link to="/games" state={TOUR_STATE} className="account-row" onClick={() => setOpen(false)}>
                 <CircleHelp size={18} /> {t`Tutorial`}
               </Link>

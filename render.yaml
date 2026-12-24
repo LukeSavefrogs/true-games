@@ -62,5 +62,5 @@ services:
         sync: false
       # Invite new accounts to set up, and the tour of the site, read when
       # the client is built (false: off).
-      - key: VITE_ONBOARDING
+      - key: VITE_ONBOARDING_ENABLED
         sync: false

@@ -39,7 +39,7 @@ function set(next: string | null) {
 
 /** Invites an account that has just signed up. */
 export function inviteOnboarding(account: Account) {
-  if (env.VITE_ONBOARDING) set(account.createdAt);
+  if (env.VITE_ONBOARDING_ENABLED) set(account.createdAt);
 }
 
 /** The player went through it or said no: never again. */
@@ -57,7 +57,7 @@ export function useOnboarding(): Onboarding {
     },
     () => invited,
   );
-  if (!account || !env.VITE_ONBOARDING) return 'none';
+  if (!account || !env.VITE_ONBOARDING_ENABLED) return 'none';
   if (account.createdAt === pending) return 'invited';
   return account.createdAt === answered ? 'answered' : 'none';
 }
