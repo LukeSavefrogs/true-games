@@ -87,9 +87,9 @@ test('online room: two players fold the sheets and read the stories', async ({ b
   await expect(annaImage.getByRole('button', { name: 'Condividi' })).toHaveCount(0);
   const download = anna.waitForEvent('download');
   await annaImage.getByRole('link', { name: 'Scarica' }).click();
-  expect((await download).suggestedFilename()).toBe('Segreti di carta 1-1.png');
-  const png = await readFile(await (await download).path());
-  expect(png.subarray(1, 4).toString()).toBe('PNG');
+  expect((await download).suggestedFilename()).toBe('Segreti di carta 1-1.jpg');
+  const jpeg = await readFile(await (await download).path());
+  expect(jpeg.subarray(0, 3).toString('hex')).toBe('ffd8ff');
   await annaImage.getByRole('button', { name: 'Chiudi' }).click();
   await bruno.evaluate(() =>
     Object.assign(navigator, {
@@ -101,7 +101,7 @@ test('online room: two players fold the sheets and read the stories', async ({ b
   const brunoImage = bruno.getByRole('dialog', { name: 'Esporta come immagine' });
   await brunoImage.getByRole('button', { name: 'Condividi' }).click();
   await bruno.waitForFunction(() => 'shared' in window);
-  expect(await bruno.evaluate(() => (window as { shared?: string }).shared)).toBe('Segreti di carta 1-1.png');
+  expect(await bruno.evaluate(() => (window as { shared?: string }).shared)).toBe('Segreti di carta 1-1.jpg');
   await anna.getByRole('button', { name: 'Prossima storia' }).click();
   // The window stays open when the host moves on.
   await expect(bruno.locator('.ps-paper').getByText(`${second} 0`)).toBeVisible();
