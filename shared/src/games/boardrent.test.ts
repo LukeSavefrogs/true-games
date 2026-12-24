@@ -992,20 +992,23 @@ describe('themes', () => {
     }
   });
 
-  it('says on each sweet card the amounts and the square of its effect', () => {
-    const { squares, cards } = BOARD_RENT_THEMES.sweets;
+  it.each([
+    { theme: 'sweets', coins: 'Gocce', house: 'Cupcake', hotel: 'Torta', start: 'Apertura Forno' },
+    { theme: 'arcade', coins: 'Gettoni', house: 'Cabinato', hotel: 'Sala Giochi', start: 'START!' },
+  ] as const)('says on each $theme card the amounts and the square of its effect', (words) => {
+    const { squares, cards } = BOARD_RENT_THEMES[words.theme];
     for (const deck of ['chance', 'chest'] as const)
       BOARD_RENT_CARDS[deck].forEach(({ effect }, i) => {
         const text = cards[deck][i];
         if ('amount' in effect) {
-          expect(text).toContain(`${Math.abs(effect.amount)} Gocce`);
+          expect(text).toContain(`${Math.abs(effect.amount)} ${words.coins}`);
           if (effect.kind === 'cash') expect(/: paga /.test(text)).toBe(effect.amount < 0);
         }
         if (effect.kind === 'repairs') {
-          expect(text).toContain(`${effect.house} Gocce per ogni Cupcake`);
-          expect(text).toContain(`${effect.hotel} Gocce per ogni Torta`);
+          expect(text).toContain(`${effect.house} ${words.coins} per ogni ${words.house}`);
+          expect(text).toContain(`${effect.hotel} ${words.coins} per ogni ${words.hotel}`);
         }
-        if ('to' in effect) expect(text).toContain(squares[effect.to]);
+        if ('to' in effect) expect(text).toContain(effect.to === 0 ? words.start : squares[effect.to]);
       });
   });
 

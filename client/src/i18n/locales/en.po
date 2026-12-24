@@ -1535,6 +1535,336 @@ msgid "Ritorna alla Bottega del Pane (senza incassare le 200 Gocce di cioccolato
 msgstr "Go back to the Bread Shop (without collecting the 200 Chocolate Drops of the Oven Opening)."
 
 #. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Arcade Retrogame"
+msgstr "Retro Arcade"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "START! / Inserisci Gettone"
+msgstr "START! / Insert Token"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Angolo Flipper"
+msgstr "Pinball Corner"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Power-Up"
+msgstr "Power-Up"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Stanza dei Gettoni"
+msgstr "Token Room"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Riparazione Cabinato"
+msgstr "Cabinet Repair"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Warp Zone Nord"
+msgstr "North Warp Zone"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Corridoio Retro"
+msgstr "Retro Corridor"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Glitch!"
+msgstr "Glitch!"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Zona Calcio Balilla"
+msgstr "Foosball Zone"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Angolo Macchinette"
+msgstr "Vending Machine Corner"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Spettatore / Game Over (In Pausa)"
+msgstr "Spectator / Game Over (Paused)"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Pista Neon"
+msgstr "Neon Track"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Generatore Elettrico"
+msgstr "Power Generator"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Area Puzzle"
+msgstr "Puzzle Area"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Saletta Platform"
+msgstr "Platformer Room"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Warp Zone Est"
+msgstr "East Warp Zone"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Sala Picchiaduro"
+msgstr "Fighting Game Room"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Arena Corse"
+msgstr "Racing Arena"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Zona Sparatutto"
+msgstr "Shooter Zone"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Area Relax / Checkpoint"
+msgstr "Chill Area / Checkpoint"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Tunnel Cyberpunk"
+msgstr "Cyberpunk Tunnel"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Terrazza Pixel"
+msgstr "Pixel Terrace"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Cupola Laser"
+msgstr "Laser Dome"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Warp Zone Sud"
+msgstr "South Warp Zone"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Studio Sviluppatori"
+msgstr "Developer Studio"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Laboratorio Console"
+msgstr "Console Lab"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Server Centrale"
+msgstr "Central Server"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Museo del Videogioco"
+msgstr "Video Game Museum"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Schermata Blu! Vai al Game Over"
+msgstr "Blue Screen! Go to Game Over"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Gran Sala VR"
+msgstr "Grand VR Hall"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Arena Torneo"
+msgstr "Tournament Arena"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Palazzo Esports"
+msgstr "Esports Palace"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Warp Zone Ovest"
+msgstr "West Warp Zone"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Torre High Score"
+msgstr "High Score Tower"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Abbonamento Sala Giochi"
+msgstr "Arcade Membership"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Gran Sala Arcade"
+msgstr "Grand Arcade Hall"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Vai allo START! (Incassi 200 Gettoni)."
+msgstr "Go to START! (Collect 200 Tokens)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Schermata Blu! Vai direttamente al Game Over senza passare dallo START! e senza incassare i 200 Gettoni."
+msgstr "Blue Screen! Go straight to Game Over without passing START! and without collecting the 200 Tokens."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Vita Extra (Esci gratis dal Game Over): conserva questa carta finché non ti serve (puoi anche venderla)."
+msgstr "Extra Life (Get out of Game Over for free): keep this card until you need it (you can also sell it)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Riflessi al neon: vai alla Pista Neon. (Se passi dallo START!, incassa 200 Gettoni)."
+msgstr "Neon reflections: go to the Neon Track. (If you pass START!, collect 200 Tokens)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Corri alla Gran Sala Arcade! (Se passi dallo START!, incassa 200 Gettoni)."
+msgstr "Run to the Grand Arcade Hall! (If you pass START!, collect 200 Tokens)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Teletrasporto d'emergenza: avanza fino alla Warp Zone più vicina. Se è libera puoi comprarla; se ha già un proprietario, paga il doppio del normale affitto."
+msgstr "Emergency teleport: move forward to the nearest Warp Zone. If it is free you can buy it; if it already has an owner, pay double the normal rent."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Lag improvviso: torna indietro di 3 caselle."
+msgstr "Sudden lag: go back 3 squares."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Multa per spam nel leaderboard: paga 15 Gettoni."
+msgstr "Fine for spamming the leaderboard: pay 15 Tokens."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Combo perfetta: la sala giochi ti paga un bonus di 50 Gettoni."
+msgstr "Perfect combo: the arcade pays you a bonus of 50 Tokens."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Aggiornamento firmware: paga 25 Gettoni per ogni Cabinato e 100 Gettoni per ogni Sala Giochi che possiedi."
+msgstr "Firmware update: pay 25 Tokens for each Cabinet and 100 Tokens for each Arcade you own."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Sei stato eletto Campione del Torneo: paga 50 Gettoni a ciascun altro giocatore."
+msgstr "You have been named Tournament Champion: pay 50 Tokens to each other player."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Hai battuto il record del mese: incassa 150 Gettoni."
+msgstr "You beat the record of the month: collect 150 Tokens."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Interferenza laser: vai alla Cupola Laser. (Se passi dallo START!, incassa 200 Gettoni)."
+msgstr "Laser interference: go to the Laser Dome. (If you pass START!, collect 200 Tokens)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Bug nel portale: avanza fino alla Warp Zone più vicina. Se è libera puoi comprarla; se ha già un proprietario, paga il doppio del normale affitto."
+msgstr "Portal bug: move forward to the nearest Warp Zone. If it is free you can buy it; if it already has an owner, pay double the normal rent."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Calo di tensione: avanza fino al Generatore Elettrico o al Server Centrale (il più vicino). Se è libero puoi comprarlo; se ha già un proprietario, tira i dadi e paga 10 volte il risultato in Gettoni."
+msgstr "Power drop: move forward to the Power Generator or the Central Server (whichever is nearest). If it is free you can buy it; if it already has an owner, throw the dice and pay 10 times the result in Tokens."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Partita lampo: vai alla Warp Zone Nord. (Se passi dallo START!, incassa 200 Gettoni)."
+msgstr "Quick match: go to the North Warp Zone. (If you pass START!, collect 200 Tokens)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Jackpot alla gettoniera: incassa 200 Gettoni."
+msgstr "Token machine jackpot: collect 200 Tokens."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Sostituzione joystick rotto: paga 50 Gettoni."
+msgstr "Broken joystick replacement: pay 50 Tokens."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Vendita di una cartuccia rara: incassa 50 Gettoni."
+msgstr "Sale of a rare cartridge: collect 50 Tokens."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Sfida di compleanno in sala giochi: ricevi 10 Gettoni da ogni altro giocatore."
+msgstr "Birthday challenge at the arcade: receive 10 Tokens from each other player."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Rimborso gettone incastrato: incassa 20 Gettoni."
+msgstr "Refund for a stuck token: collect 20 Tokens."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Iscrizione al torneo regionale: paga 50 Gettoni."
+msgstr "Regional tournament entry: pay 50 Tokens."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "La tua speedrun è virale: incassa 100 Gettoni."
+msgstr "Your speedrun goes viral: collect 100 Tokens."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Secondo posto alla gara di flipper: incassa 10 Gettoni."
+msgstr "Second place in the pinball contest: collect 10 Tokens."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Revisione elettrica della sala: paga 40 Gettoni per ogni Cabinato e 115 Gettoni per ogni Sala Giochi che possiedi."
+msgstr "Electrical inspection of the arcade: pay 40 Tokens for each Cabinet and 115 Tokens for each Arcade you own."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Hai trovato una console vintage sigillata: incassa 100 Gettoni."
+msgstr "You found a sealed vintage console: collect 100 Tokens."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Manutenzione schermi CRT: paga 100 Gettoni."
+msgstr "CRT screen maintenance: pay 100 Tokens."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Consulenza da pro-player: incassa 25 Gettoni."
+msgstr "Pro player coaching: collect 25 Tokens."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Ritorna all'Angolo Flipper (senza incassare i 200 Gettoni dello START!)."
+msgstr "Go back to the Pinball Corner (without collecting the 200 Tokens of START!)."
+
+#. js-lingui-explicit-id
 #: ../shared/src/games/boardrent.ts
 msgid "Scegli tema"
 msgstr "Choose a theme"
@@ -6323,6 +6653,10 @@ msgid "Con «Scegli tema» il tabellone cambia nomi e aspetto, le regole no. Nel
 msgstr "With “Choose a theme” the board changes its names and look, not its rules. In the Kingdom of Sweets you pay in Chocolate Drops, houses are Cupcakes, hotels are 3-tier Wedding Cakes, stations are delivery vehicles and the prison is the Fridge."
 
 #: src/games/boardrent/BoardRentRules.tsx
+msgid "Nell'Arcade Retrogame si paga in Gettoni, le case sono Cabinati, gli alberghi Sale Giochi, le stazioni Warp Zone e la prigione è il Game Over."
+msgstr "In Retro Arcade you pay in Tokens, houses are Cabinets, hotels are Arcades, stations are Warp Zones and the prison is Game Over."
+
+#: src/games/boardrent/BoardRentRules.tsx
 msgid "Partita veloce"
 msgstr "Quick game"
 
@@ -7046,6 +7380,178 @@ msgstr "You don't have enough Drops"
 #: src/games/boardrent/skins.tsx
 msgid "Non ci sono abbastanza Gocce per lo scambio"
 msgstr "There aren't enough Drops for the trade"
+
+#: src/games/boardrent/skins.tsx
+msgid "Joystick"
+msgstr "Joystick"
+
+#: src/games/boardrent/skins.tsx
+msgid "Console portatile"
+msgstr "Handheld console"
+
+#: src/games/boardrent/skins.tsx
+msgid "Fantasma retro"
+msgstr "Retro ghost"
+
+#: src/games/boardrent/skins.tsx
+msgid "Astronave"
+msgstr "Spaceship"
+
+#: src/games/boardrent/skins.tsx
+msgid "Fungo pixel"
+msgstr "Pixel mushroom"
+
+#: src/games/boardrent/skins.tsx
+msgid "Floppy disk"
+msgstr "Floppy disk"
+
+#: src/games/boardrent/skins.tsx
+msgid "Cuffie"
+msgstr "Headphones"
+
+#: src/games/boardrent/skins.tsx
+msgid "Dado luminoso"
+msgstr "Glowing die"
+
+#: src/games/boardrent/skins.tsx
+msgid "{amount, plural, one {# Gettone} other {# Gettoni}}"
+msgstr "{amount, plural, one {# Token} other {# Tokens}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Sala Giochi"
+msgstr "Arcade"
+
+#: src/games/boardrent/skins.tsx
+msgid "{level, plural, =0 {nessun Cabinato} one {# Cabinato} other {# Cabinati}}"
+msgstr "{level, plural, =0 {no Cabinets} one {# Cabinet} other {# Cabinets}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Cabinati: {n}"
+msgstr "Cabinets: {n}"
+
+#: src/games/boardrent/skins.tsx
+msgid "{n, plural, one {Con # Cabinato} other {Con # Cabinati}}"
+msgstr "{n, plural, one {With # Cabinet} other {With # Cabinets}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Con Sala Giochi"
+msgstr "With Arcade"
+
+#: src/games/boardrent/skins.tsx
+msgid "{n, plural, one {Con # Warp Zone} other {Con # Warp Zone}}"
+msgstr "{n, plural, one {With # Warp Zone} other {With # Warp Zones}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Costo Cabinato / Sala Giochi: {amount} ciascuno"
+msgstr "Cabinet / Arcade cost: {amount} each"
+
+#: src/games/boardrent/skins.tsx
+msgid "Ogni Cabinato o Sala Giochi: {amount}"
+msgstr "Each Cabinet or Arcade: {amount}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Costruisci in modo uniforme: prima un Cabinato su ogni proprietà del gruppo, poi il secondo. Dopo 4 Cabinati viene la Sala Giochi. Vendendo riprendi metà del costo."
+msgstr "Build evenly: first one Cabinet on each property of the group, then the second. After 4 Cabinets comes the Arcade. When you sell you get half the cost back."
+
+#: src/games/boardrent/skins.tsx
+msgid "Puoi costruire solo sulla proprietà dove ti sei appena fermato, se hai tutto il gruppo. Dopo 4 Cabinati viene la Sala Giochi. Vendendo riprendi metà del costo."
+msgstr "You can only build on the property where you have just stopped, if you own the whole group. After 4 Cabinets comes the Arcade. When you sell you get half the cost back."
+
+#: src/games/boardrent/skins.tsx
+msgid "Scegli i Cabinati da vendere e le proprietà da ipotecare: si fa tutto insieme. Per ipotecare un gruppo, prima vendi tutti i suoi Cabinati."
+msgstr "Choose the Cabinets to sell and the properties to mortgage: it all happens together. To mortgage a group, first sell all its Cabinets."
+
+#: src/games/boardrent/skins.tsx
+msgid "Tieni il Cabinato su {name}"
+msgstr "Keep the Cabinet on {name}"
+
+#: src/games/boardrent/skins.tsx
+msgid "{n, plural, one {# Cabinato venduto} other {# Cabinati venduti}}"
+msgstr "{n, plural, one {# Cabinet sold} other {# Cabinets sold}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Ti mancano {missing}: vendi Cabinati o ipoteca. Puoi ricavare in tutto {worth}."
+msgstr "You are {missing} short: sell Cabinets or mortgage. You can raise {worth} in all."
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: passaggio dallo START!, +{amount}"
+msgstr "{name}: passed START!, +{amount}"
+
+#: src/games/boardrent/skins.tsx
+msgid "In Game Over"
+msgstr "In Game Over"
+
+#: src/games/boardrent/skins.tsx
+msgid "Sei in Game Over"
+msgstr "You are in Game Over"
+
+#: src/games/boardrent/skins.tsx
+msgid "proprietario in Game Over: niente affitto"
+msgstr "owner in Game Over: no rent"
+
+#: src/games/boardrent/skins.tsx
+msgid "in Game Over, non si paga affitto"
+msgstr "in Game Over, no rent to pay"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: niente affitto per {square}, {owner} in Game Over"
+msgstr "{name}: no rent for {square}, {owner} in Game Over"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: in Game Over"
+msgstr "{name}: in Game Over"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: dadi {a}+{b}, ancora in Game Over"
+msgstr "{name}: dice {a}+{b}, still in Game Over"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: fuori dal Game Over con un doppio"
+msgstr "{name}: out of Game Over with a double"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: fuori dal Game Over a pagamento"
+msgstr "{name}: paid to get out of Game Over"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: fuori dal Game Over con la carta"
+msgstr "{name}: out of Game Over with the card"
+
+#: src/games/boardrent/skins.tsx
+msgid "Uscita dal Game Over"
+msgstr "Way out of Game Over"
+
+#: src/games/boardrent/skins.tsx
+msgid "Vite Extra"
+msgstr "Extra Lives"
+
+#: src/games/boardrent/skins.tsx
+msgid "Vite Extra: {cards}"
+msgstr "Extra Lives: {cards}"
+
+#: src/games/boardrent/skins.tsx
+msgid "{title}: Vite Extra"
+msgstr "{title}: Extra Lives"
+
+#: src/games/boardrent/skins.tsx
+msgid "Prima vendi i Cabinati del gruppo"
+msgstr "First sell the Cabinets of the group"
+
+#: src/games/boardrent/skins.tsx
+msgid "Non ci sono Cabinati da vendere"
+msgstr "There are no Cabinets to sell"
+
+#: src/games/boardrent/skins.tsx
+msgid "C'è già una Sala Giochi"
+msgstr "There is already an Arcade"
+
+#: src/games/boardrent/skins.tsx
+msgid "Non hai abbastanza Gettoni"
+msgstr "You don't have enough Tokens"
+
+#: src/games/boardrent/skins.tsx
+msgid "Non ci sono abbastanza Gettoni per lo scambio"
+msgstr "There aren't enough Tokens for the trade"
 
 #: src/games/briscola/BriscolaLocal.tsx
 #: src/games/ludo/LudoLocal.tsx
