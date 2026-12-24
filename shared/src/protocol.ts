@@ -296,6 +296,8 @@ export interface ClientToServer {
   'room:leave': (p?: { code: string }) => void;
   /** The host changes the rule variants (not during the game). */
   'room:options': (p: { options: unknown }, ack: (r: Ack) => void) => void;
+  /** The host hands the role over to another player in the room (not during the game). */
+  'room:host': (p: { playerId: PlayerId }, ack: (r: Ack) => void) => void;
   'game:start': (ack: (r: Ack) => void) => void;
   /** After a game: asks for the rematch (`want`), or takes the request back. */
   'game:rematch': (p: { want: boolean }, ack: (r: Ack) => void) => void;
