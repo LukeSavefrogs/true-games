@@ -2829,58 +2829,58 @@ main:has(.reactions):not(:has(.game-bar)) {
 .profile-head .avatar-frame .avatar {
   box-shadow: none;
 }
-.frame-legno {
+.frame-wood {
   --frame: repeating-linear-gradient(115deg, #8a5a2b 0 3px, #a8733d 3px 5px, #6f4520 5px 7px);
 }
-.frame-bronzo {
+.frame-bronze {
   --frame: conic-gradient(from 30deg, #8c4f24, #d99a62, #7a3f17, #c98245, #8c4f24);
 }
-.frame-argento {
+.frame-silver {
   --frame: conic-gradient(from 30deg, #8f98a3, #f1f4f7, #7c8591, #dfe4ea, #8f98a3);
 }
-.frame-oro {
+.frame-gold {
   --frame: conic-gradient(from 30deg, #b07d12, #ffe38a, #a06a00, #f7c948, #b07d12);
   --glow: rgb(247 201 72 / 0.35);
 }
-.frame-smeraldo {
+.frame-emerald {
   --ring: max(2.5px, calc(var(--avatar-size) * 0.1));
   --frame: conic-gradient(from 30deg, #046c4e, #6ee7b7, #065f46, #34d399, #046c4e);
   --glow: rgb(16 185 129 / 0.4);
 }
-.frame-zaffiro {
+.frame-sapphire {
   --ring: max(2.5px, calc(var(--avatar-size) * 0.1));
   --frame: conic-gradient(from 30deg, #1e3a8a, #93c5fd, #1d4ed8, #60a5fa, #1e3a8a);
   --glow: rgb(59 130 246 / 0.45);
 }
-.frame-rubino {
+.frame-ruby {
   --ring: max(2.5px, calc(var(--avatar-size) * 0.1));
   --frame: conic-gradient(from 30deg, #7f1d1d, #fca5a5, #b91c1c, #f87171, #7f1d1d);
   --glow: rgb(239 68 68 / 0.45);
 }
 /* From Ametista on, the ring turns slowly. */
-.frame-ametista,
-.frame-diamante,
-.frame-cosmo {
+.frame-amethyst,
+.frame-diamond,
+.frame-cosmos {
   --ring: max(3px, calc(var(--avatar-size) * 0.12));
 }
-.frame-ametista::after,
-.frame-diamante::after,
-.frame-cosmo::after {
+.frame-amethyst::after,
+.frame-diamond::after,
+.frame-cosmos::after {
   animation: frame-turn 6s linear infinite;
 }
-.frame-ametista {
+.frame-amethyst {
   --frame: conic-gradient(from var(--frame-turn), #581c87, #e9d5ff, #7e22ce, #c084fc, #581c87);
   --glow: rgb(168 85 247 / 0.5);
 }
-.frame-diamante {
+.frame-diamond {
   --frame: conic-gradient(from var(--frame-turn), #e0f2fe, #a5f3fc, #ffffff, #c7d2fe, #fbcfe8, #e0f2fe);
   --glow: rgb(165 243 252 / 0.6);
 }
-.frame-cosmo {
+.frame-cosmos {
   --frame: conic-gradient(from var(--frame-turn), #f43f5e, #f59e0b, #84cc16, #06b6d4, #6366f1, #d946ef, #f43f5e);
   --glow: rgb(217 70 239 / 0.55);
 }
-.frame-cosmo::after {
+.frame-cosmos::after {
   animation-duration: 3s;
 }
 @keyframes frame-turn {

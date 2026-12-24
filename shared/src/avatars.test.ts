@@ -15,10 +15,10 @@ describe('catalogue', () => {
   });
 
   it('looks avatars up by id', () => {
-    expect(isAvatarId('gatto')).toBe(true);
-    expect(isAvatarId('unicorno')).toBe(false);
+    expect(isAvatarId('cat')).toBe(true);
+    expect(isAvatarId('unicorn')).toBe(false);
     expect(isAvatarId(null)).toBe(false);
-    expect(getAvatar('gatto')?.name).toBe('Gatto');
+    expect(getAvatar('cat')?.name).toBe('Gatto');
     expect(getAvatar(null)).toBeUndefined();
   });
 });

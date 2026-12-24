@@ -68,13 +68,13 @@ describe('rooms', () => {
   it("shows players' avatar, title and frame, updated when they come back", () => {
     const { lobby } = setup();
     const room = created(lobby);
-    lobby.join('anna', 's-anna', 'Anna', { avatar: 'gatto', title: 'veterano', frame: 'oro' }, room.code);
+    lobby.join('anna', 's-anna', 'Anna', { avatar: 'cat', title: 'veteran', frame: 'gold' }, room.code);
     expect(room.view(null).players.map(({ avatar, title, frame }) => ({ avatar, title, frame }))).toEqual([
       { avatar: null, title: null, frame: null },
-      { avatar: 'gatto', title: 'veterano', frame: 'oro' },
+      { avatar: 'cat', title: 'veteran', frame: 'gold' },
     ]);
-    lobby.join('anna', 's-anna2', 'Anna', { avatar: 'gatto', title: null, frame: 'argento' }, room.code);
-    expect(room.view(null).players[1]).toMatchObject({ title: null, frame: 'argento', connected: true });
+    lobby.join('anna', 's-anna2', 'Anna', { avatar: 'cat', title: null, frame: 'silver' }, room.code);
+    expect(room.view(null).players[1]).toMatchObject({ title: null, frame: 'silver', connected: true });
   });
 
   it('refuses players when full', () => {
