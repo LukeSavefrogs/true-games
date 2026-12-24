@@ -9,8 +9,11 @@ import { Avatar } from './Avatar';
 import { LanguageChoice } from './LanguagePicker';
 import { ThemeChoice } from './ThemeChoice';
 
-/** Avatar button of the top bar, opening profile, friends, what's new, language and theme. */
-export function AccountMenu() {
+/**
+ * Avatar button of the top bar, and of the bar of a room where that one is hidden,
+ * opening profile, friends, what's new, language and theme.
+ */
+export function AccountMenu({ inBar = false }: { inBar?: boolean }) {
   const account = useAccount();
   const requests = useFriends().view?.incoming.length ?? 0;
   const [open, setOpen] = useState(false);
@@ -22,7 +25,10 @@ export function AccountMenu() {
   const name = account?.username ?? t`Guest`;
   const label = requests
     ? plural(requests, { one: 'Menu, # friend request', other: 'Menu, # friend requests' })
-    : t`Menu`;
+    : inBar
+      ? // Its button is in a menu already.
+        t`Profile`
+      : t`Menu`;
 
   return (
     <Popover.Root open={open} onOpenChange={setOpen}>

@@ -3,6 +3,7 @@ import type { PlayerId } from '@veroplay/shared';
 import { ArrowLeft, ChevronDown, Menu, Trophy } from 'lucide-react';
 import { useCallback, useId, useRef, useSyncExternalStore, type ReactNode } from 'react';
 import { Link } from 'react-router';
+import { AccountMenu } from './AccountMenu';
 import { MuteButton } from './AudioSettings';
 import { Avatar } from './Avatar';
 import { ReactionContent } from './Reactions';
@@ -131,6 +132,7 @@ export function GameBar({ title, onExit, me = '', lobby = false, onHost, links, 
                 <Link to="/leaderboard" className="room-code" aria-label={t`Leaderboard`} title={t`Leaderboard`}>
                   <Trophy size={16} />
                 </Link>
+                <AccountMenu inBar />
               </>
             )}
             {links}

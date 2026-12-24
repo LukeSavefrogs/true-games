@@ -171,6 +171,14 @@ test('online room: the bar is there while waiting for the game', async ({ browse
   await bar.getByRole('button', { name: /Regole/ }).click();
   await expect(anna.getByRole('dialog', { name: /Regole/ })).toBeVisible();
   await anna.getByRole('button', { name: 'Chiudi' }).click();
+  // The profile is there too, and coming back the seat is still yours.
+  await bar.getByRole('button', { name: 'Profilo' }).click();
+  await anna.getByRole('button', { name: 'Tema: notte' }).click();
+  await expect(bar.getByRole('button', { name: 'Profilo' })).toBeVisible();
+  await anna.getByRole('link', { name: /Accedi o registrati/ }).click();
+  await expect(anna).toHaveURL(/\/account$/);
+  await anna.goBack();
+  await expect(players).toContainText('Anna');
   // On a computer they are in the bar, once.
   await anna.setViewportSize({ width: 1366, height: 768 });
   await expect(bar.locator('.players')).toContainText('Anna');

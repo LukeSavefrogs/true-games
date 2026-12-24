@@ -226,6 +226,9 @@
   align-items: center;
   gap: 0.5rem;
 }
+.bar-links .account-toggle {
+  border-color: var(--line);
+}
 /* The crowns to change host line up at the end. */
 .game-bar .players .make-host {
   margin: 0 0.1rem 0 auto;
