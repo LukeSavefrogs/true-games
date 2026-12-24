@@ -36,7 +36,7 @@ Attiva **Non disponibile** nel profilo per giocare senza essere disturbato.
 - Nessuno può invitarti o mandarti richieste di amicizia.
 - Puoi usare il sito e giocare come sempre.
 
-Vale su tutti i dispositivi su cui hai il sito aperto. Si disattiva quando chiudi il sito ovunque. Se usi le [notifiche](#notifiche), da quel momento gli amici possono di nuovo invitarti.
+Vale su tutti i dispositivi su cui hai il sito aperto. Si disattiva quando chiudi il sito ovunque. Se perdi solo la connessione, per esempio con il telefono bloccato, resta attivo per un po' (di solito 30 minuti). Se usi le [notifiche](#notifiche), da quel momento gli amici possono di nuovo invitarti.
 
 ## Amici
 

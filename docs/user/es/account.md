@@ -36,7 +36,7 @@ Activa **No disponible** en el perfil para jugar sin que te molesten.
 - Nadie puede invitarte ni enviarte solicitudes de amistad.
 - Puedes usar el sitio y jugar como siempre.
 
-Vale en todos los dispositivos donde tengas el sitio abierto. Se desactiva cuando cierras el sitio en todos. Si usas las [notificaciones](#notificaciones), desde ese momento tus amigos pueden volver a invitarte.
+Vale en todos los dispositivos donde tengas el sitio abierto. Se desactiva cuando cierras el sitio en todos. Si solo pierdes la conexión, por ejemplo con el móvil bloqueado, sigue activo un rato (normalmente 30 minutos). Si usas las [notificaciones](#notificaciones), desde ese momento tus amigos pueden volver a invitarte.
 
 ## Amigos
 

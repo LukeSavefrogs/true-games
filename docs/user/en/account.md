@@ -36,7 +36,7 @@ Turn on **Unavailable** in the profile to play without being disturbed.
 - Nobody can invite you or send you friend requests.
 - You can use the site and play as usual.
 
-It applies to every device you have the site open on. It turns off when you close the site everywhere. If you use [notifications](#notifications), friends can then invite you again.
+It applies to every device you have the site open on. It turns off when you close the site everywhere. If you only lose the connection, for example with the phone locked, it stays on for a while (usually 30 minutes). If you use [notifications](#notifications), friends can then invite you again.
 
 ## Friends
 
