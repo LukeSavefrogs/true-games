@@ -7,9 +7,14 @@ import {
   type BoardRentThemeId,
 } from '@veroplay/shared';
 import {
+  Bike,
   Bird,
+  BookHeart,
+  CakeSlice,
+  Candy,
   Car,
   Cat,
+  ChefHat,
   CircleParking,
   CircleQuestionMark,
   ClockAlert,
@@ -17,6 +22,7 @@ import {
   Droplets,
   Fish,
   Flag,
+  Flame,
   Gem,
   Gift,
   HandCoins,
@@ -25,18 +31,25 @@ import {
   Landmark,
   Lightbulb,
   MapPinOff,
+  Motorbike,
   Plane,
   Rabbit,
+  ReceiptText,
   Rocket,
   Sailboat,
   ScrollText,
+  ShoppingCart,
   Siren,
   Squirrel,
   TrainFront,
+  Truck,
   Turtle,
+  Wheat,
 } from 'lucide-react';
-import { createContext, useContext, type ComponentType, type ReactNode } from 'react';
+import { createContext, useContext, type ReactNode } from 'react';
 import { tr } from '../../i18n';
+import { CakeCastle, CandyArch, ChocolateCoin, CocoaCup, GlassCase } from './SweetArt';
+import { CreamPuff, Cupcake, Macaron, RollingPin, Teaspoon, WeddingCake, Whisk } from './SweetIcons';
 import {
   BulletTrain,
   BulletTrainFront,
@@ -105,10 +118,10 @@ interface Look {
   decks: Record<BoardRentDeck, GameIcon>;
   /** Icon of a square, if it has one. */
   square: (at: number) => GameIcon | null;
-  /** Behind the decks and the dice. */
-  scene?: ComponentType;
   /** Next to who is in prison, and on its square if it has no icon. */
   jail?: GameIcon;
+  /** Behind the decks and the dice, in the middle of the board. */
+  scene?: ReactNode;
   /** An amount of money, in a text. */
   money: (amount: number) => string;
   /** The same where there is little room: the squares and the list of the players. */
@@ -218,6 +231,95 @@ const classic = skin('classic', {
   },
 });
 
+const SWEETS_SQUARES: Partial<Record<number, GameIcon>> = {
+  0: CandyArch,
+  4: Candy,
+  5: Truck,
+  12: Wheat,
+  15: Bike,
+  20: CocoaCup,
+  25: Motorbike,
+  28: Candy,
+  30: Flame,
+  35: ShoppingCart,
+  38: ReceiptText,
+};
+
+const sweets = skin('sweets', {
+  className: 'sweets',
+  pawns: [
+    { icon: Whisk, name: () => t`Frusta` },
+    { icon: RollingPin, name: () => t`Mattarello` },
+    { icon: Cupcake, name: () => t`Cupcake` },
+    { icon: Macaron, name: () => t`Macaron` },
+    { icon: Teaspoon, name: () => t`Cucchiaino` },
+    { icon: ChefHat, name: () => t`Cappello da chef` },
+    { icon: CakeSlice, name: () => t`Fetta di torta` },
+    { icon: CreamPuff, name: () => t`Bignè` },
+  ],
+  house: Cupcake,
+  hotel: WeddingCake,
+  decks: { chance: Cupcake, chest: BookHeart },
+  square: (at) => SWEETS_SQUARES[at] ?? null,
+  jail: GlassCase,
+  scene: <CakeCastle />,
+  money: (amount) => plural(amount, { one: '# Goccia', other: '# Gocce' }),
+  price: (amount) => (
+    <span className="br-drops">
+      {amount}
+      <ChocolateCoin />
+    </span>
+  ),
+  coin: <ChocolateCoin size={16} />,
+  words: {
+    level: (level) =>
+      level === BOARD_RENT_HOTEL
+        ? t`Torta nuziale a 3 piani`
+        : plural(level, { 0: 'nessun Cupcake', one: '# Cupcake', other: '# Cupcake' }),
+    hotel: () => t`Torta nuziale a 3 piani`,
+    houses: (n) => t`Cupcake: ${n}`,
+    withHouses: (n) => plural(n, { one: 'Con # Cupcake', other: 'Con # Cupcake' }),
+    withHotel: () => t`Con Torta nuziale a 3 piani`,
+    withStations: (n) => plural(n, { one: 'Con # mezzo di consegna', other: 'Con # mezzi di consegna' }),
+    buildCost: (amount) => t`Costo Cupcake / Torta nuziale: ${amount} ciascuno`,
+    eachBuilding: (amount) => t`Ogni Cupcake o Torta nuziale: ${amount}`,
+    buildEvenly: () =>
+      t`Costruisci in modo uniforme: prima un Cupcake su ogni proprietà del gruppo, poi il secondo. Dopo 4 Cupcake viene la Torta nuziale a 3 piani. Vendendo riprendi metà del costo.`,
+    buildWhereStopped: () =>
+      t`Puoi costruire solo sulla proprietà dove ti sei appena fermato, se hai tutto il gruppo. Dopo 4 Cupcake viene la Torta nuziale a 3 piani. Vendendo riprendi metà del costo.`,
+    raiseHint: () =>
+      t`Scegli i Cupcake da vendere e le proprietà da ipotecare: si fa tutto insieme. Per ipotecare un gruppo, prima vendi tutti i suoi Cupcake.`,
+    keepHouse: (name) => t`Tieni il Cupcake su ${name}`,
+    housesSold: (n) => plural(n, { one: '# Cupcake venduto', other: '# Cupcake venduti' }),
+    debtHint: (missing, worth) => t`Ti mancano ${missing}: vendi Cupcake o ipoteca. Puoi ricavare in tutto ${worth}.`,
+    salary: (name, amount) => t`${name}: passaggio dall'Apertura Forno, +${amount}`,
+    inJail: () => t`Nel Frigo`,
+    youInJail: () => t`Sei nel Frigo`,
+    ownerInJail: () => t`proprietario nel Frigo: niente affitto`,
+    noRent: () => t`nel Frigo, non si paga affitto`,
+    spared: (name, square, owner) => t`${name}: niente affitto per ${square}, ${owner} nel Frigo`,
+    jailed: (name) => t`${name}: nel Frigo`,
+    stuck: (name, [a, b]) => t`${name}: dadi ${a}+${b}, ancora nel Frigo`,
+    freed: (name, how) =>
+      how === 'double'
+        ? t`${name}: fuori dal Frigo con un doppio`
+        : how === 'fee'
+          ? t`${name}: fuori dal Frigo a pagamento`
+          : t`${name}: fuori dal Frigo con la carta`,
+    jailFee: () => t`Uscita dal Frigo`,
+    freeCards: () => t`Pass di sbrinamento`,
+    freeCardsCount: (cards) => t`Pass di sbrinamento: ${cards}`,
+    freeCardsOf: (title) => t`${title}: Pass di sbrinamento`,
+  },
+  errors: {
+    'Prima vendi le case del gruppo': () => t`Prima vendi i Cupcake del gruppo`,
+    'Non ci sono case da vendere': () => t`Non ci sono Cupcake da vendere`,
+    "C'è già un albergo": () => t`C'è già una Torta nuziale`,
+    'Non hai abbastanza soldi': () => t`Non hai abbastanza Gocce`,
+    'Non ci sono abbastanza soldi per lo scambio': () => t`Non ci sono abbastanza Gocce per lo scambio`,
+  },
+});
+
 const JAPAN_SQUARES: Partial<Record<number, GameIcon>> = {
   0: StationScene,
   4: HandCoins,
@@ -245,7 +347,7 @@ const japan = skin('japan', {
   hotel: NeonTower,
   decks: { chance: BulletTrainFront, chest: ScrollText },
   square: (at) => JAPAN_SQUARES[at] ?? (BOARD_RENT_SQUARES[at].kind === 'station' ? BulletTrain : null),
-  scene: FujiScene,
+  scene: <FujiScene />,
   jail: MapPinOff,
   money: (amount) => t`${amount} yen`,
   price: (amount) => (
@@ -307,7 +409,7 @@ const japan = skin('japan', {
   },
 });
 
-const SKINS: Readonly<Record<BoardRentThemeId, BoardRentSkin>> = { classic, japan };
+const SKINS: Readonly<Record<BoardRentThemeId, BoardRentSkin>> = { classic, sweets, japan };
 
 /** Games started before the themes have none. */
 export const skinOf = (theme: BoardRentThemeId | undefined) => SKINS[theme ?? 'classic'];

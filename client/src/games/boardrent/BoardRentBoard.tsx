@@ -89,7 +89,7 @@ interface Props {
 export function BoardRentBoard({ view, pos, name, focus, built, onOpen, children }: Props) {
   const skin = useSkin();
   const { squareName, price } = skin;
-  const { jail: Jail, scene: Scene } = skin;
+  const Jail = skin.jail;
   return (
     <div className="br-board">
       {BOARD_RENT_SQUARES.map((sq, at) => {
@@ -143,7 +143,7 @@ export function BoardRentBoard({ view, pos, name, focus, built, onOpen, children
         );
       })}
       <div className="br-middle">
-        {Scene && <Scene />}
+        {skin.scene}
         {children}
       </div>
       {view.players.map((id, i) => {
