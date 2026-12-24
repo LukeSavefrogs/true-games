@@ -4616,6 +4616,7 @@ msgid "Install TRUESAVE to open it like an app, even in full screen."
 msgstr "Instala TRUESAVE para abrirlo como una app, incluso a pantalla completa."
 
 #: src/components/InstallBanner.tsx
+#: src/games/papersecrets/StoryImageDialog.tsx
 #: src/pages/RoomPage.tsx
 msgid "Share"
 msgstr "Compartir"
@@ -4720,6 +4721,7 @@ msgstr "Progreso hacia el nivel {next}"
 #: src/components/LoadingScreen.tsx
 #: src/components/Missions.tsx
 #: src/games/lazyGame.tsx
+#: src/games/papersecrets/StoryImageDialog.tsx
 #: src/pages/AccountPage.tsx
 #: src/pages/ChangelogPage.tsx
 #: src/pages/UserPage.tsx
@@ -11657,6 +11659,7 @@ msgid "2–10 players"
 msgstr "2–10 jugadores"
 
 #: src/games/index.ts
+#: src/games/papersecrets/PaperSecretsStories.tsx
 msgid "Paper Secrets"
 msgstr "Secretos de papel"
 
@@ -12590,6 +12593,15 @@ msgid "answer of the game"
 msgstr "respuesta del juego"
 
 #: src/games/papersecrets/PaperSecretsStories.tsx
+msgid "“{text}”"
+msgstr "«{text}»"
+
+#: src/games/papersecrets/PaperSecretsStories.tsx
+#: src/games/papersecrets/StoryImageDialog.tsx
+msgid "Export as image"
+msgstr "Exportar como imagen"
+
+#: src/games/papersecrets/PaperSecretsStories.tsx
 msgid "{owner}'s sheet"
 msgstr "La hoja de {owner}"
 
@@ -12628,6 +12640,22 @@ msgstr "Rondas"
 #: src/games/papersecrets/PaperSecretsStories.tsx
 msgid "Round {n}"
 msgstr "Ronda {n}"
+
+#: src/games/papersecrets/StoryImageDialog.tsx
+msgid "Image not created, try again"
+msgstr "Imagen no creada, inténtalo de nuevo"
+
+#: src/games/papersecrets/StoryImageDialog.tsx
+msgid "The sheet with the story"
+msgstr "El papel con la historia"
+
+#: src/games/papersecrets/StoryImageDialog.tsx
+msgid "Download"
+msgstr "Descargar"
+
+#: src/games/papersecrets/StoryImageDialog.tsx
+msgid "Image not shared: download it instead"
+msgstr "Imagen no compartida: descárgala"
 
 #: src/games/papersecrets/paperSecretsTexts.ts
 msgid "Who? (him)"

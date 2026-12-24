@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { expect, test, type Browser, type Page } from '@playwright/test';
 import { open } from './helpers';
 
@@ -78,7 +79,49 @@ test('online room: two players fold the sheets and read the stories', async ({ b
     await expect(page.getByText(`${second} 1`)).toBeVisible();
     await expect(page.getByText(`${second} 7`)).toBeVisible();
   }
+  // The image of the story opens in a window: Anna's browser only downloads it, Bruno's has a share menu.
+  await anna.evaluate(() => Object.assign(navigator, { canShare: () => false }));
+  await anna.getByRole('button', { name: 'Esporta come immagine' }).click();
+  const annaImage = anna.getByRole('dialog', { name: 'Esporta come immagine' });
+  await expect(annaImage.getByRole('img')).toBeVisible();
+  // The story is written on it: a failed drawing would leave only the paper.
+  const ink = await annaImage.getByRole('img').evaluate(async (img: HTMLImageElement) => {
+    await img.decode();
+    const canvas = Object.assign(document.createElement('canvas'), {
+      width: img.naturalWidth,
+      height: img.naturalHeight,
+    });
+    const context = canvas.getContext('2d')!;
+    context.drawImage(img, 0, 0);
+    const { data } = context.getImageData(0, 0, canvas.width, canvas.height);
+    let dark = 0;
+    for (let i = 0; i < data.length; i += 4) if (data[i] < 80 && data[i + 1] < 80) dark++;
+    return dark;
+  });
+  expect(ink).toBeGreaterThan(5_000);
+  await expect(annaImage.getByRole('button', { name: 'Condividi' })).toHaveCount(0);
+  const download = anna.waitForEvent('download');
+  await annaImage.getByRole('link', { name: 'Scarica' }).click();
+  expect((await download).suggestedFilename()).toBe('Segreti di carta 1-1.jpg');
+  const jpeg = await readFile(await (await download).path());
+  expect(jpeg.subarray(0, 3).toString('hex')).toBe('ffd8ff');
+  await annaImage.getByRole('button', { name: 'Chiudi' }).click();
+  await bruno.evaluate(() =>
+    Object.assign(navigator, {
+      canShare: () => true,
+      share: async ({ files }: ShareData) => Object.assign(window, { shared: files![0].name }),
+    }),
+  );
+  await bruno.getByRole('button', { name: 'Esporta come immagine' }).click();
+  const brunoImage = bruno.getByRole('dialog', { name: 'Esporta come immagine' });
+  await brunoImage.getByRole('button', { name: 'Condividi' }).click();
+  await bruno.waitForFunction(() => 'shared' in window);
+  expect(await bruno.evaluate(() => (window as { shared?: string }).shared)).toBe('Segreti di carta 1-1.jpg');
   await anna.getByRole('button', { name: 'Prossima storia' }).click();
+  // The window stays open when the host moves on.
+  await expect(bruno.locator('.ps-paper').getByText(`${second} 0`)).toBeVisible();
+  await expect(brunoImage.getByRole('img')).toBeVisible();
+  await brunoImage.getByRole('button', { name: 'Chiudi' }).click();
   await expect(bruno.getByRole('heading', { name: `Il foglietto di ${second}` })).toBeVisible();
   await expect(bruno.getByText(`${second} 0`)).toBeVisible();
   await anna.getByRole('button', { name: 'Nascondi i nomi' }).click();
