@@ -10,39 +10,35 @@ const SCORING: BriscolaRank[] = [1, 3, 10, 9, 8];
 export function BriscolaRules() {
   return (
     <RulesSections
-      goal={<p>{t`Fare più di 60 punti dei 120 in palio, con le carte prese nelle mani.`}</p>}
+      goal={<p>{t`Score more than 60 of the 120 points at stake, with the cards you take in the tricks.`}</p>}
       play={
         <>
           <p>
-            {t`Si gioca in 2 oppure in 4 a coppie, con le 40 carte italiane: 3 carte a testa. L'ultima carta del mazzo resta scoperta e il suo seme è la briscola, il seme più forte.`}
+            {t`Played by 2, or by 4 in pairs, with the 40 Italian cards: 3 cards each. The last card of the deck stays face up and its suit is the trump, the strongest suit.`}
           </p>
-          <RulesExample
-            className="bc-area"
-            caption={t`La carta scoperta sotto il mazzo indica la briscola: qui Spade.`}
-          >
+          <RulesExample className="bc-area" caption={t`The face-up card under the deck shows the trump: here Swords.`}>
             <CardBack />
             <PlayingCard card={{ suit: 'swords', rank: 4 }} />
           </RulesExample>
           <p>
             <Trans>
-              {/* biome-ignore lint/suspicious/noSuspiciousSemicolonInJsx: a semicolon in the Italian text */}A turno
-              ognuno gioca una carta, senza obbligo di rispondere al seme. Prende la <b>briscola più alta</b>; se non ce
-              ne sono, la carta più alta del <b>seme giocato per primo</b>. Chi prende raccoglie le carte, gioca per
-              primo la mano dopo e tutti pescano una carta.
+              In turn everyone plays a card, with no need to follow suit. The <b>highest trump</b> takes the trick; if
+              there is none, the highest card of the <b>suit led first</b>. Whoever takes it collects the cards, leads
+              the next trick and everyone draws a card.
             </Trans>
           </p>
-          <RulesExample className="bc-area" caption={t`Con briscola Spade, il 2 di spade batte l'asso di coppe.`}>
+          <RulesExample className="bc-area" caption={t`With Swords as trump, the 2 of swords beats the ace of cups.`}>
             <PlayingCard card={{ suit: 'cups', rank: 1 }} />
             <RulesArrow />
             <PlayingCard card={{ suit: 'swords', rank: 2 }} highlight />
           </RulesExample>
-          <p>{t`Dalla più forte: Asso, 3, Re, Cavallo, Fante, poi 7, 6, 5, 4 e 2.`}</p>
+          <p>{t`From the strongest: Ace, 3, King, Knight, Jack, then 7, 6, 5, 4 and 2.`}</p>
         </>
       }
       win={
         <>
-          <p>{t`Finite le carte si contano i punti presi:`}</p>
-          <RulesExample className="bc-area" caption={t`Le altre carte valgono 0.`}>
+          <p>{t`When the cards run out, the points taken are counted:`}</p>
+          <RulesExample className="bc-area" caption={t`The other cards are worth 0.`}>
             {SCORING.map((rank) => {
               const c: BriscolaCard = { suit: 'coins', rank };
               const points = BRISCOLA_VALUES[rank];
@@ -54,9 +50,9 @@ export function BriscolaRules() {
               );
             })}
           </RulesExample>
-          <p>{t`Vince chi supera i 60 punti (in 4, sommando quelli della coppia). Con 60 a 60 è pareggio.`}</p>
+          <p>{t`Whoever goes over 60 points wins (with 4, adding up the pair's points). 60 to 60 is a draw.`}</p>
           <p>
-            {t`Con la durata "Al meglio di 3" si giocano più mani: vince la partita chi ne vince per primo 2. Una mano finita 60 a 60 non conta per nessuno e se ne gioca un'altra.`}
+            {t`With the "Best of 3" length you play several hands: the first to win 2 wins the game. A hand ending 60 all counts for nobody, and another one is played.`}
           </p>
         </>
       }

@@ -14,13 +14,13 @@ export function PaperSecretsRules() {
   const example = PAPERSECRETS_STEPS.map((step) => ({ text: tr(QUESTIONS[step].example).replace(/^\S+\s+/, '') }));
   return (
     <RulesSections
-      goal={<p>{t`Scrivere insieme storie assurde, senza sapere cosa hanno scritto gli altri.`}</p>}
+      goal={<p>{t`Write absurd stories together, without knowing what the others wrote.`}</p>}
       play={
         <>
-          <p>{t`Ognuno inizia un foglietto. Si gioca tutti insieme: a ogni domanda rispondi sul foglietto che hai davanti, poi lo pieghi e passa al giocatore dopo.`}</p>
+          <p>{t`Everyone starts a sheet. You all play at once: for each question you answer on the sheet in front of you, then fold it and it goes to the next player.`}</p>
           <p>
             <Trans>
-              Le domande sono {count}, sempre in quest'ordine. Per ognuna hai {seconds} secondi.
+              There are {count} questions, always in this order. You have {seconds} seconds for each.
             </Trans>
           </p>
           <ol>
@@ -29,13 +29,13 @@ export function PaperSecretsRules() {
             ))}
           </ol>
           <ul>
-            <li>{t`Non vedi mai le risposte già scritte: sono piegate via.`}</li>
-            <li>{t`Premi «Finisci il turno» per piegare il foglio. Appena tutti hanno finito, si passa alla domanda dopo.`}</li>
-            <li>{t`Se il tempo finisce prima che tu scriva qualcosa, il gioco risponde al posto tuo.`}</li>
-            <li>{t`Le storie si leggono in ordine sparso, senza sapere chi ha scritto cosa: solo l'host può svelarlo a tutti, con «Mostra i nomi».`}</li>
-            <li>{t`L'host sceglie quanti round giocare: in ogni round ognuno inizia un foglietto nuovo.`}</li>
+            <li>{t`You never see the answers already written: they are folded away.`}</li>
+            <li>{t`Press “End your turn” to fold the sheet. As soon as everyone is done, the next question starts.`}</li>
+            <li>{t`If time runs out before you write anything, the game answers for you.`}</li>
+            <li>{t`The stories are read in random order, without knowing who wrote what: only the host can reveal it to everyone, with «Show names».`}</li>
+            <li>{t`The host chooses how many rounds to play: each round, everyone starts a new sheet.`}</li>
           </ul>
-          <RulesExample caption={t`Alla fine il foglietto si apre e si legge la storia.`} className="ps-example">
+          <RulesExample caption={t`At the end the sheet is unfolded and the story is read.`} className="ps-example">
             <div className="ps-paper">
               <Story lines={example} />
             </div>
@@ -43,7 +43,7 @@ export function PaperSecretsRules() {
         </>
       }
       win={
-        <p>{t`Non vince nessuno: alla fine di ogni round l'host apre i foglietti per tutti, una storia alla volta. Online tutti ricevono gli stessi punti, come in un pareggio.`}</p>
+        <p>{t`Nobody wins: at the end of each round the host unfolds the sheets for everyone, one story at a time. Online everyone gets the same points, as in a draw.`}</p>
       }
     />
   );

@@ -53,12 +53,12 @@ describe('line4', () => {
     const label = (id: string, value: string) =>
       LINE4_OPTIONS.find((o) => o.id === id)!.choices!.find((c) => c.value === value)!.label;
     for (const [value, [c, r]] of Object.entries(LINE4_BIG_SIZES)) {
-      expect(label('size', value)).toBe(`${c} colonne × ${r} righe`);
+      expect(label('size', value)).toBe(`${c} columns × ${r} rows`);
     }
-    expect(label('timer', 'turn15')).toContain(`${LINE4_TURN_SECONDS.turn15} secondi`);
-    expect(label('timer', 'turn30')).toContain(`${LINE4_TURN_SECONDS.turn30} secondi`);
-    expect(label('timer', 'clock3')).toContain(`${LINE4_CLOCK_MINUTES.clock3} minuti`);
-    expect(label('timer', 'clock5')).toContain(`${LINE4_CLOCK_MINUTES.clock5} minuti`);
+    expect(label('timer', 'turn15')).toContain(`${LINE4_TURN_SECONDS.turn15} seconds`);
+    expect(label('timer', 'turn30')).toContain(`${LINE4_TURN_SECONDS.turn30} seconds`);
+    expect(label('timer', 'clock3')).toContain(`${LINE4_CLOCK_MINUTES.clock3} minutes`);
+    expect(label('timer', 'clock5')).toContain(`${LINE4_CLOCK_MINUTES.clock5} minutes`);
   });
 
   it('drops discs to the bottom of the column', () => {
@@ -70,19 +70,19 @@ describe('line4', () => {
 
   it('rejects invalid moves', () => {
     const s = setup();
-    expect(line4.checkMove(s, { col: 0 }, 'b')).toEqual({ ok: false, error: 'Non è il tuo turno' });
+    expect(line4.checkMove(s, { col: 0 }, 'b')).toEqual({ ok: false, error: "It's not your turn" });
     for (const move of [{ col: 7 }, { col: -1 }, { col: 1.5 }, { col: '1' }, {}, null, 3]) {
-      expect(line4.checkMove(s, move, 'a')).toEqual({ ok: false, error: 'Mossa non valida' });
+      expect(line4.checkMove(s, move, 'a')).toEqual({ ok: false, error: 'Invalid move' });
     }
     const full = play(s, 0, 0, 0, 0, 0, 0);
-    expect(line4.checkMove(full, { col: 0 }, 'a')).toEqual({ ok: false, error: 'Colonna piena' });
+    expect(line4.checkMove(full, { col: 0 }, 'a')).toEqual({ ok: false, error: 'Column full' });
   });
 
   it('detects horizontal, vertical and diagonal wins', () => {
     const h = play(setup(), 0, 0, 1, 1, 2, 2, 3);
     expect(line4.result(h)).toEqual({ winners: ['a'] });
     expect(h.winLine).toEqual([0, 1, 2, 3]);
-    expect(line4.checkMove(h, { col: 4 }, 'b')).toEqual({ ok: false, error: 'La partita è finita' });
+    expect(line4.checkMove(h, { col: 4 }, 'b')).toEqual({ ok: false, error: 'The game is over' });
 
     const v = play(setup(), 0, 1, 0, 1, 0, 1, 6, 1);
     expect(line4.result(v)).toEqual({ winners: ['b'] });
@@ -182,7 +182,7 @@ describe('line4', () => {
       expect(line4.deadline!(lost)).toBeNull();
       // A move arriving after the clock ran out, before the server applies it, is refused.
       vi.setSystemTime(200_001);
-      expect(line4.checkMove(s, { col: 3 }, 'b')).toEqual({ ok: false, error: 'Tempo scaduto' });
+      expect(line4.checkMove(s, { col: 3 }, 'b')).toEqual({ ok: false, error: "Time's up" });
       vi.useRealTimers();
     });
   });

@@ -111,38 +111,38 @@ export function FarkleTable({ view, name, you, tagYou = false, controls, onMove,
       notice = (
         <span className="fk-bad">
           {isYou(player)
-            ? t`Farkle! Nessuna combinazione: perdi ${ph({ p: pts })} punti del turno`
-            : t`Farkle! ${ph({ who })} perde ${ph({ p: pts })} punti del turno`}
+            ? t`Farkle! No combination: you lose ${ph({ p: pts })} turn points`
+            : t`Farkle! ${ph({ who })} loses ${ph({ p: pts })} turn points`}
         </span>
       );
     } else if (event === 'hot-dice' && lastNow) {
       notice = (
         <span className="fk-good with-icon">
-          <Flame size={16} /> {t`Hot Dice! Tutti e 6 i dadi hanno fatto punti: si rilanciano tutti`}
+          <Flame size={16} /> {t`Hot Dice! All 6 dice scored: they are all rolled again`}
         </span>
       );
     } else if (event === 'bank' && view.phase === 'roll') {
       notice = isYou(player)
-        ? t`Hai messo in banca ${ph({ p: pts })} punti`
-        : t`${ph({ who })} mette in banca ${ph({ p: pts })} punti`;
+        ? t`You banked ${ph({ p: pts })} points`
+        : t`${ph({ who })} banks ${ph({ p: pts })} points`;
     } else if (event === 'timeout' && view.phase === 'roll') {
       notice = points
-        ? t`Tempo scaduto: ${ph({ who })} mette in banca ${ph({ p: pts })} punti`
-        : t`Tempo scaduto: ${ph({ who })} perde i punti del turno`;
+        ? t`Time's up: ${ph({ who })} banks ${ph({ p: pts })} points`
+        : t`Time's up: ${ph({ who })} loses the turn points`;
     }
   }
 
   let status: ReactNode;
   if (over) status = null;
-  else if (rolling) status = t`I dadi rotolano…`;
+  else if (rolling) status = t`The dice are rolling…`;
   else {
-    const action = view.phase === 'roll' ? t`tira i dadi` : t`scegli i dadi da mettere da parte`;
+    const action = view.phase === 'roll' ? t`roll the dice` : t`choose the dice to set aside`;
     status =
       current === you
-        ? t`Tocca a te: ${ph({ action })}`
+        ? t`Your turn: ${ph({ action })}`
         : mine
           ? t`${ph({ name: name(current!) })}: ${ph({ action })}`
-          : t`Tocca a ${ph({ name: name(current!) })}…`;
+          : t`${ph({ name: name(current!) })}'s turn…`;
   }
 
   // The dice to draw: rolling, the ones to choose from, those of a farkle.
@@ -159,8 +159,8 @@ export function FarkleTable({ view, name, you, tagYou = false, controls, onMove,
           color: farkleColor(i),
           active: i === view.turn && !over,
           value: formatPoints(view.banked[i]),
-          valueLabel: t`Punti`,
-          tag: view.finalBy === i ? t`Traguardo!` : undefined,
+          valueLabel: t`Points`,
+          tag: view.finalBy === i ? t`Target reached!` : undefined,
           progress: view.banked[i] / view.target,
         }))}
         name={name}
@@ -168,19 +168,19 @@ export function FarkleTable({ view, name, you, tagYou = false, controls, onMove,
       />
       <p className="hint fk-goal">
         {view.entry
-          ? t`Traguardo: ${ph({ target: formatPoints(view.target) })} punti · per entrare servono ${ph({ entry: formatPoints(view.entry) })} punti in un turno`
-          : t`Traguardo: ${ph({ target: formatPoints(view.target) })} punti`}
+          ? t`Target: ${ph({ target: formatPoints(view.target) })} points · ${ph({ entry: formatPoints(view.entry) })} points in one turn to get on the board`
+          : t`Target: ${ph({ target: formatPoints(view.target) })} points`}
       </p>
       {extra}
       {view.finalBy !== null && !over && (
         <p className="fk-final">
-          {t`Turno finale: ${ph({ name: name(view.players[view.finalBy]) })} ha raggiunto il traguardo, gli altri hanno un ultimo turno`}
+          {t`Final round: ${ph({ name: name(view.players[view.finalBy]) })} reached the target, the others get one last turn`}
         </p>
       )}
       {status && (
         <p className="status with-icon">
           {status}
-          <TimerChip seconds={turnLeft} label={t`Tempo per la scelta`} />
+          <TimerChip seconds={turnLeft} label={t({ message: 'Time to choose', context: 'farkle' })} />
         </p>
       )}
       <p className="fk-notice" aria-live="polite">
@@ -192,9 +192,9 @@ export function FarkleTable({ view, name, you, tagYou = false, controls, onMove,
           className="fk-play turn-halo"
           style={{ ['--turn-color' as string]: current ? farkleColor(view.turn) : undefined }}
         >
-          <div className="fk-kept" aria-label={t`Dadi messi da parte`}>
+          <div className="fk-kept" aria-label={t`Dice set aside`}>
             <span>
-              {t`Punti del turno`}: <b>{formatPoints(view.turnPoints)}</b>
+              {t`Turn points`}: <b>{formatPoints(view.turnPoints)}</b>
             </span>
             {view.kept.map((g, i) => (
               <span key={i} className="fk-group">
@@ -217,7 +217,7 @@ export function FarkleTable({ view, name, you, tagYou = false, controls, onMove,
                 disabled={!canRoll}
                 onClick={() => onMove({ type: 'roll' })}
                 aria-label={[
-                  canRoll ? t`Lancia i dadi` : t`I dadi aspettano il lancio`,
+                  canRoll ? t`Roll the dice` : t`The dice are waiting to be rolled`,
                   farkled ? t`Farkle: ${ph({ dice: view.dice.join(', ') })}` : '',
                 ]
                   .filter(Boolean)
@@ -228,7 +228,7 @@ export function FarkleTable({ view, name, you, tagYou = false, controls, onMove,
                 ))}
               </Button>
               <p className={`dice-hint ${canRoll ? '' : 'off'}`} aria-hidden="true">
-                {t`Tocca i dadi per lanciarli`}
+                {t`Tap the dice to roll them`}
               </p>
             </div>
 
@@ -252,16 +252,16 @@ export function FarkleTable({ view, name, you, tagYou = false, controls, onMove,
                 {!picking || rolling || (!picks.length && !mine)
                   ? ''
                   : !picks.length
-                    ? t`Tocca i dadi che fanno punti per metterli da parte`
+                    ? t`Tap the dice that score to set them aside`
                     : score
-                      ? t`Selezionati: +${ph({ p: formatPoints(score.points) })} · turno: ${ph({ total: formatPoints(total) })}`
-                      : t`Ogni dado messo da parte deve fare punti`}
+                      ? t`Selected: +${ph({ p: formatPoints(score.points) })} · turn: ${ph({ total: formatPoints(total) })}`
+                      : t`Every die you set aside must score`}
               </p>
 
               {view.entry > 0 && (
                 <p className={`hint with-icon fk-entry ${active && score && !canBank ? '' : 'off'}`}>
                   <Landmark size={14} />{' '}
-                  {t`Per entrare in gioco servono almeno ${ph({ entry: formatPoints(view.entry) })} punti in un turno`}
+                  {t`You need at least ${ph({ entry: formatPoints(view.entry) })} points in one turn to get on the board`}
                 </p>
               )}
             </div>
@@ -270,10 +270,10 @@ export function FarkleTable({ view, name, you, tagYou = false, controls, onMove,
           <div className="fk-actions">
             <Button className="btn" disabled={!active || !score} onClick={() => keep('roll')}>
               {active && hotDice ? <Flame size={18} className="fk-hot" /> : <RotateCcw size={18} />}{' '}
-              {!active ? t`Rilancia` : plural(left, { one: 'Rilancia # dado', other: 'Rilancia # dadi' })}
+              {!active ? t`Roll again` : plural(left, { one: 'Roll # die', other: 'Roll # dice' })}
             </Button>
             <Button className="btn primary" disabled={!active || !canBank} onClick={() => keep('bank')}>
-              <PiggyBank size={18} /> {t`Metti in banca`}
+              <PiggyBank size={18} /> {t`Bank`}
             </Button>
           </div>
         </div>

@@ -455,7 +455,7 @@ describe('burraco in 3', () => {
     };
     expect(error(partner, { type: 'attach', meld: 5, cards: [partner.hands[2][0].id] }, 'c')).toBeNull();
     expect(error({ ...partner, turn: 0 }, { type: 'attach', meld: 5, cards: [partner.hands[0][0].id] }, 'a')).toMatch(
-      /squadra/,
+      /team/,
     );
   });
 

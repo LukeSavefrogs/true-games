@@ -21,15 +21,15 @@ export function SetupButton({ onClick, children }: { onClick: () => void; childr
       </Button>
       <LeaveGameDialog
         open={confirm}
-        title={t`Abbandonare la partita?`}
+        title={t`Leave the game?`}
         onLeave={() => {
           setConfirm(false);
           onClick();
         }}
         onStay={() => setConfirm(false)}
-        message={t`La partita in corso andrà persa.`}
+        message={t`The game in progress will be lost.`}
         hint={null}
-        leaveLabel={t`Abbandona`}
+        leaveLabel={t`Give up`}
       />
     </>
   );

@@ -138,7 +138,7 @@ export function AirHockeyOnline({ room, me, sendMove, streamMove }: OnlineGamePr
         score={view.score}
         target={view.target}
         onAim={playing ? aim : undefined}
-        notice={away && view.winner === null ? t`In attesa di ${ph({ name: away.name })}…` : undefined}
+        notice={away && view.winner === null ? t`Waiting for ${ph({ name: away.name })}…` : undefined}
       />
     </div>
   );

@@ -4,8 +4,8 @@ import { playSound, reducedMotion, useOnIncrease } from '../../audio';
 import { tr } from '../../i18n';
 import { Button } from '../../components/ui/Button';
 
-/** Italian keys: translate with t() at render. */
-export const DISC_NAMES = [msg`rosa`, msg`giallo`] as const;
+/** English keys: translate with t() at render. */
+export const DISC_NAMES = [msg({ message: 'Pink', context: 'in a sentence' }), msg`yellow`] as const;
 
 export const discColor = (disc: number) => (disc === 0 ? 'var(--l4-0)' : disc === 1 ? 'var(--l4-1)' : 'transparent');
 
@@ -55,7 +55,7 @@ export function Line4Board({ state, disabled, onPlay, halo }: Props) {
             className="l4-col"
             disabled={disabled || full}
             onClick={() => onPlay(c)}
-            aria-label={full ? t`Colonna ${ph({ n: c + 1 })}: piena` : t`Colonna ${ph({ n: c + 1 })}`}
+            aria-label={full ? t`Column ${ph({ n: c + 1 })}: full` : t`Column ${ph({ n: c + 1 })}`}
           >
             {Array.from({ length: rows }, (_, i) => {
               const r = rows - 1 - i;

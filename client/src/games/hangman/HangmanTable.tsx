@@ -28,9 +28,9 @@ export function HangmanTable({ view, board, canPlay, onLetter, tick, aside }: Pr
   const letterLeft = useCountdown(board.timeLeft, tick);
   const wordLeft = useCountdown(view.timeLeft, tick);
   const clue = view.hint
-    ? t`Indizio: ${ph({ hint: view.hint })}`
+    ? t`Hint: ${ph({ hint: view.hint })}`
     : view.category
-      ? t`Categoria: ${ph({ category: tr(view.category) })}`
+      ? t`Category: ${ph({ category: tr(view.category) })}`
       : null;
   return (
     <div className="hm-table">
@@ -42,8 +42,8 @@ export function HangmanTable({ view, board, canPlay, onLetter, tick, aside }: Pr
         {board.revealed && <HangmanWord revealed={board.revealed} word={view.word} over={view.phase === 'over'} />}
         <div className="hm-meta">
           <MissCount misses={board.misses} />
-          <TimerChip seconds={letterLeft} label={t`Tempo per la lettera`} />
-          <TimerChip seconds={wordLeft} label={t`Tempo per la parola`} />
+          <TimerChip seconds={letterLeft} label={t`Time for the letter`} />
+          <TimerChip seconds={wordLeft} label={t`Time for the word`} />
         </div>
         {aside}
       </div>
@@ -65,7 +65,7 @@ export function HangmanProgress({ board, name }: { board: HangmanBoardView; name
       <span>
         <b>{name}</b>
         <small className="muted">
-          {t`${ph({ found: board.found })}/${ph({ total: board.total })} lettere · ${ph({ misses: board.misses })} errori`}
+          {t`${ph({ found: board.found })}/${ph({ total: board.total })} letters · ${ph({ misses: board.misses })} mistakes`}
         </small>
       </span>
     </div>

@@ -27,8 +27,8 @@ import { SolitaireTable } from './SolitaireTable';
 import { Button } from '../../components/ui/Button';
 
 const DRAW_NAMES: Record<SolDraw, MessageDescriptor> = {
-  1: msg`1 carta`,
-  3: msg`3 carte`,
+  1: msg`1 card`,
+  3: msg`3 cards`,
 };
 
 /** 4:05, or 1:02:03 past an hour. */
@@ -63,28 +63,28 @@ export function SolitaireSolo() {
   return (
     <div className="game-area">
       <div className="card stack center sol-setup">
-        <h2>{t`Partita in singolo`}</h2>
+        <h2>{t`Single-player game`}</h2>
         {saved && (
           <Button className="btn" onClick={() => setGame(saved)}>
-            <Play size={18} /> {t`Continua la partita`} · {tr(DRAW_NAMES[saved.board.draw])}
+            <Play size={18} /> {t`Resume the game`} · {tr(DRAW_NAMES[saved.board.draw])}
           </Button>
         )}
-        {saved && <p className="hint">{t`Se giochi a un altro gioco, la partita in sospeso finisce come persa.`}</p>}
-        <p className="hint">{t`Pescata dal mazzo`}</p>
+        {saved && <p className="hint">{t`If you play another game, the unfinished game ends as lost.`}</p>}
+        <p className="hint">{t`Draw from the stock`}</p>
         <Choice
-          label={t`Pescata dal mazzo`}
+          label={t`Draw from the stock`}
           options={SOL_DRAWS.map(Number).map((d) => ({ value: d as SolDraw, label: tr(DRAW_NAMES[d as SolDraw]) }))}
           value={draw}
           onChange={setDraw}
         />
         <p className="hint">
           {draw === 1
-            ? t`Più facile: ogni carta del mazzo è sempre a portata.`
-            : t`Più difficile: si gioca solo la carta in cima alle tre pescate.`}
+            ? t`Easier: every card of the stock is always within reach.`
+            : t`Harder: only the top card of the three drawn can be played.`}
         </p>
         {stats && stats.played > 0 && (
           <p className="hint with-icon">
-            <Trophy size={16} aria-hidden /> {t`Vinte`}: {stats.won}/{stats.played}
+            <Trophy size={16} aria-hidden /> {t`Won`}: {stats.won}/{stats.played}
             {stats.best !== undefined && (
               <>
                 {' '}
@@ -94,9 +94,9 @@ export function SolitaireSolo() {
           </p>
         )}
         <Button className="btn primary" onClick={() => setGame('new')}>
-          {saved ? t`Nuova partita` : t`Inizia`}
+          {saved ? t`New game` : t`Start`}
         </Button>
-        <p className="hint">{t`Nessun limite di tempo. Le partite in singolo non danno punti in classifica e contano solo per le missioni in singolo.`}</p>
+        <p className="hint">{t`No time limit. Single-player games give no leaderboard points and count only for the single-player missions.`}</p>
       </div>
     </div>
   );
@@ -117,7 +117,7 @@ function SolitaireSoloGame({ draw, resume, onChange }: GameProps) {
   const [confirmGiveUp, setConfirmGiveUp] = useState(false);
   // Play time, for the missions and the record: no clock is shown while playing.
   const seconds = useRef(resume?.seconds ?? 0);
-  const view = useMemo(() => solSoloView(state, 'tu'), [state]);
+  const view = useMemo(() => solSoloView(state, 'you'), [state]);
   const over = state.over;
 
   const latest = useRef(state);
@@ -220,13 +220,13 @@ function SolitaireSoloGame({ draw, resume, onChange }: GameProps) {
     <div className="game-area">
       <SolitaireTable
         view={view}
-        name={() => t`Tu`}
+        name={() => t`You`}
         disabled={over !== null}
         onMove={play}
         tick={state}
         actions={
           <Button className="btn" onClick={() => setConfirmGiveUp(true)}>
-            <Flag size={18} /> {t`Abbandona`}
+            <Flag size={18} /> {t`Give up`}
           </Button>
         }
       />
@@ -234,31 +234,37 @@ function SolitaireSoloGame({ draw, resume, onChange }: GameProps) {
       {over && (
         <EndScreen
           outcome={over === 'won' ? 'win' : 'loss'}
-          title={over === 'won' ? (newRecord ? t`Nuovo record!` : t`Solitario completato!`) : t`Partita finita`}
+          title={
+            over === 'won'
+              ? newRecord
+                ? t`New record!`
+                : t`Solitaire completed!`
+              : t({ message: 'Game over', context: 'announcement' })
+          }
           detail={
             over === 'won'
-              ? t`Tempo: ${formatTime(seconds.current)}`
-              : plural(cards, { one: '# carta sulle scale', other: '# carte sulle scale' })
+              ? t`Time: ${formatTime(seconds.current)}`
+              : plural(cards, { one: '# card on the foundations', other: '# cards on the foundations' })
           }
           rematch={
             <Button className="btn primary" onClick={restart}>
-              <RotateCcw size={18} /> {t`Nuova partita`}
+              <RotateCcw size={18} /> {t`New game`}
             </Button>
           }
         >
           <Button className="btn" onClick={onChange}>
-            {t`Cambia pescata`}
+            {t`Change draw`}
           </Button>
         </EndScreen>
       )}
-      <p className="hint">{t`1 giocatore · Punti solo con le missioni`}</p>
+      <p className="hint">{t`1 player · Points only from missions`}</p>
       <LeaveGameDialog
         open={confirmGiveUp}
         onLeave={giveUp}
         onStay={() => setConfirmGiveUp(false)}
-        message={t`La partita finisce e conta come persa: non potrai riprenderla.`}
-        hint={t`Per continuarla più tardi, esci con la freccia in alto invece di abbandonare: resta salvata finché non giochi a un altro gioco.`}
-        leaveLabel={t`Abbandona`}
+        message={t`The game ends and counts as lost: you won't be able to resume it.`}
+        hint={t`To continue it later, leave with the arrow at the top instead of giving up: it stays saved until you play another game.`}
+        leaveLabel={t`Give up`}
       />
     </div>
   );

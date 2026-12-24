@@ -20,7 +20,7 @@ export function Die({ value, selected, useful, rolling, disabled, onToggle }: Di
       disabled={disabled}
       aria-pressed={selected}
       onClick={onToggle}
-      aria-label={selected ? t`Dado ${ph({ n: value })}: messo da parte` : t`Dado ${ph({ n: value })}`}
+      aria-label={selected ? t`Die ${ph({ n: value })}: set aside` : t`Die ${ph({ n: value })}`}
     >
       <DieFace value={value} rolling={rolling} />
     </Button>

@@ -14,23 +14,23 @@ export function eventText(
   const amount = 'amount' in e ? money(e.amount) : '';
   switch (e.kind) {
     case 'roll':
-      return t`${name}: dadi ${ph({ a: e.dice[0] })}+${ph({ b: e.dice[1] })}, verso ${square}`;
+      return t`${name}: dice ${ph({ a: e.dice[0] })}+${ph({ b: e.dice[1] })}, to ${square}`;
     case 'salary':
       return words.salary(name, money(BOARD_RENT_SALARY));
     case 'buy':
-      return t`${name}: acquisto di ${square} per ${amount}`;
+      return t`${name}: purchase of ${square} for ${amount}`;
     case 'auction':
-      return t`Asta per ${square}`;
+      return t`Auction for ${square}`;
     case 'won':
-      return t`${name}: ${square} vinta all'asta per ${amount}`;
+      return t`${name}: ${square} won at auction for ${amount}`;
     case 'unsold':
-      return t`${square} resta alla banca`;
+      return t`${square} stays with the bank`;
     case 'rent':
-      return t`${name}: affitto di ${square}, ${amount} → ${ph({ owner: nameOf(e.to) })}`;
+      return t`${name}: rent for ${square}, ${amount} → ${ph({ owner: nameOf(e.to) })}`;
     case 'spared':
       return words.spared(name, square, nameOf(e.to));
     case 'throw':
-      return t`${name}: dadi ${ph({ a: e.dice[0] })}+${ph({ b: e.dice[1] })} per l'affitto`;
+      return t`${name}: dice ${ph({ a: e.dice[0] })}+${ph({ b: e.dice[1] })} for the rent`;
     case 'tax':
       return t`${name}: ${square}, -${amount}`;
     case 'card':
@@ -42,40 +42,40 @@ export function eventText(
     case 'freed':
       return words.freed(name, e.how);
     case 'build':
-      return t`${name}: costruzione su ${square}, ora ${ph({ level: words.level(e.level) })}`;
+      return t`${name}: building on ${square}, now ${ph({ level: words.level(e.level) })}`;
     case 'sell':
-      return t`${name}: vendita su ${square}, ora ${ph({ level: words.level(e.level) })}`;
+      return t`${name}: sale on ${square}, now ${ph({ level: words.level(e.level) })}`;
     case 'mortgage':
-      return t`${name}: ipoteca su ${square}, +${amount}`;
+      return t`${name}: mortgage on ${square}, +${amount}`;
     case 'redeem':
-      return t`${name}: ipoteca tolta da ${square}, -${amount}`;
+      return t`${name}: ${square} redeemed, -${amount}`;
     case 'raise': {
       const what = [
         e.houses ? words.housesSold(e.houses) : '',
-        e.mortgages.length ? t`ipoteca su ${ph({ squares: listNames(e.mortgages.map(squareName)) })}` : '',
+        e.mortgages.length ? t`mortgage on ${ph({ squares: listNames(e.mortgages.map(squareName)) })}` : '',
       ];
       return t`${name}: ${ph({ what: what.filter(Boolean).join(', ') })}, +${amount}`;
     }
     case 'trade':
-      return t`Scambio fatto tra ${name} e ${ph({ other: nameOf(e.to) })}`;
+      return t`Trade made: ${name} and ${ph({ other: nameOf(e.to) })}`;
     case 'refused':
-      return t`Scambio non riuscito tra ${name} e ${ph({ other: nameOf(e.to) })}`;
+      return t`Trade not made: ${name} and ${ph({ other: nameOf(e.to) })}`;
     case 'bankrupt':
-      return t`${name}: bancarotta!`;
+      return t`${name}: bankrupt!`;
     case 'timeout':
-      return t`${name}: tempo scaduto`;
+      return t`${name}: time's up`;
     case 'dealt':
-      return t`${name}: in regalo ${ph({ squares: listNames(e.properties.map(squareName)) })}`;
+      return t`${name}: given ${ph({ squares: listNames(e.properties.map(squareName)) })}`;
     case 'rents':
       return rentsText(e.laps, e.times);
     case 'redeemed':
-      return t`${name}: ipoteca tolta da ${ph({ squares: listNames(e.at.map(squareName)) })}, -${amount}`;
+      return t`${name}: mortgage lifted from ${ph({ squares: listNames(e.at.map(squareName)) })}, -${amount}`;
     case 'drawOffer':
-      return t`${name}: propone la patta`;
+      return t`${name}: offers a draw`;
     case 'drawRefused':
-      return t`Patta rifiutata: si continua`;
+      return t`Draw refused: the game goes on`;
     case 'drawn':
-      return t`Patta accettata da tutti`;
+      return t`Draw accepted by everyone`;
   }
 }
 
@@ -85,5 +85,5 @@ export const timesText = (times: number) => `${new Intl.NumberFormat(locale()).f
 /** The rents have grown, after everyone completed `laps` laps. */
 export const rentsText = (laps: number, times: number) =>
   laps === 1
-    ? t`Tutti hanno completato il primo giro: affitti ora a ${ph({ times: timesText(times) })}!`
-    : t`Tutti hanno completato ${ph({ laps })} giri: affitti ora a ${ph({ times: timesText(times) })}!`;
+    ? t`Everyone has completed the first lap: rents now at ${ph({ times: timesText(times) })}!`
+    : t`Everyone has completed ${ph({ laps })} laps: rents now at ${ph({ times: timesText(times) })}!`;

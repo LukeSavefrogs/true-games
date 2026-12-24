@@ -21,16 +21,16 @@ function MiniBoard({ board, win = [] }: { board: string; win?: number[] }) {
 export function TicTacToeRules() {
   return (
     <RulesSections
-      goal={<p>{t`Mettere tre dei tuoi segni in fila prima dell'avversario.`}</p>}
+      goal={<p>{t`Get three of your marks in a row before your opponent.`}</p>}
       play={
         <>
           <p>
             <Trans>
-              Si gioca in due su una griglia 3×3: uno ha la <b>croce</b>, l'altro il <b>cerchio</b>. Comincia la croce,
-              poi a turno ognuno mette il proprio segno in una casella libera.
+              Two players on a 3×3 grid: one has the <b>cross</b>, the other the <b>circle</b>. The cross starts, then
+              in turn each places their mark in a free square.
             </Trans>
           </p>
-          <RulesExample caption={t`Un segno per turno, solo nelle caselle libere.`}>
+          <RulesExample caption={t`One mark per turn, only in free squares.`}>
             <MiniBoard board="x...o...." />
             <MiniBoard board="x...o..x." />
             <MiniBoard board="x.o.o..x." />
@@ -39,13 +39,13 @@ export function TicTacToeRules() {
       }
       win={
         <>
-          <p>{t`Vince chi completa per primo una fila di tre: orizzontale, verticale o diagonale.`}</p>
-          <RulesExample caption={t`Tre file vincenti: in orizzontale, in verticale e in diagonale.`}>
+          <p>{t`The first to complete a row of three wins: horizontal, vertical or diagonal.`}</p>
+          <RulesExample caption={t`Three winning rows: horizontal, vertical and diagonal.`}>
             <MiniBoard board="xxxoo...." win={[0, 1, 2]} />
             <MiniBoard board="ox.ox..x." win={[1, 4, 7]} />
             <MiniBoard board="oxx.o.x.o" win={[0, 4, 8]} />
           </RulesExample>
-          <p>{t`Se la griglia si riempie senza nessuna fila, la partita finisce in pareggio.`}</p>
+          <p>{t`If the grid fills up with no row, the game is a draw.`}</p>
         </>
       }
     />

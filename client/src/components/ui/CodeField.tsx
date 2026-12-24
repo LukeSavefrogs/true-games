@@ -14,8 +14,8 @@ export function CodeField({ value, onChange, ref }: Props) {
     <Input
       ref={ref}
       className="code-input"
-      aria-label={t`Codice della stanza`}
-      placeholder={t`CODICE`}
+      aria-label={t`Room code`}
+      placeholder={t`CODE`}
       value={value}
       maxLength={4}
       autoComplete="off"

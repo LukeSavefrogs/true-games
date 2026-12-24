@@ -19,7 +19,7 @@ import { useReveal } from './signs';
 import { Button } from '../../components/ui/Button';
 import './rps.css';
 
-const IDS = ['tu', 'cpu'];
+const IDS = ['you', 'cpu'];
 
 /** Practice against the computer: options first, then the match. */
 export function RpsLocal(_: { mode: LocalMode }) {
@@ -30,10 +30,10 @@ export function RpsLocal(_: { mode: LocalMode }) {
     return (
       <div className="game-area">
         <div className="card stack center rps-setup">
-          <h2>{t`Allenamento contro il computer`}</h2>
+          <h2>{t`Practice against the computer`}</h2>
           <GameOptionsForm defs={RPS_OPTIONS} values={options} onChange={setOptions} />
           <Button className="btn primary" onClick={() => setPlaying(true)}>
-            {t`Inizia`}
+            {t`Start`}
           </Button>
         </div>
       </div>
@@ -49,18 +49,18 @@ export function RpsLocal(_: { mode: LocalMode }) {
 function RpsCpuGame({ options, onChange }: { options: GameOptions; onChange: () => void }) {
   const [state, setState] = useSaved('state', () => rps.setup(IDS, options));
   const [score, setScore] = useSaved('score', { win: 0, loss: 0 });
-  const view = useMemo(() => rpsView(state, 'tu'), [state]);
+  const view = useMemo(() => rpsView(state, 'you'), [state]);
   const reveal = useReveal(state.history.length);
 
   function advance(next: RpsState) {
     setState(next);
     const r = rps.result(next);
-    if (r) setScore((s) => (r.winners.includes('tu') ? { ...s, win: s.win + 1 } : { ...s, loss: s.loss + 1 }));
+    if (r) setScore((s) => (r.winners.includes('you') ? { ...s, win: s.win + 1 } : { ...s, loss: s.loss + 1 }));
   }
 
   function pick(sign: RpsSign) {
-    const check = rps.checkMove(state, { sign }, 'tu');
-    if (check.ok) advance(rps.applyMove(state, check.move, 'tu'));
+    const check = rps.checkMove(state, { sign }, 'you');
+    if (check.ok) advance(rps.applyMove(state, check.move, 'you'));
   }
 
   // The computer chooses a moment after the reveal, so you see it "thinking".
@@ -87,20 +87,20 @@ function RpsCpuGame({ options, onChange }: { options: GameOptions; onChange: () 
     <div className="game-area">
       <div className="scoreline">
         <span>
-          {t`Vinte:`} <b>{score.win}</b>
+          {t`Won:`} <b>{score.win}</b>
         </span>
         <span>
-          {t`Perse:`} <b>{score.loss}</b>
+          {t`Lost:`} <b>{score.loss}</b>
         </span>
       </div>
-      <RpsTable view={view} names={[t`Tu`, 'CPU']} onPick={pick} tick={state} reveal={reveal} markYou={false} />
+      <RpsTable view={view} names={[t`You`, 'CPU']} onPick={pick} tick={state} reveal={reveal} markYou={false} />
       {over && (
         <EndScreen outcome={view.winner === 0 ? 'win' : 'loss'} onRematch={() => setState(rps.setup(IDS, options))} />
       )}
       <Button className="btn" onClick={onChange}>
-        {t`Cambia opzioni`}
+        {t`Change options`}
       </Button>
-      <p className="hint">{t`Le partite contro il computer non assegnano punti in classifica.`}</p>
+      <p className="hint">{t`Games against the computer don't award leaderboard points.`}</p>
     </div>
   );
 }

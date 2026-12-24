@@ -156,44 +156,44 @@ export interface BurracoState {
 export const BURRACO_OPTIONS: readonly GameOption[] = [
   {
     id: 'format',
-    label: msg('Formato'),
+    label: msg('Format'),
     default: '1v1',
     choices: [
-      { value: '1v1', label: msg('1 contro 1') },
-      { value: '3', label: msg('In 3 (2 contro 1)') },
-      { value: '2v2', label: msg('2 contro 2 (a coppie)') },
+      { value: '1v1', label: msg('1 vs 1') },
+      { value: '3', label: msg('In 3 (2 vs 1)') },
+      { value: '2v2', label: msg('2 vs 2 (in pairs)') },
     ],
   },
   {
     id: 'pairing',
-    label: msg('In 2 giocatori'),
-    description: msg('I posti liberi vanno al computer: le partite con il computer non assegnano punti.'),
+    label: msg('With 2 players'),
+    description: msg('Empty seats go to the computer: games with the computer award no points.'),
     default: 'together',
     choices: [
-      { value: 'together', label: msg('Insieme contro il computer') },
-      { value: 'against', label: msg('Avversari, ognuno con il computer') },
+      { value: 'together', label: msg('Together against the computer') },
+      { value: 'against', label: msg('Opponents, each with the computer') },
     ],
     shownIf: (v) => v.format === '2v2',
   },
   {
     id: 'target',
-    label: msg('Traguardo'),
+    label: msg('Target'),
     default: 'classic',
     choices: [
-      { value: 'quick', label: msg('Rapida (1005 punti)') },
-      { value: 'classic', label: msg('Classica (1505 punti)') },
-      { value: 'long', label: msg('Lunga (2005 punti)') },
+      { value: 'quick', label: msg('Quick (1005 points)') },
+      { value: 'classic', label: msg('Classic (1505 points)') },
+      { value: 'long', label: msg('Long (2005 points)') },
     ],
   },
   {
     id: 'timer',
-    label: msg('Tempo per turno'),
+    label: msg('Time per turn'),
     default: 'none',
     choices: [
-      { value: 'none', label: msg('Senza limiti') },
-      { value: 'turn60', label: msg('60 secondi') },
-      { value: 'turn90', label: msg('90 secondi') },
-      { value: 'turn120', label: msg('2 minuti') },
+      { value: 'none', label: msg('No limits') },
+      { value: 'turn60', label: msg('60 seconds') },
+      { value: 'turn90', label: msg('90 seconds') },
+      { value: 'turn120', label: msg('2 minutes') },
     ],
   },
 ];
@@ -313,10 +313,10 @@ function seatPlayers(
   const bot = () => `cpu${++n}`;
   let seats: PlayerId[];
   if (format === '1v1') {
-    if (players.length > 2) throw new Error(msg('Nel formato 1 contro 1 si gioca in 2: scegli 2 contro 2'));
+    if (players.length > 2) throw new Error(msg('1 vs 1 is for 2 players: choose 2 vs 2'));
     seats = players.length === 2 ? players : [players[0], bot()];
   } else if (format === '3') {
-    if (players.length > 3) throw new Error(msg('Nel formato a 3 si gioca al massimo in 3: scegli 2 contro 2'));
+    if (players.length > 3) throw new Error(msg('The 3-player format takes at most 3 players: choose 2 vs 2'));
     seats = [...players];
     while (seats.length < 3) seats.push(bot());
   } else if (players.length === 4) {
@@ -450,40 +450,40 @@ function cardsFromHand(hand: BurracoCard[], ids: unknown): BurracoCard[] | null 
 function checkLeft(s: BurracoState, seat: number, left: BurracoCard[], melds: BurracoMeld[]): string | null {
   const team = burracoTeamOf(s, seat);
   if (!s.took[team]) return null;
-  if (left.length === 0) return msg('Tieni almeno una carta da scartare');
+  if (left.length === 0) return msg('Keep at least one card to discard');
   if (left.length === 1) {
     if (!melds.some((m) => m.team === team && burracoIsBurraco(m)))
-      return msg('Per chiudere serve almeno un burraco: tieni almeno 2 carte');
-    if (burracoIsWild(left[0])) return msg('Non puoi chiudere scartando un jolly o una pinella');
+      return msg('Closing takes at least one burraco: keep at least 2 cards');
+    if (burracoIsWild(left[0])) return msg("You can't close by discarding a joker or a 2");
   }
   return null;
 }
 
 function check(s: BurracoState, move: unknown, player: PlayerId): MoveCheck<BurracoMove> {
-  if (s.phase === 'over') return fail(msg('La partita è finita'));
+  if (s.phase === 'over') return fail(msg('The game is over'));
   const m = move as Partial<Record<string, unknown>> | null;
-  if (!m || typeof m !== 'object') return fail(msg('Mossa non valida'));
+  if (!m || typeof m !== 'object') return fail(msg('Invalid move'));
   const seat = s.seats.indexOf(player);
-  if (seat < 0) return fail(msg('Non sei al tavolo'));
+  if (seat < 0) return fail(msg("You're not at the table"));
   if (s.phase === 'summary')
-    return m.type === 'next' ? { ok: true, move: { type: 'next' } } : fail(msg('La smazzata è finita'));
-  if (seat !== s.turn) return fail(msg('Non è il tuo turno'));
+    return m.type === 'next' ? { ok: true, move: { type: 'next' } } : fail(msg('The hand is over'));
+  if (seat !== s.turn) return fail(msg("It's not your turn"));
   const hand = s.hands[seat];
   const team = burracoTeamOf(s, seat);
   switch (m.type) {
     case 'draw':
-      if (s.phase !== 'draw') return fail(msg('Hai già pescato'));
+      if (s.phase !== 'draw') return fail(msg('You already drew'));
       return { ok: true, move: { type: 'draw' } };
     case 'pickup':
-      if (s.phase !== 'draw') return fail(msg('Hai già pescato'));
-      if (s.discard.length === 0) return fail(msg('Non ci sono scarti'));
+      if (s.phase !== 'draw') return fail(msg('You already drew'));
+      if (s.discard.length === 0) return fail(msg('There are no discards'));
       return { ok: true, move: { type: 'pickup' } };
     case 'meld': {
-      if (s.phase !== 'play') return fail(msg('Prima pesca una carta'));
+      if (s.phase !== 'play') return fail(msg('Draw a card first'));
       const cards = cardsFromHand(hand, m.cards);
-      if (!cards) return fail(msg('Carte non valide'));
+      if (!cards) return fail(msg('Invalid cards'));
       const arranged = burracoArrange(cards);
-      if (!arranged) return fail(msg('Queste carte non formano una scala o un tris'));
+      if (!arranged) return fail(msg("These cards don't make a run or a set"));
       const melds = [...s.melds, { id: -1, team, ...arranged }];
       const err = checkLeft(
         s,
@@ -494,14 +494,14 @@ function check(s: BurracoState, move: unknown, player: PlayerId): MoveCheck<Burr
       return err ? fail(err) : { ok: true, move: { type: 'meld', cards: cards.map((c) => c.id) } };
     }
     case 'attach': {
-      if (s.phase !== 'play') return fail(msg('Prima pesca una carta'));
+      if (s.phase !== 'play') return fail(msg('Draw a card first'));
       const meld = s.melds.find((x) => x.id === m.meld);
-      if (!meld) return fail(msg('Combinazione non valida'));
-      if (meld.team !== team) return fail(msg('Puoi attaccare solo alle combinazioni della tua squadra'));
+      if (!meld) return fail(msg('Invalid meld'));
+      if (meld.team !== team) return fail(msg("You can only add to your team's melds"));
       const cards = cardsFromHand(hand, m.cards);
-      if (!cards) return fail(msg('Carte non valide'));
+      if (!cards) return fail(msg('Invalid cards'));
       const arranged = burracoArrange([...meld.cards, ...cards], meld.kind);
-      if (!arranged) return fail(msg('Queste carte non si attaccano a questa combinazione'));
+      if (!arranged) return fail(msg("These cards don't fit this meld"));
       const melds = s.melds.map((x) => (x === meld ? { ...x, ...arranged } : x));
       const err = checkLeft(
         s,
@@ -512,19 +512,19 @@ function check(s: BurracoState, move: unknown, player: PlayerId): MoveCheck<Burr
       return err ? fail(err) : { ok: true, move: { type: 'attach', meld: meld.id, cards: cards.map((c) => c.id) } };
     }
     case 'discard': {
-      if (s.phase !== 'play') return fail(msg('Prima pesca una carta'));
+      if (s.phase !== 'play') return fail(msg('Draw a card first'));
       const card = hand.find((c) => c.id === m.card);
-      if (!card) return fail(msg('Carta non valida'));
+      if (!card) return fail(msg('Invalid card'));
       if (card.id === s.pickedSingle && hand.length > 1)
-        return fail(msg('Non puoi scartare subito la carta presa dagli scarti'));
+        return fail(msg("You can't discard right away the card taken from the discards"));
       if (hand.length === 1 && s.took[team]) {
-        if (!teamHasBurraco(s, team)) return fail(msg('Per chiudere serve almeno un burraco'));
-        if (burracoIsWild(card)) return fail(msg('Non puoi chiudere scartando un jolly o una pinella'));
+        if (!teamHasBurraco(s, team)) return fail(msg('Closing takes at least one burraco'));
+        if (burracoIsWild(card)) return fail(msg("You can't close by discarding a joker or a 2"));
       }
       return { ok: true, move: { type: 'discard', card: card.id } };
     }
     default:
-      return fail(msg('Mossa non valida'));
+      return fail(msg('Invalid move'));
   }
 }
 

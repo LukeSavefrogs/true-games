@@ -20,34 +20,34 @@ export function cardImage(suit: PiacentineSuit, rank: number): string {
   return IMAGES[`../../assets/piacentine/${suit}-${rank}.webp`];
 }
 
-/** Suit names, as used inside a card name ("Asso di denari"). */
+/** Suit names, as used inside a card name ("Ace of coins"). */
 export const SUIT_NAMES: Record<PiacentineSuit, MessageDescriptor> = {
-  coins: msg`denari`,
-  cups: msg`coppe`,
-  swords: msg`spade`,
-  clubs: msg`bastoni`,
+  coins: msg({ message: 'Coins', context: 'in a sentence' }),
+  cups: msg({ message: 'Cups', context: 'in a sentence' }),
+  swords: msg({ message: 'Swords', context: 'in a sentence' }),
+  clubs: msg({ message: 'Clubs', context: 'in a sentence' }),
 };
 
 /** Rank names (index = rank, 1–10). */
 export const RANK_NAMES = [
   '',
-  msg`Asso`,
-  msg`Due`,
-  msg`Tre`,
-  msg`Quattro`,
-  msg`Cinque`,
-  msg`Sei`,
-  msg`Sette`,
-  msg`Fante`,
-  msg`Cavallo`,
-  msg`Re`,
+  msg`Ace`,
+  msg`Two`,
+  msg`Three`,
+  msg`Four`,
+  msg`Five`,
+  msg`Six`,
+  msg`Seven`,
+  msg`Jack`,
+  msg`Knight`,
+  msg`King`,
 ];
 
 /**
- * Translated name of a card: "Asso di denari", "Sette di coppe". With
- * `digits` the number cards keep their digit: "7 di coppe".
+ * Translated name of a card: "Ace of coins", "Seven of cups". With
+ * `digits` the number cards keep their digit: "7 of cups".
  */
 export function piacentineName(suit: PiacentineSuit, rank: number, digits = false): string {
   const r = digits && rank > 1 && rank < 8 ? String(rank) : tr(RANK_NAMES[rank]);
-  return t`${ph({ rank: r })} di ${ph({ suit: tr(SUIT_NAMES[suit]) })}`;
+  return t`${ph({ rank: r })} of ${ph({ suit: tr(SUIT_NAMES[suit]) })}`;
 }

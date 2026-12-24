@@ -7,13 +7,13 @@ import './briscola.css';
 
 /** Suit names (capitalized, on their own): translate with tr() at render. */
 export const SUIT_NAMES: Record<BriscolaSuit, MessageDescriptor> = {
-  cups: msg`Coppe`,
-  coins: msg`Denari`,
-  swords: msg`Spade`,
-  clubs: msg`Bastoni`,
+  cups: msg`Cups`,
+  coins: msg`Coins`,
+  swords: msg`Swords`,
+  clubs: msg`Clubs`,
 };
 
-/** Translated name of a card ("Asso di coppe"). */
+/** Translated name of a card ("Ace of cups"). */
 export const cardName = (c: BriscolaCard) => piacentineName(c.suit, c.rank);
 export const cardKey = (c: BriscolaCard) => `${c.suit}-${c.rank}`;
 

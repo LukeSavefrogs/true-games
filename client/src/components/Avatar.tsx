@@ -85,7 +85,7 @@ export function Avatar({ id, name, size = 32, frame, className = '' }: Props) {
     <span
       className={`avatar-frame frame-${ring.id} ${className}`}
       style={{ '--avatar-size': `${size}px` } as CSSProperties}
-      title={t`Cornice ${ph({ frame: tr(ring.name) })}`}
+      title={t`${ph({ frame: tr(ring.name) })} frame`}
     >
       {picture}
     </span>

@@ -27,9 +27,9 @@ import { Button } from '../../components/ui/Button';
 
 const LEVELS: BattleshipLevel[] = ['easy', 'medium', 'hard'];
 const LEVEL_NAMES: Record<BattleshipLevel, MessageDescriptor> = {
-  easy: msg`Facile`,
-  medium: msg`Media`,
-  hard: msg`Difficile`,
+  easy: msg`Easy`,
+  medium: msg({ message: 'Medium', context: 'feminine' }),
+  hard: msg`Hard`,
 };
 
 /** Training against the computer (only this: the fleets must stay secret, so not two on one device). */
@@ -42,16 +42,16 @@ export function BattleshipLocal(_: { mode: LocalMode }) {
     return (
       <div className="game-area">
         <div className="card stack center bs-setup">
-          <h2>{t`Allenamento contro il computer`}</h2>
+          <h2>{t`Practice against the computer`}</h2>
           <Choice
-            label={t`Difficoltà`}
+            label={t`Difficulty`}
             options={LEVELS.map((l) => ({ value: l, label: tr(LEVEL_NAMES[l]) }))}
             value={level}
             onChange={setLevel}
           />
           <GameOptionsForm defs={BATTLESHIP_OPTIONS} values={options} onChange={setOptions} />
           <Button className="btn primary" onClick={() => setPlaying(true)}>
-            {t`Inizia`}
+            {t`Start`}
           </Button>
         </div>
       </div>
@@ -64,7 +64,7 @@ export function BattleshipLocal(_: { mode: LocalMode }) {
   );
 }
 
-const IDS = ['tu', 'cpu'];
+const IDS = ['you', 'cpu'];
 
 /** A new game where the computer has already placed its fleet. */
 function start(players: PlayerId[], options: GameOptions): BattleshipState {
@@ -82,11 +82,11 @@ function BattleshipGame({
   onChange: () => void;
 }) {
   // Leaving the page now loses the game: LocalPage asks first.
-  const names: Record<PlayerId, string> = { tu: t`Tu`, cpu: 'CPU' };
+  const names: Record<PlayerId, string> = { you: t`You`, cpu: 'CPU' };
   const [round, setRound] = useSaved('round', 0);
   const [state, setState] = useSaved<BattleshipState>('state', () => start(IDS, options));
   const [score, setScore] = useSaved<Record<string, number>>('score', {});
-  const view = useMemo(() => battleshipView(state, 'tu'), [state]);
+  const view = useMemo(() => battleshipView(state, 'you'), [state]);
   const result = battleship.result(state);
   const current = battleship.currentPlayer(state);
 
@@ -97,8 +97,8 @@ function BattleshipGame({
   }
 
   function send(move: BattleshipMove) {
-    const check = battleship.checkMove(state, move, 'tu');
-    if (check.ok) advance(battleship.applyMove(state, check.move, 'tu'));
+    const check = battleship.checkMove(state, move, 'you');
+    if (check.ok) advance(battleship.applyMove(state, check.move, 'you'));
   }
 
   // The computer fires after a short pause, so each shot can be followed.
@@ -132,8 +132,8 @@ function BattleshipGame({
       <BattleshipTable
         view={view}
         name={(id) => names[id]}
-        you="tu"
-        canFire={current === 'tu'}
+        you="you"
+        canFire={current === 'you'}
         onFire={(cell) => send({ fire: cell })}
         onPlace={(place) => send({ place })}
         tick={state}
@@ -147,9 +147,9 @@ function BattleshipGame({
           </div>
         }
       />
-      {result && <LocalEnd result={result} name={(id) => names[id]} you="tu" onRematch={rematch} />}
-      <SetupButton onClick={onChange}>{t`Cambia opzioni`}</SetupButton>
-      <p className="hint">{t`Le partite contro il computer non assegnano punti in classifica.`}</p>
+      {result && <LocalEnd result={result} name={(id) => names[id]} you="you" onRematch={rematch} />}
+      <SetupButton onClick={onChange}>{t`Change options`}</SetupButton>
+      <p className="hint">{t`Games against the computer don't award leaderboard points.`}</p>
     </div>
   );
 }

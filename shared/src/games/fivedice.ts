@@ -155,26 +155,26 @@ export const fivedice: TurnBasedGame<FiveDiceState, FiveDiceMove> = {
   currentPlayer: (s) => (s.winners ? null : s.players[s.turn]),
 
   checkMove(s, move, player) {
-    if (s.winners) return fail(msg('La partita è finita'));
-    if (s.players[s.turn] !== player) return fail(msg('Non è il tuo turno'));
-    if (typeof move !== 'object' || move === null) return fail(msg('Mossa non valida'));
+    if (s.winners) return fail(msg('The game is over'));
+    if (s.players[s.turn] !== player) return fail(msg("It's not your turn"));
+    if (typeof move !== 'object' || move === null) return fail(msg('Invalid move'));
     const m = move as { type?: unknown; hold?: unknown; box?: unknown };
     if (m.type === 'roll') {
-      if (s.rolls >= FIVEDICE_ROLLS) return fail(msg('Hai già fatto 3 lanci: scegli una casella'));
+      if (s.rolls >= FIVEDICE_ROLLS) return fail(msg("You've already rolled 3 times: choose a box"));
       const hold = m.hold ?? [];
       if (
         !Array.isArray(hold) ||
         new Set(hold).size !== hold.length ||
         !hold.every((i) => Number.isInteger(i) && i >= 0 && i < s.dice.length)
       ) {
-        return fail(msg('Mossa non valida'));
+        return fail(msg('Invalid move'));
       }
-      if (hold.length === FIVEDICE_DICE) return fail(msg('Sblocca almeno un dado per lanciare'));
+      if (hold.length === FIVEDICE_DICE) return fail(msg('Unlock at least one die to roll'));
       return { ok: true, move: { type: 'roll', hold: [...(hold as number[])].sort() } };
     }
-    if (m.type !== 'score' || !FIVEDICE_BOXES.includes(m.box as FiveDiceBox)) return fail(msg('Mossa non valida'));
-    if (!s.rolls) return fail(msg('Prima lancia i dadi'));
-    if (s.sheets[s.turn][m.box as FiveDiceBox] !== null) return fail(msg('Questa casella è già piena'));
+    if (m.type !== 'score' || !FIVEDICE_BOXES.includes(m.box as FiveDiceBox)) return fail(msg('Invalid move'));
+    if (!s.rolls) return fail(msg('Throw the dice first'));
+    if (s.sheets[s.turn][m.box as FiveDiceBox] !== null) return fail(msg('This box is already filled'));
     return { ok: true, move: { type: 'score', box: m.box as FiveDiceBox } };
   },
 

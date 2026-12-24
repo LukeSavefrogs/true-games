@@ -97,7 +97,7 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
   const me = v.me;
   const mine = canAct && me >= 0 && v.alive[me];
   const isYou = (i: number) => you != null && v.players[i] === you;
-  const who = (i: number) => (isYou(i) ? t`Tu` : name(v.players[i]));
+  const who = (i: number) => (isYou(i) ? t`You` : name(v.players[i]));
   /** Second-person text for "you", third-person (with `{name}`) for the others. */
   const say = (
     i: number,
@@ -107,7 +107,7 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
   ) => (isYou(i) ? tr(yours, params) : tr(theirs, { name: name(v.players[i]), ...params }));
 
   const [selected, setSelected] = useState<number | null>(null);
-  /** The Ruba card whose details list the opponents to rob. */
+  /** The Steal card whose details list the opponents to rob. */
   const [robbing, setRobbing] = useState<number | null>(null);
   /** The card in the popup that asks whom it is played against (and the opponent it was dropped on). */
   const [picking, setPicking] = useState<{ card: number; seat: number | null } | null>(null);
@@ -295,13 +295,13 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
       case 'play': {
         const card = e.declared ? `${cardName(e.card.kind)} (${cardName(e.declared)})` : cardName(e.card.kind);
         if (e.target === null)
-          return say(e.player, msg({ message: 'Tu giochi {card}' }), msg({ message: '{name} gioca {card}' }), { card });
+          return say(e.player, msg({ message: 'You play {card}' }), msg({ message: '{name} plays {card}' }), { card });
         if (isYou(e.target))
-          return tr(msg({ message: '{name} gioca {card} contro di te' }), { name: name(v.players[e.player]), card });
+          return tr(msg({ message: '{name} plays {card} against you' }), { name: name(v.players[e.player]), card });
         return say(
           e.player,
-          msg({ message: 'Tu giochi {card} contro {target}' }),
-          msg({ message: '{name} gioca {card} contro {target}' }),
+          msg({ message: 'You play {card} against {target}' }),
+          msg({ message: '{name} plays {card} against {target}' }),
           {
             card,
             target: name(v.players[e.target]),
@@ -310,32 +310,39 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
       }
       case 'raise':
         if (isYou(e.target))
-          return t`${ph({ name: name(v.players[e.player]) })} rilancia la Fiamma Alta contro di te: ${ph({ n: e.draws })} carte`;
+          return t`${ph({ name: name(v.players[e.player]) })} raises the High Flame against you: ${ph({ n: e.draws })} cards`;
         return say(
           e.player,
-          msg({ message: 'Tu rilanci la Fiamma Alta contro {target}: {n} carte' }),
-          msg({ message: '{name} rilancia la Fiamma Alta contro {target}: {n} carte' }),
+          msg({ message: 'You raise the High Flame against {target}: {n} cards' }),
+          msg({ message: '{name} raises the High Flame against {target}: {n} cards' }),
           { target: name(v.players[e.target]), n: e.draws },
         );
       case 'claim': {
         const card = cardName(e.declared);
         const target = name(v.players[e.target]);
         if (isYou(e.player))
-          return e.found ? t`Rubi ${ph({ card })} a ${ph({ target })}` : t`${ph({ target })} non ha ${ph({ card })}`;
+          return e.found
+            ? t`You steal ${ph({ card })} from ${ph({ target })}`
+            : t`${ph({ target })} doesn't have ${ph({ card })}`;
         if (isYou(e.target))
           return e.found
-            ? t`${ph({ name: name(v.players[e.player]) })} ti ruba ${ph({ card })}`
-            : t`Non hai ${ph({ card })}: non succede nulla`;
+            ? t`${ph({ name: name(v.players[e.player]) })} steals ${ph({ card })} from you`
+            : t`You don't have ${ph({ card })}: nothing happens`;
         return e.found
-          ? t`${ph({ name: name(v.players[e.player]) })} ruba ${ph({ card })} a ${ph({ target })}`
-          : t`${ph({ target })} non ha ${ph({ card })}`;
+          ? t`${ph({ name: name(v.players[e.player]) })} steals ${ph({ card })} from ${ph({ target })}`
+          : t`${ph({ target })} doesn't have ${ph({ card })}`;
       }
       case 'garlic':
-        return e.players.length ? null : t`Nessun avversario ha carte da scartare`;
+        return e.players.length ? null : t`No opponent has cards to discard`;
       case 'discard':
-        return say(e.player, msg({ message: 'Tu scarti {card}' }), msg({ message: '{name} scarta {card}' }), {
-          card: cardName(e.card.kind),
-        });
+        return say(
+          e.player,
+          msg({ message: 'You discard the {card}' }),
+          msg({ message: '{name} discards the {card}' }),
+          {
+            card: cardName(e.card.kind),
+          },
+        );
       case 'spit':
         return (
           <>
@@ -343,28 +350,28 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
             {e.cancels
               ? say(
                   e.player,
-                  msg`Tu sputi: la carta è annullata!`,
-                  msg({ message: '{name} sputa: la carta è annullata!' }),
+                  msg`You spit: the card is cancelled!`,
+                  msg({ message: '{name} spits: the card is cancelled!' }),
                 )
               : say(
                   e.player,
-                  msg`Tu sputi sullo Sputa: la carta torna valida!`,
-                  msg({ message: '{name} sputa sullo Sputa: la carta torna valida!' }),
+                  msg`You spit on the Spit: the card is back on!`,
+                  msg({ message: '{name} spits on the Spit: the card is back on!' }),
                 )}
           </>
         );
       case 'resolve':
         return e.cancelled ? (
           <>
-            <X size={16} /> {t`${ph({ card: cardName(e.card.kind) })} non ha effetto`}
+            <X size={16} /> {t`${ph({ card: cardName(e.card.kind) })} has no effect`}
           </>
         ) : null;
       case 'skip':
-        return say(e.player, msg`Tu digiuni: niente pesca`, msg({ message: '{name} digiuna: niente pesca' }));
+        return say(e.player, msg`You fast: no drawing`, msg({ message: '{name} fasts: no drawing' }));
       case 'attack':
         return isYou(e.target)
-          ? t`Assaggia tu! Ora devi giocare ${ph({ n: e.turns })} turni`
-          : t`Assaggia tu! ${ph({ name: name(v.players[e.target]) })} deve giocare ${ph({ n: e.turns })} turni`;
+          ? t`You Taste It! Now you must play ${ph({ n: e.turns })} turns`
+          : t`You Taste It! ${ph({ name: name(v.players[e.target]) })} must play ${ph({ n: e.turns })} turns`;
       case 'peek':
         return (
           <>
@@ -372,35 +379,35 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
             {e.arrange
               ? say(
                   e.player,
-                  msg`Tu guardi le prime carte del mazzo per riordinarle`,
-                  msg({ message: '{name} guarda le prime carte del mazzo per riordinarle' }),
+                  msg`You look at the top cards of the deck to reorder them`,
+                  msg({ message: '{name} looks at the top cards of the deck to reorder them' }),
                 )
               : say(
                   e.player,
-                  msg`Tu sbirci le prime 3 carte del mazzo`,
-                  msg({ message: '{name} sbircia le prime 3 carte del mazzo' }),
+                  msg`You peek at the top 3 cards of the deck`,
+                  msg({ message: '{name} peeks at the top 3 cards of the deck' }),
                 )}
           </>
         );
       case 'arranged':
         return say(
           e.player,
-          msg`Tu riordini le prime carte del mazzo`,
-          msg({ message: '{name} riordina le prime carte del mazzo' }),
+          msg`You reorder the top cards of the deck`,
+          msg({ message: '{name} reorders the top cards of the deck' }),
         );
       case 'steal':
         if (e.card && isYou(e.player))
-          return t`Rubi ${ph({ card: cardName(e.card.kind) })} a ${ph({ target: name(v.players[e.target]) })}`;
+          return t`You steal ${ph({ card: cardName(e.card.kind) })} from ${ph({ target: name(v.players[e.target]) })}`;
         if (e.card && isYou(e.target))
-          return t`${ph({ name: name(v.players[e.player]) })} ti ruba ${ph({ card: cardName(e.card.kind) })}`;
-        return t`${ph({ name: name(v.players[e.player]) })} ruba una carta a ${ph({ target: name(v.players[e.target]) })}`;
+          return t`${ph({ name: name(v.players[e.player]) })} steals ${ph({ card: cardName(e.card.kind) })} from you`;
+        return t`${ph({ name: name(v.players[e.player]) })} steals a card from ${ph({ target: name(v.players[e.target]) })}`;
       case 'stealFail':
-        return t`${ph({ target: who(e.target) })}: nessuna carta da rubare`;
+        return t`${ph({ target: who(e.target) })}: no cards to steal`;
       case 'shuffle':
         return (
           <>
             <Shuffle size={16} />{' '}
-            {say(e.player, msg`Tu rimescoli il mazzo`, msg({ message: '{name} rimescola il mazzo' }))}
+            {say(e.player, msg`You shuffle the deck`, msg({ message: '{name} shuffles the deck' }))}
           </>
         );
       case 'draw':
@@ -408,41 +415,45 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
           return (
             <>
               <Flame size={16} />{' '}
-              {say(e.player, msg`Tu peschi un Habanero!`, msg({ message: '{name} pesca un Habanero!' }))}
+              {say(e.player, msg`You draw a Habanero!`, msg({ message: '{name} draws a Habanero!' }))}
             </>
           );
         }
         if (e.bottom) {
           return e.card && isYou(e.player)
-            ? t`Peschi dal fondo: ${ph({ card: cardName(e.card.kind) })}`
-            : t`${ph({ name: name(v.players[e.player]) })} pesca dal fondo del mazzo`;
+            ? t`You draw from the bottom: ${ph({ card: cardName(e.card.kind) })}`
+            : t`${ph({ name: name(v.players[e.player]) })} draws from the bottom of the deck`;
         }
         // The cards drawn because of a High Flame share one sentence, on the first.
         if (draws[0] !== e) return null;
         if (isYou(e.player) && e.card) {
           const names = draws.flatMap((d) => (d.card ? [cardName(d.card.kind)] : []));
-          return t`Peschi: ${ph({ card: listNames(names) })}`;
+          return t`You draw: ${ph({ card: listNames(names) })}`;
         }
         return draws.length > 1
-          ? t`${ph({ name: name(v.players[e.player]) })} pesca ${ph({ n: draws.length })} carte`
-          : t`${ph({ name: name(v.players[e.player]) })} pesca una carta`;
+          ? t`${ph({ name: name(v.players[e.player]) })} draws ${ph({ n: draws.length })} cards`
+          : t`${ph({ name: name(v.players[e.player]) })} draws a card`;
       case 'milk':
-        return say(e.player, msg`Tu bevi il latte e ti salvi!`, msg({ message: '{name} beve il latte e si salva!' }));
+        return say(
+          e.player,
+          msg`You drink the milk and you're saved!`,
+          msg({ message: '{name} drinks the milk and is saved!' }),
+        );
       case 'insert':
         return e.pos !== null
-          ? t`Hai rimesso l’Habanero nel mazzo: è la carta n. ${ph({ n: e.pos + 1 })}`
-          : t`${ph({ name: name(v.players[e.player]) })} rimette l’Habanero nel mazzo, di nascosto`;
+          ? t`You put the Habanero back in the deck: it's card no. ${ph({ n: e.pos + 1 })}`
+          : t`${ph({ name: name(v.players[e.player]) })} secretly puts the Habanero back in the deck`;
       case 'out':
         return (
           <>
             <Skull size={16} />{' '}
-            {say(e.player, msg`Sei fuori dalla partita!`, msg({ message: '{name} è fuori dalla partita!' }))}
+            {say(e.player, msg`You're out of the game!`, msg({ message: '{name} is out of the game!' }))}
           </>
         );
       case 'timeout':
         return (
           <>
-            <Timer size={16} /> {say(e.player, msg`Tempo scaduto`, msg({ message: 'Tempo scaduto per {name}' }))}
+            <Timer size={16} /> {say(e.player, msg`Time's up`, msg({ message: "Time's up for {name}" }))}
           </>
         );
     }
@@ -451,18 +462,18 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
   /** Cards to draw for the High Flame on the table. */
   const flameDraws = v.pending?.card.kind === 'flame' ? habaneroFlameDraws(v.pending) : 0;
 
-  const turnsNote = v.turnsLeft > 1 ? t`(turni da giocare: ${ph({ n: v.turnsLeft })})` : '';
+  const turnsNote = v.turnsLeft > 1 ? t`(turns to play: ${ph({ n: v.turnsLeft })})` : '';
   const inserting = mine && v.phase === 'insert' && v.actor === me;
   let status: ReactNode;
   if (v.phase === 'over') {
     status =
       v.winner !== null && isYou(v.winner) ? (
         <>
-          {t`Hai vinto!`} <PartyPopper size={20} />
+          {t`You won!`} <PartyPopper size={20} />
         </>
       ) : (
         <>
-          {t`Vince ${ph({ name: v.winner !== null ? name(v.players[v.winner]) : '?' })}!`} <PartyPopper size={20} />
+          {t`${ph({ name: v.winner !== null ? name(v.players[v.winner]) : '?' })} wins!`} <PartyPopper size={20} />
         </>
       );
   } else if (v.phase === 'pending' && v.pending) {
@@ -470,34 +481,34 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
     const by = who(v.pending.spit.length ? v.pending.spit[v.pending.spit.length - 1] : v.pending.player);
     const last = v.pending.spit.length ? cardName('spit') : card;
     if (canAnswer && v.hand.some((c) => c.kind === 'spit'))
-      status = t`${ph({ name: by })}: ${ph({ card: last })}. Vuoi annullarla con uno Sputa?`;
-    else if (canPass) status = t`${ph({ name: by })}: ${ph({ card: last })}. Non hai uno Sputa: lasciala passare`;
+      status = t`${ph({ name: by })}: ${ph({ card: last })}. Cancel it with a Spit?`;
+    else if (canPass) status = t`${ph({ name: by })}: ${ph({ card: last })}. You have no Spit: let it pass`;
     else
-      status = t`${ph({ card })} sta per fare effetto: aspetta ${ph({ names: listNames(waiting.map((i) => who(i))) })}`;
+      status = t`${ph({ card })} is about to take effect: waiting for ${ph({ names: listNames(waiting.map((i) => who(i))) })}`;
   } else if (flamed) {
     status = (
       <>
-        <Flame size={18} /> {t`Fiamma Alta! Devi pescare ${ph({ n: flameDraws })} carte, se non rispondi`}
+        <Flame size={18} /> {t`High Flame! You have to draw ${ph({ n: flameDraws })} cards, unless you answer`}
       </>
     );
   } else if (v.phase === 'flame') {
-    status = t`Fiamma Alta: ${ph({ name: who(v.actor!) })} deve pescare ${ph({ n: flameDraws })} carte o rispondere…`;
+    status = t`High Flame: ${ph({ name: who(v.actor!) })} has to draw ${ph({ n: flameDraws })} cards or answer…`;
   } else if (discarding) {
-    status = t`Spicchio d’Aglio! Scegli una carta da scartare: non avrà effetto`;
+    status = t`Garlic Clove! Choose a card to discard: it will have no effect`;
   } else if (v.phase === 'discard') {
-    status = t`Spicchio d’Aglio: devono ancora scartare ${ph({ names: listNames(v.discarding.map(who)) })}`;
+    status = t`Garlic Clove: still to discard: ${ph({ names: listNames(v.discarding.map(who)) })}`;
   } else if (myTurn && v.phase === 'arrange') {
-    status = t`Riordina le prime carte del mazzo: la prima a sinistra è quella in cima`;
+    status = t`Reorder the top cards of the deck: the leftmost one is the top card`;
   } else if (inserting) {
-    status = t`Scegli dove rimettere l’Habanero nel mazzo`;
+    status = t`Choose where to put the Habanero back in the deck`;
   } else if (robCard !== null) {
-    status = t`Da chi rubi?`;
+    status = t`Who do you steal from?`;
   } else if (playing) {
-    status = `${t`Gioca le carte che vuoi, poi pesca`} ${turnsNote}`;
+    status = `${t`Play the cards you want, then draw`} ${turnsNote}`;
   } else if (me >= 0 && canAct && !v.alive[me]) {
-    status = t`Sei fuori: guarda come va a finire`;
+    status = t`You're out: watch how it ends`;
   } else {
-    status = `${t`Tocca a ${ph({ name: who(v.actor ?? v.turn) })}…`} ${turnsNote}`;
+    status = `${t`${ph({ name: who(v.actor ?? v.turn) })}'s turn…`} ${turnsNote}`;
   }
 
   const current = v.actor === null ? null : v.players[v.actor];
@@ -646,9 +657,9 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
               <Layers size={13} /> {v.counts[i]}
             </>
           ) : (
-            <Skull size={14} aria-label={t`Fuori dalla partita`} />
+            <Skull size={14} aria-label={t`Out of the game`} />
           ),
-          valueLabel: v.alive[i] ? t`Carte in mano` : undefined,
+          valueLabel: v.alive[i] ? t`Cards in hand` : undefined,
           tag: i === v.turn && v.turnsLeft > 1 && v.phase !== 'over' ? `×${v.turnsLeft}` : undefined,
           spot: seatSpot(i),
           className:
@@ -668,7 +679,7 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
         {timed && (
           <span
             className={`hb-timer ${counted! <= 5 ? 'urgent' : ''}`}
-            aria-label={t`Tempo per la mossa: ${ph({ n: counted! })}s`}
+            aria-label={t`Time for the move: ${ph({ n: counted! })}s`}
           >
             <Timer size={15} /> {counted}s
           </span>
@@ -684,7 +695,10 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
             className="hb-pile hb-deck"
             disabled={!playing}
             onClick={() => onMove({ type: 'draw' })}
-            aria-label={plural(v.deckCount, { one: `Pesca dal mazzo (# carta)`, other: `Pesca dal mazzo (# carte)` })}
+            aria-label={plural(v.deckCount, {
+              one: 'Draw from the deck (# card)',
+              other: 'Draw from the deck (# cards)',
+            })}
           >
             <span
               className="hb-stack"
@@ -694,10 +708,10 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
               <CardBack />
             </span>
             <span className="hb-label">
-              {t`Mazzo`} · {v.deckCount}
+              {t`Deck`} · {v.deckCount}
             </span>
-            <span className="hb-danger" title={t`Habanero nel mazzo: ${ph({ n: v.danger })}`}>
-              <Flame size={14} /> {t`Rischio ${ph({ n: chance })}%`}
+            <span className="hb-danger" title={t`Habaneros in the deck: ${ph({ n: v.danger })}`}>
+              <Flame size={14} /> {t`Risk ${ph({ n: chance })}%`}
             </span>
           </Button>
 
@@ -711,7 +725,7 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
             ) : (
               <span className="hb-card hb-empty" />
             )}
-            <span className="hb-label">{t`Scarti`}</span>
+            <span className="hb-label">{t`Discards`}</span>
             {v.phase === 'pending' && v.pending && (
               <>
                 <span className="hb-chain">
@@ -731,7 +745,7 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
 
         {known && mine && (
           <div className="hb-known" key={v.events.some((e) => e.kind === 'peek' && e.cards) ? v.seq : 'known'}>
-            <span className="hb-label">{t`In cima al mazzo (lo sai solo tu):`}</span>
+            <span className="hb-label">{t`On top of the deck (only you know):`}</span>
             <span className="hb-known-cards">
               {v.top.map((c, i) =>
                 c ? (
@@ -746,7 +760,7 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
             {v.traps.some((p) => p >= v.top.length) && (
               <span className="hb-label">
                 <Flame size={13} />{' '}
-                {t`Habanero alla carta n. ${ph({
+                {t`Habanero at card no. ${ph({
                   n: v.traps
                     .filter((p) => p >= v.top.length)
                     .map((p) => p + 1)
@@ -771,7 +785,7 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
           <div className="hb-row">
             {order3.map((c, i) => (
               <div key={c.id} className={`hb-arrange ${arrangeDrag.drag?.target === i ? 'drop' : ''}`} data-arrange={i}>
-                <span className="hb-pos">{i === 0 ? t`In cima` : `${i + 1}ª`}</span>
+                <span className="hb-pos">{i === 0 ? t`On top` : `${i + 1}ª`}</span>
                 <span
                   className={`hb-grab ${arrangeDrag.drag?.id === i ? 'dragging' : ''}`}
                   onPointerDown={(e) => arrangeDrag.start(e, i)}
@@ -783,7 +797,7 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
                     className="btn icon"
                     disabled={i === 0}
                     onClick={() => moveArranged(i, -1)}
-                    aria-label={t`Sposta a sinistra`}
+                    aria-label={t`Move left`}
                   >
                     <ArrowLeft size={18} />
                   </Button>
@@ -791,7 +805,7 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
                     className="btn icon"
                     disabled={i === order3.length - 1}
                     onClick={() => moveArranged(i, 1)}
-                    aria-label={t`Sposta a destra`}
+                    aria-label={t`Move right`}
                   >
                     <ArrowRight size={18} />
                   </Button>
@@ -800,7 +814,7 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
             ))}
           </div>
           <Button className="btn primary" onClick={() => onMove({ type: 'arrange', order })}>
-            <Check size={18} /> {t`Conferma l’ordine`}
+            <Check size={18} /> {t`Confirm the order`}
           </Button>
         </div>
       )}
@@ -810,28 +824,28 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
           <CardFace kind="habanero" compact />
           <p className="hb-insert-pos">
             {pos === 0
-              ? t`In cima al mazzo`
+              ? t`On top of the deck`
               : pos === v.deckCount
-                ? t`In fondo al mazzo`
-                : t`Carta n. ${ph({ n: pos + 1 })} dall’alto`}
+                ? t`At the bottom of the deck`
+                : t`Card no. ${ph({ n: pos + 1 })} from the top`}
           </p>
           <SliderField
-            label={t`Posizione nel mazzo`}
+            label={t`Position in the deck`}
             className="hb-range"
             max={v.deckCount}
             value={pos}
             onChange={setPos}
           />
           <div className="row">
-            <Button className="btn" onClick={() => setPos(0)}>{t`In cima`}</Button>
+            <Button className="btn" onClick={() => setPos(0)}>{t`On top`}</Button>
             <Button
               className="btn"
               onClick={() => setPos(Math.floor(Math.random() * (v.deckCount + 1)))}
-            >{t`A caso`}</Button>
-            <Button className="btn" onClick={() => setPos(v.deckCount)}>{t`In fondo`}</Button>
+            >{t`Random`}</Button>
+            <Button className="btn" onClick={() => setPos(v.deckCount)}>{t`At the bottom`}</Button>
           </div>
           <Button className="btn primary" onClick={() => onMove({ type: 'insert', pos })}>
-            <Check size={18} /> {t`Rimetti nel mazzo`}
+            <Check size={18} /> {t`Put back in the deck`}
           </Button>
         </div>
       )}
@@ -855,7 +869,7 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
                   setSelected(null);
                 }}
               >
-                {t`Scarta`}
+                {t`Discard`}
               </Button>
             ) : usable(selCard.kind) ? (
               <Button
@@ -874,17 +888,17 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
                   }
                 }}
               >
-                {flamed ? t`Rilancia` : t`Usa carta`}
+                {flamed ? t`Roll again` : t`Use card`}
               </Button>
             ) : null}
             {playing && isAimed(selCard.kind) && !targetsOf(selCard.kind).length && (
-              <span className="hint">{t`Nessun avversario ha carte da rubare`}</span>
+              <span className="hint">{t`No opponent has cards to steal`}</span>
             )}
             {selCard.kind === 'spit' && !canSpit && !discarding && (
-              <span className="hint">{t`Si gioca quando un avversario gioca una carta, anche fuori dal tuo turno`}</span>
+              <span className="hint">{t`Played when an opponent plays a card, even outside your turn`}</span>
             )}
             {selCard.kind === 'milk' && !discarding && (
-              <span className="hint">{t`Si usa da sola se peschi un Habanero`}</span>
+              <span className="hint">{t`Used automatically if you draw a Habanero`}</span>
             )}
           </div>
         </Window>
@@ -922,21 +936,21 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
                   className="btn hb-spit"
                   onClick={() => onMove({ type: 'spit', card: v.hand.find((c) => c.kind === 'spit')!.id })}
                 >
-                  <Hand size={22} /> {t`Sputa!`}
+                  <Hand size={22} /> {t`Spit!`}
                 </Button>
               )}
               <Button className="btn hb-pass" disabled={locked} onClick={() => onMove({ type: 'pass' })}>
-                {t`Lascia passare`}
+                {t`Let it pass`}
               </Button>
             </>
           ) : flamed ? (
             <>
               <Button className="btn primary" onClick={() => onMove({ type: 'take' })}>
-                {t`Pesca ${ph({ n: flameDraws })} carte`}
+                {t`Draw ${ph({ n: flameDraws })} cards`}
               </Button>
               {v.hand.some((c) => c.kind === 'flame') && (
                 <Button className="btn" onClick={() => aim(v.hand.find((c) => c.kind === 'flame')!, null)}>
-                  <Flame size={18} /> {t`Rilancia (+${ph({ n: HABANERO_FLAME_DRAWS })})`}
+                  <Flame size={18} /> {t`Raise (+${ph({ n: HABANERO_FLAME_DRAWS })})`}
                 </Button>
               )}
               {v.hand.some((c) => c.kind === 'spit') && (
@@ -944,7 +958,7 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
                   className="btn hb-spit"
                   onClick={() => onMove({ type: 'spit', card: v.hand.find((c) => c.kind === 'spit')!.id })}
                 >
-                  <Hand size={22} /> {t`Sputa!`}
+                  <Hand size={22} /> {t`Spit!`}
                 </Button>
               )}
             </>
@@ -963,20 +977,20 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
                   {name(v.players[i])}
                 </Button>
               ))}
-              <Button className="icon-btn" onClick={() => setRobbing(null)} aria-label={t`Annulla`}>
+              <Button className="icon-btn" onClick={() => setRobbing(null)} aria-label={t`Cancel`}>
                 <X size={20} />
               </Button>
             </>
           ) : playing ? (
             <Button className="btn primary hb-draw" onClick={() => onMove({ type: 'draw' })}>
-              {t`Pesca e chiudi il turno`}
+              {t`Draw and end your turn`}
             </Button>
           ) : null}
         </div>
       )}
 
       {me >= 0 && v.alive[me] && (
-        <div ref={handRef} className="hb-hand" role="group" aria-label={t`Le tue carte`} data-zone="hand">
+        <div ref={handRef} className="hb-hand" role="group" aria-label={t`Your cards`} data-zone="hand">
           {hand
             .filter((c) => !reveal?.cards.some((r) => r.id === c.id))
             .map((c) => (
@@ -1001,11 +1015,11 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
                 <CardFace kind={c.kind} compact />
               </Button>
             ))}
-          {v.hand.length === 0 && <p className="hint">{t`Non hai carte in mano`}</p>}
+          {v.hand.length === 0 && <p className="hint">{t`You have no cards in hand`}</p>}
         </div>
       )}
       {mine && v.hand.length > 0 && (
-        <p className="hint hb-hint">{t`Tocca una carta per leggerla, trascinala sul tavolo per giocarla`}</p>
+        <p className="hint hb-hint">{t`Tap a card to read it, drag it onto the table to play it`}</p>
       )}
 
       {handDrag.drag && dragged && (
@@ -1021,7 +1035,7 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
 
       {reveal && (
         <div ref={revealRef} key={reveal.seq} className="hb-reveal" role="status">
-          <span className="hb-reveal-label">{reveal.stolen ? t`Hai rubato` : t`Hai pescato`}</span>
+          <span className="hb-reveal-label">{reveal.stolen ? t`You stole` : t`You drew`}</span>
           <div className={`hb-reveal-cards ${reveal.cards.length > 1 ? 'many' : ''}`}>
             {reveal.cards.map((c) => (
               <span key={c.id} data-revealed={c.id}>
@@ -1042,8 +1056,8 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
           <CardFace kind="habanero" className="hb-big" />
           <span>
             {shout.saved
-              ? say(shout.player, msg`Il latte ti salva!`, msg({ message: '{name} si salva col latte!' }))
-              : say(shout.player, msg`Sei fuori!`, msg({ message: '{name} è fuori!' }))}
+              ? say(shout.player, msg`The milk saves you!`, msg({ message: '{name} is saved by the milk!' }))
+              : say(shout.player, msg`You're out!`, msg({ message: '{name} is out!' }))}
           </span>
         </div>
       )}

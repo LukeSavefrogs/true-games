@@ -211,10 +211,10 @@ export const goose: TurnBasedGame<GooseState, GooseMove> = {
   currentPlayer: (s) => (s.winner !== null ? null : s.players[s.turn]),
 
   checkMove(s, move, player) {
-    if (s.winner !== null) return fail(msg('La partita è finita'));
-    if (s.players[s.turn] !== player) return fail(msg('Non è il tuo turno'));
+    if (s.winner !== null) return fail(msg('The game is over'));
+    if (s.players[s.turn] !== player) return fail(msg("It's not your turn"));
     if (typeof move !== 'object' || move === null || (move as { type?: unknown }).type !== 'roll') {
-      return fail(msg('Mossa non valida'));
+      return fail(msg('Invalid move'));
     }
     return { ok: true, move: { type: 'roll' } };
   },

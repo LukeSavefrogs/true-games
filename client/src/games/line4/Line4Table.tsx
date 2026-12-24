@@ -35,9 +35,9 @@ export function Line4Table({ view, name, you, tagYou = false, canPlay, onPlay, t
     !view.clockLeft ? null : i === view.turn && !over ? clockLeft : Math.ceil(view.clockLeft[i] / 1000);
 
   const notices: string[] = [];
-  if (view.auto) notices.push(t`Tempo scaduto: disco in una colonna a caso`);
-  if (view.removed.length) notices.push(t`Riga completa: eliminata!`);
-  if (over && view.timedOut) notices.push(t`Tempo scaduto!`);
+  if (view.auto) notices.push(t`Time's up: disc dropped in a random column`);
+  if (view.removed.length) notices.push(t`Row complete: removed!`);
+  if (over && view.timedOut) notices.push(t`Time's up!`);
   const left = line4MoveLimit(view) - view.moves;
 
   return (
@@ -51,7 +51,7 @@ export function Line4Table({ view, name, you, tagYou = false, canPlay, onPlay, t
           value: view.clockLeft ? (
             <TimerChip
               seconds={clock(i)}
-              label={t`Tempo di ${ph({ name: name(id) })}`}
+              label={t`${ph({ name: name(id) })}'s time`}
               active={i === view.turn && !over}
             />
           ) : undefined,
@@ -62,15 +62,13 @@ export function Line4Table({ view, name, you, tagYou = false, canPlay, onPlay, t
       {extra}
       {!over && (
         <p className="status with-icon">
-          {current === you ? t`Tocca a te` : t`Tocca a ${ph({ name: name(current!) })}`}
+          {current === you ? t`Your turn` : t`${ph({ name: name(current!) })}'s turn`}
           <DiscIcon disc={view.turn} />
-          <TimerChip seconds={turnLeft} label={t`Tempo per la mossa`} />
+          <TimerChip seconds={turnLeft} label={t`Time for the move`} />
         </p>
       )}
       {view.mode === 'remove' && !over && (
-        <p className="hint">
-          {plural(left, { one: 'Ultima mossa prima del pareggio', other: '# mosse prima del pareggio' })}
-        </p>
+        <p className="hint">{plural(left, { one: 'Last move before the draw', other: '# moves before the draw' })}</p>
       )}
       <p className="l4-notice" aria-live="polite">
         {notices.join(' · ')}

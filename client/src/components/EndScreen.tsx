@@ -14,7 +14,7 @@ import { Button } from './ui/Button';
 
 interface Props {
   outcome: Outcome;
-  /** Replaces "Hai vinto!" / "Hai perso" / "Parità". */
+  /** Replaces "You won!" / "You lost" / "Draw". */
   title?: string;
   /** Line under the title (e.g. the points earned). */
   detail?: ReactNode;
@@ -23,7 +23,7 @@ interface Props {
   /** Starts a new game against the same players; without it, `rematch` is shown instead. */
   onRematch?: () => void;
   rematchDisabled?: boolean;
-  /** Replaces "Rivincita" on its button. */
+  /** Replaces "Rematch" on its button. */
   rematchLabel?: string;
   /** Online: you asked for the rematch and wait for the others (pressing again takes it back). */
   rematchAsked?: boolean;
@@ -33,11 +33,11 @@ interface Props {
   rematch?: ReactNode;
   /** Called before going back to the catalog (e.g. to leave the room). */
   onBack?: () => void;
-  /** Nowhere else to go (e.g. the next game starts by itself): no "Torna ai giochi". */
+  /** Nowhere else to go (e.g. the next game starts by itself): no "Back to the games". */
   stay?: boolean;
 }
 
-/** End of game: the outcome, "Rivincita" and "Torna ai giochi". */
+/** End of game: the outcome, "Rematch" and "Back to the games". */
 export function EndScreen({
   outcome,
   title,
@@ -74,13 +74,13 @@ export function EndScreen({
 
   if (!open) {
     return (
-      <Button className={`end-pill end-${outcome}`} onClick={() => setOpen(true)} aria-label={t`Mostra il risultato`}>
+      <Button className={`end-pill end-${outcome}`} onClick={() => setOpen(true)} aria-label={t`Show the result`}>
         <OutcomeIcon outcome={outcome} size={20} />
         <span>{title ?? outcomeText(outcome)}</span>
         {rematchCount && (
           <span
             className="rematch-count with-icon"
-            title={rematchLabel ? t`Hanno chiesto una nuova partita` : t`Hanno chiesto la rivincita`}
+            title={rematchLabel ? t`Asked for a new game` : t`Asked for a rematch`}
           >
             <RotateCcw size={14} /> {rematchCount}
           </span>
@@ -94,8 +94,8 @@ export function EndScreen({
       <Button
         className="end-minimize"
         onClick={() => setOpen(false)}
-        title={t`Riduci per vedere il tavolo`}
-        aria-label={t`Riduci per vedere il tavolo`}
+        title={t`Shrink to see the table`}
+        aria-label={t`Shrink to see the table`}
       >
         <ChevronDown size={20} />
       </Button>
@@ -111,9 +111,9 @@ export function EndScreen({
             disabled={rematchDisabled}
             focusableWhenDisabled
             aria-pressed={rematchAsked}
-            title={rematchAsked ? t`Tocca di nuovo per annullare` : undefined}
+            title={rematchAsked ? t`Tap again to cancel` : undefined}
           >
-            {rematchAsked ? <Check size={18} /> : <RotateCcw size={18} />} {rematchLabel ?? t`Rivincita`}
+            {rematchAsked ? <Check size={18} /> : <RotateCcw size={18} />} {rematchLabel ?? t`Rematch`}
             {rematchCount && <span className="rematch-count">{rematchCount}</span>}
           </Button>
         ) : (
@@ -121,12 +121,12 @@ export function EndScreen({
         )}
         {details && (
           <Button className="btn" onClick={details}>
-            <ListOrdered size={18} /> {t`Dettagli`}
+            <ListOrdered size={18} /> {t`Details`}
           </Button>
         )}
         {!stay && (
           <Link to="/games" className="btn" onClick={onBack}>
-            <LayoutGrid size={18} /> {t`Torna ai giochi`}
+            <LayoutGrid size={18} /> {t`Back to the games`}
           </Link>
         )}
       </div>
@@ -154,7 +154,7 @@ export function localOutcome(
   const names = listNames(w.map(name));
   return {
     outcome: 'win',
-    title: plural(w.length, { one: `Vince ${ph({ names })}!`, other: `Vincono ${ph({ names })}!` }),
+    title: plural(w.length, { one: `${ph({ names })} wins!`, other: `${ph({ names })} win!` }),
   };
 }
 
@@ -178,7 +178,7 @@ export function LocalEnd({
     // In a marathon there's no rematch: the result counts and the next game follows.
     const next = (
       <Button className="btn primary" onClick={() => marathon.done(result)}>
-        {t`Continua la maratona`} <ChevronRight size={18} />
+        {t`Continue the marathon`} <ChevronRight size={18} />
       </Button>
     );
     return <EndScreen outcome={outcome} title={title} detail={detail} rematch={next} />;

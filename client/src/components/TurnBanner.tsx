@@ -16,7 +16,7 @@ interface Props {
   current: string | null;
   /**
    * The player using this device. If set, the message only shows
-   * on their turn ("Tocca a te"), and only after `idle` ms without a
+   * on their turn ("Your turn"), and only after `idle` ms without a
    * tap or key press; otherwise at once on every turn change.
    */
   you?: string | null;
@@ -83,7 +83,7 @@ function swallowTap(down: ReactPointerEvent, close: () => void) {
   window.addEventListener('click', click, true);
 }
 
-/** "Tocca a …" message in the center of the screen when the turn changes. */
+/** "…'s turn" message in the center of the screen when the turn changes. */
 export function TurnBanner({ current, you, name, color, icon, idle = IDLE, paused = false, settling = false }: Props) {
   const wait = FORCED_IDLE ?? idle;
   const [shown, setShown] = useState<Shown | null>(null);
@@ -96,7 +96,7 @@ export function TurnBanner({ current, you, name, color, icon, idle = IDLE, pause
     const { name, color, icon } = props.current;
     setShown({
       key: Date.now(),
-      label: id === you ? t`Tocca a te` : t`Tocca a ${ph({ name: name(id) })}`,
+      label: id === you ? t`Your turn` : t`${ph({ name: name(id) })}'s turn`,
       color: color(id),
       icon: icon?.(id),
     });
@@ -157,7 +157,7 @@ export function TurnBanner({ current, you, name, color, icon, idle = IDLE, pause
       className={you ? 'turn-banner turn-reminder' : 'turn-banner'}
       key={shown.key}
       role="status"
-      title={t`Tocca per chiudere`}
+      title={t`Tap to close`}
       style={{ ['--turn-color' as string]: shown.color }}
       onPointerDown={(e) => swallowTap(e, () => setShown(null))}
     >

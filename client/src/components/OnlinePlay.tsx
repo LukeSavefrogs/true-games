@@ -89,22 +89,22 @@ export function OnlinePlay({ create, missing, watch, children }: Props) {
   return (
     <section className="card stack">
       <h2 className="with-icon">
-        <Globe size={20} /> {t`Gioca online`}
+        <Globe size={20} /> {t`Play online`}
       </h2>
       {children}
       {account ? (
         <p>
           <Trans>
-            Giochi come <strong>{account.username}</strong>
+            You play as <strong>{account.username}</strong>
           </Trans>
         </p>
       ) : (
         <TextField
           ref={nameField}
-          label={t`Il tuo nome`}
+          label={t`Your name`}
           value={guestName}
           maxLength={20}
-          error={nameMissing ? t`Prima scrivi il tuo nome.` : null}
+          error={nameMissing ? t`Enter your name first.` : null}
           onValueChange={(value) => {
             setName(value);
             setNameMissing(false);
@@ -116,24 +116,24 @@ export function OnlinePlay({ create, missing, watch, children }: Props) {
         <div>
           <div className="stack">
             <Button className="btn primary grow" onClick={askRoom} disabled={busy}>
-              <Plus size={18} /> {t`Crea una stanza`}
+              <Plus size={18} /> {t`Create a room`}
             </Button>
             {missing && <p className="hint">{missing.text}</p>}
           </div>
-          <p className="or">{t`oppure`}</p>
+          <p className="or">{t`or`}</p>
           <Form className="stack" onSubmit={join}>
             <CodeField ref={codeField} value={code} onChange={setCode} />
             <div className="row">
               <Button type="submit" className="btn grow">
-                <LogIn size={18} /> {t`Entra`}
+                <LogIn size={18} /> {t`Join`}
               </Button>
               {watch && (
                 <Button
                   className="btn grow"
-                  title={t`Guarda la partita su questo schermo, senza giocare`}
+                  title={t`Watch the game on this screen, without playing`}
                   onClick={watchRoom}
                 >
-                  <Tv size={18} /> {t`Guarda`}
+                  <Tv size={18} /> {t`Watch`}
                 </Button>
               )}
             </div>

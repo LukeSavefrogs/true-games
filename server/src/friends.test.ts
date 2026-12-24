@@ -32,10 +32,10 @@ describe('friends', () => {
   });
 
   it('sends, accepts and removes requests', async () => {
-    expect(await db.requestFriend('anna', 'anna')).toEqual({ error: 'Non puoi aggiungere te stesso' });
-    expect(await db.requestFriend('anna', 'nobody')).toEqual({ error: 'Giocatore non trovato' });
+    expect(await db.requestFriend('anna', 'anna')).toEqual({ error: "You can't add yourself" });
+    expect(await db.requestFriend('anna', 'nobody')).toEqual({ error: 'Player not found' });
     expect(await db.requestFriend('anna', 'bruno')).toEqual({ accepted: false });
-    expect(await db.requestFriend('anna', 'bruno')).toEqual({ error: 'Richiesta già inviata' });
+    expect(await db.requestFriend('anna', 'bruno')).toEqual({ error: 'Request already sent' });
     expect((await db.searchUsers('carla', 'bru'))[0].relation).toBe('none');
     expect((await db.searchUsers('anna', 'bru'))[0].relation).toBe('sent');
     expect((await db.searchUsers('bruno', 'anna'))[0].relation).toBe('received');
@@ -49,7 +49,7 @@ describe('friends', () => {
     expect(await db.respondFriend('bruno', 'anna', true)).toBe(true);
     expect(await db.areFriends('bruno', 'anna')).toBe(true);
     expect(await db.friendIds('anna')).toEqual(['bruno']);
-    expect(await db.requestFriend('bruno', 'anna')).toEqual({ error: 'Siete già amici' });
+    expect(await db.requestFriend('bruno', 'anna')).toEqual({ error: 'You are already friends' });
     expect((await db.friendLinks('anna')).friends).toEqual([{ id: 'bruno', name: 'Bruno_99', avatar: null, level: 1 }]);
 
     await db.removeFriend('bruno', 'anna');

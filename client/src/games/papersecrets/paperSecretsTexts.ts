@@ -4,12 +4,12 @@ import type { PaperSecretsStep } from '@veroplay/shared';
 
 /** The question of each step of the sheet, and an example answer. */
 export const QUESTIONS: Record<PaperSecretsStep, { label: MessageDescriptor; example: MessageDescriptor }> = {
-  him: { label: msg`Chi? (lui)`, example: msg`Es. un pinguino in frac` },
-  her: { label: msg`Chi? (lei)`, example: msg`Es. una ballerina di flamenco` },
-  where: { label: msg`Dove?`, example: msg`Es. sul tetto di un supermercato` },
-  when: { label: msg`Quando?`, example: msg`Es. alle tre del mattino` },
-  what: { label: msg`Cosa facevano?`, example: msg`Es. cercavano di cucinare una lasagna` },
-  heSays: { label: msg`Lui dice a lei…`, example: msg`Es. hai dimenticato il parmigiano su Marte` },
-  sheSays: { label: msg`Lei dice a lui…`, example: msg`Es. non preoccuparti, tanto io amo i toast` },
-  end: { label: msg`Com'è finita?`, example: msg`Es. e da allora aprirono una panetteria insieme` },
+  him: { label: msg`Who? (him)`, example: msg`E.g. a penguin in a tuxedo` },
+  her: { label: msg`Who? (her)`, example: msg`E.g. a flamenco dancer` },
+  where: { label: msg`Where?`, example: msg`E.g. on the roof of a supermarket` },
+  when: { label: msg`When?`, example: msg`E.g. at three in the morning` },
+  what: { label: msg`What were they doing?`, example: msg`E.g. they were trying to cook a lasagne` },
+  heSays: { label: msg`He says to her…`, example: msg`E.g. you left the parmesan on Mars` },
+  sheSays: { label: msg`She says to him…`, example: msg`E.g. don't worry, I love toast anyway` },
+  end: { label: msg`How did it end?`, example: msg`E.g. and ever since they've run a bakery together` },
 };

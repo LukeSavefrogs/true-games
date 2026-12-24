@@ -22,9 +22,9 @@ import { Button } from '../../components/ui/Button';
 import './airhockey.css';
 
 const LEVELS: Record<AirHockeyLevel, MessageDescriptor> = {
-  easy: msg`Facile`,
-  medium: msg`Medio`,
-  hard: msg`Difficile`,
+  easy: msg`Easy`,
+  medium: msg`Medium`,
+  hard: msg`Hard`,
 };
 
 /** Practice against the computer: difficulty and options first, then the match. */
@@ -37,16 +37,16 @@ export function AirHockeyLocal(_: { mode: LocalMode }) {
     return (
       <div className="game-area">
         <div className="card stack center ah-setup">
-          <h2>{t`Allenamento contro il computer`}</h2>
+          <h2>{t`Practice against the computer`}</h2>
           <Choice
-            label={t`Difficoltà`}
+            label={t`Difficulty`}
             options={(Object.keys(LEVELS) as AirHockeyLevel[]).map((l) => ({ value: l, label: tr(LEVELS[l]) }))}
             value={level}
             onChange={setLevel}
           />
           <GameOptionsForm defs={AIRHOCKEY_OPTIONS} values={options} onChange={setOptions} />
           <Button className="btn primary" onClick={() => setPlaying(true)}>
-            {t`Inizia`}
+            {t`Start`}
           </Button>
         </div>
       </div>
@@ -58,7 +58,7 @@ export function AirHockeyLocal(_: { mode: LocalMode }) {
 function CpuGame({ options, level, onChange }: { options: GameOptions; level: AirHockeyLevel; onChange: () => void }) {
   const round = useRef(0);
   // Who serves first alternates: the order of the players changes.
-  const ids = () => (round.current % 2 ? ['cpu', 'tu'] : ['tu', 'cpu']);
+  const ids = () => (round.current % 2 ? ['cpu', 'you'] : ['you', 'cpu']);
   const sim = useRef<AirHockeyState>(null!);
   sim.current ??= airhockey.setup(ids(), options);
   const cpu = useRef(airHockeyCpuInit());
@@ -76,7 +76,7 @@ function CpuGame({ options, level, onChange }: { options: GameOptions; level: Ai
       if (next.score[0] !== prev.score[0] || next.score[1] !== prev.score[1] || next.winner !== prev.winner) {
         setHud(pick(next));
         if (next.winner !== null) {
-          const won = next.players[next.winner] === 'tu';
+          const won = next.players[next.winner] === 'you';
           setRecord((r) => (won ? { ...r, win: r.win + 1 } : { ...r, loss: r.loss + 1 }));
         }
       }
@@ -87,7 +87,7 @@ function CpuGame({ options, level, onChange }: { options: GameOptions; level: Ai
 
   const aim = useCallback((x: number, y: number) => {
     const s = sim.current;
-    sim.current = airHockeyAim(s, s.players.indexOf('tu'), x, y);
+    sim.current = airHockeyAim(s, s.players.indexOf('you'), x, y);
   }, []);
 
   function rematch() {
@@ -97,18 +97,18 @@ function CpuGame({ options, level, onChange }: { options: GameOptions; level: Ai
     setHud(pick(sim.current));
   }
 
-  const me = hud.players.indexOf('tu');
-  const names: [string, string] = me === 0 ? [t`Tu`, 'CPU'] : ['CPU', t`Tu`];
+  const me = hud.players.indexOf('you');
+  const names: [string, string] = me === 0 ? [t`You`, 'CPU'] : ['CPU', t`You`];
   const over = hud.winner !== null;
 
   return (
     <div className="game-area">
       <div className="scoreline">
         <span>
-          {t`Vinte:`} <b>{record.win}</b>
+          {t`Won:`} <b>{record.win}</b>
         </span>
         <span>
-          {t`Perse:`} <b>{record.loss}</b>
+          {t`Lost:`} <b>{record.loss}</b>
         </span>
         <span className="muted">{tr(LEVELS[level])}</span>
       </div>
@@ -129,9 +129,9 @@ function CpuGame({ options, level, onChange }: { options: GameOptions; level: Ai
         />
       )}
       <Button className="btn" onClick={onChange}>
-        {t`Cambia opzioni`}
+        {t`Change options`}
       </Button>
-      <p className="hint">{t`Le partite contro il computer non assegnano punti in classifica.`}</p>
+      <p className="hint">{t`Games against the computer don't award leaderboard points.`}</p>
     </div>
   );
 }

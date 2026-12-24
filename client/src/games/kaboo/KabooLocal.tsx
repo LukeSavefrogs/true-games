@@ -29,9 +29,9 @@ import { SetupButton } from '../../marathon/SetupButton';
 import { Button } from '../../components/ui/Button';
 
 const LEVELS: Record<KabooLevel, MessageDescriptor> = {
-  easy: msg`Facile`,
-  medium: msg`Medio`,
-  hard: msg`Difficile`,
+  easy: msg`Easy`,
+  medium: msg`Medium`,
+  hard: msg`Hard`,
 };
 
 /** Training against 1–3 computer players: no points awarded. */
@@ -44,32 +44,32 @@ export function KabooLocal(_: { mode: LocalMode }) {
     return (
       <div className="game-area kb-area">
         <div className="card stack center">
-          <h2>{t`Allenamento contro il computer`}</h2>
+          <h2>{t`Practice against the computer`}</h2>
           <GameOptionsForm defs={KABOO_OPTIONS} values={options} onChange={setOptions} />
-          <h3>{t`Difficoltà`}</h3>
+          <h3>{t`Difficulty`}</h3>
           <Choice
-            label={t`Difficoltà`}
+            label={t`Difficulty`}
             options={(Object.keys(LEVELS) as KabooLevel[]).map((l) => ({ value: l, label: tr(LEVELS[l]) }))}
             value={level}
             onChange={setLevel}
           />
-          <h3>{t`Quanti avversari?`}</h3>
+          <h3>{t`How many opponents?`}</h3>
           <div className="row">
             {[1, 2, 3].map((n) => (
               <Button key={n} className="btn" style={{ minWidth: 48 }} onClick={() => setCount(n)}>
-                {n === 1 ? t`1 contro 1` : n}
+                {n === 1 ? t`1 vs 1` : n}
               </Button>
             ))}
           </div>
           <p className="hint">
-            {t`Hai 4 carte coperte: guardane 2 all'inizio e ricordale. Cambia le carte alte con quelle basse e chiama «Change!» quando pensi di avere il totale più basso.`}
+            {t`You have 4 face-down cards: look at 2 at the start and remember them. Swap high cards for low ones and call “Change!” when you think you have the lowest total.`}
           </p>
         </div>
       </div>
     );
   }
 
-  const ids = ['tu', ...Array.from({ length: count }, (_, i) => `cpu${i + 1}`)];
+  const ids = ['you', ...Array.from({ length: count }, (_, i) => `cpu${i + 1}`)];
   return (
     <SaveScope key={ids.join()} name="game">
       <KabooCpuGame ids={ids} level={level} options={options} onChange={() => setCount(null)} />
@@ -91,12 +91,12 @@ function KabooCpuGame({ ids, level, options, onChange }: GameProps) {
   const [state, setState] = useSaved<KabooState>('state', () => kaboo.setup(ids, options));
   const [round, setRound] = useSaved('round', 0);
   const [score, setScore] = useSaved('score', { win: 0, loss: 0 });
-  const view = useMemo(() => kabooView(state, 'tu'), [state]);
+  const view = useMemo(() => kabooView(state, 'you'), [state]);
   const result = kaboo.result(state);
   const current = kaboo.currentPlayer(state);
 
   const name = (id: PlayerId) => {
-    if (id === 'tu') return t`Tu`;
+    if (id === 'you') return t`You`;
     return ids.length > 2 ? t`CPU ${ph({ n: id.slice(3) })}` : t`CPU`;
   };
 
@@ -109,7 +109,7 @@ function KabooCpuGame({ ids, level, options, onChange }: GameProps) {
 
   // Wins and losses, once per game.
   useCountOnce(!!result, () =>
-    setScore((s) => (result!.winners.includes('tu') ? { ...s, win: s.win + 1 } : { ...s, loss: s.loss + 1 })),
+    setScore((s) => (result!.winners.includes('you') ? { ...s, win: s.win + 1 } : { ...s, loss: s.loss + 1 })),
   );
 
   // Time limits: end of the peek, of a move, of the pause on the scores.
@@ -164,17 +164,17 @@ function KabooCpuGame({ ids, level, options, onChange }: GameProps) {
     <div className="game-area kb-area">
       <div className="scoreline">
         <span>
-          {t`Vinte:`} <b>{score.win}</b>
+          {t`Won:`} <b>{score.win}</b>
         </span>
         <span>
-          {t`Perse:`} <b>{score.loss}</b>
+          {t`Lost:`} <b>{score.loss}</b>
         </span>
-        <span>{t`Difficoltà: ${ph({ level: tr(LEVELS[level]) })}`}</span>
+        <span>{t`Difficulty: ${ph({ level: tr(LEVELS[level]) })}`}</span>
       </div>
-      <KabooTable view={view} name={name} canAct you="tu" onMove={(m) => play(m, 'tu')} tick={state} />
-      {result && <LocalEnd result={result} name={name} you="tu" onRematch={rematch} />}
-      <SetupButton onClick={onChange}>{t`Cambia opzioni`}</SetupButton>
-      <p className="hint">{t`Le partite contro il computer non assegnano punti in classifica.`}</p>
+      <KabooTable view={view} name={name} canAct you="you" onMove={(m) => play(m, 'you')} tick={state} />
+      {result && <LocalEnd result={result} name={name} you="you" onRematch={rematch} />}
+      <SetupButton onClick={onChange}>{t`Change options`}</SetupButton>
+      <p className="hint">{t`Games against the computer don't award leaderboard points.`}</p>
     </div>
   );
 }

@@ -37,7 +37,7 @@ export function ResetPasswordPage() {
   async function submit(e: FormEvent) {
     e.preventDefault();
     if (!token) return;
-    if (password !== repeat) return setError(t`Le due password non coincidono`);
+    if (password !== repeat) return setError(t`The two passwords don't match`);
     setBusy(true);
     setError(null);
     const res = await resetPassword(token, password);
@@ -50,25 +50,25 @@ export function ResetPasswordPage() {
   return (
     <div className="form-page">
       <h1 className="with-icon">
-        <KeyRound size={30} /> {t`Nuova password`}
+        <KeyRound size={30} /> {t`New password`}
       </h1>
       {token && valid === null ? (
-        <p className="muted">{t`Controllo il link…`}</p>
+        <p className="muted">{t`Checking the link…`}</p>
       ) : !token || !valid ? (
         <section className="card stack">
           <p>
             {token
-              ? t`Questo link è scaduto o è già stato usato. Chiedine uno nuovo da "Password dimenticata?".`
-              : t`Questo link non è valido. Aprilo di nuovo dall'email, oppure chiedine uno nuovo.`}
+              ? t`This link has expired or was already used. Ask for a new one from "Forgot your password?".`
+              : t`This link is not valid. Open it again from the email, or ask for a new one.`}
           </p>
           <Link className="btn" to="/account">
-            {t`Vai all'accesso`}
+            {t`Go to log in`}
           </Link>
         </section>
       ) : (
         <Form className="card stack" onSubmit={submit}>
           <TextField
-            label={t`Nuova password (almeno 8 caratteri)`}
+            label={t`New password (at least 8 characters)`}
             control={
               <PasswordInput
                 id="reset-password"
@@ -80,16 +80,16 @@ export function ResetPasswordPage() {
             }
           />
           <TextField
-            label={t`Ripeti la password`}
+            label={t`Repeat the password`}
             control={
               <PasswordInput id="reset-repeat" autoComplete="new-password" value={repeat} onValueChange={setRepeat} />
             }
           />
           {error && <p className="error">{error}</p>}
           <Button type="submit" className="btn primary" disabled={busy || password.length < 8 || !repeat}>
-            {t`Salva e accedi`}
+            {t`Save and log in`}
           </Button>
-          <p className="muted">{t`Gli altri dispositivi collegati all'account verranno disconnessi.`}</p>
+          <p className="muted">{t`Other devices logged in to the account will be logged out.`}</p>
         </Form>
       )}
     </div>

@@ -31,98 +31,98 @@ export function BoardRentRules() {
   return (
     <RulesSections
       goal={
-        <p>{t`Comprare proprietà, costruirci sopra e far pagare l'affitto agli altri, fino a restare l'unico in gioco.`}</p>
+        <p>{t`Buy properties, build on them and charge the others rent, until you are the only one left in the game.`}</p>
       }
       play={
         <>
           <p>
-            {t`Si gioca da 2 a 6, ognuno parte con ${ph({ cash: money(BOARD_RENT_CASH) })}. A turno lanci i due dadi e muovi la pedina. Ogni volta che passi dal Via! ritiri ${salary}.`}
+            {t`For 2 to 6 players, each starting with ${ph({ cash: money(BOARD_RENT_CASH) })}. On your turn you roll the two dice and move your pawn. Every time you pass Go! you collect ${salary}.`}
           </p>
           <p>
-            {t`Prima di iniziare ognuno sceglie pedina e colore: quelli scelti da un altro giocatore non si possono prendere.`}
+            {t`Before starting, everyone chooses a pawn and a colour: those chosen by another player can't be taken.`}
           </p>
           <ul>
             <li>
               <Trans>
-                <b>Doppio</b>: tiri ancora, ma al terzo doppio di fila vai in prigione.
+                <b>Double</b>: you roll again, but the third double in a row sends you to prison.
               </Trans>
             </li>
             <li>
               <Trans>
-                <b>Proprietà libera</b>: la compri al suo prezzo, oppure va all'asta tra tutti. Ogni offerta fa
-                ripartire {seconds} secondi per rilanciare.
+                <b>Unowned property</b>: you buy it at its price, or it goes to auction among everyone. Each bid
+                restarts {seconds} seconds to raise.
               </Trans>
             </li>
             <li>
               <Trans>
-                <b>Proprietà di un altro</b>: paghi l'affitto solo se ti ci fermi sopra, e mai se è ipotecata.
+                <b>Someone else's property</b>: you pay rent only if you stop on it, and never if it's mortgaged.
               </Trans>
             </li>
             <li>
               <Trans>
-                <b>Stazioni</b>: l'affitto cresce con quante ne ha il proprietario ({stations}).
+                <b>Stations</b>: the rent grows with how many the owner has ({stations}).
               </Trans>
             </li>
             <li>
               <Trans>
-                <b>Società</b>: l'affitto è {one} volte i dadi, {two} volte se il proprietario le ha entrambe.
+                <b>Companies</b>: the rent is {one} times the dice, {two} times if the owner has both.
               </Trans>
             </li>
             <li>
               <Trans>
-                <b>Imprevisti e Probabilità</b>: peschi una carta e fai quello che dice.
+                <b>Chance and Chest</b>: you draw a card and do what it says.
               </Trans>
             </li>
             <li>
               <Trans>
-                <b>Prigione</b>: esci con un doppio, pagando {fee} o con la carta. Al tentativo numero {tries} senza
-                doppio paghi e ti muovi. Chi ci passa sopra è solo in transito. Finché sei dentro non incassi affitti:
-                le tue proprietà hanno le sbarre.
+                <b>Prison</b>: you leave with a double, by paying {fee} or with the card. At try number {tries} without
+                a double you pay and move. Who passes over it is just passing by. While you are inside you collect no
+                rent: your properties have bars.
               </Trans>
             </li>
           </ul>
           <p>
-            {t`All'asta, con «Rilancia…» scrivi la cifra che vuoi offrire: intanto il tempo si ferma, fino a ${hold} secondi, e gli altri aspettano. Puoi farlo una volta per ogni offerta.`}
+            {t`At an auction, with “Raise…” you write the amount you want to bid: meanwhile the time stops, for up to ${hold} seconds, and the others wait. You can do it once for every bid.`}
           </p>
-          <h4>{t`Costruire`}</h4>
+          <h4>{t`Building`}</h4>
           <p>
-            {t`Con tutte le proprietà di un colore l'affitto dei terreni raddoppia e puoi costruire: fino a 4 case, poi l'albergo, sempre in modo uniforme nel gruppo. Alla banca le rivendi a metà prezzo. Se nelle opzioni avete scelto di costruire solo dove ci si ferma, conta la casella del tuo ultimo lancio e non serve essere uniformi. Tocca una casella per vedere il contratto con tutti gli affitti.`}
+            {t`With all the properties of a colour the rent of bare land doubles and you can build: up to 4 houses, then the hotel, always evenly in the group. The bank buys them back at half price. If you chose in the options to build only where you stop, the square of your last roll counts and you don't need to build evenly. Tap a square to see the contract with all the rents.`}
           </p>
-          <h4>{t`Scambi`}</h4>
+          <h4>{t`Trades`}</h4>
           <p>
-            {t`Nel tuo turno puoi proporre fino a ${trades} scambi di soldi, proprietà e uscite gratis di prigione. Chi ne riceve uno può accettare, rifiutare o rilanciare cambiando soldi e proprietà. I gruppi con delle case non si scambiano.`}
+            {t`In your turn you can propose up to ${trades} trades of money, properties and free exits from prison. Who gets one can accept, refuse or make a counter-offer with different money and properties. Groups with houses can't be traded.`}
           </p>
-          <h4>{t`Ipoteche e debiti`}</h4>
+          <h4>{t`Mortgages and debts`}</h4>
           <p>
-            {t`Un'ipoteca ti dà metà del prezzo, se sul gruppo non ci sono case. Per toglierla paghi il 10% in più. Se non riesci a pagare un debito nemmeno vendendo e ipotecando tutto vai in bancarotta: quello che hai passa a chi dovevi pagare, oppure torna libero, come avete scelto nelle opzioni. Con un limite di tempo, va in bancarotta anche chi salta ${skips} turni di fila.`}
-          </p>
-          <p>
-            {t`Da «Vendi e ipoteca», nelle tue proprietà, scegli più case e ipoteche e le confermi insieme. Puoi farlo anche quando non hai abbastanza soldi per comprare la proprietà su cui ti sei fermato.`}
+            {t`A mortgage gives you half the price, if there are no houses on the group. To redeem it you pay 10% more. If you can't pay a debt even by selling and mortgaging everything you go bankrupt: what you have goes to whoever you owed, or is free again, as chosen in the options. With a time limit, whoever skips ${skips} turns in a row goes bankrupt too.`}
           </p>
           <p>
-            {t`Con «Togli ipoteche» ne togli più di una insieme: vedi il totale e confermi solo se hai i soldi per tutte.`}
-          </p>
-          <h4>{t`Temi`}</h4>
-          <p>
-            {t`Con «Scegli tema» il tabellone cambia nomi e aspetto, le regole no. Nel Regno dei Dolci si paga in Gocce di cioccolato, le case sono Cupcake, gli alberghi Torte nuziali a 3 piani, le stazioni mezzi di consegna e la prigione è il Frigo.`}
+            {t`With “Sell and mortgage”, among your properties, you pick several houses and mortgages and confirm them together. You can also do it when you don't have enough money to buy the property you stopped on.`}
           </p>
           <p>
-            {t`Nell'Arcade Retrogame si paga in Gettoni, le case sono Cabinati, gli alberghi Sale Giochi, le stazioni Warp Zone e la prigione è il Game Over.`}
+            {t`With “Lift mortgages” you lift several at once: you see the total and can confirm only if you have the money for all of them.`}
+          </p>
+          <h4>{t`Themes`}</h4>
+          <p>
+            {t`With “Choose a theme” the board changes its names and look, not its rules. In the Kingdom of Sweets you pay in Chocolate Drops, houses are Cupcakes, hotels are 3-tier Wedding Cakes, stations are delivery vehicles and the prison is the Fridge.`}
           </p>
           <p>
-            {t`Nel Viaggio in Giappone si paga in yen, le case sono Chioschi di Ramen, gli alberghi Grattacieli Neon, le stazioni Linee del Treno Proiettile e la prigione è Smarrito nella Metro.`}
+            {t`In Retro Arcade you pay in Tokens, houses are Cabinets, hotels are Arcades, stations are Warp Zones and the prison is Game Over.`}
           </p>
-          <h4>{t`Partita veloce`}</h4>
           <p>
-            {t`Due opzioni accorciano la partita, anche in due. Con «Assegna casualmente metà delle proprietà» metà delle proprietà va gratis ai giocatori fin dall'inizio, lo stesso numero a testa. Con «Affitti progressivi» gli affitti diventano 1,5 volte quando tutti hanno fatto un giro, e il doppio dopo 5 giri.`}
+            {t`In the Journey to Japan you pay in yen, houses are Ramen Stalls, hotels are Neon Skyscrapers, stations are Bullet Train Lines and the prison is Lost in the Metro.`}
+          </p>
+          <h4>{t`Quick game`}</h4>
+          <p>
+            {t`Two options make the game shorter, also with two players. With “Deal half the properties at random” half the properties go to the players for free from the start, the same number each. With “Progressive rents” rents become 1.5 times as much once everyone has completed a lap, and double after 5 laps.`}
           </p>
         </>
       }
       win={
         <>
-          <p>{t`Vince l'ultimo giocatore che non è andato in bancarotta.`}</p>
+          <p>{t`The last player who hasn't gone bankrupt wins.`}</p>
           <p>
-            {t`Con «Proponi patta» chiedi agli altri di chiudere la partita in pareggio: finisce solo se accettano tutti. Dopo ogni proposta aspetti ${gap} turni prima di farne un'altra.`}
+            {t`With “Offer a draw” you ask the others to end the game in a tie: it ends only if everyone accepts. After each offer you wait ${gap} turns before making another one.`}
           </p>
         </>
       }

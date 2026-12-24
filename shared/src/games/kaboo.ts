@@ -51,33 +51,33 @@ export interface KabooRules {
 
 const LENGTH_OPTION: GameOption = {
   id: 'length',
-  label: msg('Durata'),
+  label: msg('Length'),
   default: 'single',
   choices: [
-    { value: 'single', label: msg('Mano secca') },
-    { value: '50', label: msg('A punti: 50') },
-    { value: '100', label: msg('A punti: 100') },
+    { value: 'single', label: msg('Single hand') },
+    { value: '50', label: msg('To 50 points') },
+    { value: '100', label: msg('To 100 points') },
   ],
 };
 
 const TIMER_OPTION: GameOption = {
   id: 'timer',
-  label: msg('Tempo'),
+  label: msg('Time'),
   default: 'none',
   choices: [
-    { value: 'none', label: msg('Senza limiti') },
-    { value: '15', label: msg('A tempo: 15 secondi per mossa') },
-    { value: '20', label: msg('A tempo: 20 secondi per mossa') },
+    { value: 'none', label: msg('No limits') },
+    { value: '15', label: msg('Timed: 15 seconds per move') },
+    { value: '20', label: msg('Timed: 20 seconds per move') },
   ],
 };
 
 const KING_OPTION: GameOption = {
   id: 'king',
-  label: msg('Re nero'),
+  label: msg('Black King'),
   default: 'none',
   choices: [
-    { value: 'none', label: msg('Senza potere') },
-    { value: 'look', label: msg('Guarda una carta e scambia') },
+    { value: 'none', label: msg('No power') },
+    { value: 'look', label: msg('Look at a card and swap') },
   ],
 };
 
@@ -341,89 +341,89 @@ export const kaboo: TurnBasedGame<KabooState, KabooMove> = {
   currentPlayer: (s) => (s.phase === 'play' ? s.players[s.turn] : null),
 
   checkMove(s, move, player) {
-    if (s.phase === 'over') return fail(msg('La partita è finita'));
+    if (s.phase === 'over') return fail(msg('The game is over'));
     const me = s.players.indexOf(player);
-    if (me < 0) return fail(msg('Non partecipi a questa partita'));
-    if (typeof move !== 'object' || move === null) return fail(msg('Mossa non valida'));
+    if (me < 0) return fail(msg("You're not playing in this game"));
+    if (typeof move !== 'object' || move === null) return fail(msg('Invalid move'));
     const m = move as Record<string, unknown>;
     const mine = s.slots[me];
 
     switch (m.type) {
       case 'next':
-        if (s.phase !== 'scored') return fail(msg('La mano non è finita'));
+        if (s.phase !== 'scored') return fail(msg("The hand isn't over"));
         return { ok: true, move: { type: 'next' } };
 
       case 'look':
-        if (s.phase !== 'peek') return fail(msg('Il tempo per guardare le carte è finito'));
-        if (s.peeked[me].length >= KABOO_PEEKS) return fail(msg('Hai già guardato 2 carte'));
-        if (!isIndex(m.slot, mine.length) || s.peeked[me].includes(m.slot)) return fail(msg('Carta non valida'));
+        if (s.phase !== 'peek') return fail(msg('Time to look at the cards is up'));
+        if (s.peeked[me].length >= KABOO_PEEKS) return fail(msg('You already looked at 2 cards'));
+        if (!isIndex(m.slot, mine.length) || s.peeked[me].includes(m.slot)) return fail(msg('Invalid card'));
         return { ok: true, move: { type: 'look', slot: m.slot } };
 
       case 'snap':
-        if (s.phase !== 'play') return fail(msg('Aspetta che inizi il gioco'));
-        if (s.caller === me) return fail(msg('Hai chiamato «Change!»: le tue carte sono bloccate'));
-        if (!s.snapOpen) return fail(msg('Troppo tardi per lo scarto rapido'));
-        if (!isIndex(m.slot, mine.length) || !mine[m.slot]) return fail(msg('Carta non valida'));
+        if (s.phase !== 'play') return fail(msg('Wait for play to start'));
+        if (s.caller === me) return fail(msg('You called “Change!”: your cards are locked'));
+        if (!s.snapOpen) return fail(msg('Too late for a quick discard'));
+        if (!isIndex(m.slot, mine.length) || !mine[m.slot]) return fail(msg('Invalid card'));
         return { ok: true, move: { type: 'snap', slot: m.slot } };
     }
 
-    if (s.phase !== 'play') return fail(msg('Aspetta che inizi il gioco'));
-    if (s.turn !== me) return fail(msg('Non è il tuo turno'));
+    if (s.phase !== 'play') return fail(msg('Wait for play to start'));
+    if (s.turn !== me) return fail(msg("It's not your turn"));
     const idle = s.drawn === null && s.power === null;
 
     switch (m.type) {
       case 'draw':
-        if (!idle) return fail(msg('Hai già pescato'));
-        if (!canDraw(s)) return fail(msg('Il mazzo è finito'));
+        if (!idle) return fail(msg('You already drew'));
+        if (!canDraw(s)) return fail(msg('The deck is empty'));
         return { ok: true, move: { type: 'draw' } };
 
       case 'take':
-        if (!idle) return fail(msg('Hai già pescato'));
-        if (!top(s)) return fail(msg('Non ci sono carte scartate'));
+        if (!idle) return fail(msg('You already drew'));
+        if (!top(s)) return fail(msg('There are no discarded cards'));
         // It can't be discarded again: without cards it couldn't go anywhere.
-        if (!mine.some(Boolean)) return fail(msg('Non hai carte da scambiare'));
+        if (!mine.some(Boolean)) return fail(msg('You have no cards to swap'));
         return { ok: true, move: { type: 'take' } };
 
       case 'kaboo':
-        if (!idle) return fail(msg('Puoi chiamare «Change!» solo al posto di pescare'));
-        if (s.caller !== null) return fail(msg('«Change!» è già stato chiamato'));
+        if (!idle) return fail(msg('You can only call “Change!” instead of drawing'));
+        if (s.caller !== null) return fail(msg('“Change!” has already been called'));
         return { ok: true, move: { type: 'kaboo' } };
 
       case 'swap':
-        if (!s.drawn) return fail(msg('Prima pesca una carta'));
-        if (!isIndex(m.slot, mine.length) || !mine[m.slot]) return fail(msg('Carta non valida'));
+        if (!s.drawn) return fail(msg('Draw a card first'));
+        if (!isIndex(m.slot, mine.length) || !mine[m.slot]) return fail(msg('Invalid card'));
         return { ok: true, move: { type: 'swap', slot: m.slot } };
 
       case 'discard':
-        if (!s.drawn) return fail(msg('Prima pesca una carta'));
-        if (s.drawnFrom !== 'deck') return fail(msg('La carta presa dagli scarti va tenuta'));
+        if (!s.drawn) return fail(msg('Draw a card first'));
+        if (s.drawnFrom !== 'deck') return fail(msg('A card taken from the discards must be kept'));
         return { ok: true, move: { type: 'discard' } };
 
       case 'skip':
-        if (!s.power) return fail(msg('Non hai poteri da usare'));
+        if (!s.power) return fail(msg('You have no power to use'));
         return { ok: true, move: { type: 'skip' } };
 
       case 'peek': {
         if (s.power !== 'own' && s.power !== 'other' && s.power !== 'look')
-          return fail(msg('Non puoi guardare carte adesso'));
+          return fail(msg("You can't look at cards now"));
         const ref = cardAt(s, m);
-        if (!ref) return fail(msg('Carta non valida'));
-        if (s.power === 'own' && ref.owner !== me) return fail(msg('Scegli una delle tue carte'));
-        if (s.power === 'other' && ref.owner === me) return fail(msg('Scegli una carta di un avversario'));
+        if (!ref) return fail(msg('Invalid card'));
+        if (s.power === 'own' && ref.owner !== me) return fail(msg('Choose one of your cards'));
+        if (s.power === 'other' && ref.owner === me) return fail(msg("Choose an opponent's card"));
         return { ok: true, move: { type: 'peek', ...ref } };
       }
 
       case 'exchange': {
-        if (s.power !== 'swap') return fail(msg('Non puoi scambiare carte adesso'));
+        if (s.power !== 'swap') return fail(msg("You can't swap cards now"));
         const a = cardAt(s, m.a);
         const b = cardAt(s, m.b);
-        if (!a || !b || (a.owner === b.owner && a.slot === b.slot)) return fail(msg('Scegli due carte diverse'));
+        if (!a || !b || (a.owner === b.owner && a.slot === b.slot)) return fail(msg('Choose two different cards'));
         if (a.owner === s.caller || b.owner === s.caller)
-          return fail(msg('Le carte di chi ha chiamato «Change!» sono bloccate'));
+          return fail(msg('The cards of whoever called “Change!” are locked'));
         return { ok: true, move: { type: 'exchange', a, b } };
       }
     }
-    return fail(msg('Mossa non valida'));
+    return fail(msg('Invalid move'));
   },
 
   applyMove(prev, move, player) {

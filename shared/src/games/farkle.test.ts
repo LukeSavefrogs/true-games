@@ -79,12 +79,12 @@ describe('farkle scoring', () => {
   it('labels the options with the right numbers', () => {
     const label = (id: string, value: string) =>
       FARKLE_OPTIONS.find((o) => o.id === id)!.choices!.find((c) => c.value === value)!.label;
-    const it = (n: number) => String(n).replace(/\B(?=(\d{3})+$)/g, '.');
-    expect(label('mode', 'quick')).toContain(`${it(FARKLE_MODES.quick.target)} punti`);
-    expect(label('mode', 'classic')).toContain(`${it(FARKLE_MODES.classic.target)} punti`);
-    expect(label('mode', 'classic')).toContain(`ingresso a ${FARKLE_MODES.classic.entry}`);
-    expect(label('timer', 'turn20')).toContain(`${FARKLE_TURN_SECONDS.turn20} secondi`);
-    expect(label('timer', 'turn40')).toContain(`${FARKLE_TURN_SECONDS.turn40} secondi`);
+    const format = (n: number) => String(n).replace(/\B(?=(\d{3})+$)/g, ',');
+    expect(label('mode', 'quick')).toContain(`${format(FARKLE_MODES.quick.target)} points`);
+    expect(label('mode', 'classic')).toContain(`${format(FARKLE_MODES.classic.target)} points`);
+    expect(label('mode', 'classic')).toContain(`${FARKLE_MODES.classic.entry} to get on the board`);
+    expect(label('timer', 'turn20')).toContain(`${FARKLE_TURN_SECONDS.turn20} seconds`);
+    expect(label('timer', 'turn40')).toContain(`${FARKLE_TURN_SECONDS.turn40} seconds`);
   });
 });
 

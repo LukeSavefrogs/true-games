@@ -135,21 +135,21 @@ describe('ludo moves', () => {
 
   it('rejects invalid moves', () => {
     const s = state();
-    expect(ludo.checkMove(s, { type: 'roll' }, 'b')).toEqual({ ok: false, error: 'Non è il tuo turno' });
-    expect(ludo.checkMove(s, { type: 'move', token: 0 }, 'a')).toEqual({ ok: false, error: 'Prima tira il dado' });
+    expect(ludo.checkMove(s, { type: 'roll' }, 'b')).toEqual({ ok: false, error: "It's not your turn" });
+    expect(ludo.checkMove(s, { type: 'move', token: 0 }, 'a')).toEqual({ ok: false, error: 'Roll the die first' });
     expect(ludo.checkMove({ ...s, dice: 6 }, { type: 'roll' }, 'a')).toEqual({
       ok: false,
-      error: 'Devi prima muovere una pedina',
+      error: 'Move a token first',
     });
     expect(ludo.checkMove({ ...s, dice: 6 }, { type: 'move', token: 4 }, 'a')).toEqual({
       ok: false,
-      error: 'Pedina non valida',
+      error: 'Invalid token',
     });
     expect(ludo.checkMove({ ...s, dice: 5 }, { type: 'move', token: 0 }, 'a')).toEqual({
       ok: false,
-      error: 'Questa pedina non può muoversi',
+      error: "This token can't move",
     });
-    expect(ludo.checkMove(s, { type: 'jump' }, 'a')).toEqual({ ok: false, error: 'Mossa non valida' });
+    expect(ludo.checkMove(s, { type: 'jump' }, 'a')).toEqual({ ok: false, error: 'Invalid move' });
   });
 });
 

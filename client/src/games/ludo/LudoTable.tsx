@@ -37,39 +37,40 @@ export function LudoTable({ state, name, controls, you, onMove }: Props) {
       case 'no-move':
         if (last.value === 6) {
           note = you2
-            ? t`Hai fatto ${ph({ value: p.value })}: nessuna mossa possibile, ritira!`
-            : t`${ph({ name: p.name })} ha fatto ${ph({ value: p.value })}: nessuna mossa possibile, ritira!`;
+            ? t`You rolled ${ph({ value: p.value })}: no move possible, roll again!`
+            : t`${ph({ name: p.name })} rolled ${ph({ value: p.value })}: no move possible, roll again!`;
         } else {
           note = you2
-            ? t`Hai fatto ${ph({ value: p.value })}: nessuna mossa possibile`
-            : t`${ph({ name: p.name })} ha fatto ${ph({ value: p.value })}: nessuna mossa possibile`;
+            ? t`You rolled ${ph({ value: p.value })}: no move possible`
+            : t`${ph({ name: p.name })} rolled ${ph({ value: p.value })}: no move possible`;
         }
         break;
       case 'three-sixes':
-        note = you2 ? t`Tre 6 di fila: perdi il turno` : t`Tre 6 di fila: ${ph({ name: p.name })} perde il turno`;
+        note = you2
+          ? t`Three 6s in a row: you lose your turn`
+          : t`Three 6s in a row: ${ph({ name: p.name })} loses the turn`;
         break;
       case 'capture':
         note = (
           <>
-            {you2 ? t`Hai mangiato una pedina!` : t`${ph({ name: p.name })} ha mangiato una pedina!`}{' '}
-            <Swords size={16} />
+            {you2 ? t`You captured a pawn!` : t`${ph({ name: p.name })} captured a pawn!`} <Swords size={16} />
           </>
         );
         break;
       case 'home':
         note = (
           <>
-            {you2 ? t`Una tua pedina è arrivata a casa` : t`Una pedina di ${ph({ name: p.name })} è arrivata a casa`}{' '}
+            {you2 ? t`One of your pawns reached home` : t`One of ${ph({ name: p.name })}'s pawns reached home`}{' '}
             <House size={16} />
           </>
         );
         break;
       case 'exit':
-        note = you2 ? t`Esci dalla base` : t`${ph({ name: p.name })} esce dalla base`;
+        note = you2 ? t`You leave the base` : t`${ph({ name: p.name })} leaves the base`;
         break;
       default:
         if (state.dice === null && last.value === 6 && last.player === state.turn) {
-          note = you2 ? t`Hai fatto 6: ritira!` : t`${ph({ name: p.name })} ha fatto 6: ritira!`;
+          note = you2 ? t`You rolled a 6: roll again!` : t`${ph({ name: p.name })} rolled a 6: roll again!`;
         }
     }
   }
@@ -78,20 +79,20 @@ export function LudoTable({ state, name, controls, you, onMove }: Props) {
   if (state.winner !== null) {
     status = (
       <>
-        {isYou(state.winner) ? t`Hai vinto!` : t`Vince ${ph({ name: name(state.players[state.winner]) })}!`}{' '}
+        {isYou(state.winner) ? t`You won!` : t`${ph({ name: name(state.players[state.winner]) })} wins!`}{' '}
         <PartyPopper size={20} />
       </>
     );
   } else if (rolling) {
-    status = t`Il dado gira…`;
+    status = t`The die is rolling…`;
   } else {
     const turn = state.turn;
-    const action = state.dice === null ? t`tira il dado` : t`scegli una pedina`;
+    const action = state.dice === null ? t`roll the die` : t`choose a pawn`;
     status = isYou(turn)
-      ? t`Tocca a te: ${action}`
+      ? t`Your turn: ${action}`
       : mine
         ? t`${ph({ name: name(state.players[turn]) })}: ${action}`
-        : t`Tocca a ${ph({ name: name(state.players[turn]) })}…`;
+        : t`${ph({ name: name(state.players[turn]) })}'s turn…`;
   }
 
   // Until someone rolls again, the die shows the last value (in the color of who rolled it).
@@ -110,7 +111,7 @@ export function LudoTable({ state, name, controls, you, onMove }: Props) {
           active: i === state.turn && state.winner === null,
           won: i === state.winner,
           value: `${state.tokens[i].filter((p) => p === 56).length}/4`,
-          valueLabel: t`Pedine a casa`,
+          valueLabel: t`Pawns home`,
         }))}
         name={name}
         you={you}
@@ -137,7 +138,7 @@ export function LudoTable({ state, name, controls, you, onMove }: Props) {
             onRoll={() => onMove({ type: 'roll' })}
           />
           <p className={`dice-hint ${canRoll ? '' : 'off'}`} aria-hidden="true">
-            {t`Tocca il dado per lanciarlo`}
+            {t`Tap the die to roll it`}
           </p>
         </div>
       </div>

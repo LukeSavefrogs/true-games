@@ -37,37 +37,37 @@ function SuspendedPrompt({ list, back, onCancel, onPlay }: PromptProps) {
   const lostGames = listNames(lost);
   return (
     <div className="stack center">
-      <h2>{plural(names.length, { one: 'Partita in sospeso', other: 'Partite in sospeso' })}</h2>
+      <h2>{plural(names.length, { one: 'Unfinished game', other: 'Unfinished games' })}</h2>
       {won.length === 0 ? (
         <p>
           {plural(names.length, {
-            one: `Hai una partita di ${games} lasciata a metà: se giochi a questo gioco finisce come persa e non potrai riprenderla.`,
-            other: `Hai delle partite lasciate a metà (${games}): se giochi a questo gioco finiscono come perse e non potrai riprenderle.`,
+            one: `You have a ${games} game left halfway: if you play this game it ends as lost and you can't resume it.`,
+            other: `You have games left halfway (${games}): if you play this game they end as lost and you can't resume them.`,
           })}
         </p>
       ) : names.length === 1 ? (
-        <p>{t`Hai una partita di ${games} lasciata a metà e già vinta: se giochi a questo gioco finisce, conta come vinta e non potrai riprenderla.`}</p>
+        <p>{t`You have a ${games} game left halfway that you've already won: if you play this game it ends, counts as won and you can't resume it.`}</p>
       ) : (
         <p>
-          {t`Hai delle partite lasciate a metà (${games}): se giochi a questo gioco finiscono e non potrai riprenderle.`}{' '}
+          {t`You have games left halfway (${games}): if you play this game they end and you can't resume them.`}{' '}
           {plural(won.length, {
-            one: `Quella di ${wonGames} l'hai già vinta e conta come vinta.`,
-            other: `Quelle di ${wonGames} le hai già vinte e contano come vinte.`,
+            one: `You've already won the ${wonGames} one, so it counts as won.`,
+            other: `You've already won the ${wonGames} ones, so they count as won.`,
           })}
           {lost.length > 0 &&
             ' ' +
               plural(lost.length, {
-                one: `Quella di ${lostGames} conta come persa.`,
-                other: `Quelle di ${lostGames} contano come perse.`,
+                one: `The ${lostGames} one counts as lost.`,
+                other: `The ${lostGames} ones count as lost.`,
               })}
         </p>
       )}
       <div className="row">
         <Button ref={back} className="btn grow" onClick={onCancel}>
-          <ArrowLeft size={18} /> {t`Torna indietro`}
+          <ArrowLeft size={18} /> {t`Go back`}
         </Button>
         <Button className="btn primary grow" onClick={onPlay}>
-          <Play size={18} /> {t`Gioca comunque`}
+          <Play size={18} /> {t`Play anyway`}
         </Button>
       </div>
     </div>
@@ -97,7 +97,7 @@ export function SuspendedGuard({ gameId, onCancel, children }: Props) {
 
   return (
     <div className="game-area">
-      <div className="card" role="alertdialog" aria-label={t`Partita in sospeso`}>
+      <div className="card" role="alertdialog" aria-label={t`Unfinished game`}>
         <SuspendedPrompt list={list} back={back} onCancel={onCancel} onPlay={play} />
       </div>
     </div>
@@ -128,7 +128,7 @@ export function useSuspendedConfirm() {
 
   const dialog = pending && (
     // Esc and a tap outside don't play.
-    <Window label={t`Partita in sospeso`} alert initialFocus={back} onClose={() => setPending(null)}>
+    <Window label={t`Unfinished game`} alert initialFocus={back} onClose={() => setPending(null)}>
       <SuspendedPrompt list={pending.list} back={back} onCancel={() => setPending(null)} onPlay={play} />
     </Window>
   );

@@ -32,7 +32,7 @@ export function RewardPicker({ account, level }: Props) {
     if (!res.ok) setError(tError(res));
   }
 
-  const lockedHint = (n: number) => t`Livello ${ph({ level: n })}`;
+  const lockedHint = (n: number) => t`Level ${ph({ level: n })}`;
 
   return (
     <CollapsibleCard
@@ -40,26 +40,26 @@ export function RewardPicker({ account, level }: Props) {
       className="avatar-section reward-section"
       title={
         <>
-          {t`Titoli e cornici`}{' '}
-          <small className="muted">{t`${ph({ n: unlocked })}/${ph({ total: TITLES.length })} sbloccati`}</small>
+          {t`Titles and frames`}{' '}
+          <small className="muted">{t`${ph({ n: unlocked })}/${ph({ total: TITLES.length })} unlocked`}</small>
         </>
       }
     >
       <p className="hint">
         {next === null && level !== null
-          ? t`Hai sbloccato tutto: sei una leggenda!`
-          : t`Salendo di livello sblocchi un titolo e una cornice ogni traguardo: puoi abbinarli come vuoi.`}
-        {next !== null && ` ${t`Il prossimo al livello ${ph({ level: next })}.`}`}
+          ? t`You unlocked everything: you're a legend!`
+          : t`Level up to unlock a title and a frame at each milestone: mix and match them as you like.`}
+        {next !== null && ` ${t`The next one at level ${ph({ level: next })}.`}`}
       </p>
       {error && <p className="error">{error}</p>}
 
-      <h3 className="reward-heading">{t`Titolo`}</h3>
+      <h3 className="reward-heading">{t`Title`}</h3>
       <Choice
         className="avatar-picker title-picker"
-        label={t`Titolo`}
+        label={t`Title`}
         disabled={busy}
         options={[
-          option(null, account.title === null, false, <span className="player-title">{t`Nessuno`}</span>),
+          option(null, account.title === null, false, <span className="player-title">{t`None`}</span>),
           ...TITLES.map((r) =>
             option(
               r.id,
@@ -76,10 +76,10 @@ export function RewardPicker({ account, level }: Props) {
         onChange={(id) => void wear('title', id || null)}
       />
 
-      <h3 className="reward-heading">{t`Cornice`}</h3>
+      <h3 className="reward-heading">{t`Frame`}</h3>
       <Choice
         className="avatar-picker"
-        label={t`Cornice`}
+        label={t`Frame`}
         disabled={busy}
         options={[
           option(
@@ -88,7 +88,7 @@ export function RewardPicker({ account, level }: Props) {
             false,
             <>
               <Avatar id={account.avatar} name={account.username} size={48} />
-              {t`Nessuna`}
+              {t({ message: 'None', context: 'feminine' })}
             </>,
           ),
           ...FRAMES.map((r) =>

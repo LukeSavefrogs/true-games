@@ -18,7 +18,7 @@ export const invitable = ({ status, notifiable }: { status: Presence; notifiable
 
 /** A friend's status: a colored dot and its name. */
 export function PresenceTag({ status }: { status: Presence }) {
-  const label = { online: t`Online`, playing: t`In partita`, playingLocal: t`In partita`, offline: t`Offline` }[status];
+  const label = { online: t`Online`, playing: t`In a game`, playingLocal: t`In a game`, offline: t`Offline` }[status];
   // On the device or online, it's the same for friends.
   const look = status === 'playingLocal' ? 'playing' : status;
   return (

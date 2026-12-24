@@ -48,17 +48,17 @@ const STATS_KEY = 'veroplay:snake-stats';
 const SKIN_KEY = 'veroplay:snake-skin';
 
 const SPEED_NAMES: Record<SnakeSpeed, MessageDescriptor> = {
-  classic: msg`Classica`,
-  easy: msg`Facile`,
-  medium: msg`Medio`,
-  hard: msg`Difficile`,
+  classic: msg`Classic`,
+  easy: msg`Easy`,
+  medium: msg`Medium`,
+  hard: msg`Hard`,
 };
 
 const SPEED_HINTS: Record<SnakeSpeed, MessageDescriptor> = {
-  classic: msg`Si parte piano e il serpente accelera a ogni frutto, fino alla velocità di Difficile.`,
-  easy: msg`Velocità lenta e costante per tutta la partita.`,
-  medium: msg`Velocità media e costante per tutta la partita.`,
-  hard: msg`Velocità alta e costante per tutta la partita.`,
+  classic: msg`It starts slow and the snake speeds up with every fruit, up to the Hard speed.`,
+  easy: msg`Slow, steady speed for the whole game.`,
+  medium: msg`Medium, steady speed for the whole game.`,
+  hard: msg`Fast, steady speed for the whole game.`,
 };
 
 const KEYS: Record<string, SnakeDir> = {
@@ -123,10 +123,10 @@ export function SnakeLocal() {
     return (
       <div className="game-area">
         <div className="card stack center snake-setup">
-          <h2>{t`Partita in solitaria`}</h2>
-          <p className="hint">{t`Velocità`}</p>
+          <h2>{t`Solo game`}</h2>
+          <p className="hint">{t`Speed`}</p>
           <Choice
-            label={t`Velocità`}
+            label={t`Speed`}
             options={SNAKE_SPEEDS.map((s) => ({ value: s, label: tr(SPEED_NAMES[s]) }))}
             value={speed}
             onChange={setSpeed}
@@ -137,11 +137,11 @@ export function SnakeLocal() {
               <Trophy size={16} className="snake-trophy" aria-hidden /> {t`Record`}: {stats.best[speed]}
             </p>
           )}
-          <p className="hint">{t`Comandi`}</p>
+          <p className="hint">{t`Controls`}</p>
           <ControlsSwitch value={controls} onChange={changeControls} />
           <SnakeCollection stats={stats} skin={skin} onSkin={changeSkin} />
           <Button className="btn primary" onClick={() => setPlaying(true)}>
-            {t`Inizia`}
+            {t`Start`}
           </Button>
         </div>
       </div>
@@ -161,12 +161,12 @@ export function SnakeLocal() {
 }
 
 function ControlsSwitch({ value, onChange }: { value: Controls; onChange: (c: Controls) => void }) {
-  const names: Record<Controls, string> = { swipe: t`Swipe`, buttons: t`Tasti` };
+  const names: Record<Controls, string> = { swipe: t`Swipe`, buttons: t`Buttons` };
   return (
     <Choice
       inGame
       className="segmented snake-controls"
-      label={t`Comandi`}
+      label={t`Controls`}
       options={(['swipe', 'buttons'] as const).map((c) => ({ value: c, label: names[c] }))}
       value={value}
       onChange={onChange}
@@ -386,7 +386,7 @@ function SnakeGame({ speed, record: initialRecord, controls, skin, onControls, o
     <div className={`game-area snake-area snake-${controls}`}>
       <div className="card snake-bar">
         <span className="with-icon">
-          <Strawberry width={18} height={18} aria-hidden /> {t`Frutta`}: <b>{state.eaten}</b>
+          <Strawberry width={18} height={18} aria-hidden /> {t`Fruit`}: <b>{state.eaten}</b>
         </span>
         <span className="with-icon">
           <Trophy size={18} className="snake-trophy" aria-hidden /> {t`Record`}: <b>{best}</b>
@@ -406,40 +406,40 @@ function SnakeGame({ speed, record: initialRecord, controls, skin, onControls, o
       {state.over && (
         <EndScreen
           outcome={newRecord ? 'win' : 'loss'}
-          title={newRecord ? t`Nuovo record!` : t`Partita finita`}
-          detail={plural(state.eaten, { one: 'Hai mangiato # frutto', other: 'Hai mangiato # frutti' })}
+          title={newRecord ? t`New record!` : t({ message: 'Game over', context: 'announcement' })}
+          detail={plural(state.eaten, { one: 'You ate # fruit', other: 'You ate # fruits' })}
           onRematch={restart}
         >
           {newSkins.length > 0 && (
             <p className="snake-unlocked">
               <Palette size={16} aria-hidden />{' '}
-              {plural(newSkins.length, { one: 'Nuova skin sbloccata', other: 'Nuove skin sbloccate' })}:{' '}
+              {plural(newSkins.length, { one: 'New skin unlocked', other: 'New skins unlocked' })}:{' '}
               <b>{listNames(newSkins.map((id) => tr(findSnakeSkin(id).name)))}</b>
             </p>
           )}
           <Button className="btn" onClick={onChange}>
-            {t`Cambia velocità`}
+            {t`Change speed`}
           </Button>
         </EndScreen>
       )}
 
       <div ref={foot} className="snake-foot">
         {controls === 'buttons' && (
-          <div className="snake-pad" role="group" aria-label={t`Direzione`}>
-            <PadButton dir="up" label={t`Su`} onTurn={turn} />
-            <PadButton dir="left" label={t`Sinistra`} onTurn={turn} />
-            <PadButton dir="right" label={t`Destra`} onTurn={turn} />
-            <PadButton dir="down" label={t`Giù`} onTurn={turn} />
+          <div className="snake-pad" role="group" aria-label={t`Direction`}>
+            <PadButton dir="up" label={t`Up`} onTurn={turn} />
+            <PadButton dir="left" label={t`Left`} onTurn={turn} />
+            <PadButton dir="right" label={t`Right`} onTurn={turn} />
+            <PadButton dir="down" label={t`Down`} onTurn={turn} />
           </div>
         )}
         {/* The arena is sized for the controls before the first move: they can't change mid-game. */}
         {(!started || state.over) && <ControlsSwitch value={controls} onChange={onControls} />}
         <p className="hint snake-hint">
           {started
-            ? t`1 giocatore · Punti solo con le missioni`
+            ? t`1 player · Points only from missions`
             : controls === 'swipe'
-              ? t`Scorri sull'arena o usa le frecce per partire`
-              : t`Premi una freccia per partire`}
+              ? t`Swipe on the arena or use the arrow keys to start`
+              : t`Press an arrow to start`}
         </p>
       </div>
     </div>

@@ -42,21 +42,21 @@ const TIMERS: ChessTimer[] = ['none', 'bullet1', 'blitz3', 'blitz5', 'rapid10', 
 export const CHESS_OPTIONS: readonly GameOption[] = [
   {
     id: 'timer',
-    label: msg('Tempo'),
+    label: msg('Time'),
     default: 'none',
     choices: [
-      { value: 'none', label: msg('Senza limiti di tempo') },
-      { value: 'bullet1', label: msg('Bullet: 1 minuto a testa') },
-      { value: 'blitz3', label: msg('Blitz: 3 minuti a testa') },
-      { value: 'blitz5', label: msg('Blitz: 5 minuti a testa') },
-      { value: 'rapid10', label: msg('Rapid: 10 minuti a testa') },
-      { value: 'rapid15', label: msg('Rapid: 15 minuti a testa') },
+      { value: 'none', label: msg('No time limit') },
+      { value: 'bullet1', label: msg('Bullet: 1 minute each') },
+      { value: 'blitz3', label: msg('Blitz: 3 minutes each') },
+      { value: 'blitz5', label: msg('Blitz: 5 minutes each') },
+      { value: 'rapid10', label: msg('Rapid: 10 minutes each') },
+      { value: 'rapid15', label: msg('Rapid: 15 minutes each') },
     ],
   },
   {
     id: 'hints',
-    label: msg('Suggerimento delle mosse'),
-    description: msg('Toccando un pezzo si vedono le caselle dove può andare.'),
+    label: msg('Move hints'),
+    description: msg('Tapping a piece shows the squares it can move to.'),
     default: true,
   },
 ];
@@ -309,31 +309,30 @@ export const chess: TurnBasedGame<ChessState, ChessMove> = {
   currentPlayer: (s) => (s.winners ? null : s.players[s.turn]),
 
   checkMove(s, move, player) {
-    if (s.winners) return fail(msg('La partita è finita'));
+    if (s.winners) return fail(msg('The game is over'));
     const side = s.players.indexOf(player);
-    if (side < 0) return fail(msg('Non sei in questa partita'));
+    if (side < 0) return fail(msg("You're not in this game"));
     // The clock ran out but the server hasn't applied it yet (its timer can be a few ms late).
-    if (s.clocks && s.deadline !== null && Date.now() > s.deadline) return fail(msg('Tempo scaduto'));
+    if (s.clocks && s.deadline !== null && Date.now() > s.deadline) return fail(msg("Time's up"));
     const raw = typeof move === 'object' && move !== null ? (move as Record<string, unknown>) : {};
-    if ('resign' in raw)
-      return raw.resign === true ? { ok: true, move: { resign: true } } : fail(msg('Mossa non valida'));
+    if ('resign' in raw) return raw.resign === true ? { ok: true, move: { resign: true } } : fail(msg('Invalid move'));
     if ('draw' in raw) {
       const draw = raw.draw;
       if (draw === 'offer') {
-        if (side !== s.turn) return fail(msg('Non è il tuo turno'));
-        if (s.drawOffer !== null || s.offeredAt[side] === s.moves) return fail(msg('Hai già proposto la patta'));
+        if (side !== s.turn) return fail(msg("It's not your turn"));
+        if (s.drawOffer !== null || s.offeredAt[side] === s.moves) return fail(msg('You already offered a draw'));
         return { ok: true, move: { draw } };
       }
       if (draw === 'accept' || draw === 'decline') {
-        if (s.drawOffer === null || s.drawOffer === side) return fail(msg('Nessuna proposta di patta'));
+        if (s.drawOffer === null || s.drawOffer === side) return fail(msg('No draw offer'));
         return { ok: true, move: { draw } };
       }
-      return fail(msg('Mossa non valida'));
+      return fail(msg('Invalid move'));
     }
-    if (side !== s.turn) return fail(msg('Non è il tuo turno'));
+    if (side !== s.turn) return fail(msg("It's not your turn"));
     const { from, to, promo } = raw;
     if (!isCell(from) || !isCell(to) || (promo !== undefined && !['q', 'r', 'b', 'n'].includes(promo as string))) {
-      return fail(msg('Mossa non valida'));
+      return fail(msg('Invalid move'));
     }
     // Trying the move on the position is much faster than listing every legal move.
     const tryMove = (promotion?: string) => {
@@ -347,8 +346,8 @@ export const chess: TurnBasedGame<ChessState, ChessMove> = {
     // chess.js ignores the promotion when the move isn't one.
     if (done && (done.promotion ?? undefined) === promo)
       return { ok: true, move: { from, to, ...(done.promotion ? { promo: done.promotion as ChessPromotion } : {}) } };
-    if (!promo && tryMove('q')) return fail(msg('Scegli il pezzo della promozione'));
-    return fail(s.check ? msg('Devi parare lo scacco') : msg('Mossa non valida'));
+    if (!promo && tryMove('q')) return fail(msg('Choose the promotion piece'));
+    return fail(s.check ? msg('You must get out of check') : msg('Invalid move'));
   },
 
   applyMove(s, move, player) {

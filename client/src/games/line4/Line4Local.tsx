@@ -31,9 +31,9 @@ const DIFFICULTY = {
 } as const;
 type Difficulty = keyof typeof DIFFICULTY;
 const DIFFICULTY_NAMES: Record<Difficulty, MessageDescriptor> = {
-  easy: msg`Facile`,
-  medium: msg`Media`,
-  hard: msg`Difficile`,
+  easy: msg`Easy`,
+  medium: msg({ message: 'Medium', context: 'feminine' }),
+  hard: msg`Hard`,
 };
 
 export function Line4Local({ mode }: { mode: LocalMode }) {
@@ -47,10 +47,10 @@ export function Line4Local({ mode }: { mode: LocalMode }) {
     return (
       <div className="game-area">
         <div className="card stack center l4-setup">
-          <h2>{vsCpu ? t`Allenamento contro il computer` : t`Partita a due sullo stesso dispositivo`}</h2>
+          <h2>{vsCpu ? t`Practice against the computer` : t`Two players on the same device`}</h2>
           {vsCpu && (
             <Choice
-              label={t`Difficoltà`}
+              label={t`Difficulty`}
               options={(Object.keys(DIFFICULTY) as Difficulty[]).map((d) => ({
                 value: d,
                 label: tr(DIFFICULTY_NAMES[d]),
@@ -61,7 +61,7 @@ export function Line4Local({ mode }: { mode: LocalMode }) {
           )}
           <GameOptionsForm defs={LINE4_OPTIONS} values={options} onChange={setOptions} />
           <Button className="btn primary" onClick={() => setPlaying(true)}>
-            {t`Inizia`}
+            {t`Start`}
           </Button>
         </div>
       </div>
@@ -83,10 +83,10 @@ interface GameProps {
 
 function Line4Game({ vsCpu, options, difficulty, onChange }: GameProps) {
   const seats = useMarathon()?.seats;
-  const ids = vsCpu ? ['tu', 'cpu'] : (seats ?? ['p1', 'p2']);
+  const ids = vsCpu ? ['you', 'cpu'] : (seats ?? ['p1', 'p2']);
   const names: Record<PlayerId, string> = vsCpu
-    ? { tu: t`Tu`, cpu: 'CPU' }
-    : { p1: t`Giocatore ${ph({ n: 1 })}`, p2: t`Giocatore ${ph({ n: 2 })}` };
+    ? { you: t`You`, cpu: 'CPU' }
+    : { p1: t`Player ${ph({ n: 1 })}`, p2: t`Player ${ph({ n: 2 })}` };
 
   const [round, setRound] = useSaved('round', 0);
   const [state, setState] = useSaved<Line4State>('state', () => line4.setup(ids, options));
@@ -140,7 +140,7 @@ function Line4Game({ vsCpu, options, difficulty, onChange }: GameProps) {
       <Line4Table
         view={view}
         name={(id) => names[id]}
-        you={vsCpu ? 'tu' : undefined}
+        you={vsCpu ? 'you' : undefined}
         canPlay={!result && !(vsCpu && current === 'cpu')}
         onPlay={play}
         tick={state}
@@ -152,7 +152,7 @@ function Line4Game({ vsCpu, options, difficulty, onChange }: GameProps) {
               </span>
             ))}
             <span>
-              {t`Pari`}: <b>{score.draw ?? 0}</b>
+              {t`Draws`}: <b>{score.draw ?? 0}</b>
             </span>
           </div>
         }
@@ -161,13 +161,13 @@ function Line4Game({ vsCpu, options, difficulty, onChange }: GameProps) {
         <LocalEnd
           result={result}
           name={(id) => names[id]}
-          you={vsCpu ? 'tu' : undefined}
+          you={vsCpu ? 'you' : undefined}
           onRematch={rematch}
-          detail={state.timedOut ? t`Tempo scaduto` : undefined}
+          detail={state.timedOut ? t`Time's up` : undefined}
         />
       )}
-      <SetupButton onClick={onChange}>{t`Cambia opzioni`}</SetupButton>
-      {vsCpu && <p className="hint">{t`Le partite contro il computer non assegnano punti in classifica.`}</p>}
+      <SetupButton onClick={onChange}>{t`Change options`}</SetupButton>
+      {vsCpu && <p className="hint">{t`Games against the computer don't award leaderboard points.`}</p>}
     </div>
   );
 }

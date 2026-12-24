@@ -32,17 +32,17 @@ export function BurracoLocal(_: { mode: LocalMode }) {
     return (
       <div className="game-area bu-area kb-area">
         <div className="card stack center">
-          <h2>{t`Allenamento contro il computer`}</h2>
+          <h2>{t`Practice against the computer`}</h2>
           <GameOptionsForm defs={LOCAL_OPTIONS} values={options} onChange={setOptions} />
           <p className="hint">
             {options.format === '2v2'
-              ? t`Giochi in coppia con il computer contro altri due computer.`
+              ? t`You play in a pair with the computer against two other computers.`
               : options.format === '3'
-                ? t`Giochi in tre con due computer: chi prende per primo il pozzetto da 18 resta da solo, gli altri due fanno coppia.`
-                : t`Sfida a due contro il computer.`}
+                ? t`You play in three with two computers: whoever takes the 18-card pozzetto first stays alone, the other two pair up.`
+                : t`One-on-one against the computer.`}
           </p>
           <Button className="btn primary" onClick={() => setStarted(true)}>
-            {t`Inizia`}
+            {t`Start`}
           </Button>
         </div>
       </div>
@@ -57,27 +57,27 @@ export function BurracoLocal(_: { mode: LocalMode }) {
 
 function BurracoCpuGame({ options, onChange }: { options: GameOptions; onChange: () => void }) {
   // Leaving the page now loses the game: LocalPage asks first.
-  const [state, setState] = useSaved<BurracoState>('state', () => burraco.setup(['tu'], options));
+  const [state, setState] = useSaved<BurracoState>('state', () => burraco.setup(['you'], options));
   const [error, setError] = useState<string | null>(null);
   const [score, setScore] = useSaved('score', { win: 0, loss: 0 });
-  const view = useMemo(() => burracoView(state, 'tu'), [state]);
+  const view = useMemo(() => burracoView(state, 'you'), [state]);
   const result = burraco.result(state);
 
-  const name = (id: PlayerId) => (id === 'tu' ? t`Tu` : cpuName(view, id));
+  const name = (id: PlayerId) => (id === 'you' ? t`You` : cpuName(view, id));
 
   function play(move: BurracoMove) {
-    const check = burraco.checkMove(state, move, 'tu');
+    const check = burraco.checkMove(state, move, 'you');
     if (!check.ok) {
       setError(tr(check.error));
       return;
     }
     setError(null);
-    setState(burraco.applyMove(state, check.move, 'tu'));
+    setState(burraco.applyMove(state, check.move, 'you'));
   }
 
   // Wins and losses, once per game.
   useCountOnce(!!result, () =>
-    setScore((s) => (result!.winners.includes('tu') ? { ...s, win: s.win + 1 } : { ...s, loss: s.loss + 1 })),
+    setScore((s) => (result!.winners.includes('you') ? { ...s, win: s.win + 1 } : { ...s, loss: s.loss + 1 })),
   );
 
   // Moves of the computer players, the turn timer and the pause between hands.
@@ -92,24 +92,24 @@ function BurracoCpuGame({ options, onChange }: { options: GameOptions; onChange:
     <div className="game-area bu-area kb-area">
       <div className="scoreline">
         <span>
-          {t`Vinte:`} <b>{score.win}</b>
+          {t`Won:`} <b>{score.win}</b>
         </span>
         <span>
-          {t`Perse:`} <b>{score.loss}</b>
+          {t`Lost:`} <b>{score.loss}</b>
         </span>
       </div>
-      <BurracoTable view={view} name={name} canAct you="tu" onMove={play} error={error} tick={state} />
+      <BurracoTable view={view} name={name} canAct you="you" onMove={play} error={error} tick={state} />
       {result && (
         <LocalEnd
           result={result}
           name={name}
-          you="tu"
-          onRematch={() => setState(burraco.setup(['tu'], options))}
-          detail={t`Punti: ${ph({ score: view.scores.join(' – ') })}`}
+          you="you"
+          onRematch={() => setState(burraco.setup(['you'], options))}
+          detail={t`Points: ${ph({ score: view.scores.join(' – ') })}`}
         />
       )}
-      <SetupButton onClick={onChange}>{t`Cambia opzioni`}</SetupButton>
-      <p className="hint">{t`Le partite contro il computer non assegnano punti in classifica.`}</p>
+      <SetupButton onClick={onChange}>{t`Change options`}</SetupButton>
+      <p className="hint">{t`Games against the computer don't award leaderboard points.`}</p>
     </div>
   );
 }

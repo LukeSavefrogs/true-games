@@ -27,65 +27,64 @@ export function Line4Rules() {
   const limit = line4MoveLimit({ cols, rows });
   return (
     <RulesSections
-      goal={<p>{t`Mettere in fila quattro dischi del tuo colore prima dell'avversario.`}</p>}
+      goal={<p>{t`Line up four discs of your color before your opponent.`}</p>}
       play={
         <>
           <p>
             <Trans>
-              Si gioca in due su una griglia verticale: uno ha i dischi <b>rosa</b>, l'altro quelli <b>gialli</b>.
-              Comincia il rosa, poi a turno ognuno sceglie una colonna e il disco cade fino al posto libero più in
-              basso.
+              Two players share an upright grid: one has the <b>pink</b> discs, the other the <b>yellow</b> ones. Pink
+              goes first, then in turn each player picks a column and the disc falls to the lowest free spot.
             </Trans>
           </p>
-          <RulesExample caption={t`Il disco scende sempre fino in fondo alla colonna, sopra quelli già caduti.`}>
+          <RulesExample caption={t`The disc always falls to the bottom of the column, on top of those already there.`}>
             <MiniBoard rows={['.......', '.......', '.......', '...o...', '..xx...']} />
             <RulesArrow />
             <MiniBoard rows={['.......', '.......', '...x...', '...o...', '..xx...']} />
           </RulesExample>
-          <p>{t`Prima della partita si sceglie la modalità:`}</p>
+          <p>{t`Before the game you choose the mode:`}</p>
           <ul>
             <li>
               <Trans>
-                <b>Classica</b>: la griglia di sempre, 7 colonne per 6 righe.
+                <b>Classic</b>: the usual grid, 7 columns by 6 rows.
               </Trans>
             </li>
             <li>
               <Trans>
-                <b>Griglia grande</b>: 8 o 9 colonne per 7 righe, per partite più lunghe e strategiche.
+                <b>Big grid</b>: 8 or 9 columns by 7 rows, for longer and more strategic games.
               </Trans>
             </li>
             <li>
               <Trans>
-                <b>Rimozione riga</b>: quando la riga più in basso si riempie del tutto, di qualsiasi colore, sparisce e
-                tutti i dischi sopra scendono di un posto.
+                <b>Row removal</b>: when the bottom row is completely full, whatever the colors, it disappears and all
+                the discs above drop down one spot.
               </Trans>
             </li>
           </ul>
-          <RulesExample caption={t`Rimozione riga: la riga piena sparisce e i dischi sopra scendono.`}>
+          <RulesExample caption={t`Row removal: the full row disappears and the discs above drop down.`}>
             <MiniBoard rows={['.......', '.......', '...o...', 'x..x...', 'xoxoox.']} />
             <RulesArrow />
             <MiniBoard rows={['.......', '.......', '...o...', 'x..x...', '-------']} />
             <RulesArrow />
             <MiniBoard rows={['.......', '.......', '.......', '...o...', 'x..x...']} />
           </RulesExample>
-          <p>{t`Si sceglie anche il tempo:`}</p>
+          <p>{t`You also choose the time:`}</p>
           <ul>
-            <li>{t`senza limiti;`}</li>
-            <li>{t`un tempo per ogni mossa: se finisce, il disco va in una colonna a caso;`}</li>
-            <li>{t`alcuni minuti a testa, come negli scacchi: il tuo orologio scorre solo nel tuo turno e chi resta senza tempo perde.`}</li>
+            <li>{t`no limit;`}</li>
+            <li>{t`a time for each move: if it runs out, the disc goes in a random column;`}</li>
+            <li>{t`a few minutes each, as in chess: your clock only runs on your turn and whoever runs out of time loses.`}</li>
           </ul>
         </>
       }
       win={
         <>
-          <p>{t`Vince chi mette in fila per primo quattro dischi del suo colore: in orizzontale, in verticale o in diagonale.`}</p>
-          <RulesExample caption={t`Quattro in fila in orizzontale, in verticale e in diagonale.`}>
+          <p>{t`The first to line up four discs of their color wins: horizontally, vertically or diagonally.`}</p>
+          <RulesExample caption={t`Four in a row horizontally, vertically and diagonally.`}>
             <MiniBoard rows={['.....', '.....', '.....', 'oo.o.', 'XXXXo']} />
             <MiniBoard rows={['.....', '..O..', '.xO..', '.xO..', 'xxO..']} />
             <MiniBoard rows={['.....', '...X.', '..Xo.', '.Xxo.', 'Xoox.']} />
           </RulesExample>
-          <p>{t`Se la griglia si riempie senza nessuna fila di quattro, la partita finisce in pareggio.`}</p>
-          <p>{t`Con la rimozione della riga la griglia non si riempie mai: dopo ${limit} mosse senza un vincitore (il doppio delle caselle) è pareggio.`}</p>
+          <p>{t`If the grid fills up without any line of four, the game is a draw.`}</p>
+          <p>{t`With row removal the grid never fills up: after ${limit} moves without a winner (twice the number of spots) it's a draw.`}</p>
         </>
       }
     />

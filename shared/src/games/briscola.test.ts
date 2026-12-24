@@ -84,7 +84,7 @@ describe('trickWinner', () => {
 
 describe('briscola rules', () => {
   it('plays only in 2 or 4', () => {
-    expect(briscola.checkPlayers!(3)).toMatch(/2 oppure in 4/);
+    expect(briscola.checkPlayers!(3)).toMatch(/2 or 4/);
     expect(briscola.checkPlayers!(4)).toBeNull();
     expect(() => briscola.setup(['a', 'b', 'c'])).toThrow();
   });
@@ -98,9 +98,12 @@ describe('briscola rules', () => {
 
   it('rejects cards not in hand', () => {
     const s = state({ hands: [[c(1, 'cups')], [c(2, 'cups')]], deck: [c(5, 'swords')] });
-    expect(briscola.checkMove(s, { card: c(2, 'cups') }, 'a')).toEqual({ ok: false, error: 'Non hai questa carta' });
-    expect(briscola.checkMove(s, { card: c(11, 'cups') }, 'a')).toEqual({ ok: false, error: 'Carta non valida' });
-    expect(briscola.checkMove(s, { card: c(1, 'cups') }, 'b')).toEqual({ ok: false, error: 'Non è il tuo turno' });
+    expect(briscola.checkMove(s, { card: c(2, 'cups') }, 'a')).toEqual({
+      ok: false,
+      error: "You don't have this card",
+    });
+    expect(briscola.checkMove(s, { card: c(11, 'cups') }, 'a')).toEqual({ ok: false, error: 'Invalid card' });
+    expect(briscola.checkMove(s, { card: c(1, 'cups') }, 'b')).toEqual({ ok: false, error: "It's not your turn" });
     expect(briscola.checkMove(s, { card: c(1, 'cups') }, 'a').ok).toBe(true);
   });
 

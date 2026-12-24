@@ -48,9 +48,9 @@ const REPEAT_DELAY_MS = 170;
 const REPEAT_MS = 50;
 
 const LEVEL_NAMES: Record<BlocksLevel, MessageDescriptor> = {
-  easy: msg`Facile`,
-  medium: msg`Medio`,
-  hard: msg`Difficile`,
+  easy: msg`Easy`,
+  medium: msg`Medium`,
+  hard: msg`Hard`,
 };
 
 const KEYS: Record<string, Action> = {
@@ -112,24 +112,24 @@ export function BlocksLocal() {
     return (
       <div className="game-area">
         <div className="card stack center blocks-setup">
-          <h2>{t`Partita in solitaria`}</h2>
-          <p className="hint">{t`Difficoltà`}</p>
+          <h2>{t`Solo game`}</h2>
+          <p className="hint">{t`Difficulty`}</p>
           <Choice
-            label={t`Difficoltà`}
+            label={t`Difficulty`}
             options={BLOCKS_LEVELS.map((l) => ({ value: l, label: tr(LEVEL_NAMES[l]) }))}
             value={level}
             onChange={setLevel}
           />
-          <p className="hint">{t`Si parte dal livello ${BLOCKS_START_LEVEL[level]}: i pezzi scendono più veloci a ogni livello.`}</p>
+          <p className="hint">{t`You start from level ${BLOCKS_START_LEVEL[level]}: pieces fall faster at every level.`}</p>
           {best[level] > 0 && (
             <p className="hint with-icon">
               <Trophy size={16} className="blocks-trophy" aria-hidden /> {t`Record`}: {best[level]}
             </p>
           )}
-          <p className="hint">{t`Comandi`}</p>
+          <p className="hint">{t`Controls`}</p>
           <ControlsSwitch value={controls} onChange={changeControls} />
           <Button className="btn primary" onClick={() => setPlaying(true)}>
-            {t`Inizia`}
+            {t`Start`}
           </Button>
         </div>
       </div>
@@ -149,10 +149,10 @@ export function BlocksLocal() {
 }
 
 function ControlsSwitch({ value, onChange }: { value: Controls; onChange: (c: Controls) => void }) {
-  const names: Record<Controls, string> = { swipe: t`Swipe`, buttons: t`Tasti` };
+  const names: Record<Controls, string> = { swipe: t`Swipe`, buttons: t`Buttons` };
   return (
     <Choice
-      label={t`Comandi`}
+      label={t`Controls`}
       options={(['swipe', 'buttons'] as const).map((c) => ({ value: c, label: names[c] }))}
       value={value}
       onChange={onChange}
@@ -440,13 +440,13 @@ function BlocksGame({ level, record, controls, onFinish, onChange }: GameProps) 
     <div className={`game-area blocks-area blocks-${controls}`}>
       <div className="card blocks-bar">
         <span>
-          {t`Punti`} <b>{state.score}</b>
+          {t`Points`} <b>{state.score}</b>
         </span>
         <span>
-          {t`Livello`} <b>{state.level}</b>
+          {t`Level`} <b>{state.level}</b>
         </span>
         <span>
-          {t`Righe`} <b>{state.lines}</b>
+          {t`Lines`} <b>{state.lines}</b>
         </span>
         <span className="with-icon">
           <Trophy size={16} className="blocks-trophy" aria-hidden /> <b>{best}</b>
@@ -460,12 +460,12 @@ function BlocksGame({ level, record, controls, onFinish, onChange }: GameProps) 
             {paused && !state.over && (
               <div className="blocks-pause">
                 <div className="card stack center">
-                  <h3>{t`In pausa`}</h3>
+                  <h3>{t`Paused`}</h3>
                   <Button className="btn primary with-icon" onClick={resume}>
-                    <Play size={18} aria-hidden /> {t`Riprendi`}
+                    <Play size={18} aria-hidden /> {t`Resume`}
                   </Button>
                   <Button className="btn" onClick={giveUp}>
-                    {t`Nuova partita`}
+                    {t`New game`}
                   </Button>
                 </div>
               </div>
@@ -473,31 +473,31 @@ function BlocksGame({ level, record, controls, onFinish, onChange }: GameProps) 
           </div>
           <div className="blocks-side">
             <div className="card blocks-next">
-              <span className="hint">{t`Prossimo`}</span>
+              <span className="hint">{t({ message: 'Next', context: 'next piece' })}</span>
               <BlocksPieceView kind={state.queue[0]} />
             </div>
             {/* With swipes, held down it makes the piece fall faster. */}
             {controls === 'swipe' && (
-              <PadButton action="down" label={t`Più veloce`} onAct={act} repeat className="btn blocks-fast" />
+              <PadButton action="down" label={t`Faster`} onAct={act} repeat className="btn blocks-fast" />
             )}
           </div>
         </div>
 
         {controls === 'buttons' ? (
-          <div className="blocks-pad" role="group" aria-label={t`Comandi`}>
-            <PadButton action="left" label={t`Sinistra`} onAct={act} repeat />
-            <PadButton action="rotate" label={t`Ruota`} onAct={act} />
-            <PadButton action="right" label={t`Destra`} onAct={act} repeat />
-            <PadButton action="down" label={t`Giù`} onAct={act} repeat />
-            <PadButton action="drop" label={t`Fai cadere`} onAct={act} />
+          <div className="blocks-pad" role="group" aria-label={t`Controls`}>
+            <PadButton action="left" label={t`Left`} onAct={act} repeat />
+            <PadButton action="rotate" label={t`Rotate`} onAct={act} />
+            <PadButton action="right" label={t`Right`} onAct={act} repeat />
+            <PadButton action="down" label={t`Down`} onAct={act} repeat />
+            <PadButton action="drop" label={t`Drop`} onAct={act} />
           </div>
         ) : (
           <>
             <p className="hint blocks-hint blocks-touch-hint">
-              {t`Tocca per ruotare, trascina per spostare, scorri in giù di colpo per far cadere`}
+              {t`Tap to rotate, drag to move, swipe down quickly to drop`}
             </p>
             <p className="hint blocks-hint blocks-keys-hint">
-              {t`Frecce per spostare e ruotare, barra spaziatrice per far cadere, P per la pausa`}
+              {t`Arrows to move and rotate, space bar to drop, P to pause`}
             </p>
           </>
         )}
@@ -505,12 +505,12 @@ function BlocksGame({ level, record, controls, onFinish, onChange }: GameProps) 
       {state.over && (
         <EndScreen
           outcome={newRecord ? 'win' : 'loss'}
-          title={newRecord ? t`Nuovo record!` : t`Partita finita`}
-          detail={`${plural(state.score, { one: '# punto', other: '# punti' })} · ${plural(state.lines, { one: '# riga', other: '# righe' })}`}
+          title={newRecord ? t`New record!` : t({ message: 'Game over', context: 'announcement' })}
+          detail={`${plural(state.score, { one: '# point', other: '# points' })} · ${plural(state.lines, { one: '# line', other: '# lines' })}`}
           onRematch={restart}
         >
           <Button className="btn" onClick={onChange}>
-            {t`Cambia difficoltà`}
+            {t`Change difficulty`}
           </Button>
         </EndScreen>
       )}

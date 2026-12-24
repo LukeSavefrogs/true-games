@@ -42,7 +42,7 @@ export function preloadGame(game: { Local?: unknown; Rules: unknown; Online?: un
 
 function GameLoading() {
   return (
-    <div className="game-loading" role="status" aria-busy="true" aria-label={t`Caricamento…`}>
+    <div className="game-loading" role="status" aria-busy="true" aria-label={t`Loading…`}>
       <div className="loading-spinner" aria-hidden="true" />
     </div>
   );
@@ -61,13 +61,13 @@ function LoadFailed({ error }: FallbackProps) {
   if (!(error instanceof GameLoadError)) throw error; // a bug in the game: the page's error screen
   return (
     <div className="game-loading" role="alert">
-      <p className="notice">{t`Non è stato possibile caricare il gioco. Controlla la connessione.`}</p>
+      <p className="notice">{t`The game couldn't be loaded. Check your connection.`}</p>
       {/* Its saved copy may be broken (see index.html): repaired before reloading. */}
       <Button
         className="btn primary"
         onClick={() => window.__veroplayRepairing || window.__veroplayRepair?.() || location.reload()}
       >
-        {t`Riprova`}
+        {t`Try again`}
       </Button>
     </div>
   );

@@ -91,21 +91,21 @@ export const SOL_STUCK_GRACE_SECONDS = 120;
 export const SOLITAIRE_OPTIONS: readonly GameOption[] = [
   {
     id: 'draw',
-    label: msg('Pescata dal mazzo'),
+    label: msg('Drawing from the deck'),
     default: '1',
     choices: [
-      { value: '1', label: msg('1 carta alla volta') },
-      { value: '3', label: msg('3 carte alla volta') },
+      { value: '1', label: msg('1 card at a time') },
+      { value: '3', label: msg('3 cards at a time') },
     ],
   },
   {
     id: 'time',
-    label: msg('Modalità di vittoria'),
+    label: msg('How to win'),
     default: '5',
     choices: [
-      { value: '3', label: msg('Sfida a tempo: 3 minuti, vince il punteggio più alto') },
-      { value: '5', label: msg('Sfida a tempo: 5 minuti, vince il punteggio più alto') },
-      { value: 'free', label: msg('Tempo libero: vince chi completa per primo le 4 scale') },
+      { value: '3', label: msg('Timed challenge: 3 minutes, the highest score wins') },
+      { value: '5', label: msg('Timed challenge: 5 minutes, the highest score wins') },
+      { value: 'free', label: msg('Free time: the first to complete the 4 foundations wins') },
     ],
   },
 ];
@@ -474,22 +474,22 @@ export function solCheckMove(p: SolPlayer, raw: unknown): MoveCheck<SolMove> {
   const b = p.board;
   switch (m.type) {
     case 'draw':
-      return solCanDraw(b) ? { ok: true, move: { type: 'draw' } } : fail(msg('Il mazzo è vuoto'));
+      return solCanDraw(b) ? { ok: true, move: { type: 'draw' } } : fail(msg('The deck is out of cards'));
     case 'move': {
       if (!isPile(m.from, false) || !isPile(m.to, true) || typeof m.count !== 'number')
-        return fail(msg('Mossa non valida'));
-      if (!solCanMove(b, m.from, m.to, m.count)) return fail(msg('Mossa non valida'));
+        return fail(msg('Invalid move'));
+      if (!solCanMove(b, m.from, m.to, m.count)) return fail(msg('Invalid move'));
       return { ok: true, move: { type: 'move', from: m.from, to: m.to, count: m.count } };
     }
     case 'finish':
-      return solCanFinish(b) ? { ok: true, move: { type: 'finish' } } : fail(msg('Ci sono ancora carte coperte'));
+      return solCanFinish(b) ? { ok: true, move: { type: 'finish' } } : fail(msg('There are still face-down cards'));
     case 'undo':
-      return p.undo.length > 0 ? { ok: true, move: { type: 'undo' } } : fail(msg('Nessuna mossa da annullare'));
+      return p.undo.length > 0 ? { ok: true, move: { type: 'undo' } } : fail(msg('No move to undo'));
     case 'stuck':
-      if (p.stuck) return fail(msg('Hai già detto di non avere mosse'));
-      return solHasMoves(b) ? fail(msg('Hai ancora delle mosse da fare')) : { ok: true, move: { type: 'stuck' } };
+      if (p.stuck) return fail(msg('You already said you have no moves'));
+      return solHasMoves(b) ? fail(msg('You still have moves to make')) : { ok: true, move: { type: 'stuck' } };
     default:
-      return fail(msg('Mossa non valida'));
+      return fail(msg('Invalid move'));
   }
 }
 
@@ -530,9 +530,9 @@ export const solitaire: TurnBasedGame<SolitaireState, SolMove> = {
   currentPlayer: () => null,
 
   checkMove(s, move, player) {
-    if (s.winners !== null) return fail(msg('La partita è finita'));
+    if (s.winners !== null) return fail(msg('The game is over'));
     const me = s.players.indexOf(player);
-    if (me < 0) return fail(msg('Non sei in questa partita'));
+    if (me < 0) return fail(msg("You're not in this game"));
     return solCheckMove(s.boards[me], move);
   },
 
@@ -669,7 +669,7 @@ export function solSoloMove(
   s: SolSoloState,
   raw: unknown,
 ): { ok: true; state: SolSoloState } | { ok: false; error: string } {
-  if (s.over !== null) return { ok: false, error: msg('La partita è finita') };
+  if (s.over !== null) return { ok: false, error: msg('The game is over') };
   const check = solCheckMove(s.player, raw);
   if (!check.ok) return check;
   const player = solApply(s.player, check.move);

@@ -19,34 +19,34 @@ export const LINE4_CLASSIC_SIZE = [7, 6] as const;
 export const LINE4_OPTIONS: readonly GameOption[] = [
   {
     id: 'mode',
-    label: msg('Modalità'),
+    label: msg('Mode'),
     default: 'classic',
     choices: [
-      { value: 'classic', label: msg('Classica (7×6)') },
-      { value: 'big', label: msg('Griglia grande') },
-      { value: 'remove', label: msg('Rimozione riga') },
+      { value: 'classic', label: msg('Classic (7×6)') },
+      { value: 'big', label: msg('Big grid') },
+      { value: 'remove', label: msg('Row removal') },
     ],
   },
   {
     id: 'size',
-    label: msg('Dimensioni della griglia'),
+    label: msg('Grid size'),
     default: '9x7',
     choices: [
-      { value: '8x7', label: msg('8 colonne × 7 righe') },
-      { value: '9x7', label: msg('9 colonne × 7 righe') },
+      { value: '8x7', label: msg('8 columns × 7 rows') },
+      { value: '9x7', label: msg('9 columns × 7 rows') },
     ],
     shownIf: (o) => o.mode === 'big',
   },
   {
     id: 'timer',
-    label: msg('Tempo'),
+    label: msg('Time'),
     default: 'none',
     choices: [
-      { value: 'none', label: msg('Senza limiti') },
-      { value: 'turn15', label: msg('A tempo: 15 secondi per mossa') },
-      { value: 'turn30', label: msg('A tempo: 30 secondi per mossa') },
-      { value: 'clock3', label: msg('A tempo: 3 minuti a testa') },
-      { value: 'clock5', label: msg('A tempo: 5 minuti a testa') },
+      { value: 'none', label: msg('No limits') },
+      { value: 'turn15', label: msg('Timed: 15 seconds per move') },
+      { value: 'turn30', label: msg('Timed: 30 seconds per move') },
+      { value: 'clock3', label: msg('Timed: 3 minutes each') },
+      { value: 'clock5', label: msg('Timed: 5 minutes each') },
     ],
   },
 ];
@@ -248,15 +248,15 @@ export const line4: TurnBasedGame<Line4State, Line4Move> = {
   currentPlayer: (s) => (s.winners ? null : s.players[s.turn]),
 
   checkMove(s, move, player) {
-    if (s.winners) return fail(msg('La partita è finita'));
-    if (s.players[s.turn] !== player) return fail(msg('Non è il tuo turno'));
+    if (s.winners) return fail(msg('The game is over'));
+    if (s.players[s.turn] !== player) return fail(msg("It's not your turn"));
     // The clock ran out but the server hasn't applied it yet (its timer can be a few ms late).
-    if (s.clocks && s.deadline !== null && Date.now() > s.deadline) return fail(msg('Tempo scaduto'));
+    if (s.clocks && s.deadline !== null && Date.now() > s.deadline) return fail(msg("Time's up"));
     const col = typeof move === 'object' && move !== null ? (move as { col?: unknown }).col : undefined;
     if (typeof col !== 'number' || !Number.isInteger(col) || col < 0 || col >= s.cols) {
-      return fail(msg('Mossa non valida'));
+      return fail(msg('Invalid move'));
     }
-    if (line4FreeRow(s.board, s, col) < 0) return fail(msg('Colonna piena'));
+    if (line4FreeRow(s.board, s, col) < 0) return fail(msg('Column full'));
     return { ok: true, move: { col } };
   },
 

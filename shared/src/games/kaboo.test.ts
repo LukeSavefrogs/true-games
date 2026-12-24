@@ -114,7 +114,7 @@ describe('kaboo setup and peek', () => {
     let s = kaboo.setup(['a', 'b']);
     s = apply(s, { type: 'look', slot: 0 }, 'a');
     s = apply(s, { type: 'look', slot: 3 }, 'a');
-    expect(error(s, { type: 'look', slot: 1 }, 'a')).toBe('Hai già guardato 2 carte');
+    expect(error(s, { type: 'look', slot: 1 }, 'a')).toBe('You already looked at 2 cards');
     const v = kabooView(s, 'a');
     expect(v.slots[0][0]).toEqual(s.slots[0][0]);
     expect(v.slots[0][1]).toBe('back');
@@ -124,7 +124,7 @@ describe('kaboo setup and peek', () => {
     expect(s.phase).toBe('play');
     expect(kaboo.currentPlayer(s)).toBe('a');
     expect(kabooView(s, 'a').slots[0][0]).toBe('back');
-    expect(error(s, { type: 'look', slot: 1 }, 'b')).toBe('Il tempo per guardare le carte è finito');
+    expect(error(s, { type: 'look', slot: 1 }, 'b')).toBe('Time to look at the cards is up');
   });
 
   it('the CPU looks at its first two cards', () => {
@@ -154,15 +154,15 @@ describe('kaboo turns', () => {
   it('a card taken from the discards must be kept', () => {
     let s = apply(playing(), { type: 'take' });
     expect(kabooView(s, 'b').drawn).toEqual(s.drawn);
-    expect(error(s, { type: 'discard' }, 'a')).toBe('La carta presa dagli scarti va tenuta');
+    expect(error(s, { type: 'discard' }, 'a')).toBe('A card taken from the discards must be kept');
     s = apply(s, { type: 'swap', slot: 0 });
     expect(s.slots[0][0]!.rank).toBe(9);
   });
 
   it('only the current player moves', () => {
-    expect(error(playing(), { type: 'draw' }, 'b')).toBe('Non è il tuo turno');
-    expect(error(playing(), { type: 'draw' }, 'z')).toBe('Non partecipi a questa partita');
-    expect(error(playing(), { type: 'swap', slot: 0 }, 'a')).toBe('Prima pesca una carta');
+    expect(error(playing(), { type: 'draw' }, 'b')).toBe("It's not your turn");
+    expect(error(playing(), { type: 'draw' }, 'z')).toBe("You're not playing in this game");
+    expect(error(playing(), { type: 'swap', slot: 0 }, 'a')).toBe('Draw a card first');
   });
 
   it('discarding a plain card passes the turn', () => {
@@ -178,7 +178,7 @@ describe('kaboo powers', () => {
     let s = apply(apply(playing({ deck: [c(7)] }), { type: 'draw' }), { type: 'discard' });
     expect(s.power).toBe('own');
     expect(s.turn).toBe(0);
-    expect(error(s, { type: 'peek', owner: 1, slot: 0 }, 'a')).toBe('Scegli una delle tue carte');
+    expect(error(s, { type: 'peek', owner: 1, slot: 0 }, 'a')).toBe('Choose one of your cards');
     s = apply(s, { type: 'peek', owner: 0, slot: 1 });
     expect(kabooView(s, 'a').last).toMatchObject({ kind: 'peek', card: { rank: 2 } });
     expect(kabooView(s, 'b').last).toMatchObject({ kind: 'peek', card: null });
@@ -189,7 +189,7 @@ describe('kaboo powers', () => {
   it("9 or 10: look at an opponent's card", () => {
     const s = apply(apply(playing({ deck: [c(10)] }), { type: 'draw' }), { type: 'discard' });
     expect(s.power).toBe('other');
-    expect(error(s, { type: 'peek', owner: 0, slot: 0 }, 'a')).toBe('Scegli una carta di un avversario');
+    expect(error(s, { type: 'peek', owner: 0, slot: 0 }, 'a')).toBe("Choose an opponent's card");
     expect(apply(s, { type: 'peek', owner: 2, slot: 3 }).turn).toBe(1);
   });
 
@@ -197,10 +197,10 @@ describe('kaboo powers', () => {
     let s = apply(apply(playing({ deck: [c(11)], caller: 2 }), { type: 'draw' }), { type: 'discard' });
     expect(s.power).toBe('swap');
     expect(error(s, { type: 'exchange', a: { owner: 0, slot: 0 }, b: { owner: 2, slot: 0 } }, 'a')).toBe(
-      'Le carte di chi ha chiamato «Change!» sono bloccate',
+      'The cards of whoever called “Change!” are locked',
     );
     expect(error(s, { type: 'exchange', a: { owner: 0, slot: 0 }, b: { owner: 0, slot: 0 } }, 'a')).toBe(
-      'Scegli due carte diverse',
+      'Choose two different cards',
     );
     const [mine, theirs] = [s.slots[0][0], s.slots[1][3]];
     s = apply(s, { type: 'exchange', a: { owner: 0, slot: 0 }, b: { owner: 1, slot: 3 } });
@@ -291,7 +291,7 @@ describe('kaboo quick discard', () => {
     s = apply(s, { type: 'snap', slot: 2 }, 'c');
     expect(s.slots[2][2]).toBeNull();
     expect(s.discard.at(-1)!.rank).toBe(5);
-    expect(error(s, { type: 'snap', slot: 0 }, 'c')).toBe('Troppo tardi per lo scarto rapido');
+    expect(error(s, { type: 'snap', slot: 0 }, 'c')).toBe('Too late for a quick discard');
     expect(kabooView(s, 'a').slots[2][2]).toBeNull();
   });
 
@@ -307,7 +307,7 @@ describe('kaboo quick discard', () => {
   it('the window closes when the next player draws', () => {
     let s = apply(apply(playing({ deck: [c(3), c(5, 0)] }), { type: 'draw' }), { type: 'discard' });
     s = apply(s, { type: 'draw' }, 'b');
-    expect(error(s, { type: 'snap', slot: 0 }, 'c')).toBe('Troppo tardi per lo scarto rapido');
+    expect(error(s, { type: 'snap', slot: 0 }, 'c')).toBe('Too late for a quick discard');
   });
 
   it('the CPU snaps a card it remembers', () => {
@@ -322,8 +322,8 @@ describe('kaboo call and scoring', () => {
   it('after Kaboo the others play one turn, then the lowest total wins', () => {
     let s = apply(playing(), { type: 'kaboo' });
     expect(s.caller).toBe(0);
-    expect(error(s, { type: 'kaboo' }, 'b')).toBe('«Change!» è già stato chiamato');
-    expect(error(s, { type: 'snap', slot: 0 }, 'a')).toBe('Hai chiamato «Change!»: le tue carte sono bloccate');
+    expect(error(s, { type: 'kaboo' }, 'b')).toBe('“Change!” has already been called');
+    expect(error(s, { type: 'snap', slot: 0 }, 'a')).toBe('You called “Change!”: your cards are locked');
     s = apply(apply(s, { type: 'draw' }), { type: 'discard' });
     expect(kaboo.result(s)).toBeNull();
     s = apply(apply(s, { type: 'draw' }), { type: 'discard' });
@@ -355,7 +355,7 @@ describe('kaboo call and scoring', () => {
     expect(s.phase).toBe('scored');
     expect(s.totals).toEqual([10, 45, 20]);
     expect(kaboo.result(s)).toBeNull();
-    expect(error(s, { type: 'draw' }, 'b')).toBe('Aspetta che inizi il gioco');
+    expect(error(s, { type: 'draw' }, 'b')).toBe('Wait for play to start');
     // The next hand starts by a move or after the pause, with the next player.
     expect(kaboo.deadline!(s)! - Date.now()).toBeLessThanOrEqual(KABOO_SCORE_SECONDS * 1000);
     const next = kaboo.expire!(s, kaboo.deadline!(s)!);

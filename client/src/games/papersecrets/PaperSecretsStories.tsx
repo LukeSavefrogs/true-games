@@ -28,8 +28,7 @@ export function Story({
         const step = PAPERSECRETS_STEPS[q];
         const author = line.author === undefined ? undefined : name?.(line.author);
         let by = author;
-        if (line.auto)
-          by = author ? t`risposta del gioco: ${ph({ author })} non ha fatto in tempo` : t`risposta del gioco`;
+        if (line.auto) by = author ? t`answer of the game: ${ph({ author })} ran out of time` : t`answer of the game`;
         const speech = step === 'heSays' || step === 'sheSays';
         return (
           <li key={step} className={`ps-story-line ${step}`} style={{ '--i': q } as CSSProperties}>
@@ -70,13 +69,13 @@ export function PaperSecretsReveal({
   return (
     <div className="card stack ps-reveal">
       <div className="ps-head">
-        <h2>{owner ? t`Il foglietto di ${ph({ owner })}` : t`Storia ${ph({ n: now })}`}</h2>
+        <h2>{owner ? t`${ph({ owner })}'s sheet` : t`Story ${ph({ n: now })}`}</h2>
         <span className="ps-count">
           {now}/{total}
         </span>
         {view.me === view.host && (
           <Button className="ps-names" onClick={() => sendMove({ names: !view.names })}>
-            {view.names ? <EyeOff size={16} /> : <Eye size={16} />} {view.names ? t`Nascondi i nomi` : t`Mostra i nomi`}
+            {view.names ? <EyeOff size={16} /> : <Eye size={16} />} {view.names ? t`Hide names` : t`Show names`}
           </Button>
         )}
       </div>
@@ -90,26 +89,26 @@ export function PaperSecretsReveal({
             disabled={sheet === 0}
             onClick={() => sendMove({ nav: 'prev', round: view.round, shown: sheet })}
           >
-            <ChevronLeft size={18} /> {t`Precedente`}
+            <ChevronLeft size={18} /> {t`Previous`}
           </Button>
           <Button className="btn primary" onClick={() => sendMove({ nav: 'next', round: view.round, shown: sheet })}>
             {!lastSheet ? (
               <>
-                {t`Prossima storia`} <ChevronRight size={18} />
+                {t`Next story`} <ChevronRight size={18} />
               </>
             ) : lastRound ? (
               <>
-                {t`Fine`} <PartyPopper size={18} />
+                {t`Finish`} <PartyPopper size={18} />
               </>
             ) : (
               <>
-                {t`Prossimo round`} <ChevronRight size={18} />
+                {t`Next round`} <ChevronRight size={18} />
               </>
             )}
           </Button>
         </div>
       ) : (
-        <p className="hint center">{t`${ph({ host })} apre i foglietti per tutti.`}</p>
+        <p className="hint center">{t`${ph({ host })} unfolds the sheets for everyone.`}</p>
       )}
     </div>
   );
@@ -123,10 +122,10 @@ export function PaperSecretsSummary({ view, name }: { view: PaperSecretsView; na
   const stories = (
     <SwitchTabs
       className="ps-tabs"
-      label={t`Tutte le storie`}
+      label={t`All the stories`}
       tabs={sheets[round].map((lines, i) => ({
         value: i,
-        label: sheetOwner(lines, name) ?? t`Storia ${ph({ n: i + 1 })}`,
+        label: sheetOwner(lines, name) ?? t`Story ${ph({ n: i + 1 })}`,
       }))}
       value={open}
       onChange={setOpen}
@@ -138,11 +137,11 @@ export function PaperSecretsSummary({ view, name }: { view: PaperSecretsView; na
   );
   return (
     <div className="card stack ps-summary">
-      <h2>{t`Tutte le storie`}</h2>
+      <h2>{t`All the stories`}</h2>
       {sheets.length > 1 ? (
         <SwitchTabs
           className="ps-tabs"
-          label={t`Round`}
+          label={t`Rounds`}
           tabs={sheets.map((_, r) => ({ value: r, label: t`Round ${ph({ n: r + 1 })}` }))}
           value={round}
           onChange={setRound}
