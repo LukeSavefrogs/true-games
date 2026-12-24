@@ -1,10 +1,10 @@
 import { cardRank, cardSuit, type Card } from '@veroplay/shared';
 import type { CSSProperties } from 'react';
-import { cardImage, piacentinaName } from '../../components/cards/piacentine';
+import { cardImage, piacentineName } from '../../components/cards/piacentine';
 import { Button } from '../../components/ui/Button';
 
-/** "7 di coppe", "Re di spade"… */
-export const cardName = (c: Card) => piacentinaName(cardSuit(c), cardRank(c), true);
+/** "7 of cups", "King of swords"… */
+export const cardName = (c: Card) => piacentineName(cardSuit(c), cardRank(c), true);
 
 function Face({ card }: { card: Card }) {
   return (

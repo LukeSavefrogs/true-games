@@ -1,5 +1,5 @@
 /*
- * The dice of every game (Ludo, Farkle, 5 Dice, Gioco dell'Oca).
+ * The dice of every game (Ludo, Farkle, 5 Dice, Game of the Goose).
  * Size: --die-size (or --die-small-size for .small) on the die or any parent.
  */
 :root {
@@ -105,7 +105,7 @@
 .dice-roll.idle .pip {
   opacity: 0.25;
 }
-/* Two dice thrown on the table (Gioco dell'Oca). */
+/* Two dice thrown on the table (Game of the Goose). */
 .dice-roll.tilted .die {
   rotate: -7deg;
 }

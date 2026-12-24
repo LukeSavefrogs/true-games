@@ -1,6 +1,6 @@
 /*
  * Shapes of what players send: HTTP bodies of the account routes and
- * socket payloads. Error texts are shown to players (Italian, via msg()).
+ * socket payloads. Error texts are shown to players (English, via msg()).
  */
 import {
   isCatalogGameId,
@@ -10,6 +10,7 @@ import {
   PUSH_KINDS,
   SOLO_BATCH,
   SOLO_RESULT_GAMES,
+  VISIBILITIES,
   type GameId,
   type SoloGameId,
 } from '@veroplay/shared';
@@ -50,15 +51,15 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 /** Emailed tokens: 32 random bytes in base64url. */
 const EMAILED_TOKEN = /^[A-Za-z0-9_-]{43}$/;
 
-const USERNAME_ERROR = msg('Il nome utente deve avere 3-20 caratteri tra lettere, numeri e _');
-const SHORT_PASSWORD = msg('La password deve avere almeno 8 caratteri');
-const BAD_EMAIL = msg('Email non valida');
+const USERNAME_ERROR = msg('The username must be 3-20 characters long: letters, numbers and _');
+const SHORT_PASSWORD = msg('The password must be at least 8 characters long');
+const BAD_EMAIL = msg('Invalid email');
 
 const username = z.string({ error: USERNAME_ERROR }).trim().regex(USERNAME, { error: USERNAME_ERROR });
 const newPassword = z
   .string({ error: SHORT_PASSWORD })
   .min(8, { error: SHORT_PASSWORD })
-  .max(200, { error: msg('Password troppo lunga') });
+  .max(200, { error: msg('Password too long') });
 const emailedToken = z.string().regex(EMAILED_TOKEN);
 /** Username or email. */
 const login = z.string().trim().min(1).max(254);
@@ -82,6 +83,7 @@ export const tokenBody = z.object({ token: emailedToken });
 export const passwordBody = z.object({ password: newPassword });
 export const usernameBody = z.object({ username });
 export const langBody = z.object({ lang: z.enum(LANGS) });
+export const visibilityBody = z.object({ visibility: z.enum(VISIBILITIES) });
 
 /** An item id to equip (avatar, title, frame), or null for none. */
 export const equippedItem = z.string().max(64).nullable();

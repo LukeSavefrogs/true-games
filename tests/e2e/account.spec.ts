@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { open } from './helpers';
 import { lastMailTo, linkIn } from './mail';
+import { play } from './room';
 
 /** A new user name each run, so repeated runs and retries don't clash. */
 const unique = (name: string) => name + Math.random().toString(36).slice(2, 7);
@@ -133,4 +134,209 @@ test('signing in from a profile goes back to it', async ({ page, browser }) => {
 test('a profile link to nobody says so', async ({ page }) => {
   await open(page, '/user/nessuno_qui');
   await expect(page.getByText('Giocatore non trovato')).toBeVisible();
+});
+
+test('an offline friend is invited with the link to the room', async ({ page, browser }) => {
+  const luca = unique('luca');
+  const marta = unique('marta');
+  const context = await browser.newContext();
+  const friend = await context.newPage();
+  await register(page, luca, `${luca}@example.com`, 'password-luca');
+  await register(friend, marta, `${marta}@example.com`, 'password-marta');
+  await open(page, `/user/${marta}`);
+  await page.getByRole('button', { name: 'Aggiungi agli amici' }).click();
+  await expect(page.getByText('Richiesta inviata')).toBeVisible();
+  await open(friend, `/user/${luca}`);
+  await friend.getByRole('button', { name: 'Accetta richiesta' }).click();
+  await expect(friend.locator('.profile-actions').getByText('Amici', { exact: true })).toBeVisible();
+
+  await open(page, '/game/tictactoe');
+  await page.getByRole('button', { name: 'Crea una stanza' }).click();
+  await expect(page).toHaveURL(/\/room\/\w{4}$/);
+  const url = page.url();
+  await page.getByRole('button', { name: 'Invita amici' }).click();
+  const row = page.locator('.person').filter({ hasText: marta });
+  await expect(row.getByText('Online')).toBeVisible();
+  const invite = row.getByRole('button', { name: `Invita ${marta}` });
+  await expect(invite).toBeEnabled();
+  const search = page.getByRole('searchbox', { name: 'Cerca un amico' });
+  await search.fill('nessuno');
+  await expect(row).toHaveCount(0);
+  await expect(page.getByRole('listitem').getByText('Nessun amico trovato.')).toBeVisible();
+  await search.fill(marta.slice(1).toUpperCase()); // part of the name, in capitals
+  await expect(row).toBeVisible();
+  await search.fill('');
+  await context.close();
+  await expect(row.getByText('Offline')).toBeVisible({ timeout: 30_000 });
+  await expect(invite).toBeDisabled(); // no notifications: only the link reaches them
+
+  // The device's share menu gets the link, and the button stays as it was.
+  await page.evaluate(() => {
+    const share = async (data: ShareData) => void Object.assign(window, { shared: data.url });
+    Object.defineProperty(navigator, 'share', { value: share, configurable: true });
+  });
+  const share = page.getByRole('button', { name: 'Condividi tramite link' });
+  await share.click();
+  await expect.poll(() => page.evaluate(() => (window as { shared?: string }).shared)).toBe(url);
+  await expect(share).toBeVisible();
+
+  // Where the browser can't share, the link is copied.
+  await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.evaluate(() => Object.defineProperty(navigator, 'share', { value: undefined }));
+  await share.click();
+  await expect(page.getByRole('button', { name: 'Link copiato' })).toBeVisible();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(url);
+});
+
+test('a private profile is hidden from everyone but its owner', async ({ page, browser }) => {
+  const lea = unique('lea');
+  await register(page, lea, `${lea}@example.com`, 'password-lea');
+  await open(page, '/account');
+  await expect(page.getByRole('button', { name: 'Pubblico' })).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('button', { name: 'Privato' }).click();
+  await expect(page.getByRole('button', { name: 'Privato' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('button', { name: 'Condividi profilo' })).toHaveCount(0);
+
+  const guest = await (await browser.newContext()).newPage();
+  await open(guest, `/user/${lea}`);
+  await expect(guest.getByText('Profilo nascosto')).toBeVisible();
+
+  await open(page, `/user/${lea}`);
+  await expect(page.getByRole('heading', { name: lea })).toBeVisible();
+  await expect(page.getByText('Solo tu vedi questa pagina')).toBeVisible();
+
+  // Public again: the link works.
+  await open(page, '/account');
+  await page.getByRole('button', { name: 'Pubblico' }).click();
+  await expect(page.getByRole('button', { name: 'Condividi profilo' })).toBeVisible();
+  await open(guest, `/user/${lea}`);
+  await expect(guest.getByRole('heading', { name: lea })).toBeVisible();
+});
+
+test('an invisible player is not in the search, at their link or in the leaderboards', async ({ page, browser }) => {
+  test.slow(); // four players and many pages
+  const nico = unique('nico');
+  const olga = unique('olga');
+  const pino = unique('pino');
+  const newPage = async () => (await browser.newContext()).newPage();
+  const [friend, stranger, guest] = [await newPage(), await newPage(), await newPage()];
+  await register(page, nico, `${nico}@example.com`, 'password-nico');
+  await register(friend, olga, `${olga}@example.com`, 'password-olga');
+  await register(stranger, pino, `${pino}@example.com`, 'password-pino');
+
+  // Nico and Olga are friends, and finish an online game: both are ranked.
+  await open(friend, `/user/${nico}`);
+  await friend.getByRole('button', { name: 'Aggiungi agli amici' }).click();
+  await open(page, `/user/${olga}`);
+  await page.getByRole('button', { name: 'Accetta richiesta' }).click();
+  await expect(page.locator('.profile-actions').getByText('Amici', { exact: true })).toBeVisible();
+  await open(page, '/game/tictactoe');
+  await page.getByRole('button', { name: 'Crea una stanza' }).click();
+  await expect(page).toHaveURL(/\/room\/\w{4}$/);
+  await open(friend, new URL(page.url()).pathname);
+  await page.getByRole('button', { name: 'Inizia la partita' }).click();
+  const turn = (who: Page) => who.getByText('Tocca a te').isVisible();
+  await expect.poll(async () => (await turn(page)) || (await turn(friend))).toBe(true);
+  const [first, second] = (await turn(page)) ? [page, friend] : [friend, page];
+  for (const [i, cell] of [1, 4, 2, 5].entries()) {
+    await (i % 2 ? play(second, first, cell) : play(first, second, cell));
+  }
+  await first.getByRole('button', { name: 'Casella 3', exact: true }).click();
+
+  const search = async (who: Page, text: string) => {
+    await open(who, '/friends');
+    await who.getByRole('searchbox').fill(text);
+  };
+  const found = (who: Page) => who.locator('section', { has: who.getByRole('searchbox') }).locator('.person-name');
+  /** Opens a ranking and waits for Olga, who is always in it. */
+  const ranking = async (who: Page, tab: 'Globale' | 'Amici', game?: string) => {
+    await open(who, '/leaderboard');
+    await who.getByRole('tab', { name: tab }).click();
+    if (game) await who.getByRole('button', { name: game, exact: true }).click();
+    await expect(who.locator('.board .player-name', { hasText: olga })).toBeVisible();
+    return who.locator('.board .player-name', { hasText: nico });
+  };
+
+  // While public, everyone finds him: the checks below look in the right places.
+  await search(stranger, nico);
+  await expect(found(stranger)).toHaveText([nico]);
+  await expect(await ranking(guest, 'Globale')).toBeVisible();
+  await expect(await ranking(friend, 'Amici')).toBeVisible();
+  await open(guest, `/user/${nico}`);
+  await expect(guest.getByRole('heading', { name: nico })).toBeVisible();
+
+  await open(page, '/account');
+  await page.getByRole('button', { name: 'Invisibile' }).click();
+  await expect(page.getByText('Visibile solo a te')).toBeVisible();
+
+  // Not found by name: whole, in part or in capitals, by friends either.
+  for (const who of [stranger, friend]) {
+    for (const text of [nico, nico.slice(0, -1), nico.toUpperCase()]) {
+      await search(who, text);
+      await expect(who.getByText('Nessun giocatore trovato')).toBeVisible();
+      await expect(found(who)).toHaveCount(0);
+    }
+  }
+  // The link shows nothing of him.
+  for (const who of [guest, stranger, friend]) {
+    for (const name of [nico, nico.toUpperCase()]) {
+      await open(who, `/user/${name}`);
+      await expect(who.getByText('Profilo nascosto')).toBeVisible();
+      await expect(who.locator('.profile-page')).toHaveCount(0);
+    }
+  }
+  // In no ranking: he alone sees the place he would have, apart from the others.
+  for (const who of [guest, stranger, friend, page]) {
+    await expect(await ranking(who, 'Globale')).toHaveCount(0);
+    await expect(await ranking(who, 'Globale', 'Tris')).toHaveCount(0);
+  }
+  for (const tab of ['Globale', 'Amici'] as const) {
+    for (const who of [friend, page]) {
+      await ranking(who, tab);
+      await expect(who.locator('.hidden-place')).toHaveCount(who === page ? 1 : 0);
+    }
+    await expect(page.locator('.hidden-place')).toContainText(/La tua posizione: #\d+ · \d+ punt.*Visibile solo a te/);
+  }
+  for (const who of [friend, page]) {
+    await expect(await ranking(who, 'Amici')).toHaveCount(0);
+    await expect(await ranking(who, 'Amici', 'Tris')).toHaveCount(0);
+  }
+});
+
+test('an invisible player is not in the records, but sees their own place', async ({ page, browser }) => {
+  const rita = unique('rita');
+  const sara = unique('sara');
+  const other = await (await browser.newContext()).newPage();
+  await register(page, rita, `${rita}@example.com`, 'password-rita');
+  await register(other, sara, `${sara}@example.com`, 'password-sara');
+  // A game of Snake each, straight into the wall.
+  for (const who of [page, other]) {
+    await open(who, '/game/snake/solo');
+    await who.getByRole('button', { name: 'Medio', exact: true }).click();
+    await who.getByRole('button', { name: 'Inizia', exact: true }).click();
+    await who.keyboard.press('ArrowUp');
+    await expect(who.getByText(/^(Partita finita|Nuovo record!)$/)).toBeVisible({ timeout: 15_000 });
+  }
+  const records = async (who: Page) => {
+    await open(who, '/leaderboard');
+    await who.getByRole('tab', { name: 'Record' }).click();
+    await who.getByRole('button', { name: 'Snake', exact: true }).click();
+    await who.getByRole('button', { name: 'Medio', exact: true }).click();
+    await expect(who.locator('.board .player-name', { hasText: sara })).toBeVisible();
+    return who.locator('.board .player-name', { hasText: rita });
+  };
+  const note = (who: Page) => who.getByText('Posizione visibile solo a te');
+  await expect(await records(other)).toBeVisible();
+  await expect(await records(page)).toBeVisible();
+  await expect(note(page)).toHaveCount(0);
+
+  await open(page, '/account');
+  await page.getByRole('button', { name: 'Invisibile' }).click();
+  await expect(page.getByRole('button', { name: 'Invisibile' })).toHaveAttribute('aria-pressed', 'true');
+
+  await expect(await records(other)).toHaveCount(0);
+  await expect(note(other)).toHaveCount(0);
+  await expect(await records(page)).toHaveCount(0);
+  await expect(page.locator('.records-mine')).toContainText(/Il tuo record: \d+.* · #\d+/);
+  await expect(note(page)).toBeVisible();
 });

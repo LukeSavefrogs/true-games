@@ -62,17 +62,17 @@ export function WatchPage() {
   if (closed || (!room && error)) {
     body = (
       <div className="watch-center">
-        <p className="watch-big">{closed ? t`La stanza è stata chiusa.` : error}</p>
+        <p className="watch-big">{closed ? t`The room has been closed.` : error}</p>
         {!back && <CodeForm />}
       </div>
     );
   } else if (!room) {
-    body = <p className="watch-center watch-big">{t`Connessione…`}</p>;
+    body = <p className="watch-center watch-big">{t`Connecting…`}</p>;
   } else if (match && room.status === 'lobby') {
     body = (
       <div className="watch-center">
         <p className="watch-big">
-          {match.winner ? t`${ph({ name: name(match.winner) })} passa il turno!` : t`In attesa dei giocatori…`}
+          {match.winner ? t`${ph({ name: name(match.winner) })} goes through!` : t`Waiting for the players…`}
         </p>
         <Players room={room} reactions={reactions} />
       </div>
@@ -83,14 +83,14 @@ export function WatchPage() {
       <div className="watch-lobby">
         <JoinQr url={joinUrl} className="watch-qr" />
         <div className="watch-join">
-          <p className="muted">{t`Inquadra il QR o entra con il codice`}</p>
+          <p className="muted">{t`Scan the QR code or join with the code`}</p>
           <p className="watch-code">{upper}</p>
           <p className="muted">{location.host}</p>
           <Players room={room} reactions={reactions} />
           <p className="watch-big">
             {missing > 0
-              ? plural(missing, { one: `Manca # giocatore…`, other: `Mancano # giocatori…` })
-              : t`In attesa che l'host avvii la partita…`}
+              ? plural(missing, { one: '# more player needed…', other: '# more players needed…' })
+              : t`Waiting for the host to start the game…`}
           </p>
         </div>
       </div>
@@ -108,8 +108,8 @@ export function WatchPage() {
           {match?.winner ? (
             <p className="watch-result with-icon">
               {match.round === match.rounds - 1
-                ? t`${ph({ name: name(match.winner) })} vince il torneo!`
-                : t`${ph({ name: name(match.winner) })} passa il turno!`}{' '}
+                ? t`${ph({ name: name(match.winner) })} wins the tournament!`
+                : t`${ph({ name: name(match.winner) })} goes through!`}{' '}
               <PartyPopper />
             </p>
           ) : (
@@ -117,15 +117,15 @@ export function WatchPage() {
               <p className="watch-result with-icon">
                 {w.length === 0 ? (
                   roomHasWinner(room.gameId, room.options) ? (
-                    t`Pareggio!`
+                    t`It's a draw!`
                   ) : (
-                    t`Partita finita!`
+                    t`Game over!`
                   )
                 ) : (
                   <>
                     {plural(w.length, {
-                      one: `Ha vinto ${ph({ names: listNames(w.map(name)) })}!`,
-                      other: `Hanno vinto ${ph({ names: listNames(w.map(name)) })}!`,
+                      one: `${ph({ names: listNames(w.map(name)) })} won!`,
+                      other: `${ph({ names: listNames(w.map(name)) })} won!`,
                     })}{' '}
                     <PartyPopper />
                   </>
@@ -151,7 +151,7 @@ export function WatchPage() {
       <header className="watch-head">
         {back ? (
           <Link to={back} replace={!!from} className="btn small">
-            <ArrowLeft size={18} /> {t`Tabellone`}
+            <ArrowLeft size={18} /> {t`Bracket`}
           </Link>
         ) : (
           <Link to="/games" className="brand">
@@ -165,11 +165,11 @@ export function WatchPage() {
         )}
         <span className="watch-tools">
           {room && (
-            <span className="with-icon muted" title={t`Spettatori`}>
+            <span className="with-icon muted" title={t`Spectators`}>
               <Eye size={18} /> {room.spectators}
             </span>
           )}
-          {!connected && <span className="error">{t`Riconnessione…`}</span>}
+          {!connected && <span className="error">{t({ message: 'Reconnecting…', context: 'watching' })}</span>}
           <FullscreenButton />
         </span>
       </header>
@@ -210,7 +210,7 @@ function CodeForm() {
   return (
     <Form className="row" onSubmit={submit}>
       <CodeField value={code} onChange={setCode} />
-      <Button type="submit" className="btn primary" disabled={code.trim().length < 4}>{t`Guarda`}</Button>
+      <Button type="submit" className="btn primary" disabled={code.trim().length < 4}>{t`Watch`}</Button>
     </Form>
   );
 }
@@ -226,7 +226,7 @@ function FullscreenButton() {
   const toggle = () =>
     full ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {});
   return (
-    <Button className="theme-toggle" onClick={toggle} title={full ? t`Esci da schermo intero` : t`Schermo intero`}>
+    <Button className="theme-toggle" onClick={toggle} title={full ? t`Exit full screen` : t`Full screen`}>
       {full ? <Minimize size={18} /> : <Maximize size={18} />}
     </Button>
   );

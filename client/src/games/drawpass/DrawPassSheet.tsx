@@ -52,7 +52,7 @@ export function DrawPassSheet({ restored: saved, onChange, children }: Props) {
   return (
     <div className="dp-work">
       <Paper
-        label={t`Foglio da disegno`}
+        label={t`Drawing sheet`}
         onPointerDown={(e) => {
           if (e.pointerType !== 'mouse' || e.button === 0) drawing.current = e.pointerId;
         }}

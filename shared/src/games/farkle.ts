@@ -23,30 +23,30 @@ export const FARKLE_TURN_SECONDS: Record<'turn20' | 'turn40', number> = { turn20
 export const FARKLE_OPTIONS: readonly GameOption[] = [
   {
     id: 'mode',
-    label: msg('Modalità'),
+    label: msg('Mode'),
     default: 'quick',
     choices: [
-      { value: 'quick', label: msg('Rapida: 4.000 punti') },
-      { value: 'classic', label: msg('Classica: 10.000 punti, ingresso a 500') },
+      { value: 'quick', label: msg('Quick: 4,000 points') },
+      { value: 'classic', label: msg('Classic: 10,000 points, 500 to get on the board') },
     ],
   },
   {
     id: 'combos',
-    label: msg('Combinazioni'),
+    label: msg('Combinations'),
     default: 'all',
     choices: [
-      { value: 'all', label: msg('Tutte') },
-      { value: 'basic', label: msg('Essenziali: senza scala, tre coppie e due tris') },
+      { value: 'all', label: msg('All') },
+      { value: 'basic', label: msg('Essential: no straight, three pairs or two triplets') },
     ],
   },
   {
     id: 'timer',
-    label: msg('Tempo'),
+    label: msg('Time'),
     default: 'none',
     choices: [
-      { value: 'none', label: msg('Senza limiti') },
-      { value: 'turn20', label: msg('A tempo: 20 secondi per ogni lancio') },
-      { value: 'turn40', label: msg('A tempo: 40 secondi per ogni lancio') },
+      { value: 'none', label: msg('No limits') },
+      { value: 'turn20', label: msg('Timed: 20 seconds per roll') },
+      { value: 'turn40', label: msg('Timed: 40 seconds per roll') },
     ],
   },
 ];
@@ -328,16 +328,16 @@ export const farkle: TurnBasedGame<FarkleState, FarkleMove> = {
   currentPlayer: (s) => (s.winners ? null : s.players[s.turn]),
 
   checkMove(s, move, player) {
-    if (s.winners) return fail(msg('La partita è finita'));
-    if (s.players[s.turn] !== player) return fail(msg('Non è il tuo turno'));
-    if (typeof move !== 'object' || move === null) return fail(msg('Mossa non valida'));
+    if (s.winners) return fail(msg('The game is over'));
+    if (s.players[s.turn] !== player) return fail(msg("It's not your turn"));
+    if (typeof move !== 'object' || move === null) return fail(msg('Invalid move'));
     const m = move as { type?: unknown; picks?: unknown; then?: unknown };
     if (m.type === 'roll') {
-      if (s.phase !== 'roll') return fail(msg('Prima metti da parte dei dadi'));
+      if (s.phase !== 'roll') return fail(msg('Set some dice aside first'));
       return { ok: true, move: { type: 'roll' } };
     }
-    if (m.type !== 'keep' || (m.then !== 'roll' && m.then !== 'bank')) return fail(msg('Mossa non valida'));
-    if (s.phase !== 'pick') return fail(msg('Prima tira i dadi'));
+    if (m.type !== 'keep' || (m.then !== 'roll' && m.then !== 'bank')) return fail(msg('Invalid move'));
+    if (s.phase !== 'pick') return fail(msg('Roll the dice first'));
     const picks = m.picks;
     if (
       !Array.isArray(picks) ||
@@ -345,15 +345,15 @@ export const farkle: TurnBasedGame<FarkleState, FarkleMove> = {
       new Set(picks).size !== picks.length ||
       !picks.every((i) => Number.isInteger(i) && i >= 0 && i < s.dice.length)
     ) {
-      return fail(msg('Scegli almeno un dado'));
+      return fail(msg('Choose at least one die'));
     }
     const score = farkleScore(
       picks.map((i) => s.dice[i as number]),
       s.combos,
     );
-    if (!score) return fail(msg('Ogni dado messo da parte deve fare punti'));
+    if (!score) return fail(msg('Every die you set aside must score'));
     if (m.then === 'bank' && !farkleCanBank(s, s.turnPoints + score.points)) {
-      return fail(msg('Per entrare in gioco servono almeno 500 punti in un turno'));
+      return fail(msg('You need at least 500 points in one turn to get on the board'));
     }
     return { ok: true, move: { type: 'keep', picks: picks as number[], then: m.then } };
   },
@@ -394,15 +394,15 @@ export function farkleView(s: FarkleState, now = Date.now()): FarkleView {
 
 /* Computer */
 
-export type FarkleLevel = 'facile' | 'media' | 'difficile';
+export type FarkleLevel = 'easy' | 'medium' | 'hard';
 
 /** Rough value of rolling again with this many dice (0 = Hot Dice, all six). */
 const DICE_VALUE = [400, 25, 60, 110, 180, 270, 400];
 /** Turn points from which the computer banks, by the dice it would roll again. */
 const BANK_AT: Record<FarkleLevel, number[]> = {
-  facile: [Infinity, 300, 300, 300, 300, 400, Infinity],
-  media: [Infinity, 300, 300, 400, 600, 1500, Infinity],
-  difficile: [Infinity, 250, 300, 400, 800, 2000, Infinity],
+  easy: [Infinity, 300, 300, 300, 300, 400, Infinity],
+  medium: [Infinity, 300, 300, 400, 600, 1500, Infinity],
+  hard: [Infinity, 250, 300, 400, 800, 2000, Infinity],
 };
 
 /**
@@ -410,11 +410,11 @@ const BANK_AT: Record<FarkleLevel, number[]> = {
  * level all the ones it can, the others keeping more dice to roll) and banks
  * when the turn points are worth more than the risk.
  */
-export function farkleCpuMove(s: FarkleState, level: FarkleLevel = 'media'): FarkleMove {
+export function farkleCpuMove(s: FarkleState, level: FarkleLevel = 'medium'): FarkleMove {
   if (s.phase === 'roll') return { type: 'roll' };
   const options = farkleSelections(s.dice, s.combos).map((o) => {
     const left = s.dice.length - o.picks.length;
-    const value = level === 'facile' ? o.points * 10 + o.picks.length : o.points + DICE_VALUE[left];
+    const value = level === 'easy' ? o.points * 10 + o.picks.length : o.points + DICE_VALUE[left];
     return { ...o, left, value: value + Math.random() };
   });
   options.sort((a, b) => b.value - a.value);

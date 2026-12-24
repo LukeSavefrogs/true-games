@@ -14,7 +14,7 @@ import {
 const P = ['a', 'b'];
 const full = (length: 3 | 5): Marathon<string> => ({
   ...newMarathon<string>(length),
-  picks: ['tris', 'forza4', 'memory', 'scopa', 'rps'].slice(0, length),
+  picks: ['tictactoe', 'line4', 'memory', 'scopa', 'rps'].slice(0, length),
 });
 const play = (m: Marathon<string>, ...winners: (string | null)[]) =>
   winners.reduce((acc, w) => recordMarathonGame(acc, w === null ? [] : [w]), m);
@@ -22,7 +22,7 @@ const play = (m: Marathon<string>, ...winners: (string | null)[]) =>
 describe('marathon', () => {
   it('drafts from the games for two players only', () => {
     const ids = marathonGames();
-    expect(ids).toContain('tris');
+    expect(ids).toContain('tictactoe');
     expect(ids).toContain('briscola');
     expect(ids).not.toContain('snake');
     // Nobody can win it.
@@ -32,20 +32,20 @@ describe('marathon', () => {
   it('alternates the picks and refuses repeated or unknown games', () => {
     let m = newMarathon<string>(3);
     expect(marathonPicker(m, P)).toBe('a');
-    m = pickGame(m, 'tris', ['tris', 'forza4', 'memory']) as Marathon<string>;
+    m = pickGame(m, 'tictactoe', ['tictactoe', 'line4', 'memory']) as Marathon<string>;
     expect(marathonPicker(m, P)).toBe('b');
-    expect(pickGame(m, 'tris', ['tris'])).toMatch(/già stato scelto/);
-    expect(pickGame(m, 'ludo', ['tris'])).toMatch(/non si può/);
-    m = pickGame(pickGame(m, 'forza4', ['forza4']) as Marathon<string>, 'memory', ['memory']) as Marathon<string>;
+    expect(pickGame(m, 'tictactoe', ['tictactoe'])).toMatch(/already been picked/);
+    expect(pickGame(m, 'ludo', ['tictactoe'])).toMatch(/can't be picked/);
+    m = pickGame(pickGame(m, 'line4', ['line4']) as Marathon<string>, 'memory', ['memory']) as Marathon<string>;
     expect(marathonPicker(m, P)).toBeNull();
-    expect(pickGame(m, 'scopa', ['scopa'])).toMatch(/già stati scelti/);
+    expect(pickGame(m, 'scopa', ['scopa'])).toMatch(/already been picked/);
   });
 
   it('plays the queue in order', () => {
     const m = full(3);
     expect(marathonNext(newMarathon(3))).toBeNull();
-    expect(marathonNext(m)).toBe('tris');
-    expect(marathonNext(play(m, 'a'))).toBe('forza4');
+    expect(marathonNext(m)).toBe('tictactoe');
+    expect(marathonNext(play(m, 'a'))).toBe('line4');
   });
 
   it('ends once the leader cannot be caught', () => {

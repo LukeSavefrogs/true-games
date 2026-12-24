@@ -200,7 +200,7 @@ export function Seats({ seats, name, you, onTable = false, keepGrid = false, onS
       />
     ));
   const grid = !closed && bar?.shape !== 'wide' && !onTable && (
-    <div className="seats" data-count={count} role="group" aria-label={t`Giocatori`}>
+    <div className="seats" data-count={count} role="group" aria-label={t`Players`}>
       {draw('cell')}
     </div>
   );
@@ -267,7 +267,7 @@ function SeatView({
       <SeatMark id={seat.id} name={name} icon={seat.icon} />
       <span className="seat-name">
         {name}
-        {you && name !== t`Tu` && <small> {t`(tu)`}</small>}
+        {you && name !== t`You` && <small> {t`(you)`}</small>}
       </span>
       {look === 'row' && (
         <>
@@ -276,9 +276,9 @@ function SeatView({
         </>
       )}
       {gone ? (
-        <LogOut size={14} aria-label={t`Ha lasciato la stanza`} />
+        <LogOut size={14} aria-label={t`Left the room`} />
       ) : (
-        offline && <WifiOff size={14} aria-label={t`Scollegato`} />
+        offline && <WifiOff size={14} aria-label={t`Disconnected`} />
       )}
       {seat.tag && <span className="seat-tag">{seat.tag}</span>}
       {seat.value !== undefined && seat.value !== null && (

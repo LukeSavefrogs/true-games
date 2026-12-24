@@ -1,9 +1,8 @@
-import { Input } from '@base-ui/react/input';
 import type { MessageDescriptor } from '@lingui/core';
 import { t, ph, msg } from '@lingui/core/macro';
 
 import { type CatalogPrefs, CATEGORY, type GameCategory, playerCounts } from '@veroplay/shared';
-import { ArrowLeft, Search, Star } from 'lucide-react';
+import { ArrowLeft, Star } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useNavigationType, useParams } from 'react-router';
 import soonArt from '../assets/games/soon.webp';
@@ -17,14 +16,15 @@ import { locale, tr } from '../i18n';
 import { leaveIdleRoom } from '../net/activeGame';
 import { loadCatalogPrefs, toggleFavorite, useCatalogPrefs } from '../net/catalog';
 import { Button } from '../components/ui/Button';
+import { SearchField } from '../components/ui/SearchField';
 
 type Sort = 'recent' | 'name' | 'played' | 'popular';
 
 const SORTS: { value: Sort; label: MessageDescriptor }[] = [
-  { value: 'recent', label: msg`Più recenti` },
-  { value: 'name', label: msg`Ordine alfabetico` },
-  { value: 'played', label: msg`Più giocati da te` },
-  { value: 'popular', label: msg`Più giocati da tutti` },
+  { value: 'recent', label: msg`Newest` },
+  { value: 'name', label: msg`Alphabetical` },
+  { value: 'played', label: msg`Most played by you` },
+  { value: 'popular', label: msg`Most played by all` },
 ];
 
 const SORT_KEY = 'veroplay:catalog-sort';
@@ -167,7 +167,7 @@ function Catalog({ section }: { section: SectionId }) {
   return (
     <>
       <Link to="/games" className="back">
-        <ArrowLeft size={18} /> {t`Categorie`}
+        <ArrowLeft size={18} /> {t`Categories`}
       </Link>
       <div className="catalog-modes">
         <h1 className="catalog-title">{tr(SECTIONS[section].label)}</h1>
@@ -192,23 +192,12 @@ function Catalog({ section }: { section: SectionId }) {
         onCategories={changeCategories}
         results={games.length}
       >
-        <label className="catalog-search">
-          <Search size={18} aria-hidden />
-          <Input
-            type="search"
-            autoComplete="off"
-            enterKeyHint="search"
-            aria-label={t`Cerca un gioco`}
-            placeholder={t`Cerca un gioco`}
-            value={query}
-            onValueChange={changeQuery}
-          />
-        </label>
+        <SearchField label={t`Search for a game`} value={query} onValueChange={changeQuery} />
       </FilterMenu>
       {error && <p className="error">{error}</p>}
       {games.length === 0 && (
         <div className="catalog-empty">
-          <p className="muted">{t`Nessun gioco trovato.`}</p>
+          <p className="muted">{t`No games found.`}</p>
           <Button
             className="pill-link"
             onClick={() => {
@@ -218,7 +207,7 @@ function Catalog({ section }: { section: SectionId }) {
               if (section !== 'all') navigate('/games/all');
             }}
           >
-            {t`Mostra tutti i giochi`}
+            {t`Show all games`}
           </Button>
         </div>
       )}
@@ -238,10 +227,10 @@ function Catalog({ section }: { section: SectionId }) {
                 aria-pressed={starred}
                 aria-label={
                   starred
-                    ? t`Togli ${ph({ game: tr(g.name) })} dai preferiti`
-                    : t`Aggiungi ${ph({ game: tr(g.name) })} ai preferiti`
+                    ? t`Remove ${ph({ game: tr(g.name) })} from favourites`
+                    : t`Add ${ph({ game: tr(g.name) })} to favourites`
                 }
-                title={starred ? t`Togli dai preferiti` : t`Aggiungi ai preferiti`}
+                title={starred ? t`Remove from favourites` : t`Add to favourites`}
                 onClick={() => void star(g.id)}
               >
                 <Star size={20} />
@@ -252,8 +241,8 @@ function Catalog({ section }: { section: SectionId }) {
         {section === 'all' && !filtering && (
           <div className="game-card soon">
             <img className="game-art" src={soonArt} alt="" loading="lazy" />
-            <strong>{t`Prossimamente`}</strong>
-            <small className="muted">{t`Altri giochi in arrivo`}</small>
+            <strong>{t`Coming soon`}</strong>
+            <small className="muted">{t`More games on the way`}</small>
           </div>
         )}
       </div>

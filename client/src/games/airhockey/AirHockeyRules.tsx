@@ -36,47 +36,45 @@ function MiniTable({ puck, shot = false }: { puck: [number, number]; shot?: bool
 export function AirHockeyRules() {
   return (
     <RulesSections
-      goal={<p>{t`Mandare il dischetto nella porta dell'avversario, difendendo la tua.`}</p>}
+      goal={<p>{t`Send the puck into your opponent's goal while defending your own.`}</p>}
       play={
         <>
           <p>
             <Trans>
-              Si gioca in due, in tempo reale. La tua porta è sempre <b>in basso</b>: muovi la tua manopola col{' '}
-              <b>mouse</b> (o il trackpad) oppure <b>trascinandola col dito</b> su telefono e tablet.
+              Two players, in real time. Your goal is always <b>at the bottom</b>: move your mallet with the{' '}
+              <b>mouse</b> (or trackpad) or by <b>dragging it with your finger</b> on phones and tablets.
             </Trans>
           </p>
           <p>
             <Trans>
-              La manopola resta nella <b>tua metà campo</b>: non puoi superare la linea centrale.
+              The mallet stays in <b>your half</b>: you can't cross the centre line.
             </Trans>
           </p>
-          <RulesExample
-            caption={t`Più veloce colpisci, più forte parte il dischetto. Usa le sponde per i tiri di rimbalzo.`}
-          >
+          <RulesExample caption={t`The faster you hit, the harder the puck flies. Use the rails for bank shots.`}>
             <MiniTable puck={[0.62, 0.6]} shot />
           </RulesExample>
           <p>
-            {t`Il dischetto rimbalza sulle sponde e sulle manopole; la sua velocità massima è la stessa per tutti, così si gioca alla pari su ogni dispositivo.`}
+            {t`The puck bounces off the rails and the mallets; its top speed is the same for everyone, so play is fair on every device.`}
           </p>
           <p>
-            {t`Dopo ogni gol il punteggio si aggiorna, il dischetto torna al centro e, dopo un attimo, riparte verso chi ha subito il gol.`}
+            {t`After each goal the score updates, the puck goes back to the centre and, after a moment, heads towards whoever conceded.`}
           </p>
-          <h4>{t`Opzioni prima della partita`}</h4>
+          <h4>{t`Options before the game`}</h4>
           <ul>
             <li>
               <Trans>
-                <b>Obiettivo</b>: Rapida (5 gol), Classica (7 gol) o Sfida lunga (10 gol).
+                <b>Target</b>: Quick (5 goals), Classic (7 goals) or Long match (10 goals).
               </Trans>
             </li>
             <li>
               <Trans>
-                <b>Tavolo</b>: Ghiaccio classico, Neon / Sala giochi, Rosso & Blu, Campo da calcio (con un pallone al
-                posto del dischetto), Spazio o Acquerello, oppure Casuale (uno a sorpresa a ogni partita).
+                <b>Table</b>: Classic ice, Neon / Arcade, Red &amp; Blue, Football pitch (with a ball instead of the
+                puck), Space or Watercolor, or Random (a surprise one every game).
               </Trans>
             </li>
             <li>
               <Trans>
-                <b>Contro il computer</b> scegli anche la difficoltà: Facile, Medio o Difficile.
+                <b>Against the computer</b> you also choose the difficulty: Easy, Medium or Hard.
               </Trans>
             </li>
           </ul>
@@ -84,8 +82,8 @@ export function AirHockeyRules() {
       }
       win={
         <>
-          <p>{t`Vince chi segna per primo il numero di gol scelto.`}</p>
-          <p>{t`Le partite online assegnano i punti in classifica. Quelle contro il computer sono solo allenamento.`}</p>
+          <p>{t`The first to score the chosen number of goals wins.`}</p>
+          <p>{t`Online games award leaderboard points. Those against the computer are just practice.`}</p>
         </>
       }
     />

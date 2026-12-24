@@ -1,11 +1,10 @@
 import { ph, t } from '@lingui/core/macro';
-import { BOARD_RENT_CARDS, BOARD_RENT_JAIL_FEE } from '@veroplay/shared';
-import { CircleQuestionMark, Gift, HandCoins } from 'lucide-react';
+import { BOARD_RENT_JAIL_FEE } from '@veroplay/shared';
+import { HandCoins } from 'lucide-react';
 import { useEffect, useRef } from 'react';
-import { playSound } from '../../audio';
-import { tr } from '../../i18n';
-import { money, Pawn, squareName } from './BoardRentBoard';
-import { deckName } from './log';
+import { Pawn } from './BoardRentBoard';
+import { useSkin } from './skins';
+import { playThemeSound } from './sounds';
 import { BOARD_RENT_LAST_CARD_MS, BOARD_RENT_NOTICE_MS } from './timing';
 import type { BoardRentNotice as Notice } from './useMoveAnimation';
 import { Button } from '../../components/ui/Button';
@@ -25,22 +24,23 @@ interface Props {
  * itself, and leaves the rest of the screen free.
  */
 export function BoardRentNotice({ notice: { event }, me, name, over, onDone }: Props) {
+  const { deckName, sounds } = useSkin();
   const done = useRef(onDone);
   useEffect(() => {
     done.current = onDone;
   });
   useEffect(() => {
-    if (event.kind === 'card') playSound('flip');
+    if (event.kind === 'card') playThemeSound(sounds.card);
     const id = setTimeout(() => done.current(), over ? BOARD_RENT_LAST_CARD_MS : BOARD_RENT_NOTICE_MS);
     return () => clearTimeout(id);
-  }, [event, over]);
+  }, [event, over, sounds]);
 
   return (
     <Button
       className={`br-notice ${event.player === me ? 'mine' : ''}`}
       onClick={onDone}
-      aria-label={event.kind === 'card' ? deckName(event.deck) : t`Pagamento`}
-      title={t`Tocca per chiudere`}
+      aria-label={event.kind === 'card' ? deckName(event.deck) : t`Payment`}
+      title={t`Tap to close`}
     >
       {event.kind === 'card' ? (
         <Card event={event} me={me} name={name} />
@@ -57,15 +57,16 @@ interface ContentProps<E> extends Pick<Props, 'me' | 'name'> {
 
 function Card({ event, me, name }: ContentProps<Extract<Notice['event'], { kind: 'card' }>>) {
   const gain = event.gains[me] ?? 0;
-  const Icon = event.deck === 'chance' ? CircleQuestionMark : Gift;
+  const { money, deckName, cardText, decks } = useSkin();
+  const Icon = decks[event.deck];
   return (
     <span className={`br-big-card ${event.deck}`}>
       <span className="br-big-title">{deckName(event.deck)}</span>
       <Icon className="br-big-icon" aria-hidden />
-      <span className="br-big-text">{tr(BOARD_RENT_CARDS[event.deck][event.card].text)}</span>
+      <span className="br-big-text">{cardText(event.deck, event.card)}</span>
       {gain !== 0 && (
         <span className={`br-big-gain ${gain > 0 ? 'in' : ''}`}>
-          {gain > 0 ? t`Ricevi ${ph({ amount: money(gain) })}` : t`Paghi ${ph({ amount: money(-gain) })}`}
+          {gain > 0 ? t`You get ${ph({ amount: money(gain) })}` : t`You pay ${ph({ amount: money(-gain) })}`}
         </span>
       )}
       <span className="br-big-player">
@@ -76,17 +77,18 @@ function Card({ event, me, name }: ContentProps<Extract<Notice['event'], { kind:
 }
 
 function Payment({ event, me, name }: ContentProps<Exclude<Notice['event'], { kind: 'card' }>>) {
+  const { money, squareName, words } = useSkin();
   return (
     <span className="br-big-card payment">
       <span className="br-big-title">
-        {event.player === me ? t`Devi pagare` : t`${ph({ name: name(event.player) })} paga`}
+        {event.player === me ? t`You have to pay` : t`${ph({ name: name(event.player) })} pays`}
       </span>
       <HandCoins className="br-big-icon" aria-hidden />
       <span className="br-big-amount">{money(event.kind === 'freed' ? BOARD_RENT_JAIL_FEE : event.amount)}</span>
-      <span className="br-big-text">{event.kind === 'tax' ? squareName(event.at) : t`Uscita di prigione`}</span>
+      <span className="br-big-text">{event.kind === 'tax' ? squareName(event.at) : words.jailFee()}</span>
       <span className="br-big-player">
         {event.player !== me && <Pawn player={event.player} />}
-        {t`alla banca`}
+        {t`to the bank`}
       </span>
     </span>
   );

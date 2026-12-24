@@ -14,16 +14,28 @@ Tocca **Accedi** per registrarti con nome utente, email e password. I punti fatt
 
 Ogni account ha una pagina all'indirizzo `/user/` seguito dal nome utente, es. `/user/anna`. Per mandare il link, tocca l'icona di condivisione (**Condividi profilo**) in alto a destra nel profilo.
 
-Chi ha il link può aprirla, anche senza account. Mostra avatar, livello, posizione in classifica, il giorno in cui ti sei registrato e i tuoi risultati in ogni gioco online. Non mostra la tua email, le tue ultime partite e se sei online.
+Chi ha il link può aprirla, anche senza account, a meno che tu non la [nasconda](#visibilità-del-profilo). Mostra avatar, livello, posizione in classifica, il giorno in cui ti sei registrato e i tuoi risultati in ogni gioco online. Non mostra la tua email, le tue ultime partite e se sei online.
 
 Con un account puoi toccare **Aggiungi agli amici** nella pagina di un altro giocatore. Ci arrivi anche toccando un nome in classifica o in **Amici**.
+
+## Visibilità del profilo
+
+Nel profilo, in **Visibilità del profilo**, scegli chi può trovarti. Ogni account all'inizio è **Pubblico**.
+
+- **Pubblico**: chiunque può cercarti per nome e aprire la tua pagina.
+- **Privato**: non compari nella ricerca, e la tua pagina dice che il profilo è nascosto. Resti in classifica.
+- **Invisibile**: come **Privato**, e non compari in nessuna classifica o elenco dei record. Tieni i tuoi punti e il tuo livello, e solo tu vedi la posizione che avresti.
+
+Vale anche per i tuoi amici. Resti nel loro elenco e potete giocare insieme come prima.
 
 ## Amici
 
 Apri **Amici** per cercare i giocatori per nome e mandare richieste. Vedi se i tuoi amici sono online o in partita.
 
 - **Invita / Sfida**: scegli un gioco e le regole; il tuo amico riceve un invito.
-- In una stanza, **Invita amici** chiama altri amici. Nei giochi a squadre puoi metterli nella tua squadra.
+- In una stanza, **Invita amici** chiama altri amici. Nei giochi a squadre puoi metterli nella tua squadra. Se hai molti amici, cercali per nome.
+- **Condividi tramite link**, in alto nella stessa finestra, manda il link della stanza a chiunque con WhatsApp, Telegram o un'altra app. Dove la condivisione non è disponibile, il link viene copiato.
+- Puoi invitare un amico offline solo se ha la scritta **Notifiche attive**: riceve l'invito con una notifica. Agli altri manda il link.
 - Se un amico non ha visto o ha chiuso il tuo invito, dopo 30 secondi mandalo di nuovo con **Invita di nuovo**.
 
 ## Notifiche

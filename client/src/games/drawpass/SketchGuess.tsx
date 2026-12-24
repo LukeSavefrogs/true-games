@@ -31,9 +31,9 @@ interface Props {
 }
 
 const LEVELS: Record<SketchLevel, MessageDescriptor> = {
-  easy: msg`Facile`,
-  medium: msg`Media`,
-  hard: msg`Difficile`,
+  easy: msg`Easy`,
+  medium: msg({ message: 'Medium', context: 'feminine' }),
+  hard: msg`Hard`,
 };
 
 /** Sketch & Guess: one draws, the others guess while they watch. */
@@ -61,10 +61,10 @@ export function SketchGuess({ view, name, sendMove, colors }: Props) {
         active: phase !== 'over' && i === drawer,
         icon: phase !== 'over' && i === drawer ? <Brush size={12} /> : undefined,
         value: view.scores[i],
-        valueLabel: t`Punti`,
+        valueLabel: t`Points`,
         tag:
           phase === 'draw' && i !== drawer && view.gained[i] !== null ? (
-            <Check size={16} className="dp-ready" aria-label={t`Ha indovinato`} />
+            <Check size={16} className="dp-ready" aria-label={t`Has guessed it`} />
           ) : undefined,
       }))}
       name={(id) => name(view.players.indexOf(id))}
@@ -84,9 +84,9 @@ export function SketchGuess({ view, name, sendMove, colors }: Props) {
   return (
     <>
       <p className="dp-status">
-        <span>{t`Giro ${round} di ${rounds}`}</span>
+        <span>{t({ message: `Round ${round} of ${rounds}`, context: 'turns' })}</span>
         <span className="with-icon">
-          <Brush size={16} /> {mine ? t`Tocca a te` : name(drawer)}
+          <Brush size={16} /> {mine ? t`Your turn` : name(drawer)}
         </span>
       </p>
       {seats}
@@ -106,7 +106,7 @@ type PhaseProps = Omit<Props, 'colors'>;
 function Clock({ view }: { view: SketchView }) {
   // `time` stays the same while only the drawing changes.
   const seconds = useCountdown(view.time.left, view.time);
-  return <TimerChip seconds={seconds} label={t`Tempo rimasto`} />;
+  return <TimerChip seconds={seconds} label={t`Time left`} />;
 }
 
 function Choose({ view, name, sendMove }: PhaseProps) {
@@ -114,9 +114,7 @@ function Choose({ view, name, sendMove }: PhaseProps) {
   return (
     <div className="card stack dp-turn">
       <div className="dp-head">
-        <h2>
-          {view.choices ? t`Scegli la parola da disegnare` : t`Turno di ${ph({ player })}: sta scegliendo la parola…`}
-        </h2>
+        <h2>{view.choices ? t`Pick the word to draw` : t`${ph({ player })}'s turn: picking the word…`}</h2>
         <Clock view={view} />
       </div>
       {view.choices ? (
@@ -124,12 +122,12 @@ function Choose({ view, name, sendMove }: PhaseProps) {
           {view.choices.map(({ word, level }, pick) => (
             <Button key={word} className="btn" onClick={() => sendMove({ turn: view.turn, pick })}>
               <b>{word}</b>
-              <small>{level ? tr(LEVELS[level]) : t`Personalizzata`}</small>
+              <small>{level ? tr(LEVELS[level]) : t`Custom`}</small>
             </Button>
           ))}
         </div>
       ) : (
-        <p className="hint">{t`Preparati a indovinare: più sei veloce, più punti ottieni.`}</p>
+        <p className="hint">{t`Get ready to guess: the faster you are, the more points you get.`}</p>
       )}
     </div>
   );
@@ -142,7 +140,7 @@ function Tip({ children }: { children: ReactNode }) {
   return (
     <p className="sk-tip" role="status">
       <span>{children}</span>
-      <Button aria-label={t`Chiudi il suggerimento`} onClick={() => setOpen(false)}>
+      <Button aria-label={t`Close the tip`} onClick={() => setOpen(false)}>
         <X size={16} />
       </Button>
     </p>
@@ -200,11 +198,11 @@ function Draw({ view, name, sendMove }: PhaseProps) {
   return (
     <div className="card stack dp-turn sk-draw">
       <div className="dp-head">
-        <h2>{t`Disegna`}</h2>
+        <h2>{t`Draw this`}</h2>
         <Clock view={view} />
       </div>
       <p className="dp-sentence">{word}</p>
-      {view.round === 1 && <Tip>{t`Tocca a te! Disegna "${word}" per farla indovinare agli altri.`}</Tip>}
+      {view.round === 1 && <Tip>{t`It's your turn! Draw "${word}" for the others to guess.`}</Tip>}
       <DrawPassSheet restored={view.strokes.length > 0 ? view.strokes : undefined} onChange={onChange}>
         <Chat view={view} name={name} />
       </DrawPassSheet>
@@ -229,8 +227,8 @@ function Mask({ mask }: { mask: (string | null)[] }) {
       className="sk-mask"
       role="img"
       aria-label={plural(letters, {
-        one: `Parola di # lettera: ${ph({ known })}`,
-        other: `Parola di # lettere: ${ph({ known })}`,
+        one: `Word of # letter: ${ph({ known })}`,
+        other: `Word of # letters: ${ph({ known })}`,
       })}
     >
       {words.map((word) => (
@@ -259,10 +257,10 @@ function Watch({ view, name, sendMove }: PhaseProps) {
         <Clock view={view} />
       </div>
       {turn === 0 && !recap && me >= 0 && (
-        <Tip>{t`Guarda il disegno e scrivi la parola in chat prima che scada il tempo!`}</Tip>
+        <Tip>{t`Watch the drawing and write the word in the chat before the time is up!`}</Tip>
       )}
       <div className="dp-work">
-        <Drawing strokes={view.strokes} label={t`Disegno di ${ph({ author: player })}`} />
+        <Drawing strokes={view.strokes} label={t`Drawing by ${ph({ author: player })}`} />
         <div className="dp-side">
           {recap ? (
             <Recap view={view} name={name} />
@@ -270,7 +268,7 @@ function Watch({ view, name, sendMove }: PhaseProps) {
             <>
               {done ? (
                 <p className="sk-done with-icon" role="status">
-                  <Check size={18} /> {t`Hai indovinato! +${ph({ points: view.gained[me]! })}`}
+                  <Check size={18} /> {t`You guessed it! +${ph({ points: view.gained[me]! })}`}
                 </p>
               ) : (
                 me >= 0 && <Guess turn={turn} sendMove={sendMove} />
@@ -296,8 +294,8 @@ function Guess({ turn, sendMove }: { turn: number; sendMove: (move: unknown) => 
     <Form className="sk-guess" onSubmit={submit}>
       <Field.Root className="contents">
         <Field.Control
-          aria-label={t`La tua risposta`}
-          placeholder={t`Scrivi la parola`}
+          aria-label={t`Your answer`}
+          placeholder={t`Write the word`}
           value={text}
           maxLength={SKETCH_TEXT_MAX}
           autoComplete="off"
@@ -306,7 +304,7 @@ function Guess({ turn, sendMove }: { turn: number; sendMove: (move: unknown) => 
           onValueChange={setText}
         />
       </Field.Root>
-      <Button type="submit" className="btn primary" aria-label={t`Invia`}>
+      <Button type="submit" className="btn primary" aria-label={t`Send`}>
         <Send size={18} />
       </Button>
     </Form>
@@ -317,19 +315,19 @@ function Guess({ turn, sendMove }: { turn: number; sendMove: (move: unknown) => 
 function Chat({ view, name }: { view: SketchView; name: Name }) {
   return (
     <ul className="sk-chat" role="log" aria-label={t`Chat`}>
-      {view.chat.length === 0 && <li className="muted">{t`Qui compaiono le risposte.`}</li>}
+      {view.chat.length === 0 && <li className="muted">{t`The answers appear here.`}</li>}
       {[...view.chat].reverse().map((m) => {
         const player = name(m.player);
         return m.kind === 'right' ? (
           <li key={m.id} className="right with-icon">
-            <Check size={16} /> {t`${ph({ player })} ha indovinato!`}
+            <Check size={16} /> {t`${ph({ player })} guessed it!`}
           </li>
         ) : (
           <li key={m.id} className={m.kind}>
             <b>{player}:</b> {m.text}
             {m.kind === 'close' && (
               <strong className="with-icon">
-                <Flame size={14} /> {t`Fuochino!`}
+                <Flame size={14} /> {t`So close!`}
               </strong>
             )}
           </li>
@@ -347,13 +345,13 @@ function Recap({ view, name }: { view: SketchView; name: Name }) {
   const guessed = view.gained.filter((g, i) => g !== null && i !== view.drawer).length;
   return (
     <div className="sk-recap" role="status">
-      <h2>{t`La parola era "${word}"`}</h2>
-      {guessed === 0 && <p className="hint">{t`Non l'ha indovinata nessuno.`}</p>}
+      <h2>{t`The word was "${word}"`}</h2>
+      {guessed === 0 && <p className="hint">{t`Nobody guessed it.`}</p>}
       <ul>
         {rows.map(({ player, points }) => (
           <li key={player}>
             <span>
-              {name(player)} {player === view.drawer && <Brush size={14} aria-label={t`Ha disegnato`} />}
+              {name(player)} {player === view.drawer && <Brush size={14} aria-label={t`Drew it`} />}
             </span>
             <b className={points > 0 ? 'dp-ready' : 'muted'}>+{points}</b>
           </li>
@@ -370,12 +368,12 @@ function Podium({ view, name }: { view: SketchView; name: Name }) {
   const rest = ranking.slice(3);
   return (
     <div className="card stack sk-final">
-      <h2>{t`Classifica finale`}</h2>
+      <h2>{t`Final ranking`}</h2>
       <ol className="sk-podium">
         {top.map(({ player, score, place }) => (
           <li key={player} className={`place-${place}`}>
             <span className="sk-name">{name(player)}</span>
-            <b>{plural(score, { one: '# punto', other: '# punti' })}</b>
+            <b>{plural(score, { one: '# point', other: '# points' })}</b>
             <span className="sk-step">
               <Medal size={22} className={`medal-${place}`} aria-hidden /> {place}°
             </span>

@@ -260,12 +260,12 @@ const isDifficulty = (v: unknown): v is MoleDifficulty => v === 'easy' || v === 
 export const MOLE_OPTIONS: readonly GameOption[] = [
   {
     id: 'level',
-    label: msg('Difficoltà'),
+    label: msg('Difficulty'),
     default: 'medium',
     choices: [
-      { value: 'easy', label: msg('Facile') },
-      { value: 'medium', label: msg('Medio') },
-      { value: 'hard', label: msg('Difficile') },
+      { value: 'easy', label: msg('Easy') },
+      { value: 'medium', label: msg('Medium') },
+      { value: 'hard', label: msg('Hard') },
     ],
   },
 ];
@@ -384,12 +384,12 @@ export function moleDuelAdvance(state: MoleDuelState, now: number, rng: Rng = Ma
 }
 
 function moleDuelCheck(s: MoleDuelState, raw: unknown, player: PlayerId): MoveCheck<MoleDuelMove> {
-  if (!s.players.includes(player)) return { ok: false, error: msg('Non sei in questa partita') };
-  if (s.over) return { ok: false, error: msg('La partita è finita') };
+  if (!s.players.includes(player)) return { ok: false, error: msg("You're not in this game") };
+  if (s.over) return { ok: false, error: msg('The game is over') };
   const m = raw as Partial<MoleDuelMove> | null;
   if (typeof m !== 'object' || m === null || !Number.isInteger(m.hole) || m.hole! < 0 || m.hole! >= MOLE_HOLES)
-    return { ok: false, error: msg('Mossa non valida') };
-  if (m.id !== null && !Number.isInteger(m.id)) return { ok: false, error: msg('Mossa non valida') };
+    return { ok: false, error: msg('Invalid move') };
+  if (m.id !== null && !Number.isInteger(m.id)) return { ok: false, error: msg('Invalid move') };
   return { ok: true, move: { hole: m.hole!, id: m.id ?? null } };
 }
 

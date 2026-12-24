@@ -15,7 +15,7 @@ beforeAll(async () => {
     'token-anna',
   );
   await db.recordGame(
-    'tris',
+    'tictactoe',
     [
       { playerId: 'anna', name: 'Anna_1', outcome: 'win', points: 10 },
       { playerId: 'guest', name: 'Ospite', outcome: 'loss', points: 1 },
@@ -32,7 +32,7 @@ describe('public profile', () => {
       id: 'anna',
       name: 'Anna_1',
       total: { points: 10, wins: 1, draws: 0, losses: 0, rank: 1 },
-      perGame: [{ gameId: 'tris', points: 10, wins: 1 }],
+      perGame: [{ gameId: 'tictactoe', points: 10, wins: 1 }],
     });
   });
 
@@ -48,6 +48,21 @@ describe('public profile', () => {
       'title',
       'total',
     ]);
+  });
+
+  it('hides the page of an account that is not public, except to its owner', async () => {
+    for (const visibility of ['private', 'invisible'] as const) {
+      await db.setVisibility('anna', visibility);
+      expect(await db.publicProfile('Anna_1')).toBe('hidden');
+      expect(await db.publicProfile('Anna_1', 'guest')).toBe('hidden');
+      expect(await db.publicProfile('Anna_1', 'anna')).toMatchObject({
+        id: 'anna',
+        // Their own place, also when invisible: only they get it.
+        total: { rank: 1 },
+      });
+    }
+    await db.setVisibility('anna', 'public');
+    expect(await db.publicProfile('Anna_1')).toMatchObject({ id: 'anna' });
   });
 
   it('finds accounts by username only, not guests or emails', async () => {

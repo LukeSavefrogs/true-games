@@ -1,55 +1,21 @@
 import { ph, t } from '@lingui/core/macro';
 import {
   BOARD_RENT_HOTEL,
+  BOARD_RENT_SALARY,
   BOARD_RENT_SQUARES,
   boardRentJailed,
   boardRentLook,
   type BoardRentLook,
-  type BoardRentSquare,
   type BoardRentTableState,
 } from '@veroplay/shared';
-import {
-  Bird,
-  Car,
-  Cat,
-  CircleParking,
-  CircleQuestionMark,
-  Dog,
-  Droplets,
-  Flag,
-  Gem,
-  Gift,
-  Hotel,
-  House,
-  Landmark,
-  Lightbulb,
-  Plane,
-  Rabbit,
-  Rocket,
-  Sailboat,
-  Siren,
-  Squirrel,
-  TrainFront,
-  Turtle,
-  type LucideIcon,
-} from 'lucide-react';
 import { createContext, useContext, type CSSProperties, type ReactNode } from 'react';
-import { tr } from '../../i18n';
 import { squareCell, squareCenter, squareSide } from './geometry';
 import { Button } from '../../components/ui/Button';
-
-/** Every player has a colour and an animal (or a vehicle), so pawns don't rely on the colour alone. */
-export const PAWNS: readonly LucideIcon[] = [Cat, Car, Dog, Bird, Sailboat, Rabbit, Turtle, Rocket, Squirrel, Plane];
-
-/** Names of the pawns, for who can't see them. */
-export const pawnName = (pawn: number) =>
-  [t`Gatto`, t`Auto`, t`Cane`, t`Uccello`, t`Barca`, t`Coniglio`, t`Tartaruga`, t`Razzo`, t`Scoiattolo`, t`Aereo`][
-    pawn
-  ];
+import { useSkin, type BoardRentSkin } from './skins';
 
 /** Names of the colours (`--br-p0`…), in the same order. */
 export const colorName = (color: number) =>
-  [t`Verde`, t`Fucsia`, t`Blu`, t`Ocra`, t`Viola`, t`Rosso`, t`Turchese`, t`Arancione`, t`Ardesia`, t`Marrone`][color];
+  [t`Green`, t`Fuchsia`, t`Blue`, t`Ochre`, t`Purple`, t`Red`, t`Teal`, t`Orange`, t`Slate`, t`Brown`][color];
 
 /** Pawn and colour of each player of the game on screen. */
 export const LooksContext = createContext<readonly BoardRentLook[] | undefined>(undefined);
@@ -57,16 +23,11 @@ export const LooksContext = createContext<readonly BoardRentLook[] | undefined>(
 /** Colour class of a player, as chosen. */
 export const colorClass = (view: BoardRentTableState, player: number) => `p${boardRentLook(view, player).color}`;
 
-/** Amounts are written the same way everywhere, as on the cards. */
-export const money = (amount: number) => `$${amount}`;
-
-export const squareName = (at: number) => tr(BOARD_RENT_SQUARES[at].name);
-
-/** A player's pawn, as a disc of their colour. */
+/** A player's pawn, as a disc of their colour: with a drawing too, so it doesn't rely on the colour alone. */
 export function Pawn({ player, look, className = '' }: { player: number; look?: BoardRentLook; className?: string }) {
   const looks = useContext(LooksContext);
   const { pawn, color } = look ?? looks?.[player] ?? { pawn: player, color: player };
-  const Icon = PAWNS[pawn];
+  const Icon = useSkin().pawns[pawn].icon;
   return (
     <span className={`br-pawn p${color} ${className}`} aria-hidden>
       <Icon />
@@ -76,6 +37,7 @@ export function Pawn({ player, look, className = '' }: { player: number; look?: 
 
 /** Houses (or the hotel) on a street. */
 export function Buildings({ level }: { level: number }) {
+  const { house: House, hotel: Hotel } = useSkin();
   if (level === 0) return null;
   if (level === BOARD_RENT_HOTEL)
     return (
@@ -92,37 +54,20 @@ export function Buildings({ level }: { level: number }) {
   );
 }
 
-function squareIcon(sq: BoardRentSquare, at: number): LucideIcon | null {
-  switch (sq.kind) {
-    case 'street':
-    case 'jail':
-      return null;
-    case 'start':
-      return Flag;
-    case 'station':
-      return TrainFront;
-    case 'utility':
-      return at === 12 ? Lightbulb : Droplets;
-    case 'tax':
-      return at === 4 ? Landmark : Gem;
-    case 'card':
-      return sq.deck === 'chance' ? CircleQuestionMark : Gift;
-    case 'parking':
-      return CircleParking;
-    case 'goToJail':
-      return Siren;
-  }
-}
-
 /** What a square says to who can't see it. */
-function squareLabel(view: BoardRentTableState, at: number, name: (player: number) => string): string {
+function squareLabel(
+  { squareName, words }: BoardRentSkin,
+  view: BoardRentTableState,
+  at: number,
+  name: (player: number) => string,
+): string {
   const parts = [squareName(at)];
   const owner = view.owner[at];
-  if (owner !== null) parts.push(t`proprietario: ${ph({ name: name(owner) })}`);
-  if (view.mortgaged[at]) parts.push(t`ipotecata`);
-  if (boardRentJailed(view, at)) parts.push(t`proprietario in prigione: niente affitto`);
-  if (view.level[at] === BOARD_RENT_HOTEL) parts.push(t`albergo`);
-  else if (view.level[at]) parts.push(t`case: ${ph({ n: view.level[at] })}`);
+  if (owner !== null) parts.push(t`owner: ${ph({ name: name(owner) })}`);
+  if (view.mortgaged[at]) parts.push(t`mortgaged`);
+  if (boardRentJailed(view, at)) parts.push(words.ownerInJail());
+  if (view.level[at] === BOARD_RENT_HOTEL) parts.push(words.hotel());
+  else if (view.level[at]) parts.push(words.houses(view.level[at]));
   return parts.join(', ');
 }
 
@@ -142,11 +87,14 @@ interface Props {
 
 /** The board: tap a property to see its contract. */
 export function BoardRentBoard({ view, pos, name, focus, built, onOpen, children }: Props) {
+  const skin = useSkin();
+  const { squareName, price } = skin;
+  const Jail = skin.jail;
   return (
     <div className="br-board">
       {BOARD_RENT_SQUARES.map((sq, at) => {
         const { col, row } = squareCell(at);
-        const Icon = squareIcon(sq, at);
+        const Icon = sq.kind === 'card' ? skin.decks[sq.deck] : skin.square(at);
         const owner = view.owner[at];
         const classes = [
           'br-square',
@@ -167,12 +115,14 @@ export function BoardRentBoard({ view, pos, name, focus, built, onOpen, children
               </span>
             )}
             <span className="br-face">
-              {sq.kind === 'jail' && <span className="br-bars" aria-hidden />}
-              <span className="br-name">{tr(sq.name)}</span>
+              {sq.kind === 'jail' &&
+                !Icon &&
+                (Jail ? <Jail className="br-icon" aria-hidden /> : <span className="br-bars" aria-hidden />)}
+              <span className="br-name">{squareName(at)}</span>
               {Icon && <Icon className="br-icon" aria-hidden />}
-              {'price' in sq && <span className="br-price">{money(sq.price)}</span>}
-              {sq.kind === 'tax' && <span className="br-price">{money(sq.amount)}</span>}
-              {sq.kind === 'start' && <span className="br-price">+$200</span>}
+              {'price' in sq && <span className="br-price">{price(sq.price)}</span>}
+              {sq.kind === 'tax' && <span className="br-price">{price(sq.amount)}</span>}
+              {sq.kind === 'start' && <span className="br-price">+{price(BOARD_RENT_SALARY)}</span>}
             </span>
             {owner !== null && <span className={`br-owner ${colorClass(view, owner)}`} />}
           </>
@@ -183,7 +133,7 @@ export function BoardRentBoard({ view, pos, name, focus, built, onOpen, children
           title: squareName(at),
         };
         return 'price' in sq ? (
-          <Button key={at} {...props} onClick={() => onOpen(at)} aria-label={squareLabel(view, at, name)}>
+          <Button key={at} {...props} onClick={() => onOpen(at)} aria-label={squareLabel(skin, view, at, name)}>
             {content}
           </Button>
         ) : (
@@ -192,7 +142,10 @@ export function BoardRentBoard({ view, pos, name, focus, built, onOpen, children
           </div>
         );
       })}
-      <div className="br-middle">{children}</div>
+      <div className="br-middle">
+        {skin.scene}
+        {children}
+      </div>
       {view.players.map((id, i) => {
         if (!view.alive[i]) return null;
         const { x, y } = squareCenter(pos[i]);

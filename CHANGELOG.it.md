@@ -14,6 +14,10 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 
   Nella modalità **Sketch & Guess** un giocatore disegna una parola mentre gli altri la guardano in diretta e fanno a gara per indovinarla in chat. Più sei veloce, più punti ottieni. L'host può aggiungere parole sue.
 - **Torneo** _(nuova modalità)_: una sfida online a eliminazione diretta per 6 o 14 giocatori, con qualsiasi gioco per due. Chi vince guadagna 25 o 50 punti bonus. Mentre aspetti, o quando sei fuori, puoi guardare le altre partite dal tabellone. Tocca **Torneo**, accanto a **Maratona**.
+- **Board Rent**: nuovo tema, **Viaggio in Giappone**, dove viaggi sul Treno Proiettile, paghi in yen e costruisci Chioschi di Ramen e Grattacieli Neon. Lo sceglie l'host con **Scegli tema** prima della partita, e le regole restano le stesse. Sul tabellone ci sono il Monte Fuji al tramonto, petali di ciliegio che cadono, chioschi fumanti e grattacieli illuminati, e le carte sembrano biglietti della metro e cartoline.
+- **Board Rent**: nuovo tema, **Regno dei Dolci**, dove compri pasticcerie, paghi in Gocce di cioccolato e costruisci Cupcake e Torte nuziali a 3 piani. Lo sceglie l'host con **Scegli tema** prima della partita, e le regole restano le stesse.
+- **Board Rent**: nuovo tema, **Arcade Retrogame**, un tabellone scuro con luci al neon dove compri le zone di una sala giochi, paghi in Gettoni e costruisci Cabinati e Sale Giochi. Lo sceglie chi crea la partita con **Scegli tema**, e le regole restano le stesse.
+- **Visibilità del profilo**: scegli chi può trovarti, nel profilo. **Privato** ti toglie dalla ricerca e nasconde la tua pagina, **Invisibile** ti toglie anche da tutte le classifiche, dove solo tu vedi la posizione che avresti. I profili restano **Pubblici** finché non lo cambi.
 
 ### Modificato
 
@@ -25,9 +29,12 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 - **Scopa, Domino e Rubamazzo**: il tavolo è come negli altri giochi di carte, con i giocatori sopra e di chi è il turno in alto.
 - **Tastiera e lettori di schermo**: finestre, menu, elenchi e impostazioni si usano tutti senza mouse e senza tocco, e chiudendo una finestra torni dove eri.
 - **Regole dei giochi e impostazioni**: quello che attivi e disattivi ora è un interruttore, e gli elenchi sono uguali su ogni dispositivo.
+- **Invita amici**: **Condividi tramite link** manda il link della stanza a chiunque, con WhatsApp, Telegram o un'altra app. Gli amici offline che ricevono l'invito con una notifica hanno la scritta **Notifiche attive**. Puoi anche cercare gli amici per nome.
 - **Pagina iniziale**: il sito si apre direttamente sulla scelta dei giochi, senza la schermata di benvenuto. Sui telefoni il nome del sito è accanto al logo, tranne sugli schermi più piccoli.
+- **Gioca online**: il nome è in cima, e sotto creare una stanza ed entrare in quella di un amico con il codice sono due parti separate, perché il nome serve per entrambe. I pulsanti sono sempre attivi, e se manca qualcosa ti ci portano.
 - **Elenco dei giochi**: la ricerca e **Filtri** restano in vista mentre scorri i giochi.
 - **Missioni**: ogni gioco online ora ha tre traguardi, e tre sfide a tempo se ha un vincitore, invece di uno. Nel profilo sono divise per gioco, tocca un gioco per aprire o chiudere le sue missioni.
+- **Board Rent**: ogni mazzo ha ora 16 carte invece di 12. Tra le nuove, una ti porta alla prossima società, dove paghi 10 volte un nuovo lancio dei dadi, e una ti riporta a Vicolo Corto. La carta per Corso Roma ora ti manda in Via Marconi.
 
 ### Corretto
 

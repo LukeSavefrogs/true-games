@@ -20,6 +20,7 @@ import {
   registerBody,
   tokenBody,
   usernameBody,
+  visibilityBody,
 } from './schemas';
 import {
   accountById,
@@ -40,6 +41,7 @@ import {
   setReward,
   playerLevel,
   setLang,
+  setVisibility,
   verifyEmail,
   sessionUser,
 } from './db';
@@ -174,7 +176,7 @@ authRouter.use(express.json({ limit: '10kb' }));
 /** Current account (null for guests). */
 authRouter.get('/me', async (req, res) => {
   const token = bearer(req);
-  if (!token) return fail(res, 401, msg('Token mancante'));
+  if (!token) return fail(res, 401, msg('Missing token'));
   // Retried like the socket's player lookup: a database waking up must not show an account as a guest.
   const account: Account | null = await withRetry(async () => {
     const userId = await sessionUser(sha256(token));
@@ -186,22 +188,22 @@ authRouter.get('/me', async (req, res) => {
 /** Turns the current guest (and its points) into an account. */
 authRouter.post('/register', async (req, res) => {
   const token = bearer(req);
-  if (!token) return fail(res, 401, msg('Token mancante'));
+  if (!token) return fail(res, 401, msg('Missing token'));
   const parsed = parse(registerBody, req.body);
   if (!parsed.ok) return fail(res, 400, parsed.error);
   const input = parsed.data;
   if (await sessionUser(sha256(token)))
-    return fail(res, 409, msg('Hai già un account: esci prima di crearne un altro'));
+    return fail(res, 409, msg('You already have an account: log out before creating another one'));
   const id = await resolvePlayer(token);
   // A token that already created an account (and logged out) can't make another:
   // the official client switches to a new token on logout.
-  if (id !== guestId(token)) return fail(res, 409, msg('Ricarica la pagina e riprova'));
+  if (id !== guestId(token)) return fail(res, 409, msg('Reload the page and try again'));
   const ip = req.ip ?? '';
-  if (registrations.blocked(ip)) return fail(res, 429, msg('Troppe registrazioni: riprova più tardi'));
+  if (registrations.blocked(ip)) return fail(res, 429, msg('Too many sign-ups: try again later'));
 
   const taken = await accountTaken(input.username, input.email);
-  if (taken.username) return fail(res, 409, msg('Nome utente già in uso'));
-  if (taken.email) return fail(res, 409, msg('Email già registrata'));
+  if (taken.username) return fail(res, 409, msg('Username already taken'));
+  if (taken.email) return fail(res, 409, msg('Email already registered'));
 
   registrations.hit(ip);
   let account: Account;
@@ -214,7 +216,7 @@ authRouter.post('/register', async (req, res) => {
   } catch (e) {
     // Lost a race with another registration using the same name or email.
     console.error('Registration failed', e);
-    return fail(res, 409, msg('Nome utente o email già in uso'));
+    return fail(res, 409, msg('Username or email already taken'));
   }
   res.json({ ok: true, account });
   void sendConfirmation(req, id, account).catch((e) => console.error('Welcome email failed', e));
@@ -222,14 +224,14 @@ authRouter.post('/register', async (req, res) => {
 
 /** Logs in with username or email; returns a new token for this browser. */
 authRouter.post('/login', async (req, res) => {
-  const input = parse(loginBody, req.body, msg('Inserisci nome utente o email e password'));
+  const input = parse(loginBody, req.body, msg('Enter your username or email and password'));
   if (!input.ok) return fail(res, 400, input.error);
   const { login, password } = input.data;
 
   const ip = req.ip ?? '';
   const key = `${ip}|${sha256(login.toLowerCase())}`;
   if (ipFailures.blocked(ip) || loginFailures.blocked(key)) {
-    return fail(res, 429, msg('Troppi tentativi: riprova tra qualche minuto'));
+    return fail(res, 429, msg('Too many attempts: try again in a few minutes'));
   }
 
   const account = await accountByLogin(login);
@@ -237,17 +239,17 @@ authRouter.post('/login', async (req, res) => {
   if (!account || !ok) {
     loginFailures.hit(key);
     ipFailures.hit(ip);
-    return fail(res, 401, msg('Credenziali non valide'));
+    return fail(res, 401, msg('Invalid credentials'));
   }
   loginFailures.clear(key);
 
   const token = randomBytes(32).toString('hex');
   await addSession(sha256(token), account.id);
-  const { username, email, avatar, title, frame, lang, createdAt, emailVerified } = account;
+  const { username, email, avatar, title, frame, lang, visibility, createdAt, emailVerified } = account;
   res.json({
     ok: true,
     token,
-    account: { username, email, avatar, title, frame, lang, createdAt, emailVerified } satisfies Account,
+    account: { username, email, avatar, title, frame, lang, visibility, createdAt, emailVerified } satisfies Account,
   });
 });
 
@@ -278,11 +280,11 @@ function appUrl(req: Request) {
  * after answering, so the response time doesn't either.
  */
 authRouter.post('/forgot', async (req, res) => {
-  const input = parse(forgotBody, req.body, msg('Inserisci nome utente o email'));
+  const input = parse(forgotBody, req.body, msg('Enter your username or email'));
   if (!input.ok) return fail(res, 400, input.error);
   const { login } = input.data;
   const ip = ipKey(req.ip ?? '');
-  if (resetRequests.blocked(ip)) return fail(res, 429, msg('Troppe richieste: riprova tra qualche minuto'));
+  if (resetRequests.blocked(ip)) return fail(res, 429, msg('Too many requests: try again in a few minutes'));
   resetRequests.hit(ip);
   res.json({ ok: true });
 
@@ -308,7 +310,7 @@ authRouter.post('/forgot', async (req, res) => {
 authRouter.post('/reset/check', async (req, res) => {
   const input = parse(tokenBody, req.body);
   const ip = ipKey(req.ip ?? '');
-  if (resetFailures.blocked(ip)) return fail(res, 429, msg('Troppi tentativi: riprova tra qualche minuto'));
+  if (resetFailures.blocked(ip)) return fail(res, 429, msg('Too many attempts: try again in a few minutes'));
   const valid = input.ok && !!(await passwordResetUser(sha256(input.data.token)));
   if (!valid) resetFailures.hit(ip);
   res.json({ ok: true, valid });
@@ -317,19 +319,19 @@ authRouter.post('/reset/check', async (req, res) => {
 /** Sets a new password with an emailed token and logs this browser in. */
 authRouter.post('/reset', async (req, res) => {
   const link = parse(tokenBody, req.body);
-  if (!link.ok) return fail(res, 400, msg('Link non valido o scaduto: chiedine uno nuovo'));
+  if (!link.ok) return fail(res, 400, msg('Invalid or expired link: ask for a new one'));
   const input = parse(passwordBody, req.body);
   if (!input.ok) return fail(res, 400, input.error);
   const { token } = link.data;
   const { password } = input.data;
   const ip = ipKey(req.ip ?? '');
-  if (resetFailures.blocked(ip)) return fail(res, 429, msg('Troppi tentativi: riprova tra qualche minuto'));
+  if (resetFailures.blocked(ip)) return fail(res, 429, msg('Too many attempts: try again in a few minutes'));
 
   // The token is checked before hashing, so wrong links don't cost a scrypt;
   // resetPassword checks it again, atomically.
   const invalid = () => {
     resetFailures.hit(ip);
-    return fail(res, 400, msg('Link non valido o scaduto: chiedine uno nuovo'));
+    return fail(res, 400, msg('Invalid or expired link: ask for a new one'));
   };
   if (!(await passwordResetUser(sha256(token)))) return invalid();
   const session = randomBytes(32).toString('hex');
@@ -372,11 +374,11 @@ async function sendConfirmation(req: Request, userId: string, account: Account, 
 authRouter.post('/verify', async (req, res) => {
   const input = parse(tokenBody, req.body);
   const ip = ipKey(req.ip ?? '');
-  if (resetFailures.blocked(ip)) return fail(res, 429, msg('Troppi tentativi: riprova tra qualche minuto'));
+  if (resetFailures.blocked(ip)) return fail(res, 429, msg('Too many attempts: try again in a few minutes'));
   const userId = input.ok ? await verifyEmail(sha256(input.data.token)) : null;
   if (!userId) {
     resetFailures.hit(ip);
-    return fail(res, 400, msg('Link di conferma non valido o scaduto'));
+    return fail(res, 400, msg('Invalid or expired confirmation link'));
   }
   res.json({ ok: true });
 });
@@ -386,15 +388,15 @@ authRouter.post('/verify/resend', async (req, res) => {
   const token = bearer(req);
   const userId = token ? await sessionUser(sha256(token)) : null;
   const account = userId ? await accountById(userId) : null;
-  if (!userId || !account) return fail(res, 401, msg("Devi accedere per confermare l'email"));
+  if (!userId || !account) return fail(res, 401, msg('You must log in to confirm your email'));
   if (account.emailVerified) return res.json({ ok: true });
-  if (confirmEmails.blocked(userId)) return fail(res, 429, msg('Troppe richieste: riprova tra qualche minuto'));
+  if (confirmEmails.blocked(userId)) return fail(res, 429, msg('Too many requests: try again in a few minutes'));
   confirmEmails.hit(userId);
   try {
     await sendConfirmation(req, userId, account, true);
   } catch (err) {
     console.error('Email confirmation: sending failed', err);
-    return fail(res, 502, msg("Invio dell'email non riuscito: riprova più tardi"));
+    return fail(res, 502, msg('Sending the email failed: try again later'));
   }
   res.json({ ok: true });
 });
@@ -404,20 +406,20 @@ authRouter.post('/username', async (req, res) => {
   const token = bearer(req);
   const userId = token ? await sessionUser(sha256(token)) : null;
   const account = userId ? await accountById(userId) : null;
-  if (!userId || !account) return fail(res, 401, msg('Devi accedere per cambiare nome utente'));
+  if (!userId || !account) return fail(res, 401, msg('You must log in to change your username'));
 
   const input = parse(usernameBody, req.body);
   if (!input.ok) return fail(res, 400, input.error);
   const { username } = input.data;
   // Changing only the case of your own name is allowed.
   if (username.toLowerCase() !== account.username.toLowerCase() && (await isUsername(username))) {
-    return fail(res, 409, msg('Nome utente già in uso'));
+    return fail(res, 409, msg('Username already taken'));
   }
   try {
     await renameAccount(userId, username);
   } catch (e) {
     console.error('Rename failed', e);
-    return fail(res, 409, msg('Nome utente già in uso'));
+    return fail(res, 409, msg('Username already taken'));
   }
   res.json({ ok: true, account: { ...account, username } satisfies Account });
 });
@@ -427,13 +429,13 @@ authRouter.post('/avatar', async (req, res) => {
   const token = bearer(req);
   const userId = token ? await sessionUser(sha256(token)) : null;
   const account = userId ? await accountById(userId) : null;
-  if (!userId || !account) return fail(res, 401, msg("Devi accedere per scegliere l'avatar"));
+  if (!userId || !account) return fail(res, 401, msg('You must log in to choose an avatar'));
 
   const id = equippedItem.safeParse(req.body?.avatar);
   const avatar = !id.success ? undefined : id.data === null ? null : getAvatar(id.data);
-  if (avatar === undefined) return fail(res, 400, msg('Avatar sconosciuto'));
+  if (avatar === undefined) return fail(res, 400, msg('Unknown avatar'));
   if (avatar && !isUnlocked(avatar.unlock, await playerProgress(userId))) {
-    return fail(res, 403, msg('Avatar non ancora sbloccato'));
+    return fail(res, 403, msg('Avatar not unlocked yet'));
   }
   await setAvatar(userId, avatar?.id ?? null);
   res.json({ ok: true, account: { ...account, avatar: avatar?.id ?? null } satisfies Account });
@@ -445,15 +447,14 @@ for (const kind of ['title', 'frame'] as const) {
     const token = bearer(req);
     const userId = token ? await sessionUser(sha256(token)) : null;
     const account = userId ? await accountById(userId) : null;
-    if (!userId || !account) return fail(res, 401, msg('Devi accedere per personalizzare il profilo'));
+    if (!userId || !account) return fail(res, 401, msg('You need to log in to customize your profile'));
 
     const id = equippedItem.safeParse(req.body?.[kind]);
     const find = kind === 'title' ? getTitle : getFrame;
     const reward = !id.success ? undefined : id.data === null ? null : find(id.data);
-    if (reward === undefined)
-      return fail(res, 400, kind === 'title' ? msg('Titolo sconosciuto') : msg('Cornice sconosciuta'));
+    if (reward === undefined) return fail(res, 400, kind === 'title' ? msg('Unknown title') : msg('Unknown frame'));
     if (reward && !isRewardUnlocked(reward, await playerLevel(userId))) {
-      return fail(res, 403, msg('Raggiungi il livello {level} per sbloccarlo'), { level: reward.level });
+      return fail(res, 403, msg('Reach level {level} to unlock it'), { level: reward.level });
     }
     await setReward(userId, kind, reward?.id ?? null);
     res.json({ ok: true, account: { ...account, [kind]: reward?.id ?? null } satisfies Account });
@@ -465,12 +466,25 @@ authRouter.post('/lang', async (req, res) => {
   const token = bearer(req);
   const userId = token ? await sessionUser(sha256(token)) : null;
   const account = userId ? await accountById(userId) : null;
-  if (!userId || !account) return fail(res, 401, msg('Devi accedere per salvare la lingua'));
+  if (!userId || !account) return fail(res, 401, msg('You must log in to save the language'));
   const input = parse(langBody, req.body);
-  if (!input.ok) return fail(res, 400, msg('Lingua non supportata'));
+  if (!input.ok) return fail(res, 400, msg('Language not supported'));
   const { lang } = input.data;
   await setLang(userId, lang);
   res.json({ ok: true, account: { ...account, lang } satisfies Account });
+});
+
+/** Chooses who can find the account. */
+authRouter.post('/visibility', async (req, res) => {
+  const token = bearer(req);
+  const userId = token ? await sessionUser(sha256(token)) : null;
+  const account = userId ? await accountById(userId) : null;
+  if (!userId || !account) return fail(res, 401, msg('You must log in to change the visibility'));
+  const input = parse(visibilityBody, req.body);
+  if (!input.ok) return fail(res, 400, msg('Unknown visibility'));
+  const { visibility } = input.data;
+  await setVisibility(userId, visibility);
+  res.json({ ok: true, account: { ...account, visibility } satisfies Account });
 });
 
 /** Logs this browser out; the client then switches to a new guest token. */
@@ -483,5 +497,5 @@ authRouter.post('/logout', async (req, res) => {
 // Database errors become a generic message instead of crashing the request.
 authRouter.use((err: unknown, _req: Request, res: Response, _next: express.NextFunction) => {
   console.error('Auth request failed', err);
-  fail(res, 500, msg('Servizio non disponibile, riprova'));
+  fail(res, 500, msg('Service unavailable, try again'));
 });

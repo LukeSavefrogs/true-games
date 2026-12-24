@@ -51,8 +51,8 @@ describe('battleship', () => {
   it('labels the timer with the right seconds', () => {
     const label = (v: string) =>
       BATTLESHIP_OPTIONS.find((o) => o.id === 'timer')!.choices!.find((c) => c.value === v)!.label;
-    expect(label('turn15')).toContain(`${BATTLESHIP_TURN_SECONDS.turn15} secondi`);
-    expect(label('turn30')).toContain(`${BATTLESHIP_TURN_SECONDS.turn30} secondi`);
+    expect(label('turn15')).toContain(`${BATTLESHIP_TURN_SECONDS.turn15} seconds`);
+    expect(label('turn30')).toContain(`${BATTLESHIP_TURN_SECONDS.turn30} seconds`);
   });
 
   it('starts with the fleets to place, extra shot on and sizes shown', () => {
@@ -77,10 +77,10 @@ describe('battleship', () => {
   it('refuses fleets that overlap, touch land or are incomplete', () => {
     const s = setup({ map: 'island' });
     const err = (place: unknown) => (battleship.checkMove(s, { place }, 'a') as { error: string }).error;
-    expect(err(ROWS.slice(0, 4))).toBe('Posizione delle navi non valida');
-    expect(err([...ROWS.slice(0, 4), { cell: 1, vertical: true }])).toBe('Posizione delle navi non valida');
+    expect(err(ROWS.slice(0, 4))).toBe('Invalid ship placement');
+    expect(err([...ROWS.slice(0, 4), { cell: 1, vertical: true }])).toBe('Invalid ship placement');
     // Row 4 has land in the middle.
-    expect(err([...ROWS.slice(0, 4), { cell: 43, vertical: false }])).toBe('Posizione delle navi non valida');
+    expect(err([...ROWS.slice(0, 4), { cell: 43, vertical: false }])).toBe('Invalid ship placement');
     expect(battleship.checkMove(s, { place: ROWS }, 'a').ok).toBe(true);
     expect(battleship.checkMove(s, { fire: 0 }, 'a').ok).toBe(false);
     expect(battleship.checkMove(s, { place: ROWS }, 'x').ok).toBe(false);
@@ -90,7 +90,7 @@ describe('battleship', () => {
     const one = move(setup(), 'a', { place: ROWS });
     expect(battleship.currentPlayer(one)).toBeNull();
     expect((battleship.checkMove(one, { place: ROWS }, 'a') as { error: string }).error).toBe(
-      'Hai già schierato la flotta',
+      'You have already deployed your fleet',
     );
     const both = move(one, 'b', { place: ROWS });
     expect(battleship.currentPlayer(both)).toBe('a');
@@ -112,13 +112,11 @@ describe('battleship', () => {
 
   it('refuses shots on land, twice on a cell or out of turn', () => {
     let s = ready({ map: 'island' });
-    expect((battleship.checkMove(s, { fire: 44 }, 'a') as { error: string }).error).toBe(
-      'Non si può sparare sulla terraferma',
-    );
+    expect((battleship.checkMove(s, { fire: 44 }, 'a') as { error: string }).error).toBe("You can't fire on land");
     expect(battleship.checkMove(s, { fire: 9 }, 'b').ok).toBe(false);
     s = move(s, 'a', { fire: 9 });
     s = move(s, 'b', { fire: 9 });
-    expect((battleship.checkMove(s, { fire: 9 }, 'a') as { error: string }).error).toBe('Hai già sparato qui');
+    expect((battleship.checkMove(s, { fire: 9 }, 'a') as { error: string }).error).toBe('You have already fired here');
   });
 
   it('sinks ships and wins when the whole fleet is sunk', () => {
@@ -186,7 +184,7 @@ describe('battleship', () => {
     let s = ready({ extraShot: false });
     s = move(s, 'a', { fire: 22 }); // the 4-cell ship in row 2
     s = move(s, 'b', { fire: 99 });
-    for (const level of ['media', 'difficile'] as const) {
+    for (const level of ['medium', 'hard'] as const) {
       const shot = battleshipCpuShot(battleshipView(s, 'a').seas[1], s.land, level);
       expect([12, 21, 23, 32]).toContain(shot);
     }
@@ -198,7 +196,7 @@ describe('battleship', () => {
     for (let i = 0; i < 60; i++) {
       const p = battleship.currentPlayer(s)!;
       const me = s.players.indexOf(p);
-      const shot = battleshipCpuShot(battleshipView(s, p).seas[1 - me], s.land, 'difficile');
+      const shot = battleshipCpuShot(battleshipView(s, p).seas[1 - me], s.land, 'hard');
       expect(s.land[shot]).toBe(false);
       s = move(s, p, { fire: shot });
       if (battleship.result(s)) break;

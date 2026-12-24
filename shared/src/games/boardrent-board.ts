@@ -43,49 +43,49 @@ const utility = (name: string) => ({ kind: 'utility' as const, name, price: 150 
 const card = (deck: BoardRentDeck) => ({
   kind: 'card' as const,
   deck,
-  name: deck === 'chance' ? msg('Imprevisti') : msg('Probabilità'),
+  name: deck === 'chance' ? msg('Chance') : msg('Chest'),
 });
 
 export const BOARD_RENT_SQUARES: readonly BoardRentSquare[] = [
-  { kind: 'start', name: msg('Via!') },
+  { kind: 'start', name: msg('Go!') },
   street('Vicolo Corto', 'brown', 60, 50, 2, 10, 30, 90, 160, 250),
   card('chest'),
   street('Vicolo Stretto', 'brown', 60, 50, 4, 20, 60, 180, 320, 450),
-  { kind: 'tax', name: msg('Tassa base'), amount: 200 },
-  station(msg('Stazione Nord')),
+  { kind: 'tax', name: msg('Basic tax'), amount: 200 },
+  station(msg('North Station')),
   street('Corso Europa', 'sky', 100, 50, 6, 30, 90, 270, 400, 550),
   card('chance'),
   street('Via delle Rose', 'sky', 100, 50, 6, 30, 90, 270, 400, 550),
   street('Viale dei Platani', 'sky', 120, 50, 8, 40, 100, 300, 450, 600),
-  { kind: 'jail', name: msg('Prigione / Solo in transito') },
+  { kind: 'jail', name: msg('Prison / Just passing by') },
   street('Via Marconi', 'pink', 140, 100, 10, 50, 150, 450, 625, 750),
-  utility(msg('Società Elettrica')),
+  utility(msg('Electric Company')),
   street('Corso Roma', 'pink', 140, 100, 10, 50, 150, 450, 625, 750),
   street('Piazza del Sole', 'pink', 160, 100, 12, 60, 180, 500, 700, 900),
-  station(msg('Stazione Sud')),
+  station(msg('South Station')),
   street('Piazza Cavour', 'orange', 180, 100, 14, 70, 200, 550, 750, 950),
   card('chest'),
   street('Via Milano', 'orange', 180, 100, 14, 70, 200, 550, 750, 950),
   street('Corso Garibaldi', 'orange', 200, 100, 16, 80, 220, 600, 800, 1000),
-  { kind: 'parking', name: msg('Parcheggio gratuito') },
+  { kind: 'parking', name: msg('Free parking') },
   street('Corso Vittorio', 'red', 220, 150, 18, 90, 250, 700, 875, 1050),
   card('chance'),
   street('Via Firenze', 'red', 220, 150, 18, 90, 250, 700, 875, 1050),
   street('Piazza Venezia', 'red', 240, 150, 20, 100, 300, 750, 925, 1100),
-  station(msg('Stazione Est')),
+  station(msg('East Station')),
   street('Piazza Duomo', 'yellow', 260, 150, 22, 110, 330, 800, 975, 1150),
   street('Viale dei Fiori', 'yellow', 260, 150, 22, 110, 330, 800, 975, 1150),
-  utility(msg('Società Acquedotto')),
+  utility(msg('Water Company')),
   street('Corso Italia', 'yellow', 280, 150, 24, 120, 360, 850, 1025, 1200),
-  { kind: 'goToJail', name: msg('Vai in prigione') },
+  { kind: 'goToJail', name: msg('Go to prison') },
   street('Via Torino', 'green', 300, 200, 26, 130, 390, 900, 1100, 1275),
   street('Corso Dante', 'green', 300, 200, 26, 130, 390, 900, 1100, 1275),
   card('chest'),
   street('Viale della Libertà', 'green', 320, 200, 28, 150, 450, 1000, 1200, 1400),
-  station(msg('Stazione Ovest')),
+  station(msg('West Station')),
   card('chance'),
   street('Viale dei Pini', 'blue', 350, 200, 35, 175, 500, 1100, 1300, 1500),
-  { kind: 'tax', name: msg('Tassa di lusso'), amount: 100 },
+  { kind: 'tax', name: msg('Luxury tax'), amount: 100 },
   street('Piazza della Vittoria', 'blue', 400, 200, 50, 200, 600, 1400, 1700, 2000),
 ];
 
@@ -103,6 +103,10 @@ export type BoardRentEffect =
   | { kind: 'goTo'; to: number }
   /** Forward to the next station, where the rent is double. */
   | { kind: 'nextStation' }
+  /** Forward to the next utility, where the rent is 10 times a new throw of the dice. */
+  | { kind: 'nextUtility' }
+  /** Back to a square, without collecting at the start. */
+  | { kind: 'backTo'; to: number }
   | { kind: 'back'; steps: number }
   | { kind: 'jail' }
   /** A card to keep, to leave the prison. */
@@ -113,45 +117,62 @@ export interface BoardRentCard {
   effect: BoardRentEffect;
 }
 
+/** Games in progress keep the cards by index: add new ones at the end. */
 export const BOARD_RENT_CARDS: Readonly<Record<BoardRentDeck, readonly BoardRentCard[]>> = {
   chance: [
-    { text: msg('Avanza fino al Via! e ritira $200.'), effect: { kind: 'goTo', to: 0 } },
-    { text: msg('Vai in prigione, senza passare dal Via!'), effect: { kind: 'jail' } },
-    { text: msg('Uscita gratis di prigione: conservala o scambiala.'), effect: { kind: 'free' } },
-    { text: msg('Avanza fino a Corso Roma.'), effect: { kind: 'goTo', to: 13 } },
-    { text: msg('Avanza fino a Piazza della Vittoria.'), effect: { kind: 'goTo', to: 39 } },
+    { text: msg('Move on to Go! and collect $200.'), effect: { kind: 'goTo', to: 0 } },
+    { text: msg('Go to prison, without passing Go!'), effect: { kind: 'jail' } },
+    { text: msg('Get out of prison free: keep it or trade it.'), effect: { kind: 'free' } },
+    { text: msg('Move on to Via Marconi.'), effect: { kind: 'goTo', to: 11 } },
+    { text: msg('Move on to Piazza della Vittoria.'), effect: { kind: 'goTo', to: 39 } },
     {
-      text: msg("Avanza fino alla prossima stazione: se è di un altro, paghi il doppio dell'affitto."),
+      text: msg("Move on to the next station: if it's someone else's, you pay double rent."),
       effect: { kind: 'nextStation' },
     },
-    { text: msg('Fai 3 passi indietro.'), effect: { kind: 'back', steps: 3 } },
-    { text: msg('Multa per eccesso di velocità: paga $15.'), effect: { kind: 'cash', amount: -15 } },
-    { text: msg('Dividendi della banca: ricevi $50.'), effect: { kind: 'cash', amount: 50 } },
+    { text: msg('Go back 3 squares.'), effect: { kind: 'back', steps: 3 } },
+    { text: msg('Speeding fine: pay $15.'), effect: { kind: 'cash', amount: -15 } },
+    { text: msg('Bank dividends: receive $50.'), effect: { kind: 'cash', amount: 50 } },
     {
-      text: msg('Lavori di ristrutturazione: paga $25 per ogni casa e $100 per ogni albergo.'),
+      text: msg('Renovation work: pay $25 for each house and $100 for each hotel.'),
       effect: { kind: 'repairs', house: 25, hotel: 100 },
     },
     {
-      text: msg('Ti eleggono presidente del turno: paga $50 a ogni giocatore.'),
+      text: msg('You are elected chair of the round: pay each player $50.'),
       effect: { kind: 'treat', amount: 50 },
     },
-    { text: msg('Prestito in scadenza: ricevi $150.'), effect: { kind: 'cash', amount: 150 } },
+    { text: msg('A loan is paid back to you: receive $150.'), effect: { kind: 'cash', amount: 150 } },
+    { text: msg('Move on to Piazza Venezia.'), effect: { kind: 'goTo', to: 24 } },
+    {
+      text: msg("Move on to the next station: if it's someone else's, you pay double rent."),
+      effect: { kind: 'nextStation' },
+    },
+    {
+      text: msg(
+        'Move on to the next utility: if somebody else owns it, you throw the dice and pay 10 times the result.',
+      ),
+      effect: { kind: 'nextUtility' },
+    },
+    { text: msg('Move on to North Station.'), effect: { kind: 'goTo', to: 5 } },
   ],
   chest: [
-    { text: msg('Avanza fino al Via! e ritira $200.'), effect: { kind: 'goTo', to: 0 } },
-    { text: msg('Vai in prigione, senza passare dal Via!'), effect: { kind: 'jail' } },
-    { text: msg('Uscita gratis di prigione: conservala o scambiala.'), effect: { kind: 'free' } },
-    { text: msg('Errore della banca a tuo favore: ricevi $200.'), effect: { kind: 'cash', amount: 200 } },
-    { text: msg('Visita medica: paga $50.'), effect: { kind: 'cash', amount: -50 } },
-    { text: msg('Vendita di azioni: ricevi $50.'), effect: { kind: 'cash', amount: 50 } },
-    { text: msg('È il tuo compleanno: ricevi $10 da ogni giocatore.'), effect: { kind: 'collect', amount: 10 } },
-    { text: msg('Rimborso fiscale: ricevi $20.'), effect: { kind: 'cash', amount: 20 } },
-    { text: msg('Retta scolastica: paga $50.'), effect: { kind: 'cash', amount: -50 } },
-    { text: msg('Eredità inaspettata: ricevi $100.'), effect: { kind: 'cash', amount: 100 } },
-    { text: msg('Secondo posto al concorso di design: ricevi $10.'), effect: { kind: 'cash', amount: 10 } },
+    { text: msg('Move on to Go! and collect $200.'), effect: { kind: 'goTo', to: 0 } },
+    { text: msg('Go to prison, without passing Go!'), effect: { kind: 'jail' } },
+    { text: msg('Get out of prison free: keep it or trade it.'), effect: { kind: 'free' } },
+    { text: msg('Bank error in your favor: receive $200.'), effect: { kind: 'cash', amount: 200 } },
+    { text: msg('Medical visit: pay $50.'), effect: { kind: 'cash', amount: -50 } },
+    { text: msg('Sale of shares: receive $50.'), effect: { kind: 'cash', amount: 50 } },
+    { text: msg("It's your birthday: receive $10 from each player."), effect: { kind: 'collect', amount: 10 } },
+    { text: msg('Tax refund: receive $20.'), effect: { kind: 'cash', amount: 20 } },
+    { text: msg('School fees: pay $50.'), effect: { kind: 'cash', amount: -50 } },
+    { text: msg('Unexpected inheritance: receive $100.'), effect: { kind: 'cash', amount: 100 } },
+    { text: msg('Second place in the design contest: receive $10.'), effect: { kind: 'cash', amount: 10 } },
     {
-      text: msg('Manutenzione stradale: paga $40 per ogni casa e $115 per ogni albergo.'),
+      text: msg('Road maintenance: pay $40 for each house and $115 for each hotel.'),
       effect: { kind: 'repairs', house: 40, hotel: 115 },
     },
+    { text: msg('Your life insurance matures: collect $100.'), effect: { kind: 'cash', amount: 100 } },
+    { text: msg('Hospital bill: pay $100.'), effect: { kind: 'cash', amount: -100 } },
+    { text: msg('Consultancy fee: collect $25.'), effect: { kind: 'cash', amount: 25 } },
+    { text: msg('Go back to Vicolo Corto, without passing Go!'), effect: { kind: 'backTo', to: 1 } },
   ],
 };

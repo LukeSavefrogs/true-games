@@ -71,10 +71,10 @@ export function GameBar({ title, onExit, me = '', links, rules, children }: Prop
   // Nobody to list, e.g. alone: only the way to the panel, if there is something in it.
   const alone = !room && count === null;
   const named = below || (alone && bar.shape === 'row');
-  const label = alone ? t`Menu` : t`Giocatori`;
+  const label = alone ? t`Menu` : t`Players`;
   return (
     <aside className="game-bar" aria-label={title}>
-      <Button className="bar-btn bar-exit" onClick={onExit} aria-label={t`Esci`} title={t`Esci`}>
+      <Button className="bar-btn bar-exit" onClick={onExit} aria-label={t`Leave`} title={t`Leave`}>
         <ArrowLeft size={18} />
       </Button>
       <div className={named || (bar.shape === 'row' && closed) ? 'bar-players fill' : 'bar-players'} ref={players}>
@@ -118,7 +118,7 @@ export function GameBar({ title, onExit, me = '', links, rules, children }: Prop
             {!siteBar && (
               <>
                 {rules}
-                <Link to="/leaderboard" className="room-code" aria-label={t`Classifica`} title={t`Classifica`}>
+                <Link to="/leaderboard" className="room-code" aria-label={t`Leaderboard`} title={t`Leaderboard`}>
                   <Trophy size={16} />
                 </Link>
               </>

@@ -37,6 +37,7 @@ export function RecordsBoard() {
   const [error, setError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
   const levels = SOLO_RULES[gameId].levels;
+  const invisible = account?.visibility === 'invisible';
   const byTime = SOLO_RULES[gameId].record === 'time';
 
   useEffect(() => {
@@ -62,7 +63,7 @@ export function RecordsBoard() {
     <>
       <Choice
         className="chips"
-        label={t`Gioco`}
+        label={t`Game`}
         options={SOLO_RESULT_GAMES.map((id) => {
           const ui = findGame(id);
           return {
@@ -79,7 +80,7 @@ export function RecordsBoard() {
       />
       {levels.length > 1 && level !== null && (
         <Choice
-          label={t`Difficoltà`}
+          label={t`Difficulty`}
           options={levels.map((l) => ({ value: l, label: tr(SOLO_LEVEL_NAMES[gameId][l]) }))}
           value={level}
           onChange={setLevel}
@@ -90,15 +91,15 @@ export function RecordsBoard() {
           {RECORD_HINTS[gameId]
             ? tr(RECORD_HINTS[gameId])
             : byTime
-              ? t`Il tempo più breve per vincere una partita.`
-              : t`Il punteggio più alto in una partita.`}
+              ? t`The shortest time to win a game.`
+              : t`The highest score in a game.`}
         </p>
         <Choice
           className="segmented records-scope"
-          label={t`Giocatori`}
+          label={t`Players`}
           options={[
-            { value: 'all', label: t`Tutti` },
-            { value: 'friends', label: t`Amici` },
+            { value: 'all', label: t`All` },
+            { value: 'friends', label: t`Friends` },
           ]}
           value={friends ? 'friends' : 'all'}
           onChange={(v) => setFriends(v === 'friends')}
@@ -111,22 +112,25 @@ export function RecordsBoard() {
           <Trophy size={22} className="records-trophy" aria-hidden />
           {mine ? (
             <span>
-              {t`Il tuo record`}: <b>{formatRecord(gameId, mine.value)}</b>
+              {t`Your record`}: <b>{formatRecord(gameId, mine.value)}</b>
               {mine.rank !== null && <> · #{mine.rank}</>}
               <small className="muted"> · {formatDay(mine.playedAt)}</small>
+              {invisible && mine.rank !== null && (
+                <small className="muted only-you">{t`Place only visible to you`}</small>
+              )}
             </span>
           ) : (
             <span className="muted">
               {rows.length === 0 && !friends
-                ? t`Nessun record ancora qui: gioca una partita e sii il primo!`
-                : t`Non hai ancora un record qui: gioca una partita per stabilirlo.`}
+                ? t`No records here yet: play a game and be the first!`
+                : t`You don't have a record here yet: play a game to set one.`}
             </span>
           )}
         </section>
       )}
-      {friends && account && rows?.length === 1 && (
+      {friends && account && rows?.length === (invisible ? 0 : 1) && (
         <p className="muted">
-          {t`Qui ti confronti solo con i tuoi amici.`} <Link to="/friends">{t`Aggiungi amici`}</Link>
+          {t`Here you compare yourself with your friends only.`} <Link to="/friends">{t`Add friends`}</Link>
         </p>
       )}
       {rows && rows.length > 0 && (
@@ -134,9 +138,9 @@ export function RecordsBoard() {
           <thead>
             <tr>
               <th>#</th>
-              <th>{t`Giocatore`}</th>
-              <th>{RECORD_COLUMNS[gameId] ? tr(RECORD_COLUMNS[gameId]) : byTime ? t`Tempo` : t`Record`}</th>
-              <th className="records-date">{t`Data`}</th>
+              <th>{t`Player`}</th>
+              <th>{RECORD_COLUMNS[gameId] ? tr(RECORD_COLUMNS[gameId]) : byTime ? t`Time` : t`Record`}</th>
+              <th className="records-date">{t`Date`}</th>
             </tr>
           </thead>
           <tbody>

@@ -9,7 +9,7 @@ import { Button } from './ui/Button';
 /** Speaker in the top bar (and in some games): silences or restores every sound at once. */
 export function MuteButton() {
   const { muted } = useAudioSettings();
-  const label = muted ? t`Attiva l'audio` : t`Disattiva l'audio`;
+  const label = muted ? t`Turn sound on` : t`Turn sound off`;
   return (
     <Button
       className="sound-toggle"
@@ -28,14 +28,14 @@ export function AudioSection() {
   const s = useAudioSettings();
   return (
     <section className="card stack audio-settings">
-      <h2>{t`Audio`}</h2>
+      <h2>{t`Sound`}</h2>
       <SwitchRow checked={s.muted} onChange={(muted) => setAudioSettings({ muted })}>
-        {t`Silenzia tutto`}
-        <small className="muted">{t`Lo stesso dell'altoparlante in alto, sempre a portata di mano.`}</small>
+        {t`Mute everything`}
+        <small className="muted">{t`Same as the speaker at the top, always at hand.`}</small>
       </SwitchRow>
       <Channel
         icon={<Volume2 size={18} />}
-        label={t`Effetti sonori`}
+        label={t`Sound effects`}
         on={s.sfx}
         volume={s.sfxVolume}
         disabled={s.muted}
@@ -44,7 +44,7 @@ export function AudioSection() {
       />
       <Channel
         icon={<Music size={18} />}
-        label={t`Musica di sottofondo`}
+        label={t`Background music`}
         on={s.music}
         volume={s.musicVolume}
         disabled={s.muted}

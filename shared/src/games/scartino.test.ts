@@ -55,7 +55,7 @@ describe('scartino deck', () => {
     expect(new Set(deck.map((x) => x.id)).size).toBe(108);
     expect(deck.filter((x) => x.color === null)).toHaveLength(8);
     expect(deck.filter((x) => x.face === 0)).toHaveLength(4);
-    expect(deck.filter((x) => x.face === 'pesca2')).toHaveLength(8);
+    expect(deck.filter((x) => x.face === 'draw2')).toHaveLength(8);
   });
 
   it('deals 7 cards each and starts on a number', () => {
@@ -74,10 +74,10 @@ describe('scartinoCanPlay', () => {
   it('matches color, face or wild', () => {
     expect(scartinoCanPlay(c(0, 9), top, 0)).toBe(true);
     expect(scartinoCanPlay(c(2, 5), top, 0)).toBe(true);
-    expect(scartinoCanPlay(c(null, 'cambia'), top, 0)).toBe(true);
+    expect(scartinoCanPlay(c(null, 'wild'), top, 0)).toBe(true);
     expect(scartinoCanPlay(c(2, 9), top, 0)).toBe(false);
     // After a wild the chosen color counts.
-    expect(scartinoCanPlay(c(2, 9), c(null, 'cambia'), 2)).toBe(true);
+    expect(scartinoCanPlay(c(2, 9), c(null, 'wild'), 2)).toBe(true);
   });
 });
 
@@ -90,14 +90,14 @@ describe('scartino turns', () => {
   });
 
   it('skips with Salta', () => {
-    const card = c(0, 'salta');
+    const card = c(0, 'skip');
     const s = apply(state({ hands: [[card, c(1, 1)], [c(1, 2)], [c(1, 3)]] }), { type: 'play', card: card.id });
     expect(s.turn).toBe(2);
     expect(s.last).toMatchObject({ kind: 'play', victim: 1 });
   });
 
   it('reverses with Inverti, and replays with two players', () => {
-    const card = c(0, 'inverti');
+    const card = c(0, 'reverse');
     const s = apply(state({ hands: [[card, c(1, 1)], [c(1, 2)], [c(1, 3)]] }), { type: 'play', card: card.id });
     expect(s.direction).toBe(-1);
     expect(s.turn).toBe(2);
@@ -109,18 +109,18 @@ describe('scartino turns', () => {
   });
 
   it('makes the next player draw 2 and skip with Pesca 2', () => {
-    const card = c(0, 'pesca2');
+    const card = c(0, 'draw2');
     const s = apply(state({ hands: [[card, c(1, 1)], [c(1, 2)], [c(1, 3)]] }), { type: 'play', card: card.id });
     expect(s.hands[1]).toHaveLength(3);
     expect(s.turn).toBe(2);
   });
 
   it('requires a color for wild cards', () => {
-    const card = c(null, 'cambia4');
+    const card = c(null, 'wild4');
     const s = state({ hands: [[card, c(1, 1)], [c(1, 2)], [c(1, 3)]] });
     expect(scartino.checkMove(s, { type: 'play', card: card.id }, 'a')).toEqual({
       ok: false,
-      error: 'Scegli un colore',
+      error: 'Choose a colour',
     });
     const next = apply(s, { type: 'play', card: card.id, color: 2 });
     expect(next.color).toBe(2);
@@ -133,15 +133,15 @@ describe('scartino turns', () => {
     const s = state({ hands: [[card], [], []] });
     expect(scartino.checkMove(s, { type: 'play', card: card.id }, 'a')).toEqual({
       ok: false,
-      error: 'Questa carta non si può scartare',
+      error: "This card can't be discarded",
     });
     expect(scartino.checkMove(s, { type: 'play', card: card.id }, 'b')).toEqual({
       ok: false,
-      error: 'Non è il tuo turno',
+      error: "It's not your turn",
     });
     expect(scartino.checkMove(s, { type: 'play', card: card.id }, 'z')).toEqual({
       ok: false,
-      error: 'Non partecipi a questa partita',
+      error: "You're not playing in this game",
     });
   });
 });
@@ -149,7 +149,7 @@ describe('scartino turns', () => {
 describe('scartino drawing', () => {
   it('forbids drawing with a playable card, unless Pesca libera', () => {
     const s = state({ hands: [[c(0, 1)], [], []] });
-    expect(scartino.checkMove(s, { type: 'draw' }, 'a')).toEqual({ ok: false, error: 'Hai una carta da giocare' });
+    expect(scartino.checkMove(s, { type: 'draw' }, 'a')).toEqual({ ok: false, error: 'You have a card to play' });
     expect(scartino.checkMove({ ...s, rules: { ...s.rules, freeDraw: true } }, { type: 'draw' }, 'a').ok).toBe(true);
   });
 
@@ -160,7 +160,7 @@ describe('scartino drawing', () => {
     expect(s.turn).toBe(0);
     expect(scartino.checkMove(s, { type: 'play', card: s.hands[0][0].id }, 'a')).toEqual({
       ok: false,
-      error: 'Puoi giocare solo la carta pescata',
+      error: 'You can only play the card you drew',
     });
     s = apply(s, { type: 'pass' });
     expect(s.turn).toBe(1);
@@ -186,8 +186,8 @@ describe('scartino drawing', () => {
 
 describe('scartino stacking', () => {
   it('stacks Pesca 2 and makes whoever does not respond draw the total', () => {
-    const p1 = c(0, 'pesca2');
-    const p2 = c(1, 'pesca2');
+    const p1 = c(0, 'draw2');
+    const p2 = c(1, 'draw2');
     let s = state({
       rules: { stacking: true },
       hands: [
@@ -202,7 +202,7 @@ describe('scartino stacking', () => {
     // Only another Pesca 2 can answer.
     expect(scartino.checkMove(s, { type: 'play', card: s.hands[1][1].id }, 'b')).toEqual({
       ok: false,
-      error: 'Rispondi con la stessa carta o pesca',
+      error: 'Answer with the same card or draw',
     });
     s = apply(s, { type: 'play', card: p2.id });
     expect(s.pending).toBe(4);
@@ -228,7 +228,7 @@ describe('scartino call and catch', () => {
     expect(caught.exposed[0]).toBe(false);
     expect(scartino.checkMove(caught, { type: 'catch', target: 0 }, 'c')).toEqual({
       ok: false,
-      error: 'Non puoi coglierlo adesso',
+      error: "You can't catch them now",
     });
   });
 
@@ -259,7 +259,7 @@ describe('scartino twin card', () => {
     expect(scartinoTwins(scartinoView(s, 'c'))).toEqual([twin.id]);
     expect(scartino.checkMove(s, { type: 'twin', card: card.id }, 'a')).toEqual({
       ok: false,
-      error: 'Hai appena scartato tu',
+      error: 'You just discarded',
     });
     s = apply(s, { type: 'twin', card: twin.id }, 'c');
     expect(s.turn).toBe(0);
@@ -270,14 +270,14 @@ describe('scartino twin card', () => {
     const s = state({ hands: [[c(1, 1)], [], [c(0, 5)]] });
     expect(scartino.checkMove(s, { type: 'twin', card: s.hands[2][0].id }, 'c')).toEqual({
       ok: false,
-      error: 'La carta gemella non è attiva',
+      error: 'The twin card is not active',
     });
   });
 });
 
 describe('scartino end', () => {
   it('ends when a hand is empty', () => {
-    const card = c(0, 'pesca2');
+    const card = c(0, 'draw2');
     const s = apply(state({ rules: { specialFinish: true }, hands: [[card], [c(1, 2)], [c(1, 3)]] }), {
       type: 'play',
       card: card.id,
@@ -289,12 +289,12 @@ describe('scartino end', () => {
   });
 
   it('needs a number as last card by default', () => {
-    const card = c(0, 'salta');
-    const wild = c(null, 'cambia');
+    const card = c(0, 'skip');
+    const wild = c(null, 'wild');
     const s = state({ hands: [[card], [wild], []] });
     expect(scartino.checkMove(s, { type: 'play', card: card.id }, 'a')).toEqual({
       ok: false,
-      error: "L'ultima carta deve essere un numero",
+      error: 'The last card must be a number',
     });
     expect(scartinoPlayable(scartinoView(s, 'a'))).toEqual([]);
     expect(scartinoCanDraw(scartinoView(s, 'a'))).toBe(true);
@@ -305,10 +305,10 @@ describe('scartino end', () => {
   });
 
   it('blocks a special twin as last card by default', () => {
-    const twin = c(0, 'salta');
+    const twin = c(0, 'skip');
     const s = state({
       rules: { twinCard: true },
-      discard: [c(0, 'salta')],
+      discard: [c(0, 'skip')],
       twinFrom: 0,
       hands: [[c(1, 1)], [twin], []],
     });
@@ -351,12 +351,12 @@ describe('scartino CPU', () => {
 
   it('keeps a drawn number after a lone special card', () => {
     const drawn = c(0, 7);
-    const s = state({ drawn: drawn.id, hands: [[c(1, 'salta'), drawn], [], []] });
+    const s = state({ drawn: drawn.id, hands: [[c(1, 'skip'), drawn], [], []] });
     expect(scartinoCpuMove(scartinoView(s, 'a'), 0)).toEqual({ type: 'pass' });
   });
 
   it('keeps a number for last', () => {
-    const special = c(0, 'salta');
+    const special = c(0, 'skip');
     const s = state({ hands: [[c(0, 9), special], [c(1, 1), c(1, 2)], []] });
     expect(scartinoCpuMove(scartinoView(s, 'a'), 0)).toEqual({ type: 'play', card: special.id, call: true });
   });

@@ -57,18 +57,18 @@ import burracoArt from '../assets/games/burraco.webp';
 import chessArt from '../assets/games/chess.webp';
 import dominoArt from '../assets/games/domino.webp';
 import drawpassArt from '../assets/games/drawpass.webp';
-import segretiArt from '../assets/games/segreti.webp';
-import damaArt from '../assets/games/dama.webp';
+import paperSecretsArt from '../assets/games/papersecrets.webp';
+import checkersArt from '../assets/games/checkers.webp';
 import farkleArt from '../assets/games/farkle.webp';
 import fivediceArt from '../assets/games/fivedice.webp';
 import habaneroArt from '../assets/games/habanero.webp';
-import forza4Art from '../assets/games/forza4.webp';
+import line4Art from '../assets/games/line4.webp';
 import hangmanArt from '../assets/games/hangman.webp';
 import kabooArt from '../assets/games/kaboo.webp';
 import ludoArt from '../assets/games/ludo.webp';
 import moleArt from '../assets/games/mole.webp';
 import memoryArt from '../assets/games/memory.webp';
-import ocaArt from '../assets/games/oca.webp';
+import gooseArt from '../assets/games/goose.webp';
 import rpsArt from '../assets/games/rps.webp';
 import rubamazzoArt from '../assets/games/rubamazzo.webp';
 import scartinoArt from '../assets/games/scartino.webp';
@@ -76,11 +76,11 @@ import scopaArt from '../assets/games/scopa.webp';
 import solitaireArt from '../assets/games/solitaire.webp';
 import snakeArt from '../assets/games/snake.webp';
 import sudokuArt from '../assets/games/sudoku.webp';
-import trisArt from '../assets/games/tris.webp';
+import ticTacToeArt from '../assets/games/tictactoe.webp';
 import { lazyGame } from './lazyGame';
 import { HABANERO } from '../components/cards/timing';
 import { BOARD_RENT_MOVE_MS } from './boardrent/timing';
-import { OCA_MOVE_MS } from './oca/timing';
+import { GOOSE_MOVE_MS } from './goose/timing';
 
 // Game screens are downloaded only when opened (see lazyGame).
 const Local2048 = lazyGame(() => import('./2048/Local2048').then((m) => m.Local2048));
@@ -117,11 +117,13 @@ const DominoOnline = lazyGame(() => import('./domino/DominoOnline').then((m) => 
 const DominoRules = lazyGame(() => import('./domino/DominoRules').then((m) => m.DominoRules));
 const DrawPassOnline = lazyGame(() => import('./drawpass/DrawPassOnline').then((m) => m.DrawPassOnline));
 const DrawPassRules = lazyGame(() => import('./drawpass/DrawPassRules').then((m) => m.DrawPassRules));
-const SegretiOnline = lazyGame(() => import('./segreti/SegretiOnline').then((m) => m.SegretiOnline));
-const SegretiRules = lazyGame(() => import('./segreti/SegretiRules').then((m) => m.SegretiRules));
-const DamaLocal = lazyGame(() => import('./dama/DamaLocal').then((m) => m.DamaLocal));
-const DamaOnline = lazyGame(() => import('./dama/DamaOnline').then((m) => m.DamaOnline));
-const DamaRules = lazyGame(() => import('./dama/DamaRules').then((m) => m.DamaRules));
+const PaperSecretsOnline = lazyGame(() =>
+  import('./papersecrets/PaperSecretsOnline').then((m) => m.PaperSecretsOnline),
+);
+const PaperSecretsRules = lazyGame(() => import('./papersecrets/PaperSecretsRules').then((m) => m.PaperSecretsRules));
+const CheckersLocal = lazyGame(() => import('./checkers/CheckersLocal').then((m) => m.CheckersLocal));
+const CheckersOnline = lazyGame(() => import('./checkers/CheckersOnline').then((m) => m.CheckersOnline));
+const CheckersRules = lazyGame(() => import('./checkers/CheckersRules').then((m) => m.CheckersRules));
 const FarkleLocal = lazyGame(() => import('./farkle/FarkleLocal').then((m) => m.FarkleLocal));
 const FarkleOnline = lazyGame(() => import('./farkle/FarkleOnline').then((m) => m.FarkleOnline));
 const FarkleRules = lazyGame(() => import('./farkle/FarkleRules').then((m) => m.FarkleRules));
@@ -131,9 +133,9 @@ const FiveDiceRules = lazyGame(() => import('./fivedice/FiveDiceRules').then((m)
 const HabaneroLocal = lazyGame(() => import('./habanero/HabaneroLocal').then((m) => m.HabaneroLocal));
 const HabaneroOnline = lazyGame(() => import('./habanero/HabaneroOnline').then((m) => m.HabaneroOnline));
 const HabaneroRules = lazyGame(() => import('./habanero/HabaneroRules').then((m) => m.HabaneroRules));
-const Forza4Local = lazyGame(() => import('./forza4/Forza4Local').then((m) => m.Forza4Local));
-const Forza4Online = lazyGame(() => import('./forza4/Forza4Online').then((m) => m.Forza4Online));
-const Forza4Rules = lazyGame(() => import('./forza4/Forza4Rules').then((m) => m.Forza4Rules));
+const Line4Local = lazyGame(() => import('./line4/Line4Local').then((m) => m.Line4Local));
+const Line4Online = lazyGame(() => import('./line4/Line4Online').then((m) => m.Line4Online));
+const Line4Rules = lazyGame(() => import('./line4/Line4Rules').then((m) => m.Line4Rules));
 const HangmanLocal = lazyGame(() => import('./hangman/HangmanLocal').then((m) => m.HangmanLocal));
 const HangmanOnline = lazyGame(() => import('./hangman/HangmanOnline').then((m) => m.HangmanOnline));
 const HangmanRules = lazyGame(() => import('./hangman/HangmanRules').then((m) => m.HangmanRules));
@@ -146,9 +148,9 @@ const LudoRules = lazyGame(() => import('./ludo/LudoRules').then((m) => m.LudoRu
 const MemoryLocal = lazyGame(() => import('./memory/MemoryLocal').then((m) => m.MemoryLocal));
 const MemoryOnline = lazyGame(() => import('./memory/MemoryOnline').then((m) => m.MemoryOnline));
 const MemoryRules = lazyGame(() => import('./memory/MemoryRules').then((m) => m.MemoryRules));
-const OcaLocal = lazyGame(() => import('./oca/OcaLocal').then((m) => m.OcaLocal));
-const OcaOnline = lazyGame(() => import('./oca/OcaOnline').then((m) => m.OcaOnline));
-const OcaRules = lazyGame(() => import('./oca/OcaRules').then((m) => m.OcaRules));
+const GooseLocal = lazyGame(() => import('./goose/GooseLocal').then((m) => m.GooseLocal));
+const GooseOnline = lazyGame(() => import('./goose/GooseOnline').then((m) => m.GooseOnline));
+const GooseRules = lazyGame(() => import('./goose/GooseRules').then((m) => m.GooseRules));
 const RpsLocal = lazyGame(() => import('./rps/RpsLocal').then((m) => m.RpsLocal));
 const RpsOnline = lazyGame(() => import('./rps/RpsOnline').then((m) => m.RpsOnline));
 const RpsRules = lazyGame(() => import('./rps/RpsRules').then((m) => m.RpsRules));
@@ -169,11 +171,11 @@ const SnakeRules = lazyGame(() => import('./snake/SnakeRules').then((m) => m.Sna
 const SudokuLocal = lazyGame(() => import('./sudoku/SudokuLocal').then((m) => m.SudokuLocal));
 const SudokuOnline = lazyGame(() => import('./sudoku/SudokuOnline').then((m) => m.SudokuOnline));
 const SudokuRules = lazyGame(() => import('./sudoku/SudokuRules').then((m) => m.SudokuRules));
-const TrisLocal = lazyGame(() => import('./tris/TrisLocal').then((m) => m.TrisLocal));
-const TrisOnline = lazyGame(() => import('./tris/TrisOnline').then((m) => m.TrisOnline));
-const TrisRules = lazyGame(() => import('./tris/TrisRules').then((m) => m.TrisRules));
+const TicTacToeLocal = lazyGame(() => import('./tictactoe/TicTacToeLocal').then((m) => m.TicTacToeLocal));
+const TicTacToeOnline = lazyGame(() => import('./tictactoe/TicTacToeOnline').then((m) => m.TicTacToeOnline));
+const TicTacToeRules = lazyGame(() => import('./tictactoe/TicTacToeRules').then((m) => m.TicTacToeRules));
 
-/** `solo`: the only mode of single-player games, or a game alone in an online one (e.g. Solitario Sfida). */
+/** `solo`: the only mode of single-player games, or a game alone in an online one (e.g. Solitaire). */
 export type LocalMode = 'local' | 'cpu' | 'solo';
 
 export interface OnlineGameProps {
@@ -185,7 +187,7 @@ export interface OnlineGameProps {
   streamMove?: (move: unknown) => void;
 }
 
-/** `name`, `tagline` and `players` are Italian keys: show them with `t()`. */
+/** `name`, `tagline` and `players` are English keys: show them with `t()`. */
 interface BaseGameUi {
   name: MessageDescriptor;
   icon: LucideIcon;
@@ -194,7 +196,7 @@ interface BaseGameUi {
   tagline: MessageDescriptor;
   players: MessageDescriptor;
   /**
-   * When the game was added to the platform (ISO date), for "Più recenti".
+   * When the game was added to the platform (ISO date), for "Newest".
    * Read from git at build time, falling back to `ADDED_AT` (shared) when the
    * history isn't there (shallow clone, uncommitted game).
    */
@@ -233,24 +235,24 @@ type Entry<T> = T extends GameUi ? Omit<T, 'addedAt'> : never;
 // Every new game must also be added here, with its UI.
 const games: Entry<GameUi>[] = [
   {
-    id: 'tris',
-    name: msg`Tris`,
+    id: 'tictactoe',
+    name: msg`Tic-Tac-Toe`,
     icon: Grid3x3,
-    art: trisArt,
-    tagline: msg`Tre in fila e hai vinto.`,
-    players: msg`2 giocatori`,
+    art: ticTacToeArt,
+    tagline: msg`Three in a row and you win.`,
+    players: msg`2 players`,
     localModes: ['local', 'cpu'],
-    Local: TrisLocal,
-    Online: TrisOnline,
-    Rules: TrisRules,
+    Local: TicTacToeLocal,
+    Online: TicTacToeOnline,
+    Rules: TicTacToeRules,
   },
   {
     id: 'ludo',
     name: msg`Ludo`,
     icon: Dices,
     art: ludoArt,
-    tagline: msg`Tira il dado e porta a casa le tue pedine.`,
-    players: msg`2–4 giocatori`,
+    tagline: msg`Roll the die and bring your pawns home.`,
+    players: msg`2–4 players`,
     localModes: ['local', 'cpu'],
     Local: LudoLocal,
     Online: LudoOnline,
@@ -261,8 +263,8 @@ const games: Entry<GameUi>[] = [
     name: msg`Rubamazzo`,
     icon: HandGrab,
     art: rubamazzoArt,
-    tagline: msg`Gioca la carta giusta e ruba il mazzetto agli altri.`,
-    players: msg`2–4 giocatori`,
+    tagline: msg`Play the right card and steal the others’ piles.`,
+    players: msg`2–4 players`,
     localModes: ['local', 'cpu'],
     Local: RubamazzoLocal,
     Online: RubamazzoOnline,
@@ -273,8 +275,8 @@ const games: Entry<GameUi>[] = [
     name: msg`Scopa`,
     icon: Layers,
     art: scopaArt,
-    tagline: msg`Prendi le carte dalla tavola e fai scopa.`,
-    players: msg`2 o 4 giocatori`,
+    tagline: msg`Capture the cards on the table and sweep it clean.`,
+    players: msg`2 or 4 players`,
     localModes: ['local', 'cpu'],
     Local: ScopaLocal,
     Online: ScopaOnline,
@@ -285,8 +287,8 @@ const games: Entry<GameUi>[] = [
     name: msg`Briscola`,
     icon: Spade,
     art: briscolaArt,
-    tagline: msg`Il classico con le carte italiane: supera i 60 punti.`,
-    players: msg`2 o 4 giocatori (a coppie)`,
+    tagline: msg`The classic with Italian cards: score over 60 points.`,
+    players: msg`2 or 4 players (in pairs)`,
     localModes: ['local', 'cpu'],
     Local: BriscolaLocal,
     Online: BriscolaOnline,
@@ -297,8 +299,8 @@ const games: Entry<GameUi>[] = [
     name: msg`Scartino`,
     icon: GalleryHorizontalEnd,
     art: scartinoArt,
-    tagline: msg`Scarta per colore o numero e grida «Scartino!».`,
-    players: msg`2–6 giocatori`,
+    tagline: msg`Discard by colour or number and shout “Scartino!”.`,
+    players: msg`2–6 players`,
     localModes: ['local', 'cpu'],
     Local: ScartinoLocal,
     Online: ScartinoOnline,
@@ -306,11 +308,11 @@ const games: Entry<GameUi>[] = [
   },
   {
     id: 'hangman',
-    name: msg`L'Impiccato`,
+    name: msg`Hangman`,
     icon: PencilLine,
     art: hangmanArt,
-    tagline: msg`Indovina la parola prima che l’omino sia completo.`,
-    players: msg`2 giocatori`,
+    tagline: msg`Guess the word before the little man is complete.`,
+    players: msg`2 players`,
     localModes: ['cpu'],
     Local: HangmanLocal,
     Online: HangmanOnline,
@@ -321,8 +323,8 @@ const games: Entry<GameUi>[] = [
     name: msg`Change!`,
     icon: Brain,
     art: kabooArt,
-    tagline: msg`Ricorda le tue carte coperte e grida «Change!» col totale più basso.`,
-    players: msg`2–4 giocatori`,
+    tagline: msg`Remember your face-down cards and shout “Change!” with the lowest total.`,
+    players: msg`2–4 players`,
     localModes: ['cpu'],
     Local: KabooLocal,
     Online: KabooOnline,
@@ -330,11 +332,11 @@ const games: Entry<GameUi>[] = [
   },
   {
     id: 'rps',
-    name: msg`Sasso, Carta, Forbice`,
+    name: msg`Rock, Paper, Scissors`,
     icon: Scissors,
     art: rpsArt,
-    tagline: msg`Sfida lampo: scegli in segreto e scopri chi vince.`,
-    players: msg`2 giocatori`,
+    tagline: msg`Lightning duel: choose in secret and see who wins.`,
+    players: msg`2 players`,
     localModes: ['cpu'],
     Local: RpsLocal,
     Online: RpsOnline,
@@ -342,24 +344,24 @@ const games: Entry<GameUi>[] = [
     endDelayMs: RPS_REVEAL_MS,
   },
   {
-    id: 'forza4',
-    name: msg`Linea 4`,
+    id: 'line4',
+    name: msg`Line 4`,
     icon: CircleDot,
-    art: forza4Art,
-    tagline: msg`Fai cadere i dischi e mettine quattro in fila.`,
-    players: msg`2 giocatori`,
+    art: line4Art,
+    tagline: msg`Drop the discs and line up four of them.`,
+    players: msg`2 players`,
     localModes: ['local', 'cpu'],
-    Local: Forza4Local,
-    Online: Forza4Online,
-    Rules: Forza4Rules,
+    Local: Line4Local,
+    Online: Line4Online,
+    Rules: Line4Rules,
   },
   {
     id: 'battleship',
-    name: msg`Battaglia Navale`,
+    name: msg`Battleship`,
     icon: Ship,
     art: battleshipArt,
-    tagline: msg`Schiera la flotta tra le isole e affonda quella avversaria.`,
-    players: msg`2 giocatori`,
+    tagline: msg`Deploy your fleet among the islands and sink the enemy's.`,
+    players: msg`2 players`,
     localModes: ['cpu'],
     Local: BattleshipLocal,
     Online: BattleshipOnline,
@@ -367,11 +369,11 @@ const games: Entry<GameUi>[] = [
   },
   {
     id: 'memory',
-    name: msg`Colpo d'occhio`,
+    name: msg`At a Glance`,
     icon: LayoutGrid,
     art: memoryArt,
-    tagline: msg`Scopri due carte alla volta e trova più coppie dell'avversario.`,
-    players: msg`2 giocatori`,
+    tagline: msg`Turn two cards at a time and find more pairs than your opponent.`,
+    players: msg`2 players`,
     localModes: ['local', 'cpu'],
     Local: MemoryLocal,
     Online: MemoryOnline,
@@ -384,8 +386,8 @@ const games: Entry<GameUi>[] = [
     name: msg`Air Hockey`,
     icon: Disc3,
     art: airhockeyArt,
-    tagline: msg`Sfida lampo in tempo reale: tira forte e difendi la porta.`,
-    players: msg`2 giocatori`,
+    tagline: msg`A lightning real-time duel: shoot hard and guard your goal.`,
+    players: msg`2 players`,
     localModes: ['cpu'],
     Local: AirHockeyLocal,
     Online: AirHockeyOnline,
@@ -396,8 +398,8 @@ const games: Entry<GameUi>[] = [
     name: msg`Farkle`,
     icon: Dice5,
     art: farkleArt,
-    tagline: msg`Lancia sei dadi, metti da parte i punti e sappi quando fermarti.`,
-    players: msg`2–4 giocatori`,
+    tagline: msg`Roll six dice, set the points aside and know when to stop.`,
+    players: msg`2–4 players`,
     localModes: ['local', 'cpu'],
     Local: FarkleLocal,
     Online: FarkleOnline,
@@ -408,8 +410,8 @@ const games: Entry<GameUi>[] = [
     name: msg`5 Dice`,
     icon: Dices,
     art: fivediceArt,
-    tagline: msg`Cinque dadi, tre lanci e tredici caselle: chi fa più punti vince.`,
-    players: msg`2–4 giocatori`,
+    tagline: msg`Five dice, three rolls and thirteen boxes: the highest score wins.`,
+    players: msg`2–4 players`,
     localModes: ['cpu'],
     Local: FiveDiceLocal,
     Online: FiveDiceOnline,
@@ -420,8 +422,8 @@ const games: Entry<GameUi>[] = [
     name: msg`Habanero`,
     icon: Flame,
     art: habaneroArt,
-    tagline: msg`Gioca le carte, pesca e non restare col peperoncino in bocca.`,
-    players: msg`2–6 giocatori`,
+    tagline: msg`Play your cards, draw, and don't get left with the chili in your mouth.`,
+    players: msg`2–6 players`,
     localModes: ['cpu'],
     Local: HabaneroLocal,
     Online: HabaneroOnline,
@@ -430,35 +432,35 @@ const games: Entry<GameUi>[] = [
   },
   {
     id: 'solitaire',
-    name: msg`Solitario Sfida`,
+    name: msg`Solitaire Challenge`,
     icon: Club,
     art: solitaireArt,
-    tagline: msg`Stesso mazzo, stesso tempo: chi chiude prima le 4 scale?`,
-    players: msg`1 o 2 giocatori`,
+    tagline: msg`Same deck, same time: who completes the 4 foundations first?`,
+    players: msg`1 or 2 players`,
     localModes: ['solo', 'cpu'],
     Local: SolitaireLocal,
     Online: SolitaireOnline,
     Rules: SolitaireRules,
   },
   {
-    id: 'dama',
-    name: msg`Dama Italiana`,
+    id: 'checkers',
+    name: msg`Italian Checkers`,
     icon: Crown,
-    art: damaArt,
-    tagline: msg`Muovi in diagonale, cattura le pedine avversarie e fai dama.`,
-    players: msg`2 giocatori`,
+    art: checkersArt,
+    tagline: msg`Move diagonally, capture the opponent's men and get crowned.`,
+    players: msg`2 players`,
     localModes: ['local', 'cpu'],
-    Local: DamaLocal,
-    Online: DamaOnline,
-    Rules: DamaRules,
+    Local: CheckersLocal,
+    Online: CheckersOnline,
+    Rules: CheckersRules,
   },
   {
     id: 'burraco',
     name: msg`Burraco`,
     icon: Diamond,
     art: burracoArt,
-    tagline: msg`Cala scale e tris, fai burraco e chiudi con il pozzetto.`,
-    players: msg`2–4 giocatori`,
+    tagline: msg`Lay down runs and sets, make burraco and close with the pozzetto.`,
+    players: msg`2–4 players`,
     localModes: ['cpu'],
     Local: BurracoLocal,
     Online: BurracoOnline,
@@ -466,37 +468,37 @@ const games: Entry<GameUi>[] = [
   },
   {
     id: 'chess',
-    name: msg`Scacchi`,
+    name: msg`Chess`,
     icon: ChessKnight,
     art: chessArt,
-    tagline: msg`Arrocco, en passant e promozione: dai scacco matto al re avversario.`,
-    players: msg`2 giocatori`,
+    tagline: msg`Castling, en passant and promotion: checkmate the opponent's king.`,
+    players: msg`2 players`,
     localModes: ['local', 'cpu'],
     Local: ChessLocal,
     Online: ChessOnline,
     Rules: ChessRules,
   },
   {
-    id: 'oca',
-    name: msg`Gioco dell'Oca`,
+    id: 'goose',
+    name: msg`Game of the Goose`,
     icon: Bird,
-    art: ocaArt,
-    tagline: msg`Lancia i dadi, sali sulle scale e arriva per primo alla casella 63.`,
-    players: msg`2–4 giocatori`,
+    art: gooseArt,
+    tagline: msg`Roll the dice, climb the ladders and be the first to reach square 63.`,
+    players: msg`2–4 players`,
     localModes: ['local', 'cpu'],
-    Local: OcaLocal,
-    Online: OcaOnline,
-    Rules: OcaRules,
+    Local: GooseLocal,
+    Online: GooseOnline,
+    Rules: GooseRules,
     // The winning pawn walks to the goal before the end screen.
-    endDelayMs: OCA_MOVE_MS,
+    endDelayMs: GOOSE_MOVE_MS,
   },
   {
     id: 'boardrent',
     name: msg`Board Rent`,
     icon: Landmark,
     art: boardrentArt,
-    tagline: msg`Compra proprietà, costruisci alberghi e manda gli altri in bancarotta.`,
-    players: msg`2–6 giocatori`,
+    tagline: msg`Buy properties, build hotels and bankrupt the others.`,
+    players: msg`2–6 players`,
     localModes: ['cpu'],
     Local: BoardRentLocal,
     Online: BoardRentOnline,
@@ -511,8 +513,8 @@ const games: Entry<GameUi>[] = [
     name: msg`Snake`,
     icon: Worm,
     art: snakeArt,
-    tagline: msg`Guida il serpente, mangia la frutta e batti il record.`,
-    players: msg`1 giocatore`,
+    tagline: msg`Guide the snake, eat the fruit and beat your record.`,
+    players: msg`1 player`,
     localModes: ['solo'],
     Local: SnakeLocal,
     Rules: SnakeRules,
@@ -522,8 +524,8 @@ const games: Entry<GameUi>[] = [
     name: msg`Sudoku`,
     icon: Hash,
     art: sudokuArt,
-    tagline: msg`Riempi la griglia con i numeri da 1 a 9, senza ripetizioni.`,
-    players: msg`1 o 2 giocatori`,
+    tagline: msg`Fill the grid with the numbers 1 to 9, with no repeats.`,
+    players: msg`1 or 2 players`,
     localModes: ['solo'],
     Local: SudokuLocal,
     Online: SudokuOnline,
@@ -535,8 +537,8 @@ const games: Entry<GameUi>[] = [
     name: msg`2048`,
     icon: Grid2x2,
     art: g2048Art,
-    tagline: msg`Fai scorrere le tessere, unisci quelle uguali e arriva a 2048.`,
-    players: msg`1 giocatore`,
+    tagline: msg`Slide the tiles, merge equal ones and reach 2048.`,
+    players: msg`1 player`,
     localModes: ['solo'],
     Local: Local2048,
     Rules: Rules2048,
@@ -544,11 +546,11 @@ const games: Entry<GameUi>[] = [
   {
     id: 'fifteen',
     solo: true,
-    name: msg`Gioco del 15`,
+    name: msg`15 Puzzle`,
     icon: Puzzle,
     art: fifteenArt,
-    tagline: msg`Fai scorrere le tessere e rimettile in ordine da 1 a 15.`,
-    players: msg`1 giocatore`,
+    tagline: msg`Slide the tiles and put them back in order from 1 to 15.`,
+    players: msg`1 player`,
     localModes: ['solo'],
     Local: LocalFifteen,
     Rules: RulesFifteen,
@@ -556,11 +558,11 @@ const games: Entry<GameUi>[] = [
   {
     id: 'blocks',
     solo: true,
-    name: msg`Pioggia di blocchi`,
+    name: msg`Block Rain`,
     icon: Blocks,
     art: blocksArt,
-    tagline: msg`Incastra i blocchi che cadono, completa le righe e batti il record.`,
-    players: msg`1 giocatore`,
+    tagline: msg`Fit the falling blocks together, complete lines and beat your record.`,
+    players: msg`1 player`,
     localModes: ['solo'],
     Local: BlocksLocal,
     Rules: BlocksRules,
@@ -568,22 +570,22 @@ const games: Entry<GameUi>[] = [
   {
     id: 'blockpuzzle',
     solo: true,
-    name: msg`Puzzle di blocchi`,
+    name: msg`Block Puzzle`,
     icon: ToyBrick,
     art: blockPuzzleArt,
-    tagline: msg`Sistema i blocchi di legno, completa righe e colonne e batti il record.`,
-    players: msg`1 giocatore`,
+    tagline: msg`Place the wooden blocks, fill rows and columns and beat your record.`,
+    players: msg`1 player`,
     localModes: ['solo'],
     Local: BlockPuzzleLocal,
     Rules: BlockPuzzleRules,
   },
   {
     id: 'mole',
-    name: msg`Acchiappa la talpa`,
+    name: msg`Catch the Mole`,
     icon: Hammer,
     art: moleArt,
-    tagline: msg`Colpisci le talpe che spuntano dalle buche, ma non il coniglio.`,
-    players: msg`1 o 2 giocatori`,
+    tagline: msg`Bonk the moles popping out of their holes, but not the bunny.`,
+    players: msg`1 or 2 players`,
     localModes: ['solo', 'local'],
     Local: LocalMole,
     Online: MoleOnline,
@@ -591,11 +593,11 @@ const games: Entry<GameUi>[] = [
   },
   {
     id: 'domino',
-    name: msg`Domino`,
+    name: msg`Dominoes`,
     icon: GripHorizontal,
     art: dominoArt,
-    tagline: msg`Attacca le tessere con lo stesso numero e resta senza per primo.`,
-    players: msg`2 o 4 giocatori`,
+    tagline: msg`Match the numbers on the tiles and be the first to run out.`,
+    players: msg`2 or 4 players`,
     localModes: ['cpu'],
     Local: DominoLocal,
     Online: DominoOnline,
@@ -606,22 +608,22 @@ const games: Entry<GameUi>[] = [
     name: msg`DrawPass`,
     icon: Brush,
     art: drawpassArt,
-    tagline: msg`Scrivi, disegna, indovina: il telefono senza fili a colpi di pennello.`,
-    players: msg`2–10 giocatori`,
+    tagline: msg`Write, draw, guess: the telephone game with a paintbrush.`,
+    players: msg`2–10 players`,
     localModes: [],
     Online: DrawPassOnline,
     Rules: DrawPassRules,
   },
   {
-    id: 'segreti',
-    name: msg`Segreti di carta`,
+    id: 'papersecrets',
+    name: msg`Paper Secrets`,
     icon: ScrollText,
-    art: segretiArt,
-    tagline: msg`Rispondi, piega il foglio e passalo: alla fine leggete storie assurde.`,
-    players: msg`2–10 giocatori`,
+    art: paperSecretsArt,
+    tagline: msg`Answer, fold the sheet and pass it on: at the end you read absurd stories.`,
+    players: msg`2–10 players`,
     localModes: [],
-    Online: SegretiOnline,
-    Rules: SegretiRules,
+    Online: PaperSecretsOnline,
+    Rules: PaperSecretsRules,
   },
 ];
 

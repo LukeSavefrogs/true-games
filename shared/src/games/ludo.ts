@@ -15,7 +15,7 @@ export const LUDO_HOME = 56;
 export const LUDO_TRACK_LEN = 52;
 export const LUDO_TOKENS = 4;
 
-export type LudoEvent = 'nessuna-mossa' | 'tre-sei' | 'mangiata' | 'arrivata' | 'uscita';
+export type LudoEvent = 'no-move' | 'three-sixes' | 'capture' | 'home' | 'exit';
 
 export interface LudoState {
   players: PlayerId[];
@@ -108,24 +108,24 @@ export const ludo: TurnBasedGame<LudoState, LudoMove> = {
   currentPlayer: (s) => (s.winner !== null ? null : s.players[s.turn]),
 
   checkMove(s, move, player) {
-    if (s.winner !== null) return fail(msg('La partita è finita'));
-    if (s.players[s.turn] !== player) return fail(msg('Non è il tuo turno'));
-    if (typeof move !== 'object' || move === null) return fail(msg('Mossa non valida'));
+    if (s.winner !== null) return fail(msg('The game is over'));
+    if (s.players[s.turn] !== player) return fail(msg("It's not your turn"));
+    if (typeof move !== 'object' || move === null) return fail(msg('Invalid move'));
     const m = move as { type?: unknown; token?: unknown };
     if (m.type === 'roll') {
-      if (s.dice !== null) return fail(msg('Devi prima muovere una pedina'));
+      if (s.dice !== null) return fail(msg('Move a token first'));
       return { ok: true, move: { type: 'roll' } };
     }
     if (m.type === 'move') {
-      if (s.dice === null) return fail(msg('Prima tira il dado'));
+      if (s.dice === null) return fail(msg('Roll the die first'));
       const token = m.token;
       if (typeof token !== 'number' || !Number.isInteger(token) || token < 0 || token >= LUDO_TOKENS) {
-        return fail(msg('Pedina non valida'));
+        return fail(msg('Invalid token'));
       }
-      if (!ludoLegalTokens(s).includes(token)) return fail(msg('Questa pedina non può muoversi'));
+      if (!ludoLegalTokens(s).includes(token)) return fail(msg("This token can't move"));
       return { ok: true, move: { type: 'move', token } };
     }
-    return fail(msg('Mossa non valida'));
+    return fail(msg('Invalid move'));
   },
 
   applyMove(s, move) {
@@ -135,11 +135,11 @@ export const ludo: TurnBasedGame<LudoState, LudoMove> = {
       const rolled = { ...s, dice: value, sixes, rolls: s.rolls + 1 };
       const last = (event: LudoEvent | null) => ({ player: s.turn, value, event });
       // Three 6s in a row: the turn passes.
-      if (sixes === 3) return { ...rolled, ...nextTurn(s), last: last('tre-sei') };
+      if (sixes === 3) return { ...rolled, ...nextTurn(s), last: last('three-sixes') };
       if (ludoLegalTokens(rolled).length === 0) {
         // No moves: with a 6 roll again, otherwise the turn passes.
         const after = value === 6 ? { dice: null } : nextTurn(s);
-        return { ...rolled, ...after, last: last('nessuna-mossa') };
+        return { ...rolled, ...after, last: last('no-move') };
       }
       return { ...rolled, last: last(null) };
     }
@@ -154,7 +154,7 @@ export const ludo: TurnBasedGame<LudoState, LudoMove> = {
     for (const [pl, t] of eaten) tokens[pl][t] = LUDO_BASE;
 
     const event: LudoEvent | null =
-      eaten.length > 0 ? 'mangiata' : to === LUDO_HOME ? 'arrivata' : from === LUDO_BASE ? 'uscita' : null;
+      eaten.length > 0 ? 'capture' : to === LUDO_HOME ? 'home' : from === LUDO_BASE ? 'exit' : null;
     const won = tokens[me].every((p) => p === LUDO_HOME);
     const base = { ...s, tokens, last: { player: me, value: dice, event } };
     if (won) return { ...base, dice: null, winner: me };

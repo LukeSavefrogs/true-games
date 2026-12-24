@@ -14,8 +14,8 @@ import { useReactions } from './useReactions';
 const UPDATE_RETRY_MS = 3_000;
 const UPDATE_WAIT_MS = 2 * 60_000;
 /** Errors of a room on its way: not saved by the old server yet, or the old one is stopping. */
-const NOT_FOUND = 'Stanza non trovata';
-const MOVING = [NOT_FOUND, 'Server in aggiornamento, riprova tra poco'];
+const NOT_FOUND = 'Room not found';
+const MOVING = [NOT_FOUND, 'Server updating, try again shortly'];
 
 export function useRoom(code: string, name: string) {
   const [room, setRoom] = useState<RoomView | null>(null);

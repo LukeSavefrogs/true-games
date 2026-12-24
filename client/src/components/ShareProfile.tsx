@@ -2,6 +2,7 @@ import { ph, t } from '@lingui/core/macro';
 import { Check, Share2 } from 'lucide-react';
 import { useState } from 'react';
 import { profilePath } from '../net/profile';
+import { shareLink } from '../net/share';
 import { Button } from './ui/Button';
 
 /** Icon on a profile's cover: shares the link to the player's public page, or copies it where sharing isn't available. */
@@ -10,19 +11,7 @@ export function ShareProfile({ username }: { username: string }) {
 
   async function share() {
     const url = location.origin + profilePath(username);
-    if (navigator.share) {
-      await navigator
-        .share({ title: 'TRUESAVE', text: t`Il profilo di ${ph({ name: username })}`, url })
-        .catch(() => {});
-      return;
-    }
-    try {
-      await navigator.clipboard.writeText(url);
-    } catch {
-      // No clipboard (e.g. not on https): show the link, to copy it by hand.
-      prompt(t`Copia il link del profilo`, url);
-      return;
-    }
+    if (!(await shareLink(url, t`${ph({ name: username })}'s profile`))) return;
     setCopied(true);
     setTimeout(() => setCopied(false), 1500);
   }
@@ -31,13 +20,13 @@ export function ShareProfile({ username }: { username: string }) {
     <>
       <Button
         className="profile-share"
-        title={copied ? undefined : t`Condividi profilo`}
-        aria-label={copied ? t`Link copiato` : t`Condividi profilo`}
+        title={copied ? undefined : t`Share profile`}
+        aria-label={copied ? t`Link copied` : t`Share profile`}
         onClick={() => void share()}
       >
         {copied ? (
           <>
-            <Check size={18} /> {t`Link copiato`}
+            <Check size={18} /> {t`Link copied`}
           </>
         ) : (
           <Share2 size={18} />
@@ -45,7 +34,7 @@ export function ShareProfile({ username }: { username: string }) {
       </Button>
       {/* Always there, so screen readers announce the text when it appears. */}
       <span className="sr-only" role="status">
-        {copied && t`Link copiato`}
+        {copied && t`Link copied`}
       </span>
     </>
   );

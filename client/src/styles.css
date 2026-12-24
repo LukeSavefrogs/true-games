@@ -529,7 +529,8 @@ h2,
   .reaction-toggle,
   .filter-toggle,
   .filter-pills button,
-  .link-btn
+  .link-btn,
+  .notifiable
 ):focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
@@ -893,20 +894,20 @@ h2,
   align-items: center;
   gap: 0.5rem;
 }
-.catalog-search {
+.search-field {
   position: relative;
   flex: 1 1 auto;
   min-width: 0;
   display: flex;
   align-items: center;
 }
-.catalog-search svg {
+.search-field svg {
   position: absolute;
   left: 0.8rem;
   color: var(--muted);
   pointer-events: none;
 }
-.catalog-search input {
+.search-field input {
   padding: 0.55rem 0.9rem 0.55rem 2.4rem;
   border-radius: 999px;
   background: var(--card);
@@ -1453,7 +1454,7 @@ h2,
   color: var(--warn);
 }
 
-.tris-board {
+.tictactoe-board {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   grid-template-rows: repeat(3, 1fr);
@@ -1464,7 +1465,7 @@ h2,
   border-radius: var(--radius);
   background: var(--line);
 }
-.tris-cell {
+.tictactoe-cell {
   border: none;
   border-radius: 12px;
   background: var(--bg-2);
@@ -1475,20 +1476,20 @@ h2,
   place-items: center;
   transition: background 0.15s;
 }
-.tris-cell:not(:disabled):hover {
+.tictactoe-cell:not(:disabled):hover {
   background: var(--card);
 }
-.tris-cell.mark-0 {
+.tictactoe-cell.mark-0 {
   color: var(--x);
 }
-.tris-cell.mark-1 {
+.tictactoe-cell.mark-1 {
   color: var(--o);
 }
-.tris-cell.mark-0,
-.tris-cell.mark-1 {
+.tictactoe-cell.mark-0,
+.tictactoe-cell.mark-1 {
   animation: pop 0.2s ease-out;
 }
-.tris-cell.win {
+.tictactoe-cell.win {
   background: color-mix(in srgb, var(--gold) 25%, var(--bg-2));
 }
 @keyframes pop {
@@ -1965,7 +1966,7 @@ main:has(.reactions):not(:has(.game-bar)) {
 .medal-3 {
   color: #c2703d;
 }
-.tris-cell svg {
+.tictactoe-cell svg {
   width: 62%;
   height: 62%;
 }
@@ -2726,7 +2727,7 @@ main:has(.reactions):not(:has(.game-bar)) {
   font-size: 0.8rem;
   font-weight: 700;
 }
-.rules-tris {
+.rules-tictactoe {
   display: grid;
   grid-template-columns: repeat(3, 22px);
   gap: 2px;
@@ -2734,7 +2735,7 @@ main:has(.reactions):not(:has(.game-bar)) {
   border-radius: 6px;
   background: var(--line);
 }
-.rules-tris span {
+.rules-tictactoe span {
   display: grid;
   place-items: center;
   width: 22px;
@@ -2742,13 +2743,13 @@ main:has(.reactions):not(:has(.game-bar)) {
   border-radius: 4px;
   background: var(--card);
 }
-.rules-tris span.win {
+.rules-tictactoe span.win {
   background: color-mix(in srgb, var(--ok) 25%, var(--card));
 }
-.rules-tris .mark-0 {
+.rules-tictactoe .mark-0 {
   color: var(--x);
 }
-.rules-tris .mark-1 {
+.rules-tictactoe .mark-1 {
   color: var(--o);
 }
 .modal h2 {
@@ -2902,58 +2903,58 @@ main:has(.reactions):not(:has(.game-bar)) {
 .profile-head .avatar-frame .avatar {
   box-shadow: none;
 }
-.frame-legno {
+.frame-wood {
   --frame: repeating-linear-gradient(115deg, #8a5a2b 0 3px, #a8733d 3px 5px, #6f4520 5px 7px);
 }
-.frame-bronzo {
+.frame-bronze {
   --frame: conic-gradient(from 30deg, #8c4f24, #d99a62, #7a3f17, #c98245, #8c4f24);
 }
-.frame-argento {
+.frame-silver {
   --frame: conic-gradient(from 30deg, #8f98a3, #f1f4f7, #7c8591, #dfe4ea, #8f98a3);
 }
-.frame-oro {
+.frame-gold {
   --frame: conic-gradient(from 30deg, #b07d12, #ffe38a, #a06a00, #f7c948, #b07d12);
   --glow: rgb(247 201 72 / 0.35);
 }
-.frame-smeraldo {
+.frame-emerald {
   --ring: max(2.5px, calc(var(--avatar-size) * 0.1));
   --frame: conic-gradient(from 30deg, #046c4e, #6ee7b7, #065f46, #34d399, #046c4e);
   --glow: rgb(16 185 129 / 0.4);
 }
-.frame-zaffiro {
+.frame-sapphire {
   --ring: max(2.5px, calc(var(--avatar-size) * 0.1));
   --frame: conic-gradient(from 30deg, #1e3a8a, #93c5fd, #1d4ed8, #60a5fa, #1e3a8a);
   --glow: rgb(59 130 246 / 0.45);
 }
-.frame-rubino {
+.frame-ruby {
   --ring: max(2.5px, calc(var(--avatar-size) * 0.1));
   --frame: conic-gradient(from 30deg, #7f1d1d, #fca5a5, #b91c1c, #f87171, #7f1d1d);
   --glow: rgb(239 68 68 / 0.45);
 }
 /* From Ametista on, the ring turns slowly. */
-.frame-ametista,
-.frame-diamante,
-.frame-cosmo {
+.frame-amethyst,
+.frame-diamond,
+.frame-cosmos {
   --ring: max(3px, calc(var(--avatar-size) * 0.12));
 }
-.frame-ametista::after,
-.frame-diamante::after,
-.frame-cosmo::after {
+.frame-amethyst::after,
+.frame-diamond::after,
+.frame-cosmos::after {
   animation: frame-turn 6s linear infinite;
 }
-.frame-ametista {
+.frame-amethyst {
   --frame: conic-gradient(from var(--frame-turn), #581c87, #e9d5ff, #7e22ce, #c084fc, #581c87);
   --glow: rgb(168 85 247 / 0.5);
 }
-.frame-diamante {
+.frame-diamond {
   --frame: conic-gradient(from var(--frame-turn), #e0f2fe, #a5f3fc, #ffffff, #c7d2fe, #fbcfe8, #e0f2fe);
   --glow: rgb(165 243 252 / 0.6);
 }
-.frame-cosmo {
+.frame-cosmos {
   --frame: conic-gradient(from var(--frame-turn), #f43f5e, #f59e0b, #84cc16, #06b6d4, #6366f1, #d946ef, #f43f5e);
   --glow: rgb(217 70 239 / 0.55);
 }
-.frame-cosmo::after {
+.frame-cosmos::after {
   animation-duration: 3s;
 }
 @keyframes frame-turn {
@@ -3151,11 +3152,13 @@ main:has(.reactions):not(:has(.game-bar)) {
 .missions h2 {
   margin: 0;
 }
-.missions .segmented {
+.missions .segmented,
+.visibility .segmented {
   margin-bottom: 0;
   flex-wrap: nowrap;
 }
-.missions .segmented button {
+.missions .segmented button,
+.visibility .segmented button {
   flex: 1 1 0;
   flex-direction: column;
   gap: 0.1rem;
@@ -3366,12 +3369,122 @@ main:has(.reactions):not(:has(.game-bar)) {
     display: none;
   }
 }
+.share-link {
+  width: 100%;
+}
+/* "or" between two ways to do the same thing, with a line on each side. */
+.or {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0.8rem 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.or::before,
+.or::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--line);
+}
+/* Creating a room and joining one: side by side under the name, or one below the other, with "or" between them. */
+.online-ways {
+  container-type: inline-size;
+  /* A line across the whole card sets the name apart. */
+  margin: 0.5rem -1rem 0;
+  padding: 1.1rem 1rem 0;
+  border-top: 1px solid var(--line);
+}
+.online-ways > div {
+  display: grid;
+  gap: 1rem;
+}
+.online-ways .or {
+  margin: 0;
+}
+@container (min-width: 26rem) {
+  .online-ways > div {
+    grid-template-columns: 2fr auto 3fr;
+  }
+  .online-ways .or {
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .online-ways .or::before,
+  .online-ways .or::after {
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+}
+.hint + .search-field {
+  margin-top: 0.6rem;
+}
+/* Inviting friends: plain rows with a line between them. A long list scrolls by itself, with the search above it always in sight. */
+.room-invites {
+  gap: 0;
+  max-height: max(12rem, 45dvh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* Room for the outline of the focused button, which would be cut. */
+  margin: 0.3rem -0.4rem 0;
+  padding: 0 0.4rem;
+}
+.room-invites .person {
+  flex-shrink: 0;
+  /* The buttons go below the name where they don't fit beside it. */
+  flex-wrap: wrap;
+  padding: 0.55rem 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+.room-invites > .muted {
+  padding: 0.55rem 0;
+}
+.room-invites .person + .person {
+  border-top: 1px solid var(--line);
+}
+.room-invites .person-main {
+  flex-basis: 7rem;
+}
+.room-invites .person-actions {
+  margin-left: auto;
+}
+.person-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.6rem;
+}
 .presence {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
   font-size: 0.8rem;
   color: var(--muted);
+}
+.notifiable {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: help;
+}
+.notifiable span {
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+/* A short explanation, over what it explains. */
+.tip {
+  max-width: min(17rem, calc(100vw - 1rem));
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--text);
+  font-size: 0.85rem;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.2);
+}
+.tip p {
+  margin: 0;
 }
 .presence-dot {
   width: 9px;
@@ -3626,6 +3739,10 @@ body:has(.reactions):not(:has(.game-bar)) .toasts {
   align-items: center;
   gap: 0.6rem;
   margin-bottom: 1rem;
+}
+/* A line of its own under the place of an invisible player. */
+.only-you {
+  display: block;
 }
 .records-trophy {
   color: var(--gold);

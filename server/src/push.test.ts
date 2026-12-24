@@ -46,7 +46,7 @@ describe('push notifications', () => {
     const invite = {
       kind: 'invite',
       name: 'Bruno',
-      gameId: 'tris',
+      gameId: 'tictactoe',
       code: 'ABCD',
       marathon: false,
       team: false,

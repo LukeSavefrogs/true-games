@@ -27,10 +27,10 @@ export function ConnectionNotice({ problem }: { problem: ConnectionProblem | nul
 
   const [Icon, title, text] =
     problem === 'updating'
-      ? [RefreshCw, t`Aggiornamento del server`, t`La partita riprende tra poco…`]
+      ? [RefreshCw, t`Server update`, t`The game resumes shortly…`]
       : problem === 'lost'
-        ? [WifiOff, t`Connessione persa`, t`Riconnessione in corso…`]
-        : [Hourglass, t`Il server non risponde`, t`Attendi: le mosse sono in pausa`];
+        ? [WifiOff, t`Connection lost`, t`Reconnecting…`]
+        : [Hourglass, t`The server isn't answering`, t`Please wait: moves are paused`];
   return (
     <>
       <div className="connection-veil" />

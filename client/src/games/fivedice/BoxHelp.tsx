@@ -18,7 +18,7 @@ export const BOX_HELP: Record<FiveDiceBox, { example: number[]; used: number[]; 
         {
           example: [face, face, other, face, 3 === face ? 5 : 3],
           used: [0, 1, 3],
-          text: () => t`Somma dei dadi che mostrano ${ph({ face })}.`,
+          text: () => t`Sum of the dice showing ${ph({ face })}.`,
         },
       ];
     }),
@@ -26,37 +26,37 @@ export const BOX_HELP: Record<FiveDiceBox, { example: number[]; used: number[]; 
   'three-kind': {
     example: [4, 4, 2, 4, 6],
     used: [0, 1, 2, 3, 4],
-    text: () => t`Almeno 3 dadi uguali: vale la somma di tutti i dadi.`,
+    text: () => t`At least 3 matching dice: worth the sum of all the dice.`,
   },
   'four-kind': {
     example: [3, 3, 3, 5, 3],
     used: [0, 1, 2, 3, 4],
-    text: () => t`Almeno 4 dadi uguali: vale la somma di tutti i dadi.`,
+    text: () => t`At least 4 matching dice: worth the sum of all the dice.`,
   },
   full: {
     example: [5, 2, 5, 2, 5],
     used: [0, 1, 2, 3, 4],
-    text: () => t`3 dadi uguali più altri 2 uguali: vale sempre ${ph({ full: P.full })} punti.`,
+    text: () => t`3 matching dice plus another 2 matching: always worth ${ph({ full: P.full })} points.`,
   },
   small: {
     example: [3, 1, 4, 2, 6],
     used: [0, 1, 2, 3],
-    text: () => t`4 numeri in fila (in qualsiasi ordine): vale sempre ${ph({ small: P.small })} punti.`,
+    text: () => t`4 numbers in a row (in any order): always worth ${ph({ small: P.small })} points.`,
   },
   large: {
     example: [5, 2, 4, 6, 3],
     used: [0, 1, 2, 3, 4],
-    text: () => t`5 numeri in fila (in qualsiasi ordine): vale sempre ${ph({ large: P.large })} punti.`,
+    text: () => t`5 numbers in a row (in any order): always worth ${ph({ large: P.large })} points.`,
   },
   five: {
     example: [6, 6, 6, 6, 6],
     used: [0, 1, 2, 3, 4],
-    text: () => t`5 dadi uguali: vale ${ph({ five: P.five })} punti.`,
+    text: () => t`5 matching dice: worth ${ph({ five: P.five })} points.`,
   },
   chance: {
     example: [1, 3, 4, 6, 6],
     used: [0, 1, 2, 3, 4],
-    text: () => t`Qualsiasi combinazione: vale la somma di tutti i dadi.`,
+    text: () => t`Any combination: worth the sum of all the dice.`,
   },
 };
 
@@ -80,7 +80,7 @@ export function BoxDialog({ box, onClose }: { box: FiveDiceBox; onClose: () => v
     <Dialog title={tr(BOX_NAMES[box])} className="fd-box-dialog" onClose={onClose}>
       <p>{BOX_HELP[box].text()}</p>
       <BoxExample box={box} />
-      <p className="fd-example-points">{t`In questo esempio: ${ph({ points: fiveDiceScore(box, BOX_HELP[box].example) })} punti`}</p>
+      <p className="fd-example-points">{t`In this example: ${ph({ points: fiveDiceScore(box, BOX_HELP[box].example) })} points`}</p>
     </Dialog>
   );
 }

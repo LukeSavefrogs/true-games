@@ -3,11 +3,11 @@ import { canReload, isBusy } from './reloadPaths';
 
 describe('pages the app can reload by itself', () => {
   it('reloads outside games', () => {
-    for (const path of ['/', '/games', '/game/tris', '/account']) expect(canReload(path)).toBe(true);
+    for (const path of ['/', '/games', '/game/tictactoe', '/account']) expect(canReload(path)).toBe(true);
   });
 
   it('never reloads during a game', () => {
-    for (const path of ['/room/ABCD', '/watch/ABCD', '/game/tris/cpu']) {
+    for (const path of ['/room/ABCD', '/watch/ABCD', '/game/tictactoe/cpu']) {
       expect(isBusy(path)).toBe(true);
       expect(canReload(path)).toBe(false);
     }

@@ -43,4 +43,4 @@ Elige tu avatar en el perfil. Cinco son libres; los demás se desbloquean jugand
 
 ## Clasificación
 
-La **Clasificación** ordena a los jugadores con cuenta, en general o por juego. La pestaña **Amigos** muestra solo a ti y a tus amigos. La pestaña **Récord** muestra los mejores resultados individuales, por juego y nivel.
+La **Clasificación** ordena a los jugadores con cuenta, en general o por juego, salvo quien tiene el [perfil invisible](account.md#visibilidad-del-perfil). La pestaña **Amigos** muestra solo a ti y a tus amigos. La pestaña **Récord** muestra los mejores resultados individuales, por juego y nivel.

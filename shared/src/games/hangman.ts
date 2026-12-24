@@ -16,15 +16,15 @@ export const HANGMAN_WORD_MAX = 30;
 export type HangmanMode = 'custom' | 'system';
 export type HangmanTimer = 'none' | 'letter' | 'word';
 export type HangmanWordCategory = keyof (typeof HANGMAN_WORDS)['it'];
-export type HangmanCategory = HangmanWordCategory | 'tutte';
+export type HangmanCategory = HangmanWordCategory | 'all';
 
 export const HANGMAN_CATEGORY_LABELS: Record<HangmanCategory, string> = {
-  tutte: msg('Tutte'),
-  animali: msg('Animali'),
-  citta: msg('Città'),
-  cibi: msg('Cibi'),
+  all: msg('All'),
+  animals: msg('Animals'),
+  cities: msg('Cities'),
+  food: msg('Food'),
   sport: msg('Sport'),
-  film: msg('Film e serie'),
+  film: msg('Films and series'),
 };
 
 const categoryChoices = Object.entries(HANGMAN_CATEGORY_LABELS).map(([value, label]) => ({ value, label }));
@@ -35,49 +35,49 @@ const categoryChoices = Object.entries(HANGMAN_CATEGORY_LABELS).map(([value, lab
  */
 const LANG_OPTION: GameOption = {
   id: 'lang',
-  label: msg('Lingua delle parole'),
+  label: msg('Language of the words'),
   default: DEFAULT_LANG,
   choices: [
-    { value: 'it', label: msg('Italiano') },
-    { value: 'en', label: msg('Inglese') },
-    { value: 'es', label: msg('Spagnolo') },
+    { value: 'it', label: msg('Italian') },
+    { value: 'en', label: msg('English') },
+    { value: 'es', label: msg('Spanish') },
   ],
 };
 
 const TIMER_OPTION: GameOption = {
   id: 'timer',
-  label: msg('Tempo'),
+  label: msg('Time'),
   default: 'none',
   // The numbers are HANGMAN_LETTER_SECONDS and HANGMAN_WORD_SECONDS (checked by the tests).
   choices: [
-    { value: 'none', label: msg('Senza limiti') },
-    { value: 'letter', label: msg('A tempo: 20 secondi per lettera') },
-    { value: 'word', label: msg('A tempo: 2 minuti per la parola') },
+    { value: 'none', label: msg('No limits') },
+    { value: 'letter', label: msg('Timed: 20 seconds per letter') },
+    { value: 'word', label: msg('Timed: 2 minutes for the word') },
   ],
 };
 
 const ENDS_OPTION: GameOption = {
   id: 'showEnds',
-  label: msg('Mostra prima e ultima lettera'),
-  description: msg('Altrimenti la parola parte completamente nascosta.'),
+  label: msg('Show the first and last letter'),
+  description: msg('Otherwise the word starts completely hidden.'),
   default: false,
 };
 
 export const HANGMAN_OPTIONS: readonly GameOption[] = [
   {
     id: 'mode',
-    label: msg('Modalità'),
+    label: msg('Mode'),
     default: 'system',
     choices: [
-      { value: 'system', label: msg('Sfida simultanea: stessa parola per tutti e due') },
-      { value: 'custom', label: msg('Parola a scelta: uno la scrive, l’altro indovina') },
+      { value: 'system', label: msg('Simultaneous challenge: the same word for both') },
+      { value: 'custom', label: msg('Your own word: one writes it, the other guesses') },
     ],
   },
   LANG_OPTION,
   {
     id: 'category',
-    label: msg('Categoria'),
-    default: 'tutte',
+    label: msg('Category'),
+    default: 'all',
     choices: categoryChoices,
     shownIf: (o) => o.mode !== 'custom',
   },
@@ -88,7 +88,7 @@ export const HANGMAN_OPTIONS: readonly GameOption[] = [
 /** Variants of a game against the computer (it always picks the word). */
 export const HANGMAN_CPU_OPTIONS: readonly GameOption[] = [
   LANG_OPTION,
-  { id: 'category', label: msg('Categoria'), default: 'tutte', choices: categoryChoices },
+  { id: 'category', label: msg('Category'), default: 'all', choices: categoryChoices },
   TIMER_OPTION,
   ENDS_OPTION,
 ];
@@ -152,13 +152,13 @@ export function hangmanCheckWord(
 ): { ok: true; word: string } | { ok: false; error: string } {
   const word = raw.trim().replace(/\s+/g, ' ').replace(/[’`]/g, "'").toUpperCase();
   if ([...word].some((ch) => ch !== ' ' && ch !== "'" && ch !== '-' && hangmanLetter(ch) === null)) {
-    return { ok: false, error: msg('Usa solo lettere, spazi e apostrofi') };
+    return { ok: false, error: msg('Use only letters, spaces and apostrophes') };
   }
   // The number is HANGMAN_WORD_MAX (checked by the tests).
-  if (word.length > HANGMAN_WORD_MAX) return { ok: false, error: msg('Al massimo 30 caratteri') };
-  if (lettersOf(word).length < 3) return { ok: false, error: msg('Servono almeno 3 lettere') };
+  if (word.length > HANGMAN_WORD_MAX) return { ok: false, error: msg('At most 30 characters') };
+  if (lettersOf(word).length < 3) return { ok: false, error: msg('At least 3 letters are needed') };
   if (showEnds && solved(word, hangmanEnds(word))) {
-    return { ok: false, error: msg('Con prima e ultima lettera scoperte non resterebbe niente da indovinare') };
+    return { ok: false, error: msg('With the first and last letter shown there would be nothing left to guess') };
   }
   return { ok: true, word };
 }
@@ -170,7 +170,7 @@ export function hangmanPickWord(
   lang: Lang = DEFAULT_LANG,
 ): { word: string; category: HangmanWordCategory } {
   const words: Record<HangmanWordCategory, readonly string[]> = HANGMAN_WORDS[lang];
-  const cats = category === 'tutte' ? (Object.keys(words) as HangmanWordCategory[]) : [category];
+  const cats = category === 'all' ? (Object.keys(words) as HangmanWordCategory[]) : [category];
   const pool = cats.flatMap((c) => words[c].map((word) => ({ word, category: c })));
   const usable = pool.filter((p) => !showEnds || !solved(p.word, hangmanEnds(p.word)));
   return randomItem(usable);
@@ -217,7 +217,7 @@ export const hangman: TurnBasedGame<HangmanState, HangmanMove> = {
   setup(players, options?: GameOptions) {
     const mode = pick<HangmanMode>(options?.mode, ['custom', 'system'], 'system');
     const timer = pick<HangmanTimer>(options?.timer, ['none', 'letter', 'word'], 'none');
-    const category = pick(options?.category, Object.keys(HANGMAN_CATEGORY_LABELS) as HangmanCategory[], 'tutte');
+    const category = pick(options?.category, Object.keys(HANGMAN_CATEGORY_LABELS) as HangmanCategory[], 'all');
     const lang = pick<Lang>(options?.lang, LANGS, DEFAULT_LANG);
     const now = Date.now();
     const s: HangmanState = {
@@ -249,15 +249,15 @@ export const hangman: TurnBasedGame<HangmanState, HangmanMove> = {
   },
 
   checkMove(s, move, player) {
-    if (s.winners) return fail(msg('La partita è finita'));
+    if (s.winners) return fail(msg('The game is over'));
     const me = s.players.indexOf(player);
-    if (me < 0) return fail(msg('Non sei in questa partita'));
+    if (me < 0) return fail(msg("You're not in this game"));
     const m = (typeof move === 'object' && move !== null ? move : {}) as Record<string, unknown>;
 
     if (s.word === null) {
-      if (me !== s.setter) return fail(msg("Aspetta che l'avversario scelga la parola"));
+      if (me !== s.setter) return fail(msg('Wait for your opponent to choose the word'));
       if (m.random === true) return { ok: true, move: { random: true } };
-      if (typeof m.word !== 'string') return fail(msg('Mossa non valida'));
+      if (typeof m.word !== 'string') return fail(msg('Invalid move'));
       const check = hangmanCheckWord(m.word, s.showEnds);
       if (!check.ok) return fail(check.error);
       const hint = typeof m.hint === 'string' ? m.hint.trim().slice(0, HANGMAN_HINT_MAX) : '';
@@ -265,10 +265,10 @@ export const hangman: TurnBasedGame<HangmanState, HangmanMove> = {
     }
 
     const board = s.boards.find((b) => b.player === me);
-    if (!board) return fail(msg('La parola l’hai scelta tu: guarda come se la cava!'));
+    if (!board) return fail(msg('You chose the word: watch how they do!'));
     const letter = typeof m.letter === 'string' ? hangmanLetter(m.letter) : null;
-    if (!letter || m.letter !== letter) return fail(msg('Lettera non valida'));
-    if (board.guessed.includes(letter)) return fail(msg('Lettera già usata'));
+    if (!letter || m.letter !== letter) return fail(msg('Invalid letter'));
+    if (board.guessed.includes(letter)) return fail(msg('Letter already used'));
     return { ok: true, move: { letter } };
   },
 
@@ -389,7 +389,7 @@ export function hangmanView(s: HangmanState, viewer: PlayerId | null, now = Date
     phase: over ? 'over' : s.word === null ? 'choose' : 'guess',
     word: over || (me >= 0 && me === s.setter) ? s.word : null,
     hint: s.hint,
-    category: (over || s.category !== 'tutte') && s.wordCategory ? HANGMAN_CATEGORY_LABELS[s.wordCategory] : null,
+    category: (over || s.category !== 'all') && s.wordCategory ? HANGMAN_CATEGORY_LABELS[s.wordCategory] : null,
     boards: s.boards.map((b) => {
       const visible = s.word !== null && (over || s.setter !== null || b.player === me);
       const shown = chars.map((ch) => {

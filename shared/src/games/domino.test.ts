@@ -303,7 +303,7 @@ describe('domino', () => {
   it('labels match the constants', () => {
     const labels = DOMINO_OPTIONS.flatMap((o) => o.choices.map((c) => c.label)).join(' ');
     for (const n of Object.values(DOMINO_TARGETS)) expect(labels).toContain(String(n));
-    for (const n of Object.values(DOMINO_TURN_SECONDS)) expect(labels).toContain(`${n} secondi`);
+    for (const n of Object.values(DOMINO_TURN_SECONDS)) expect(labels).toContain(`${n} seconds`);
   });
 
   it('plays in 2 or 4 and in couples only in 4', () => {

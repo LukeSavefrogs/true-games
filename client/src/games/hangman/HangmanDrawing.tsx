@@ -6,14 +6,7 @@ import { useId } from 'react';
 const GALLOWS = ['M8 132 H84', 'M28 132 V10', 'M24 10 H88', 'M28 32 L50 10', 'M84 10 V26'];
 
 /** The figure, one part per mistake, in this order. */
-export const HANGMAN_PARTS = [
-  msg`Testa`,
-  msg`Corpo`,
-  msg`Braccio destro`,
-  msg`Braccio sinistro`,
-  msg`Gamba destra`,
-  msg`Gamba sinistra`,
-];
+export const HANGMAN_PARTS = [msg`Head`, msg`Body`, msg`Right arm`, msg`Left arm`, msg`Right leg`, msg`Left leg`];
 const FIGURE = [
   'M84 26 a10 10 0 1 1 -0.01 0', // head
   'M84 46 V86', // body
@@ -43,7 +36,7 @@ export function HangmanDrawing({ misses, animate = true, className = '', label }
       role="img"
       aria-label={
         label ??
-        t`Errori: ${ph({ misses: Math.min(misses, HANGMAN_MAX_MISSES) })} su ${ph({ max: HANGMAN_MAX_MISSES })}`
+        t`Mistakes: ${ph({ misses: Math.min(misses, HANGMAN_MAX_MISSES) })} of ${ph({ max: HANGMAN_MAX_MISSES })}`
       }
     >
       <defs>

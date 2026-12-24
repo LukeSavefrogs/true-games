@@ -41,16 +41,16 @@ export function KabooRules() {
   const seconds = KABOO_PEEK_SECONDS;
   return (
     <RulesSections
-      goal={<p>{t`Avere il totale più basso con le tue carte coperte, ricordando dove sono quelle buone.`}</p>}
+      goal={<p>{t`Have the lowest total with your face-down cards, remembering where the good ones are.`}</p>}
       play={
         <>
           <p>
             <Trans>
-              Si gioca da 2 a 4. Ognuno riceve {hand} carte coperte in una griglia 2×2: all'inizio hai {seconds} secondi
-              per toccarne <b>{peeks}</b> e guardarle, poi si rigirano. Ricordale!
+              For 2 to 4 players. Everyone gets {hand} face-down cards in a 2×2 grid: at the start you have {seconds}{' '}
+              seconds to tap <b>{peeks}</b> and look at them, then they turn back over. Remember them!
             </Trans>
           </p>
-          <RulesExample className="kb-area" caption={t`Guardi 2 carte, le altre restano un mistero.`}>
+          <RulesExample className="kb-area" caption={t`You look at 2 cards, the others stay a mystery.`}>
             <CardFace card={card(13, 0)} />
             <CardFace card={card(9, 3)} />
             <CardBack />
@@ -58,64 +58,63 @@ export function KabooRules() {
           </RulesExample>
           <p>
             <Trans>
-              Al tuo turno <b>peschi dal mazzo</b> o <b>prendi la carta in cima agli scarti</b>. Puoi tenerla al posto
-              di una tua carta (che va negli scarti) oppure, se l'hai pescata dal mazzo, scartarla subito e usarne il
-              potere:
+              On your turn you <b>draw from the deck</b> or <b>take the top card of the discards</b>. You can keep it in
+              place of one of your cards (which goes to the discards) or, if you drew it from the deck, discard it right
+              away and use its power:
             </Trans>
           </p>
           <ul className="rules-tiles">
-            <Power cards={[card(7, 0), card(8)]}>{t`7 o 8: guardi di nascosto una tua carta coperta.`}</Power>
+            <Power cards={[card(7, 0), card(8)]}>{t`7 or 8: secretly look at one of your face-down cards.`}</Power>
             <Power
               cards={[card(9, 1), card(10, 3)]}
-            >{t`9 o 10: guardi di nascosto una carta coperta di un avversario.`}</Power>
+            >{t`9 or 10: secretly look at an opponent's face-down card.`}</Power>
             <Power cards={[card(11), card(12, 0)]}>
-              {t`Jack o Donna: scambi di posto due carte coperte sul tavolo (tue o degli avversari), senza guardarle.`}
+              {t`Jack or Queen: swap two face-down cards on the table (yours or your opponents'), without looking at them.`}
             </Power>
             <Power cards={[card(13, 2), card(13, 3)]}>
-              {t`Re nero, solo con la variante «Re nero: guarda una carta e scambia»: guardi una carta qualsiasi, poi puoi scambiarne due.`}
+              {t`Black King, only with the “Black King: look at a card and swap” variant: look at any card, then you may swap two.`}
             </Power>
           </ul>
           <p>
             <Trans>
-              <b>Scarto rapido:</b> quando qualcuno scarta, se ricordi di avere una carta uguale (es. un altro 4 o un
-              altro Jack) toccala subito, anche fuori turno: la scarti e resti con una carta in meno. Vale il più
-              veloce, finché il giocatore successivo non pesca. Se sbagli, la carta viene mostrata, torna al suo posto e
-              peschi una carta di penalità.
+              <b>Quick discard:</b> when someone discards, if you remember having a matching card (e.g. another 4 or
+              another Jack) tap it right away, even out of turn: you discard it and have one card fewer. The fastest
+              wins, until the next player draws. If you're wrong, the card is shown, goes back in place and you draw a
+              penalty card.
             </Trans>
           </p>
-          <RulesExample className="kb-area" caption={t`Sul 4 scartato butti il tuo 4: una carta in meno!`}>
+          <RulesExample className="kb-area" caption={t`On the discarded 4 you throw your 4: one card fewer!`}>
             <CardFace card={card(4, 0)} />
             <RulesArrow />
             <CardFace card={card(4, 3)} />
           </RulesExample>
           <p>
             <Trans>
-              Quando pensi di avere il totale più basso, al posto di pescare premi <b>«Change!»</b>: le tue carte
-              restano bloccate (nessuno può scambiarle) e gli altri giocano un ultimo turno a testa. Poi si scoprono
-              tutte le carte.
+              When you think you have the lowest total, press <b>“Change!”</b> instead of drawing: your cards are locked
+              (nobody can swap them) and everyone else plays one last turn. Then all the cards are revealed.
             </Trans>
           </p>
-          <p>{t`Prima della partita si sceglie la durata e se giocare senza limiti o a tempo (15 o 20 secondi per mossa: allo scadere il turno passa).`}</p>
+          <p>{t`Before the game you choose the length and whether to play without limits or timed (15 or 20 seconds per move: when time runs out, the turn passes).`}</p>
         </>
       }
       win={
         <>
-          <p>{t`Ogni carta vale dei punti: vince chi ne ha di meno.`}</p>
+          <p>{t`Every card is worth points: whoever has the fewest wins.`}</p>
           <table className="kb-values">
             <tbody>
               <Row cards={[card(0)]} value={<b>−1</b>} />
               <Row cards={[card(13, 0), card(13, 1)]} value={<b>0</b>} />
               <Row cards={[card(1, 3)]} value="1" />
-              <Row cards={[card(2, 1), card(10, 2)]} value={t`da 2 a 10, il loro numero`} />
+              <Row cards={[card(2, 1), card(10, 2)]} value={t`2 to 10, their number`} />
               <Row cards={[card(11, 0), card(12, 3), card(13, 2)]} value="10" />
             </tbody>
           </table>
-          <p>{t`Jolly −1, Re rosso (cuori e quadri) 0, Asso 1, dal 2 al 10 il loro valore, Jack, Donna e Re nero (picche e fiori) 10.`}</p>
+          <p>{t`Joker −1, red King (hearts and diamonds) 0, Ace 1, 2 to 10 their value, Jack, Queen and black King (spades and clubs) 10.`}</p>
           <p>
             <Trans>
-              <b>Mano secca:</b> vince chi ha meno punti quando si scoprono le carte. <b>A punti (50 o 100):</b> si
-              sommano i punti di ogni mano; appena qualcuno arriva alla soglia la partita finisce e vince chi ha il
-              totale più basso.
+              <b>Single hand:</b> whoever has the fewest points when the cards are revealed wins.{' '}
+              <b>To points (50 or 100):</b> the points of every hand add up; as soon as someone reaches the target the
+              game ends and the lowest total wins.
             </Trans>
           </p>
         </>

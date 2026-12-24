@@ -1,4 +1,4 @@
-import type { Lang } from '@veroplay/shared';
+import type { Lang, Visibility } from '@veroplay/shared';
 import { sql } from 'drizzle-orm';
 import { check, index, uniqueIndex, integer, primaryKey, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 
@@ -52,6 +52,8 @@ export const users = sqliteTable(
     frame: text('frame'),
     /** Language of the site (see shared/src/i18n.ts), null until chosen. */
     lang: text('lang').$type<Lang>(),
+    /** Who can find the account (see VISIBILITIES). */
+    visibility: text('visibility').$type<Visibility>().notNull().default('public'),
     /** Kinds of push notification turned off (see PUSH_KINDS), comma-separated; null for none. */
     pushOff: text('push_off'),
     createdAt: text('created_at').notNull(),

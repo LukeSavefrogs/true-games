@@ -59,8 +59,8 @@ describe('sketch & guess', () => {
   it('has a winner, unlike the classic mode', () => {
     expect(roomHasWinner('drawpass', { mode: 'guess' })).toBe(true);
     expect(roomHasWinner('drawpass', { mode: 'classic' })).toBe(false);
-    expect(roomHasWinner('segreti', {})).toBe(false);
-    expect(roomHasWinner('tris', {})).toBe(true);
+    expect(roomHasWinner('papersecrets', {})).toBe(false);
+    expect(roomHasWinner('tictactoe', {})).toBe(true);
   });
 
   it('shows only the options of the chosen mode', () => {

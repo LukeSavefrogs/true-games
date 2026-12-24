@@ -34,10 +34,10 @@ export function MemoryBoard({ view, revealing, disabled, onPlay, name, halo }: P
         const n = i + 1;
         const label =
           taken !== null
-            ? t`Carta ${ph({ n })}: presa da ${ph({ name: name(view.players[taken]) })}`
+            ? t`Card ${ph({ n })}: taken by ${ph({ name: name(view.players[taken]) })}`
             : up && picture !== null
-              ? t`Carta ${ph({ n })}: figura ${ph({ k: picture + 1 })}`
-              : t`Carta ${ph({ n })}: coperta`;
+              ? t`Card ${ph({ n })}: picture ${ph({ k: picture + 1 })}`
+              : t`Card ${ph({ n })}: face down`;
         return (
           <Button
             key={i}

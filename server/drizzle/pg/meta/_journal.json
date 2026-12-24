@@ -134,6 +134,20 @@
       "when": 1798040504862,
       "tag": "20261223154144_add_result_options",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1798050737212,
+      "tag": "20261223183217_add_user_visibility",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1798118021322,
+      "tag": "20261224131341_rename_saved_ids",
+      "breakpoints": true
     }
   ]
 }

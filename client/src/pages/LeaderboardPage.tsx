@@ -1,6 +1,6 @@
-import { t } from '@lingui/core/macro';
-import { hasWinner, type GameId, type LeaderboardRow, type PlayerStats } from '@veroplay/shared';
-import { Medal, Trophy } from 'lucide-react';
+import { ph, plural, t } from '@lingui/core/macro';
+import { hasWinner, type GameId, type HiddenPlace, type LeaderboardRow, type PlayerStats } from '@veroplay/shared';
+import { Ghost, Medal, Trophy } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { SwitchTabs } from '../components/ui/SwitchTabs';
@@ -15,17 +15,21 @@ import { useAccount } from '../net/account';
 import { request } from '../net/socket';
 import { RecordsBoard } from './RecordsBoard';
 
-type Tab = 'globale' | 'amici' | 'personale' | 'record';
+type Tab = 'global' | 'friends' | 'personal' | 'record';
 
 export function LeaderboardPage() {
   const account = useAccount();
-  const [tab, setTab] = useState<Tab>('globale');
+  const [tab, setTab] = useState<Tab>('global');
   const [gameId, setGameId] = useState<string | null>(null);
   const [rows, setRows] = useState<LeaderboardRow[] | null>(null);
+  // Your place when invisible: apart, as the others don't see you.
+  const [mine, setMine] = useState<HiddenPlace | null>(null);
   const [stats, setStats] = useState<PlayerStats | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
-  const friends = tab === 'amici';
+  const friends = tab === 'friends';
+  const invisible = account?.visibility === 'invisible';
+  const place = invisible && (tab === 'global' || friends) ? mine : null;
 
   useEffect(() => {
     if (tab === 'record') return;
@@ -38,6 +42,7 @@ export function LeaderboardPage() {
       if (!alive) return;
       setError(!lb.ok ? tError(lb) : !me.ok ? tError(me) : null);
       setRows(lb.ok ? lb.rows : []);
+      setMine((lb.ok && lb.mine) || null);
       setStats(me.ok ? me.stats : null);
     })();
     return () => {
@@ -50,15 +55,15 @@ export function LeaderboardPage() {
   return (
     <div className="leaderboard-page">
       <h1 className="with-icon">
-        <Trophy size={30} /> {t`Classifica`}
+        <Trophy size={30} /> {t`Leaderboard`}
       </h1>
       <SwitchTabs
         className="segmented leaderboard-tabs"
-        label={t`Classifica`}
+        label={t`Leaderboard`}
         tabs={[
-          { value: 'globale', label: t`Globale` },
-          { value: 'amici', label: t`Amici` },
-          { value: 'personale', label: t`Personale` },
+          { value: 'global', label: t`Global` },
+          { value: 'friends', label: t`Friends` },
+          { value: 'personal', label: t`Personal` },
           { value: 'record', label: t`Record` },
         ]}
         value={tab}
@@ -67,26 +72,32 @@ export function LeaderboardPage() {
         {error && tab !== 'record' && <RetryError error={error} onRetry={() => setAttempt((n) => n + 1)} />}
         {account === null && (
           <p className="muted">
-            {t`In classifica ci sono solo i giocatori registrati.`} <Link to="/account">{t`Registrati`}</Link>{' '}
-            {t`per entrarci: i punti che hai già fatto su questo dispositivo restano tuoi.`}
+            {t`Only registered players appear on the leaderboard.`} <Link to="/account">{t`Sign up`}</Link>{' '}
+            {t`to join it: the points you already scored on this device stay yours.`}
           </p>
         )}
 
-        {tab === 'amici' && account && rows?.length === 1 && (
+        {invisible && tab !== 'personal' && !place && (
           <p className="muted">
-            {t`Qui ti confronti solo con i tuoi amici.`} <Link to="/friends">{t`Aggiungi amici`}</Link>
+            {t`Your profile is invisible: you don't appear in the leaderboards.`} <Link to="/account">{t`Change`}</Link>
+          </p>
+        )}
+
+        {tab === 'friends' && account && rows?.length === (invisible ? 0 : 1) && (
+          <p className="muted">
+            {t`Here you compare yourself with your friends only.`} <Link to="/friends">{t`Add friends`}</Link>
           </p>
         )}
 
         {tab === 'record' && <RecordsBoard />}
 
-        {(tab === 'globale' || tab === 'amici') && (
+        {(tab === 'global' || tab === 'friends') && (
           <>
             <Choice
               className="chips game-chips"
-              label={t`Gioco`}
+              label={t`Game`}
               options={[
-                { value: '', label: t`Tutti` },
+                { value: '', label: t`All` },
                 ...onlineGameList.map((g) => ({
                   value: g.id as string,
                   label: (
@@ -99,17 +110,26 @@ export function LeaderboardPage() {
               value={gameId ?? ''}
               onChange={(id) => setGameId(id || null)}
             />
-            {rows && rows.length === 0 && !friends && (
-              <p className="muted">{t`Nessuna partita online ancora. Sii il primo!`}</p>
+            {rows && rows.length === 0 && !friends && !place && (
+              <p className="muted">{t`No online games yet. Be the first!`}</p>
+            )}
+            {place && (
+              <section className="card records-mine hidden-place">
+                <Ghost size={22} aria-hidden />
+                <span>
+                  {t`Your place: #${ph({ rank: place.rank })} · ${plural(place.points, { one: '# point', other: '# points' })}`}
+                  <small className="muted only-you">{t`Only visible to you`}</small>
+                </span>
+              </section>
             )}
             {rows && rows.length > 0 && (
               <table className="board">
                 <thead>
                   <tr>
                     <th>#</th>
-                    <th>{t`Giocatore`}</th>
-                    <th>{t`Punti`}</th>
-                    <th title={t`Vittorie / Pareggi / Sconfitte`}>{t`V/P/S`}</th>
+                    <th>{t`Player`}</th>
+                    <th>{t`Points`}</th>
+                    <th title={t`Wins / Draws / Losses`}>{t`W/D/L`}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -133,7 +153,7 @@ export function LeaderboardPage() {
           </>
         )}
 
-        {tab === 'personale' && stats && (
+        {tab === 'personal' && stats && (
           <>
             <section className="card">
               <LevelBar points={stats.total.points} />
@@ -141,38 +161,38 @@ export function LeaderboardPage() {
             <div className="stat-grid">
               <div className="stat">
                 <b>{stats.total.points}</b>
-                <small>{t`punti`}</small>
+                <small>{t`points`}</small>
               </div>
               <div className="stat">
                 <b>{stats.total.rank ? `#${stats.total.rank}` : '–'}</b>
-                <small>{t`posizione`}</small>
+                <small>{t`rank`}</small>
               </div>
               <div className="stat">
                 <b>{stats.total.wins}</b>
-                <small>{t`vittorie`}</small>
+                <small>{t`wins`}</small>
               </div>
               <div className="stat">
                 <b>{stats.total.draws}</b>
-                <small>{t`pareggi`}</small>
+                <small>{t`draws`}</small>
               </div>
               <div className="stat">
                 <b>{stats.total.losses}</b>
-                <small>{t`sconfitte`}</small>
+                <small>{t`losses`}</small>
               </div>
               <div className="stat">
                 <b>{played > 0 ? `${Math.round((stats.total.wins / played) * 100)}%` : '–'}</b>
-                <small>{t`vinte`}</small>
+                <small>{t`won`}</small>
               </div>
             </div>
             {stats.perGame.length > 0 && (
               <>
-                <h2>{t`Per gioco`}</h2>
+                <h2>{t`By game`}</h2>
                 <GameStats perGame={stats.perGame} />
               </>
             )}
-            <h2>{t`Ultime partite`}</h2>
+            <h2>{t`Recent games`}</h2>
             {stats.recent.length === 0 ? (
-              <p className="muted">{t`Gioca una partita online per guadagnare punti.`}</p>
+              <p className="muted">{t`Play an online game to earn points.`}</p>
             ) : (
               <ul className="recent">
                 {stats.recent.map((r, i) => (
@@ -180,8 +200,8 @@ export function LeaderboardPage() {
                     <span>{tr(findGame(r.gameId)?.name ?? r.gameId)}</span>
                     <span>
                       {hasWinner(r.gameId as GameId) || r.outcome !== 'draw'
-                        ? { win: t`Vittoria`, draw: t`Pareggio`, loss: t`Sconfitta` }[r.outcome]
-                        : t`Partita conclusa`}
+                        ? { win: t`Win`, draw: t({ message: 'Draw', context: 'result' }), loss: t`Loss` }[r.outcome]
+                        : t({ message: 'Completed', context: 'game' })}
                     </span>
                     <b>+{r.points}</b>
                   </li>

@@ -1,125 +1,74 @@
-import { Form } from '@base-ui/react/form';
-import { Trans } from '@lingui/react/macro';
 import { ph, t } from '@lingui/core/macro';
 import { TOURNAMENT_BONUS, TOURNAMENT_SIZES, type TournamentSize } from '@veroplay/shared';
-import { ArrowLeft, Globe, Network } from 'lucide-react';
-import { useEffect, useState, type FormEvent } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { ArrowLeft, Network } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router';
 import { Choice } from '../components/ui/Choice';
-import { useSuspendedConfirm } from '../components/SuspendedGuard';
-import { tError } from '../i18n';
-import { useAccount } from '../net/account';
+import { OnlinePlay } from '../components/OnlinePlay';
 import { leaveIdleRoom } from '../net/activeGame';
 import { request } from '../net/socket';
-import { getName, saveName } from '../net/storage';
 import { GamePicker } from './TournamentParts';
-import { CodeField } from '../components/ui/CodeField';
-import { TextField } from '../components/ui/TextField';
-import { Button } from '../components/ui/Button';
 
 /** Tournament setup: the game and how many players; the rules are chosen in the room. */
 export function TournamentPage() {
-  const navigate = useNavigate();
-  const account = useAccount();
   const [gameId, setGameId] = useState<string | null>(null);
+  // Asked for a room without a game: said over the games, until one is chosen.
+  const [gameMissing, setGameMissing] = useState(false);
+  const picker = useRef<HTMLElement>(null);
   const [size, setSize] = useState<TournamentSize>(6);
-  const [guestName, setName] = useState(getName());
-  const name = account ? account.username : guestName;
-  const [code, setCode] = useState('');
-  const [error, setError] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
-  // Creating a room ends the single-player games left halfway, once confirmed.
-  const suspended = useSuspendedConfirm();
 
   useEffect(leaveIdleRoom, []);
 
-  async function create() {
-    if (!name.trim() || !gameId) return;
-    if (!account) saveName(name);
-    setBusy(true);
-    const res = await request((s) => s.emitWithAck('room:create', { gameId, name, tournament: { size } }));
-    setBusy(false);
-    if (res.ok) navigate(`/room/${res.code}`);
-    else setError(tError(res));
-  }
+  const create = (name: string) =>
+    request((s) => s.emitWithAck('room:create', { gameId: gameId ?? '', name, tournament: { size } }));
 
-  function join(e: FormEvent) {
-    e.preventDefault();
-    if (!name.trim() || !code.trim()) return;
-    if (!account) saveName(name);
-    navigate(`/room/${code.trim().toUpperCase()}`);
+  /** Takes the player to the first game to choose. */
+  function showGames() {
+    setGameMissing(true);
+    picker.current?.scrollIntoView();
+    picker.current?.querySelector('button')?.focus();
   }
 
   return (
     <div className="form-page tournament-page">
       <div className="room-head">
         <Link to="/games" className="back">
-          <ArrowLeft size={18} /> {t`Giochi`}
+          <ArrowLeft size={18} /> {t`Games`}
         </Link>
       </div>
       <h1 className="with-icon">
-        <Network size={30} /> {t`Torneo`}
+        <Network size={30} /> {t`Tournament`}
       </h1>
-      <p className="muted">{t`Sfide uno contro uno a eliminazione diretta, online: chi perde esce, chi vince va avanti fino alla finale.`}</p>
+      <p className="muted">{t`Online one-on-one knockout matches: lose and you're out, win and you go on, up to the final.`}</p>
 
       <div className="tournament-setup">
-        <section className="card stack">
-          <h2>{t`Scegli il gioco`}</h2>
+        <section ref={picker} className="card stack">
+          <h2>{t`Choose the game`}</h2>
+          {gameMissing && !gameId && <p className="error">{t`Choose the game first.`}</p>}
           <GamePicker selected={gameId} onPick={setGameId} />
         </section>
 
         <div className="tournament-side">
           <section className="card stack">
-            <h2>{t`Quanti giocatori?`}</h2>
+            <h2>{t`How many players?`}</h2>
             <Choice
-              label={t`Quanti giocatori?`}
+              label={t`How many players?`}
               options={TOURNAMENT_SIZES.map((n) => ({ value: n, label: n }))}
               value={size}
               onChange={setSize}
             />
             <ul className="marathon-rules">
-              <li>{t`Il tabellone è a sorte: due giocatori saltano il primo turno.`}</li>
-              <li>{t`In caso di pareggio si rigioca; dopo 3 pareggi decide la sorte.`}</li>
+              <li>{t`The bracket is drawn at random: two players skip the first round.`}</li>
+              <li>{t`A draw is played again; after 3 draws, the match is decided at random.`}</li>
               <li>
-                {t`Ogni partita dà i suoi punti, e chi vince il torneo guadagna un bonus: +${ph({ bonus6: TOURNAMENT_BONUS[6] })} con 6 giocatori, +${ph({ bonus14: TOURNAMENT_BONUS[14] })} con 14, se le sue partite durano in media almeno un minuto.`}
+                {t`Every game gives its points, and the winner of the tournament earns a bonus: +${ph({ bonus6: TOURNAMENT_BONUS[6] })} with 6 players, +${ph({ bonus14: TOURNAMENT_BONUS[14] })} with 14, if their games last at least a minute on average.`}
               </li>
             </ul>
           </section>
 
-          <section className="card stack">
-            <h2 className="with-icon">
-              <Globe size={20} /> {t`Gioca online`}
-            </h2>
-            {account ? (
-              <p>
-                <Trans>
-                  Giochi come <strong>{account.username}</strong>
-                </Trans>
-              </p>
-            ) : (
-              <>
-                <TextField label={t`Il tuo nome`} value={guestName} maxLength={20} onValueChange={setName} />
-              </>
-            )}
-            <Button
-              className="btn primary"
-              onClick={() => suspended.ask(() => void create())}
-              disabled={!name.trim() || !gameId || busy}
-            >
-              {t`Crea una stanza`}
-            </Button>
-            {!gameId && <p className="hint">{t`Prima scegli il gioco.`}</p>}
-            <Form className="row" onSubmit={join}>
-              <CodeField value={code} onChange={setCode} />
-              <Button type="submit" className="btn" disabled={!name.trim() || code.trim().length < 4}>
-                {t`Entra`}
-              </Button>
-            </Form>
-            {error && <p className="error">{error}</p>}
-          </section>
+          <OnlinePlay create={create} missing={gameId ? null : { text: t`Choose the game first.`, show: showGames }} />
         </div>
       </div>
-      {suspended.dialog}
     </div>
   );
 }

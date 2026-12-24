@@ -27,7 +27,7 @@ export function GameOptionsForm({ defs, values, onChange, players }: Props) {
   );
   return (
     <fieldset className="game-options">
-      <legend>{t`Regole`}</legend>
+      <legend>{t`Rules`}</legend>
       {shown.map((o) =>
         o.choices?.some((c) => c.steps) ? (
           <ChoiceCards

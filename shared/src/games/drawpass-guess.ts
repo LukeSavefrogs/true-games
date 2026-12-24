@@ -63,23 +63,23 @@ const guessing = (values: GameOptions) => values.mode === 'guess';
 export const SKETCH_OPTIONS: readonly GameOption[] = [
   {
     id: 'rounds',
-    label: msg('Numero di giri'),
-    description: msg('In ogni giro disegnano tutti, una volta a testa.'),
+    label: msg('Number of rounds'),
+    description: msg('In each round everyone draws once.'),
     default: '3',
     choices: ['2', '3', '4', '5'].map((value) => ({ value, label: value })),
     shownIf: guessing,
   },
   {
     id: 'seconds',
-    label: msg('Tempo per turno'),
+    label: msg('Time per turn'),
     default: '80',
     choices: ['60', '80', '100'].map((value) => ({ value, label: `${value} s` })),
     shownIf: guessing,
   },
   {
     id: 'words',
-    label: msg('Parole personalizzate'),
-    description: msg('Separate da virgole. Si aggiungono a quelle del gioco, e gli altri non le vedono.'),
+    label: msg('Custom words'),
+    description: msg("Separated by commas. They are added to the game's words, and the others don't see them."),
     default: '',
     text: {
       max: SKETCH_WORDS_MAX * (SKETCH_WORD_MAX + 2),
@@ -330,35 +330,35 @@ export const sketchGuess = {
 
   checkMove(s: SketchState, raw: unknown, player: PlayerId): MoveCheck<SketchMove> {
     const me = s.players.indexOf(player);
-    if (me < 0) return fail(msg('Non sei in questa partita'));
-    if (s.phase === 'over') return fail(msg('La partita è finita'));
+    if (me < 0) return fail(msg("You're not in this game"));
+    if (s.phase === 'over') return fail(msg('The game is over'));
     const move = (typeof raw === 'object' && raw !== null ? raw : {}) as Record<string, unknown>;
     const { turn } = move;
-    if (!isIndex(turn) || turn > s.turn) return fail(msg('Mossa non valida'));
+    if (!isIndex(turn) || turn > s.turn) return fail(msg('Invalid move'));
     const drawing = me === sketchDrawer(s);
     const late: MoveCheck<SketchMove> = { ok: true, move: { late: true } };
     if ('pick' in move) {
       if (turn < s.turn) return late;
-      if (!drawing) return fail(msg('Non tocca a te disegnare'));
+      if (!drawing) return fail(msg("It's not your turn to draw"));
       if (s.phase !== 'choose') return late;
       const { pick } = move;
       return isIndex(pick) && pick < s.choices[turn].length
         ? { ok: true, move: { turn, pick } }
-        : fail(msg('Mossa non valida'));
+        : fail(msg('Invalid move'));
     }
     if ('guess' in move) {
       if (turn < s.turn || s.phase === 'recap') return late;
-      if (drawing) return fail(msg('Chi disegna non può scrivere in chat'));
-      if (s.phase !== 'draw') return fail(msg('Aspetta che inizi il disegno'));
-      if (s.gained[me] !== null) return fail(msg('Hai già indovinato'));
+      if (drawing) return fail(msg("Whoever draws can't write in the chat"));
+      if (s.phase !== 'draw') return fail(msg('Wait for the drawing to start'));
+      if (s.gained[me] !== null) return fail(msg('You have already guessed it'));
       const guess = typeof move.guess === 'string' ? cleanGuess(move.guess) : '';
-      return guess ? { ok: true, move: { turn, guess } } : fail(msg('Scrivi qualcosa prima di inviare'));
+      return guess ? { ok: true, move: { turn, guess } } : fail(msg('Write something before sending'));
     }
     if (turn < s.turn) return late;
-    if (!drawing) return fail(msg('Non tocca a te disegnare'));
+    if (!drawing) return fail(msg("It's not your turn to draw"));
     if (s.phase !== 'draw' || move.rev !== s.rev) return late;
     const change = readChange(s.strokes, move);
-    return change ? { ok: true, move: { turn, rev: s.rev, ...change } } : fail(msg('Disegno non valido'));
+    return change ? { ok: true, move: { turn, rev: s.rev, ...change } } : fail(msg('Invalid drawing'));
   },
 
   applyMove(s: SketchState, move: SketchMove, player: PlayerId): SketchState {

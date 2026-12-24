@@ -326,13 +326,13 @@ export function FleetPlacement({
 
   return (
     <div className={`stack center bs-placement ${dragging ? 'dragging' : ''}`}>
-      <p className="status">{t`Schiera la tua flotta`}</p>
+      <p className="status">{t`Deploy your fleet`}</p>
       <p className="hint">
         {complete
-          ? t`Trascina o tocca una nave per spostarla, doppio tocco per ruotarla, poi conferma.`
-          : t`Scegli una nave e tocca dove va la prua, oppure trascinala sul mare; doppio tocco per ruotarla. Non si può mettere sulle isole.`}
+          ? t`Drag or tap a ship to move it, double tap to rotate it, then confirm.`
+          : t`Pick a ship and tap the cell for its bow, or drag it onto the sea; double tap to rotate it. Ships can't go on islands.`}
       </p>
-      <div className="bs-fleet" role="group" aria-label={t`Le tue navi`}>
+      <div className="bs-fleet" role="group" aria-label={t`Your ships`}>
         {BATTLESHIP_FLEET.map((size, i) => (
           <Button
             key={i}
@@ -340,7 +340,7 @@ export function FleetPlacement({
             onClick={() => !byPointer() && tapShip(i)}
             onPointerDown={(e) => startDrag(e, i, Math.floor((size - 1) / 2))}
             aria-pressed={selected === i}
-            aria-label={plural(size, { one: 'Nave da # casella', other: 'Nave da # caselle' })}
+            aria-label={plural(size, { one: '# cell ship', other: '# cell ship' })}
           >
             <span className="bs-fleet-shape" style={{ width: size * 18 }}>
               <ShipShape index={i} size={size} />
@@ -356,7 +356,7 @@ export function FleetPlacement({
           preview={preview}
           onCell={tap}
           onHover={setHover}
-          label={t`Il tuo mare`}
+          label={t`Your sea`}
         />
       </div>
       <div className="bs-actions">
@@ -364,15 +364,15 @@ export function FleetPlacement({
           <RotateCw size={16} />{' '}
           {/* Both labels take up room, so the button keeps its width and the others don't move. */}
           <span className="bs-orient">
-            <span aria-hidden={vertical} className={vertical ? 'off' : ''}>{t`Orizzontale`}</span>
-            <span aria-hidden={!vertical} className={vertical ? '' : 'off'}>{t`Verticale`}</span>
+            <span aria-hidden={vertical} className={vertical ? 'off' : ''}>{t`Horizontal`}</span>
+            <span aria-hidden={!vertical} className={vertical ? '' : 'off'}>{t`Vertical`}</span>
           </span>
         </Button>
         <Button className="btn with-icon" onClick={shuffle}>
-          <Shuffle size={16} /> {t`Posizionamento casuale`}
+          <Shuffle size={16} /> {t`Random placement`}
         </Button>
         <Button className="btn with-icon" onClick={clear} disabled={placed.length === 0}>
-          <Eraser size={16} /> {t`Svuota`}
+          <Eraser size={16} /> {t`Clear`}
         </Button>
       </div>
       <Button
@@ -380,7 +380,7 @@ export function FleetPlacement({
         disabled={!complete}
         onClick={() => onDone(slots as BattleshipPlacement[])}
       >
-        <Check size={16} /> {t`Conferma la flotta`}
+        <Check size={16} /> {t`Confirm the fleet`}
       </Button>
       {/* The ship follows the pointer while it is off the sea. */}
       {dragging && dragging.cell === null && (

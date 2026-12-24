@@ -38,65 +38,65 @@ export function DrawPassRules() {
     <RulesSections
       goal={
         <>
-          <p>{t`Classica: passarsi frasi e disegni come nel telefono senza fili, e ridere di come si trasformano.`}</p>
-          <p>{t`Sketch & Guess: indovinare per primi il disegno degli altri, mentre lo fanno.`}</p>
+          <p>{t`Classic: pass sentences and drawings along as in the telephone game, and laugh at how they change.`}</p>
+          <p>{t`Sketch & Guess: be the first to guess what the others are drawing, while they draw it.`}</p>
         </>
       }
       play={
         <>
-          <p>{t`L'host sceglie la modalità nella stanza, prima di iniziare.`}</p>
-          <h4>{t`Classica`}</h4>
-          <p>{t`Ogni giocatore ha un album. Si gioca tutti insieme, e a ogni turno gli album passano al giocatore dopo.`}</p>
+          <p>{t`The host picks the mode in the room, before starting.`}</p>
+          <h4>{t`Classic`}</h4>
+          <p>{t`Every player has an album. Everyone plays at the same time, and each turn the albums move to the next player.`}</p>
           <ol>
             <li>
               <Trans>
-                <b>Scrivi</b> una frase: hai {writeSeconds} secondi.
+                <b>Write</b> a sentence: you have {writeSeconds} seconds.
               </Trans>
             </li>
             <li>
               <Trans>
-                <b>Disegna</b> la frase che ricevi: hai {drawMinutes} minuti.
+                <b>Draw</b> the sentence you receive: you have {drawMinutes} minutes.
               </Trans>
             </li>
             <li>
               <Trans>
-                <b>Indovina</b> il disegno che ricevi: hai {guessSeconds} secondi. Poi si torna a disegnare.
+                <b>Guess</b> the drawing you receive: you have {guessSeconds} seconds. Then it's back to drawing.
               </Trans>
             </li>
           </ol>
           <RulesExample
-            caption={t`Vedi solo il passaggio prima del tuo: la frase o il disegno.`}
+            caption={t`You only see the step before yours: the sentence or the drawing.`}
             className="dp-example"
           >
-            <span className="dp-sentence">{t`Una casa al sole`}</span>
+            <span className="dp-sentence">{t`A house in the sun`}</span>
             <RulesArrow />
-            <Drawing strokes={EXAMPLE} label={t`Una casa al sole`} />
+            <Drawing strokes={EXAMPLE} label={t`A house in the sun`} />
             <RulesArrow />
-            <span className="dp-sentence">{t`Vacanze in campagna`}</span>
+            <span className="dp-sentence">{t`A holiday in the country`}</span>
           </RulesExample>
           <ul>
-            <li>{t`Appena tutti hanno inviato, si passa al turno dopo. Se il tempo finisce, si invia da solo quello che hai fatto.`}</li>
-            <li>{t`Da 3 a 10 giocatori si fanno tanti turni quanti sono i giocatori. L'host sceglie se scrivete voi le frasi o se le genera il gioco: in quel caso si parte subito dal disegno.`}</li>
-            <li>{t`In 2 giocatori le frasi le genera sempre il gioco, e le vede solo chi disegna. A turno disegnate e indovinate, ogni volta con una frase nuova, per 4 o 6 turni a scelta dell'host.`}</li>
+            <li>{t`As soon as everyone has sent, the next turn starts. If time runs out, what you have done is sent by itself.`}</li>
+            <li>{t`With 3 to 10 players there are as many turns as players. The host chooses whether you write the sentences or the game makes them up: then you start straight from the drawing.`}</li>
+            <li>{t`With 2 players the game always makes up the sentences, and only the one drawing sees them. Take turns drawing and guessing, each time with a new sentence, for 4 or 6 turns as the host chooses.`}</li>
           </ul>
           <h4>Sketch &amp; Guess</h4>
           <ol>
-            <li>{t`A turno, un giocatore ha ${chooseSeconds} secondi per scegliere una parola tra tre, poi la disegna.`}</li>
-            <li>{t`Gli altri vedono il disegno mentre nasce e scrivono in chat che cos'è. Con il tempo compaiono una o due lettere della parola.`}</li>
-            <li>{t`Se la risposta è quasi giusta, solo tu leggi "Fuochino!". Se è giusta, gli altri sanno che hai indovinato, ma non la parola.`}</li>
-            <li>{t`Il turno finisce quando hanno indovinato tutti, o quando scade il tempo. In ogni giro disegnano tutti una volta.`}</li>
+            <li>{t`In turn, a player has ${chooseSeconds} seconds to pick one word out of three, then draws it.`}</li>
+            <li>{t`The others see the drawing as it is made and write in the chat what it is. As time passes, one or two letters of the word appear.`}</li>
+            <li>{t`If your answer is almost right, only you read "So close!". If it's right, the others know that you guessed, but not the word.`}</li>
+            <li>{t`The turn ends when everyone has guessed, or when the time is up. In each round everyone draws once.`}</li>
           </ol>
           <ul>
-            <li>{t`Chi indovina prende da ${guessMax} a ${guessMin} punti: più è veloce, più ne prende.`}</li>
-            <li>{t`Chi disegna prende fino a ${drawMax} punti, in base a quanti indovinano. Non può scrivere in chat, e non vale scrivere la parola sul foglio.`}</li>
-            <li>{t`L'host sceglie da 2 a 5 giri, il tempo per turno (60, 80 o 100 secondi) e, se vuole, aggiunge parole sue.`}</li>
+            <li>{t`Whoever guesses gets from ${guessMax} to ${guessMin} points: the faster, the more.`}</li>
+            <li>{t`Whoever draws gets up to ${drawMax} points, depending on how many guess. They can't write in the chat, and writing the word on the sheet is not allowed.`}</li>
+            <li>{t`The host picks from 2 to 5 rounds, the time per turn (60, 80 or 100 seconds) and can add their own words.`}</li>
           </ul>
         </>
       }
       win={
         <>
-          <p>{t`Classica: non vince nessuno. Alla fine l'host sfoglia gli album per tutti, un passaggio alla volta. Online tutti ricevono gli stessi punti, come in un pareggio.`}</p>
-          <p>{t`Sketch & Guess: vince chi ha più punti alla fine dei giri.`}</p>
+          <p>{t`Classic: nobody wins. At the end the host turns the pages of the albums for everyone, one step at a time. Online everyone gets the same points, as in a draw.`}</p>
+          <p>{t`Sketch & Guess: whoever has the most points at the end of the rounds wins.`}</p>
         </>
       }
     />

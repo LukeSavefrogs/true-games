@@ -9,54 +9,54 @@ export function RpsRules() {
   const seconds = RPS_TIMER_SECONDS;
   return (
     <RulesSections
-      goal={<p>{t`Battere l'avversario scegliendo il simbolo giusto, round dopo round.`}</p>}
+      goal={<p>{t`Beat your opponent by choosing the right sign, round after round.`}</p>}
       play={
         <>
           <p>
             <Trans>
-              A ogni round tutti e due scelgono <b>in segreto</b> un simbolo: dell'avversario vedi solo che ha scelto.
-              Quando avete confermato, al grido di «Sasso… Carta… Forbice!» i simboli si scoprono insieme.
+              Each round both players choose a sign <b>in secret</b>: you only see that your opponent has chosen. Once
+              you've both confirmed, to the call of “Rock… Paper… Scissors!” the signs are revealed together.
             </Trans>
           </p>
           <BeatsChart signs={RPS_CLASSIC} />
-          <RulesExample caption={t`Sasso rompe Forbice: il round è tuo.`}>
+          <RulesExample caption={t`Rock smashes Scissors: the round is yours.`}>
             <SignIcon sign="rock" className="win" />
             <SignIcon sign="scissors" className="lose" />
           </RulesExample>
-          <p>{t`Con lo stesso simbolo il round è pari e si ripete, senza contare.`}</p>
+          <p>{t`With the same sign the round is a draw and is played again, without counting.`}</p>
 
-          <h4>{t`Lucertola & Spock`}</h4>
+          <h4>{t`Lizard & Spock`}</h4>
           <p>
             <Trans>
-              Si aggiungono <b>Lucertola</b> e <b>Spock</b>: con 5 simboli ognuno ne batte due e perde con gli altri
-              due, così i pareggi sono più rari.
+              <b>Lizard</b> and <b>Spock</b> join in: with 5 signs each one beats two and loses to the other two, so
+              draws are rarer.
             </Trans>
           </p>
           <BeatsChart signs={RPS_EXTENDED} />
 
-          <h4>{t`Opzioni prima della partita`}</h4>
+          <h4>{t`Options before the game`}</h4>
           <ul>
             <li>
               <Trans>
-                <b>Lunghezza</b>: al meglio di 3 round (vince chi ne vince 2), di 5 (3 vinti) o di 7 (4 vinti).
+                <b>Length</b>: best of 3 rounds (first to win 2), of 5 (3 wins) or of 7 (4 wins).
               </Trans>
             </li>
             <li>
               <Trans>
-                <b>Vittorie consecutive</b>: vince chi vince 2 o 3 round di fila. Se perdi un round la tua serie riparte
-                da zero; un pareggio non la interrompe.
+                <b>Consecutive wins</b>: whoever wins 2 or 3 rounds in a row wins. If you lose a round your streak
+                starts again from zero; a draw doesn't break it.
               </Trans>
             </li>
             <li>
               <Trans>
-                <b>Divieto di ripetizione</b>: non puoi giocare lo stesso simbolo per due round di fila (anche dopo un
-                pareggio). Il simbolo appena usato resta disattivato per un round.
+                <b>No repeats</b>: you can't play the same sign two rounds in a row (even after a draw). The sign you
+                just used stays disabled for one round.
               </Trans>
             </li>
             <li>
               <Trans>
-                <b>Senza limiti</b> di tempo, oppure <b>a tempo</b>: {seconds} secondi per scegliere, poi viene giocato
-                un simbolo a caso tra quelli disponibili.
+                <b>No time limit</b>, or <b>timed</b>: {seconds} seconds to choose, then a random sign among the
+                available ones is played.
               </Trans>
             </li>
           </ul>
@@ -64,8 +64,8 @@ export function RpsRules() {
       }
       win={
         <>
-          <p>{t`Vince la partita chi arriva per primo ai round richiesti (o alla serie di vittorie di fila).`}</p>
-          <p>{t`Le partite online assegnano i punti in classifica. Quelle contro il computer sono solo allenamento.`}</p>
+          <p>{t`The match goes to whoever first reaches the required rounds (or the streak of wins in a row).`}</p>
+          <p>{t`Online games award leaderboard points. Those against the computer are just practice.`}</p>
         </>
       }
     />

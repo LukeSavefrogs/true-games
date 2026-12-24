@@ -188,7 +188,7 @@ function Game2048() {
     <div className="game-area g2048-area">
       <div className="g2048-scores">
         <div className="g2048-score">
-          <span>{t`Punteggio`}</span>
+          <span>{t`Score`}</span>
           <b>{formatScore(state.score)}</b>
           {gain && (
             <span key={gain.key} className="g2048-gain" aria-hidden>
@@ -205,21 +205,21 @@ function Game2048() {
       </div>
 
       <div className="g2048-wrap">
-        <Board2048 tiles={tiles} onMove={play} over={state.over} label={t`Griglia di 2048: tessera più alta ${top}`} />
+        <Board2048 tiles={tiles} onMove={play} over={state.over} label={t`2048 grid: biggest tile ${top}`} />
         {won && (
           <div className="end-overlay">
             <div className="card stack center end-screen end-win" role="status">
               <h2 className="g2048-goal">{G2048_GOAL}!</h2>
-              <p>{t`Hai creato la tessera ${G2048_GOAL}: hai vinto! Puoi continuare a giocare per battere il record.`}</p>
+              <p>{t`You made the ${G2048_GOAL} tile: you win! You can keep playing to beat your record.`}</p>
               <div className="end-actions">
                 <Button className="btn primary" autoFocus onClick={goOn}>
-                  <Play size={18} /> {t`Continua a giocare`}
+                  <Play size={18} /> {t`Keep playing`}
                 </Button>
                 <Button className="btn" onClick={newGame}>
-                  <RotateCcw size={18} /> {t`Nuova partita`}
+                  <RotateCcw size={18} /> {t`New game`}
                 </Button>
                 <Link to="/games" className="btn">
-                  <LayoutGrid size={18} /> {t`Torna ai giochi`}
+                  <LayoutGrid size={18} /> {t`Back to the games`}
                 </Link>
               </div>
             </div>
@@ -230,11 +230,11 @@ function Game2048() {
       {state.over && (
         <EndScreen
           outcome={state.won || newRecord ? 'win' : 'loss'}
-          title={newRecord ? t`Nuovo record!` : t`Nessuna mossa possibile`}
-          detail={t`Punteggio: ${formatScore(state.score)} · Tessera più alta: ${top}`}
+          title={newRecord ? t`New record!` : t`No moves left`}
+          detail={t`Score: ${formatScore(state.score)} · Biggest tile: ${top}`}
           rematch={
             <Button className="btn primary" onClick={restart}>
-              <RotateCcw size={18} /> {t`Nuova partita`}
+              <RotateCcw size={18} /> {t`New game`}
             </Button>
           }
         />
@@ -243,27 +243,27 @@ function Game2048() {
       <div className="card g2048-controls">
         <div className="g2048-buttons">
           <Button className="btn" onClick={undo} disabled={!prev || state.over}>
-            <Undo2 size={18} /> {t`Annulla mossa`}
+            <Undo2 size={18} /> {t`Undo move`}
           </Button>
           <Button className="btn" onClick={() => (moved.current && !state.over ? setConfirmNew(true) : newGame())}>
-            <RotateCcw size={18} /> {t`Nuova partita`}
+            <RotateCcw size={18} /> {t`New game`}
           </Button>
           <Button className="btn" onClick={() => setTutorial(true)}>
             <GraduationCap size={18} /> {t`Tutorial`}
           </Button>
         </div>
-        <p className="hint">{t`Scorri in qualsiasi direzione (o usa le frecce) per fondere le tessere uguali!`}</p>
+        <p className="hint">{t`Swipe in any direction (or use the arrow keys) to merge equal tiles!`}</p>
       </div>
-      <p className="hint">{t`1 giocatore · Punti solo con le missioni`}</p>
+      <p className="hint">{t`1 player · Points only from missions`}</p>
 
       <LeaveGameDialog
         open={confirmNew}
         onLeave={newGame}
         onStay={() => setConfirmNew(false)}
-        title={t`Iniziare una nuova partita?`}
-        message={t`La partita in corso finisce e conta per le missioni con la tessera più alta che hai fatto (${top}).`}
+        title={t`Start a new game?`}
+        message={t`The game in progress ends and counts for the missions with the biggest tile you made (${top}).`}
         hint={null}
-        leaveLabel={t`Nuova partita`}
+        leaveLabel={t`New game`}
       />
       {tutorial && <Tutorial2048 onClose={() => setTutorial(false)} />}
     </div>

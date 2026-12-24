@@ -5,7 +5,7 @@ describe('reactions', () => {
   it('accepts only the preset emoji and phrases', () => {
     for (const e of REACTION_EMOJI) expect(isReaction(e)).toBe(true);
     for (const id of Object.keys(REACTION_PHRASES)) expect(isReaction(id)).toBe(true);
-    expect(isReaction('Ciao!')).toBe(false);
+    expect(isReaction('Hi!')).toBe(false);
     expect(isReaction('😡')).toBe(false);
     expect(isReaction('constructor')).toBe(false);
     expect(isReaction(null)).toBe(false);

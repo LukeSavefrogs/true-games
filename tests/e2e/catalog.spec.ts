@@ -152,7 +152,7 @@ test.describe('counts not ready', () => {
 });
 
 test('a game page shows its rules', async ({ page }) => {
-  await open(page, '/game/tris');
+  await open(page, '/game/tictactoe');
   await expect(page.getByRole('heading', { name: 'Tris' })).toBeVisible();
   await page
     .getByRole('button', { name: /Regole/ })

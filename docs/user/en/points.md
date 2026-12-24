@@ -43,4 +43,4 @@ Choose your avatar in the profile. Five are free; the others unlock by playing o
 
 ## Leaderboard
 
-The **Leaderboard** ranks the players with an account, overall or by game. The **Friends** tab shows only you and your friends. The **Record** tab shows the best single-player results, by game and level.
+The **Leaderboard** ranks the players with an account, overall or by game, except those with an [invisible profile](account.md#profile-visibility). The **Friends** tab shows only you and your friends. The **Record** tab shows the best single-player results, by game and level.
