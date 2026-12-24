@@ -160,3 +160,15 @@ test('a game page shows its rules', async ({ page }) => {
     .click();
   await expect(page.getByRole('dialog')).toBeVisible();
 });
+
+test('links with the old id of a game still open it', async ({ page }) => {
+  for (const [old, current] of [
+    ['/game/tris', '/game/tictactoe'],
+    ['/game/forza4/cpu', '/game/line4/cpu'],
+    ['/gioco/dama/locale', '/game/checkers/local'],
+  ]) {
+    await open(page, old);
+    await expect(page).toHaveURL(current);
+  }
+  await expect(page.getByRole('heading', { name: 'Gioco non trovato' })).toHaveCount(0);
+});
