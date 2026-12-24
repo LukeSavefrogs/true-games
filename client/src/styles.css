@@ -3313,7 +3313,7 @@ main:has(.reactions):not(:has(.game-bar)) {
   flex: 1;
   border-top: 1px solid var(--line);
 }
-/* Creating a room and joining one: side by side under the name, or one below the other, with a line between them. */
+/* Creating a room and joining one: side by side under the name, or one below the other, with "or" between them. */
 .online-ways {
   container-type: inline-size;
   margin-top: 0.4rem;
@@ -3322,19 +3322,21 @@ main:has(.reactions):not(:has(.game-bar)) {
   display: grid;
   gap: 1rem;
 }
-.online-ways form {
-  border-top: 1px solid var(--line);
-  padding-top: 1rem;
+.online-ways .or {
+  margin: 0;
 }
 @container (min-width: 26rem) {
   .online-ways > div {
-    grid-template-columns: 2fr 3fr;
+    grid-template-columns: 2fr auto 3fr;
   }
-  .online-ways form {
+  .online-ways .or {
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .online-ways .or::before,
+  .online-ways .or::after {
     border-top: 0;
-    padding-top: 0;
     border-left: 1px solid var(--line);
-    padding-left: 1rem;
   }
 }
 .hint + .search-field {

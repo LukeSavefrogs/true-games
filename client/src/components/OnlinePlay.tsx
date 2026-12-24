@@ -83,6 +83,7 @@ export function OnlinePlay({ create, missing, watch, children }: Props) {
             </Button>
             {missing && <p className="hint">{missing}</p>}
           </div>
+          <p className="or">{t`oppure`}</p>
           <Form className="stack" onSubmit={join}>
             <CodeField value={code} onChange={setCode} />
             <div className="row">

@@ -4792,6 +4792,11 @@ msgid "Crea una stanza"
 msgstr "Crea una stanza"
 
 #: src/components/OnlinePlay.tsx
+#: src/components/RoomInvites.tsx
+msgid "oppure"
+msgstr "oppure"
+
+#: src/components/OnlinePlay.tsx
 #: src/pages/RoomPage.tsx
 msgid "Entra"
 msgstr "Entra"
@@ -5095,10 +5100,6 @@ msgstr "Link copiato"
 #: src/components/RoomInvites.tsx
 msgid "Condividi tramite link"
 msgstr "Condividi tramite link"
-
-#: src/components/RoomInvites.tsx
-msgid "oppure"
-msgstr "oppure"
 
 #: src/components/RoomInvites.tsx
 msgid "Nelle partite a coppie, «In squadra» mette l'amico nella tua squadra."
