@@ -20,19 +20,19 @@ import {
   X,
 } from 'lucide-react';
 import type { CSSProperties } from 'react';
-import assaggia from '../../assets/habanero/assaggia.webp';
-import digiuno from '../../assets/habanero/digiuno.webp';
-import fiamma from '../../assets/habanero/fiamma.webp';
+import taste from '../../assets/habanero/taste.webp';
+import fasting from '../../assets/habanero/fasting.webp';
+import flame from '../../assets/habanero/flame.webp';
 import habanero from '../../assets/habanero/habanero.webp';
-import impiattamento from '../../assets/habanero/impiattamento.webp';
-import latte from '../../assets/habanero/latte.webp';
-import mano from '../../assets/habanero/mano.webp';
-import raschia from '../../assets/habanero/raschia.webp';
-import rimescola from '../../assets/habanero/rimescola.webp';
-import ruba from '../../assets/habanero/ruba.webp';
-import sbirciata from '../../assets/habanero/sbirciata.webp';
-import spicchio from '../../assets/habanero/spicchio.webp';
-import sputa from '../../assets/habanero/sputa.webp';
+import plating from '../../assets/habanero/plating.webp';
+import milk from '../../assets/habanero/milk.webp';
+import hand from '../../assets/habanero/hand.webp';
+import scrape from '../../assets/habanero/scrape.webp';
+import stir from '../../assets/habanero/stir.webp';
+import steal from '../../assets/habanero/steal.webp';
+import peek from '../../assets/habanero/peek.webp';
+import garlic from '../../assets/habanero/garlic.webp';
+import spit from '../../assets/habanero/spit.webp';
 import { tr } from '../../i18n';
 import './habanero.css';
 
@@ -55,87 +55,87 @@ export const CARDS: Record<HabaneroKind, CardInfo> = {
     icon: Flame,
     color: '#d4503f',
   },
-  latte: {
+  milk: {
     name: msg`Bicchiere di Latte`,
     text: msg`Ti salva dall’Habanero e lo rimetti nel mazzo.`,
-    art: latte,
+    art: milk,
     icon: Milk,
     color: '#6f93c4',
   },
-  digiuno: {
+  fasting: {
     name: msg`Digiuno`,
     text: msg`Salta il turno senza pescare.`,
-    art: digiuno,
+    art: fasting,
     icon: Utensils,
     color: '#6c9a5c',
   },
-  assaggia: {
+  taste: {
     name: msg`Assaggia tu`,
     text: msg`Passa il turno. Il prossimo gioca 2 turni.`,
-    art: assaggia,
+    art: taste,
     icon: ChevronsRight,
     color: '#e08a32',
   },
-  sbirciata: {
+  peek: {
     name: msg`Sbirciata in pentola`,
     text: msg`Guarda le prime 3 carte del mazzo.`,
-    art: sbirciata,
+    art: peek,
     icon: Eye,
     color: '#d3a935',
   },
-  impiattamento: {
+  plating: {
     name: msg`Impiattamento`,
     text: msg`Guarda le prime 3 carte e riordinale.`,
-    art: impiattamento,
+    art: plating,
     icon: Sparkles,
     color: '#9576bd',
   },
-  raschia: {
+  scrape: {
     name: msg`Raschia il fondo`,
     text: msg`Pesca l’ultima carta dal fondo del mazzo.`,
-    art: raschia,
+    art: scrape,
     icon: CookingPot,
     color: '#4f938d',
   },
-  rimescola: {
+  stir: {
     name: msg`Rimescola`,
     text: msg`Mescola il mazzo di pesca.`,
-    art: rimescola,
+    art: stir,
     icon: Shuffle,
     color: '#e0703f',
   },
-  ruba: {
+  steal: {
     name: msg`Ruba ingrediente`,
     text: msg`Prendi una carta a caso dalla mano di un avversario.`,
-    art: ruba,
+    art: steal,
     icon: HandGrab,
     color: '#7470b3',
   },
-  fiamma: {
+  flame: {
     name: msg`Fiamma Alta`,
     text: msg`Fai pescare 2 carte a un giocatore a tua scelta.`,
-    art: fiamma,
+    art: flame,
     icon: FlameKindling,
     color: '#f0a020',
   },
-  mano: {
+  hand: {
     name: msg`Mano in pentola`,
     text: msg`Scegli un giocatore e dichiara una carta: se ce l’ha, la rubi.`,
-    art: mano,
+    art: hand,
     icon: Soup,
     color: '#a98bd6',
   },
-  spicchio: {
+  garlic: {
     name: msg`Spicchio d’Aglio`,
     text: msg`Tutti gli avversari scartano una carta a loro scelta.`,
-    art: spicchio,
+    art: garlic,
     icon: Sprout,
     color: '#7fb08f',
   },
-  sputa: {
+  spit: {
     name: msg`Sputa`,
     text: msg`Annulla l’azione appena giocata da un avversario.`,
-    art: sputa,
+    art: spit,
     icon: Hand,
     color: '#d0584f',
   },
