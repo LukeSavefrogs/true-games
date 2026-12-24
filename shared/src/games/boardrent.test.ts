@@ -995,6 +995,13 @@ describe('themes', () => {
   it.each([
     { theme: 'sweets', coins: 'Gocce', house: 'Cupcake', hotel: 'Torta', start: 'Apertura Forno' },
     { theme: 'arcade', coins: 'Gettoni', house: 'Cabinato', hotel: 'Sala Giochi', start: 'START!' },
+    {
+      theme: 'japan',
+      coins: 'yen',
+      house: 'Chiosco di Ramen',
+      hotel: 'Grattacielo Neon',
+      start: 'Stazione Centrale',
+    },
   ] as const)('says on each $theme card the amounts and the square of its effect', (words) => {
     const { squares, cards } = BOARD_RENT_THEMES[words.theme];
     for (const deck of ['chance', 'chest'] as const)
@@ -1021,6 +1028,8 @@ describe('themes', () => {
   it('is kept by the game, with its own pawns', () => {
     const sweets = boardrent.setup(ids(2), { theme: 'sweets' });
     expect(boardRentView(sweets, 'p0').theme).toBe('sweets');
+    const japan = boardrent.setup(ids(2), { theme: 'japan' });
+    expect(boardRentView(japan, 'p0').theme).toBe('japan');
     expect(boardrent.setup(ids(2), { theme: 'other' }).theme).toBe('classic');
     const last = { type: 'look', pawn: 9, color: 9 };
     expect(boardrent.checkMove(sweets, last, 'p0').ok).toBe(false);

@@ -7,7 +7,7 @@ import { BOARD_RENT_CARDS, BOARD_RENT_SQUARES, type BoardRentDeck } from './boar
  * theme (icons, colours, the other words) is in the client.
  */
 
-export type BoardRentThemeId = 'classic' | 'sweets' | 'arcade';
+export type BoardRentThemeId = 'classic' | 'sweets' | 'arcade' | 'japan';
 
 export interface BoardRentTheme {
   label: string;
@@ -231,7 +231,110 @@ const arcade: BoardRentTheme = {
   pawns: 8,
 };
 
-export const BOARD_RENT_THEMES: Readonly<Record<BoardRentThemeId, BoardRentTheme>> = { classic, sweets, arcade };
+const japan: BoardRentTheme = {
+  label: msg('Viaggio in Giappone'),
+  squares: [
+    msg('Stazione Centrale'),
+    msg('Vicolo delle Lanterne'),
+    msg('Curiosità del Giappone'),
+    msg('Chiosco dei Takoyaki'),
+    msg('Offerta al Tempio'),
+    msg('Linea Sakura'),
+    msg('Parco Ueno'),
+    msg('Imprevisti Metropolitani'),
+    msg('Libreria Antica'),
+    msg('Viale dei Ciliegi'),
+    msg('In Attesa / Smarrito nella Metro'),
+    msg('Caffè dei Gatti'),
+    msg('Mercato del Pesce'),
+    msg('Sala Karaoke'),
+    msg('Museo degli Origami'),
+    msg('Linea Fuji'),
+    msg('Mercato dei Fiori'),
+    msg('Curiosità del Giappone'),
+    msg('Strada dello Shopping'),
+    msg("Piazza dell'Orologio"),
+    msg('Giardino Zen'),
+    msg('Quartiere dei Manga'),
+    msg('Imprevisti Metropolitani'),
+    msg('Tempio del Vento'),
+    msg('Ponte Rosso'),
+    msg('Linea Kyoto'),
+    msg('Atelier di Ceramica'),
+    msg('Teatro Kabuki'),
+    msg('Onsen (Terme)'),
+    msg('Giardino dei Bonsai'),
+    msg('Treno perso! Smarrito nella Metro'),
+    msg('Castello del Drago'),
+    msg('Terrazza sulla Baia'),
+    msg('Curiosità del Giappone'),
+    msg('Palazzo delle Arti'),
+    msg('Linea Baia'),
+    msg('Imprevisti Metropolitani'),
+    msg('Torre di Tokyo'),
+    msg("Pedaggio dell'Autostrada"),
+    msg('Santuario Imperiale'),
+  ],
+  cards: {
+    chance: [
+      msg('Vai alla Stazione Centrale! (Incassi 200 yen).'),
+      msg(
+        'Treno perso! Finisci direttamente in Smarrito nella Metro senza passare dalla Stazione Centrale e senza incassare i 200 yen.',
+      ),
+      msg(
+        'Mappa della Metro (Esci gratis da Smarrito nella Metro): conserva questa carta finché non ti serve (puoi anche venderla).',
+      ),
+      msg('Pausa rilassante: vai al Caffè dei Gatti. (Se passi dalla Stazione Centrale, incassa 200 yen).'),
+      msg('Corri al Santuario Imperiale! (Se passi dalla Stazione Centrale, incassa 200 yen).'),
+      msg(
+        'Treno espresso: avanza fino alla Linea del Treno Proiettile più vicina. Se è libera puoi comprarla; se ha già un proprietario, paga il doppio del normale affitto.',
+      ),
+      msg('Uscita sbagliata: torna indietro di 3 caselle.'),
+      msg('Multa per biglietto dimenticato: paga 15 yen.'),
+      msg('Lanterne accese a festa: la banca ti paga un dividendo di 50 yen.'),
+      msg(
+        'Manutenzione insegne e vetrine: paga 25 yen per ogni Chiosco di Ramen e 100 yen per ogni Grattacielo Neon che possiedi.',
+      ),
+      msg('Sei stato eletto Sindaco del Quartiere: paga 50 yen a ciascun altro giocatore.'),
+      msg("La tua mostra d'arte è un successo: incassa 150 yen."),
+      msg('Passeggiata serale: vai al Ponte Rosso. (Se passi dalla Stazione Centrale, incassa 200 yen).'),
+      msg(
+        'Cambio di binario: avanza fino alla Linea del Treno Proiettile più vicina. Se è libera puoi comprarla; se ha già un proprietario, paga il doppio del normale affitto.',
+      ),
+      msg(
+        'Sosta in città: avanza fino al Mercato del Pesce o alle Onsen (Terme) (il più vicino). Se è libero puoi comprarlo; se ha già un proprietario, tira i dadi e paga 10 volte il risultato in yen.',
+      ),
+      msg('Viaggio veloce: vai alla Linea Sakura. (Se passi dalla Stazione Centrale, incassa 200 yen).'),
+    ],
+    chest: [
+      msg('Vai alla Stazione Centrale! (Incassi 200 yen).'),
+      msg(
+        'Treno perso! Finisci direttamente in Smarrito nella Metro senza passare dalla Stazione Centrale e senza incassare i 200 yen.',
+      ),
+      msg(
+        'Mappa della Metro (Esci gratis da Smarrito nella Metro): conserva questa carta finché non ti serve (puoi anche venderla).',
+      ),
+      msg('Errore di cassa al negozio: incassa 200 yen.'),
+      msg('Spese per una visita medica: paga 50 yen.'),
+      msg('Vendita di una stampa ukiyo-e rara: incassa 50 yen.'),
+      msg('Cena di compleanno al ristorante: ricevi 10 yen da ogni altro giocatore.'),
+      msg('Rimborso abbonamento ferroviario: incassa 20 yen.'),
+      msg('Corso di cerimonia del tè: paga 50 yen.'),
+      msg("Eredità di un'antica bottega artigianale: incassa 100 yen."),
+      msg('Secondo posto alla gara di origami: incassa 10 yen.'),
+      msg(
+        'Controllo antisismico e manutenzione: paga 40 yen per ogni Chiosco di Ramen e 115 yen per ogni Grattacielo Neon che possiedi.',
+      ),
+      msg('La tua foto dei ciliegi è virale: incassa 100 yen.'),
+      msg('Acquisto di lanterne e arredi: paga 100 yen.'),
+      msg('Consulenza per un giardino zen: incassa 25 yen.'),
+      msg('Ritorna al Vicolo delle Lanterne (senza incassare i 200 yen della Stazione Centrale).'),
+    ],
+  },
+  pawns: 8,
+};
+
+export const BOARD_RENT_THEMES: Readonly<Record<BoardRentThemeId, BoardRentTheme>> = { classic, sweets, arcade, japan };
 
 export const isBoardRentTheme = (id: unknown): id is BoardRentThemeId =>
   typeof id === 'string' && Object.hasOwn(BOARD_RENT_THEMES, id);

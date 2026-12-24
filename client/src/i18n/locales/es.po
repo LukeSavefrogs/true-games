@@ -1865,6 +1865,336 @@ msgid "Ritorna all'Angolo Flipper (senza incassare i 200 Gettoni dello START!)."
 msgstr "Vuelve al Rincón del Pinball (sin cobrar las 200 Fichas del START!)."
 
 #. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Viaggio in Giappone"
+msgstr "Viaje a Japón"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Stazione Centrale"
+msgstr "Estación Central"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Vicolo delle Lanterne"
+msgstr "Callejón de los Farolillos"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Curiosità del Giappone"
+msgstr "Curiosidades de Japón"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Chiosco dei Takoyaki"
+msgstr "Quiosco de Takoyaki"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Offerta al Tempio"
+msgstr "Ofrenda al Templo"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Linea Sakura"
+msgstr "Línea Sakura"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Parco Ueno"
+msgstr "Parque Ueno"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Imprevisti Metropolitani"
+msgstr "Imprevistos Metropolitanos"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Libreria Antica"
+msgstr "Librería Antigua"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Viale dei Ciliegi"
+msgstr "Avenida de los Cerezos"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "In Attesa / Smarrito nella Metro"
+msgstr "En Espera / Perdido en el Metro"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Caffè dei Gatti"
+msgstr "Café de los Gatos"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Mercato del Pesce"
+msgstr "Mercado de Pescado"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Sala Karaoke"
+msgstr "Sala de Karaoke"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Museo degli Origami"
+msgstr "Museo del Origami"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Linea Fuji"
+msgstr "Línea Fuji"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Mercato dei Fiori"
+msgstr "Mercado de las Flores"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Strada dello Shopping"
+msgstr "Calle de las Compras"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Piazza dell'Orologio"
+msgstr "Plaza del Reloj"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Giardino Zen"
+msgstr "Jardín Zen"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Quartiere dei Manga"
+msgstr "Barrio del Manga"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Tempio del Vento"
+msgstr "Templo del Viento"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Ponte Rosso"
+msgstr "Puente Rojo"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Linea Kyoto"
+msgstr "Línea Kioto"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Atelier di Ceramica"
+msgstr "Taller de Cerámica"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Teatro Kabuki"
+msgstr "Teatro Kabuki"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Onsen (Terme)"
+msgstr "Onsen (Termas)"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Giardino dei Bonsai"
+msgstr "Jardín de los Bonsáis"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Treno perso! Smarrito nella Metro"
+msgstr "¡Tren perdido! Perdido en el Metro"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Castello del Drago"
+msgstr "Castillo del Dragón"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Terrazza sulla Baia"
+msgstr "Terraza de la Bahía"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Palazzo delle Arti"
+msgstr "Palacio de las Artes"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Linea Baia"
+msgstr "Línea Bahía"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Torre di Tokyo"
+msgstr "Torre de Tokio"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Pedaggio dell'Autostrada"
+msgstr "Peaje de la Autopista"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Santuario Imperiale"
+msgstr "Santuario Imperial"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Vai alla Stazione Centrale! (Incassi 200 yen)."
+msgstr "¡Ve a la Estación Central! (Cobras 200 yenes)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Treno perso! Finisci direttamente in Smarrito nella Metro senza passare dalla Stazione Centrale e senza incassare i 200 yen."
+msgstr "¡Tren perdido! Vas directamente a Perdido en el Metro sin pasar por la Estación Central y sin cobrar los 200 yenes."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Mappa della Metro (Esci gratis da Smarrito nella Metro): conserva questa carta finché non ti serve (puoi anche venderla)."
+msgstr "Mapa del Metro (Sal gratis de Perdido en el Metro): conserva esta carta hasta que la necesites (también puedes venderla)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Pausa rilassante: vai al Caffè dei Gatti. (Se passi dalla Stazione Centrale, incassa 200 yen)."
+msgstr "Pausa relajante: ve al Café de los Gatos. (Si pasas por la Estación Central, cobra 200 yenes)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Corri al Santuario Imperiale! (Se passi dalla Stazione Centrale, incassa 200 yen)."
+msgstr "¡Corre al Santuario Imperial! (Si pasas por la Estación Central, cobra 200 yenes)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Treno espresso: avanza fino alla Linea del Treno Proiettile più vicina. Se è libera puoi comprarla; se ha già un proprietario, paga il doppio del normale affitto."
+msgstr "Tren exprés: avanza hasta la Línea del Tren Bala más cercana. Si está libre puedes comprarla; si ya tiene propietario, paga el doble del alquiler normal."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Uscita sbagliata: torna indietro di 3 caselle."
+msgstr "Salida equivocada: retrocede 3 casillas."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Multa per biglietto dimenticato: paga 15 yen."
+msgstr "Multa por olvidar el billete: paga 15 yenes."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Lanterne accese a festa: la banca ti paga un dividendo di 50 yen."
+msgstr "Farolillos encendidos de fiesta: la banca te paga un dividendo de 50 yenes."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Manutenzione insegne e vetrine: paga 25 yen per ogni Chiosco di Ramen e 100 yen per ogni Grattacielo Neon che possiedi."
+msgstr "Mantenimiento de letreros y escaparates: paga 25 yenes por cada Puesto de Ramen y 100 yenes por cada Rascacielos de Neón que tengas."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Sei stato eletto Sindaco del Quartiere: paga 50 yen a ciascun altro giocatore."
+msgstr "Te han elegido para la alcaldía del barrio: paga 50 yenes a cada uno de los demás jugadores."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "La tua mostra d'arte è un successo: incassa 150 yen."
+msgstr "Tu exposición de arte es un éxito: cobra 150 yenes."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Passeggiata serale: vai al Ponte Rosso. (Se passi dalla Stazione Centrale, incassa 200 yen)."
+msgstr "Paseo nocturno: ve al Puente Rojo. (Si pasas por la Estación Central, cobra 200 yenes)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Cambio di binario: avanza fino alla Linea del Treno Proiettile più vicina. Se è libera puoi comprarla; se ha già un proprietario, paga il doppio del normale affitto."
+msgstr "Cambio de andén: avanza hasta la Línea del Tren Bala más cercana. Si está libre puedes comprarla; si ya tiene propietario, paga el doble del alquiler normal."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Sosta in città: avanza fino al Mercato del Pesce o alle Onsen (Terme) (il più vicino). Se è libero puoi comprarlo; se ha già un proprietario, tira i dadi e paga 10 volte il risultato in yen."
+msgstr "Parada en la ciudad: avanza hasta el Mercado de Pescado o los Onsen (Termas) (lo más cercano). Si está libre puedes comprarlo; si ya tiene propietario, tira los dados y paga 10 veces el resultado en yenes."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Viaggio veloce: vai alla Linea Sakura. (Se passi dalla Stazione Centrale, incassa 200 yen)."
+msgstr "Viaje rápido: ve a la Línea Sakura. (Si pasas por la Estación Central, cobra 200 yenes)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Errore di cassa al negozio: incassa 200 yen."
+msgstr "Error de caja en la tienda: cobra 200 yenes."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Spese per una visita medica: paga 50 yen."
+msgstr "Gastos de una visita médica: paga 50 yenes."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Vendita di una stampa ukiyo-e rara: incassa 50 yen."
+msgstr "Venta de una estampa ukiyo-e rara: cobra 50 yenes."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Cena di compleanno al ristorante: ricevi 10 yen da ogni altro giocatore."
+msgstr "Cena de cumpleaños en el restaurante: recibe 10 yenes de cada uno de los demás jugadores."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Rimborso abbonamento ferroviario: incassa 20 yen."
+msgstr "Reembolso del abono de tren: cobra 20 yenes."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Corso di cerimonia del tè: paga 50 yen."
+msgstr "Curso de ceremonia del té: paga 50 yenes."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Eredità di un'antica bottega artigianale: incassa 100 yen."
+msgstr "Herencia de un antiguo taller artesanal: cobra 100 yenes."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Secondo posto alla gara di origami: incassa 10 yen."
+msgstr "Segundo puesto en el concurso de origami: cobra 10 yenes."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Controllo antisismico e manutenzione: paga 40 yen per ogni Chiosco di Ramen e 115 yen per ogni Grattacielo Neon che possiedi."
+msgstr "Control antisísmico y mantenimiento: paga 40 yenes por cada Puesto de Ramen y 115 yenes por cada Rascacielos de Neón que tengas."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "La tua foto dei ciliegi è virale: incassa 100 yen."
+msgstr "Tu foto de los cerezos es viral: cobra 100 yenes."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Acquisto di lanterne e arredi: paga 100 yen."
+msgstr "Compra de farolillos y muebles: paga 100 yenes."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Consulenza per un giardino zen: incassa 25 yen."
+msgstr "Asesoría para un jardín zen: cobra 25 yenes."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Ritorna al Vicolo delle Lanterne (senza incassare i 200 yen della Stazione Centrale)."
+msgstr "Vuelve al Callejón de los Farolillos (sin cobrar los 200 yenes de la Estación Central)."
+
+#. js-lingui-explicit-id
 #: ../shared/src/games/boardrent.ts
 msgid "Scegli tema"
 msgstr "Elige el tema"
@@ -6657,6 +6987,10 @@ msgid "Nell'Arcade Retrogame si paga in Gettoni, le case sono Cabinati, gli albe
 msgstr "En el Arcade Retro se paga en Fichas, las casas son Máquinas, los hoteles Salones Recreativos, las estaciones Warp Zones y la cárcel es el Game Over."
 
 #: src/games/boardrent/BoardRentRules.tsx
+msgid "Nel Viaggio in Giappone si paga in yen, le case sono Chioschi di Ramen, gli alberghi Grattacieli Neon, le stazioni Linee del Treno Proiettile e la prigione è Smarrito nella Metro."
+msgstr "En el Viaje a Japón se paga en yenes, las casas son Puestos de Ramen, los hoteles Rascacielos de Neón, las estaciones Líneas del Tren Bala y la cárcel es Perdido en el Metro."
+
+#: src/games/boardrent/BoardRentRules.tsx
 msgid "Partita veloce"
 msgstr "Partida rápida"
 
@@ -7552,6 +7886,178 @@ msgstr "No tienes suficientes Fichas"
 #: src/games/boardrent/skins.tsx
 msgid "Non ci sono abbastanza Gettoni per lo scambio"
 msgstr "No hay suficientes Fichas para el intercambio"
+
+#: src/games/boardrent/skins.tsx
+msgid "Lanterna rossa"
+msgstr "Farolillo rojo"
+
+#: src/games/boardrent/skins.tsx
+msgid "Gatto portafortuna"
+msgstr "Gato de la suerte"
+
+#: src/games/boardrent/skins.tsx
+msgid "Tazza di matcha"
+msgstr "Taza de matcha"
+
+#: src/games/boardrent/skins.tsx
+msgid "Ciotola di ramen"
+msgstr "Bol de ramen"
+
+#: src/games/boardrent/skins.tsx
+msgid "Ventaglio"
+msgstr "Abanico"
+
+#: src/games/boardrent/skins.tsx
+msgid "Origami gru"
+msgstr "Grulla de origami"
+
+#: src/games/boardrent/skins.tsx
+msgid "Porta torii"
+msgstr "Puerta torii"
+
+#: src/games/boardrent/skins.tsx
+msgid "Sushi"
+msgstr "Sushi"
+
+#: src/games/boardrent/skins.tsx
+msgid "{amount} yen"
+msgstr "{amount} yenes"
+
+#: src/games/boardrent/skins.tsx
+msgid "Grattacielo Neon"
+msgstr "Rascacielos de Neón"
+
+#: src/games/boardrent/skins.tsx
+msgid "{level, plural, =0 {nessun Chiosco di Ramen} one {# Chiosco di Ramen} other {# Chioschi di Ramen}}"
+msgstr "{level, plural, =0 {ningún Puesto de Ramen} one {# Puesto de Ramen} other {# Puestos de Ramen}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Chioschi di Ramen: {n}"
+msgstr "Puestos de Ramen: {n}"
+
+#: src/games/boardrent/skins.tsx
+msgid "{n, plural, one {Con # Chiosco di Ramen} other {Con # Chioschi di Ramen}}"
+msgstr "{n, plural, one {Con # Puesto de Ramen} other {Con # Puestos de Ramen}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Con Grattacielo Neon"
+msgstr "Con Rascacielos de Neón"
+
+#: src/games/boardrent/skins.tsx
+msgid "{n, plural, one {Con # Linea del Treno Proiettile} other {Con # Linee del Treno Proiettile}}"
+msgstr "{n, plural, one {Con # Línea del Tren Bala} other {Con # Líneas del Tren Bala}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Costo Chiosco di Ramen / Grattacielo Neon: {amount} ciascuno"
+msgstr "Coste de un Puesto de Ramen / Rascacielos de Neón: {amount} cada uno"
+
+#: src/games/boardrent/skins.tsx
+msgid "Ogni Chiosco di Ramen o Grattacielo Neon: {amount}"
+msgstr "Cada Puesto de Ramen o Rascacielos de Neón: {amount}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Costruisci in modo uniforme: prima un Chiosco di Ramen su ogni proprietà del gruppo, poi il secondo. Dopo 4 Chioschi viene il Grattacielo Neon. Vendendo riprendi metà del costo."
+msgstr "Construye de manera uniforme: primero un Puesto de Ramen en cada propiedad del grupo, luego el segundo. Después de 4 Puestos viene el Rascacielos de Neón. Al vender recuperas la mitad del coste."
+
+#: src/games/boardrent/skins.tsx
+msgid "Puoi costruire solo sulla proprietà dove ti sei appena fermato, se hai tutto il gruppo. Dopo 4 Chioschi di Ramen viene il Grattacielo Neon. Vendendo riprendi metà del costo."
+msgstr "Solo puedes construir en la propiedad donde acabas de parar, si tienes todo el grupo. Después de 4 Puestos de Ramen viene el Rascacielos de Neón. Al vender recuperas la mitad del coste."
+
+#: src/games/boardrent/skins.tsx
+msgid "Scegli i Chioschi di Ramen da vendere e le proprietà da ipotecare: si fa tutto insieme. Per ipotecare un gruppo, prima vendi tutti i suoi Chioschi."
+msgstr "Elige los Puestos de Ramen que vender y las propiedades que hipotecar: se hace todo junto. Para hipotecar un grupo, vende antes todos sus Puestos."
+
+#: src/games/boardrent/skins.tsx
+msgid "Tieni il Chiosco di Ramen su {name}"
+msgstr "Conserva el Puesto de Ramen en {name}"
+
+#: src/games/boardrent/skins.tsx
+msgid "{n, plural, one {# Chiosco di Ramen venduto} other {# Chioschi di Ramen venduti}}"
+msgstr "{n, plural, one {# Puesto de Ramen vendido} other {# Puestos de Ramen vendidos}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Ti mancano {missing}: vendi Chioschi di Ramen o ipoteca. Puoi ricavare in tutto {worth}."
+msgstr "Te faltan {missing}: vende Puestos de Ramen o hipoteca. Puedes obtener {worth} en total."
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: passaggio dalla Stazione Centrale, +{amount}"
+msgstr "{name}: paso por la Estación Central, +{amount}"
+
+#: src/games/boardrent/skins.tsx
+msgid "In Smarrito nella Metro"
+msgstr "En Perdido en el Metro"
+
+#: src/games/boardrent/skins.tsx
+msgid "Sei in Smarrito nella Metro"
+msgstr "Estás en Perdido en el Metro"
+
+#: src/games/boardrent/skins.tsx
+msgid "proprietario in Smarrito nella Metro: niente affitto"
+msgstr "propietario en Perdido en el Metro: sin alquiler"
+
+#: src/games/boardrent/skins.tsx
+msgid "in Smarrito nella Metro, non si paga affitto"
+msgstr "en Perdido en el Metro, no se paga alquiler"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: niente affitto per {square}, {owner} in Smarrito nella Metro"
+msgstr "{name}: sin alquiler por {square}, {owner} en Perdido en el Metro"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: in Smarrito nella Metro"
+msgstr "{name}: en Perdido en el Metro"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: dadi {a}+{b}, ancora in Smarrito nella Metro"
+msgstr "{name}: dados {a}+{b}, todavía en Perdido en el Metro"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: fuori dalla Metro con un doppio"
+msgstr "{name}: fuera del Metro con un doble"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: fuori dalla Metro a pagamento"
+msgstr "{name}: fuera del Metro pagando"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: fuori dalla Metro con la carta"
+msgstr "{name}: fuera del Metro con la carta"
+
+#: src/games/boardrent/skins.tsx
+msgid "Uscita dalla Metro"
+msgstr "Salida del Metro"
+
+#: src/games/boardrent/skins.tsx
+msgid "Mappe della Metro"
+msgstr "Mapas del Metro"
+
+#: src/games/boardrent/skins.tsx
+msgid "Mappe della Metro: {cards}"
+msgstr "Mapas del Metro: {cards}"
+
+#: src/games/boardrent/skins.tsx
+msgid "{title}: Mappe della Metro"
+msgstr "{title}: Mapas del Metro"
+
+#: src/games/boardrent/skins.tsx
+msgid "Prima vendi i Chioschi di Ramen del gruppo"
+msgstr "Vende antes los Puestos de Ramen del grupo"
+
+#: src/games/boardrent/skins.tsx
+msgid "Non ci sono Chioschi di Ramen da vendere"
+msgstr "No hay Puestos de Ramen que vender"
+
+#: src/games/boardrent/skins.tsx
+msgid "C'è già un Grattacielo Neon"
+msgstr "Ya hay un Rascacielos de Neón"
+
+#: src/games/boardrent/skins.tsx
+msgid "Non hai abbastanza yen"
+msgstr "No tienes suficientes yenes"
+
+#: src/games/boardrent/skins.tsx
+msgid "Non ci sono abbastanza yen per lo scambio"
+msgstr "No hay suficientes yenes para el intercambio"
 
 #: src/games/briscola/BriscolaLocal.tsx
 #: src/games/ludo/LudoLocal.tsx

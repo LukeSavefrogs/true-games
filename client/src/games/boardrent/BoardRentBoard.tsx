@@ -116,6 +116,7 @@ export function BoardRentBoard({ view, pos, name, focus, built, onOpen, children
             )}
             <span className="br-face">
               {sq.kind === 'jail' &&
+                !Icon &&
                 (Jail ? <Jail className="br-icon" aria-hidden /> : <span className="br-bars" aria-hidden />)}
               <span className="br-name">{squareName(at)}</span>
               {Icon && <Icon className="br-icon" aria-hidden />}
