@@ -4788,6 +4788,10 @@ msgid "Il tuo nome"
 msgstr "Il tuo nome"
 
 #: src/components/OnlinePlay.tsx
+msgid "Prima scrivi il tuo nome."
+msgstr "Prima scrivi il tuo nome."
+
+#: src/components/OnlinePlay.tsx
 msgid "Crea una stanza"
 msgstr "Crea una stanza"
 

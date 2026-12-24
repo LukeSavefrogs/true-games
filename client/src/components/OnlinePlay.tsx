@@ -40,12 +40,15 @@ export function OnlinePlay({ create, missing, watch, children }: Props) {
   const suspended = useSuspendedConfirm();
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  // Asked for a room without a name: said under its field, until something is written.
+  const [nameMissing, setNameMissing] = useState(false);
   const nameField = useRef<HTMLInputElement>(null);
   const codeField = useRef<HTMLInputElement>(null);
 
   /** Whether there is a name; if not, the player is taken to its field. */
   function hasName() {
     if (name.trim()) return true;
+    setNameMissing(true);
     nameField.current?.focus();
     return false;
   }
@@ -96,7 +99,17 @@ export function OnlinePlay({ create, missing, watch, children }: Props) {
           </Trans>
         </p>
       ) : (
-        <TextField ref={nameField} label={t`Il tuo nome`} value={guestName} maxLength={20} onValueChange={setName} />
+        <TextField
+          ref={nameField}
+          label={t`Il tuo nome`}
+          value={guestName}
+          maxLength={20}
+          error={nameMissing ? t`Prima scrivi il tuo nome.` : null}
+          onValueChange={(value) => {
+            setName(value);
+            setNameMissing(false);
+          }}
+        />
       )}
       {/* The name above is for both ways to play: a new room, or a friend's one. */}
       <div className="online-ways">

@@ -12,11 +12,17 @@ test('the buttons to play online lead to what is missing', async ({ page }) => {
   await open(page, '/game/tris');
   const name = page.getByLabel('Il tuo nome');
   const code = page.getByPlaceholder('CODICE');
+  const error = page.getByText('Prima scrivi il tuo nome.');
   await page.getByRole('button', { name: 'Guarda', exact: true }).click();
   await expect(code).toBeFocused();
+  await expect(error).toHaveCount(0); // watching needs no name
   for (const button of ['Crea una stanza', 'Entra']) {
     await page.getByRole('button', { name: button, exact: true }).click();
     await expect(name).toBeFocused();
+    await expect(error).toBeVisible();
+    await name.fill('Anna');
+    await expect(error).toHaveCount(0);
+    await name.fill('');
     await name.blur();
   }
   await name.fill('Anna');
