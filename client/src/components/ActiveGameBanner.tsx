@@ -20,14 +20,14 @@ export function ActiveGameBanner() {
       <span>
         {active.over
           ? game
-            ? t`La tua partita di ${ph({ game: tr(game.name) })} è finita.`
-            : t`La tua partita è finita.`
+            ? t`Your game of ${ph({ game: tr(game.name) })} is over.`
+            : t`Your game is over.`
           : game
-            ? t`Hai una partita di ${ph({ game: tr(game.name) })} in corso.`
-            : t`Hai una partita in corso.`}
+            ? t`You have a game of ${ph({ game: tr(game.name) })} in progress.`
+            : t`You have a game in progress.`}
       </span>
       <Link to={`/room/${active.code}`} className="btn primary">
-        <Play size={16} /> {active.over ? t`Vedi il risultato` : t`Torna alla partita`}
+        <Play size={16} /> {active.over ? t`See the result` : t`Back to the game`}
       </Link>
     </div>
   );

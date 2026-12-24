@@ -27,29 +27,29 @@ export function VerifyEmailPage() {
 
   const shown: State = token
     ? state
-    : { status: 'error', error: t`Questo link non è valido. Aprilo di nuovo dall'email.` };
+    : { status: 'error', error: t`This link is not valid. Open it again from the email.` };
 
   return (
     <div className="form-page">
       <h1 className="with-icon">
-        <MailCheck size={30} /> {t`Conferma email`}
+        <MailCheck size={30} /> {t`Confirm email`}
       </h1>
       <section className="card stack">
-        {shown.status === 'checking' && <p className="muted">{t`Controllo il link…`}</p>}
+        {shown.status === 'checking' && <p className="muted">{t`Checking the link…`}</p>}
         {shown.status === 'done' && (
           <>
-            <p>{t`Fatto! La tua email è confermata: potrai usarla per recuperare la password se la dimentichi.`}</p>
+            <p>{t`Done! Your email is confirmed: you can use it to recover your password if you forget it.`}</p>
             <Link className="btn primary" to="/games" replace>
-              {t`Vai ai giochi`}
+              {t`Go to the games`}
             </Link>
           </>
         )}
         {shown.status === 'error' && (
           <>
             <p className="error">{shown.error}</p>
-            <p className="muted">{t`Dal tuo profilo puoi chiedere un nuovo link di conferma.`}</p>
+            <p className="muted">{t`You can ask for a new confirmation link from your profile.`}</p>
             <Link className="btn" to="/account" replace>
-              {t`Vai al profilo`}
+              {t`Go to your profile`}
             </Link>
           </>
         )}

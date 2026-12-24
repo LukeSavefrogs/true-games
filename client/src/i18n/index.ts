@@ -3,11 +3,11 @@ import { DEFAULT_LANG, isLang, type Lang, type MsgParams } from '@veroplay/share
 import { useSyncExternalStore } from 'react';
 
 /*
- * Translations, with Lingui. Texts are written in Italian with the macros
+ * Translations, with Lingui. Texts are written in English with the macros
  * of `@lingui/core/macro` (t`…`, plural(), msg`…`) or `<Trans>`; texts from
- * shared and server are plain Italian strings, translated with `tr()`.
+ * shared and server are plain English strings, translated with `tr()`.
  * `npm run i18n:extract -w client` updates the catalogs in ./locales, where
- * the English and Spanish translations go.
+ * the Italian and Spanish translations go.
  */
 
 export { i18n };
@@ -47,7 +47,7 @@ export const useLang = () => useSyncExternalStore((l) => i18n.on('change', l), g
 
 /**
  * Translates a text known only at run time: a `msg` descriptor, or an
- * Italian text from shared/server (marked there with `msg()`).
+ * English text from shared/server (marked there with `msg()`).
  */
 export const tr = (text: string | MessageDescriptor, values?: MsgParams): string =>
   typeof text === 'string' ? i18n._(text, values) : i18n._({ ...text, values: { ...text.values, ...values } });

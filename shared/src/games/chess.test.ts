@@ -35,7 +35,7 @@ describe('chess', () => {
   it('labels the options with the right numbers', () => {
     for (const [id, n] of Object.entries(CHESS_CLOCK_MINUTES)) {
       const label = CHESS_OPTIONS[0].choices!.find((c) => c.value === id)!.label;
-      expect(label).toContain(`${n} minut`);
+      expect(label).toContain(`${n} minute`);
     }
   });
 
@@ -80,7 +80,7 @@ describe('chess', () => {
 
   it('asks for the promotion piece and promotes to it', () => {
     const s = withFen('8/4P3/8/8/8/8/k7/4K3 w - - 0 1');
-    expect(() => go(s, 'e7', 'e8')).toThrow('promozione');
+    expect(() => go(s, 'e7', 'e8')).toThrow('promotion');
     const after = go(s, 'e7', 'e8', 'n');
     expect(after.board[sq('e8')]).toBe('N');
     expect(after.last?.promo).toBe('n');
@@ -92,7 +92,7 @@ describe('chess', () => {
     // In check: only the moves that parry it.
     const s = withFen('4r2k/8/8/8/8/8/8/R3K3 w - - 0 1');
     expect(s.check).toBe(true);
-    expect(() => go(s, 'a1', 'a2')).toThrow('scacco');
+    expect(() => go(s, 'a1', 'a2')).toThrow('check');
   });
 
   it('ends with checkmate and stalemate', () => {

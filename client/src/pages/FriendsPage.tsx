@@ -63,11 +63,11 @@ export function FriendsPage() {
     return (
       <div className="form-page">
         <h1 className="with-icon">
-          <Users size={30} /> {t`Amici`}
+          <Users size={30} /> {t`Friends`}
         </h1>
         <div className="card stack center">
-          <p>{t`Con un account puoi aggiungere amici, vedere quando sono online e sfidarli.`}</p>
-          <Link to="/account" className="btn primary">{t`Accedi o registrati`}</Link>
+          <p>{t`With an account you can add friends, see when they're online and challenge them.`}</p>
+          <Link to="/account" className="btn primary">{t`Log in or sign up`}</Link>
         </div>
       </div>
     );
@@ -82,21 +82,21 @@ export function FriendsPage() {
       case 'friend':
         return (
           <span className="muted with-icon">
-            <UserCheck size={16} /> {t`Amici`}
+            <UserCheck size={16} /> {t`Friends`}
           </span>
         );
       case 'sent':
-        return <span className="muted">{t`Richiesta inviata`}</span>;
+        return <span className="muted">{t`Request sent`}</span>;
       case 'received':
         return (
           <Button className="btn small primary" onClick={() => run(answerFriend(u.id, true))}>
-            <Check size={16} /> {t`Accetta`}
+            <Check size={16} /> {t`Accept`}
           </Button>
         );
       default:
         return (
           <Button className="btn small" onClick={() => run(askFriend(u.id))}>
-            <UserPlus size={16} /> {t`Aggiungi`}
+            <UserPlus size={16} /> {t`Add`}
           </Button>
         );
     }
@@ -105,7 +105,7 @@ export function FriendsPage() {
   return (
     <div className="friends-page">
       <h1 className="with-icon">
-        <Users size={30} /> {t`Amici`}
+        <Users size={30} /> {t`Friends`}
       </h1>
       <PushBanner />
 
@@ -113,7 +113,7 @@ export function FriendsPage() {
         <TextField
           label={
             <>
-              <Search size={18} /> {t`Cerca un giocatore per nickname`}
+              <Search size={18} /> {t`Search a player by nickname`}
             </>
           }
           labelClassName="with-icon"
@@ -124,7 +124,7 @@ export function FriendsPage() {
           value={query}
           onValueChange={setQuery}
         />
-        {hits && hits.length === 0 && <p className="muted">{t`Nessun giocatore trovato.`}</p>}
+        {hits && hits.length === 0 && <p className="muted">{t`No players found.`}</p>}
         {hits && hits.length > 0 && (
           <ul className="people">
             {hits.map((u) => (
@@ -139,19 +139,19 @@ export function FriendsPage() {
 
       {view && view.incoming.length > 0 && (
         <section>
-          <h2>{t`Richieste ricevute`}</h2>
+          <h2>{t`Requests received`}</h2>
           <ul className="people">
             {view.incoming.map((u) => (
               <Person key={u.id} user={u}>
                 <Button className="btn small primary" onClick={() => run(answerFriend(u.id, true))}>
-                  <Check size={16} /> {t`Accetta`}
+                  <Check size={16} /> {t`Accept`}
                 </Button>
                 <Button
                   className="btn small"
                   onClick={() => run(answerFriend(u.id, false))}
-                  aria-label={t`Rifiuta ${ph({ name: u.name })}`}
+                  aria-label={t`Decline ${ph({ name: u.name })}`}
                 >
-                  <X size={16} /> <span className="action-label">{t`Rifiuta`}</span>
+                  <X size={16} /> <span className="action-label">{t`Decline`}</span>
                 </Button>
               </Person>
             ))}
@@ -161,14 +161,12 @@ export function FriendsPage() {
 
       <section>
         <h2>
-          {t`I tuoi amici`}{' '}
+          {t`Your friends`}{' '}
           {friends.length > 0 && (
-            <small className="muted">{t`${ph({ online })} online su ${ph({ total: friends.length })}`}</small>
+            <small className="muted">{t`${ph({ online })} of ${ph({ total: friends.length })} online`}</small>
           )}
         </h2>
-        {view && friends.length === 0 && (
-          <p className="muted">{t`Non hai ancora amici: cercali per nickname qui sopra.`}</p>
-        )}
+        {view && friends.length === 0 && <p className="muted">{t`No friends yet: search them by nickname above.`}</p>}
         <ul className="people">
           {friends.map((f) => (
             <Person
@@ -183,15 +181,15 @@ export function FriendsPage() {
               <Button
                 className="btn small primary"
                 disabled={!invitable(f)}
-                title={invitable(f) ? undefined : f.status === 'playing' ? t`Sta già giocando` : t`Non è online`}
+                title={invitable(f) ? undefined : f.status === 'playing' ? t`Already playing` : t`Not online`}
                 onClick={() => setChallenge(f)}
               >
-                <Swords size={16} /> {t`Invita / Sfida`}
+                <Swords size={16} /> {t`Invite / Challenge`}
               </Button>
               <Button
                 className="icon-btn"
-                title={t`Rimuovi dagli amici`}
-                aria-label={t`Rimuovi ${ph({ name: f.name })} dagli amici`}
+                title={t`Remove from friends`}
+                aria-label={t`Remove ${ph({ name: f.name })} from friends`}
                 onClick={() => setRemoving(f)}
               >
                 <UserMinus size={18} />
@@ -203,12 +201,12 @@ export function FriendsPage() {
 
       {view && view.outgoing.length > 0 && (
         <section>
-          <h2>{t`Richieste inviate`}</h2>
+          <h2>{t`Requests sent`}</h2>
           <ul className="people">
             {view.outgoing.map((u) => (
               <Person key={u.id} user={u}>
                 <Button className="btn small" onClick={() => run(removeFriend(u.id))}>
-                  <X size={16} /> {t`Annulla`}
+                  <X size={16} /> {t`Cancel`}
                 </Button>
               </Person>
             ))}
@@ -219,8 +217,8 @@ export function FriendsPage() {
       {challenge && <ChallengeDialog friend={challenge} you={account.username} onClose={() => setChallenge(null)} />}
       {removing && (
         <ConfirmDialog
-          question={t`Vuoi rimuovere ${ph({ name: removing.name })} dagli amici?`}
-          yes={t`Rimuovi`}
+          question={t`Remove ${ph({ name: removing.name })} from your friends?`}
+          yes={t`Remove`}
           onYes={() => {
             setRemoving(null);
             void run(removeFriend(removing.id));

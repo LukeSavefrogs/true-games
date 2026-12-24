@@ -27,7 +27,7 @@ afterEach(() => vi.useRealTimers());
 
 it('tries again until the first load succeeds', async () => {
   vi.useFakeTimers();
-  fake.replies.push({ ok: false, error: 'Preferiti non disponibili' });
+  fake.replies.push({ ok: false, error: 'Favorites unavailable' });
   fake.replies.push({ ok: false, error: 'Server non raggiungibile' });
   fake.replies.push({ ok: true, prefs: { favorites: ['briscola'], plays: {}, allPlays: {} } });
 

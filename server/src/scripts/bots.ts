@@ -19,25 +19,25 @@ import {
   chessMoves,
   type ChessSide,
   type ChessView,
-  damaCpuAcceptsDraw,
-  damaCpuMove,
-  type DamaSide,
-  type DamaView,
+  checkersCpuAcceptsDraw,
+  checkersCpuMove,
+  type CheckersSide,
+  type CheckersView,
   dominoCpuMove,
   type DominoView,
   farkleCpuMove,
   type FarkleView,
   fiveDiceCpuMove,
   type FiveDiceState,
-  forza4CpuMove,
-  type Forza4View,
+  line4CpuMove,
+  type Line4View,
   type GameId,
   getGame,
   ludoCpuMove,
   type LudoState,
   memoryCpuMove,
   type MemoryView,
-  ocaCpuMove,
+  gooseCpuMove,
   randomItem,
   type RoomView,
   type RpsView,
@@ -47,8 +47,8 @@ import {
   type ScartinoView,
   scopaCpuMove,
   type ScopaView,
-  trisCpuMove,
-  type TrisState,
+  ticTacToeCpuMove,
+  type TicTacToeState,
 } from '@veroplay/shared';
 import { io } from 'socket.io-client';
 
@@ -69,19 +69,19 @@ const cpu = <V>(play: Cpu<V>) => play as Cpu<unknown>;
 
 /** Games where one player moves at a time. */
 const TURNS: Partial<Record<GameId, Cpu<unknown>>> = {
-  tris: cpu<TrisState>((s) => ({ cell: trisCpuMove(s.board, s.turn, 0.3) })),
+  tictactoe: cpu<TicTacToeState>((s) => ({ cell: ticTacToeCpuMove(s.board, s.turn, 0.3) })),
   ludo: cpu<LudoState>((s) => ludoCpuMove(s)),
-  oca: cpu(() => ocaCpuMove()),
+  goose: cpu(() => gooseCpuMove()),
   farkle: cpu<FarkleView>((s) => farkleCpuMove(s)),
   fivedice: cpu<FiveDiceState>((s) => fiveDiceCpuMove(s)),
-  forza4: cpu<Forza4View>((s) => ({ col: forza4CpuMove(s, 3, 0.1) })),
+  line4: cpu<Line4View>((s) => ({ col: line4CpuMove(s, 3, 0.1) })),
   memory: cpu<MemoryView>((s) => ({ cell: memoryCpuMove(s, new Map()) })),
   rubamazzo: cpu<RubamazzoView>((s) => rubamazzoCpuMove(s)),
   scopa: cpu<ScopaView>((s) => scopaCpuMove(s)),
   briscola: cpu<BriscolaView>((s) => ({ card: briscolaCpuMove(s) })),
   scartino: cpu<ScartinoView>((s) => scartinoCpuMove(s)),
   domino: cpu<DominoView>((s) => dominoCpuMove(s)),
-  dama: cpu<DamaView>((s) => ({ path: damaCpuMove(s, 3, 0.1) })),
+  checkers: cpu<CheckersView>((s) => ({ path: checkersCpuMove(s, 3, 0.1) })),
   // The computer is Stockfish, in the client: here a capture if there is one, otherwise any move.
   chess: cpu<ChessView>((s) => {
     const moves = chessMoves(s);
@@ -113,11 +113,11 @@ function nextMove(room: RoomView, me: string): unknown {
   const seat = view.players.indexOf(me);
   if (seat < 0) return null;
   // A draw offered by the other player waits for an answer in chess and draughts.
-  if ((room.gameId === 'chess' || room.gameId === 'dama') && view.drawOffer === 1 - seat) {
+  if ((room.gameId === 'chess' || room.gameId === 'checkers') && view.drawOffer === 1 - seat) {
     const accepts =
       room.gameId === 'chess'
         ? chessCpuAcceptsDraw(room.state as ChessView, seat as ChessSide)
-        : damaCpuAcceptsDraw(room.state as DamaView, seat as DamaSide);
+        : checkersCpuAcceptsDraw(room.state as CheckersView, seat as CheckersSide);
     return { draw: accepts ? 'accept' : 'decline' };
   }
   const together = TOGETHER[room.gameId];

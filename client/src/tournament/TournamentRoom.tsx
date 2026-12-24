@@ -54,7 +54,7 @@ export function TournamentLobby({
   if (picking && isHost) {
     return (
       <div className="card stack tournament-wide">
-        <h2>{t`Scegli il gioco`}</h2>
+        <h2>{t`Choose the game`}</h2>
         <GamePicker
           selected={room.gameId}
           onPick={(id) => {
@@ -68,7 +68,7 @@ export function TournamentLobby({
   return (
     <div className="card stack center">
       <h2 className="with-icon">
-        <Trophy size={20} /> {t`Torneo da ${ph({ size: room.tournament.size })} giocatori`}
+        <Trophy size={20} /> {t`Tournament for ${ph({ size: room.tournament.size })} players`}
       </h2>
       {game && (
         <p className="with-icon">
@@ -77,7 +77,7 @@ export function TournamentLobby({
       )}
       {isHost && (
         <Button className="btn" onClick={() => setPicking(true)}>
-          <RefreshCw size={18} /> {t`Cambia gioco`}
+          <RefreshCw size={18} /> {t`Change game`}
         </Button>
       )}
       {options}
@@ -85,16 +85,16 @@ export function TournamentLobby({
       {missing > 0 ? (
         <p>
           <Trans>
-            Condividi il codice <b>{code}</b> per invitare qualcuno.
+            Share the code <b>{code}</b> to invite someone.
           </Trans>{' '}
-          {plural(missing, { one: 'Manca # giocatore…', other: 'Mancano # giocatori…' })}
+          {plural(missing, { one: '# more player needed…', other: '# more players needed…' })}
         </p>
       ) : isHost ? (
         <Button className="btn primary" onClick={onStart}>
-          <Play size={18} /> {t`Inizia il torneo`}
+          <Play size={18} /> {t`Start the tournament`}
         </Button>
       ) : (
-        <p>{t`In attesa che l'host avvii il torneo…`}</p>
+        <p>{t`Waiting for the host to start the tournament…`}</p>
       )}
     </div>
   );
@@ -111,20 +111,20 @@ export function TournamentBoard({ room, me }: { room: Hub; me: PlayerId | null }
   let status: string | null = null;
   if (outcome) {
     const name = entrants.find((p) => p.id === outcome.winner)?.name ?? '?';
-    status = outcome.winner === me ? t`Hai vinto il torneo!` : t`${ph({ name })} vince il torneo!`;
+    status = outcome.winner === me ? t`You won the tournament!` : t`${ph({ name })} wins the tournament!`;
   } else if (me && eliminated(bracket).includes(me)) {
-    status = t`Sei fuori dal torneo: puoi seguire il tabellone da qui.`;
+    status = t`You're out of the tournament: you can follow the bracket from here.`;
   } else if (me && entrants.some((p) => p.id === me)) {
-    status = t`In attesa della prossima sfida: si apre da sola.`;
+    status = t`Waiting for your next match: it opens by itself.`;
   }
   return (
     <div className="card stack center tournament-wide">
       {status && <h2>{status}</h2>}
       {outcome &&
         (outcome.bonus > 0 ? (
-          <p className="muted">{t`Bonus del torneo: +${ph({ bonus: outcome.bonus })} punti`}</p>
+          <p className="muted">{t`Tournament bonus: +${ph({ bonus: outcome.bonus })} points`}</p>
         ) : (
-          <p className="hint">{t`Niente bonus: chi vince deve aver giocato, in media almeno un minuto a partita.`}</p>
+          <p className="hint">{t`No bonus: the winner must have played, at least a minute per game on average.`}</p>
         ))}
       {/* Its place stays between matches, or the bracket would jump. */}
       {!outcome && (
@@ -132,7 +132,7 @@ export function TournamentBoard({ room, me }: { room: Hub; me: PlayerId | null }
           className="hint with-icon"
           style={{ visibility: bracket.flat().some((m) => watchable(m, me)) ? undefined : 'hidden' }}
         >
-          <Eye size={16} /> {t`Tocca una partita in corso per guardarla.`}
+          <Eye size={16} /> {t`Tap a match in progress to watch it.`}
         </p>
       )}
       <TournamentBracket tournament={tournament} me={me} back={`/${me ? 'room' : 'watch'}/${room.code}`} />
@@ -144,14 +144,14 @@ export function TournamentBoard({ room, me }: { room: Hub; me: PlayerId | null }
 export function MatchBanner({ match }: { match: MatchView }) {
   return (
     <p className="hint with-icon match-banner">
-      <Trophy size={14} /> {t`Torneo`} · {roundName(match.round, match.rounds)}
+      <Trophy size={14} /> {t`Tournament`} · {roundName(match.round, match.rounds)}
     </p>
   );
 }
 
 const BracketLink = ({ match }: { match: MatchView }) => (
   <Link to={`/room/${match.tournament}`} className="btn primary">
-    <Network size={18} /> {t`Vai al tabellone`}
+    <Network size={18} /> {t`Go to the bracket`}
   </Link>
 );
 
@@ -163,15 +163,15 @@ export function MatchLobby({ match, me }: { match: MatchView; me: PlayerId }) {
         <>
           <p>
             {match.winner === me
-              ? t`Il tuo avversario non c'è: vinci la sfida.`
-              : t`Non hai mosso per 5 minuti: hai perso la sfida.`}
+              ? t`Your opponent isn't here: you win the match.`
+              : t`You didn't move for 5 minutes: you lost the match.`}
           </p>
           <BracketLink match={match} />
         </>
       ) : (
         <>
-          <p>{t`In attesa dell'avversario…`}</p>
-          <p className="hint">{t`La partita parte da sola. Chi non arriva entro 3 minuti perde la sfida.`}</p>
+          <p>{t`Waiting for the opponent…`}</p>
+          <p className="hint">{t`The game starts by itself. Whoever doesn't arrive within 3 minutes loses the match.`}</p>
         </>
       )}
     </div>
@@ -207,7 +207,7 @@ export function MatchEnd({
         stay
         rematch={
           <Button className="btn primary" disabled>
-            <RotateCcw size={18} /> {t`Si rigioca tra pochi secondi…`}
+            <RotateCcw size={18} /> {t`Playing again in a few seconds…`}
           </Button>
         }
       />
@@ -215,11 +215,11 @@ export function MatchEnd({
   }
   const title = won
     ? final
-      ? t`Hai vinto il torneo!`
-      : t`Passi il turno!`
+      ? t`You won the tournament!`
+      : t`You go through!`
     : final
-      ? t`Hai perso la finale`
-      : t`Sei fuori dal torneo`;
+      ? t`You lost the final`
+      : t`You're out of the tournament`;
   return (
     <EndScreen
       outcome={won ? 'win' : 'loss'}
@@ -229,7 +229,7 @@ export function MatchEnd({
       rematch={<BracketLink match={match} />}
     >
       {outcome === 'draw' && !match.forfeit && (
-        <p className="hint">{t`Troppi pareggi: la sfida è stata decisa a sorte.`}</p>
+        <p className="hint">{t`Too many draws: the match was decided at random.`}</p>
       )}
     </EndScreen>
   );

@@ -33,7 +33,9 @@ Vale anche per i tuoi amici. Resti nel loro elenco e potete giocare insieme come
 Apri **Amici** per cercare i giocatori per nome e mandare richieste. Vedi se i tuoi amici sono online o in partita.
 
 - **Invita / Sfida**: scegli un gioco e le regole; il tuo amico riceve un invito.
-- In una stanza, **Invita amici** chiama altri amici. Nei giochi a squadre puoi metterli nella tua squadra.
+- In una stanza, **Invita amici** chiama altri amici. Nei giochi a squadre puoi metterli nella tua squadra. Se hai molti amici, cercali per nome.
+- **Condividi tramite link**, in alto nella stessa finestra, manda il link della stanza a chiunque con WhatsApp, Telegram o un'altra app. Dove la condivisione non è disponibile, il link viene copiato.
+- Puoi invitare un amico offline solo se ha la scritta **Notifiche attive**: riceve l'invito con una notifica. Agli altri manda il link.
 - Se un amico non ha visto o ha chiuso il tuo invito, dopo 30 secondi mandalo di nuovo con **Invita di nuovo**.
 
 ## Notifiche

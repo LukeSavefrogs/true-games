@@ -8,7 +8,7 @@ interface Props {
   /** The button that goes on. */
   yes: string;
   onYes: () => void;
-  /** Annulla, Esc and a tap outside. */
+  /** Cancel, Esc and a tap outside. */
   onNo: () => void;
 }
 
@@ -21,7 +21,7 @@ export function ConfirmDialog({ question, yes, onYes, onNo }: Props) {
         <p>{question}</p>
         <div className="row">
           <Button ref={no} className="btn grow" onClick={onNo}>
-            {t`Annulla`}
+            {t`Cancel`}
           </Button>
           <Button className="btn danger grow" onClick={onYes}>
             {yes}

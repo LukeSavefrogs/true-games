@@ -6,10 +6,10 @@ import { playSound } from '../../audio';
 import { tr } from '../../i18n';
 
 export const SIGN_NAMES: Record<RpsSign, MessageDescriptor> = {
-  rock: msg`Sasso`,
-  paper: msg`Carta`,
-  scissors: msg`Forbice`,
-  lizard: msg`Lucertola`,
+  rock: msg`Rock`,
+  paper: msg`Paper`,
+  scissors: msg`Scissors`,
+  lizard: msg`Lizard`,
   spock: msg`Spock`,
 };
 
@@ -50,7 +50,7 @@ export function BeatsChart({ signs }: { signs: readonly RpsSign[] }) {
               <b>{signName(s)}</b>{' '}
               {beaten.map((x, i) => (
                 <span key={x}>
-                  {i > 0 && ` ${t`e`} `}
+                  {i > 0 && ` ${t`and`} `}
                   {tr(RPS_BEATS[s][x]!)} {signName(x)} <SignIcon sign={x} className="small" />
                 </span>
               ))}
@@ -63,7 +63,7 @@ export function BeatsChart({ signs }: { signs: readonly RpsSign[] }) {
 }
 
 /** Words of the countdown before the reveal, one at a time. */
-export const CHANT: MessageDescriptor[] = [msg`Sasso…`, msg`Carta…`, msg`Forbice!`];
+export const CHANT: MessageDescriptor[] = [msg`Rock…`, msg`Paper…`, msg`Scissors!`];
 const CHANT_MS = 450;
 
 /**

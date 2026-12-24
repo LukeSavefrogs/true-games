@@ -28,15 +28,15 @@ import { Button } from '../../components/ui/Button';
 import './farkle.css';
 
 const LEVEL_NAMES: Record<FarkleLevel, MessageDescriptor> = {
-  facile: msg`Facile`,
-  media: msg`Media`,
-  difficile: msg`Difficile`,
+  easy: msg`Easy`,
+  medium: msg({ message: 'Medium', context: 'feminine' }),
+  hard: msg`Hard`,
 };
 
 export function FarkleLocal({ mode }: { mode: LocalMode }) {
   const vsCpu = mode === 'cpu';
   const [options, setOptions] = useSaved<GameOptions>('options', () => defaultOptions(FARKLE_OPTIONS));
-  const [level, setLevel] = useSaved<FarkleLevel>('level', 'media');
+  const [level, setLevel] = useSaved<FarkleLevel>('level', 'medium');
   const [players, setPlayers] = useSaved<2 | 3 | 4>('players', 2);
   // In a marathon: two players and standard rules, straight to the game.
   const marathon = useMarathon();
@@ -46,18 +46,18 @@ export function FarkleLocal({ mode }: { mode: LocalMode }) {
     return (
       <div className="game-area">
         <div className="card stack center">
-          <h2>{vsCpu ? t`Allenamento contro il computer` : t`Partita sullo stesso dispositivo`}</h2>
+          <h2>{vsCpu ? t`Practice against the computer` : t`Game on the same device`}</h2>
           <Choice
-            label={t`Giocatori`}
+            label={t`Players`}
             options={([2, 3, 4] as const).map((n) => ({
               value: n,
               label: (
                 <>
                   {vsCpu
                     ? n === 2
-                      ? t`1 contro 1`
-                      : t`Tu e ${ph({ cpus: n - 1 })} computer`
-                    : t`${ph({ n })} giocatori`}
+                      ? t`1 vs 1`
+                      : t`You and ${ph({ cpus: n - 1 })} computers`
+                    : t`${ph({ n })} players`}
                 </>
               ),
             }))}
@@ -66,7 +66,7 @@ export function FarkleLocal({ mode }: { mode: LocalMode }) {
           />
           {vsCpu && (
             <Choice
-              label={t`Difficoltà`}
+              label={t`Difficulty`}
               options={(Object.keys(LEVEL_NAMES) as FarkleLevel[]).map((d) => ({
                 value: d,
                 label: tr(LEVEL_NAMES[d]),
@@ -77,14 +77,14 @@ export function FarkleLocal({ mode }: { mode: LocalMode }) {
           )}
           <GameOptionsForm defs={FARKLE_OPTIONS} values={options} onChange={setOptions} />
           <Button className="btn primary" onClick={() => setPlaying(true)}>
-            {t`Inizia`}
+            {t`Start`}
           </Button>
         </div>
       </div>
     );
   }
   const ids = vsCpu
-    ? ['tu', ...Array.from({ length: players - 1 }, (_, i) => `cpu${i + 1}`)]
+    ? ['you', ...Array.from({ length: players - 1 }, (_, i) => `cpu${i + 1}`)]
     : (marathon?.seats ?? Array.from({ length: players }, (_, i) => `p${i + 1}`));
   return (
     <SaveScope key={ids.join()} name="game">
@@ -104,9 +104,9 @@ interface GameProps {
 function FarkleGame({ ids, vsCpu, level, options, onChange }: GameProps) {
   const isCpu = (id: PlayerId) => id.startsWith('cpu');
   const name = (id: PlayerId) => {
-    if (id === 'tu') return t`Tu`;
+    if (id === 'you') return t`You`;
     if (isCpu(id)) return ids.length > 2 ? `CPU ${id.slice(3)}` : 'CPU';
-    return t`Giocatore ${ph({ n: id.slice(1) })}`;
+    return t`Player ${ph({ n: id.slice(1) })}`;
   };
 
   const [round, setRound] = useSaved('round', 0);
@@ -120,7 +120,7 @@ function FarkleGame({ ids, vsCpu, level, options, onChange }: GameProps) {
     setState(next);
     const r = farkle.result(next);
     if (r) {
-      const keys = r.winners.length ? r.winners : ['pari'];
+      const keys = r.winners.length ? r.winners : ['draw'];
       setScore((s) => ({ ...s, ...Object.fromEntries(keys.map((k) => [k, (s[k] ?? 0) + 1])) }));
     }
   }
@@ -160,7 +160,7 @@ function FarkleGame({ ids, vsCpu, level, options, onChange }: GameProps) {
       <FarkleTable
         view={view}
         name={name}
-        you={vsCpu ? 'tu' : undefined}
+        you={vsCpu ? 'you' : undefined}
         controls={(id) => !isCpu(id)}
         onMove={play}
         tick={state}
@@ -176,9 +176,9 @@ function FarkleGame({ ids, vsCpu, level, options, onChange }: GameProps) {
           ) : undefined
         }
       />
-      {result && <LocalEnd result={result} name={name} you={vsCpu ? 'tu' : undefined} onRematch={rematch} />}
-      <SetupButton onClick={onChange}>{t`Cambia opzioni`}</SetupButton>
-      {vsCpu && <p className="hint">{t`Le partite contro il computer non assegnano punti in classifica.`}</p>}
+      {result && <LocalEnd result={result} name={name} you={vsCpu ? 'you' : undefined} onRematch={rematch} />}
+      <SetupButton onClick={onChange}>{t`Change options`}</SetupButton>
+      {vsCpu && <p className="hint">{t`Games against the computer don't award leaderboard points.`}</p>}
     </div>
   );
 }

@@ -1,31 +1,31 @@
 import { msg } from '@lingui/core/macro';
 import type { ScopaCard as Card, ScopaSuit } from '@veroplay/shared';
-import { cardImage, piacentinaName } from '../../components/cards/piacentine';
+import { cardImage, piacentineName } from '../../components/cards/piacentine';
 import { Button } from '../../components/ui/Button';
 
-/** Short rank labels: Fante, Cavallo and Re are translated at render. */
-export const RANK_LABEL = ['', 'A', '2', '3', '4', '5', '6', '7', msg`F`, msg`C`, msg`R`];
-export const cardName = (c: Card) => piacentinaName(c.suit, c.rank);
+/** Short rank labels: Jack, Knight and King are translated at render. */
+export const RANK_LABEL = ['', 'A', '2', '3', '4', '5', '6', '7', msg`J`, msg`N`, msg`K`];
+export const cardName = (c: Card) => piacentineName(c.suit, c.rank);
 export const cardKey = (c: Card) => `${c.rank}${c.suit}`;
 
 /** Suit symbols, drawn from scratch. */
 export function SuitIcon({ suit, size = 16 }: { suit: ScopaSuit; size?: number }) {
   return (
     <svg viewBox="0 0 24 24" width={size} height={size} className={`suit suit-${suit}`} aria-hidden>
-      {suit === 'denari' && (
+      {suit === 'coins' && (
         <>
           <circle cx="12" cy="12" r="10" fill="currentColor" />
           <circle cx="12" cy="12" r="6.5" fill="none" stroke="var(--sp-face)" strokeWidth="1.6" />
           <path d="M12 7.5l1.3 3.2 3.2 1.3-3.2 1.3-1.3 3.2-1.3-3.2-3.2-1.3 3.2-1.3z" fill="var(--sp-face)" />
         </>
       )}
-      {suit === 'coppe' && (
+      {suit === 'cups' && (
         <path
           fill="currentColor"
           d="M4.5 2.5h15c0 5-3 8.8-6.3 9.4V17c2.6.3 4.3 1.3 4.3 2.6v1.9h-11v-1.9c0-1.3 1.7-2.3 4.3-2.6v-5.1C7.5 11.3 4.5 7.5 4.5 2.5z"
         />
       )}
-      {suit === 'spade' && (
+      {suit === 'swords' && (
         <>
           <path fill="currentColor" d="M12 1l2.2 3v11.5H9.8V4z" />
           <rect x="5.5" y="15.5" width="13" height="2.2" rx="1.1" fill="currentColor" />
@@ -33,7 +33,7 @@ export function SuitIcon({ suit, size = 16 }: { suit: ScopaSuit; size?: number }
           <circle cx="12" cy="22" r="1.5" fill="currentColor" />
         </>
       )}
-      {suit === 'bastoni' && (
+      {suit === 'clubs' && (
         <>
           <path
             fill="currentColor"

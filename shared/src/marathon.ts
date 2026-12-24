@@ -18,7 +18,7 @@ export const MARATHON_PLAYERS = 2;
 
 /**
  * The bonus needs this much active play per game played, on average: a
- * marathon of lightning games (e.g. Tris won in seconds) doesn't earn it.
+ * marathon of lightning games (e.g. Tic-tac-toe won in seconds) doesn't earn it.
  */
 export const MARATHON_BONUS_MIN_SECONDS = 60;
 
@@ -64,11 +64,11 @@ export function marathonPicker(m: Marathon<string>, players: readonly PlayerId[]
   return players[m.picks.length % MARATHON_PLAYERS];
 }
 
-/** The marathon with `game` added to the queue, or an error (Italian key). */
+/** The marathon with `game` added to the queue, or an error (English key). */
 export function pickGame<G extends string>(m: Marathon<G>, game: G, allowed: readonly G[]): Marathon<G> | string {
-  if (m.picks.length >= m.length) return msg('I giochi della maratona sono già stati scelti');
-  if (!allowed.includes(game)) return msg('Questo gioco non si può scegliere');
-  if (m.picks.includes(game)) return msg('Questo gioco è già stato scelto');
+  if (m.picks.length >= m.length) return msg("The marathon's games have already been picked");
+  if (!allowed.includes(game)) return msg("This game can't be picked");
+  if (m.picks.includes(game)) return msg('This game has already been picked');
   return { ...m, picks: [...m.picks, game] };
 }
 

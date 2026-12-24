@@ -19,12 +19,22 @@ async function boardRent(page: Page, state: object) {
     const key = Object.keys(sessionStorage).find((k) => k.endsWith('/state'))!;
     const now = JSON.parse(sessionStorage.getItem(key)!);
     // The order of the players is drawn: here the player always comes first.
-    const start = { players: ['tu', 'cpu1'], ready: [true, true], turn: 0, deadline: null };
+    const start = { players: ['you', 'cpu1'], ready: [true, true], turn: 0, deadline: null };
     sessionStorage.setItem(key, JSON.stringify({ ...now, ...start, ...changes }));
   }, state);
   await page.reload();
   await expect(page.locator('.loading-screen')).toHaveCount(0, { timeout: 20_000 });
 }
+
+test('Board Rent: a tap chooses the pawn and the colour', async ({ page }) => {
+  await boardRent(page, { phase: 'pick', ready: [false, true] });
+  for (const group of ['Pedina', 'Colore']) {
+    const choice = page.getByRole('radiogroup', { name: group }).getByRole('radio').nth(4);
+    await expect(choice).not.toBeChecked();
+    await choice.click();
+    await expect(choice).toBeChecked();
+  }
+});
 
 test('Board Rent: a trade with too much money is stopped, not lowered', async ({ page }) => {
   await boardRent(page, { phase: 'roll' });

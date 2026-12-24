@@ -28,46 +28,46 @@ export function DrawPassRules() {
   const guessSeconds = DRAWPASS_GUESS_SECONDS;
   return (
     <RulesSections
-      goal={<p>{t`Passarsi frasi e disegni come nel telefono senza fili, e ridere di come si trasformano.`}</p>}
+      goal={<p>{t`Pass sentences and drawings along, as in the telephone game, and laugh at how they change.`}</p>}
       play={
         <>
-          <p>{t`Ogni giocatore ha un album. Si gioca tutti insieme, e a ogni turno gli album passano al giocatore dopo.`}</p>
+          <p>{t`Every player has an album. Everyone plays at the same time, and each turn the albums move to the next player.`}</p>
           <ol>
             <li>
               <Trans>
-                <b>Scrivi</b> una frase: hai {writeSeconds} secondi.
+                <b>Write</b> a sentence: you have {writeSeconds} seconds.
               </Trans>
             </li>
             <li>
               <Trans>
-                <b>Disegna</b> la frase che ricevi: hai {drawMinutes} minuti.
+                <b>Draw</b> the sentence you receive: you have {drawMinutes} minutes.
               </Trans>
             </li>
             <li>
               <Trans>
-                <b>Indovina</b> il disegno che ricevi: hai {guessSeconds} secondi. Poi si torna a disegnare.
+                <b>Guess</b> the drawing you receive: you have {guessSeconds} seconds. Then it's back to drawing.
               </Trans>
             </li>
           </ol>
           <RulesExample
-            caption={t`Vedi solo il passaggio prima del tuo: la frase o il disegno.`}
+            caption={t`You only see the step before yours: the sentence or the drawing.`}
             className="dp-example"
           >
-            <span className="dp-sentence">{t`Una casa al sole`}</span>
+            <span className="dp-sentence">{t`A house in the sun`}</span>
             <RulesArrow />
-            <Drawing strokes={EXAMPLE} label={t`Una casa al sole`} />
+            <Drawing strokes={EXAMPLE} label={t`A house in the sun`} />
             <RulesArrow />
-            <span className="dp-sentence">{t`Vacanze in campagna`}</span>
+            <span className="dp-sentence">{t`A holiday in the country`}</span>
           </RulesExample>
           <ul>
-            <li>{t`Appena tutti hanno inviato, si passa al turno dopo. Se il tempo finisce, si invia da solo quello che hai fatto.`}</li>
-            <li>{t`Da 3 a 10 giocatori si fanno tanti turni quanti sono i giocatori. L'host sceglie se scrivete voi le frasi o se le genera il gioco: in quel caso si parte subito dal disegno.`}</li>
-            <li>{t`In 2 giocatori le frasi le genera sempre il gioco, e le vede solo chi disegna. A turno disegnate e indovinate, ogni volta con una frase nuova, per 4 o 6 turni a scelta dell'host.`}</li>
+            <li>{t`As soon as everyone has sent, the next turn starts. If time runs out, what you have done is sent by itself.`}</li>
+            <li>{t`With 3 to 10 players there are as many turns as players. The host chooses whether you write the sentences or the game makes them up: then you start straight from the drawing.`}</li>
+            <li>{t`With 2 players the game always makes up the sentences, and only the one drawing sees them. Take turns drawing and guessing, each time with a new sentence, for 4 or 6 turns as the host chooses.`}</li>
           </ul>
         </>
       }
       win={
-        <p>{t`Non vince nessuno: alla fine l'host sfoglia gli album per tutti, un passaggio alla volta. Online tutti ricevono gli stessi punti, come in un pareggio.`}</p>
+        <p>{t`Nobody wins: at the end the host turns the pages of the albums for everyone, one step at a time. Online everyone gets the same points, as in a draw.`}</p>
       }
     />
   );

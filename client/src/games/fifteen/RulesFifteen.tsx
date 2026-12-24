@@ -23,24 +23,24 @@ export function RulesFifteen() {
   return (
     <RulesSections
       goal={
-        <p>{t`Rimettere in ordine le 15 tessere numerate della griglia 4×4, da 1 a 15, dall'alto a sinistra fino in basso a destra, con la casella vuota in fondo.`}</p>
+        <p>{t`Put the 15 numbered tiles of the 4×4 grid back in order, from 1 to 15, from the top left to the bottom right, with the empty square at the end.`}</p>
       }
       play={
         <>
-          <p>{t`Tocca una tessera accanto alla casella vuota (sopra, sotto, a destra o a sinistra) e scivola al suo posto. Puoi anche trascinarla verso la casella vuota, o scorrere sulla griglia; su un computer vanno bene anche le frecce o WASD.`}</p>
-          <p>{t`Se tocchi una tessera più lontana ma sulla stessa riga o colonna della casella vuota, scivolano insieme anche quelle in mezzo: ogni tessera spostata conta come una mossa.`}</p>
-          <RulesExample caption={t`Toccando il 3 scivolano 1, 2 e 3: sono 3 mosse.`}>
+          <p>{t`Tap a tile next to the empty square (above, below, right or left) and it slides into it. You can also drag it towards the empty square, or swipe on the grid; on a computer the arrow keys or WASD work too.`}</p>
+          <p>{t`If you tap a tile further away but on the same row or column as the empty square, the ones in between slide along with it: every tile moved counts as one move.`}</p>
+          <RulesExample caption={t`Tapping the 3 slides 1, 2 and 3: that's 3 moves.`}>
             <MiniRow values={[0, 1, 2, 3]} />
             <RulesArrow />
             <MiniRow values={[1, 2, 3, 0]} />
           </RulesExample>
-          <p>{t`Le tessere vengono mescolate a caso a ogni nuova partita, ma sempre in modo che si possano rimettere in ordine.`}</p>
+          <p>{t`The tiles are shuffled at random in every new game, but always so that they can be put back in order.`}</p>
         </>
       }
       win={
         <>
-          <p>{t`Vinci quando tutte le tessere sono in ordine. Il cronometro parte con la prima mossa: meno tempo e meno mosse ti servono, meglio è.`}</p>
-          <p>{t`Il tempo migliore e il minor numero di mosse restano salvati su questo dispositivo come record, e la partita in corso si salva da sola: la ritrovi quando torni. È un gioco per un giocatore: le partite non danno punti in classifica, che si guadagnano solo con le missioni.`}</p>
+          <p>{t`You win when all the tiles are in order. The timer starts with your first move: the less time and the fewer moves you need, the better.`}</p>
+          <p>{t`The best time and the fewest moves stay saved on this device as records, and the game in progress saves itself: you'll find it when you come back. It's a single-player game: games give no leaderboard points, which are earned only with missions.`}</p>
         </>
       }
     />

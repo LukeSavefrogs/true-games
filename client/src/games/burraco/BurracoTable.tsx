@@ -200,7 +200,7 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
       : '';
 
   const isYou = (seat: number) => you != null && v.seats[seat] === you;
-  const who = (seat: number) => (isYou(seat) ? t`Tu` : name(v.seats[seat]));
+  const who = (seat: number) => (isYou(seat) ? t`You` : name(v.seats[seat]));
   const say = (
     seat: number,
     yours: MessageDescriptor,
@@ -210,14 +210,14 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
   const three = v.seats.length === 3;
   const teamSeats = (team: number) => v.seats.flatMap((_, i) => (burracoTeamOf(v, i) === team ? [i] : []));
   const seatsName = (seats: number[]) => {
-    if (v.seats.length === 4 && me >= 0) return seats.includes(me) ? t`Noi` : t`Loro`;
+    if (v.seats.length === 4 && me >= 0) return seats.includes(me) ? t`Us` : t`Them`;
     return listNames(seats.map(who));
   };
   const teamName = (team: number) => seatsName(teamSeats(team));
   /** Total points of a team's players: in 3 the two of a pair have their own. */
   const pointsOf = (seats: number[]) => {
     const keys = [...new Set(seats.map((seat) => seat % teams))];
-    if (keys.length === 1) return plural(v.scores[keys[0]], { one: '# punto', other: '# punti' });
+    if (keys.length === 1) return plural(v.scores[keys[0]], { one: '# point', other: '# points' });
     return seats.map((seat) => `${who(seat)} ${v.scores[seat % teams]}`).join(' · ');
   };
   /** On the board of a team: how far it is from the end of the match. */
@@ -225,7 +225,7 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
     const seats = teamSeats(team);
     // The two against one, with three players, don't share their points.
     const points = seats.length > 1 && three ? pointsOf(seats) : v.scores[seats[0] % teams];
-    return t`${ph({ points })} / ${ph({ target: v.target })} punti`;
+    return t`${ph({ points })} / ${ph({ target: v.target })} points`;
   };
 
   function toggle(id: number) {
@@ -245,27 +245,27 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
     switch (l.kind) {
       case 'deal':
         note = !three
-          ? t`Smazzata ${ph({ n: v.round })}: carte distribuite`
+          ? t`Hand ${ph({ n: v.round })}: cards dealt`
           : v.allAlone
-            ? t`Smazzata ${ph({ n: v.round })}: tre pozzetti da 11, tutti contro tutti`
-            : t`Smazzata ${ph({ n: v.round })}: pozzetti da 18 e 11 carte`;
+            ? t`Hand ${ph({ n: v.round })}: three pozzetti of 11, everyone for themselves`
+            : t`Hand ${ph({ n: v.round })}: pozzetti of 18 and 11 cards`;
         break;
       case 'draw':
-        note = say(l.seat, msg`Tu peschi dal mazzo`, msg({ message: '{name} pesca dal mazzo' }));
+        note = say(l.seat, msg`You draw from the deck`, msg({ message: '{name} draws from the deck' }));
         break;
       case 'pickup':
         note = say(
           l.seat,
-          msg({ message: 'Tu prendi gli scarti ({count})' }),
-          msg({ message: '{name} prende gli scarti ({count})' }),
+          msg({ message: 'You take the discards ({count})' }),
+          msg({ message: '{name} takes the discards ({count})' }),
           { count: l.count },
         );
         break;
       case 'meld':
-        note = say(l.seat, msg`Tu cali una combinazione`, msg({ message: '{name} cala una combinazione' }));
+        note = say(l.seat, msg`You lay down a meld`, msg({ message: '{name} lays down a meld' }));
         break;
       case 'attach':
-        note = say(l.seat, msg`Tu attacchi a una combinazione`, msg({ message: '{name} attacca a una combinazione' }));
+        note = say(l.seat, msg`You add to a meld`, msg({ message: '{name} adds to a meld' }));
         break;
       case 'discard':
         note =
@@ -274,8 +274,8 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
               <PackageOpen size={16} />{' '}
               {say(
                 l.seat,
-                msg({ message: 'Tu scarti {card} e prendi il pozzetto da 18: giochi da solo!' }),
-                msg({ message: '{name} scarta {card} e prende il pozzetto da 18: gioca da solo!' }),
+                msg({ message: 'You discard {card} and take the 18-card pozzetto: you play alone!' }),
+                msg({ message: '{name} discards {card} and takes the 18-card pozzetto: they play alone!' }),
                 { card: cardName(l.card) },
               )}
             </>
@@ -284,13 +284,13 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
               <PackageOpen size={16} />{' '}
               {say(
                 l.seat,
-                msg({ message: 'Tu scarti {card} e prendi il pozzetto' }),
-                msg({ message: '{name} scarta {card} e prende il pozzetto' }),
+                msg({ message: 'You discard {card} and take the pozzetto' }),
+                msg({ message: '{name} discards {card} and takes the pozzetto' }),
                 { card: cardName(l.card) },
               )}
             </>
           ) : (
-            say(l.seat, msg({ message: 'Tu scarti {card}' }), msg({ message: '{name} scarta {card}' }), {
+            say(l.seat, msg({ message: 'You discard the {card}' }), msg({ message: '{name} discards the {card}' }), {
               card: cardName(l.card),
             })
           );
@@ -301,41 +301,44 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
             <PackageOpen size={16} />{' '}
             {say(
               l.seat,
-              msg`Tu prendi al volo il pozzetto da 18: giochi da solo!`,
-              msg({ message: '{name} prende al volo il pozzetto da 18: gioca da solo!' }),
+              msg`You take the 18-card pozzetto on the fly: you play alone!`,
+              msg({ message: '{name} takes the 18-card pozzetto on the fly: they play alone!' }),
             )}
           </>
         ) : (
           <>
             <PackageOpen size={16} />{' '}
-            {say(l.seat, msg`Tu prendi il pozzetto al volo!`, msg({ message: '{name} prende il pozzetto al volo!' }))}
+            {say(
+              l.seat,
+              msg`You take the pozzetto on the fly!`,
+              msg({ message: '{name} takes the pozzetto on the fly!' }),
+            )}
           </>
         );
         break;
       case 'close':
         note = (
           <>
-            <Sparkles size={16} />{' '}
-            {say(l.seat, msg`Tu chiudi la smazzata!`, msg({ message: '{name} chiude la smazzata!' }))}
+            <Sparkles size={16} /> {say(l.seat, msg`You close the hand!`, msg({ message: '{name} closes the hand!' }))}
           </>
         );
         break;
       case 'deckEnd':
-        note = t`Il mazzo è finito: smazzata chiusa senza bonus`;
+        note = t`The deck ran out: hand over with no bonus`;
         break;
     }
   }
 
   let status: ReactNode;
-  if (v.phase === 'over') status = t`Partita finita`;
-  else if (v.phase === 'summary') status = t`Smazzata finita: ecco i punti`;
-  else if (myTurn && v.phase === 'draw') status = t`Pesca dal mazzo o prendi tutti gli scarti`;
-  else if (myTurn) status = t`Cala, attacca o scarta una carta per finire il turno`;
-  else status = t`Tocca a ${ph({ name: who(v.turn) })}…`;
+  if (v.phase === 'over') status = t({ message: 'Game over', context: 'announcement' });
+  else if (v.phase === 'summary') status = t({ message: 'Hand over: here are the points', context: 'deal' });
+  else if (myTurn && v.phase === 'draw') status = t`Draw from the deck or take all the discards`;
+  else if (myTurn) status = t`Lay down, add on, or discard a card to end your turn`;
+  else status = t`${ph({ name: who(v.turn) })}'s turn…`;
 
   function meldView(m: BurracoMeld) {
     const can = attachable(m);
-    const badge = burracoIsBurraco(m) ? (burracoIsClean(m) ? t`Burraco pulito` : t`Burraco sporco`) : null;
+    const badge = burracoIsBurraco(m) ? (burracoIsClean(m) ? t`Clean burraco` : t`Dirty burraco`) : null;
     const touched = l && (l.kind === 'meld' || l.kind === 'attach') && l.meld === m.id;
     const label = `${m.cards.map(cardName).join(', ')}${badge ? ` · ${badge}` : ''}`;
     const body = (
@@ -355,7 +358,7 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
         data-drop="meld"
         data-meld={m.id}
         onClick={() => send({ type: 'attach', meld: m.id, cards: selected })}
-        aria-label={t`Attacca a: ${ph({ label })}`}
+        aria-label={t`Add to: ${ph({ label })}`}
       >
         {body}
       </Button>
@@ -396,20 +399,20 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
           <b>{teamName(team)}</b>
           <span>{pointsToTarget(team)}</span>
           {teamSeats(team).map((seat, _, all) => (
-            <span key={seat} className="bu-count" title={t`Carte in mano di ${ph({ name: who(seat) })}`}>
+            <span key={seat} className="bu-count" title={t`Cards in ${ph({ name: who(seat) })}'s hand`}>
               {all.length > 1
                 ? t`${ph({ name: who(seat) })}: ${ph({ n: v.handCounts[seat] })}`
-                : plural(v.handCounts[seat], { one: '# carta', other: '# carte' })}
+                : plural(v.handCounts[seat], { one: '# card', other: '# cards' })}
             </span>
           ))}
           {v.took[team] && (
-            <span className="bu-took" title={t`Ha preso il pozzetto`}>
+            <span className="bu-took" title={t`Took the pozzetto`}>
               <PackageOpen size={14} /> {t`Pozzetto`}
             </span>
           )}
         </header>
         <div className="bu-melds">
-          {melds.length ? melds.map(meldView) : <span className="hint">{t`Nessuna combinazione`}</span>}
+          {melds.length ? melds.map(meldView) : <span className="hint">{t`No melds`}</span>}
         </div>
       </section>
     );
@@ -430,34 +433,34 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
           </tr>
         </thead>
         <tbody>
-          <Row label={t`Carte calate`} values={v.lastHand.map((h) => h.table)} />
+          <Row label={t`Cards laid down`} values={v.lastHand.map((h) => h.table)} />
           <Row
             label={t`Burraco`}
             values={v.lastHand.map((h) => h.burracos)}
-            hint={v.lastHand.map((h) => t`${ph({ clean: h.clean })} puliti, ${ph({ dirty: h.dirty })} sporchi`)}
+            hint={v.lastHand.map((h) => t`${ph({ clean: h.clean })} clean, ${ph({ dirty: h.dirty })} dirty`)}
           />
-          <Row label={t`Chiusura`} values={v.lastHand.map((h) => h.close)} />
-          <Row label={t`Carte in mano`} values={v.lastHand.map((h) => h.hand)} />
-          <Row label={t`Pozzetto non preso`} values={v.lastHand.map((h) => h.pozzetto)} />
-          <Row label={t`Smazzata`} values={v.lastHand.map((h) => h.total)} strong />
+          <Row label={t({ message: 'Close', context: 'burraco' })} values={v.lastHand.map((h) => h.close)} />
+          <Row label={t`Cards in hand`} values={v.lastHand.map((h) => h.hand)} />
+          <Row label={t`Pozzetto not taken`} values={v.lastHand.map((h) => h.pozzetto)} />
+          <Row label={t({ message: 'Hand', context: 'deal' })} values={v.lastHand.map((h) => h.total)} strong />
           {v.lastHand.some((h) => h.each !== h.total) && (
             <Row
-              label={t`A testa`}
+              label={t`Each`}
               values={v.lastHand.map((h) => h.each)}
-              hint={v.lastHand.map(() => t`La coppia divide i punti a metà, arrotondati per eccesso alla decina`)}
+              hint={v.lastHand.map(() => t`The pair splits the points in half, rounded up to the ten`)}
             />
           )}
-          <Row label={t`Totale`} values={v.lastHand.map((h) => pointsOf(h.seats))} strong />
+          <Row label={t`Total`} values={v.lastHand.map((h) => pointsOf(h.seats))} strong />
         </tbody>
       </table>
       {v.phase === 'summary' && (
         <div className="kb-actions">
           {mine && (
             <Button className="btn primary" onClick={() => send({ type: 'next' })}>
-              {t`Prossima smazzata`}
+              {t({ message: 'Next hand', context: 'deal' })}
             </Button>
           )}
-          {nextIn !== null && <span className="hint">{t`Si riparte da sola tra ${ph({ n: nextIn })}s`}</span>}
+          {nextIn !== null && <span className="hint">{t`Starts by itself in ${ph({ n: nextIn })}s`}</span>}
         </div>
       )}
     </>
@@ -497,10 +500,10 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
       ? v.seats.findIndex((_, i) => !v.sides.some((x, j) => j !== i && x === v.sides[i]))
       : -1;
   let threeNote = '';
-  if (three && v.allAlone) threeNote = t`da ${ph({ n: BURRACO_ALL_ALONE })} punti tutti contro tutti`;
-  else if (three && alone >= 0) threeNote = t`${ph({ name: who(alone) })} da solo contro la coppia`;
-  else if (three) threeNote = t`chi prende per primo il pozzetto da 18 gioca da solo`;
-  const timerLabel = t`Tempo per il turno`;
+  if (three && v.allAlone) threeNote = t`from ${ph({ n: BURRACO_ALL_ALONE })} points everyone for themselves`;
+  else if (three && alone >= 0) threeNote = t`${ph({ name: who(alone) })} alone against the pair`;
+  else if (three) threeNote = t`whoever takes the 18-card pozzetto first plays alone`;
+  const timerLabel = t`Time for the turn`;
 
   return (
     <CardMotion
@@ -522,7 +525,7 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
               <Layers size={13} /> {v.handCounts[i]}
             </>
           ),
-          valueLabel: t`Carte in mano`,
+          valueLabel: t`Cards in hand`,
           icon: v.cpu[i] ? <Bot size={16} aria-label={t`Computer`} /> : undefined,
           alert: v.handCounts[i] === 1 && playing,
           spot: seatSpot(i),
@@ -531,8 +534,8 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
         you={you}
         info={
           <>
-            {t`Smazzata ${ph({ n: v.round })}`}
-            {v.cpu.some(Boolean) && <> · {t`con il computer: nessun punto in classifica`}</>}
+            {t`Hand ${ph({ n: v.round })}`}
+            {v.cpu.some(Boolean) && <> · {t`with the computer: no leaderboard points`}</>}
           </>
         }
       />
@@ -551,11 +554,11 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
 
       {v.lastHand && v.phase === 'summary' && <div className="bu-summary card">{summary}</div>}
       {v.lastHand && v.phase === 'over' && details && (
-        <Window label={t`Fine partita`} className="bu-summary card" keepOnTapOutside onClose={() => setDetails(false)}>
-          <h2>{t`Fine partita`}</h2>
+        <Window label={t`Game over`} className="bu-summary card" keepOnTapOutside onClose={() => setDetails(false)}>
+          <h2>{t`Game over`}</h2>
           {summary}
           <Button className="btn primary" onClick={() => setDetails(false)}>
-            {t`Chiudi`}
+            {t`Close`}
           </Button>
         </Window>
       )}
@@ -569,11 +572,11 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
             data-spot="deck"
             disabled={!(myTurn && v.phase === 'draw')}
             onClick={() => send({ type: 'draw' })}
-            aria-label={t`Pesca dal mazzo`}
+            aria-label={t`Draw from the deck`}
           >
             <CardBack />
             <span className="kb-label">
-              {t`Mazzo`} · {v.deckCount}
+              {t`Deck`} · {v.deckCount}
             </span>
           </Button>
           <Button
@@ -585,8 +588,8 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
             onClick={() => send(v.phase === 'draw' ? { type: 'pickup' } : { type: 'discard', card: selected[0] })}
             aria-label={
               v.phase === 'play' && canDiscard
-                ? t`Scarta ${ph({ card: cardName(chosen[0]) })}`
-                : plural(v.discard.length, { one: 'Prendi gli scarti (# carta)', other: 'Prendi gli scarti (# carte)' })
+                ? t`Discard ${ph({ card: cardName(chosen[0]) })}`
+                : plural(v.discard.length, { one: 'Take the discards (# card)', other: 'Take the discards (# cards)' })
             }
           >
             <span className="bu-fan" data-zone="discard">
@@ -597,10 +600,10 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
               )}
             </span>
             <span className="kb-label">
-              {t`Scarti`} · {v.discard.length}
+              {t`Discards`} · {v.discard.length}
             </span>
           </Button>
-          <span className="bu-pozzetti" data-spot="pozzetti" title={t`Pozzetti ancora da prendere`}>
+          <span className="bu-pozzetti" data-spot="pozzetti" title={t`Pozzetti still to take`}>
             <span className="bu-stack">
               {Array.from({ length: Math.max(v.pozzetti, 1) }, (_, i) =>
                 v.pozzetti ? <CardBack key={i} /> : <span key={i} className="kb-card kb-empty" />,
@@ -608,7 +611,7 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
             </span>
             <span className="kb-label">
               {three && v.pozzetti ? (
-                t`Pozzetti · ${ph({ sizes: v.pozzettoSizes.join(' + ') })} carte`
+                t`Pozzetti · ${ph({ sizes: v.pozzettoSizes.join(' + ') })} cards`
               ) : (
                 <>
                   {t`Pozzetti`} · {v.pozzetti}
@@ -632,7 +635,7 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
             data-drop="hand"
             data-zone="hand"
             role="group"
-            aria-label={t`Le tue carte`}
+            aria-label={t`Your cards`}
           >
             {hand.map((c) => {
               const on = selected.includes(c.id);
@@ -659,10 +662,10 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
           </div>
           <div className="kb-actions">
             <Button className="btn primary" disabled={!canMeld} onClick={() => send({ type: 'meld', cards: selected })}>
-              <Layers size={18} /> {t`Cala`}
+              <Layers size={18} /> {t`Lay`}
             </Button>
             <Button className="btn" disabled={!canDiscard} onClick={() => send({ type: 'discard', card: selected[0] })}>
-              <Trash2 size={18} /> {t`Scarta`}
+              <Trash2 size={18} /> {t`Discard`}
             </Button>
             <Button
               className="btn"
@@ -670,17 +673,17 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
                 setOrder(null);
                 setSort(sort === 'suit' ? 'rank' : 'suit');
               }}
-              title={t`Ordina le carte`}
+              title={t`Sort the cards`}
             >
-              <ArrowDownUp size={18} /> {sort === 'suit' ? t`Per valore` : t`Per seme`}
+              <ArrowDownUp size={18} /> {sort === 'suit' ? t`By rank` : t`By suit`}
             </Button>
           </div>
           {myTurn && v.phase === 'play' && (
             <p className="hint">
               {chosen.length === 0
-                ? t`Tocca le carte per sceglierle: 3 o più per calare, una per scartare (anche toccando gli scarti), o tocca una tua combinazione per attaccarle. Puoi anche trascinarle.`
-                : plural(chosen.length, { one: '# carta scelta', other: '# carte scelte' })}
-              {chosen.length > 0 && ` · ${chosen.reduce((a, c) => a + burracoValue(c), 0)} ${t`punti`}`}
+                ? t`Tap cards to pick them: 3 or more to lay down, one to discard (also by tapping the discard pile), or tap one of your melds to add them to it. You can also drag them.`
+                : plural(chosen.length, { one: '# card picked', other: '# cards picked' })}
+              {chosen.length > 0 && ` · ${chosen.reduce((a, c) => a + burracoValue(c), 0)} ${t`points`}`}
             </p>
           )}
           {error && <p className="error">{error}</p>}
@@ -689,7 +692,7 @@ export function BurracoTable({ view: v, name, canAct, you, onMove, error, tick }
 
       {reveal && (
         <div ref={revealRef} key={reveal.seq} className="bu-reveal" role="status">
-          <span className="bu-reveal-label">{t`Hai pescato`}</span>
+          <span className="bu-reveal-label">{t`You drew`}</span>
           <CardFace card={reveal.card} />
           <span className="bu-reveal-name">{cardName(reveal.card)}</span>
         </div>

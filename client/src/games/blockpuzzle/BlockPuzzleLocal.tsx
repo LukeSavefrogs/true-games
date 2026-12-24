@@ -75,10 +75,10 @@ function BlockPuzzleApp() {
     return (
       <div className="game-area">
         <div className="card stack center bp-setup">
-          <h2>{t`Partita in solitaria`}</h2>
-          <p className="hint">{t`Griglia`}</p>
+          <h2>{t`Solo game`}</h2>
+          <p className="hint">{t({ message: 'Board', context: 'block puzzle' })}</p>
           <Choice
-            label={t`Griglia`}
+            label={t({ message: 'Board', context: 'block puzzle' })}
             options={BLOCK_PUZZLE_SIZES.map((s) => ({
               value: s,
               label: (
@@ -92,8 +92,8 @@ function BlockPuzzleApp() {
           />
           <p className="hint">
             {blockPuzzleHasBoxes(size)
-              ? t`Si eliminano le righe, le colonne e i riquadri 3×3 pieni.`
-              : t`Si eliminano le righe e le colonne piene.`}
+              ? t`Full rows, columns and 3×3 boxes are cleared.`
+              : t`Full rows and columns are cleared.`}
           </p>
           {best[size] > 0 && (
             <p className="hint with-icon">
@@ -101,7 +101,7 @@ function BlockPuzzleApp() {
             </p>
           )}
           <Button className="btn primary" onClick={() => setGame({ saved: null, size, key: Date.now() })}>
-            {t`Inizia`}
+            {t`Start`}
           </Button>
         </div>
       </div>
@@ -358,7 +358,7 @@ function BlockPuzzleGame({ saved, size, onAgain, onSetup }: GameProps) {
     <div className="game-area bp-area">
       <div className="card bp-bar">
         <span className="bp-score">
-          {t`Punti`} <b>{formatScore(state.score)}</b>
+          {t`Points`} <b>{formatScore(state.score)}</b>
           {gain && gain.points > 0 && (
             <span key={gain.key} className="bp-gain" aria-hidden>
               +{formatScore(gain.points)}
@@ -380,18 +380,18 @@ function BlockPuzzleGame({ saved, size, onAgain, onSetup }: GameProps) {
           boardRef={board}
           onHover={selected !== null ? setHover : undefined}
           onCell={tapCell}
-          label={t`Griglia ${size}×${size}: ${formatScore(state.score)} punti`}
+          label={t`${size}×${size} board: ${formatScore(state.score)} points`}
         />
         {gain && gain.lines > 0 && (
           <div key={gain.key} className="bp-combo" aria-live="polite">
             {gain.lines > 1 && <span>{t`Combo ×${gain.lines}`}</span>}
-            {gain.streak > 1 && <span>{t`Serie ${gain.streak}`}</span>}
-            {gain.lines === 1 && gain.streak <= 1 && <span>{t`Ottimo!`}</span>}
+            {gain.streak > 1 && <span>{t`Streak ${gain.streak}`}</span>}
+            {gain.lines === 1 && gain.streak <= 1 && <span>{t`Great!`}</span>}
           </div>
         )}
       </div>
 
-      <div className="card bp-tray" role="group" aria-label={t`Pezzi da piazzare`}>
+      <div className="card bp-tray" role="group" aria-label={t`Pieces to place`}>
         {state.tray.map((piece, slot) => {
           if (piece == null) return <span key={slot} className="bp-slot" />;
           const fits = blockPuzzleCanPlace(state, piece);
@@ -402,8 +402,8 @@ function BlockPuzzleGame({ saved, size, onAgain, onSetup }: GameProps) {
               className={`bp-slot${selected === slot ? ' bp-selected' : ''}${fits ? '' : ' bp-no-room'}${dragging ? ' bp-dragging' : ''}${selected === slot && shake ? ' bp-shake' : ''}`}
               aria-pressed={selected === slot}
               aria-label={plural(BLOCK_PUZZLE_PIECES[piece].cells.length, {
-                one: 'Pezzo da # blocco',
-                other: 'Pezzo da # blocchi',
+                one: 'Piece of # block',
+                other: 'Piece of # blocks',
               })}
               disabled={state.over}
               onPointerDown={(e: ReactPointerEvent) => {
@@ -418,7 +418,7 @@ function BlockPuzzleGame({ saved, size, onAgain, onSetup }: GameProps) {
         })}
       </div>
       <p className="hint bp-hint">
-        {t`Trascina un pezzo sulla griglia, oppure toccalo e poi tocca dove metterlo. Completa righe e colonne per eliminarle!`}
+        {t`Drag a piece onto the board, or tap it and then tap where to put it. Fill rows and columns to clear them!`}
       </p>
       <div className="bp-actions">
         <Button
@@ -426,7 +426,7 @@ function BlockPuzzleGame({ saved, size, onAgain, onSetup }: GameProps) {
           onClick={() => (moved.current && !state.over ? setConfirmNew(true) : newGame())}
           disabled={state.over}
         >
-          <RotateCcw size={18} /> {t`Nuova partita`}
+          <RotateCcw size={18} /> {t`New game`}
         </Button>
       </div>
 
@@ -447,16 +447,16 @@ function BlockPuzzleGame({ saved, size, onAgain, onSetup }: GameProps) {
       {state.over && showEnd && (
         <EndScreen
           outcome={newRecord ? 'win' : 'loss'}
-          title={newRecord ? t`Nuovo record!` : t`Non c'è più spazio`}
-          detail={`${plural(state.score, { one: '# punto', other: '# punti' })} · ${plural(state.lines, { one: '# eliminazione', other: '# eliminazioni' })}`}
+          title={newRecord ? t`New record!` : t`No room left`}
+          detail={`${plural(state.score, { one: '# point', other: '# points' })} · ${plural(state.lines, { one: '# line cleared', other: '# lines cleared' })}`}
           rematch={
             <Button className="btn primary" onClick={onAgain}>
-              <RotateCcw size={18} /> {t`Nuova partita`}
+              <RotateCcw size={18} /> {t`New game`}
             </Button>
           }
         >
           <Button className="btn" onClick={onSetup}>
-            {t`Cambia griglia`}
+            {t`Change board`}
           </Button>
         </EndScreen>
       )}
@@ -465,10 +465,10 @@ function BlockPuzzleGame({ saved, size, onAgain, onSetup }: GameProps) {
         open={confirmNew}
         onLeave={newGame}
         onStay={() => setConfirmNew(false)}
-        title={t`Iniziare una nuova partita?`}
-        message={t`La partita in corso finisce e conta per le missioni con i punti che hai fatto (${formatScore(state.score)}).`}
+        title={t`Start a new game?`}
+        message={t`The game in progress ends and counts for the missions with the points you made (${formatScore(state.score)}).`}
         hint={null}
-        leaveLabel={t`Nuova partita`}
+        leaveLabel={t`New game`}
       />
     </div>
   );

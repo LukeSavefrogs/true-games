@@ -10,21 +10,21 @@ import { tr } from '../../i18n';
 
 /** Names of DRAWPASS_COLORS, for screen readers. */
 const COLOR_NAMES: MessageDescriptor[] = [
-  msg`Bianco`,
-  msg`Inchiostro`,
-  msg`Grigio`,
-  msg`Marrone`,
-  msg`Rosso`,
-  msg`Arancione`,
-  msg`Giallo`,
+  msg`White`,
+  msg`Ink`,
+  msg`Grey`,
+  msg`Brown`,
+  msg`Red`,
+  msg`Orange`,
+  msg`Yellow`,
   msg`Beige`,
-  msg`Verde`,
-  msg`Turchese`,
-  msg`Azzurro`,
-  msg`Viola`,
-  msg`Rosa`,
+  msg`Green`,
+  msg`Teal`,
+  msg`Light blue`,
+  msg`Purple`,
+  msg`Pink`,
 ];
-const WIDTH_NAMES: MessageDescriptor[] = [msg`Tratto sottile`, msg`Tratto medio`, msg`Tratto spesso`];
+const WIDTH_NAMES: MessageDescriptor[] = [msg`Thin line`, msg`Medium line`, msg`Thick line`];
 
 /** Upright phones: fewer and larger buttons, the others open from them. */
 const PHONE = '(max-width: 559px)';
@@ -68,8 +68,8 @@ export function DrawPassTools(props: Props) {
   return (
     <div className="dp-tools">
       <ToolPopover
-        label={t`Colore: ${ph({ color: tr(COLOR_NAMES[color]) })}`}
-        title={t`Colori`}
+        label={t`Color: ${ph({ color: tr(COLOR_NAMES[color]) })}`}
+        title={t`Colors`}
         icon={<Palette size={20} />}
         className="dp-colors"
       >
@@ -94,8 +94,8 @@ export function DrawPassTools(props: Props) {
       </ToolPopover>
       {phone ? (
         <ToolPopover
-          label={t`Pennarello: ${ph({ width: tr(WIDTH_NAMES[width]) })}`}
-          title={t`Spessore del tratto`}
+          label={t`Marker: ${ph({ width: tr(WIDTH_NAMES[width]) })}`}
+          title={t`Line thickness`}
           icon={<Dot color={color} width={width} />}
           className="dp-widths"
           active={!erasing}
@@ -113,8 +113,8 @@ export function DrawPassTools(props: Props) {
       )}
       <Button
         className="dp-tool"
-        aria-label={t`Gomma`}
-        title={t`Gomma`}
+        aria-label={t`Eraser`}
+        title={t`Eraser`}
         aria-pressed={erasing}
         onClick={() => onErasing(!erasing)}
       >
@@ -122,8 +122,8 @@ export function DrawPassTools(props: Props) {
       </Button>
       <Button
         className="dp-tool"
-        aria-label={t`Annulla l'ultima modifica`}
-        title={t`Annulla l'ultima modifica`}
+        aria-label={t`Undo the last change`}
+        title={t`Undo the last change`}
         disabled={!onUndo}
         onClick={onUndo}
       >
@@ -131,17 +131,17 @@ export function DrawPassTools(props: Props) {
       </Button>
       {phone ? (
         <Menu.Root modal={false}>
-          <Menu.Trigger className="dp-tool" aria-label={t`Altri strumenti`} title={t`Altri strumenti`}>
+          <Menu.Trigger className="dp-tool" aria-label={t`More tools`} title={t`More tools`}>
             <Ellipsis size={20} />
           </Menu.Trigger>
           <Menu.Portal>
             <Menu.Positioner side="top" align="end" sideOffset={8} collisionPadding={8} className="dp-pop-place">
-              <Menu.Popup className="dp-pop dp-more" aria-label={t`Altri strumenti`}>
+              <Menu.Popup className="dp-pop dp-more" aria-label={t`More tools`}>
                 <Menu.Item disabled={!onRedo} onClick={onRedo}>
-                  <Redo2 size={20} /> {t`Ripeti la modifica annullata`}
+                  <Redo2 size={20} /> {t`Redo the undone change`}
                 </Menu.Item>
                 <Menu.Item disabled={!onClear} onClick={onClear}>
-                  <Trash2 size={20} /> {t`Pulisci il foglio`}
+                  <Trash2 size={20} /> {t`Clear the sheet`}
                 </Menu.Item>
               </Menu.Popup>
             </Menu.Positioner>
@@ -151,8 +151,8 @@ export function DrawPassTools(props: Props) {
         <>
           <Button
             className="dp-tool"
-            aria-label={t`Ripeti la modifica annullata`}
-            title={t`Ripeti la modifica annullata`}
+            aria-label={t`Redo the undone change`}
+            title={t`Redo the undone change`}
             disabled={!onRedo}
             onClick={onRedo}
           >
@@ -160,8 +160,8 @@ export function DrawPassTools(props: Props) {
           </Button>
           <Button
             className="dp-tool"
-            aria-label={t`Pulisci il foglio`}
-            title={t`Pulisci il foglio`}
+            aria-label={t`Clear the sheet`}
+            title={t`Clear the sheet`}
             disabled={!onClear}
             onClick={onClear}
           >

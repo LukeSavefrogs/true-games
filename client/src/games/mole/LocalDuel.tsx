@@ -30,9 +30,9 @@ import './mole.css';
 
 const DIFFICULTIES: readonly MoleDifficulty[] = ['easy', 'medium', 'hard'];
 const DIFFICULTY_NAMES: Record<MoleDifficulty, MessageDescriptor> = {
-  easy: msg`Facile`,
-  medium: msg`Medio`,
-  hard: msg`Difficile`,
+  easy: msg`Easy`,
+  medium: msg`Medium`,
+  hard: msg`Hard`,
 };
 
 /** "3, 2, 1" before the first mole, so both players are ready. */
@@ -81,17 +81,17 @@ export function LocalDuel() {
     return (
       <div className="game-area">
         <div className="card stack center mole-setup">
-          <h2>{t`Sfida a due sullo stesso dispositivo`}</h2>
-          <p className="hint">{t`Ognuno ha il suo prato, con le stesse talpe: vince chi fa più punti in 60 secondi.`}</p>
-          <p className="hint">{t`Difficoltà`}</p>
+          <h2>{t`Two players on one device`}</h2>
+          <p className="hint">{t`Each has a meadow, with the same moles: whoever scores more in 60 seconds wins.`}</p>
+          <p className="hint">{t`Difficulty`}</p>
           <Choice
-            label={t`Difficoltà`}
+            label={t`Difficulty`}
             options={DIFFICULTIES.map((d) => ({ value: d, label: tr(DIFFICULTY_NAMES[d]) }))}
             value={level}
             onChange={setLevel}
           />
           <Button className="btn primary mole-start" onClick={() => setPlaying(true)}>
-            {t`Inizia`}
+            {t`Start`}
           </Button>
         </div>
       </div>
@@ -209,7 +209,7 @@ function DuelGame({ level, ids, onRematch, onChange }: GameProps) {
   }, []);
 
   // Seats can be swapped (in a marathon): names go with the player, not the meadow.
-  const nameOf = (id: string) => (id === 'p2' ? t`Giocatore ${ph({ n: 2 })}` : t`Giocatore ${ph({ n: 1 })}`);
+  const nameOf = (id: string) => (id === 'p2' ? t`Player ${ph({ n: 2 })}` : t`Player ${ph({ n: 1 })}`);
   const names = ids.map(nameOf);
   const scores = states.map((s) => s.score);
   const result: GameResult = {
@@ -225,16 +225,16 @@ function DuelGame({ level, ids, onRematch, onChange }: GameProps) {
           id,
           color: `var(--mole-s${i})`,
           value: scores[i],
-          valueLabel: t`Punti`,
+          valueLabel: t`Points`,
         }))}
         name={nameOf}
       />
       <div className="mole-bar mole-local-bar">
-        <div className="mole-chip" aria-label={t`Tempo: ${formatClock(left)}`}>
+        <div className="mole-chip" aria-label={t`Time: ${formatClock(left)}`}>
           <Timer size={17} aria-hidden />
           <b>{formatClock(left)}</b>
         </div>
-        <SetupButton onClick={onChange}>{t`Cambia difficoltà`}</SetupButton>
+        <SetupButton onClick={onChange}>{t`Change difficulty`}</SetupButton>
       </div>
       <div className="mole-timebar" aria-hidden>
         <i style={{ transform: `scaleX(${Math.max(0, 1 - states[0].ms / MOLE_GAME_MS)})` }} />
@@ -252,7 +252,7 @@ function DuelGame({ level, ids, onRematch, onChange }: GameProps) {
                   <span className={combo > 1 ? 'mole-local-combo on' : 'mole-local-combo'} aria-hidden>
                     <Zap size={14} /> ×{combo}
                   </span>
-                  <span className="mole-duel-score" aria-label={t`Punti: ${scores[p]}`}>
+                  <span className="mole-duel-score" aria-label={t`Points: ${scores[p]}`}>
                     {scores[p]}
                   </span>
                 </div>
@@ -281,9 +281,7 @@ function DuelGame({ level, ids, onRematch, onChange }: GameProps) {
         )}
       </div>
 
-      <p className="hint">
-        {t`Su un computer: Q W E / A S D / Z X C per il giocatore 1, i tasti da 1 a 9 per il giocatore 2.`}
-      </p>
+      <p className="hint">{t`On a computer: Q W E / A S D / Z X C for player 1, the keys 1 to 9 for player 2.`}</p>
     </div>
   );
 }

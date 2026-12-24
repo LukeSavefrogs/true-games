@@ -35,7 +35,7 @@ export function AccountPage() {
   const account = useAccount();
   const [tab, setTab] = useState<Tab>('login');
 
-  if (account === undefined) return <p className="muted">{t`Caricamento…`}</p>;
+  if (account === undefined) return <p className="muted">{t`Loading…`}</p>;
 
   if (account) return <Profile account={account} />;
 
@@ -45,13 +45,13 @@ export function AccountPage() {
         <UserRound size={30} /> {t`Account`}
       </h1>
       <p className="muted">
-        {t`L'account è facoltativo: puoi giocare anche come ospite. Serve per ritrovare i tuoi punti su altri dispositivi.`}
+        {t`An account is optional: you can also play as a guest. It lets you keep your points on other devices.`}
       </p>
       <SwitchTabs
         label={t`Account`}
         tabs={[
-          { value: 'login', label: t`Accedi` },
-          { value: 'register', label: t`Registrati` },
+          { value: 'login', label: t`Log in` },
+          { value: 'register', label: t`Sign up` },
         ]}
         value={tab === 'register' ? 'register' : 'login'}
         onChange={setTab}
@@ -107,13 +107,13 @@ function Profile({ account }: { account: Account }) {
           total={stats?.total ?? null}
           unranked={
             account.visibility === 'invisible'
-              ? t`Profilo invisibile: non sei in classifica`
-              : t`Gioca una partita online per entrare in classifica`
+              ? t`Invisible profile: you're not in the leaderboard`
+              : t`Play an online game to join the leaderboard`
           }
           shareable={account.visibility === 'public'}
           invisible={account.visibility === 'invisible'}
           nameAction={
-            <Button className="icon-btn" aria-label={t`Cambia nome utente`} onClick={() => setEditing(true)}>
+            <Button className="icon-btn" aria-label={t`Change username`} onClick={() => setEditing(true)}>
               <Pencil size={16} />
             </Button>
           }
@@ -140,16 +140,16 @@ function Profile({ account }: { account: Account }) {
         <PushSection />
 
         <p className="hint profile-meta">
-          {t`${ph({ email: account.email })} · su TRUESAVE dal ${ph({ date: formatDate(account.createdAt) })}`}
+          {t`${ph({ email: account.email })} · on TRUESAVE since ${ph({ date: formatDate(account.createdAt) })}`}
           {account.emailVerified && (
-            <span className="email-verified" title={t`Email confermata`} aria-label={t`Email confermata`}>
+            <span className="email-verified" title={t`Email confirmed`} aria-label={t`Email confirmed`}>
               <MailCheck size={14} />
             </span>
           )}
         </p>
         {editing && <RenameDialog current={account.username} onClose={() => setEditing(false)} />}
         <Button className="btn danger" onClick={() => void logout()}>
-          <LogOut size={18} /> {t`Esci dall'account`}
+          <LogOut size={18} /> {t`Log out`}
         </Button>
       </div>
     </div>
@@ -160,13 +160,13 @@ function Profile({ account }: { account: Account }) {
 function LanguageSection() {
   return (
     <section className="card stack">
-      <h2>{t`Lingua`}</h2>
+      <h2>{t`Language`}</h2>
       <LanguageChoice />
     </section>
   );
 }
 
-/** Modal to change the username; closes on save, Annulla, Esc or a tap outside. */
+/** Modal to change the username; closes on save, Cancel, Esc or a tap outside. */
 function RenameDialog({ current, onClose }: { current: string; onClose: () => void }) {
   const field = useRef<HTMLInputElement>(null);
   const [username, setUsername] = useState(current);
@@ -184,11 +184,11 @@ function RenameDialog({ current, onClose }: { current: string; onClose: () => vo
   }
 
   return (
-    <Window label={t`Cambia nome utente`} initialFocus={field} onClose={onClose}>
+    <Window label={t`Change username`} initialFocus={field} onClose={onClose}>
       <Form className="stack" onSubmit={submit}>
-        <h2>{t`Cambia nome utente`}</h2>
+        <h2>{t`Change username`}</h2>
         <TextField
-          label={t`Nuovo nome utente`}
+          label={t`New username`}
           id="rename"
           autoComplete="username"
           autoCapitalize="none"
@@ -200,14 +200,14 @@ function RenameDialog({ current, onClose }: { current: string; onClose: () => vo
         {error && <p className="error">{error}</p>}
         <div className="row">
           <Button className="btn grow" onClick={onClose}>
-            {t`Annulla`}
+            {t`Cancel`}
           </Button>
           <Button
             type="submit"
             className="btn primary grow"
             disabled={busy || !username.trim() || username.trim() === current}
           >
-            {t`Salva`}
+            {t`Save`}
           </Button>
         </div>
       </Form>
@@ -252,7 +252,7 @@ function LoginForm({ onForgot }: { onForgot: () => void }) {
   return (
     <Form className="card stack" onSubmit={submit}>
       <TextField
-        label={t`Nome utente o email`}
+        label={t`Username or email`}
         id="login"
         autoComplete="username"
         autoCapitalize="none"
@@ -266,21 +266,22 @@ function LoginForm({ onForgot }: { onForgot: () => void }) {
         }
       />
       <Button className="link-btn" onClick={onForgot}>
-        {t`Password dimenticata?`}
+        {t`Forgot your password?`}
       </Button>
       {error && <p className="error">{error}</p>}
       <Button type="submit" className="btn primary" disabled={busy || !name.trim() || !password}>
-        {t`Accedi`}
+        {t`Log in`}
       </Button>
       {guestGames > 0 ? (
         <p className="notice">
           {plural(guestGames, {
-            one: `Hai giocato # partita come ospite su questo dispositivo: accedendo a un account esistente non verrà trasferita. Per tenerla, registrati.`,
-            other: `Hai giocato # partite come ospite su questo dispositivo: accedendo a un account esistente non verranno trasferite. Per tenerle, registrati.`,
+            one: 'You played # game as a guest on this device: it will not be transferred if you log in to an existing account. To keep it, sign up.',
+            other:
+              'You played # games as a guest on this device: they will not be transferred if you log in to an existing account. To keep them, sign up.',
           })}
         </p>
       ) : (
-        <p className="muted">{t`I punti fatti come ospite su questo dispositivo restano all'ospite.`}</p>
+        <p className="muted">{t`Points scored as a guest on this device stay with the guest.`}</p>
       )}
     </Form>
   );
@@ -294,7 +295,7 @@ function RegisterForm() {
   return (
     <Form className="card stack" onSubmit={submit}>
       <TextField
-        label={t`Nome utente`}
+        label={t`Username`}
         id="username"
         autoComplete="username"
         autoCapitalize="none"
@@ -304,7 +305,7 @@ function RegisterForm() {
       />
       <TextField label={t`Email`} id="email" type="email" autoComplete="email" value={email} onValueChange={setEmail} />
       <TextField
-        label={t`Password (almeno 8 caratteri)`}
+        label={t`Password (at least 8 characters)`}
         control={
           <PasswordInput id="new-password" autoComplete="new-password" value={password} onValueChange={setPassword} />
         }
@@ -315,9 +316,9 @@ function RegisterForm() {
         className="btn primary"
         disabled={busy || !username.trim() || !email.trim() || password.length < 8}
       >
-        {t`Crea account`}
+        {t`Create account`}
       </Button>
-      <p className="muted">{t`I punti già fatti su questo dispositivo passano al tuo account.`}</p>
+      <p className="muted">{t`Points already scored on this device move to your account.`}</p>
     </Form>
   );
 }
@@ -342,12 +343,12 @@ function ForgotForm({ onBack }: { onBack: () => void }) {
   if (sent) {
     return (
       <section className="card stack">
-        <h2>{t`Controlla la tua email`}</h2>
+        <h2>{t`Check your email`}</h2>
         <p>
-          {t`Se esiste un account con questo nome utente o email, ti abbiamo mandato un link per scegliere una nuova password. Vale 30 minuti: se non lo trovi, guarda anche nello spam.`}
+          {t`If an account with this username or email exists, we sent it a link to choose a new password. It is valid for 30 minutes: if you can't find it, check your spam folder too.`}
         </p>
         <Button className="btn" onClick={onBack}>
-          {t`Torna all'accesso`}
+          {t`Back to log in`}
         </Button>
       </section>
     );
@@ -355,10 +356,10 @@ function ForgotForm({ onBack }: { onBack: () => void }) {
 
   return (
     <Form className="card stack" onSubmit={submit}>
-      <h2>{t`Password dimenticata`}</h2>
-      <p className="muted">{t`Scrivi il tuo nome utente o l'email dell'account: ti mandiamo un link per scegliere una nuova password.`}</p>
+      <h2>{t`Forgot password`}</h2>
+      <p className="muted">{t`Enter your username or the account's email: we'll send you a link to choose a new password.`}</p>
       <TextField
-        label={t`Nome utente o email`}
+        label={t`Username or email`}
         id="forgot-login"
         autoComplete="username"
         autoCapitalize="none"
@@ -369,10 +370,10 @@ function ForgotForm({ onBack }: { onBack: () => void }) {
       {error && <p className="error">{error}</p>}
       <div className="row">
         <Button className="btn grow" onClick={onBack}>
-          {t`Annulla`}
+          {t`Cancel`}
         </Button>
         <Button type="submit" className="btn primary grow" disabled={busy || !name.trim()}>
-          {t`Invia il link`}
+          {t`Send the link`}
         </Button>
       </div>
     </Form>
@@ -395,14 +396,14 @@ function EmailNotice() {
   return (
     <section className="notice stack email-notice">
       <p className="with-icon">
-        <MailWarning size={18} /> <b>{t`Email da confermare`}</b>
+        <MailWarning size={18} /> <b>{t`Email to confirm`}</b>
       </p>
-      <p>{t`Apri il link che ti abbiamo mandato alla registrazione: serve a essere sicuri di poter recuperare la password se la dimentichi.`}</p>
+      <p>{t`Open the link we sent you when you signed up: it makes sure you can recover your password if you forget it.`}</p>
       {state === 'sent' ? (
-        <p className="muted">{t`Ti abbiamo mandato un nuovo link: controlla anche nello spam.`}</p>
+        <p className="muted">{t`We sent you a new link: check your spam folder too.`}</p>
       ) : (
         <Button className="btn small" disabled={state === 'busy'} onClick={() => void resend()}>
-          {t`Invia di nuovo il link`}
+          {t`Send the link again`}
         </Button>
       )}
       {error && <p className="error">{error}</p>}

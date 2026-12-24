@@ -40,19 +40,19 @@ export function ChangelogPage() {
   return (
     <div className="changelog-page">
       <h1 className="with-icon">
-        <Sparkles size={30} /> {t`Novità`}
+        <Sparkles size={30} /> {t`What's new`}
       </h1>
-      <p className="muted">{t`Cosa è cambiato nel sito, dalle modifiche più recenti.`}</p>
-      <p className="muted changelog-current">{t`Stai usando la versione ${version}.`}</p>
+      <p className="muted">{t`What changed on the site, latest changes first.`}</p>
+      <p className="muted changelog-current">{t`You are using version ${version}.`}</p>
       {failed ? (
-        <p className="card">{t`Impossibile caricare le novità. Riprova più tardi.`}</p>
+        <p className="card">{t`Couldn't load what's new. Try again later.`}</p>
       ) : !releases ? (
-        <p className="muted">{t`Caricamento…`}</p>
+        <p className="muted">{t`Loading…`}</p>
       ) : (
         releases.map((release) => (
           <section key={release.version ?? 'next'} className="card changelog-release">
             <div className="changelog-version">
-              <h2>{release.version ? t`Versione ${release.version}` : t`Ultime novità`}</h2>
+              <h2>{release.version ? t`Version ${release.version}` : t`Latest changes`}</h2>
               {release.date && (
                 <time className="muted" dateTime={release.date}>
                   {formatDate(release.date)}

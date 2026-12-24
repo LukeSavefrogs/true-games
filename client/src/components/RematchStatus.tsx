@@ -24,45 +24,49 @@ export function RematchStatus({ room, me, blocked }: Props) {
   if (blocked) hint = blocked;
   else if (asked.has(me))
     hint = winnable
-      ? t`Hai chiesto la rivincita: quando la chiedono tutti, si torna alla stanza per scegliere le regole. Tocca di nuovo per annullare.`
-      : t`Hai chiesto una nuova partita: quando la chiedono tutti, si torna alla stanza per scegliere le regole. Tocca di nuovo per annullare.`;
+      ? t`You asked for a rematch: once everyone asks, you go back to the room to choose the rules. Tap again to cancel.`
+      : t`You asked for a new game: once everyone asks, you go back to the room to choose the rules. Tap again to cancel.`;
   else if (others.length > 0) {
     const names = listNames(others);
     hint = winnable
-      ? plural(others.length, {
-          one: `${ph({ names })} vuole la rivincita!`,
-          other: `${ph({ names })} vogliono la rivincita!`,
-        })
+      ? plural(others.length, { one: `${ph({ names })} wants a rematch!`, other: `${ph({ names })} want a rematch!` })
       : plural(others.length, {
-          one: `${ph({ names })} vuole una nuova partita!`,
-          other: `${ph({ names })} vogliono una nuova partita!`,
+          one: `${ph({ names })} wants a new game!`,
+          other: `${ph({ names })} want a new game!`,
         });
   } else
     hint = winnable
-      ? t`Quando tutti chiedono la rivincita, si torna alla stanza per scegliere le regole.`
-      : t`Quando tutti chiedono una nuova partita, si torna alla stanza per scegliere le regole.`;
+      ? t`Once everyone asks for a rematch, you go back to the room to choose the rules.`
+      : t`Once everyone asks for a new game, you go back to the room to choose the rules.`;
   return (
     <div className="rematch-status">
-      <ul className="rematch-votes" aria-label={winnable ? t`Rivincita` : t`Nuova partita`}>
+      <ul className="rematch-votes" aria-label={winnable ? t`Rematch` : t`New game`}>
         {room.players.map((p) => {
           const yes = asked.has(p.id);
           return (
             <li key={p.id} className={yes ? 'yes' : 'waiting'}>
               <Avatar id={p.avatar} name={p.name} size={22} frame={p.frame} />
-              <span className="name">{p.id === me ? t`Tu` : p.name}</span>
+              <span className="name">{p.id === me ? t`You` : p.name}</span>
               {yes ? (
-                <Check size={16} aria-label={winnable ? t`Ha chiesto la rivincita` : t`Ha chiesto una nuova partita`} />
+                <Check
+                  size={16}
+                  aria-label={
+                    winnable
+                      ? t({ message: 'Asked for a rematch', context: 'one player' })
+                      : t({ message: 'Asked for a new game', context: 'one player' })
+                  }
+                />
               ) : (
-                <Hourglass size={14} aria-label={t`Non ha ancora risposto`} />
+                <Hourglass size={14} aria-label={t`Hasn't answered yet`} />
               )}
             </li>
           );
         })}
         {room.gone.map((p) => (
-          <li key={p.id} className="gone" title={t`Ha lasciato la stanza`}>
+          <li key={p.id} className="gone" title={t`Left the room`}>
             <Avatar id={p.avatar} name={p.name} size={22} frame={p.frame} />
             <span className="name">{p.name}</span>
-            <LogOut size={14} aria-label={t`Ha lasciato la stanza`} />
+            <LogOut size={14} aria-label={t`Left the room`} />
           </li>
         ))}
       </ul>

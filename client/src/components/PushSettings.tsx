@@ -20,10 +20,10 @@ export function PushSection() {
   const status = usePushStatus();
   const off = usePushKindsOff();
   const kinds: [PushKind, string][] = [
-    ['invite', t`Inviti a giocare`],
-    ['friend-request', t`Richieste di amicizia`],
-    ['friend-accepted', t`Richieste accettate`],
-    ['new-game', t`Nuovi giochi`],
+    ['invite', t`Game invitations`],
+    ['friend-request', t`Friend requests`],
+    ['friend-accepted', t`Accepted requests`],
+    ['new-game', t`New games`],
   ];
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -39,31 +39,31 @@ export function PushSection() {
   const note =
     status === 'unsupported'
       ? needsInstall()
-        ? t`Su iPhone e iPad aggiungi prima TRUESAVE alla schermata Home, poi attivale dall'app.`
-        : t`Questo browser non può ricevere notifiche.`
+        ? t`On iPhone and iPad, first add TRUESAVE to the Home Screen, then turn them on from the app.`
+        : t`This browser can't receive notifications.`
       : status === 'unavailable'
-        ? t`Le notifiche non sono disponibili in questo momento.`
+        ? t`Notifications aren't available right now.`
         : status === 'denied'
-          ? t`Hai bloccato le notifiche di TRUESAVE: riattivale dalle impostazioni del browser.`
+          ? t`You blocked TRUESAVE's notifications: allow them again in your browser settings.`
           : null;
 
   return (
     <section className="card stack push-settings">
-      <h2>{t`Notifiche`}</h2>
+      <h2>{t`Notifications`}</h2>
       <SwitchRow
         checked={status === 'on'}
         disabled={busy || (status !== 'on' && status !== 'off')}
         onChange={(on) => void toggle(on)}
       >
         <span className="with-icon">
-          <Bell size={18} /> {t`Notifiche su questo dispositivo`}
+          <Bell size={18} /> {t`Notifications on this device`}
         </span>
         <small className="muted">
-          {t`Inviti a giocare, richieste di amicizia e nuovi giochi, anche con l'app chiusa. Gli amici possono invitarti anche quando sei offline.`}
+          {t`Game invitations, friend requests and new games, even with the app closed. Friends can invite you even when you're offline.`}
         </small>
       </SwitchRow>
       {status === 'on' && (
-        <fieldset className="push-kinds" aria-label={t`Cosa ricevere`}>
+        <fieldset className="push-kinds" aria-label={t`What to receive`}>
           {kinds.map(([kind, label]) => (
             <SwitchRow
               key={kind}

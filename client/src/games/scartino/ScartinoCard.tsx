@@ -6,8 +6,13 @@ import { tr } from '../../i18n';
 import { Button } from '../../components/ui/Button';
 import './scartino.css';
 
-/** Color names: Italian keys, translate them with `t()` when shown. */
-export const COLOR_NAMES = [msg`viola`, msg`rosa`, msg`ciano`, msg`arancio`] as const;
+/** Color names: English keys, translate them with `t()` when shown. */
+export const COLOR_NAMES = [
+  msg({ message: 'Purple', context: 'in a sentence' }),
+  msg({ message: 'Pink', context: 'in a sentence' }),
+  msg`Cyan`,
+  msg({ message: 'Orange', context: 'in a sentence' }),
+] as const;
 
 /** Each color also has a shape, to tell them apart without colors. */
 export function ColorShape({ color, size = 12 }: { color: number; size?: number }) {
@@ -27,33 +32,33 @@ export function ColorShape({ color, size = 12 }: { color: number; size?: number 
 export function cardName(c: Card): string {
   const color = c.color === null ? '' : tr(COLOR_NAMES[c.color]);
   switch (c.face) {
-    case 'salta':
-      return t`Salta ${color}`.trim();
-    case 'inverti':
-      return t`Inverti ${color}`.trim();
-    case 'pesca2':
-      return t`Pesca 2 ${color}`.trim();
-    case 'cambia':
-      return t`Cambia colore`;
-    case 'cambia4':
-      return t`Cambia colore + Pesca 4`;
+    case 'skip':
+      return t`${color} Skip`.trim();
+    case 'reverse':
+      return t`${color} Reverse`.trim();
+    case 'draw2':
+      return t`${color} Draw 2`.trim();
+    case 'wild':
+      return t`Change colour`;
+    case 'wild4':
+      return t`Change colour + Draw 4`;
     default:
-      return t`${ph({ n: c.face })} ${color}`.trim();
+      return t`${color} ${ph({ n: c.face })}`.trim();
   }
 }
 
 /** Card symbol: number, icon or "+2"/"+4". */
 function symbol(c: Card, size: number): ReactNode {
   switch (c.face) {
-    case 'salta':
+    case 'skip':
       return <Ban size={size} strokeWidth={2.6} />;
-    case 'inverti':
+    case 'reverse':
       return <Repeat2 size={size} strokeWidth={2.6} />;
-    case 'pesca2':
+    case 'draw2':
       return <span className="sc-plus">+2</span>;
-    case 'cambia':
+    case 'wild':
       return <Palette size={size} strokeWidth={2.4} />;
-    case 'cambia4':
+    case 'wild4':
       return <span className="sc-plus">+4</span>;
     // 6 and 9 underlined, to tell them apart in the upside-down corner.
     default:
@@ -63,7 +68,7 @@ function symbol(c: Card, size: number): ReactNode {
 
 interface Props {
   card: Card;
-  /** Chosen color (shown on Cambia colore cards on top of the discard pile). */
+  /** Chosen color (shown on Wild cards on top of the discard pile). */
   chosen?: number;
   playable?: boolean;
   dim?: boolean;
@@ -86,7 +91,7 @@ export function CardFace({ card, chosen, playable, dim, onClick, className = '',
       </span>
       <span className="sc-badge">
         {symbol(card, 30)}
-        {card.face === 'cambia4' && <Palette size={16} strokeWidth={2.4} />}
+        {card.face === 'wild4' && <Palette size={16} strokeWidth={2.4} />}
       </span>
       <span className="sc-corner br">
         {symbol(card, 14)}

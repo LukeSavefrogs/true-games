@@ -26,32 +26,32 @@ export const DOMINO_SUMMARY_MS = 8000;
 export const DOMINO_OPTIONS = [
   {
     id: 'length',
-    label: msg('Durata'),
+    label: msg('Length'),
     default: '50',
     choices: [
-      { value: 'single', label: msg('Mano secca') },
-      { value: '50', label: msg('A punti: 50') },
-      { value: '100', label: msg('A punti: 100') },
+      { value: 'single', label: msg('Single hand') },
+      { value: '50', label: msg('To 50 points') },
+      { value: '100', label: msg('To 100 points') },
     ],
   },
   {
     id: 'teams',
-    label: msg('In 4 giocatori'),
-    description: msg('Vale solo nelle partite a 4: chi siede di fronte gioca in coppia.'),
+    label: msg('With 4 players'),
+    description: msg('Only for games of 4: players sitting opposite each other are partners.'),
     default: 'pairs',
     choices: [
-      { value: 'pairs', label: msg('A coppie (2 contro 2)') },
-      { value: 'all', label: msg('Tutti contro tutti') },
+      { value: 'pairs', label: msg('In pairs (2 against 2)') },
+      { value: 'all', label: msg('Everyone for themselves') },
     ],
   },
   {
     id: 'timer',
-    label: msg('Tempo'),
+    label: msg('Time'),
     default: 'none',
     choices: [
-      { value: 'none', label: msg('Senza limiti') },
-      { value: '15', label: msg('A tempo: 15 secondi per mossa') },
-      { value: '30', label: msg('A tempo: 30 secondi per mossa') },
+      { value: 'none', label: msg('No limits') },
+      { value: '15', label: msg('Timed: 15 seconds per move') },
+      { value: '30', label: msg('Timed: 30 seconds per move') },
     ],
   },
 ] as const satisfies readonly GameOption[];
@@ -298,7 +298,7 @@ function parseTile(v: unknown): DominoTile | null {
 }
 
 export const dominoPlayersError = (count: number) =>
-  count === 2 || count === 4 ? null : msg('Domino si gioca in 2 o in 4');
+  count === 2 || count === 4 ? null : msg('Dominoes is played by 2 or 4');
 
 export const domino: TurnBasedGame<DominoState, DominoMove> = {
   id: 'domino',
@@ -329,28 +329,28 @@ export const domino: TurnBasedGame<DominoState, DominoMove> = {
   currentPlayer: (s) => (s.winners ? null : s.players[s.turn]),
 
   checkMove(s, move, player) {
-    if (s.winners) return fail(msg('La partita è finita'));
-    if (s.players[s.turn] !== player) return fail(msg('Non è il tuo turno'));
-    if (typeof move !== 'object' || move === null) return fail(msg('Mossa non valida'));
+    if (s.winners) return fail(msg('The game is over'));
+    if (s.players[s.turn] !== player) return fail(msg("It's not your turn"));
+    if (typeof move !== 'object' || move === null) return fail(msg('Invalid move'));
     const m = move as { type?: unknown; tile?: unknown; end?: unknown };
     const hand = s.hands[s.turn];
     if (m.type === 'draw') {
-      if (!s.stock.length) return fail(msg('Il pozzo è vuoto'));
-      if (dominoPlayable(s, hand).length) return fail(msg('Hai già una tessera da giocare'));
+      if (!s.stock.length) return fail(msg('The boneyard is empty'));
+      if (dominoPlayable(s, hand).length) return fail(msg('You already have a tile to play'));
       return { ok: true, move: { type: 'draw' } };
     }
-    if (m.type !== 'play') return fail(msg('Mossa non valida'));
+    if (m.type !== 'play') return fail(msg('Invalid move'));
     const tile = parseTile(m.tile);
-    if (!tile) return fail(msg('Tessera non valida'));
+    if (!tile) return fail(msg('Invalid tile'));
     const owned = hand.find((t) => sameTile(t, tile));
-    if (!owned) return fail(msg('Non hai questa tessera'));
+    if (!owned) return fail(msg("You don't have this tile"));
     const ends = dominoTileEnds(s, owned);
     if (!ends.length)
-      return fail(s.center ? msg('Questa tessera non si attacca') : msg('Devi aprire con la tessera più alta'));
+      return fail(s.center ? msg("This tile doesn't match") : msg('You must open with the highest tile'));
     const end =
       m.end === 'right' && ends.includes('right') ? 'right' : m.end === 'left' && ends.includes('left') ? 'left' : null;
     if (!end) {
-      if (ends.length > 1) return fail(msg('Scegli dove attaccare la tessera'));
+      if (ends.length > 1) return fail(msg('Choose where to place the tile'));
       return { ok: true, move: { type: 'play', tile: owned, end: ends[0] } };
     }
     return { ok: true, move: { type: 'play', tile: owned, end } };

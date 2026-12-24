@@ -9,52 +9,52 @@ export function RulesMole() {
   return (
     <RulesSections
       goal={
-        <p>{t`Acchiappare più talpe possibile mentre spuntano dalle buche del prato, e battere il proprio record.`}</p>
+        <p>{t`Catch as many moles as you can as they pop out of the holes in the meadow, and beat your record.`}</p>
       }
       play={
         <>
-          <p>{t`Le talpe escono dalle 9 buche per un attimo e poi si rinascondono: toccale prima che spariscano. Su un computer puoi usare anche i tasti da 1 a 9, disposti come sul tastierino numerico.`}</p>
+          <p>{t`Moles come out of the 9 holes for a moment and then hide again: tap them before they disappear. On a computer you can also use the keys 1 to 9, laid out as on the number pad.`}</p>
           <div className="rules-mole">
             <Legend />
           </div>
           <ul>
-            <li>{t`La talpa vale 1 punto.`}</li>
-            <li>{t`La talpa d'oro vale 3 punti, ma resta fuori meno delle altre.`}</li>
-            <li>{t`La talpa col casco va colpita due volte: al primo colpo perde il casco, al secondo vale 2 punti.`}</li>
+            <li>{t`A mole is worth 1 point.`}</li>
+            <li>{t`The golden mole is worth 3 points, but stays out less than the others.`}</li>
+            <li>{t`The mole with a helmet takes two hits: the first knocks the helmet off, the second is worth 2 points.`}</li>
             <li>
               <Trans>
-                Il coniglio non va colpito: a tempo costa {MOLE_BUNNY_PENALTY} punti, nella modalità Tre vite costa una
-                vita.
+                Don't hit the bunny: in a timed game it costs {MOLE_BUNNY_PENALTY} points, in Three lives it costs a
+                life.
               </Trans>
             </li>
           </ul>
           <p>
             <Trans>
-              Ogni {MOLE_COMBO_STEP} talpe colpite di fila i punti si moltiplicano: ×2, poi ×3, fino a ×{MOLE_COMBO_MAX}
-              . La combo riparte da ×1 se tocchi una buca vuota, se colpisci il coniglio o se una talpa scappa.
+              Every {MOLE_COMBO_STEP} moles hit in a row, points multiply: ×2, then ×3, up to ×{MOLE_COMBO_MAX}. The
+              combo goes back to ×1 if you tap an empty hole, hit the bunny or a mole gets away.
             </Trans>
           </p>
-          <p>{t`Prima della partita si sceglie la modalità:`}</p>
+          <p>{t`Before the game you choose the mode:`}</p>
           <ul>
-            <li>{t`A tempo: hai 60 secondi, in tre difficoltà (Facile, Medio, Difficile). Più è difficile, più le talpe sono svelte e numerose; verso la fine del minuto vanno ancora un po' più veloci.`}</li>
+            <li>{t`Timed: you have 60 seconds, at three difficulties (Easy, Medium, Hard). The harder, the quicker and more numerous the moles; near the end of the minute they get a bit faster still.`}</li>
             <li>
               <Trans>
-                Tre vite: nessun limite di tempo, ma hai {MOLE_LIVES} vite. Ogni talpa che scappa ne costa una (la talpa
-                d'oro no). Ogni {MOLE_LIVES_STEP} talpe colpite si va più veloci.
+                Three lives: no time limit, but you have {MOLE_LIVES} lives. Every mole that gets away costs one (not
+                the golden mole). Every {MOLE_LIVES_STEP} moles hit, it gets faster.
               </Trans>
             </li>
           </ul>
-          <p>{t`In due si gioca 60 secondi, con la difficoltà scelta:`}</p>
+          <p>{t`Two players play for 60 seconds, at the chosen difficulty:`}</p>
           <ul>
-            <li>{t`Online: un solo prato per entrambi. Ogni talpa va a chi la colpisce per primo, e i punti compaiono nel suo colore.`}</li>
-            <li>{t`Sullo stesso dispositivo: un prato a testa, con le stesse talpe. Sul telefono i prati sono uno sopra l'altro e quello in alto è girato, per giocare uno di fronte all'altro.`}</li>
+            <li>{t`Online: one meadow for both. Each mole goes to whoever hits it first, and the points show in their color.`}</li>
+            <li>{t`On one device: a meadow each, with the same moles. On a phone the meadows are stacked and the top one is turned round, so you can play facing each other.`}</li>
           </ul>
         </>
       }
       win={
         <>
-          <p>{t`In due vince chi ha più punti allo scadere del minuto; a pari punti è pareggio.`}</p>
-          <p>{t`Da soli non si vince né si perde: conta il punteggio. Il migliore di ogni modalità e difficoltà resta salvato su questo dispositivo come record. Le partite da soli non danno punti in classifica, che si guadagnano solo con le missioni.`}</p>
+          <p>{t`With two players, whoever has more points when the minute is up wins; equal points is a draw.`}</p>
+          <p>{t`Alone there's no winning or losing: the score is what counts. The best one for each mode and difficulty is saved on this device as a record. Games alone give no leaderboard points, which come only from missions.`}</p>
         </>
       }
     />
