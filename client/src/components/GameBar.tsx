@@ -1,4 +1,5 @@
 import { t } from '@lingui/core/macro';
+import type { PlayerId } from '@veroplay/shared';
 import { ArrowLeft, ChevronDown, Menu, Trophy } from 'lucide-react';
 import { useCallback, useId, useRef, useSyncExternalStore, type ReactNode } from 'react';
 import { Link } from 'react-router';
@@ -29,10 +30,16 @@ interface Props {
   onExit: () => void;
   /** The player using this device, online. */
   me?: string;
-  /** Buttons to share the room, inside the list of the players. */
+  /** The room is waiting for its game: the page shows the players (see LobbyPlayers), except on a wide screen. */
+  lobby?: boolean;
+  /** For the host in the lobby: hands the role over to another player. */
+  onHost?: (id: PlayerId) => void;
+  /** Buttons about the room, inside the list of the players. */
   links?: ReactNode;
-  /** Opens the rules of the game. */
-  rules: ReactNode;
+  /** The code of the room, to share: with the links, or always at hand where the lobby has room for it. */
+  share?: ReactNode;
+  /** Opens the rules of the game, if one is chosen. */
+  rules?: ReactNode;
   /** Buttons always at hand (the chat). */
   children?: ReactNode;
 }
@@ -44,7 +51,7 @@ interface Props {
  * The game puts its players here, with their figures (see Seats); until then, those of the room.
  * Alone there are no players to show: the name of the game opens the panel with the rules.
  */
-export function GameBar({ title, onExit, me = '', links, rules, children }: Props) {
+export function GameBar({ title, onExit, me = '', lobby = false, onHost, links, share, rules, children }: Props) {
   const bar = useSeatsBar();
   const { room, reactions, open, setOpen, count } = bar;
   // Without the site's bar, the sound takes the place of the rules: it's the one needed at once.
@@ -68,8 +75,11 @@ export function GameBar({ title, onExit, me = '', links, rules, children }: Prop
   const closed = count !== null && seatsClosed(count, bar.shape, bar.keepGrid);
   // The grid under the bar already shows who plays: here only the way to the rest.
   const below = bar.shape === 'row' && count !== null && !closed && count <= 6;
+  // The lobby has them in the page too.
+  const inPage = lobby && bar.shape !== 'wide';
   // Nobody to list, e.g. alone: only the way to the panel, if there is something in it.
-  const alone = !room && count === null;
+  const alone = inPage || (!room && count === null);
+  const shareInRow = lobby && bar.shape === 'row';
   const named = below || (alone && bar.shape === 'row');
   const label = alone ? t`Menu` : t`Players`;
   return (
@@ -83,7 +93,7 @@ export function GameBar({ title, onExit, me = '', links, rules, children }: Prop
           aria-expanded={open}
           aria-controls={listId}
           title={label}
-          hidden={alone && siteBar}
+          hidden={alone && siteBar && !room}
           onClick={() => setOpen(!open)}
         >
           {named ? (
@@ -111,9 +121,9 @@ export function GameBar({ title, onExit, me = '', links, rules, children }: Prop
           {count !== null ? (
             <div key="seats" className="bar-seats" ref={bar.setList} />
           ) : (
-            room && <RoomPlayers room={room} me={me} reactions={reactions} />
+            room && !inPage && <RoomPlayers room={room} me={me} reactions={reactions} onHost={onHost} />
           )}
-          {room && <RoomSpectators count={room.spectators} />}
+          {room && !inPage && <RoomSpectators count={room.spectators} />}
           <div className="bar-links">
             {!siteBar && (
               <>
@@ -124,19 +134,33 @@ export function GameBar({ title, onExit, me = '', links, rules, children }: Prop
               </>
             )}
             {links}
+            {!shareInRow && share}
           </div>
         </div>
       </div>
       {!named && !(bar.shape === 'row' && closed) && <span className="bar-title">{title}</span>}
-      {last && (
+      {last && !lobby && (
         <span key={reactions[last.id].key} className="bar-said" role="status">
           <b>{last.name}</b> <ReactionContent reaction={reactions[last.id].reaction} />
         </span>
       )}
       <div className="bar-tools">
+        {shareInRow && share}
         {siteBar ? rules : <MuteButton />}
         {children}
       </div>
     </aside>
+  );
+}
+
+/** Who is in the room before the game, in the page: a wide screen has them in the bar. */
+export function LobbyPlayers({ me, onHost }: Pick<Props, 'onHost'> & { me: string }) {
+  const { room, reactions, shape } = useSeatsBar();
+  if (!room || shape === 'wide') return null;
+  return (
+    <>
+      <RoomPlayers room={room} me={me} reactions={reactions} onHost={onHost} />
+      <RoomSpectators count={room.spectators} />
+    </>
   );
 }

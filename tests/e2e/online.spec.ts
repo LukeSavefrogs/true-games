@@ -154,6 +154,32 @@ test('online room: the host hands the role over', async ({ browser }) => {
   for (const page of [anna, bruno]) await expect(page.locator('.tictactoe-cell')).toHaveCount(9);
 });
 
+test('online room: the bar is there while waiting for the game', async ({ browser }) => {
+  const anna = await (await browser.newContext()).newPage();
+  await open(anna, '/game/tictactoe');
+  await anna.getByLabel('Il tuo nome').fill('Anna');
+  await anna.getByRole('button', { name: 'Crea una stanza' }).click();
+  await expect(anna).toHaveURL(/\/room\/\w{4}$/);
+  const bar = anna.locator('.game-bar');
+  const share = bar.getByRole('button', { name: anna.url().split('/').pop()! });
+  const players = anna.locator('.players');
+  // On a phone the players are in the page, and the code is always at hand.
+  await expect(share).toBeVisible();
+  await expect(bar.locator('.players')).toHaveCount(0);
+  await expect(players).toContainText('Anna');
+  await bar.getByRole('button', { name: 'Menu' }).click();
+  await bar.getByRole('button', { name: /Regole/ }).click();
+  await expect(anna.getByRole('dialog', { name: /Regole/ })).toBeVisible();
+  await anna.getByRole('button', { name: 'Chiudi' }).click();
+  // On a computer they are in the bar, once.
+  await anna.setViewportSize({ width: 1366, height: 768 });
+  await expect(bar.locator('.players')).toContainText('Anna');
+  await expect(players).toHaveCount(1);
+  await expect(share).toBeVisible();
+  await bar.getByRole('button', { name: 'Esci' }).click();
+  await expect(anna).toHaveURL(/\/game\/tictactoe$/);
+});
+
 test('online room: a game goes on from another page after a reload', async ({ browser }) => {
   const { first, second } = await startTicTacToe(browser);
   await play(first, second, 1);
