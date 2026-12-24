@@ -387,8 +387,16 @@ test('an unavailable player is left alone until they close the site', async ({ p
   await open(page, '/game/tictactoe/cpu');
   await expect(row.getByText('Non disponibile')).toBeVisible();
 
-  // Closing the site and coming back turns it off.
+  // Losing the connection doesn't turn it off.
   const context = page.context();
+  await context.setOffline(true);
+  await friend.waitForTimeout(3000);
+  await expect(row.getByText('Non disponibile')).toBeVisible();
+  await context.setOffline(false);
+  await open(page, '/account');
+  await expect(toggle).toBeChecked();
+
+  // Closing the site and coming back turns it off.
   await page.close();
   await expect(row.getByText('Offline')).toBeVisible({ timeout: 30_000 });
   const back = await context.newPage();
