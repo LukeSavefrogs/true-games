@@ -141,7 +141,10 @@ export function BoardRentBoard({ view, pos, name, focus, built, onOpen, children
           </div>
         );
       })}
-      <div className="br-middle">{children}</div>
+      <div className="br-middle">
+        {skin.scene}
+        {children}
+      </div>
       {view.players.map((id, i) => {
         if (!view.alive[i]) return null;
         const { x, y } = squareCenter(pos[i]);
