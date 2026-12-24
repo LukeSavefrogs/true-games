@@ -29,7 +29,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 - **Reglas de los juegos y ajustes**: lo que activas y desactivas ahora es un interruptor, y las listas son iguales en todos los dispositivos.
 - **Invitar amigos**: **Compartir con un enlace** envía el enlace de la sala a cualquiera, por WhatsApp, Telegram u otra app. Los amigos desconectados que reciben la invitación con una notificación tienen el texto **Notificaciones activadas**. También puedes buscar a tus amigos por nombre.
 - **Página de inicio**: el sitio se abre directamente en la elección de los juegos, sin la pantalla de bienvenida. En los teléfonos, el nombre del sitio está junto al logo, salvo en las pantallas más pequeñas.
-- **Jugar en línea**: el nombre está arriba, y debajo crear una sala y entrar en la de un amigo con el código son dos partes separadas, porque el nombre sirve para ambas.
+- **Jugar en línea**: el nombre está arriba, y debajo crear una sala y entrar en la de un amigo con el código son dos partes separadas, porque el nombre sirve para ambas. Los botones están siempre activos, y si falta algo te llevan a ello.
 - **Lista de juegos**: la búsqueda y **Filtros** quedan a la vista mientras te desplazas por los juegos.
 - **Misiones**: cada juego en línea tiene ahora tres logros, y tres desafíos contrarreloj si tiene ganador, en lugar de uno. En el perfil están agrupadas por juego, toca un juego para abrir o cerrar sus misiones.
 - **Board Rent**: cada mazo tiene ahora 16 cartas en lugar de 12. Entre las nuevas, una te lleva a la próxima compañía, donde pagas 10 veces una nueva tirada de dados, y otra te devuelve a Vicolo Corto. La carta de Corso Roma ahora te lleva a Via Marconi.
