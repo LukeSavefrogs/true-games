@@ -1176,7 +1176,7 @@ button.br-dice:focus-visible {
   --line: light-dark(#e2d2b5, #545765);
   --accent: light-dark(#b93532, #f3a79a);
   --on-accent: light-dark(#fff, #1f2226);
-  --gold: var(--lantern);
+  --gold: light-dark(#8a6120, #d4a359);
   --br-paper: light-dark(#f7f3eb, #23262d);
   --br-line: light-dark(#b98a48, #a8824c);
   --br-house: light-dark(#357350, #a5dcb4);
@@ -1240,17 +1240,24 @@ button.br-dice:focus-visible {
   }
   /* Longer names than the streets of the classic board. */
   & .br-square:not(.corner) .br-name {
-    font-size: 1.16cqw;
+    font-size: 1.4cqw;
     overflow-wrap: break-word;
     hyphens: auto;
+  }
+  /* The widest words, without breaking them. */
+  & .br-square:is(.left, .right):not(.corner) .br-name {
+    font-size: 1.3cqw;
+  }
+  & .br-square:is(.chance, .chest):not(.corner) .br-name {
+    font-size: 1.16cqw;
   }
   & .br-face {
     gap: 0.2cqw;
   }
-  & :is(.br-square.chance, .br-drawn) {
+  & .br-square.chance {
     background-color: var(--br-chance);
   }
-  & :is(.br-square.chest, .br-drawn.chest) {
+  & .br-square.chest {
     background-color: var(--br-chest);
   }
   & .br-square.k-start {
@@ -1286,6 +1293,12 @@ button.br-dice:focus-visible {
   }
   & .br-strip .br-buildings svg {
     stroke-width: 2.4;
+  }
+}
+/* On a smaller board they couldn't be read: they are a tap away. */
+@container (max-width: 640px) {
+  .br-table.japan .br-square:not(.corner) .br-name {
+    display: none;
   }
 }
 /* Lost in the metro: the lines of its map instead of the bars. */
