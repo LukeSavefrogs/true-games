@@ -46,16 +46,16 @@
 .bc-suit .bc-detail-fill {
   fill: var(--card-face);
 }
-.s-coppe.bc-suit {
+.s-cups.bc-suit {
   color: var(--s-cups);
 }
-.s-denari.bc-suit {
+.s-coins.bc-suit {
   color: var(--s-coins);
 }
-.s-spade.bc-suit {
+.s-swords.bc-suit {
   color: var(--s-swords);
 }
-.s-bastoni.bc-suit {
+.s-clubs.bc-suit {
   color: var(--s-clubs);
 }
 
