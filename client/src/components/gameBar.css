@@ -243,6 +243,18 @@
   display: none;
 }
 
+/* In the page of the lobby, right under the bar: below who sent it, or the bar would cover it. */
+.room-main > .players .reaction-bubble {
+  top: calc(100% + 6px);
+  bottom: auto;
+}
+.room-main > .players .reaction-bubble::after {
+  top: auto;
+  bottom: 100%;
+  border-top-color: transparent;
+  border-bottom-color: var(--accent);
+}
+
 /* The last reaction, inside the row: it covers the title and never the game. */
 .bar-said {
   position: absolute;

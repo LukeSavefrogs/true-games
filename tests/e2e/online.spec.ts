@@ -131,6 +131,22 @@ test('online room: the host hands the role over', async ({ browser }) => {
   await bruno.getByRole('textbox').fill('Bruno');
   await bruno.getByRole('button', { name: 'Entra nella stanza' }).click();
   await expect(bruno.getByText("In attesa che l'host avvii la partita…")).toBeVisible();
+  // The bar doesn't cover the reactions, upright or on its side.
+  for (const size of [
+    { width: 360, height: 640 },
+    { width: 740, height: 360 },
+  ]) {
+    await anna.setViewportSize(size);
+    await bruno.getByRole('button', { name: 'Reazioni' }).click();
+    await bruno.getByRole('button', { name: '🔥' }).click();
+    const bubble = anna.locator('.reaction-bubble');
+    await expect(bubble).toBeVisible();
+    const box = (await bubble.boundingBox())!;
+    const bar = (await anna.locator('.game-bar').boundingBox())!;
+    expect(box.y).toBeGreaterThan(0);
+    expect(box.y >= bar.y + bar.height || box.x >= bar.x + bar.width).toBe(true);
+    await expect(bubble).toHaveCount(0);
+  }
   // Only the host can do it.
   await expect(bruno.getByRole('button', { name: 'Rendi host Anna' })).toHaveCount(0);
 
