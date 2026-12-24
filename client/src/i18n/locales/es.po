@@ -4398,6 +4398,19 @@ msgid "Invita amici"
 msgstr "Invitar amigos"
 
 #: src/components/RoomInvites.tsx
+#: src/components/ShareProfile.tsx
+msgid "Link copiato"
+msgstr "Enlace copiado"
+
+#: src/components/RoomInvites.tsx
+msgid "Condividi tramite link"
+msgstr "Compartir con un enlace"
+
+#: src/components/RoomInvites.tsx
+msgid "oppure"
+msgstr "o bien"
+
+#: src/components/RoomInvites.tsx
 msgid "Nelle partite a coppie, «In squadra» mette l'amico nella tua squadra."
 msgstr "En las partidas por parejas, «En equipo» pone a tu amigo en tu equipo."
 
@@ -4410,6 +4423,14 @@ msgstr "Añadir amigos"
 #: src/components/RoomInvites.tsx
 msgid "Nessun amico da invitare."
 msgstr "No hay amigos para invitar."
+
+#: src/components/RoomInvites.tsx
+msgid "Cerca un amico"
+msgstr "Busca un amigo"
+
+#: src/components/RoomInvites.tsx
+msgid "Nessun amico trovato."
+msgstr "No se encontró ningún amigo."
 
 #: src/components/RoomInvites.tsx
 msgid "Invitato"
@@ -4434,6 +4455,14 @@ msgstr "Invitar"
 #: src/components/RoomInvites.tsx
 msgid "In squadra"
 msgstr "En equipo"
+
+#: src/components/RoomInvites.tsx
+msgid "Notifiche attive"
+msgstr "Notificaciones activadas"
+
+#: src/components/RoomInvites.tsx
+msgid "Riceve l'invito con una notifica, anche ad app chiusa."
+msgstr "Recibe la invitación con una notificación, incluso con la app cerrada."
 
 #: src/components/RoomPlayers.tsx
 #: src/games/rubamazzo/RubamazzoTable.tsx
@@ -4473,16 +4502,8 @@ msgid "Il profilo di {name}"
 msgstr "El perfil de {name}"
 
 #: src/components/ShareProfile.tsx
-msgid "Copia il link del profilo"
-msgstr "Copia el enlace del perfil"
-
-#: src/components/ShareProfile.tsx
 msgid "Condividi profilo"
 msgstr "Compartir perfil"
-
-#: src/components/ShareProfile.tsx
-msgid "Link copiato"
-msgstr "Enlace copiado"
 
 #: src/components/SortMenu.tsx
 msgid "Ordina: {order}"
@@ -13286,6 +13307,10 @@ msgstr "Servidor no disponible"
 msgid "Non è stato possibile attivare le notifiche su questo browser"
 msgstr "No se han podido activar las notificaciones en este navegador"
 
+#: src/net/share.ts
+msgid "Gioca con me! Stanza {code}"
+msgstr "¡Juega conmigo! Sala {code}"
+
 #: src/pages/AccountPage.tsx
 msgid "Account"
 msgstr "Cuenta"
@@ -13793,10 +13818,6 @@ msgstr "Los demás dispositivos conectados a la cuenta cerrarán sesión."
 #: src/pages/RoomPage.tsx
 msgid "Entra nella stanza"
 msgstr "Entrar en la sala"
-
-#: src/pages/RoomPage.tsx
-msgid "Gioca con me! Stanza {code}"
-msgstr "¡Juega conmigo! Sala {code}"
 
 #: src/pages/RoomPage.tsx
 msgid "Il codice potrebbe essere sbagliato, o la partita è già finita."

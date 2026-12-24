@@ -39,7 +39,6 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { playSound, type SoundName } from '../../audio';
 import { Seats } from '../../components/Seats';
 import { DieFace, useTumble } from '../../components/dice';
 import { GameClock } from '../../components/GameClock';
@@ -60,6 +59,7 @@ import {
 import { BoardRentNotice } from './BoardRentNotice';
 import { eventText, rentsText, timesText } from './log';
 import { SkinContext, skinOf, useSkin } from './skins';
+import { eventMoment, playThemeSound, type BoardRentSounds } from './sounds';
 import { BOARD_RENT_BUILT_MS, BOARD_RENT_PAID_MS, BOARD_RENT_RENTS_MS } from './timing';
 import { useMoveAnimation } from './useMoveAnimation';
 import { Button } from '../../components/ui/Button';
@@ -88,37 +88,15 @@ type Open =
   | { kind: 'redeem' }
   | { kind: 'trade'; counter?: BoardRentTrade };
 
-/** Sounds of what happens on the table, besides dice and steps. */
-const EVENT_SOUNDS: Partial<Record<BoardRentEvent['kind'], SoundName>> = {
-  buy: 'right',
-  won: 'right',
-  salary: 'coin',
-  rent: 'coin',
-  tax: 'coin',
-  jailed: 'capture',
-  build: 'hammer',
-  sell: 'hammer',
-  raise: 'coin',
-  trade: 'match',
-  bankrupt: 'wrong',
-};
-
-/** Cards and the way out of prison sound only when money changes hands. */
-function eventSound(event: BoardRentEvent): SoundName | undefined {
-  if (event.kind === 'card') return event.gains.some((gain) => gain !== 0) ? 'coin' : undefined;
-  if (event.kind === 'freed') return event.how === 'fee' ? 'coin' : undefined;
-  return EVENT_SOUNDS[event.kind];
-}
-
 /** Plays the sound of the last new event. */
-function useEventSounds({ log, seq }: BoardRentView) {
+function useEventSounds({ log, seq }: BoardRentView, sounds: BoardRentSounds) {
   const heard = useRef(seq);
   useEffect(() => {
     const fresh = log.filter((l) => l.id > heard.current);
     heard.current = seq;
-    const sound = fresh.map((l) => eventSound(l.event)).findLast((s) => s !== undefined);
-    if (sound) playSound(sound);
-  }, [log, seq]);
+    const moment = fresh.map((l) => eventMoment(l.event)).findLast((m) => m !== undefined);
+    if (moment) playThemeSound(sounds[moment]);
+  }, [log, seq, sounds]);
 }
 
 /** What another player has just built, in a row: shown for a while, without stopping the game. */
@@ -206,10 +184,10 @@ function drawnCard(view: BoardRentView) {
 /** Board, players, actions and log: shared by games online and against the CPU. */
 export function BoardRentTable({ view, name, you, onMove, tick, onBusy, ended = view.phase === 'over' }: Props) {
   const skin = skinOf(view.theme);
-  const { money, price, squareName, deckName, cardText, decks, words, jail: Jail } = skin;
-  const { rolling, busy, settled, pos, notice, dismiss } = useMoveAnimation(view);
+  const { money, price, squareName, deckName, cardText, decks, words, sounds, jail: Jail } = skin;
+  const { rolling, busy, settled, pos, notice, dismiss } = useMoveAnimation(view, sounds);
   useEffect(() => onBusy?.(busy), [busy, onBusy]);
-  useEventSounds(settled);
+  useEventSounds(settled, sounds);
   const built = useBuilt(settled);
   const news = useNews(settled);
   const paid = usePaid(settled);

@@ -6,6 +6,12 @@ export const byPresence = (a: { status: Presence; name: string }, b: { status: P
   ORDER[a.status] - ORDER[b.status] || a.name.localeCompare(b.name);
 const ORDER: Record<Presence, number> = { online: 0, playingLocal: 1, playing: 1, offline: 2 };
 
+type Reachable = Parameters<typeof byPresence>[0] & { notifiable?: boolean };
+/** Same, with those reachable by notification right after the online ones. */
+export const byReach = (a: Reachable, b: Reachable) => reach(a) - reach(b) || byPresence(a, b);
+const reach = ({ status, notifiable }: Reachable) =>
+  status === 'online' ? 0 : status === 'offline' && notifiable ? 1 : 2;
+
 /** Online, playing on their device (not in an online room) or reachable by notification: they can get an invite. */
 export const invitable = ({ status, notifiable }: { status: Presence; notifiable?: boolean }) =>
   status === 'online' || status === 'playingLocal' || (status === 'offline' && !!notifiable);

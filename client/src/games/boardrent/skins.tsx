@@ -54,10 +54,11 @@ import {
   Torii,
 } from './JapanIcons';
 import { FujiScene, MetroScene, StationScene, ZenScene } from './JapanScene';
+import { DEFAULT_SOUNDS, type BoardRentSounds } from './sounds';
 import type { GameIcon } from './themeIcon';
 
 /*
- * The look and the words of each theme. Names of squares and texts of cards
+ * The look, the words and the sounds of each theme. Names of squares and texts of cards
  * are in shared (`boardrent-themes.ts`); the colours in boardrent.css, under
  * the class of the theme. For a new theme add it there and in `SKINS`.
  */
@@ -117,9 +118,12 @@ interface Look {
   words: Words;
   /** Errors of the rules said in other words, by their text. */
   errors?: Readonly<Record<string, () => string>>;
+  /** Sounds in place of the default ones (names from audio/sfx.ts), each with its own volume. */
+  sounds?: Partial<BoardRentSounds>;
 }
 
 export interface BoardRentSkin extends Look {
+  sounds: BoardRentSounds;
   squareName: (at: number) => string;
   deckName: (deck: BoardRentDeck) => string;
   cardText: (deck: BoardRentDeck, card: number) => string;
@@ -131,6 +135,7 @@ function skin(id: BoardRentThemeId, look: Look): BoardRentSkin {
   const squareName = (at: number) => tr(squares[at]);
   return {
     ...look,
+    sounds: { ...DEFAULT_SOUNDS, ...look.sounds },
     squareName,
     // A deck is called as its squares.
     deckName: (deck) => squareName(BOARD_RENT_SQUARES.findIndex((sq) => sq.kind === 'card' && sq.deck === deck)),

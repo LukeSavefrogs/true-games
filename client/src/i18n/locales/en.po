@@ -4398,6 +4398,19 @@ msgid "Invita amici"
 msgstr "Invite friends"
 
 #: src/components/RoomInvites.tsx
+#: src/components/ShareProfile.tsx
+msgid "Link copiato"
+msgstr "Link copied"
+
+#: src/components/RoomInvites.tsx
+msgid "Condividi tramite link"
+msgstr "Share via link"
+
+#: src/components/RoomInvites.tsx
+msgid "oppure"
+msgstr "or"
+
+#: src/components/RoomInvites.tsx
 msgid "Nelle partite a coppie, «In squadra» mette l'amico nella tua squadra."
 msgstr "In team games, “On my team” puts your friend on your team."
 
@@ -4410,6 +4423,14 @@ msgstr "Add friends"
 #: src/components/RoomInvites.tsx
 msgid "Nessun amico da invitare."
 msgstr "No friends to invite."
+
+#: src/components/RoomInvites.tsx
+msgid "Cerca un amico"
+msgstr "Search for a friend"
+
+#: src/components/RoomInvites.tsx
+msgid "Nessun amico trovato."
+msgstr "No friends found."
 
 #: src/components/RoomInvites.tsx
 msgid "Invitato"
@@ -4434,6 +4455,14 @@ msgstr "Invite"
 #: src/components/RoomInvites.tsx
 msgid "In squadra"
 msgstr "On my team"
+
+#: src/components/RoomInvites.tsx
+msgid "Notifiche attive"
+msgstr "Notifications on"
+
+#: src/components/RoomInvites.tsx
+msgid "Riceve l'invito con una notifica, anche ad app chiusa."
+msgstr "They get the invite with a notification, even with the app closed."
 
 #: src/components/RoomPlayers.tsx
 #: src/games/rubamazzo/RubamazzoTable.tsx
@@ -4473,16 +4502,8 @@ msgid "Il profilo di {name}"
 msgstr "{name}'s profile"
 
 #: src/components/ShareProfile.tsx
-msgid "Copia il link del profilo"
-msgstr "Copy the profile link"
-
-#: src/components/ShareProfile.tsx
 msgid "Condividi profilo"
 msgstr "Share profile"
-
-#: src/components/ShareProfile.tsx
-msgid "Link copiato"
-msgstr "Link copied"
 
 #: src/components/SortMenu.tsx
 msgid "Ordina: {order}"
@@ -13286,6 +13307,10 @@ msgstr "Server unreachable"
 msgid "Non è stato possibile attivare le notifiche su questo browser"
 msgstr "Couldn't turn on notifications in this browser"
 
+#: src/net/share.ts
+msgid "Gioca con me! Stanza {code}"
+msgstr "Play with me! Room {code}"
+
 #: src/pages/AccountPage.tsx
 msgid "Account"
 msgstr "Account"
@@ -13793,10 +13818,6 @@ msgstr "Other devices logged in to the account will be logged out."
 #: src/pages/RoomPage.tsx
 msgid "Entra nella stanza"
 msgstr "Join the room"
-
-#: src/pages/RoomPage.tsx
-msgid "Gioca con me! Stanza {code}"
-msgstr "Play with me! Room {code}"
 
 #: src/pages/RoomPage.tsx
 msgid "Il codice potrebbe essere sbagliato, o la partita è già finita."
