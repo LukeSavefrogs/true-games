@@ -7,7 +7,7 @@ import './piacentine.css';
 // Piacentine deck, cropped from "Carte piacentine al completo.jpg" by Florixc
 // (Wikimedia Commons, public domain): see src/assets/piacentine/README.md.
 
-export type PiacentineSuit = 'denari' | 'coppe' | 'spade' | 'bastoni';
+export type PiacentineSuit = 'coins' | 'cups' | 'swords' | 'clubs';
 
 const IMAGES = import.meta.glob<string>('../../assets/piacentine/*.webp', {
   eager: true,
@@ -22,10 +22,10 @@ export function cardImage(suit: PiacentineSuit, rank: number): string {
 
 /** Suit names, as used inside a card name ("Asso di denari"). */
 export const SUIT_NAMES: Record<PiacentineSuit, MessageDescriptor> = {
-  denari: msg`denari`,
-  coppe: msg`coppe`,
-  spade: msg`spade`,
-  bastoni: msg`bastoni`,
+  coins: msg`denari`,
+  cups: msg`coppe`,
+  swords: msg`spade`,
+  clubs: msg`bastoni`,
 };
 
 /** Rank names (index = rank, 1–10). */
@@ -47,7 +47,7 @@ export const RANK_NAMES = [
  * Translated name of a card: "Asso di denari", "Sette di coppe". With
  * `digits` the number cards keep their digit: "7 di coppe".
  */
-export function piacentinaName(suit: PiacentineSuit, rank: number, digits = false): string {
+export function piacentineName(suit: PiacentineSuit, rank: number, digits = false): string {
   const r = digits && rank > 1 && rank < 8 ? String(rank) : tr(RANK_NAMES[rank]);
   return t`${ph({ rank: r })} di ${ph({ suit: tr(SUIT_NAMES[suit]) })}`;
 }

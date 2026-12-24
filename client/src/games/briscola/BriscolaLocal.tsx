@@ -99,7 +99,7 @@ function BriscolaLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
     setState(next);
     const r = briscola.result(next);
     if (r) {
-      const key = r.winners.length === 0 ? 'pari' : r.winners.includes(ids[0]) ? 'a' : 'b';
+      const key = r.winners.length === 0 ? 'draw' : r.winners.includes(ids[0]) ? 'a' : 'b';
       setScore((s) => ({ ...s, [key]: (s[key] ?? 0) + 1 }));
     }
   }
@@ -149,7 +149,7 @@ function BriscolaLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
           </span>
         ))}
         <span>
-          {t`Pari`}: <b>{score.pari ?? 0}</b>
+          {t`Pari`}: <b>{score.draw ?? 0}</b>
         </span>
       </div>
       <BriscolaTable

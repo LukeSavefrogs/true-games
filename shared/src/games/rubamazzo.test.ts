@@ -43,11 +43,11 @@ const state = (over: Partial<RubamazzoState>): RubamazzoState => ({
 describe('rubamazzo cards', () => {
   it('encodes rank and suit', () => {
     expect(cardRank(0)).toBe(1);
-    expect(cardSuit(0)).toBe('denari');
+    expect(cardSuit(0)).toBe('coins');
     expect(cardRank(15)).toBe(6);
-    expect(cardSuit(15)).toBe('coppe');
+    expect(cardSuit(15)).toBe('cups');
     expect(cardRank(39)).toBe(10);
-    expect(cardSuit(39)).toBe('bastoni');
+    expect(cardSuit(39)).toBe('clubs');
   });
 
   it('finds triples', () => {

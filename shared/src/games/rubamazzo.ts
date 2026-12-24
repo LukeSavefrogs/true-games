@@ -17,7 +17,7 @@ import { shuffle } from '../random';
  */
 export type Card = number;
 
-export const SUITS = ['denari', 'coppe', 'spade', 'bastoni'] as const;
+export const SUITS = ['coins', 'cups', 'swords', 'clubs'] as const;
 export type Suit = (typeof SUITS)[number];
 
 export const cardRank = (c: Card) => (c % 10) + 1;

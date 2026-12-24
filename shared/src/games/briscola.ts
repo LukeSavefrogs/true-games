@@ -3,7 +3,7 @@ import type { GameOption, GameResult, MoveCheck, PlayerId, TurnBasedGame } from 
 import { MATCH_OPTION, matchWinner, newMatch, recordHand, type MatchProgress } from './match';
 import { shuffle } from '../random';
 
-export const BRISCOLA_SUITS = ['coppe', 'denari', 'spade', 'bastoni'] as const;
+export const BRISCOLA_SUITS = ['cups', 'coins', 'swords', 'clubs'] as const;
 export type BriscolaSuit = (typeof BRISCOLA_SUITS)[number];
 /** 1 = Ace, 2–7 = numbers, 8 = Jack (Fante), 9 = Knight (Cavallo), 10 = King (Re). */
 export type BriscolaRank = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;

@@ -76,7 +76,7 @@ export function ScopaTable({ view, name, canPlay: canMove, onMove, handCover, yo
 
   const captures = picked ? scopaCaptureOptions(view.table, picked.card, view.options) : [];
   // With optional capture you can also just lay a card (empty choice).
-  const options = view.options.presaFacoltativa && captures.length ? [...captures, []] : captures;
+  const options = view.options.optionalCapture && captures.length ? [...captures, []] : captures;
   const take = options[picked?.option ?? 0] ?? [];
   const inTake = (c: ScopaCard) => take.some((t) => sameCard(t, c));
   const lastPlay = view.deckCount === 0 && view.handCounts.reduce((a, b) => a + b, 0) === 1;
@@ -358,7 +358,7 @@ export function SummaryDialog({
       t`Carte`,
       (i) => (
         <>
-          {s.sides[i].cards} <Pt n={award('carte', i)} />
+          {s.sides[i].cards} <Pt n={award('cards', i)} />
         </>
       ),
     ],
@@ -366,7 +366,7 @@ export function SummaryDialog({
       t`Denari`,
       (i) => (
         <>
-          {s.sides[i].denari} <Pt n={award('denari', i)} />
+          {s.sides[i].coins} <Pt n={award('coins', i)} />
         </>
       ),
     ],
