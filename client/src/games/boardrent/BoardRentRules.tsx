@@ -106,6 +106,12 @@ export function BoardRentRules() {
           <p>
             {t`Con «Scegli tema» il tabellone cambia nomi e aspetto, le regole no. Nel Regno dei Dolci si paga in Gocce di cioccolato, le case sono Cupcake, gli alberghi Torte nuziali a 3 piani, le stazioni mezzi di consegna e la prigione è il Frigo.`}
           </p>
+          <p>
+            {t`Nell'Arcade Retrogame si paga in Gettoni, le case sono Cabinati, gli alberghi Sale Giochi, le stazioni Warp Zone e la prigione è il Game Over.`}
+          </p>
+          <p>
+            {t`Nel Viaggio in Giappone si paga in yen, le case sono Chioschi di Ramen, gli alberghi Grattacieli Neon, le stazioni Linee del Treno Proiettile e la prigione è Smarrito nella Metro.`}
+          </p>
           <h4>{t`Partita veloce`}</h4>
           <p>
             {t`Due opzioni accorciano la partita, anche in due. Con «Assegna casualmente metà delle proprietà» metà delle proprietà va gratis ai giocatori fin dall'inizio, lo stesso numero a testa. Con «Affitti progressivi» gli affitti diventano 1,5 volte quando tutti hanno fatto un giro, e il doppio dopo 5 giri.`}

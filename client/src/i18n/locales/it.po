@@ -1534,6 +1534,666 @@ msgid "Ritorna alla Bottega del Pane (senza incassare le 200 Gocce di cioccolato
 msgstr "Ritorna alla Bottega del Pane (senza incassare le 200 Gocce di cioccolato dell'Apertura Forno)."
 
 #. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Arcade Retrogame"
+msgstr "Arcade Retrogame"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "START! / Inserisci Gettone"
+msgstr "START! / Inserisci Gettone"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Angolo Flipper"
+msgstr "Angolo Flipper"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Power-Up"
+msgstr "Power-Up"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Stanza dei Gettoni"
+msgstr "Stanza dei Gettoni"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Riparazione Cabinato"
+msgstr "Riparazione Cabinato"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Warp Zone Nord"
+msgstr "Warp Zone Nord"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Corridoio Retro"
+msgstr "Corridoio Retro"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Glitch!"
+msgstr "Glitch!"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Zona Calcio Balilla"
+msgstr "Zona Calcio Balilla"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Angolo Macchinette"
+msgstr "Angolo Macchinette"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Spettatore / Game Over (In Pausa)"
+msgstr "Spettatore / Game Over (In Pausa)"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Pista Neon"
+msgstr "Pista Neon"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Generatore Elettrico"
+msgstr "Generatore Elettrico"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Area Puzzle"
+msgstr "Area Puzzle"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Saletta Platform"
+msgstr "Saletta Platform"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Warp Zone Est"
+msgstr "Warp Zone Est"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Sala Picchiaduro"
+msgstr "Sala Picchiaduro"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Arena Corse"
+msgstr "Arena Corse"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Zona Sparatutto"
+msgstr "Zona Sparatutto"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Area Relax / Checkpoint"
+msgstr "Area Relax / Checkpoint"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Tunnel Cyberpunk"
+msgstr "Tunnel Cyberpunk"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Terrazza Pixel"
+msgstr "Terrazza Pixel"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Cupola Laser"
+msgstr "Cupola Laser"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Warp Zone Sud"
+msgstr "Warp Zone Sud"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Studio Sviluppatori"
+msgstr "Studio Sviluppatori"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Laboratorio Console"
+msgstr "Laboratorio Console"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Server Centrale"
+msgstr "Server Centrale"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Museo del Videogioco"
+msgstr "Museo del Videogioco"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Schermata Blu! Vai al Game Over"
+msgstr "Schermata Blu! Vai al Game Over"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Gran Sala VR"
+msgstr "Gran Sala VR"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Arena Torneo"
+msgstr "Arena Torneo"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Palazzo Esports"
+msgstr "Palazzo Esports"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Warp Zone Ovest"
+msgstr "Warp Zone Ovest"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Torre High Score"
+msgstr "Torre High Score"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Abbonamento Sala Giochi"
+msgstr "Abbonamento Sala Giochi"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Gran Sala Arcade"
+msgstr "Gran Sala Arcade"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Vai allo START! (Incassi 200 Gettoni)."
+msgstr "Vai allo START! (Incassi 200 Gettoni)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Schermata Blu! Vai direttamente al Game Over senza passare dallo START! e senza incassare i 200 Gettoni."
+msgstr "Schermata Blu! Vai direttamente al Game Over senza passare dallo START! e senza incassare i 200 Gettoni."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Vita Extra (Esci gratis dal Game Over): conserva questa carta finché non ti serve (puoi anche venderla)."
+msgstr "Vita Extra (Esci gratis dal Game Over): conserva questa carta finché non ti serve (puoi anche venderla)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Riflessi al neon: vai alla Pista Neon. (Se passi dallo START!, incassa 200 Gettoni)."
+msgstr "Riflessi al neon: vai alla Pista Neon. (Se passi dallo START!, incassa 200 Gettoni)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Corri alla Gran Sala Arcade! (Se passi dallo START!, incassa 200 Gettoni)."
+msgstr "Corri alla Gran Sala Arcade! (Se passi dallo START!, incassa 200 Gettoni)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Teletrasporto d'emergenza: avanza fino alla Warp Zone più vicina. Se è libera puoi comprarla; se ha già un proprietario, paga il doppio del normale affitto."
+msgstr "Teletrasporto d'emergenza: avanza fino alla Warp Zone più vicina. Se è libera puoi comprarla; se ha già un proprietario, paga il doppio del normale affitto."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Lag improvviso: torna indietro di 3 caselle."
+msgstr "Lag improvviso: torna indietro di 3 caselle."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Multa per spam nel leaderboard: paga 15 Gettoni."
+msgstr "Multa per spam nel leaderboard: paga 15 Gettoni."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Combo perfetta: la sala giochi ti paga un bonus di 50 Gettoni."
+msgstr "Combo perfetta: la sala giochi ti paga un bonus di 50 Gettoni."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Aggiornamento firmware: paga 25 Gettoni per ogni Cabinato e 100 Gettoni per ogni Sala Giochi che possiedi."
+msgstr "Aggiornamento firmware: paga 25 Gettoni per ogni Cabinato e 100 Gettoni per ogni Sala Giochi che possiedi."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Sei stato eletto Campione del Torneo: paga 50 Gettoni a ciascun altro giocatore."
+msgstr "Sei stato eletto Campione del Torneo: paga 50 Gettoni a ciascun altro giocatore."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Hai battuto il record del mese: incassa 150 Gettoni."
+msgstr "Hai battuto il record del mese: incassa 150 Gettoni."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Interferenza laser: vai alla Cupola Laser. (Se passi dallo START!, incassa 200 Gettoni)."
+msgstr "Interferenza laser: vai alla Cupola Laser. (Se passi dallo START!, incassa 200 Gettoni)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Bug nel portale: avanza fino alla Warp Zone più vicina. Se è libera puoi comprarla; se ha già un proprietario, paga il doppio del normale affitto."
+msgstr "Bug nel portale: avanza fino alla Warp Zone più vicina. Se è libera puoi comprarla; se ha già un proprietario, paga il doppio del normale affitto."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Calo di tensione: avanza fino al Generatore Elettrico o al Server Centrale (il più vicino). Se è libero puoi comprarlo; se ha già un proprietario, tira i dadi e paga 10 volte il risultato in Gettoni."
+msgstr "Calo di tensione: avanza fino al Generatore Elettrico o al Server Centrale (il più vicino). Se è libero puoi comprarlo; se ha già un proprietario, tira i dadi e paga 10 volte il risultato in Gettoni."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Partita lampo: vai alla Warp Zone Nord. (Se passi dallo START!, incassa 200 Gettoni)."
+msgstr "Partita lampo: vai alla Warp Zone Nord. (Se passi dallo START!, incassa 200 Gettoni)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Jackpot alla gettoniera: incassa 200 Gettoni."
+msgstr "Jackpot alla gettoniera: incassa 200 Gettoni."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Sostituzione joystick rotto: paga 50 Gettoni."
+msgstr "Sostituzione joystick rotto: paga 50 Gettoni."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Vendita di una cartuccia rara: incassa 50 Gettoni."
+msgstr "Vendita di una cartuccia rara: incassa 50 Gettoni."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Sfida di compleanno in sala giochi: ricevi 10 Gettoni da ogni altro giocatore."
+msgstr "Sfida di compleanno in sala giochi: ricevi 10 Gettoni da ogni altro giocatore."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Rimborso gettone incastrato: incassa 20 Gettoni."
+msgstr "Rimborso gettone incastrato: incassa 20 Gettoni."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Iscrizione al torneo regionale: paga 50 Gettoni."
+msgstr "Iscrizione al torneo regionale: paga 50 Gettoni."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "La tua speedrun è virale: incassa 100 Gettoni."
+msgstr "La tua speedrun è virale: incassa 100 Gettoni."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Secondo posto alla gara di flipper: incassa 10 Gettoni."
+msgstr "Secondo posto alla gara di flipper: incassa 10 Gettoni."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Revisione elettrica della sala: paga 40 Gettoni per ogni Cabinato e 115 Gettoni per ogni Sala Giochi che possiedi."
+msgstr "Revisione elettrica della sala: paga 40 Gettoni per ogni Cabinato e 115 Gettoni per ogni Sala Giochi che possiedi."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Hai trovato una console vintage sigillata: incassa 100 Gettoni."
+msgstr "Hai trovato una console vintage sigillata: incassa 100 Gettoni."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Manutenzione schermi CRT: paga 100 Gettoni."
+msgstr "Manutenzione schermi CRT: paga 100 Gettoni."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Consulenza da pro-player: incassa 25 Gettoni."
+msgstr "Consulenza da pro-player: incassa 25 Gettoni."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Ritorna all'Angolo Flipper (senza incassare i 200 Gettoni dello START!)."
+msgstr "Ritorna all'Angolo Flipper (senza incassare i 200 Gettoni dello START!)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Viaggio in Giappone"
+msgstr "Viaggio in Giappone"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Stazione Centrale"
+msgstr "Stazione Centrale"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Vicolo delle Lanterne"
+msgstr "Vicolo delle Lanterne"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Curiosità del Giappone"
+msgstr "Curiosità del Giappone"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Chiosco dei Takoyaki"
+msgstr "Chiosco dei Takoyaki"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Offerta al Tempio"
+msgstr "Offerta al Tempio"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Linea Sakura"
+msgstr "Linea Sakura"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Parco Ueno"
+msgstr "Parco Ueno"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Imprevisti Metropolitani"
+msgstr "Imprevisti Metropolitani"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Libreria Antica"
+msgstr "Libreria Antica"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Viale dei Ciliegi"
+msgstr "Viale dei Ciliegi"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "In Attesa / Smarrito nella Metro"
+msgstr "In Attesa / Smarrito nella Metro"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Caffè dei Gatti"
+msgstr "Caffè dei Gatti"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Mercato del Pesce"
+msgstr "Mercato del Pesce"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Sala Karaoke"
+msgstr "Sala Karaoke"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Museo degli Origami"
+msgstr "Museo degli Origami"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Linea Fuji"
+msgstr "Linea Fuji"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Mercato dei Fiori"
+msgstr "Mercato dei Fiori"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Strada dello Shopping"
+msgstr "Strada dello Shopping"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Piazza dell'Orologio"
+msgstr "Piazza dell'Orologio"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Giardino Zen"
+msgstr "Giardino Zen"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Quartiere dei Manga"
+msgstr "Quartiere dei Manga"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Tempio del Vento"
+msgstr "Tempio del Vento"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Ponte Rosso"
+msgstr "Ponte Rosso"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Linea Kyoto"
+msgstr "Linea Kyoto"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Atelier di Ceramica"
+msgstr "Atelier di Ceramica"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Teatro Kabuki"
+msgstr "Teatro Kabuki"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Onsen (Terme)"
+msgstr "Onsen (Terme)"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Giardino dei Bonsai"
+msgstr "Giardino dei Bonsai"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Treno perso! Smarrito nella Metro"
+msgstr "Treno perso! Smarrito nella Metro"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Castello del Drago"
+msgstr "Castello del Drago"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Terrazza sulla Baia"
+msgstr "Terrazza sulla Baia"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Palazzo delle Arti"
+msgstr "Palazzo delle Arti"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Linea Baia"
+msgstr "Linea Baia"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Torre di Tokyo"
+msgstr "Torre di Tokyo"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Pedaggio dell'Autostrada"
+msgstr "Pedaggio dell'Autostrada"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Santuario Imperiale"
+msgstr "Santuario Imperiale"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Vai alla Stazione Centrale! (Incassi 200 yen)."
+msgstr "Vai alla Stazione Centrale! (Incassi 200 yen)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Treno perso! Finisci direttamente in Smarrito nella Metro senza passare dalla Stazione Centrale e senza incassare i 200 yen."
+msgstr "Treno perso! Finisci direttamente in Smarrito nella Metro senza passare dalla Stazione Centrale e senza incassare i 200 yen."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Mappa della Metro (Esci gratis da Smarrito nella Metro): conserva questa carta finché non ti serve (puoi anche venderla)."
+msgstr "Mappa della Metro (Esci gratis da Smarrito nella Metro): conserva questa carta finché non ti serve (puoi anche venderla)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Pausa rilassante: vai al Caffè dei Gatti. (Se passi dalla Stazione Centrale, incassa 200 yen)."
+msgstr "Pausa rilassante: vai al Caffè dei Gatti. (Se passi dalla Stazione Centrale, incassa 200 yen)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Corri al Santuario Imperiale! (Se passi dalla Stazione Centrale, incassa 200 yen)."
+msgstr "Corri al Santuario Imperiale! (Se passi dalla Stazione Centrale, incassa 200 yen)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Treno espresso: avanza fino alla Linea del Treno Proiettile più vicina. Se è libera puoi comprarla; se ha già un proprietario, paga il doppio del normale affitto."
+msgstr "Treno espresso: avanza fino alla Linea del Treno Proiettile più vicina. Se è libera puoi comprarla; se ha già un proprietario, paga il doppio del normale affitto."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Uscita sbagliata: torna indietro di 3 caselle."
+msgstr "Uscita sbagliata: torna indietro di 3 caselle."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Multa per biglietto dimenticato: paga 15 yen."
+msgstr "Multa per biglietto dimenticato: paga 15 yen."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Lanterne accese a festa: la banca ti paga un dividendo di 50 yen."
+msgstr "Lanterne accese a festa: la banca ti paga un dividendo di 50 yen."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Manutenzione insegne e vetrine: paga 25 yen per ogni Chiosco di Ramen e 100 yen per ogni Grattacielo Neon che possiedi."
+msgstr "Manutenzione insegne e vetrine: paga 25 yen per ogni Chiosco di Ramen e 100 yen per ogni Grattacielo Neon che possiedi."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Sei stato eletto Sindaco del Quartiere: paga 50 yen a ciascun altro giocatore."
+msgstr "Sei stato eletto Sindaco del Quartiere: paga 50 yen a ciascun altro giocatore."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "La tua mostra d'arte è un successo: incassa 150 yen."
+msgstr "La tua mostra d'arte è un successo: incassa 150 yen."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Passeggiata serale: vai al Ponte Rosso. (Se passi dalla Stazione Centrale, incassa 200 yen)."
+msgstr "Passeggiata serale: vai al Ponte Rosso. (Se passi dalla Stazione Centrale, incassa 200 yen)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Cambio di binario: avanza fino alla Linea del Treno Proiettile più vicina. Se è libera puoi comprarla; se ha già un proprietario, paga il doppio del normale affitto."
+msgstr "Cambio di binario: avanza fino alla Linea del Treno Proiettile più vicina. Se è libera puoi comprarla; se ha già un proprietario, paga il doppio del normale affitto."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Sosta in città: avanza fino al Mercato del Pesce o alle Onsen (Terme) (il più vicino). Se è libero puoi comprarlo; se ha già un proprietario, tira i dadi e paga 10 volte il risultato in yen."
+msgstr "Sosta in città: avanza fino al Mercato del Pesce o alle Onsen (Terme) (il più vicino). Se è libero puoi comprarlo; se ha già un proprietario, tira i dadi e paga 10 volte il risultato in yen."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Viaggio veloce: vai alla Linea Sakura. (Se passi dalla Stazione Centrale, incassa 200 yen)."
+msgstr "Viaggio veloce: vai alla Linea Sakura. (Se passi dalla Stazione Centrale, incassa 200 yen)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Errore di cassa al negozio: incassa 200 yen."
+msgstr "Errore di cassa al negozio: incassa 200 yen."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Spese per una visita medica: paga 50 yen."
+msgstr "Spese per una visita medica: paga 50 yen."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Vendita di una stampa ukiyo-e rara: incassa 50 yen."
+msgstr "Vendita di una stampa ukiyo-e rara: incassa 50 yen."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Cena di compleanno al ristorante: ricevi 10 yen da ogni altro giocatore."
+msgstr "Cena di compleanno al ristorante: ricevi 10 yen da ogni altro giocatore."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Rimborso abbonamento ferroviario: incassa 20 yen."
+msgstr "Rimborso abbonamento ferroviario: incassa 20 yen."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Corso di cerimonia del tè: paga 50 yen."
+msgstr "Corso di cerimonia del tè: paga 50 yen."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Eredità di un'antica bottega artigianale: incassa 100 yen."
+msgstr "Eredità di un'antica bottega artigianale: incassa 100 yen."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Secondo posto alla gara di origami: incassa 10 yen."
+msgstr "Secondo posto alla gara di origami: incassa 10 yen."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Controllo antisismico e manutenzione: paga 40 yen per ogni Chiosco di Ramen e 115 yen per ogni Grattacielo Neon che possiedi."
+msgstr "Controllo antisismico e manutenzione: paga 40 yen per ogni Chiosco di Ramen e 115 yen per ogni Grattacielo Neon che possiedi."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "La tua foto dei ciliegi è virale: incassa 100 yen."
+msgstr "La tua foto dei ciliegi è virale: incassa 100 yen."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Acquisto di lanterne e arredi: paga 100 yen."
+msgstr "Acquisto di lanterne e arredi: paga 100 yen."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Consulenza per un giardino zen: incassa 25 yen."
+msgstr "Consulenza per un giardino zen: incassa 25 yen."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Ritorna al Vicolo delle Lanterne (senza incassare i 200 yen della Stazione Centrale)."
+msgstr "Ritorna al Vicolo delle Lanterne (senza incassare i 200 yen della Stazione Centrale)."
+
+#. js-lingui-explicit-id
 #: ../shared/src/games/boardrent.ts
 msgid "Scegli tema"
 msgstr "Scegli tema"
@@ -6322,6 +6982,14 @@ msgid "Con «Scegli tema» il tabellone cambia nomi e aspetto, le regole no. Nel
 msgstr "Con «Scegli tema» il tabellone cambia nomi e aspetto, le regole no. Nel Regno dei Dolci si paga in Gocce di cioccolato, le case sono Cupcake, gli alberghi Torte nuziali a 3 piani, le stazioni mezzi di consegna e la prigione è il Frigo."
 
 #: src/games/boardrent/BoardRentRules.tsx
+msgid "Nell'Arcade Retrogame si paga in Gettoni, le case sono Cabinati, gli alberghi Sale Giochi, le stazioni Warp Zone e la prigione è il Game Over."
+msgstr "Nell'Arcade Retrogame si paga in Gettoni, le case sono Cabinati, gli alberghi Sale Giochi, le stazioni Warp Zone e la prigione è il Game Over."
+
+#: src/games/boardrent/BoardRentRules.tsx
+msgid "Nel Viaggio in Giappone si paga in yen, le case sono Chioschi di Ramen, gli alberghi Grattacieli Neon, le stazioni Linee del Treno Proiettile e la prigione è Smarrito nella Metro."
+msgstr "Nel Viaggio in Giappone si paga in yen, le case sono Chioschi di Ramen, gli alberghi Grattacieli Neon, le stazioni Linee del Treno Proiettile e la prigione è Smarrito nella Metro."
+
+#: src/games/boardrent/BoardRentRules.tsx
 msgid "Partita veloce"
 msgstr "Partita veloce"
 
@@ -7045,6 +7713,350 @@ msgstr "Non hai abbastanza Gocce"
 #: src/games/boardrent/skins.tsx
 msgid "Non ci sono abbastanza Gocce per lo scambio"
 msgstr "Non ci sono abbastanza Gocce per lo scambio"
+
+#: src/games/boardrent/skins.tsx
+msgid "Joystick"
+msgstr "Joystick"
+
+#: src/games/boardrent/skins.tsx
+msgid "Console portatile"
+msgstr "Console portatile"
+
+#: src/games/boardrent/skins.tsx
+msgid "Fantasma retro"
+msgstr "Fantasma retro"
+
+#: src/games/boardrent/skins.tsx
+msgid "Astronave"
+msgstr "Astronave"
+
+#: src/games/boardrent/skins.tsx
+msgid "Fungo pixel"
+msgstr "Fungo pixel"
+
+#: src/games/boardrent/skins.tsx
+msgid "Floppy disk"
+msgstr "Floppy disk"
+
+#: src/games/boardrent/skins.tsx
+msgid "Cuffie"
+msgstr "Cuffie"
+
+#: src/games/boardrent/skins.tsx
+msgid "Dado luminoso"
+msgstr "Dado luminoso"
+
+#: src/games/boardrent/skins.tsx
+msgid "{amount, plural, one {# Gettone} other {# Gettoni}}"
+msgstr "{amount, plural, one {# Gettone} other {# Gettoni}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Sala Giochi"
+msgstr "Sala Giochi"
+
+#: src/games/boardrent/skins.tsx
+msgid "{level, plural, =0 {nessun Cabinato} one {# Cabinato} other {# Cabinati}}"
+msgstr "{level, plural, =0 {nessun Cabinato} one {# Cabinato} other {# Cabinati}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Cabinati: {n}"
+msgstr "Cabinati: {n}"
+
+#: src/games/boardrent/skins.tsx
+msgid "{n, plural, one {Con # Cabinato} other {Con # Cabinati}}"
+msgstr "{n, plural, one {Con # Cabinato} other {Con # Cabinati}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Con Sala Giochi"
+msgstr "Con Sala Giochi"
+
+#: src/games/boardrent/skins.tsx
+msgid "{n, plural, one {Con # Warp Zone} other {Con # Warp Zone}}"
+msgstr "{n, plural, one {Con # Warp Zone} other {Con # Warp Zone}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Costo Cabinato / Sala Giochi: {amount} ciascuno"
+msgstr "Costo Cabinato / Sala Giochi: {amount} ciascuno"
+
+#: src/games/boardrent/skins.tsx
+msgid "Ogni Cabinato o Sala Giochi: {amount}"
+msgstr "Ogni Cabinato o Sala Giochi: {amount}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Costruisci in modo uniforme: prima un Cabinato su ogni proprietà del gruppo, poi il secondo. Dopo 4 Cabinati viene la Sala Giochi. Vendendo riprendi metà del costo."
+msgstr "Costruisci in modo uniforme: prima un Cabinato su ogni proprietà del gruppo, poi il secondo. Dopo 4 Cabinati viene la Sala Giochi. Vendendo riprendi metà del costo."
+
+#: src/games/boardrent/skins.tsx
+msgid "Puoi costruire solo sulla proprietà dove ti sei appena fermato, se hai tutto il gruppo. Dopo 4 Cabinati viene la Sala Giochi. Vendendo riprendi metà del costo."
+msgstr "Puoi costruire solo sulla proprietà dove ti sei appena fermato, se hai tutto il gruppo. Dopo 4 Cabinati viene la Sala Giochi. Vendendo riprendi metà del costo."
+
+#: src/games/boardrent/skins.tsx
+msgid "Scegli i Cabinati da vendere e le proprietà da ipotecare: si fa tutto insieme. Per ipotecare un gruppo, prima vendi tutti i suoi Cabinati."
+msgstr "Scegli i Cabinati da vendere e le proprietà da ipotecare: si fa tutto insieme. Per ipotecare un gruppo, prima vendi tutti i suoi Cabinati."
+
+#: src/games/boardrent/skins.tsx
+msgid "Tieni il Cabinato su {name}"
+msgstr "Tieni il Cabinato su {name}"
+
+#: src/games/boardrent/skins.tsx
+msgid "{n, plural, one {# Cabinato venduto} other {# Cabinati venduti}}"
+msgstr "{n, plural, one {# Cabinato venduto} other {# Cabinati venduti}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Ti mancano {missing}: vendi Cabinati o ipoteca. Puoi ricavare in tutto {worth}."
+msgstr "Ti mancano {missing}: vendi Cabinati o ipoteca. Puoi ricavare in tutto {worth}."
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: passaggio dallo START!, +{amount}"
+msgstr "{name}: passaggio dallo START!, +{amount}"
+
+#: src/games/boardrent/skins.tsx
+msgid "In Game Over"
+msgstr "In Game Over"
+
+#: src/games/boardrent/skins.tsx
+msgid "Sei in Game Over"
+msgstr "Sei in Game Over"
+
+#: src/games/boardrent/skins.tsx
+msgid "proprietario in Game Over: niente affitto"
+msgstr "proprietario in Game Over: niente affitto"
+
+#: src/games/boardrent/skins.tsx
+msgid "in Game Over, non si paga affitto"
+msgstr "in Game Over, non si paga affitto"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: niente affitto per {square}, {owner} in Game Over"
+msgstr "{name}: niente affitto per {square}, {owner} in Game Over"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: in Game Over"
+msgstr "{name}: in Game Over"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: dadi {a}+{b}, ancora in Game Over"
+msgstr "{name}: dadi {a}+{b}, ancora in Game Over"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: fuori dal Game Over con un doppio"
+msgstr "{name}: fuori dal Game Over con un doppio"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: fuori dal Game Over a pagamento"
+msgstr "{name}: fuori dal Game Over a pagamento"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: fuori dal Game Over con la carta"
+msgstr "{name}: fuori dal Game Over con la carta"
+
+#: src/games/boardrent/skins.tsx
+msgid "Uscita dal Game Over"
+msgstr "Uscita dal Game Over"
+
+#: src/games/boardrent/skins.tsx
+msgid "Vite Extra"
+msgstr "Vite Extra"
+
+#: src/games/boardrent/skins.tsx
+msgid "Vite Extra: {cards}"
+msgstr "Vite Extra: {cards}"
+
+#: src/games/boardrent/skins.tsx
+msgid "{title}: Vite Extra"
+msgstr "{title}: Vite Extra"
+
+#: src/games/boardrent/skins.tsx
+msgid "Prima vendi i Cabinati del gruppo"
+msgstr "Prima vendi i Cabinati del gruppo"
+
+#: src/games/boardrent/skins.tsx
+msgid "Non ci sono Cabinati da vendere"
+msgstr "Non ci sono Cabinati da vendere"
+
+#: src/games/boardrent/skins.tsx
+msgid "C'è già una Sala Giochi"
+msgstr "C'è già una Sala Giochi"
+
+#: src/games/boardrent/skins.tsx
+msgid "Non hai abbastanza Gettoni"
+msgstr "Non hai abbastanza Gettoni"
+
+#: src/games/boardrent/skins.tsx
+msgid "Non ci sono abbastanza Gettoni per lo scambio"
+msgstr "Non ci sono abbastanza Gettoni per lo scambio"
+
+#: src/games/boardrent/skins.tsx
+msgid "Lanterna rossa"
+msgstr "Lanterna rossa"
+
+#: src/games/boardrent/skins.tsx
+msgid "Gatto portafortuna"
+msgstr "Gatto portafortuna"
+
+#: src/games/boardrent/skins.tsx
+msgid "Tazza di matcha"
+msgstr "Tazza di matcha"
+
+#: src/games/boardrent/skins.tsx
+msgid "Ciotola di ramen"
+msgstr "Ciotola di ramen"
+
+#: src/games/boardrent/skins.tsx
+msgid "Ventaglio"
+msgstr "Ventaglio"
+
+#: src/games/boardrent/skins.tsx
+msgid "Origami gru"
+msgstr "Origami gru"
+
+#: src/games/boardrent/skins.tsx
+msgid "Porta torii"
+msgstr "Porta torii"
+
+#: src/games/boardrent/skins.tsx
+msgid "Sushi"
+msgstr "Sushi"
+
+#: src/games/boardrent/skins.tsx
+msgid "{amount} yen"
+msgstr "{amount} yen"
+
+#: src/games/boardrent/skins.tsx
+msgid "Grattacielo Neon"
+msgstr "Grattacielo Neon"
+
+#: src/games/boardrent/skins.tsx
+msgid "{level, plural, =0 {nessun Chiosco di Ramen} one {# Chiosco di Ramen} other {# Chioschi di Ramen}}"
+msgstr "{level, plural, =0 {nessun Chiosco di Ramen} one {# Chiosco di Ramen} other {# Chioschi di Ramen}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Chioschi di Ramen: {n}"
+msgstr "Chioschi di Ramen: {n}"
+
+#: src/games/boardrent/skins.tsx
+msgid "{n, plural, one {Con # Chiosco di Ramen} other {Con # Chioschi di Ramen}}"
+msgstr "{n, plural, one {Con # Chiosco di Ramen} other {Con # Chioschi di Ramen}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Con Grattacielo Neon"
+msgstr "Con Grattacielo Neon"
+
+#: src/games/boardrent/skins.tsx
+msgid "{n, plural, one {Con # Linea del Treno Proiettile} other {Con # Linee del Treno Proiettile}}"
+msgstr "{n, plural, one {Con # Linea del Treno Proiettile} other {Con # Linee del Treno Proiettile}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Costo Chiosco di Ramen / Grattacielo Neon: {amount} ciascuno"
+msgstr "Costo Chiosco di Ramen / Grattacielo Neon: {amount} ciascuno"
+
+#: src/games/boardrent/skins.tsx
+msgid "Ogni Chiosco di Ramen o Grattacielo Neon: {amount}"
+msgstr "Ogni Chiosco di Ramen o Grattacielo Neon: {amount}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Costruisci in modo uniforme: prima un Chiosco di Ramen su ogni proprietà del gruppo, poi il secondo. Dopo 4 Chioschi viene il Grattacielo Neon. Vendendo riprendi metà del costo."
+msgstr "Costruisci in modo uniforme: prima un Chiosco di Ramen su ogni proprietà del gruppo, poi il secondo. Dopo 4 Chioschi viene il Grattacielo Neon. Vendendo riprendi metà del costo."
+
+#: src/games/boardrent/skins.tsx
+msgid "Puoi costruire solo sulla proprietà dove ti sei appena fermato, se hai tutto il gruppo. Dopo 4 Chioschi di Ramen viene il Grattacielo Neon. Vendendo riprendi metà del costo."
+msgstr "Puoi costruire solo sulla proprietà dove ti sei appena fermato, se hai tutto il gruppo. Dopo 4 Chioschi di Ramen viene il Grattacielo Neon. Vendendo riprendi metà del costo."
+
+#: src/games/boardrent/skins.tsx
+msgid "Scegli i Chioschi di Ramen da vendere e le proprietà da ipotecare: si fa tutto insieme. Per ipotecare un gruppo, prima vendi tutti i suoi Chioschi."
+msgstr "Scegli i Chioschi di Ramen da vendere e le proprietà da ipotecare: si fa tutto insieme. Per ipotecare un gruppo, prima vendi tutti i suoi Chioschi."
+
+#: src/games/boardrent/skins.tsx
+msgid "Tieni il Chiosco di Ramen su {name}"
+msgstr "Tieni il Chiosco di Ramen su {name}"
+
+#: src/games/boardrent/skins.tsx
+msgid "{n, plural, one {# Chiosco di Ramen venduto} other {# Chioschi di Ramen venduti}}"
+msgstr "{n, plural, one {# Chiosco di Ramen venduto} other {# Chioschi di Ramen venduti}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Ti mancano {missing}: vendi Chioschi di Ramen o ipoteca. Puoi ricavare in tutto {worth}."
+msgstr "Ti mancano {missing}: vendi Chioschi di Ramen o ipoteca. Puoi ricavare in tutto {worth}."
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: passaggio dalla Stazione Centrale, +{amount}"
+msgstr "{name}: passaggio dalla Stazione Centrale, +{amount}"
+
+#: src/games/boardrent/skins.tsx
+msgid "In Smarrito nella Metro"
+msgstr "In Smarrito nella Metro"
+
+#: src/games/boardrent/skins.tsx
+msgid "Sei in Smarrito nella Metro"
+msgstr "Sei in Smarrito nella Metro"
+
+#: src/games/boardrent/skins.tsx
+msgid "proprietario in Smarrito nella Metro: niente affitto"
+msgstr "proprietario in Smarrito nella Metro: niente affitto"
+
+#: src/games/boardrent/skins.tsx
+msgid "in Smarrito nella Metro, non si paga affitto"
+msgstr "in Smarrito nella Metro, non si paga affitto"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: niente affitto per {square}, {owner} in Smarrito nella Metro"
+msgstr "{name}: niente affitto per {square}, {owner} in Smarrito nella Metro"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: in Smarrito nella Metro"
+msgstr "{name}: in Smarrito nella Metro"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: dadi {a}+{b}, ancora in Smarrito nella Metro"
+msgstr "{name}: dadi {a}+{b}, ancora in Smarrito nella Metro"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: fuori dalla Metro con un doppio"
+msgstr "{name}: fuori dalla Metro con un doppio"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: fuori dalla Metro a pagamento"
+msgstr "{name}: fuori dalla Metro a pagamento"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: fuori dalla Metro con la carta"
+msgstr "{name}: fuori dalla Metro con la carta"
+
+#: src/games/boardrent/skins.tsx
+msgid "Uscita dalla Metro"
+msgstr "Uscita dalla Metro"
+
+#: src/games/boardrent/skins.tsx
+msgid "Mappe della Metro"
+msgstr "Mappe della Metro"
+
+#: src/games/boardrent/skins.tsx
+msgid "Mappe della Metro: {cards}"
+msgstr "Mappe della Metro: {cards}"
+
+#: src/games/boardrent/skins.tsx
+msgid "{title}: Mappe della Metro"
+msgstr "{title}: Mappe della Metro"
+
+#: src/games/boardrent/skins.tsx
+msgid "Prima vendi i Chioschi di Ramen del gruppo"
+msgstr "Prima vendi i Chioschi di Ramen del gruppo"
+
+#: src/games/boardrent/skins.tsx
+msgid "Non ci sono Chioschi di Ramen da vendere"
+msgstr "Non ci sono Chioschi di Ramen da vendere"
+
+#: src/games/boardrent/skins.tsx
+msgid "C'è già un Grattacielo Neon"
+msgstr "C'è già un Grattacielo Neon"
+
+#: src/games/boardrent/skins.tsx
+msgid "Non hai abbastanza yen"
+msgstr "Non hai abbastanza yen"
+
+#: src/games/boardrent/skins.tsx
+msgid "Non ci sono abbastanza yen per lo scambio"
+msgstr "Non ci sono abbastanza yen per lo scambio"
 
 #: src/games/briscola/BriscolaLocal.tsx
 #: src/games/goose/GooseLocal.tsx

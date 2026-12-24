@@ -7,9 +7,11 @@ import {
   type BoardRentThemeId,
 } from '@veroplay/shared';
 import {
+  Armchair,
   Bike,
   Bird,
   BookHeart,
+  Bug,
   CakeSlice,
   Candy,
   Car,
@@ -17,34 +19,70 @@ import {
   ChefHat,
   CircleParking,
   CircleQuestionMark,
+  ClockAlert,
+  Dice5,
   Dog,
   Droplets,
+  Fish,
   Flag,
   Flame,
   Gem,
+  Ghost,
   Gift,
+  HandCoins,
+  Headphones,
   Hotel,
   House,
+  Joystick,
   Landmark,
   Lightbulb,
+  MapPinOff,
+  MonitorX,
   Motorbike,
+  Orbit,
   Plane,
   Rabbit,
   ReceiptText,
   Rocket,
   Sailboat,
+  Save,
+  ScrollText,
+  Server,
   ShoppingCart,
   Siren,
+  Skull,
   Squirrel,
+  Star,
+  Ticket,
   TrainFront,
   Truck,
   Turtle,
   Wheat,
+  Wrench,
+  Zap,
 } from 'lucide-react';
 import { createContext, useContext, type ReactNode } from 'react';
 import { tr } from '../../i18n';
+import { ArcadeCabinet, ArcadeHall, Handheld, PixelMushroom, Token } from './ArcadeIcons';
 import { CakeCastle, CandyArch, ChocolateCoin, CocoaCup, GlassCase } from './SweetArt';
 import { CreamPuff, Cupcake, Macaron, RollingPin, Teaspoon, WeddingCake, Whisk } from './SweetIcons';
+import {
+  BulletTrain,
+  BulletTrainFront,
+  Crane,
+  Fan,
+  Yen,
+  Lantern,
+  ManekiNeko,
+  Matcha,
+  NeonTower,
+  Onsen,
+  Ramen,
+  RamenStall,
+  Sushi,
+  Torii,
+} from './JapanIcons';
+import { FujiScene, MetroScene, StationScene, ZenScene } from './JapanScene';
 import { DEFAULT_SOUNDS, type BoardRentSounds } from './sounds';
 import type { GameIcon } from './themeIcon';
 
@@ -96,7 +134,7 @@ interface Look {
   decks: Record<BoardRentDeck, GameIcon>;
   /** Icon of a square, if it has one. */
   square: (at: number) => GameIcon | null;
-  /** In place of the bars of the prison. */
+  /** Next to who is in prison, and on its square if it has no icon. */
   jail?: GameIcon;
   /** Behind the decks and the dice, in the middle of the board. */
   scene?: ReactNode;
@@ -298,7 +336,180 @@ const sweets = skin('sweets', {
   },
 });
 
-const SKINS: Readonly<Record<BoardRentThemeId, BoardRentSkin>> = { classic, sweets };
+const ARCADE_SQUARES: Partial<Record<number, GameIcon>> = {
+  0: Token,
+  4: Wrench,
+  12: Zap,
+  20: Armchair,
+  28: Server,
+  30: MonitorX,
+  38: Ticket,
+};
+
+const arcade = skin('arcade', {
+  className: 'arcade',
+  pawns: [
+    { icon: Joystick, name: () => t`Joystick` },
+    { icon: Handheld, name: () => t`Console portatile` },
+    { icon: Ghost, name: () => t`Fantasma retro` },
+    { icon: Rocket, name: () => t`Astronave` },
+    { icon: PixelMushroom, name: () => t`Fungo pixel` },
+    { icon: Save, name: () => t`Floppy disk` },
+    { icon: Headphones, name: () => t`Cuffie` },
+    { icon: Dice5, name: () => t`Dado luminoso` },
+  ],
+  house: ArcadeCabinet,
+  hotel: ArcadeHall,
+  decks: { chance: Bug, chest: Star },
+  square: (at) => ARCADE_SQUARES[at] ?? (BOARD_RENT_SQUARES[at].kind === 'station' ? Orbit : null),
+  jail: Skull,
+  money: (amount) => plural(amount, { one: '# Gettone', other: '# Gettoni' }),
+  price: (amount) => (
+    <span className="br-drops">
+      {amount}
+      <Token />
+    </span>
+  ),
+  coin: <Token size={16} />,
+  words: {
+    level: (level) =>
+      level === BOARD_RENT_HOTEL
+        ? t`Sala Giochi`
+        : plural(level, { 0: 'nessun Cabinato', one: '# Cabinato', other: '# Cabinati' }),
+    hotel: () => t`Sala Giochi`,
+    houses: (n) => t`Cabinati: ${n}`,
+    withHouses: (n) => plural(n, { one: 'Con # Cabinato', other: 'Con # Cabinati' }),
+    withHotel: () => t`Con Sala Giochi`,
+    withStations: (n) => plural(n, { one: 'Con # Warp Zone', other: 'Con # Warp Zone' }),
+    buildCost: (amount) => t`Costo Cabinato / Sala Giochi: ${amount} ciascuno`,
+    eachBuilding: (amount) => t`Ogni Cabinato o Sala Giochi: ${amount}`,
+    buildEvenly: () =>
+      t`Costruisci in modo uniforme: prima un Cabinato su ogni proprietà del gruppo, poi il secondo. Dopo 4 Cabinati viene la Sala Giochi. Vendendo riprendi metà del costo.`,
+    buildWhereStopped: () =>
+      t`Puoi costruire solo sulla proprietà dove ti sei appena fermato, se hai tutto il gruppo. Dopo 4 Cabinati viene la Sala Giochi. Vendendo riprendi metà del costo.`,
+    raiseHint: () =>
+      t`Scegli i Cabinati da vendere e le proprietà da ipotecare: si fa tutto insieme. Per ipotecare un gruppo, prima vendi tutti i suoi Cabinati.`,
+    keepHouse: (name) => t`Tieni il Cabinato su ${name}`,
+    housesSold: (n) => plural(n, { one: '# Cabinato venduto', other: '# Cabinati venduti' }),
+    debtHint: (missing, worth) => t`Ti mancano ${missing}: vendi Cabinati o ipoteca. Puoi ricavare in tutto ${worth}.`,
+    salary: (name, amount) => t`${name}: passaggio dallo START!, +${amount}`,
+    inJail: () => t`In Game Over`,
+    youInJail: () => t`Sei in Game Over`,
+    ownerInJail: () => t`proprietario in Game Over: niente affitto`,
+    noRent: () => t`in Game Over, non si paga affitto`,
+    spared: (name, square, owner) => t`${name}: niente affitto per ${square}, ${owner} in Game Over`,
+    jailed: (name) => t`${name}: in Game Over`,
+    stuck: (name, [a, b]) => t`${name}: dadi ${a}+${b}, ancora in Game Over`,
+    freed: (name, how) =>
+      how === 'double'
+        ? t`${name}: fuori dal Game Over con un doppio`
+        : how === 'fee'
+          ? t`${name}: fuori dal Game Over a pagamento`
+          : t`${name}: fuori dal Game Over con la carta`,
+    jailFee: () => t`Uscita dal Game Over`,
+    freeCards: () => t`Vite Extra`,
+    freeCardsCount: (cards) => t`Vite Extra: ${cards}`,
+    freeCardsOf: (title) => t`${title}: Vite Extra`,
+  },
+  errors: {
+    'Prima vendi le case del gruppo': () => t`Prima vendi i Cabinati del gruppo`,
+    'Non ci sono case da vendere': () => t`Non ci sono Cabinati da vendere`,
+    "C'è già un albergo": () => t`C'è già una Sala Giochi`,
+    'Non hai abbastanza soldi': () => t`Non hai abbastanza Gettoni`,
+    'Non ci sono abbastanza soldi per lo scambio': () => t`Non ci sono abbastanza Gettoni per lo scambio`,
+  },
+});
+
+const JAPAN_SQUARES: Partial<Record<number, GameIcon>> = {
+  0: StationScene,
+  4: HandCoins,
+  10: MetroScene,
+  12: Fish,
+  20: ZenScene,
+  28: Onsen,
+  30: ClockAlert,
+  38: Car,
+};
+
+const japan = skin('japan', {
+  className: 'japan',
+  pawns: [
+    { icon: Lantern, name: () => t`Lanterna rossa` },
+    { icon: ManekiNeko, name: () => t`Gatto portafortuna` },
+    { icon: Matcha, name: () => t`Tazza di matcha` },
+    { icon: Ramen, name: () => t`Ciotola di ramen` },
+    { icon: Fan, name: () => t`Ventaglio` },
+    { icon: Crane, name: () => t`Origami gru` },
+    { icon: Torii, name: () => t`Porta torii` },
+    { icon: Sushi, name: () => t`Sushi` },
+  ],
+  house: RamenStall,
+  hotel: NeonTower,
+  decks: { chance: BulletTrainFront, chest: ScrollText },
+  square: (at) => JAPAN_SQUARES[at] ?? (BOARD_RENT_SQUARES[at].kind === 'station' ? BulletTrain : null),
+  scene: <FujiScene />,
+  jail: MapPinOff,
+  money: (amount) => t`${amount} yen`,
+  price: (amount) => (
+    <span className="br-drops">
+      {amount}
+      <Yen />
+    </span>
+  ),
+  coin: <Yen size={16} />,
+  // "Smarrito nella Metro" is the name of a place, as on the board: it fits players of any gender.
+  words: {
+    level: (level) =>
+      level === BOARD_RENT_HOTEL
+        ? t`Grattacielo Neon`
+        : plural(level, { 0: 'nessun Chiosco di Ramen', one: '# Chiosco di Ramen', other: '# Chioschi di Ramen' }),
+    hotel: () => t`Grattacielo Neon`,
+    houses: (n) => t`Chioschi di Ramen: ${n}`,
+    withHouses: (n) => plural(n, { one: 'Con # Chiosco di Ramen', other: 'Con # Chioschi di Ramen' }),
+    withHotel: () => t`Con Grattacielo Neon`,
+    withStations: (n) =>
+      plural(n, { one: 'Con # Linea del Treno Proiettile', other: 'Con # Linee del Treno Proiettile' }),
+    buildCost: (amount) => t`Costo Chiosco di Ramen / Grattacielo Neon: ${amount} ciascuno`,
+    eachBuilding: (amount) => t`Ogni Chiosco di Ramen o Grattacielo Neon: ${amount}`,
+    buildEvenly: () =>
+      t`Costruisci in modo uniforme: prima un Chiosco di Ramen su ogni proprietà del gruppo, poi il secondo. Dopo 4 Chioschi viene il Grattacielo Neon. Vendendo riprendi metà del costo.`,
+    buildWhereStopped: () =>
+      t`Puoi costruire solo sulla proprietà dove ti sei appena fermato, se hai tutto il gruppo. Dopo 4 Chioschi di Ramen viene il Grattacielo Neon. Vendendo riprendi metà del costo.`,
+    raiseHint: () =>
+      t`Scegli i Chioschi di Ramen da vendere e le proprietà da ipotecare: si fa tutto insieme. Per ipotecare un gruppo, prima vendi tutti i suoi Chioschi.`,
+    keepHouse: (name) => t`Tieni il Chiosco di Ramen su ${name}`,
+    housesSold: (n) => plural(n, { one: '# Chiosco di Ramen venduto', other: '# Chioschi di Ramen venduti' }),
+    debtHint: (missing, worth) =>
+      t`Ti mancano ${missing}: vendi Chioschi di Ramen o ipoteca. Puoi ricavare in tutto ${worth}.`,
+    salary: (name, amount) => t`${name}: passaggio dalla Stazione Centrale, +${amount}`,
+    inJail: () => t`In Smarrito nella Metro`,
+    youInJail: () => t`Sei in Smarrito nella Metro`,
+    ownerInJail: () => t`proprietario in Smarrito nella Metro: niente affitto`,
+    noRent: () => t`in Smarrito nella Metro, non si paga affitto`,
+    spared: (name, square, owner) => t`${name}: niente affitto per ${square}, ${owner} in Smarrito nella Metro`,
+    jailed: (name) => t`${name}: in Smarrito nella Metro`,
+    stuck: (name, [a, b]) => t`${name}: dadi ${a}+${b}, ancora in Smarrito nella Metro`,
+    freed: (name, how) =>
+      how === 'double'
+        ? t`${name}: fuori dalla Metro con un doppio`
+        : how === 'fee'
+          ? t`${name}: fuori dalla Metro a pagamento`
+          : t`${name}: fuori dalla Metro con la carta`,
+    jailFee: () => t`Uscita dalla Metro`,
+    freeCards: () => t`Mappe della Metro`,
+    freeCardsCount: (cards) => t`Mappe della Metro: ${cards}`,
+    freeCardsOf: (title) => t`${title}: Mappe della Metro`,
+  },
+  errors: {
+    'Prima vendi le case del gruppo': () => t`Prima vendi i Chioschi di Ramen del gruppo`,
+    'Non ci sono case da vendere': () => t`Non ci sono Chioschi di Ramen da vendere`,
+    "C'è già un albergo": () => t`C'è già un Grattacielo Neon`,
+    'Non hai abbastanza soldi': () => t`Non hai abbastanza yen`,
+    'Non ci sono abbastanza soldi per lo scambio': () => t`Non ci sono abbastanza yen per lo scambio`,
+  },
+});
+
+const SKINS: Readonly<Record<BoardRentThemeId, BoardRentSkin>> = { classic, sweets, arcade, japan };
 
 /** Games started before the themes have none. */
 export const skinOf = (theme: BoardRentThemeId | undefined) => SKINS[theme ?? 'classic'];

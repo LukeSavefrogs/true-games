@@ -7,7 +7,7 @@ import { BOARD_RENT_CARDS, BOARD_RENT_SQUARES, type BoardRentDeck } from './boar
  * theme (icons, colours, the other words) is in the client.
  */
 
-export type BoardRentThemeId = 'classic' | 'sweets';
+export type BoardRentThemeId = 'classic' | 'sweets' | 'arcade' | 'japan';
 
 export interface BoardRentTheme {
   label: string;
@@ -138,7 +138,203 @@ const sweets: BoardRentTheme = {
   pawns: 8,
 };
 
-export const BOARD_RENT_THEMES: Readonly<Record<BoardRentThemeId, BoardRentTheme>> = { classic, sweets };
+const arcade: BoardRentTheme = {
+  label: msg('Arcade Retrogame'),
+  squares: [
+    msg('START! / Inserisci Gettone'),
+    msg('Angolo Flipper'),
+    msg('Power-Up'),
+    msg('Stanza dei Gettoni'),
+    msg('Riparazione Cabinato'),
+    msg('Warp Zone Nord'),
+    msg('Corridoio Retro'),
+    msg('Glitch!'),
+    msg('Zona Calcio Balilla'),
+    msg('Angolo Macchinette'),
+    msg('Spettatore / Game Over (In Pausa)'),
+    msg('Pista Neon'),
+    msg('Generatore Elettrico'),
+    msg('Area Puzzle'),
+    msg('Saletta Platform'),
+    msg('Warp Zone Est'),
+    msg('Sala Picchiaduro'),
+    msg('Power-Up'),
+    msg('Arena Corse'),
+    msg('Zona Sparatutto'),
+    msg('Area Relax / Checkpoint'),
+    msg('Tunnel Cyberpunk'),
+    msg('Glitch!'),
+    msg('Terrazza Pixel'),
+    msg('Cupola Laser'),
+    msg('Warp Zone Sud'),
+    msg('Studio Sviluppatori'),
+    msg('Laboratorio Console'),
+    msg('Server Centrale'),
+    msg('Museo del Videogioco'),
+    msg('Schermata Blu! Vai al Game Over'),
+    msg('Gran Sala VR'),
+    msg('Arena Torneo'),
+    msg('Power-Up'),
+    msg('Palazzo Esports'),
+    msg('Warp Zone Ovest'),
+    msg('Glitch!'),
+    msg('Torre High Score'),
+    msg('Abbonamento Sala Giochi'),
+    msg('Gran Sala Arcade'),
+  ],
+  cards: {
+    chance: [
+      msg('Vai allo START! (Incassi 200 Gettoni).'),
+      msg('Schermata Blu! Vai direttamente al Game Over senza passare dallo START! e senza incassare i 200 Gettoni.'),
+      msg('Vita Extra (Esci gratis dal Game Over): conserva questa carta finché non ti serve (puoi anche venderla).'),
+      msg('Riflessi al neon: vai alla Pista Neon. (Se passi dallo START!, incassa 200 Gettoni).'),
+      msg('Corri alla Gran Sala Arcade! (Se passi dallo START!, incassa 200 Gettoni).'),
+      msg(
+        "Teletrasporto d'emergenza: avanza fino alla Warp Zone più vicina. Se è libera puoi comprarla; se ha già un proprietario, paga il doppio del normale affitto.",
+      ),
+      msg('Lag improvviso: torna indietro di 3 caselle.'),
+      msg('Multa per spam nel leaderboard: paga 15 Gettoni.'),
+      msg('Combo perfetta: la sala giochi ti paga un bonus di 50 Gettoni.'),
+      msg('Aggiornamento firmware: paga 25 Gettoni per ogni Cabinato e 100 Gettoni per ogni Sala Giochi che possiedi.'),
+      msg('Sei stato eletto Campione del Torneo: paga 50 Gettoni a ciascun altro giocatore.'),
+      msg('Hai battuto il record del mese: incassa 150 Gettoni.'),
+      msg('Interferenza laser: vai alla Cupola Laser. (Se passi dallo START!, incassa 200 Gettoni).'),
+      msg(
+        'Bug nel portale: avanza fino alla Warp Zone più vicina. Se è libera puoi comprarla; se ha già un proprietario, paga il doppio del normale affitto.',
+      ),
+      msg(
+        'Calo di tensione: avanza fino al Generatore Elettrico o al Server Centrale (il più vicino). Se è libero puoi comprarlo; se ha già un proprietario, tira i dadi e paga 10 volte il risultato in Gettoni.',
+      ),
+      msg('Partita lampo: vai alla Warp Zone Nord. (Se passi dallo START!, incassa 200 Gettoni).'),
+    ],
+    chest: [
+      msg('Vai allo START! (Incassi 200 Gettoni).'),
+      msg('Schermata Blu! Vai direttamente al Game Over senza passare dallo START! e senza incassare i 200 Gettoni.'),
+      msg('Vita Extra (Esci gratis dal Game Over): conserva questa carta finché non ti serve (puoi anche venderla).'),
+      msg('Jackpot alla gettoniera: incassa 200 Gettoni.'),
+      msg('Sostituzione joystick rotto: paga 50 Gettoni.'),
+      msg('Vendita di una cartuccia rara: incassa 50 Gettoni.'),
+      msg('Sfida di compleanno in sala giochi: ricevi 10 Gettoni da ogni altro giocatore.'),
+      msg('Rimborso gettone incastrato: incassa 20 Gettoni.'),
+      msg('Iscrizione al torneo regionale: paga 50 Gettoni.'),
+      msg('La tua speedrun è virale: incassa 100 Gettoni.'),
+      msg('Secondo posto alla gara di flipper: incassa 10 Gettoni.'),
+      msg(
+        'Revisione elettrica della sala: paga 40 Gettoni per ogni Cabinato e 115 Gettoni per ogni Sala Giochi che possiedi.',
+      ),
+      msg('Hai trovato una console vintage sigillata: incassa 100 Gettoni.'),
+      msg('Manutenzione schermi CRT: paga 100 Gettoni.'),
+      msg('Consulenza da pro-player: incassa 25 Gettoni.'),
+      msg("Ritorna all'Angolo Flipper (senza incassare i 200 Gettoni dello START!)."),
+    ],
+  },
+  pawns: 8,
+};
+
+const japan: BoardRentTheme = {
+  label: msg('Viaggio in Giappone'),
+  squares: [
+    msg('Stazione Centrale'),
+    msg('Vicolo delle Lanterne'),
+    msg('Curiosità del Giappone'),
+    msg('Chiosco dei Takoyaki'),
+    msg('Offerta al Tempio'),
+    msg('Linea Sakura'),
+    msg('Parco Ueno'),
+    msg('Imprevisti Metropolitani'),
+    msg('Libreria Antica'),
+    msg('Viale dei Ciliegi'),
+    msg('In Attesa / Smarrito nella Metro'),
+    msg('Caffè dei Gatti'),
+    msg('Mercato del Pesce'),
+    msg('Sala Karaoke'),
+    msg('Museo degli Origami'),
+    msg('Linea Fuji'),
+    msg('Mercato dei Fiori'),
+    msg('Curiosità del Giappone'),
+    msg('Strada dello Shopping'),
+    msg("Piazza dell'Orologio"),
+    msg('Giardino Zen'),
+    msg('Quartiere dei Manga'),
+    msg('Imprevisti Metropolitani'),
+    msg('Tempio del Vento'),
+    msg('Ponte Rosso'),
+    msg('Linea Kyoto'),
+    msg('Atelier di Ceramica'),
+    msg('Teatro Kabuki'),
+    msg('Onsen (Terme)'),
+    msg('Giardino dei Bonsai'),
+    msg('Treno perso! Smarrito nella Metro'),
+    msg('Castello del Drago'),
+    msg('Terrazza sulla Baia'),
+    msg('Curiosità del Giappone'),
+    msg('Palazzo delle Arti'),
+    msg('Linea Baia'),
+    msg('Imprevisti Metropolitani'),
+    msg('Torre di Tokyo'),
+    msg("Pedaggio dell'Autostrada"),
+    msg('Santuario Imperiale'),
+  ],
+  cards: {
+    chance: [
+      msg('Vai alla Stazione Centrale! (Incassi 200 yen).'),
+      msg(
+        'Treno perso! Finisci direttamente in Smarrito nella Metro senza passare dalla Stazione Centrale e senza incassare i 200 yen.',
+      ),
+      msg(
+        'Mappa della Metro (Esci gratis da Smarrito nella Metro): conserva questa carta finché non ti serve (puoi anche venderla).',
+      ),
+      msg('Pausa rilassante: vai al Caffè dei Gatti. (Se passi dalla Stazione Centrale, incassa 200 yen).'),
+      msg('Corri al Santuario Imperiale! (Se passi dalla Stazione Centrale, incassa 200 yen).'),
+      msg(
+        'Treno espresso: avanza fino alla Linea del Treno Proiettile più vicina. Se è libera puoi comprarla; se ha già un proprietario, paga il doppio del normale affitto.',
+      ),
+      msg('Uscita sbagliata: torna indietro di 3 caselle.'),
+      msg('Multa per biglietto dimenticato: paga 15 yen.'),
+      msg('Lanterne accese a festa: la banca ti paga un dividendo di 50 yen.'),
+      msg(
+        'Manutenzione insegne e vetrine: paga 25 yen per ogni Chiosco di Ramen e 100 yen per ogni Grattacielo Neon che possiedi.',
+      ),
+      msg('Sei stato eletto Sindaco del Quartiere: paga 50 yen a ciascun altro giocatore.'),
+      msg("La tua mostra d'arte è un successo: incassa 150 yen."),
+      msg('Passeggiata serale: vai al Ponte Rosso. (Se passi dalla Stazione Centrale, incassa 200 yen).'),
+      msg(
+        'Cambio di binario: avanza fino alla Linea del Treno Proiettile più vicina. Se è libera puoi comprarla; se ha già un proprietario, paga il doppio del normale affitto.',
+      ),
+      msg(
+        'Sosta in città: avanza fino al Mercato del Pesce o alle Onsen (Terme) (il più vicino). Se è libero puoi comprarlo; se ha già un proprietario, tira i dadi e paga 10 volte il risultato in yen.',
+      ),
+      msg('Viaggio veloce: vai alla Linea Sakura. (Se passi dalla Stazione Centrale, incassa 200 yen).'),
+    ],
+    chest: [
+      msg('Vai alla Stazione Centrale! (Incassi 200 yen).'),
+      msg(
+        'Treno perso! Finisci direttamente in Smarrito nella Metro senza passare dalla Stazione Centrale e senza incassare i 200 yen.',
+      ),
+      msg(
+        'Mappa della Metro (Esci gratis da Smarrito nella Metro): conserva questa carta finché non ti serve (puoi anche venderla).',
+      ),
+      msg('Errore di cassa al negozio: incassa 200 yen.'),
+      msg('Spese per una visita medica: paga 50 yen.'),
+      msg('Vendita di una stampa ukiyo-e rara: incassa 50 yen.'),
+      msg('Cena di compleanno al ristorante: ricevi 10 yen da ogni altro giocatore.'),
+      msg('Rimborso abbonamento ferroviario: incassa 20 yen.'),
+      msg('Corso di cerimonia del tè: paga 50 yen.'),
+      msg("Eredità di un'antica bottega artigianale: incassa 100 yen."),
+      msg('Secondo posto alla gara di origami: incassa 10 yen.'),
+      msg(
+        'Controllo antisismico e manutenzione: paga 40 yen per ogni Chiosco di Ramen e 115 yen per ogni Grattacielo Neon che possiedi.',
+      ),
+      msg('La tua foto dei ciliegi è virale: incassa 100 yen.'),
+      msg('Acquisto di lanterne e arredi: paga 100 yen.'),
+      msg('Consulenza per un giardino zen: incassa 25 yen.'),
+      msg('Ritorna al Vicolo delle Lanterne (senza incassare i 200 yen della Stazione Centrale).'),
+    ],
+  },
+  pawns: 8,
+};
+
+export const BOARD_RENT_THEMES: Readonly<Record<BoardRentThemeId, BoardRentTheme>> = { classic, sweets, arcade, japan };
 
 export const isBoardRentTheme = (id: unknown): id is BoardRentThemeId =>
   typeof id === 'string' && Object.hasOwn(BOARD_RENT_THEMES, id);
