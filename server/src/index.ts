@@ -442,6 +442,11 @@ io.on('connection', (socket) => {
     reply<object>(ack, error ? { ok: false, error } : { ok: true });
   });
 
+  socket.on('room:host', (p, ack) => {
+    const error = lobby.setHost(playerId, p?.playerId);
+    reply<object>(ack, error ? { ok: false, error } : { ok: true });
+  });
+
   socket.on('game:start', (ack) => {
     const error = lobby.start(playerId);
     reply<object>(ack, error ? { ok: false, error } : { ok: true });

@@ -120,6 +120,40 @@ test('online room: another tab of the host does not close it', async ({ browser 
   await expect(anna.getByRole('button', { name: 'Inizia la partita' })).toBeVisible();
 });
 
+test('online room: the host hands the role over', async ({ browser }) => {
+  const anna = await (await browser.newContext()).newPage();
+  await open(anna, '/game/tictactoe');
+  await anna.getByLabel('Il tuo nome').fill('Anna');
+  await anna.getByRole('button', { name: 'Crea una stanza' }).click();
+  await expect(anna).toHaveURL(/\/room\/\w{4}$/);
+  const bruno = await (await browser.newContext()).newPage();
+  await open(bruno, anna.url());
+  await bruno.getByRole('textbox').fill('Bruno');
+  await bruno.getByRole('button', { name: 'Entra nella stanza' }).click();
+  await expect(bruno.getByText("In attesa che l'host avvii la partita…")).toBeVisible();
+  // Only the host can do it.
+  await expect(bruno.getByRole('button', { name: 'Rendi host Anna' })).toHaveCount(0);
+
+  // If the other player drops, the question closes and doesn't come back by itself.
+  const question = anna.getByRole('alertdialog');
+  const choose = anna.getByRole('button', { name: 'Rendi host Bruno' });
+  await choose.click();
+  await expect(question).toBeVisible();
+  const link = bruno.url();
+  await bruno.goto('about:blank');
+  await expect(question).toHaveCount(0);
+  await open(bruno, link);
+  await expect(choose).toBeVisible();
+  await expect(question).toHaveCount(0);
+
+  await choose.click();
+  await anna.getByRole('alertdialog').getByRole('button', { name: 'Rendi host' }).click();
+  await expect(anna.getByText("In attesa che l'host avvii la partita…")).toBeVisible();
+  await expect(bruno.getByRole('button', { name: 'Rendi host Anna' })).toBeVisible();
+  await bruno.getByRole('button', { name: 'Inizia la partita' }).click();
+  for (const page of [anna, bruno]) await expect(page.locator('.tictactoe-cell')).toHaveCount(9);
+});
+
 test('online room: a game goes on from another page after a reload', async ({ browser }) => {
   const { first, second } = await startTicTacToe(browser);
   await play(first, second, 1);

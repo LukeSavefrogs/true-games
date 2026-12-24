@@ -104,6 +104,38 @@ describe('rooms', () => {
     expect(join(lobby, room, 'c')).toEqual({ ok: false, error: 'Room not found' });
   });
 
+  it('lets the host hand the role over to another player', () => {
+    const { lobby, hooks } = setup();
+    const room = created(lobby);
+    join(lobby, room, 'b');
+    expect(lobby.setHost('b', 'b')).toBe('Only the host can choose a new host');
+    expect(lobby.setHost('nobody', 'b')).toBe("You're not in a room");
+    for (const wrong of ['c', undefined, {}])
+      expect(lobby.setHost('host', wrong)).toBe('This player is no longer in the room');
+    expect(room.hostId).toBe('host');
+
+    hooks.changed.mockClear();
+    expect(lobby.setHost('host', 'b')).toBeNull();
+    expect(room.view(null).hostId).toBe('b');
+    expect(hooks.changed).toHaveBeenCalledWith(room);
+    expect(lobby.start('host')).toBe('Only the host can start the game');
+    expect(lobby.start('b')).toBeNull();
+    expect(lobby.setHost('b', 'host')).toBe('Game in progress');
+  });
+
+  it('keeps the host when the other player is away, and in marathons', () => {
+    const { lobby } = setup();
+    const room = created(lobby);
+    join(lobby, room, 'b');
+    lobby.disconnect('b', 's-b');
+    expect(lobby.setHost('host', 'b')).toBe('This player is disconnected');
+
+    const marathon = lobby.create('m', 's-m', 'M', null, '', { length: 3 });
+    if (!marathon.ok) throw new Error(marathon.error);
+    join(lobby, marathon.value, 'n');
+    expect(lobby.setHost('m', 'n')).toBe('This room has no host');
+  });
+
   it('removes disconnected players after a grace period', () => {
     const { lobby } = setup();
     const room = created(lobby);

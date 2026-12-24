@@ -1561,6 +1561,31 @@ h2,
   border-style: dashed;
   color: var(--muted);
 }
+/* For the host, beside each other player: hands the role over. */
+.players .make-host {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-right: -0.3rem;
+  padding: 0;
+  border: 1px dashed var(--line);
+  border-radius: 50%;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+/* Easier to tap than it looks. */
+.players .make-host::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+}
+.players .make-host:hover {
+  color: var(--ink);
+  border-color: currentColor;
+}
 
 /* Quick reactions: a bubble over the player who sent it, and the chat button in the corner. */
 .players li {

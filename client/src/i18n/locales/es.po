@@ -422,6 +422,26 @@ msgstr "Las reglas las eligió quien creó el torneo"
 
 #. js-lingui-explicit-id
 #: ../server/src/lobby.ts
+msgid "Only the host can choose a new host"
+msgstr "Solo el anfitrión puede elegir un nuevo anfitrión"
+
+#. js-lingui-explicit-id
+#: ../server/src/lobby.ts
+msgid "This room has no host"
+msgstr "Esta sala no tiene anfitrión"
+
+#. js-lingui-explicit-id
+#: ../server/src/lobby.ts
+msgid "This player is no longer in the room"
+msgstr "Este jugador ya no está en la sala"
+
+#. js-lingui-explicit-id
+#: ../server/src/lobby.ts
+msgid "This player is disconnected"
+msgstr "Este jugador está desconectado"
+
+#. js-lingui-explicit-id
+#: ../server/src/lobby.ts
 msgid "This isn't a marathon"
 msgstr "No es un maratón"
 
@@ -5186,12 +5206,24 @@ msgid "you"
 msgstr "tú"
 
 #: src/components/RoomPlayers.tsx
+msgid "Make host"
+msgstr "Hacer anfitrión"
+
+#: src/components/RoomPlayers.tsx
+msgid "Make {name} the host"
+msgstr "Hacer anfitrión a {name}"
+
+#: src/components/RoomPlayers.tsx
 msgid "Team {n}"
 msgstr "Equipo {n}"
 
 #: src/components/RoomPlayers.tsx
 msgid "Waiting…"
 msgstr "Esperando…"
+
+#: src/components/RoomPlayers.tsx
+msgid "Make {name} the host? They will choose the rules and start the game instead of you."
+msgstr "¿Hacer anfitrión a {name}? Elegirá las reglas y empezará la partida en tu lugar."
 
 #: src/components/RoomPlayers.tsx
 msgid "{count, plural, one {# spectator screen} other {# spectator screens}}"
