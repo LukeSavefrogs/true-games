@@ -11652,6 +11652,7 @@ msgid "2–10 players"
 msgstr "2–10 giocatori"
 
 #: src/games/index.ts
+#: src/games/papersecrets/PaperSecretsStories.tsx
 msgid "Paper Secrets"
 msgstr "Segreti di carta"
 
@@ -12583,6 +12584,18 @@ msgstr "risposta del gioco: {author} non ha fatto in tempo"
 #: src/games/papersecrets/PaperSecretsStories.tsx
 msgid "answer of the game"
 msgstr "risposta del gioco"
+
+#: src/games/papersecrets/PaperSecretsStories.tsx
+msgid "“{text}”"
+msgstr "«{text}»"
+
+#: src/games/papersecrets/PaperSecretsStories.tsx
+msgid "Export as image"
+msgstr "Esporta come immagine"
+
+#: src/games/papersecrets/PaperSecretsStories.tsx
+msgid "Image not created, try again"
+msgstr "Immagine non creata, riprova"
 
 #: src/games/papersecrets/PaperSecretsStories.tsx
 msgid "{owner}'s sheet"

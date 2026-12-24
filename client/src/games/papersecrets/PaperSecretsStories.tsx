@@ -1,12 +1,13 @@
 import { ph, t } from '@lingui/core/macro';
 import { PAPERSECRETS_STEPS, type PaperSecretsView, type PaperSecretsViewLine } from '@veroplay/shared';
-import { ChevronLeft, ChevronRight, Eye, EyeOff, PartyPopper } from 'lucide-react';
-import { useEffect, useState, type CSSProperties } from 'react';
+import { ChevronLeft, ChevronRight, Eye, EyeOff, ImageDown, PartyPopper } from 'lucide-react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { SwitchTabs } from '../../components/ui/SwitchTabs';
 import { playSound } from '../../audio';
 import { tr } from '../../i18n';
 import type { Name } from './PaperSecretsOnline';
 import { QUESTIONS } from './paperSecretsTexts';
+import { exportPaper } from './storyImage';
 import { Button } from '../../components/ui/Button';
 
 /**
@@ -33,7 +34,11 @@ export function Story({
         return (
           <li key={step} className={`ps-story-line ${step}`} style={{ '--i': q } as CSSProperties}>
             <span className="ps-story-label">{tr(QUESTIONS[step].label)}</span>
-            {speech ? <q className="ps-bubble">{line.text}</q> : <span className="ps-story-text">{line.text}</span>}
+            {speech ? (
+              <span className="ps-bubble">{t`“${ph({ text: line.text })}”`}</span>
+            ) : (
+              <span className="ps-story-text">{line.text}</span>
+            )}
             {by && <span className={`ps-by${line.auto ? ' auto' : ''}`}>{by}</span>}
           </li>
         );
@@ -41,6 +46,54 @@ export function Story({
     </ol>
   );
 }
+
+/** A story on its paper, with the button to export it as an image, as it is on the screen (names included). */
+function Paper({
+  lines,
+  name,
+  unfold,
+  file,
+}: {
+  lines: PaperSecretsViewLine[];
+  name: Name;
+  unfold?: boolean;
+  file: string;
+}) {
+  const paper = useRef<HTMLDivElement>(null);
+  const [saving, setSaving] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  async function save() {
+    setSaving(true);
+    setFailed(false);
+    try {
+      await exportPaper(paper.current!, file);
+    } catch {
+      setFailed(true);
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  return (
+    <>
+      <div className="ps-paper" ref={paper}>
+        <Story lines={lines} name={name} unfold={unfold} />
+      </div>
+      <Button className="ps-export" disabled={saving} focusableWhenDisabled onClick={() => void save()}>
+        <ImageDown size={16} /> {t`Export as image`}
+      </Button>
+      {failed && (
+        <p className="error" role="alert">
+          {t`Image not created, try again`}
+        </p>
+      )}
+    </>
+  );
+}
+
+/** The name of a story's image, e.g. "Paper Secrets 1-2" for the second story of the first round. */
+const fileName = (round: number, story: number) => `${t`Paper Secrets`} ${round + 1}-${story + 1}`;
 
 /** Whose sheet it is (who wrote its first line), null if the names are hidden. */
 function sheetOwner(lines: PaperSecretsViewLine[], name: Name) {
@@ -79,9 +132,7 @@ export function PaperSecretsReveal({
           </Button>
         )}
       </div>
-      <div className="ps-paper">
-        <Story key={`${view.round}/${sheet}`} lines={lines} name={name} unfold />
-      </div>
+      <Paper key={`${view.round}/${sheet}`} lines={lines} name={name} unfold file={fileName(view.round, sheet)} />
       {view.me === view.host ? (
         <div className="ps-nav">
           <Button
@@ -130,9 +181,7 @@ export function PaperSecretsSummary({ view, name }: { view: PaperSecretsView; na
       value={open}
       onChange={setOpen}
     >
-      <div className="ps-paper">
-        <Story key={`${round}/${open}`} lines={sheets[round][open]} name={name} />
-      </div>
+      <Paper key={`${round}/${open}`} lines={sheets[round][open]} name={name} file={fileName(round, open)} />
     </SwitchTabs>
   );
   return (
