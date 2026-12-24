@@ -4612,6 +4612,7 @@ msgid "Install TRUESAVE to open it like an app, even in full screen."
 msgstr "Install TRUESAVE to open it like an app, even in full screen."
 
 #: src/components/InstallBanner.tsx
+#: src/games/papersecrets/StoryImageDialog.tsx
 #: src/pages/RoomPage.tsx
 msgid "Share"
 msgstr "Share"
@@ -4716,6 +4717,7 @@ msgstr "Progress towards level {next}"
 #: src/components/LoadingScreen.tsx
 #: src/components/Missions.tsx
 #: src/games/lazyGame.tsx
+#: src/games/papersecrets/StoryImageDialog.tsx
 #: src/pages/AccountPage.tsx
 #: src/pages/ChangelogPage.tsx
 #: src/pages/UserPage.tsx
@@ -12591,12 +12593,9 @@ msgid "“{text}”"
 msgstr "“{text}”"
 
 #: src/games/papersecrets/PaperSecretsStories.tsx
+#: src/games/papersecrets/StoryImageDialog.tsx
 msgid "Export as image"
 msgstr "Export as image"
-
-#: src/games/papersecrets/PaperSecretsStories.tsx
-msgid "Image not created, try again"
-msgstr "Image not created, try again"
 
 #: src/games/papersecrets/PaperSecretsStories.tsx
 msgid "{owner}'s sheet"
@@ -12637,6 +12636,22 @@ msgstr "Rounds"
 #: src/games/papersecrets/PaperSecretsStories.tsx
 msgid "Round {n}"
 msgstr "Round {n}"
+
+#: src/games/papersecrets/StoryImageDialog.tsx
+msgid "Image not created, try again"
+msgstr "Image not created, try again"
+
+#: src/games/papersecrets/StoryImageDialog.tsx
+msgid "The sheet with the story"
+msgstr "The sheet with the story"
+
+#: src/games/papersecrets/StoryImageDialog.tsx
+msgid "Download"
+msgstr "Download"
+
+#: src/games/papersecrets/StoryImageDialog.tsx
+msgid "Image not shared: download it instead"
+msgstr "Image not shared: download it instead"
 
 #: src/games/papersecrets/paperSecretsTexts.ts
 msgid "Who? (him)"

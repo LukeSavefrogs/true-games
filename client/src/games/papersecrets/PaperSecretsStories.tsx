@@ -7,7 +7,8 @@ import { playSound } from '../../audio';
 import { tr } from '../../i18n';
 import type { Name } from './PaperSecretsOnline';
 import { QUESTIONS } from './paperSecretsTexts';
-import { exportPaper } from './storyImage';
+import { StoryImageDialog } from './StoryImageDialog';
+import { paperImage } from './storyImage';
 import { Button } from '../../components/ui/Button';
 
 /**
@@ -49,45 +50,31 @@ export function Story({
 
 /** A story on its paper, with the button to export it as an image, as it is on the screen (names included). */
 function Paper({
+  id,
   lines,
   name,
   unfold,
   file,
 }: {
+  /** Tells a story from the next one. */
+  id: string;
   lines: PaperSecretsViewLine[];
   name: Name;
   unfold?: boolean;
   file: string;
 }) {
   const paper = useRef<HTMLDivElement>(null);
-  const [saving, setSaving] = useState(false);
-  const [failed, setFailed] = useState(false);
-
-  async function save() {
-    setSaving(true);
-    setFailed(false);
-    try {
-      await exportPaper(paper.current!, file);
-    } catch {
-      setFailed(true);
-    } finally {
-      setSaving(false);
-    }
-  }
-
+  // Not reset with the story: the window stays open when the host moves on.
+  const [image, setImage] = useState<Promise<File> | null>(null);
   return (
     <>
       <div className="ps-paper" ref={paper}>
-        <Story lines={lines} name={name} unfold={unfold} />
+        <Story key={id} lines={lines} name={name} unfold={unfold} />
       </div>
-      <Button className="ps-export" disabled={saving} focusableWhenDisabled onClick={() => void save()}>
+      <Button className="ps-export" onClick={() => setImage(paperImage(paper.current!, file))}>
         <ImageDown size={16} /> {t`Export as image`}
       </Button>
-      {failed && (
-        <p className="error" role="alert">
-          {t`Image not created, try again`}
-        </p>
-      )}
+      {image && <StoryImageDialog image={image} onClose={() => setImage(null)} />}
     </>
   );
 }
@@ -132,7 +119,7 @@ export function PaperSecretsReveal({
           </Button>
         )}
       </div>
-      <Paper key={`${view.round}/${sheet}`} lines={lines} name={name} unfold file={fileName(view.round, sheet)} />
+      <Paper id={`${view.round}/${sheet}`} lines={lines} name={name} unfold file={fileName(view.round, sheet)} />
       {view.me === view.host ? (
         <div className="ps-nav">
           <Button
@@ -181,7 +168,7 @@ export function PaperSecretsSummary({ view, name }: { view: PaperSecretsView; na
       value={open}
       onChange={setOpen}
     >
-      <Paper key={`${round}/${open}`} lines={sheets[round][open]} name={name} file={fileName(round, open)} />
+      <Paper id={`${round}/${open}`} lines={sheets[round][open]} name={name} file={fileName(round, open)} />
     </SwitchTabs>
   );
   return (
