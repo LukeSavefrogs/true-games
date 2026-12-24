@@ -1,14 +1,11 @@
-const library = () => import('modern-screenshot');
-
-/** Loads what `paperImage` needs, so that the first image doesn't wait for it. */
-export const preparePaperImage = () => void library().catch(() => {});
+// Not loaded on demand: by then the sheet on the screen could be another one.
+import { domToBlob } from 'modern-screenshot';
 
 /**
  * The sheet on the screen as a JPEG, at twice its size at least, so the text stays sharp.
  * Not a PNG: the grain of the paper makes it several times slower to create, and bigger.
  */
 export async function paperImage(paper: HTMLElement, name: string): Promise<File> {
-  const { domToBlob } = await library();
   // A sheet still unfolding is saved whole.
   for (const animation of paper.getAnimations({ subtree: true })) animation.finish();
   const image = await domToBlob(paper, {

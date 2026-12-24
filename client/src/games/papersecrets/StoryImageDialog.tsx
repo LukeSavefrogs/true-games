@@ -9,6 +9,8 @@ import { canShareImage, shareImage } from './storyImage';
 export function StoryImageDialog({ image, onClose }: { image: Promise<File>; onClose: () => void }) {
   const [made, setMade] = useState<{ file: File; url: string } | null>(null);
   const [error, setError] = useState<string | null>(null);
+  // The share menu can take a moment to open, and refuses a second tap.
+  const [sharing, setSharing] = useState(false);
 
   useEffect(() => {
     let url: string | undefined;
@@ -41,9 +43,14 @@ export function StoryImageDialog({ image, onClose }: { image: Promise<File>; onC
             {share && (
               <Button
                 className="btn primary"
+                disabled={sharing}
+                focusableWhenDisabled
                 onClick={() => {
                   setError(null);
-                  shareImage(made.file).catch(() => setError(t`Image not shared: download it instead`));
+                  setSharing(true);
+                  shareImage(made.file)
+                    .catch(() => setError(t`Image not shared: download it instead`))
+                    .finally(() => setSharing(false));
                 }}
               >
                 <Share2 size={18} /> {t`Share`}

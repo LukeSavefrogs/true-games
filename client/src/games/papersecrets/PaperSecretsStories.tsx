@@ -8,7 +8,7 @@ import { tr } from '../../i18n';
 import type { Name } from './PaperSecretsOnline';
 import { QUESTIONS } from './paperSecretsTexts';
 import { StoryImageDialog } from './StoryImageDialog';
-import { paperImage, preparePaperImage } from './storyImage';
+import { paperImage } from './storyImage';
 import { Button } from '../../components/ui/Button';
 
 /**
@@ -64,9 +64,8 @@ function Paper({
   file: string;
 }) {
   const paper = useRef<HTMLDivElement>(null);
-  // Not reset with the story: the window stays open when the host moves on.
+  // Not reset with the story: the window stays open when the host moves on to another sheet of the round.
   const [image, setImage] = useState<Promise<File> | null>(null);
-  useEffect(preparePaperImage, []);
   return (
     <>
       <div className="ps-paper" ref={paper}>
