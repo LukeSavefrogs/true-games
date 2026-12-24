@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { expect, test, type Browser, type Page } from '@playwright/test';
 import { open } from './helpers';
 
@@ -78,6 +79,22 @@ test('online room: two players fold the sheets and read the stories', async ({ b
     await expect(page.getByText(`${second} 1`)).toBeVisible();
     await expect(page.getByText(`${second} 7`)).toBeVisible();
   }
+  // Anna's browser downloads the image of the story, Bruno's has a share menu.
+  await anna.evaluate(() => Object.assign(navigator, { canShare: () => false }));
+  const download = anna.waitForEvent('download');
+  await anna.getByRole('button', { name: 'Esporta come immagine' }).click();
+  expect((await download).suggestedFilename()).toBe('Segreti di carta 1-1.png');
+  const png = await readFile(await (await download).path());
+  expect(png.subarray(1, 4).toString()).toBe('PNG');
+  await bruno.evaluate(() =>
+    Object.assign(navigator, {
+      canShare: () => true,
+      share: async ({ files }: ShareData) => Object.assign(window, { shared: files![0].name }),
+    }),
+  );
+  await bruno.getByRole('button', { name: 'Esporta come immagine' }).click();
+  await bruno.waitForFunction(() => 'shared' in window);
+  expect(await bruno.evaluate(() => (window as { shared?: string }).shared)).toBe('Segreti di carta 1-1.png');
   await anna.getByRole('button', { name: 'Prossima storia' }).click();
   await expect(bruno.getByRole('heading', { name: `Il foglietto di ${second}` })).toBeVisible();
   await expect(bruno.getByText(`${second} 0`)).toBeVisible();
