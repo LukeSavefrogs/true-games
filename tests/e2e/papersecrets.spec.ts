@@ -79,13 +79,18 @@ test('online room: two players fold the sheets and read the stories', async ({ b
     await expect(page.getByText(`${second} 1`)).toBeVisible();
     await expect(page.getByText(`${second} 7`)).toBeVisible();
   }
-  // Anna's browser downloads the image of the story, Bruno's has a share menu.
+  // The image of the story opens in a window: Anna's browser only downloads it, Bruno's has a share menu.
   await anna.evaluate(() => Object.assign(navigator, { canShare: () => false }));
-  const download = anna.waitForEvent('download');
   await anna.getByRole('button', { name: 'Esporta come immagine' }).click();
+  const annaImage = anna.getByRole('dialog', { name: 'Esporta come immagine' });
+  await expect(annaImage.getByRole('img')).toBeVisible();
+  await expect(annaImage.getByRole('button', { name: 'Condividi' })).toHaveCount(0);
+  const download = anna.waitForEvent('download');
+  await annaImage.getByRole('link', { name: 'Scarica' }).click();
   expect((await download).suggestedFilename()).toBe('Segreti di carta 1-1.png');
   const png = await readFile(await (await download).path());
   expect(png.subarray(1, 4).toString()).toBe('PNG');
+  await annaImage.getByRole('button', { name: 'Chiudi' }).click();
   await bruno.evaluate(() =>
     Object.assign(navigator, {
       canShare: () => true,
@@ -93,9 +98,15 @@ test('online room: two players fold the sheets and read the stories', async ({ b
     }),
   );
   await bruno.getByRole('button', { name: 'Esporta come immagine' }).click();
+  const brunoImage = bruno.getByRole('dialog', { name: 'Esporta come immagine' });
+  await brunoImage.getByRole('button', { name: 'Condividi' }).click();
   await bruno.waitForFunction(() => 'shared' in window);
   expect(await bruno.evaluate(() => (window as { shared?: string }).shared)).toBe('Segreti di carta 1-1.png');
   await anna.getByRole('button', { name: 'Prossima storia' }).click();
+  // The window stays open when the host moves on.
+  await expect(bruno.locator('.ps-paper').getByText(`${second} 0`)).toBeVisible();
+  await expect(brunoImage.getByRole('img')).toBeVisible();
+  await brunoImage.getByRole('button', { name: 'Chiudi' }).click();
   await expect(bruno.getByRole('heading', { name: `Il foglietto di ${second}` })).toBeVisible();
   await expect(bruno.getByText(`${second} 0`)).toBeVisible();
   await anna.getByRole('button', { name: 'Nascondi i nomi' }).click();
