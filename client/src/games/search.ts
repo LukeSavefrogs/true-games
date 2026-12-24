@@ -9,7 +9,7 @@ type CatalogGameId = GameId | SoloGameId;
  * ones (except Canasta, often used for Burraco). Typos, accents and case don't need an entry.
  */
 export const SEARCH_ALIASES: Record<CatalogGameId, readonly string[]> = {
-  tris: [
+  tictactoe: [
     'Tic Tac Toe',
     'Tictactoe',
     '3 in fila',
@@ -21,7 +21,7 @@ export const SEARCH_ALIASES: Record<CatalogGameId, readonly string[]> = {
     'Tre in fila',
     'Three in a Row',
   ],
-  segreti: [
+  papersecrets: [
     'Consequences',
     'Cadavre exquis',
     'Cadavere squisito',
@@ -37,7 +37,7 @@ export const SEARCH_ALIASES: Record<CatalogGameId, readonly string[]> = {
   scartino: ['Uno'],
   hangman: ['Impiccato', 'Hangman', 'Ahorcado'],
   kaboo: ['Kaboo', 'Cabo', 'Cambio'],
-  forza4: [
+  line4: [
     'Forza 4',
     'Forza quattro',
     'Connect 4',
@@ -64,7 +64,7 @@ export const SEARCH_ALIASES: Record<CatalogGameId, readonly string[]> = {
   airhockey: ['Hockey', 'Disco hockey', 'Hockey de mesa'],
   farkle: ['Diecimila', '10000', '10.000', 'Ten Thousand', 'Diez mil', 'Zilch', 'Zonk', 'Dadi', 'Dados'],
   solitaire: ['Klondike', 'Solitaire', 'Patience'],
-  dama: ['Checkers', 'Draughts', 'Damas'],
+  checkers: ['Checkers', 'Draughts', 'Damas'],
   domino: ['Dominoes'],
   drawpass: [
     'Telefono senza fili',
@@ -88,7 +88,7 @@ export const SEARCH_ALIASES: Record<CatalogGameId, readonly string[]> = {
     'Topo',
   ],
   burraco: ['Buraco', 'Canasta'],
-  oca: ['Oca', 'Game of the Goose', 'Goose Game', 'Juego de la Oca'],
+  goose: ['Oca', 'Game of the Goose', 'Goose Game', 'Juego de la Oca'],
   chess: ['Chess', 'Ajedrez'],
   fivedice: ['Yahtzee', 'Yatzy', 'Kniffel', 'Cinque dadi', 'Five Dice', 'Cinco dados', 'Dadi', 'Dados'],
   boardrent: [

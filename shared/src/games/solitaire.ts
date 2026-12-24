@@ -3,7 +3,7 @@ import { msg } from '../i18n';
 import { type Rng, shuffle } from '../random';
 
 /*
- * Solitario Sfida: Klondike solitaire raced by two players on the same
+ * Solitaire: Klondike solitaire raced by two players on the same
  * shuffled deck. Each player has a board of their own; the pure board
  * functions (`sol*`) don't know about the race, so a single-player mode can
  * reuse them as they are.

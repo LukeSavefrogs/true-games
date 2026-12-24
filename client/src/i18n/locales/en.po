@@ -778,41 +778,41 @@ msgstr "Watercolor"
 #: ../shared/src/games/boardrent.ts
 #: ../shared/src/games/briscola.ts
 #: ../shared/src/games/burraco.ts
+#: ../shared/src/games/checkers.ts
 #: ../shared/src/games/chess.ts
-#: ../shared/src/games/dama.ts
 #: ../shared/src/games/domino.ts
 #: ../shared/src/games/drawpass.ts
 #: ../shared/src/games/farkle.ts
 #: ../shared/src/games/fivedice.ts
-#: ../shared/src/games/forza4.ts
+#: ../shared/src/games/goose.ts
 #: ../shared/src/games/habanero.ts
 #: ../shared/src/games/hangman.ts
 #: ../shared/src/games/kaboo.ts
+#: ../shared/src/games/line4.ts
 #: ../shared/src/games/ludo.ts
 #: ../shared/src/games/memory.ts
 #: ../shared/src/games/mole.ts
-#: ../shared/src/games/oca.ts
+#: ../shared/src/games/papersecrets.ts
 #: ../shared/src/games/rps.ts
 #: ../shared/src/games/rubamazzo.ts
 #: ../shared/src/games/scartino.ts
 #: ../shared/src/games/scopa.ts
-#: ../shared/src/games/segreti.ts
 #: ../shared/src/games/solitaire.ts
 #: ../shared/src/games/sudoku.ts
-#: ../shared/src/games/tris.ts
+#: ../shared/src/games/tictactoe.ts
 msgid "La partita è finita"
 msgstr "The game is over"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/airhockey.ts
 #: ../shared/src/games/battleship.ts
+#: ../shared/src/games/checkers.ts
 #: ../shared/src/games/chess.ts
-#: ../shared/src/games/dama.ts
 #: ../shared/src/games/drawpass.ts
 #: ../shared/src/games/hangman.ts
 #: ../shared/src/games/mole.ts
+#: ../shared/src/games/papersecrets.ts
 #: ../shared/src/games/rps.ts
-#: ../shared/src/games/segreti.ts
 #: ../shared/src/games/solitaire.ts
 #: ../shared/src/games/sudoku.ts
 msgid "Non sei in questa partita"
@@ -824,28 +824,28 @@ msgstr "You're not in this game"
 #: ../shared/src/games/boardrent.ts
 #: ../shared/src/games/briscola.ts
 #: ../shared/src/games/burraco.ts
+#: ../shared/src/games/checkers.ts
 #: ../shared/src/games/chess.ts
-#: ../shared/src/games/dama.ts
 #: ../shared/src/games/domino.ts
 #: ../shared/src/games/drawpass.ts
 #: ../shared/src/games/farkle.ts
 #: ../shared/src/games/fivedice.ts
-#: ../shared/src/games/forza4.ts
+#: ../shared/src/games/goose.ts
 #: ../shared/src/games/habanero.ts
 #: ../shared/src/games/hangman.ts
 #: ../shared/src/games/kaboo.ts
+#: ../shared/src/games/line4.ts
 #: ../shared/src/games/ludo.ts
 #: ../shared/src/games/memory.ts
 #: ../shared/src/games/mole.ts
-#: ../shared/src/games/oca.ts
+#: ../shared/src/games/papersecrets.ts
 #: ../shared/src/games/rps.ts
 #: ../shared/src/games/rubamazzo.ts
 #: ../shared/src/games/scartino.ts
 #: ../shared/src/games/scopa.ts
-#: ../shared/src/games/segreti.ts
 #: ../shared/src/games/solitaire.ts
 #: ../shared/src/games/sudoku.ts
-#: ../shared/src/games/tris.ts
+#: ../shared/src/games/tictactoe.ts
 msgid "Mossa non valida"
 msgstr "Invalid move"
 
@@ -882,14 +882,14 @@ msgstr "Map"
 #. js-lingui-explicit-id
 #: ../shared/src/games/battleship.ts
 #: ../shared/src/games/boardrent.ts
+#: ../shared/src/games/checkers.ts
 #: ../shared/src/games/chess.ts
-#: ../shared/src/games/dama.ts
 #: ../shared/src/games/domino.ts
 #: ../shared/src/games/farkle.ts
-#: ../shared/src/games/forza4.ts
 #: ../shared/src/games/habanero.ts
 #: ../shared/src/games/hangman.ts
 #: ../shared/src/games/kaboo.ts
+#: ../shared/src/games/line4.ts
 #: ../shared/src/games/memory.ts
 #: ../shared/src/games/rps.ts
 msgid "Tempo"
@@ -899,13 +899,13 @@ msgstr "Time"
 #: ../shared/src/games/battleship.ts
 #: ../shared/src/games/boardrent.ts
 #: ../shared/src/games/burraco.ts
-#: ../shared/src/games/dama.ts
+#: ../shared/src/games/checkers.ts
 #: ../shared/src/games/domino.ts
 #: ../shared/src/games/farkle.ts
-#: ../shared/src/games/forza4.ts
 #: ../shared/src/games/habanero.ts
 #: ../shared/src/games/hangman.ts
 #: ../shared/src/games/kaboo.ts
+#: ../shared/src/games/line4.ts
 #: ../shared/src/games/memory.ts
 #: ../shared/src/games/rps.ts
 msgid "Senza limiti"
@@ -961,21 +961,21 @@ msgstr "Invalid ship placement"
 #: ../shared/src/games/boardrent.ts
 #: ../shared/src/games/briscola.ts
 #: ../shared/src/games/burraco.ts
+#: ../shared/src/games/checkers.ts
 #: ../shared/src/games/chess.ts
-#: ../shared/src/games/dama.ts
 #: ../shared/src/games/domino.ts
 #: ../shared/src/games/farkle.ts
 #: ../shared/src/games/fivedice.ts
-#: ../shared/src/games/forza4.ts
+#: ../shared/src/games/goose.ts
 #: ../shared/src/games/habanero.ts
 #: ../shared/src/games/kaboo.ts
+#: ../shared/src/games/line4.ts
 #: ../shared/src/games/ludo.ts
 #: ../shared/src/games/memory.ts
-#: ../shared/src/games/oca.ts
 #: ../shared/src/games/rubamazzo.ts
 #: ../shared/src/games/scartino.ts
 #: ../shared/src/games/scopa.ts
-#: ../shared/src/games/tris.ts
+#: ../shared/src/games/tictactoe.ts
 msgid "Non è il tuo turno"
 msgstr "It's not your turn"
 
@@ -1546,15 +1546,15 @@ msgstr "Only names and look change: the rules stay the same."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent.ts
-#: ../shared/src/games/dama.ts
+#: ../shared/src/games/checkers.ts
 msgid "A tempo: 60 secondi per mossa"
 msgstr "Timed: 60 seconds per move"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent.ts
-#: ../shared/src/games/dama.ts
+#: ../shared/src/games/checkers.ts
 #: ../shared/src/games/domino.ts
-#: ../shared/src/games/forza4.ts
+#: ../shared/src/games/line4.ts
 msgid "A tempo: 30 secondi per mossa"
 msgstr "Timed: 30 seconds per move"
 
@@ -2008,6 +2008,66 @@ msgid "Per chiudere serve almeno un burraco"
 msgstr "Closing takes at least one burraco"
 
 #. js-lingui-explicit-id
+#: ../shared/src/games/checkers.ts
+msgid "Presa"
+msgstr "Captures"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/checkers.ts
+msgid "Con presa obbligatoria (classica)"
+msgstr "Forced captures (classic)"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/checkers.ts
+msgid "Senza presa obbligatoria (facoltativa)"
+msgstr "Optional captures"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/checkers.ts
+msgid "Le pedine possono prendere le dame"
+msgstr "Men can capture kings"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/checkers.ts
+msgid "Nella regola italiana classica la pedina non può mangiare la dama."
+msgstr "In the classic Italian rules a man can't capture a king."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/checkers.ts
+#: ../shared/src/games/line4.ts
+msgid "A tempo: 5 minuti a testa"
+msgstr "Timed: 5 minutes each"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/checkers.ts
+msgid "A tempo: 10 minuti a testa"
+msgstr "Timed: 10 minutes each"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/checkers.ts
+#: ../shared/src/games/chess.ts
+#: ../shared/src/games/line4.ts
+msgid "Tempo scaduto"
+msgstr "Time's up"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/checkers.ts
+#: ../shared/src/games/chess.ts
+msgid "Hai già proposto la patta"
+msgstr "You already offered a draw"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/checkers.ts
+#: ../shared/src/games/chess.ts
+msgid "Nessuna proposta di patta"
+msgstr "No draw offer"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/checkers.ts
+msgid "Devi prendere secondo le regole di presa"
+msgstr "You must capture, following the capture rules"
+
+#. js-lingui-explicit-id
 #: ../shared/src/games/chess.ts
 msgid "Senza limiti di tempo"
 msgstr "No time limit"
@@ -2049,25 +2109,6 @@ msgstr "Tapping a piece shows the squares it can move to."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/chess.ts
-#: ../shared/src/games/dama.ts
-#: ../shared/src/games/forza4.ts
-msgid "Tempo scaduto"
-msgstr "Time's up"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/chess.ts
-#: ../shared/src/games/dama.ts
-msgid "Hai già proposto la patta"
-msgstr "You already offered a draw"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/chess.ts
-#: ../shared/src/games/dama.ts
-msgid "Nessuna proposta di patta"
-msgstr "No draw offer"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/chess.ts
 msgid "Scegli il pezzo della promozione"
 msgstr "Choose the promotion piece"
 
@@ -2075,47 +2116,6 @@ msgstr "Choose the promotion piece"
 #: ../shared/src/games/chess.ts
 msgid "Devi parare lo scacco"
 msgstr "You must get out of check"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/dama.ts
-msgid "Presa"
-msgstr "Captures"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/dama.ts
-msgid "Con presa obbligatoria (classica)"
-msgstr "Forced captures (classic)"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/dama.ts
-msgid "Senza presa obbligatoria (facoltativa)"
-msgstr "Optional captures"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/dama.ts
-msgid "Le pedine possono prendere le dame"
-msgstr "Men can capture kings"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/dama.ts
-msgid "Nella regola italiana classica la pedina non può mangiare la dama."
-msgstr "In the classic Italian rules a man can't capture a king."
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/dama.ts
-#: ../shared/src/games/forza4.ts
-msgid "A tempo: 5 minuti a testa"
-msgstr "Timed: 5 minutes each"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/dama.ts
-msgid "A tempo: 10 minuti a testa"
-msgstr "Timed: 10 minutes each"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/dama.ts
-msgid "Devi prendere secondo le regole di presa"
-msgstr "You must capture, following the capture rules"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/domino.ts
@@ -2165,8 +2165,8 @@ msgstr "Everyone for themselves"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/domino.ts
-#: ../shared/src/games/forza4.ts
 #: ../shared/src/games/kaboo.ts
+#: ../shared/src/games/line4.ts
 msgid "A tempo: 15 secondi per mossa"
 msgstr "Timed: 15 seconds per move"
 
@@ -2233,21 +2233,21 @@ msgstr "Language of the sentences"
 #. js-lingui-explicit-id
 #: ../shared/src/games/drawpass.ts
 #: ../shared/src/games/hangman.ts
-#: ../shared/src/games/segreti.ts
+#: ../shared/src/games/papersecrets.ts
 msgid "Italiano"
 msgstr "Italian"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/drawpass.ts
 #: ../shared/src/games/hangman.ts
-#: ../shared/src/games/segreti.ts
+#: ../shared/src/games/papersecrets.ts
 msgid "Inglese"
 msgstr "English"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/drawpass.ts
 #: ../shared/src/games/hangman.ts
-#: ../shared/src/games/segreti.ts
+#: ../shared/src/games/papersecrets.ts
 msgid "Spagnolo"
 msgstr "Spanish"
 
@@ -2283,13 +2283,13 @@ msgstr "The time for this turn is over"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/drawpass.ts
-#: ../shared/src/games/segreti.ts
+#: ../shared/src/games/papersecrets.ts
 msgid "Hai già inviato"
 msgstr "You've already sent it"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/drawpass.ts
-#: ../shared/src/games/segreti.ts
+#: ../shared/src/games/papersecrets.ts
 msgid "Scrivi qualcosa prima di inviare"
 msgstr "Write something before sending"
 
@@ -2300,8 +2300,8 @@ msgstr "Invalid drawing"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/farkle.ts
-#: ../shared/src/games/forza4.ts
 #: ../shared/src/games/hangman.ts
+#: ../shared/src/games/line4.ts
 msgid "Modalità"
 msgstr "Mode"
 
@@ -2385,46 +2385,6 @@ msgstr "Roll the dice first"
 #: ../shared/src/games/fivedice.ts
 msgid "Questa casella è già piena"
 msgstr "This box is already filled"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/forza4.ts
-msgid "Classica (7×6)"
-msgstr "Classic (7×6)"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/forza4.ts
-msgid "Griglia grande"
-msgstr "Big grid"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/forza4.ts
-msgid "Rimozione riga"
-msgstr "Row removal"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/forza4.ts
-msgid "Dimensioni della griglia"
-msgstr "Grid size"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/forza4.ts
-msgid "8 colonne × 7 righe"
-msgstr "8 columns × 7 rows"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/forza4.ts
-msgid "9 colonne × 7 righe"
-msgstr "9 columns × 7 rows"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/forza4.ts
-msgid "A tempo: 3 minuti a testa"
-msgstr "Timed: 3 minutes each"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/forza4.ts
-msgid "Colonna piena"
-msgstr "Column full"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/habanero.ts
@@ -2726,6 +2686,46 @@ msgid "Le carte di chi ha chiamato «Change!» sono bloccate"
 msgstr "The cards of whoever called “Change!” are locked"
 
 #. js-lingui-explicit-id
+#: ../shared/src/games/line4.ts
+msgid "Classica (7×6)"
+msgstr "Classic (7×6)"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/line4.ts
+msgid "Griglia grande"
+msgstr "Big grid"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/line4.ts
+msgid "Rimozione riga"
+msgstr "Row removal"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/line4.ts
+msgid "Dimensioni della griglia"
+msgstr "Grid size"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/line4.ts
+msgid "8 colonne × 7 righe"
+msgstr "8 columns × 7 rows"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/line4.ts
+msgid "9 colonne × 7 righe"
+msgstr "9 columns × 7 rows"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/line4.ts
+msgid "A tempo: 3 minuti a testa"
+msgstr "Timed: 3 minutes each"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/line4.ts
+msgid "Colonna piena"
+msgstr "Column full"
+
+#. js-lingui-explicit-id
 #: ../shared/src/games/ludo.ts
 msgid "Devi prima muovere una pedina"
 msgstr "Move a token first"
@@ -2853,6 +2853,56 @@ msgstr "Medium"
 #: ../shared/src/games/sudoku.ts
 msgid "Difficile"
 msgstr "Hard"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/papersecrets.ts
+msgid "Round"
+msgstr "Rounds"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/papersecrets.ts
+msgid "In ogni round ognuno inizia un foglio nuovo."
+msgstr "Each round, everyone starts a new sheet."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/papersecrets.ts
+msgid "1 round"
+msgstr "1 round"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/papersecrets.ts
+msgid "2 round"
+msgstr "2 rounds"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/papersecrets.ts
+msgid "3 round"
+msgstr "3 rounds"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/papersecrets.ts
+msgid "Lingua delle risposte automatiche"
+msgstr "Language of the automatic answers"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/papersecrets.ts
+msgid "Il gioco risponde da solo per chi finisce il tempo."
+msgstr "The game answers for whoever runs out of time."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/papersecrets.ts
+msgid "Solo l'host può mostrare i nomi"
+msgstr "Only the host can show the names"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/papersecrets.ts
+msgid "Solo l'host può aprire i foglietti"
+msgstr "Only the host can unfold the sheets"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/papersecrets.ts
+msgid "Il tempo per questa domanda è finito"
+msgstr "Time's up for this question"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/rps.ts
@@ -3221,56 +3271,6 @@ msgid "Devi prendere la carta di pari valore"
 msgstr "You must take the card of equal value"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/segreti.ts
-msgid "Round"
-msgstr "Rounds"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/segreti.ts
-msgid "In ogni round ognuno inizia un foglio nuovo."
-msgstr "Each round, everyone starts a new sheet."
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/segreti.ts
-msgid "1 round"
-msgstr "1 round"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/segreti.ts
-msgid "2 round"
-msgstr "2 rounds"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/segreti.ts
-msgid "3 round"
-msgstr "3 rounds"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/segreti.ts
-msgid "Lingua delle risposte automatiche"
-msgstr "Language of the automatic answers"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/segreti.ts
-msgid "Il gioco risponde da solo per chi finisce il tempo."
-msgstr "The game answers for whoever runs out of time."
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/segreti.ts
-msgid "Solo l'host può mostrare i nomi"
-msgstr "Only the host can show the names"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/segreti.ts
-msgid "Solo l'host può aprire i foglietti"
-msgstr "Only the host can unfold the sheets"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/segreti.ts
-msgid "Il tempo per questa domanda è finito"
-msgstr "Time's up for this question"
-
-#. js-lingui-explicit-id
 #: ../shared/src/games/solitaire.ts
 msgid "Pescata dal mazzo"
 msgstr "Drawing from the deck"
@@ -3351,7 +3351,7 @@ msgid "Non c’è niente da cancellare"
 msgstr "There's nothing to erase"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/tris.ts
+#: ../shared/src/games/tictactoe.ts
 msgid "Casella già occupata"
 msgstr "Square already taken"
 
@@ -3964,16 +3964,16 @@ msgstr "Finish the game in progress first"
 
 #: src/components/InviteToasts.tsx
 #: src/games/boardrent/BoardRentTable.tsx
+#: src/games/checkers/CheckersTable.tsx
 #: src/games/chess/ChessTable.tsx
-#: src/games/dama/DamaTable.tsx
 #: src/pages/FriendsPage.tsx
 msgid "Accetta"
 msgstr "Accept"
 
 #: src/components/InviteToasts.tsx
 #: src/games/boardrent/BoardRentTable.tsx
+#: src/games/checkers/CheckersTable.tsx
 #: src/games/chess/ChessTable.tsx
-#: src/games/dama/DamaTable.tsx
 #: src/pages/FriendsPage.tsx
 #: src/pages/UserPage.tsx
 msgid "Rifiuta"
@@ -4118,12 +4118,12 @@ msgstr "Continue"
 #: src/components/OutcomeTitle.tsx
 #: src/games/boardrent/BoardRentTable.tsx
 #: src/games/briscola/BriscolaTable.tsx
+#: src/games/goose/GooseTable.tsx
 #: src/games/habanero/HabaneroTable.tsx
 #: src/games/kaboo/KabooTable.tsx
 #: src/games/ludo/LudoTable.tsx
-#: src/games/oca/OcaTable.tsx
 #: src/games/scartino/ScartinoTable.tsx
-#: src/games/tris/TrisLocal.tsx
+#: src/games/tictactoe/TicTacToeLocal.tsx
 msgid "Hai vinto!"
 msgstr "You won!"
 
@@ -4153,21 +4153,21 @@ msgstr "Show password"
 #: src/games/briscola/BriscolaTable.tsx
 #: src/games/burraco/BurracoLocal.tsx
 #: src/games/burraco/BurracoTable.tsx
+#: src/games/checkers/CheckersLocal.tsx
 #: src/games/chess/ChessLocal.tsx
-#: src/games/dama/DamaLocal.tsx
 #: src/games/domino/DominoLocal.tsx
 #: src/games/farkle/FarkleLocal.tsx
 #: src/games/fivedice/FiveDiceLocal.tsx
 #: src/games/fivedice/FiveDiceTable.tsx
-#: src/games/forza4/Forza4Local.tsx
+#: src/games/goose/GooseLocal.tsx
+#: src/games/goose/GooseTable.tsx
 #: src/games/habanero/HabaneroLocal.tsx
 #: src/games/habanero/HabaneroTable.tsx
 #: src/games/kaboo/KabooLocal.tsx
 #: src/games/kaboo/KabooTable.tsx
+#: src/games/line4/Line4Local.tsx
 #: src/games/ludo/LudoLocal.tsx
 #: src/games/memory/MemoryLocal.tsx
-#: src/games/oca/OcaLocal.tsx
-#: src/games/oca/OcaTable.tsx
 #: src/games/rps/RpsLocal.tsx
 #: src/games/rubamazzo/RubamazzoLocal.tsx
 #: src/games/rubamazzo/RubamazzoTable.tsx
@@ -4176,7 +4176,7 @@ msgstr "Show password"
 #: src/games/scopa/ScopaLocal.tsx
 #: src/games/solitaire/SolitaireLocal.tsx
 #: src/games/solitaire/SolitaireSolo.tsx
-#: src/games/tris/TrisLocal.tsx
+#: src/games/tictactoe/TicTacToeLocal.tsx
 msgid "Tu"
 msgstr "You"
 
@@ -4564,24 +4564,24 @@ msgstr "Theme: dark"
 #: src/components/TurnBanner.tsx
 #: src/games/boardrent/BoardRentTable.tsx
 #: src/games/briscola/BriscolaTable.tsx
+#: src/games/checkers/CheckersTable.tsx
 #: src/games/chess/ChessTable.tsx
-#: src/games/dama/DamaTable.tsx
 #: src/games/domino/DominoTable.tsx
-#: src/games/forza4/Forza4Table.tsx
+#: src/games/line4/Line4Table.tsx
 #: src/games/memory/MemoryTable.tsx
 #: src/games/rubamazzo/RubamazzoTable.tsx
 #: src/games/scartino/ScartinoTable.tsx
 #: src/games/scopa/ScopaTable.tsx
-#: src/games/tris/TrisLocal.tsx
-#: src/games/tris/TrisOnline.tsx
+#: src/games/tictactoe/TicTacToeLocal.tsx
+#: src/games/tictactoe/TicTacToeOnline.tsx
 msgid "Tocca a te"
 msgstr "Your turn"
 
 #: src/components/TurnBanner.tsx
 #: src/games/battleship/BattleshipTable.tsx
+#: src/games/checkers/CheckersTable.tsx
 #: src/games/chess/ChessTable.tsx
-#: src/games/dama/DamaTable.tsx
-#: src/games/forza4/Forza4Table.tsx
+#: src/games/line4/Line4Table.tsx
 #: src/games/memory/MemoryTable.tsx
 msgid "Tocca a {name}"
 msgstr "{name}'s turn"
@@ -4750,13 +4750,13 @@ msgstr "Classic"
 #: src/games/airhockey/AirHockeyLocal.tsx
 #: src/games/battleship/BattleshipLocal.tsx
 #: src/games/blocks/BlocksLocal.tsx
+#: src/games/checkers/CheckersLocal.tsx
 #: src/games/chess/ChessLocal.tsx
-#: src/games/dama/DamaLocal.tsx
 #: src/games/farkle/FarkleLocal.tsx
 #: src/games/fivedice/FiveDiceLocal.tsx
-#: src/games/forza4/Forza4Local.tsx
 #: src/games/habanero/HabaneroLocal.tsx
 #: src/games/kaboo/KabooLocal.tsx
+#: src/games/line4/Line4Local.tsx
 #: src/games/memory/MemoryLocal.tsx
 #: src/games/mole/LocalDuel.tsx
 #: src/games/mole/LocalMole.tsx
@@ -4765,7 +4765,7 @@ msgstr "Classic"
 #: src/games/solitaire/SolitaireLocal.tsx
 #: src/games/soloRecords.ts
 #: src/games/sudoku/SudokuLocal.tsx
-#: src/games/tris/TrisLocal.tsx
+#: src/games/tictactoe/TicTacToeLocal.tsx
 msgid "Facile"
 msgstr "Easy"
 
@@ -4788,13 +4788,13 @@ msgstr "Medium"
 #: src/games/airhockey/AirHockeyLocal.tsx
 #: src/games/battleship/BattleshipLocal.tsx
 #: src/games/blocks/BlocksLocal.tsx
+#: src/games/checkers/CheckersLocal.tsx
 #: src/games/chess/ChessLocal.tsx
-#: src/games/dama/DamaLocal.tsx
 #: src/games/farkle/FarkleLocal.tsx
 #: src/games/fivedice/FiveDiceLocal.tsx
-#: src/games/forza4/Forza4Local.tsx
 #: src/games/habanero/HabaneroLocal.tsx
 #: src/games/kaboo/KabooLocal.tsx
+#: src/games/line4/Line4Local.tsx
 #: src/games/memory/MemoryLocal.tsx
 #: src/games/mole/LocalDuel.tsx
 #: src/games/mole/LocalMole.tsx
@@ -5047,7 +5047,7 @@ msgid "Nuovo record!"
 msgstr "New record!"
 
 #: src/games/2048/Local2048.tsx
-#: src/games/dama/DamaTable.tsx
+#: src/games/checkers/CheckersTable.tsx
 msgid "Nessuna mossa possibile"
 msgstr "No moves left"
 
@@ -5160,7 +5160,7 @@ msgid "Non in quella direzione: segui la freccia."
 msgstr "Not that way: follow the arrow."
 
 #: src/games/2048/Tutorial2048.tsx
-#: src/games/oca/OcaBoard.tsx
+#: src/games/goose/GooseBoard.tsx
 msgid "Avanti"
 msgstr "Next"
 
@@ -5177,15 +5177,15 @@ msgstr "Play"
 #: src/games/battleship/BattleshipLocal.tsx
 #: src/games/boardrent/BoardRentLocal.tsx
 #: src/games/burraco/BurracoLocal.tsx
+#: src/games/checkers/CheckersLocal.tsx
 #: src/games/chess/ChessLocal.tsx
-#: src/games/dama/DamaLocal.tsx
 #: src/games/domino/DominoLocal.tsx
 #: src/games/farkle/FarkleLocal.tsx
 #: src/games/fivedice/FiveDiceLocal.tsx
-#: src/games/forza4/Forza4Local.tsx
 #: src/games/habanero/HabaneroLocal.tsx
 #: src/games/hangman/HangmanLocal.tsx
 #: src/games/kaboo/KabooLocal.tsx
+#: src/games/line4/Line4Local.tsx
 #: src/games/memory/MemoryLocal.tsx
 #: src/games/rps/RpsLocal.tsx
 #: src/games/solitaire/SolitaireLocal.tsx
@@ -5195,18 +5195,18 @@ msgstr "Practice against the computer"
 #: src/games/airhockey/AirHockeyLocal.tsx
 #: src/games/battleship/BattleshipLocal.tsx
 #: src/games/blocks/BlocksLocal.tsx
+#: src/games/checkers/CheckersLocal.tsx
 #: src/games/chess/ChessLocal.tsx
-#: src/games/dama/DamaLocal.tsx
 #: src/games/farkle/FarkleLocal.tsx
 #: src/games/fivedice/FiveDiceLocal.tsx
-#: src/games/forza4/Forza4Local.tsx
 #: src/games/habanero/HabaneroLocal.tsx
 #: src/games/kaboo/KabooLocal.tsx
+#: src/games/line4/Line4Local.tsx
 #: src/games/memory/MemoryLocal.tsx
 #: src/games/mole/LocalDuel.tsx
 #: src/games/mole/LocalMole.tsx
 #: src/games/sudoku/SudokuLocal.tsx
-#: src/games/tris/TrisLocal.tsx
+#: src/games/tictactoe/TicTacToeLocal.tsx
 #: src/pages/RecordsBoard.tsx
 msgid "Difficoltà"
 msgstr "Difficulty"
@@ -5216,13 +5216,13 @@ msgstr "Difficulty"
 #: src/games/blockpuzzle/BlockPuzzleLocal.tsx
 #: src/games/blocks/BlocksLocal.tsx
 #: src/games/burraco/BurracoLocal.tsx
+#: src/games/checkers/CheckersLocal.tsx
 #: src/games/chess/ChessLocal.tsx
-#: src/games/dama/DamaLocal.tsx
 #: src/games/domino/DominoLocal.tsx
 #: src/games/farkle/FarkleLocal.tsx
 #: src/games/fivedice/FiveDiceLocal.tsx
-#: src/games/forza4/Forza4Local.tsx
 #: src/games/hangman/HangmanLocal.tsx
+#: src/games/line4/Line4Local.tsx
 #: src/games/memory/MemoryLocal.tsx
 #: src/games/mole/LocalDuel.tsx
 #: src/games/mole/LocalMole.tsx
@@ -5258,13 +5258,13 @@ msgstr "Lost:"
 #: src/games/battleship/BattleshipLocal.tsx
 #: src/games/boardrent/BoardRentLocal.tsx
 #: src/games/burraco/BurracoLocal.tsx
+#: src/games/checkers/CheckersLocal.tsx
 #: src/games/chess/ChessLocal.tsx
-#: src/games/dama/DamaLocal.tsx
 #: src/games/farkle/FarkleLocal.tsx
 #: src/games/fivedice/FiveDiceLocal.tsx
-#: src/games/forza4/Forza4Local.tsx
 #: src/games/hangman/HangmanLocal.tsx
 #: src/games/kaboo/KabooLocal.tsx
+#: src/games/line4/Line4Local.tsx
 #: src/games/memory/MemoryLocal.tsx
 #: src/games/rps/RpsLocal.tsx
 #: src/games/solitaire/SolitaireLocal.tsx
@@ -5275,15 +5275,15 @@ msgstr "Change options"
 #: src/games/battleship/BattleshipLocal.tsx
 #: src/games/boardrent/BoardRentLocal.tsx
 #: src/games/burraco/BurracoLocal.tsx
+#: src/games/checkers/CheckersLocal.tsx
 #: src/games/chess/ChessLocal.tsx
-#: src/games/dama/DamaLocal.tsx
 #: src/games/domino/DominoLocal.tsx
 #: src/games/farkle/FarkleLocal.tsx
 #: src/games/fivedice/FiveDiceLocal.tsx
-#: src/games/forza4/Forza4Local.tsx
 #: src/games/habanero/HabaneroLocal.tsx
 #: src/games/hangman/HangmanLocal.tsx
 #: src/games/kaboo/KabooLocal.tsx
+#: src/games/line4/Line4Local.tsx
 #: src/games/memory/MemoryLocal.tsx
 #: src/games/rps/RpsLocal.tsx
 #: src/games/solitaire/SolitaireLocal.tsx
@@ -5373,13 +5373,13 @@ msgid "Tavolo da air hockey"
 msgstr "Air hockey table"
 
 #: src/games/battleship/BattleshipLocal.tsx
+#: src/games/checkers/CheckersLocal.tsx
 #: src/games/chess/ChessLocal.tsx
-#: src/games/dama/DamaLocal.tsx
 #: src/games/farkle/FarkleLocal.tsx
 #: src/games/fivedice/FiveDiceLocal.tsx
-#: src/games/forza4/Forza4Local.tsx
+#: src/games/line4/Line4Local.tsx
 #: src/games/memory/MemoryLocal.tsx
-#: src/games/tris/TrisLocal.tsx
+#: src/games/tictactoe/TicTacToeLocal.tsx
 msgid "Media"
 msgstr "Medium"
 
@@ -6345,14 +6345,14 @@ msgstr "Out"
 #: src/games/boardrent/BoardRentTable.tsx
 #: src/games/farkle/FarkleTable.tsx
 #: src/games/fivedice/FiveDiceTable.tsx
-#: src/games/oca/OcaTable.tsx
+#: src/games/goose/GooseTable.tsx
 msgid "Lancia i dadi"
 msgstr "Roll the dice"
 
 #: src/games/boardrent/BoardRentTable.tsx
 #: src/games/drawpass/DrawPassOnline.tsx
 #: src/games/drawpass/DrawPassTurn.tsx
-#: src/games/segreti/SegretiOnline.tsx
+#: src/games/papersecrets/PaperSecretsOnline.tsx
 #: src/games/solitaire/SolitaireTable.tsx
 msgid "Tempo rimasto"
 msgstr "Time left"
@@ -6393,7 +6393,7 @@ msgstr "Rents {times}"
 #: src/games/boardrent/BoardRentTable.tsx
 #: src/games/farkle/FarkleTable.tsx
 #: src/games/fivedice/FiveDiceTable.tsx
-#: src/games/oca/OcaTable.tsx
+#: src/games/goose/GooseTable.tsx
 msgid "I dadi rotolano…"
 msgstr "The dice are rolling…"
 
@@ -6419,11 +6419,11 @@ msgstr "Draw!"
 
 #: src/games/boardrent/BoardRentTable.tsx
 #: src/games/briscola/BriscolaTable.tsx
+#: src/games/goose/GooseTable.tsx
 #: src/games/habanero/HabaneroTable.tsx
 #: src/games/ludo/LudoTable.tsx
-#: src/games/oca/OcaTable.tsx
 #: src/games/scartino/ScartinoTable.tsx
-#: src/games/tris/TrisLocal.tsx
+#: src/games/tictactoe/TicTacToeLocal.tsx
 msgid "Vince {name}!"
 msgstr "{name} wins!"
 
@@ -6449,14 +6449,14 @@ msgstr "Choose what to sell or mortgage"
 #: src/games/domino/DominoTable.tsx
 #: src/games/farkle/FarkleTable.tsx
 #: src/games/fivedice/FiveDiceTable.tsx
+#: src/games/goose/GooseTable.tsx
 #: src/games/habanero/HabaneroTable.tsx
 #: src/games/kaboo/KabooTable.tsx
 #: src/games/ludo/LudoTable.tsx
-#: src/games/oca/OcaTable.tsx
 #: src/games/rubamazzo/RubamazzoTable.tsx
 #: src/games/scartino/ScartinoTable.tsx
 #: src/games/scopa/ScopaTable.tsx
-#: src/games/tris/TrisOnline.tsx
+#: src/games/tictactoe/TicTacToeOnline.tsx
 msgid "Tocca a {name}…"
 msgstr "{name}'s turn…"
 
@@ -6605,8 +6605,8 @@ msgid "Colore"
 msgstr "Colour"
 
 #: src/games/boardrent/BoardRentTable.tsx
+#: src/games/checkers/CheckersTable.tsx
 #: src/games/chess/ChessTable.tsx
-#: src/games/dama/DamaTable.tsx
 msgid "{name} propone la patta"
 msgstr "{name} offers a draw"
 
@@ -7048,8 +7048,8 @@ msgid "Non ci sono abbastanza Gocce per lo scambio"
 msgstr "There aren't enough Drops for the trade"
 
 #: src/games/briscola/BriscolaLocal.tsx
+#: src/games/goose/GooseLocal.tsx
 #: src/games/ludo/LudoLocal.tsx
-#: src/games/oca/OcaLocal.tsx
 #: src/games/rubamazzo/RubamazzoLocal.tsx
 #: src/games/scartino/ScartinoLocal.tsx
 #: src/games/scopa/ScopaLocal.tsx
@@ -7070,16 +7070,16 @@ msgid "Compagno"
 msgstr "Partner"
 
 #: src/games/briscola/BriscolaLocal.tsx
+#: src/games/checkers/CheckersLocal.tsx
 #: src/games/chess/ChessLocal.tsx
-#: src/games/dama/DamaLocal.tsx
 #: src/games/farkle/FarkleLocal.tsx
-#: src/games/forza4/Forza4Local.tsx
+#: src/games/line4/Line4Local.tsx
 #: src/games/memory/MemoryLocal.tsx
 #: src/games/mole/LocalDuel.tsx
 #: src/games/rubamazzo/RubamazzoLocal.tsx
 #: src/games/scartino/ScartinoLocal.tsx
 #: src/games/scopa/ScopaLocal.tsx
-#: src/games/tris/TrisLocal.tsx
+#: src/games/tictactoe/TicTacToeLocal.tsx
 #: src/marathon/MarathonLocal.tsx
 msgid "Giocatore {n}"
 msgstr "Player {n}"
@@ -7096,13 +7096,13 @@ msgid "Tocca per vedere le carte"
 msgstr "Tap to see the cards"
 
 #: src/games/briscola/BriscolaLocal.tsx
+#: src/games/checkers/CheckersLocal.tsx
 #: src/games/chess/ChessLocal.tsx
-#: src/games/dama/DamaLocal.tsx
-#: src/games/forza4/Forza4Local.tsx
+#: src/games/line4/Line4Local.tsx
 #: src/games/memory/MemoryLocal.tsx
 #: src/games/rubamazzo/RubamazzoLocal.tsx
 #: src/games/solitaire/SolitaireLocal.tsx
-#: src/games/tris/TrisLocal.tsx
+#: src/games/tictactoe/TicTacToeLocal.tsx
 msgid "Pari"
 msgstr "Draws"
 
@@ -7113,19 +7113,19 @@ msgid "Cambia numero di avversari"
 msgstr "Change number of opponents"
 
 #: src/games/briscola/BriscolaLocal.tsx
+#: src/games/goose/GooseLocal.tsx
 #: src/games/ludo/LudoLocal.tsx
-#: src/games/oca/OcaLocal.tsx
 #: src/games/scartino/ScartinoLocal.tsx
 msgid "Cambia numero di giocatori"
 msgstr "Change number of players"
 
 #: src/games/briscola/BriscolaLocal.tsx
+#: src/games/goose/GooseLocal.tsx
 #: src/games/ludo/LudoLocal.tsx
-#: src/games/oca/OcaLocal.tsx
 #: src/games/rubamazzo/RubamazzoLocal.tsx
 #: src/games/scartino/ScartinoLocal.tsx
 #: src/games/scopa/ScopaLocal.tsx
-#: src/games/tris/TrisLocal.tsx
+#: src/games/tictactoe/TicTacToeLocal.tsx
 msgid "Le partite contro la CPU non assegnano punti in classifica."
 msgstr "Games against the CPU do not count towards the leaderboard."
 
@@ -7757,14 +7757,202 @@ msgstr "Casual"
 msgid "Logica"
 msgstr "Logic"
 
+#: src/games/checkers/CheckersBoard.tsx
+#: src/games/chess/pieces.tsx
+msgid "bianco"
+msgstr "white"
+
+#: src/games/checkers/CheckersBoard.tsx
+msgid "rosso"
+msgstr "red"
+
+#: src/games/checkers/CheckersBoard.tsx
+msgid "dama bianca"
+msgstr "white king"
+
+#: src/games/checkers/CheckersBoard.tsx
+msgid "dama rossa"
+msgstr "red king"
+
+#: src/games/checkers/CheckersBoard.tsx
+msgid "pedina bianca"
+msgstr "white man"
+
+#: src/games/checkers/CheckersBoard.tsx
+msgid "pedina rossa"
+msgstr "red man"
+
+#: src/games/checkers/CheckersBoard.tsx
+msgid "Damiera"
+msgstr "Board"
+
+#: src/games/checkers/CheckersBoard.tsx
+#: src/games/chess/ChessBoard.tsx
+msgid "{name}: muovi qui"
+msgstr "{name}: move here"
+
+#: src/games/checkers/CheckersLocal.tsx
+#: src/games/chess/ChessLocal.tsx
+#: src/games/line4/Line4Local.tsx
+#: src/games/memory/MemoryLocal.tsx
+msgid "Partita a due sullo stesso dispositivo"
+msgstr "Two players on the same device"
+
+#: src/games/checkers/CheckersRules.tsx
+msgid "Catturare tutti i pezzi dell'avversario, o lasciarlo senza mosse possibili."
+msgstr "Capture all the opponent's pieces, or leave them with no possible moves."
+
+#: src/games/checkers/CheckersRules.tsx
+msgid "Si gioca in due su una damiera 8×8, con la casella scura in basso a destra. Ognuno ha <0>12 pedine</0> sulle caselle scure delle tre righe più vicine: uno le <1>bianche</1>, l'altro le <2>rosse</2>. Muove per primo il bianco, poi si gioca a turno."
+msgstr "Two players on an 8×8 board, with the dark square in the bottom right corner. Each has <0>12 men</0> on the dark squares of the three nearest rows: one the <1>white</1> ones, the other the <2>red</2> ones. White moves first, then the players take turns."
+
+#: src/games/checkers/CheckersRules.tsx
+msgid "La posizione di partenza: si gioca solo sulle caselle scure."
+msgstr "The starting position: only the dark squares are used."
+
+#: src/games/checkers/CheckersRules.tsx
+msgid "Le <0>pedine</0> si muovono di una casella in diagonale, <1>solo in avanti</1>. Si catturano i pezzi avversari saltandoli: il pezzo da prendere deve essere vicino in diagonale, con la casella dopo libera. Se dopo il salto si può prendere ancora, si continua nella stessa mossa (presa multipla)."
+msgstr "<0>Men</0> move one square diagonally, <1>forward only</1>. You capture the opponent's pieces by jumping over them: the piece must be diagonally next to yours, with the square behind it free. If after the jump you can capture again, you go on in the same move (multiple capture)."
+
+#: src/games/checkers/CheckersRules.tsx
+msgid "La pedina avanza in diagonale; poi salta quella rossa e la cattura."
+msgstr "The man moves forward diagonally; then it jumps the red one and captures it."
+
+#: src/games/checkers/CheckersRules.tsx
+msgid "Una pedina che arriva sull'ultima riga diventa <0>dama</0> (con la corona). La dama si muove e prende di una casella in diagonale <1>in tutte le direzioni</1>, anche all'indietro. Le pedine <2>non possono prendere le dame</2>, a meno che non lo permetta l'opzione qui sotto."
+msgstr "A man reaching the last row becomes a <0>king</0> (with the crown). The king moves and captures one square diagonally <1>in every direction</1>, backwards too. Men <2>can't capture kings</2>, unless the option below allows it."
+
+#: src/games/checkers/CheckersRules.tsx
+msgid "La dama va avanti e indietro; la pedina non può prendere la dama rossa."
+msgstr "The king goes forward and back; the man can't capture the red king."
+
+#: src/games/checkers/CheckersRules.tsx
+msgid "Prima della partita si sceglie la regola della presa:"
+msgstr "Before the game you choose the capture rule:"
+
+#: src/games/checkers/CheckersRules.tsx
+msgid "<0>Con presa obbligatoria</0> (classica): se puoi prendere, devi farlo, scegliendo per forza la presa migliore: quella che cattura più pezzi; a parità, quella fatta con la dama; poi quella che prende più dame; poi quella che incontra prima una dama."
+msgstr "<0>Forced captures</0> (classic): if you can capture, you must, and with the best capture: the one taking the most pieces; if equal, the one made with a king; then the one taking the most kings; then the one meeting a king first."
+
+#: src/games/checkers/CheckersRules.tsx
+msgid "<0>Senza presa obbligatoria</0> (facoltativa): puoi prendere oppure muovere un altro pezzo. Se prendi, la presa continua finché è possibile."
+msgstr "<0>Optional captures</0>: you can capture or move another piece. If you capture, the capture goes on as long as it can."
+
+#: src/games/checkers/CheckersRules.tsx
+msgid "Presa obbligatoria: si deve prendere due pezzi, non uno solo."
+msgstr "Forced captures: you must take two pieces, not just one."
+
+#: src/games/checkers/CheckersRules.tsx
+msgid "Con l'opzione <0>Le pedine possono prendere le dame</0> (spenta di solito) anche le pedine possono catturare le dame avversarie, come nelle altre varianti della dama."
+msgstr "With the option <0>Men can capture kings</0> (usually off) men can capture the opponent's kings too, as in other kinds of checkers."
+
+#: src/games/checkers/CheckersRules.tsx
+#: src/games/line4/Line4Rules.tsx
+msgid "Si sceglie anche il tempo:"
+msgstr "You also choose the time:"
+
+#: src/games/checkers/CheckersRules.tsx
+#: src/games/line4/Line4Rules.tsx
+msgid "senza limiti;"
+msgstr "no limit;"
+
+#: src/games/checkers/CheckersRules.tsx
+msgid "un tempo per ogni mossa: se finisce, si gioca una mossa a caso;"
+msgstr "a time for each move: if it runs out, a random move is played;"
+
+#: src/games/checkers/CheckersRules.tsx
+#: src/games/line4/Line4Rules.tsx
+msgid "alcuni minuti a testa, come negli scacchi: il tuo orologio scorre solo nel tuo turno e chi resta senza tempo perde."
+msgstr "a few minutes each, as in chess: your clock only runs on your turn and whoever runs out of time loses."
+
+#: src/games/checkers/CheckersRules.tsx
+msgid "Vince chi cattura tutti i pezzi avversari, o chi lascia l'avversario senza mosse: chi non può muovere perde."
+msgstr "Whoever captures all the opponent's pieces wins, or leaves the opponent with no moves: who can't move loses."
+
+#: src/games/checkers/CheckersRules.tsx
+msgid "La partita finisce in patta (pareggio) se i giocatori sono d'accordo: nel tuo turno puoi proporla con «Proponi la patta» e l'altro la accetta o la rifiuta (muovere vale come rifiuto)."
+msgstr "The game ends in a draw if the players agree: on your turn you can offer it with “Offer a draw” and the other accepts or declines it (moving counts as declining)."
+
+#: src/games/checkers/CheckersRules.tsx
+msgid "È patta anche quando la stessa posizione si ripete {CHECKERS_REPETITIONS} volte, o dopo {CHECKERS_QUIET_MOVES} mosse a testa senza prese né pedine mosse."
+msgstr "It's also a draw when the same position comes up {CHECKERS_REPETITIONS} times, or after {CHECKERS_QUIET_MOVES} moves each with no captures and no man moved."
+
+#: src/games/checkers/CheckersRules.tsx
+#: src/games/chess/ChessRules.tsx
+msgid "Contro il computer la partita è un allenamento: non assegna punti né progressi."
+msgstr "Against the computer the game is practice: it gives no points or progress."
+
+#: src/games/checkers/CheckersTable.tsx
+msgid "Tempo scaduto: mossa a caso"
+msgstr "Time's up: random move"
+
+#: src/games/checkers/CheckersTable.tsx
+msgid "Presa!"
+msgstr "Capture!"
+
+#: src/games/checkers/CheckersTable.tsx
+msgid "Presa multipla: {n} pezzi!"
+msgstr "Multiple capture: {n} pieces!"
+
+#: src/games/checkers/CheckersTable.tsx
+msgid "Pedina promossa a dama!"
+msgstr "Man crowned king!"
+
+#: src/games/checkers/CheckersTable.tsx
+msgid "Devi prendere"
+msgstr "You must capture"
+
+#: src/games/checkers/CheckersTable.tsx
+msgid "Nessun pezzo rimasto"
+msgstr "No pieces left"
+
+#: src/games/checkers/CheckersTable.tsx
+#: src/games/chess/ChessTable.tsx
+#: src/games/hangman/HangmanOnline.tsx
+#: src/games/line4/Line4Table.tsx
+#: src/games/mole/LocalMole.tsx
+msgid "Tempo scaduto!"
+msgstr "Time's up!"
+
+#: src/games/checkers/CheckersTable.tsx
+#: src/games/chess/ChessTable.tsx
+msgid "Patta per accordo"
+msgstr "Draw by agreement"
+
+#: src/games/checkers/CheckersTable.tsx
+#: src/games/chess/ChessTable.tsx
+msgid "Patta: stessa posizione ripetuta tre volte"
+msgstr "Draw: same position three times"
+
+#: src/games/checkers/CheckersTable.tsx
+msgid "Patta: troppe mosse senza prese né pedine mosse"
+msgstr "Draw: too many moves without captures or men moved"
+
+#: src/games/checkers/CheckersTable.tsx
+#: src/games/chess/ChessTable.tsx
+#: src/games/line4/Line4Table.tsx
+msgid "Tempo di {name}"
+msgstr "{name}'s time"
+
+#: src/games/checkers/CheckersTable.tsx
+msgid "Pezzi"
+msgstr "Pieces"
+
+#: src/games/checkers/CheckersTable.tsx
+#: src/games/domino/DominoTable.tsx
+#: src/games/kaboo/KabooTable.tsx
+#: src/games/line4/Line4Table.tsx
+msgid "Tempo per la mossa"
+msgstr "Time for the move"
+
+#: src/games/checkers/CheckersTable.tsx
+#: src/games/chess/ChessTable.tsx
+msgid "Proponi la patta"
+msgstr "Offer a draw"
+
 #: src/games/chess/ChessBoard.tsx
 msgid "Scacchiera"
 msgstr "Chessboard"
-
-#: src/games/chess/ChessBoard.tsx
-#: src/games/dama/DamaBoard.tsx
-msgid "{name}: muovi qui"
-msgstr "{name}: move here"
 
 #: src/games/chess/ChessBoard.tsx
 msgid "Promozione del pedone"
@@ -7773,13 +7961,6 @@ msgstr "Pawn promotion"
 #: src/games/chess/ChessBoard.tsx
 msgid "Promuovi il pedone a:"
 msgstr "Promote the pawn to:"
-
-#: src/games/chess/ChessLocal.tsx
-#: src/games/dama/DamaLocal.tsx
-#: src/games/forza4/Forza4Local.tsx
-#: src/games/memory/MemoryLocal.tsx
-msgid "Partita a due sullo stesso dispositivo"
-msgstr "Two players on the same device"
 
 #: src/games/chess/ChessLocal.tsx
 msgid "Il computer si sta preparando…"
@@ -7921,11 +8102,6 @@ msgstr "if time runs out but the opponent no longer has the pieces to checkmate;
 msgid "per accordo: nel tuo turno puoi proporla con «Proponi la patta» e l'altro la accetta o la rifiuta (muovere vale come rifiuto)."
 msgstr "by agreement: on your turn you can offer it with «Offer a draw» and the other player accepts or declines (moving counts as declining)."
 
-#: src/games/chess/ChessRules.tsx
-#: src/games/dama/DamaRules.tsx
-msgid "Contro il computer la partita è un allenamento: non assegna punti né progressi."
-msgstr "Against the computer the game is practice: it gives no points or progress."
-
 #: src/games/chess/ChessTable.tsx
 msgid "Scacco!"
 msgstr "Check!"
@@ -7951,11 +8127,6 @@ msgid "Patta per stallo: nessuna mossa possibile senza essere sotto scacco"
 msgstr "Stalemate: a draw, no legal move and not in check"
 
 #: src/games/chess/ChessTable.tsx
-#: src/games/dama/DamaTable.tsx
-msgid "Patta: stessa posizione ripetuta tre volte"
-msgstr "Draw: same position three times"
-
-#: src/games/chess/ChessTable.tsx
 msgid "Patta: {CHESS_QUIET_MOVES} mosse a testa senza catture né pedoni mossi"
 msgstr "Draw: {CHESS_QUIET_MOVES} moves each with no captures or pawn moves"
 
@@ -7964,40 +8135,16 @@ msgid "Patta: pezzi insufficienti per dare scacco matto"
 msgstr "Draw: not enough pieces to checkmate"
 
 #: src/games/chess/ChessTable.tsx
-#: src/games/dama/DamaTable.tsx
-#: src/games/forza4/Forza4Table.tsx
-#: src/games/hangman/HangmanOnline.tsx
-#: src/games/mole/LocalMole.tsx
-msgid "Tempo scaduto!"
-msgstr "Time's up!"
-
-#: src/games/chess/ChessTable.tsx
 msgid "Tempo scaduto, ma l'avversario non può dare scacco matto: patta"
 msgstr "Time's up, but the opponent can't checkmate: draw"
-
-#: src/games/chess/ChessTable.tsx
-#: src/games/dama/DamaTable.tsx
-msgid "Patta per accordo"
-msgstr "Draw by agreement"
 
 #: src/games/chess/ChessTable.tsx
 msgid "{name} abbandona"
 msgstr "{name} gives up"
 
 #: src/games/chess/ChessTable.tsx
-#: src/games/dama/DamaTable.tsx
-#: src/games/forza4/Forza4Table.tsx
-msgid "Tempo di {name}"
-msgstr "{name}'s time"
-
-#: src/games/chess/ChessTable.tsx
 msgid "Pezzi catturati"
 msgstr "Captured pieces"
-
-#: src/games/chess/ChessTable.tsx
-#: src/games/dama/DamaTable.tsx
-msgid "Proponi la patta"
-msgstr "Offer a draw"
 
 #: src/games/chess/ChessTable.tsx
 #: src/games/solitaire/SolitaireSolo.tsx
@@ -8062,155 +8209,8 @@ msgid "pedone nero"
 msgstr "black pawn"
 
 #: src/games/chess/pieces.tsx
-#: src/games/dama/DamaBoard.tsx
-msgid "bianco"
-msgstr "white"
-
-#: src/games/chess/pieces.tsx
 msgid "nero"
 msgstr "black"
-
-#: src/games/dama/DamaBoard.tsx
-msgid "rosso"
-msgstr "red"
-
-#: src/games/dama/DamaBoard.tsx
-msgid "dama bianca"
-msgstr "white king"
-
-#: src/games/dama/DamaBoard.tsx
-msgid "dama rossa"
-msgstr "red king"
-
-#: src/games/dama/DamaBoard.tsx
-msgid "pedina bianca"
-msgstr "white man"
-
-#: src/games/dama/DamaBoard.tsx
-msgid "pedina rossa"
-msgstr "red man"
-
-#: src/games/dama/DamaBoard.tsx
-msgid "Damiera"
-msgstr "Board"
-
-#: src/games/dama/DamaRules.tsx
-msgid "Catturare tutti i pezzi dell'avversario, o lasciarlo senza mosse possibili."
-msgstr "Capture all the opponent's pieces, or leave them with no possible moves."
-
-#: src/games/dama/DamaRules.tsx
-msgid "Si gioca in due su una damiera 8×8, con la casella scura in basso a destra. Ognuno ha <0>12 pedine</0> sulle caselle scure delle tre righe più vicine: uno le <1>bianche</1>, l'altro le <2>rosse</2>. Muove per primo il bianco, poi si gioca a turno."
-msgstr "Two players on an 8×8 board, with the dark square in the bottom right corner. Each has <0>12 men</0> on the dark squares of the three nearest rows: one the <1>white</1> ones, the other the <2>red</2> ones. White moves first, then the players take turns."
-
-#: src/games/dama/DamaRules.tsx
-msgid "La posizione di partenza: si gioca solo sulle caselle scure."
-msgstr "The starting position: only the dark squares are used."
-
-#: src/games/dama/DamaRules.tsx
-msgid "Le <0>pedine</0> si muovono di una casella in diagonale, <1>solo in avanti</1>. Si catturano i pezzi avversari saltandoli: il pezzo da prendere deve essere vicino in diagonale, con la casella dopo libera. Se dopo il salto si può prendere ancora, si continua nella stessa mossa (presa multipla)."
-msgstr "<0>Men</0> move one square diagonally, <1>forward only</1>. You capture the opponent's pieces by jumping over them: the piece must be diagonally next to yours, with the square behind it free. If after the jump you can capture again, you go on in the same move (multiple capture)."
-
-#: src/games/dama/DamaRules.tsx
-msgid "La pedina avanza in diagonale; poi salta quella rossa e la cattura."
-msgstr "The man moves forward diagonally; then it jumps the red one and captures it."
-
-#: src/games/dama/DamaRules.tsx
-msgid "Una pedina che arriva sull'ultima riga diventa <0>dama</0> (con la corona). La dama si muove e prende di una casella in diagonale <1>in tutte le direzioni</1>, anche all'indietro. Le pedine <2>non possono prendere le dame</2>, a meno che non lo permetta l'opzione qui sotto."
-msgstr "A man reaching the last row becomes a <0>king</0> (with the crown). The king moves and captures one square diagonally <1>in every direction</1>, backwards too. Men <2>can't capture kings</2>, unless the option below allows it."
-
-#: src/games/dama/DamaRules.tsx
-msgid "La dama va avanti e indietro; la pedina non può prendere la dama rossa."
-msgstr "The king goes forward and back; the man can't capture the red king."
-
-#: src/games/dama/DamaRules.tsx
-msgid "Prima della partita si sceglie la regola della presa:"
-msgstr "Before the game you choose the capture rule:"
-
-#: src/games/dama/DamaRules.tsx
-msgid "<0>Con presa obbligatoria</0> (classica): se puoi prendere, devi farlo, scegliendo per forza la presa migliore: quella che cattura più pezzi; a parità, quella fatta con la dama; poi quella che prende più dame; poi quella che incontra prima una dama."
-msgstr "<0>Forced captures</0> (classic): if you can capture, you must, and with the best capture: the one taking the most pieces; if equal, the one made with a king; then the one taking the most kings; then the one meeting a king first."
-
-#: src/games/dama/DamaRules.tsx
-msgid "<0>Senza presa obbligatoria</0> (facoltativa): puoi prendere oppure muovere un altro pezzo. Se prendi, la presa continua finché è possibile."
-msgstr "<0>Optional captures</0>: you can capture or move another piece. If you capture, the capture goes on as long as it can."
-
-#: src/games/dama/DamaRules.tsx
-msgid "Presa obbligatoria: si deve prendere due pezzi, non uno solo."
-msgstr "Forced captures: you must take two pieces, not just one."
-
-#: src/games/dama/DamaRules.tsx
-msgid "Con l'opzione <0>Le pedine possono prendere le dame</0> (spenta di solito) anche le pedine possono catturare le dame avversarie, come nelle altre varianti della dama."
-msgstr "With the option <0>Men can capture kings</0> (usually off) men can capture the opponent's kings too, as in other kinds of checkers."
-
-#: src/games/dama/DamaRules.tsx
-#: src/games/forza4/Forza4Rules.tsx
-msgid "Si sceglie anche il tempo:"
-msgstr "You also choose the time:"
-
-#: src/games/dama/DamaRules.tsx
-#: src/games/forza4/Forza4Rules.tsx
-msgid "senza limiti;"
-msgstr "no limit;"
-
-#: src/games/dama/DamaRules.tsx
-msgid "un tempo per ogni mossa: se finisce, si gioca una mossa a caso;"
-msgstr "a time for each move: if it runs out, a random move is played;"
-
-#: src/games/dama/DamaRules.tsx
-#: src/games/forza4/Forza4Rules.tsx
-msgid "alcuni minuti a testa, come negli scacchi: il tuo orologio scorre solo nel tuo turno e chi resta senza tempo perde."
-msgstr "a few minutes each, as in chess: your clock only runs on your turn and whoever runs out of time loses."
-
-#: src/games/dama/DamaRules.tsx
-msgid "Vince chi cattura tutti i pezzi avversari, o chi lascia l'avversario senza mosse: chi non può muovere perde."
-msgstr "Whoever captures all the opponent's pieces wins, or leaves the opponent with no moves: who can't move loses."
-
-#: src/games/dama/DamaRules.tsx
-msgid "La partita finisce in patta (pareggio) se i giocatori sono d'accordo: nel tuo turno puoi proporla con «Proponi la patta» e l'altro la accetta o la rifiuta (muovere vale come rifiuto)."
-msgstr "The game ends in a draw if the players agree: on your turn you can offer it with “Offer a draw” and the other accepts or declines it (moving counts as declining)."
-
-#: src/games/dama/DamaRules.tsx
-msgid "È patta anche quando la stessa posizione si ripete {DAMA_REPETITIONS} volte, o dopo {DAMA_QUIET_MOVES} mosse a testa senza prese né pedine mosse."
-msgstr "It's also a draw when the same position comes up {DAMA_REPETITIONS} times, or after {DAMA_QUIET_MOVES} moves each with no captures and no man moved."
-
-#: src/games/dama/DamaTable.tsx
-msgid "Tempo scaduto: mossa a caso"
-msgstr "Time's up: random move"
-
-#: src/games/dama/DamaTable.tsx
-msgid "Presa!"
-msgstr "Capture!"
-
-#: src/games/dama/DamaTable.tsx
-msgid "Presa multipla: {n} pezzi!"
-msgstr "Multiple capture: {n} pieces!"
-
-#: src/games/dama/DamaTable.tsx
-msgid "Pedina promossa a dama!"
-msgstr "Man crowned king!"
-
-#: src/games/dama/DamaTable.tsx
-msgid "Devi prendere"
-msgstr "You must capture"
-
-#: src/games/dama/DamaTable.tsx
-msgid "Nessun pezzo rimasto"
-msgstr "No pieces left"
-
-#: src/games/dama/DamaTable.tsx
-msgid "Patta: troppe mosse senza prese né pedine mosse"
-msgstr "Draw: too many moves without captures or men moved"
-
-#: src/games/dama/DamaTable.tsx
-msgid "Pezzi"
-msgstr "Pieces"
-
-#: src/games/dama/DamaTable.tsx
-#: src/games/domino/DominoTable.tsx
-#: src/games/forza4/Forza4Table.tsx
-#: src/games/kaboo/KabooTable.tsx
-msgid "Tempo per la mossa"
-msgstr "Time for the move"
 
 #: src/games/domino/DominoLocal.tsx
 msgid "4 giocatori"
@@ -8301,7 +8301,7 @@ msgid "{n} tessere"
 msgstr "{n} tiles"
 
 #: src/games/domino/DominoTable.tsx
-#: src/games/oca/OcaBoard.tsx
+#: src/games/goose/GooseBoard.tsx
 msgid "Pozzo"
 msgstr "Boneyard"
 
@@ -8440,12 +8440,12 @@ msgid "L'album di {owner}"
 msgstr "{owner}'s album"
 
 #: src/games/drawpass/DrawPassAlbums.tsx
-#: src/games/segreti/SegretiStories.tsx
+#: src/games/papersecrets/PaperSecretsStories.tsx
 msgid "Precedente"
 msgstr "Previous"
 
 #: src/games/drawpass/DrawPassAlbums.tsx
-#: src/games/segreti/SegretiStories.tsx
+#: src/games/papersecrets/PaperSecretsStories.tsx
 msgid "Fine"
 msgstr "Finish"
 
@@ -8466,12 +8466,12 @@ msgid "Turno {turn} di {turns}"
 msgstr "Turn {turn} of {turns}"
 
 #: src/games/drawpass/DrawPassOnline.tsx
-#: src/games/segreti/SegretiOnline.tsx
+#: src/games/papersecrets/PaperSecretsOnline.tsx
 msgid "Pronti: {ready}/{total}"
 msgstr "Ready: {ready}/{total}"
 
 #: src/games/drawpass/DrawPassOnline.tsx
-#: src/games/segreti/SegretiOnline.tsx
+#: src/games/papersecrets/PaperSecretsOnline.tsx
 msgid "Pronto"
 msgstr "Ready"
 
@@ -8649,7 +8649,7 @@ msgid "Scrivi cosa vedi"
 msgstr "Write what you see"
 
 #: src/games/drawpass/DrawPassTurn.tsx
-#: src/games/segreti/SegretiOnline.tsx
+#: src/games/papersecrets/PaperSecretsOnline.tsx
 msgid "Caratteri rimasti: {left}"
 msgstr "Characters left: {left}"
 
@@ -8796,7 +8796,7 @@ msgid "Se tutti e 6 i dadi hanno fatto punti, li rilanci tutti tenendo i punti a
 msgstr "If all 6 dice have scored, you roll them all again and keep the points collected."
 
 #: src/games/farkle/FarkleRules.tsx
-#: src/games/forza4/Forza4Rules.tsx
+#: src/games/line4/Line4Rules.tsx
 #: src/games/mole/RulesMole.tsx
 msgid "Prima della partita si sceglie la modalità:"
 msgstr "Before the game you choose the mode:"
@@ -8909,7 +8909,7 @@ msgstr "Farkle: {dice}"
 
 #: src/games/farkle/FarkleTable.tsx
 #: src/games/fivedice/FiveDiceTable.tsx
-#: src/games/oca/OcaTable.tsx
+#: src/games/goose/GooseTable.tsx
 msgid "Tocca i dadi per lanciarli"
 msgstr "Tap the dice to roll them"
 
@@ -9242,88 +9242,206 @@ msgstr "5 Dice (50)"
 msgid "Chance"
 msgstr "Chance"
 
-#: src/games/forza4/Forza4Board.tsx
-#: src/games/scartino/ScartinoCard.tsx
-msgid "rosa"
-msgstr "Pink"
+#: src/games/goose/GooseBoard.tsx
+msgid "Partenza"
+msgstr "Start"
 
-#: src/games/forza4/Forza4Board.tsx
-msgid "giallo"
-msgstr "yellow"
+#: src/games/goose/GooseBoard.tsx
+msgid "Arrivo"
+msgstr "Finish"
 
-#: src/games/forza4/Forza4Board.tsx
-msgid "Colonna {n}: piena"
-msgstr "Column {n}: full"
+#: src/games/goose/GooseBoard.tsx
+msgid "Oca: raddoppia il lancio"
+msgstr "Goose: double your roll"
 
-#: src/games/forza4/Forza4Board.tsx
-msgid "Colonna {n}"
-msgstr "Column {n}"
+#: src/games/goose/GooseBoard.tsx
+msgid "Ponte: vai alla casella {to}"
+msgstr "Bridge: go to square {to}"
 
-#: src/games/forza4/Forza4Local.tsx
-#: src/games/habanero/HabaneroTable.tsx
-#: src/games/hangman/HangmanLocal.tsx
-msgid "Tempo scaduto"
-msgstr "Time's up"
+#: src/games/goose/GooseBoard.tsx
+msgid "Scala: sali alla casella {to}"
+msgstr "Ladder: climb to square {to}"
 
-#: src/games/forza4/Forza4Rules.tsx
-msgid "Mettere in fila quattro dischi del tuo colore prima dell'avversario."
-msgstr "Line up four discs of your color before your opponent."
+#: src/games/goose/GooseBoard.tsx
+msgid "Scala: scendi alla casella {to}"
+msgstr "Ladder: slide down to square {to}"
 
-#: src/games/forza4/Forza4Rules.tsx
-msgid "Si gioca in due su una griglia verticale: uno ha i dischi <0>rosa</0>, l'altro quelli <1>gialli</1>. Comincia il rosa, poi a turno ognuno sceglie una colonna e il disco cade fino al posto libero più in basso."
-msgstr "Two players share an upright grid: one has the <0>pink</0> discs, the other the <1>yellow</1> ones. Pink goes first, then in turn each player picks a column and the disc falls to the lowest free spot."
+#: src/games/goose/GooseBoard.tsx
+msgid "Avanti fino alla casella {to}"
+msgstr "Forward to square {to}"
 
-#: src/games/forza4/Forza4Rules.tsx
-msgid "Il disco scende sempre fino in fondo alla colonna, sopra quelli già caduti."
-msgstr "The disc always falls to the bottom of the column, on top of those already there."
+#: src/games/goose/GooseBoard.tsx
+msgid "Indietro fino alla casella {to}"
+msgstr "Back to square {to}"
 
-#: src/games/forza4/Forza4Rules.tsx
-msgid "<0>Classica</0>: la griglia di sempre, 7 colonne per 6 righe."
-msgstr "<0>Classic</0>: the usual grid, 7 columns by 6 rows."
+#: src/games/goose/GooseBoard.tsx
+msgid "Labirinto: torna alla casella {to}"
+msgstr "Maze: back to square {to}"
 
-#: src/games/forza4/Forza4Rules.tsx
-msgid "<0>Griglia grande</0>: 8 o 9 colonne per 7 righe, per partite più lunghe e strategiche."
-msgstr "<0>Big grid</0>: 8 or 9 columns by 7 rows, for longer and more strategic games."
+#: src/games/goose/GooseBoard.tsx
+msgid "Scheletro: torna alla casella {to}"
+msgstr "Skeleton: back to square {to}"
 
-#: src/games/forza4/Forza4Rules.tsx
-msgid "<0>Rimozione riga</0>: quando la riga più in basso si riempie del tutto, di qualsiasi colore, sparisce e tutti i dischi sopra scendono di un posto."
-msgstr "<0>Row removal</0>: when the bottom row is completely full, whatever the colors, it disappears and all the discs above drop down one spot."
+#: src/games/goose/GooseBoard.tsx
+msgid "Locanda: fermo 1 turno"
+msgstr "Inn: miss 1 turn"
 
-#: src/games/forza4/Forza4Rules.tsx
-msgid "Rimozione riga: la riga piena sparisce e i dischi sopra scendono."
-msgstr "Row removal: the full row disappears and the discs above drop down."
+#: src/games/goose/GooseBoard.tsx
+msgid "Prigione: fermo {n} turni"
+msgstr "Prison: miss {n} turns"
 
-#: src/games/forza4/Forza4Rules.tsx
-msgid "un tempo per ogni mossa: se finisce, il disco va in una colonna a caso;"
-msgstr "a time for each move: if it runs out, the disc goes in a random column;"
+#: src/games/goose/GooseBoard.tsx
+msgid "Pozzo: fermo finché non arriva un altro giocatore"
+msgstr "Well: stuck until another player arrives"
 
-#: src/games/forza4/Forza4Rules.tsx
-msgid "Vince chi mette in fila per primo quattro dischi del suo colore: in orizzontale, in verticale o in diagonale."
-msgstr "The first to line up four discs of their color wins: horizontally, vertically or diagonally."
+#: src/games/goose/GooseBoard.tsx
+msgid "Oca"
+msgstr "Goose"
 
-#: src/games/forza4/Forza4Rules.tsx
-msgid "Quattro in fila in orizzontale, in verticale e in diagonale."
-msgstr "Four in a row horizontally, vertically and diagonally."
+#: src/games/goose/GooseBoard.tsx
+msgid "Ponte"
+msgstr "Bridge"
 
-#: src/games/forza4/Forza4Rules.tsx
-msgid "Se la griglia si riempie senza nessuna fila di quattro, la partita finisce in pareggio."
-msgstr "If the grid fills up without any line of four, the game is a draw."
+#: src/games/goose/GooseBoard.tsx
+msgid "Indietro"
+msgstr "Back"
 
-#: src/games/forza4/Forza4Rules.tsx
-msgid "Con la rimozione della riga la griglia non si riempie mai: dopo {limit} mosse senza un vincitore (il doppio delle caselle) è pareggio."
-msgstr "With row removal the grid never fills up: after {limit} moves without a winner (twice the number of spots) it's a draw."
+#: src/games/goose/GooseBoard.tsx
+msgid "Labirinto"
+msgstr "Maze"
 
-#: src/games/forza4/Forza4Table.tsx
-msgid "Tempo scaduto: disco in una colonna a caso"
-msgstr "Time's up: disc dropped in a random column"
+#: src/games/goose/GooseBoard.tsx
+msgid "Scheletro"
+msgstr "Skeleton"
 
-#: src/games/forza4/Forza4Table.tsx
-msgid "Riga completa: eliminata!"
-msgstr "Row complete: removed!"
+#: src/games/goose/GooseBoard.tsx
+msgid "Locanda"
+msgstr "Inn"
 
-#: src/games/forza4/Forza4Table.tsx
-msgid "{left, plural, one {Ultima mossa prima del pareggio} other {# mosse prima del pareggio}}"
-msgstr "{left, plural, one {Last move before the draw} other {# moves before the draw}}"
+#: src/games/goose/GooseBoard.tsx
+msgid "Prigione"
+msgstr "Prison"
+
+#: src/games/goose/GooseBoard.tsx
+msgid "Tabellone del Gioco dell'Oca"
+msgstr "Game of the Goose board"
+
+#: src/games/goose/GooseBoard.tsx
+msgid "Via"
+msgstr "Go"
+
+#: src/games/goose/GooseLocal.tsx
+msgid "Lancia i due dadi e arriva per primo alla casella 63, con il numero esatto."
+msgstr "Roll the two dice and be the first to reach square 63, with the exact number."
+
+#: src/games/goose/GooseRules.tsx
+msgid "Arrivare per primo alla casella {goal}, in fondo al percorso a spirale."
+msgstr "Be the first to reach square {goal}, at the end of the spiral path."
+
+#: src/games/goose/GooseRules.tsx
+msgid "Si gioca da 2 a 4, ognuno con la sua pedina. A turno lanci i due dadi e avanzi di tante caselle quanto è la loro somma. Alcune caselle hanno un effetto:"
+msgstr "2 to 4 players, each with a pawn. In turn you roll the two dice and move forward as many squares as their sum. Some squares have an effect:"
+
+#: src/games/goose/GooseRules.tsx
+msgid "Per arrivare serve il numero <0>esatto</0>: i passi in più li fai all'indietro, rimbalzando dall'arrivo."
+msgstr "To finish you need the <0>exact</0> number: extra steps are walked backwards, bouncing off the finish."
+
+#: src/games/goose/GooseRules.tsx
+msgid "<0>Oca</0> ({geese}): avanzi di nuovo dello stesso numero, raddoppiando il lancio."
+msgstr "<0>Goose</0> ({geese}): move again by the same number, doubling your roll."
+
+#: src/games/goose/GooseRules.tsx
+msgid "<0>Scala</0> ({ladders}): ai piedi sali subito in cima, ma se ti fermi in cima scendi giù."
+msgstr "<0>Ladder</0> ({ladders}): at its foot you climb straight to the top, but if you stop at the top you slide down."
+
+#: src/games/goose/GooseRules.tsx
+msgid "<0>Ponte</0>: passi il fiume e vai avanti fino alla casella indicata."
+msgstr "<0>Bridge</0>: cross the river and go forward to the square shown."
+
+#: src/games/goose/GooseRules.tsx
+msgid "<0>Avanti</0>: vai alla casella indicata dalla freccia."
+msgstr "<0>Forward</0>: go to the square shown by the arrow."
+
+#: src/games/goose/GooseRules.tsx
+msgid "<0>Indietro</0>: torni alla casella indicata dalla freccia."
+msgstr "<0>Back</0>: go back to the square shown by the arrow."
+
+#: src/games/goose/GooseRules.tsx
+msgid "<0>Labirinto</0>: ti perdi e torni indietro."
+msgstr "<0>Maze</0>: you get lost and go back."
+
+#: src/games/goose/GooseRules.tsx
+msgid "<0>Scheletro</0>: ricominci dalla casella 1."
+msgstr "<0>Skeleton</0>: start again from square 1."
+
+#: src/games/goose/GooseRules.tsx
+msgid "<0>Locanda</0>: resti fermo 1 turno."
+msgstr "<0>Inn</0>: miss 1 turn."
+
+#: src/games/goose/GooseRules.tsx
+msgid "<0>Prigione</0>: resti fermo 2 turni."
+msgstr "<0>Prison</0>: miss 2 turns."
+
+#: src/games/goose/GooseRules.tsx
+msgid "<0>Pozzo</0>: resti fermo finché un altro giocatore non ci cade e ti libera, al massimo {well} turni."
+msgstr "<0>Well</0>: you're stuck until another player falls in and frees you, {well} turns at most."
+
+#: src/games/goose/GooseRules.tsx
+msgid "Chi deve stare fermo salta il turno: i dadi passano al giocatore dopo."
+msgstr "Whoever must stay still misses their turn: the dice pass to the next player."
+
+#: src/games/goose/GooseRules.tsx
+msgid "Gli effetti valgono anche quando ci arrivi con un'oca o rimbalzando."
+msgstr "Effects also apply when you land there with a goose or by bouncing."
+
+#: src/games/goose/GooseRules.tsx
+msgid "Vince chi arriva per primo esattamente sulla casella {goal}. Non ci sono punti: conta solo arrivare."
+msgstr "The first to land exactly on square {goal} wins. There are no points: only finishing counts."
+
+#: src/games/goose/GooseTable.tsx
+msgid "Troppo lungo: rimbalza indietro dall'arrivo"
+msgstr "Too far: bounces back off the finish"
+
+#: src/games/goose/GooseTable.tsx
+msgid "Arrivo!"
+msgstr "Finish!"
+
+#: src/games/goose/GooseTable.tsx
+msgid "{square}: {name} è libero"
+msgstr "{square}: {name} is free"
+
+#: src/games/goose/GooseTable.tsx
+msgid "Hai fatto {total}"
+msgstr "You rolled {total}"
+
+#: src/games/goose/GooseTable.tsx
+msgid "{name} ha fatto {total}"
+msgstr "{name} rolled {total}"
+
+#: src/games/goose/GooseTable.tsx
+msgid "Tocca a te: lancia i dadi"
+msgstr "Your turn: roll the dice"
+
+#: src/games/goose/GooseTable.tsx
+msgid "{name}: lancia i dadi"
+msgstr "{name}: roll the dice"
+
+#: src/games/goose/GooseTable.tsx
+#: src/games/scartino/ScartinoTable.tsx
+msgid "{name} salta il turno"
+msgstr "{name} misses a turn"
+
+#: src/games/goose/GooseTable.tsx
+msgid "Turni da saltare"
+msgstr "Turns to miss"
+
+#: src/games/goose/GooseTable.tsx
+msgid "Casella"
+msgstr "Square"
+
+#: src/games/goose/GooseTable.tsx
+msgid "Dadi: {a} e {b}"
+msgstr "Dice: {a} and {b}"
 
 #: src/games/habanero/HabaneroCard.tsx
 #: src/games/index.ts
@@ -9695,6 +9813,12 @@ msgstr "You're out of the game!"
 #: src/games/habanero/HabaneroTable.tsx
 msgid "{name} è fuori dalla partita!"
 msgstr "{name} is out of the game!"
+
+#: src/games/habanero/HabaneroTable.tsx
+#: src/games/hangman/HangmanLocal.tsx
+#: src/games/line4/Line4Local.tsx
+msgid "Tempo scaduto"
+msgstr "Time's up"
 
 #: src/games/habanero/HabaneroTable.tsx
 msgid "Tempo scaduto per {name}"
@@ -10749,6 +10873,83 @@ msgstr "Hand"
 msgid "Non è stato possibile caricare il gioco. Controlla la connessione."
 msgstr "The game couldn't be loaded. Check your connection."
 
+#: src/games/line4/Line4Board.tsx
+#: src/games/scartino/ScartinoCard.tsx
+msgid "rosa"
+msgstr "Pink"
+
+#: src/games/line4/Line4Board.tsx
+msgid "giallo"
+msgstr "yellow"
+
+#: src/games/line4/Line4Board.tsx
+msgid "Colonna {n}: piena"
+msgstr "Column {n}: full"
+
+#: src/games/line4/Line4Board.tsx
+msgid "Colonna {n}"
+msgstr "Column {n}"
+
+#: src/games/line4/Line4Rules.tsx
+msgid "Mettere in fila quattro dischi del tuo colore prima dell'avversario."
+msgstr "Line up four discs of your color before your opponent."
+
+#: src/games/line4/Line4Rules.tsx
+msgid "Si gioca in due su una griglia verticale: uno ha i dischi <0>rosa</0>, l'altro quelli <1>gialli</1>. Comincia il rosa, poi a turno ognuno sceglie una colonna e il disco cade fino al posto libero più in basso."
+msgstr "Two players share an upright grid: one has the <0>pink</0> discs, the other the <1>yellow</1> ones. Pink goes first, then in turn each player picks a column and the disc falls to the lowest free spot."
+
+#: src/games/line4/Line4Rules.tsx
+msgid "Il disco scende sempre fino in fondo alla colonna, sopra quelli già caduti."
+msgstr "The disc always falls to the bottom of the column, on top of those already there."
+
+#: src/games/line4/Line4Rules.tsx
+msgid "<0>Classica</0>: la griglia di sempre, 7 colonne per 6 righe."
+msgstr "<0>Classic</0>: the usual grid, 7 columns by 6 rows."
+
+#: src/games/line4/Line4Rules.tsx
+msgid "<0>Griglia grande</0>: 8 o 9 colonne per 7 righe, per partite più lunghe e strategiche."
+msgstr "<0>Big grid</0>: 8 or 9 columns by 7 rows, for longer and more strategic games."
+
+#: src/games/line4/Line4Rules.tsx
+msgid "<0>Rimozione riga</0>: quando la riga più in basso si riempie del tutto, di qualsiasi colore, sparisce e tutti i dischi sopra scendono di un posto."
+msgstr "<0>Row removal</0>: when the bottom row is completely full, whatever the colors, it disappears and all the discs above drop down one spot."
+
+#: src/games/line4/Line4Rules.tsx
+msgid "Rimozione riga: la riga piena sparisce e i dischi sopra scendono."
+msgstr "Row removal: the full row disappears and the discs above drop down."
+
+#: src/games/line4/Line4Rules.tsx
+msgid "un tempo per ogni mossa: se finisce, il disco va in una colonna a caso;"
+msgstr "a time for each move: if it runs out, the disc goes in a random column;"
+
+#: src/games/line4/Line4Rules.tsx
+msgid "Vince chi mette in fila per primo quattro dischi del suo colore: in orizzontale, in verticale o in diagonale."
+msgstr "The first to line up four discs of their color wins: horizontally, vertically or diagonally."
+
+#: src/games/line4/Line4Rules.tsx
+msgid "Quattro in fila in orizzontale, in verticale e in diagonale."
+msgstr "Four in a row horizontally, vertically and diagonally."
+
+#: src/games/line4/Line4Rules.tsx
+msgid "Se la griglia si riempie senza nessuna fila di quattro, la partita finisce in pareggio."
+msgstr "If the grid fills up without any line of four, the game is a draw."
+
+#: src/games/line4/Line4Rules.tsx
+msgid "Con la rimozione della riga la griglia non si riempie mai: dopo {limit} mosse senza un vincitore (il doppio delle caselle) è pareggio."
+msgstr "With row removal the grid never fills up: after {limit} moves without a winner (twice the number of spots) it's a draw."
+
+#: src/games/line4/Line4Table.tsx
+msgid "Tempo scaduto: disco in una colonna a caso"
+msgstr "Time's up: disc dropped in a random column"
+
+#: src/games/line4/Line4Table.tsx
+msgid "Riga completa: eliminata!"
+msgstr "Row complete: removed!"
+
+#: src/games/line4/Line4Table.tsx
+msgid "{left, plural, one {Ultima mossa prima del pareggio} other {# mosse prima del pareggio}}"
+msgstr "{left, plural, one {Last move before the draw} other {# moves before the draw}}"
+
 #: src/games/ludo/LudoBoard.tsx
 msgid "Pedina {n} {color}"
 msgstr "{color} pawn {n}"
@@ -11185,206 +11386,177 @@ msgstr "With two players, whoever has more points when the minute is up wins; eq
 msgid "Da soli non si vince né si perde: conta il punteggio. Il migliore di ogni modalità e difficoltà resta salvato su questo dispositivo come record. Le partite da soli non danno punti in classifica, che si guadagnano solo con le missioni."
 msgstr "Alone there's no winning or losing: the score is what counts. The best one for each mode and difficulty is saved on this device as a record. Games alone give no leaderboard points, which come only from missions."
 
-#: src/games/oca/OcaBoard.tsx
-msgid "Partenza"
-msgstr "Start"
+#: src/games/papersecrets/PaperSecretsOnline.tsx
+msgid "Round {round} di {rounds}"
+msgstr "Round {round} of {rounds}"
 
-#: src/games/oca/OcaBoard.tsx
-msgid "Arrivo"
-msgstr "Finish"
+#: src/games/papersecrets/PaperSecretsOnline.tsx
+msgid "Domanda {step} di {steps}"
+msgstr "Question {step} of {steps}"
 
-#: src/games/oca/OcaBoard.tsx
-msgid "Oca: raddoppia il lancio"
-msgstr "Goose: double your roll"
+#: src/games/papersecrets/PaperSecretsOnline.tsx
+msgid "Finisci il turno"
+msgstr "End your turn"
 
-#: src/games/oca/OcaBoard.tsx
-msgid "Ponte: vai alla casella {to}"
-msgstr "Bridge: go to square {to}"
+#: src/games/papersecrets/PaperSecretsOnline.tsx
+msgid "Foglio piegato! In attesa degli altri partecipanti… ({ready}/{total} pronti)"
+msgstr "Sheet folded! Waiting for the others… ({ready}/{total} ready)"
 
-#: src/games/oca/OcaBoard.tsx
-msgid "Scala: sali alla casella {to}"
-msgstr "Ladder: climb to square {to}"
+#: src/games/papersecrets/PaperSecretsOnline.tsx
+msgid "Tutti stanno scrivendo…"
+msgstr "Everyone is writing…"
 
-#: src/games/oca/OcaBoard.tsx
-msgid "Scala: scendi alla casella {to}"
-msgstr "Ladder: slide down to square {to}"
+#: src/games/papersecrets/PaperSecretsRules.tsx
+msgid "Scrivere insieme storie assurde, senza sapere cosa hanno scritto gli altri."
+msgstr "Write absurd stories together, without knowing what the others wrote."
 
-#: src/games/oca/OcaBoard.tsx
-msgid "Avanti fino alla casella {to}"
-msgstr "Forward to square {to}"
+#: src/games/papersecrets/PaperSecretsRules.tsx
+msgid "Ognuno inizia un foglietto. Si gioca tutti insieme: a ogni domanda rispondi sul foglietto che hai davanti, poi lo pieghi e passa al giocatore dopo."
+msgstr "Everyone starts a sheet. You all play at once: for each question you answer on the sheet in front of you, then fold it and it goes to the next player."
 
-#: src/games/oca/OcaBoard.tsx
-msgid "Indietro fino alla casella {to}"
-msgstr "Back to square {to}"
+#: src/games/papersecrets/PaperSecretsRules.tsx
+msgid "Le domande sono {count}, sempre in quest'ordine. Per ognuna hai {seconds} secondi."
+msgstr "There are {count} questions, always in this order. You have {seconds} seconds for each."
 
-#: src/games/oca/OcaBoard.tsx
-msgid "Labirinto: torna alla casella {to}"
-msgstr "Maze: back to square {to}"
+#: src/games/papersecrets/PaperSecretsRules.tsx
+msgid "Non vedi mai le risposte già scritte: sono piegate via."
+msgstr "You never see the answers already written: they are folded away."
 
-#: src/games/oca/OcaBoard.tsx
-msgid "Scheletro: torna alla casella {to}"
-msgstr "Skeleton: back to square {to}"
+#: src/games/papersecrets/PaperSecretsRules.tsx
+msgid "Premi «Finisci il turno» per piegare il foglio. Appena tutti hanno finito, si passa alla domanda dopo."
+msgstr "Press “End your turn” to fold the sheet. As soon as everyone is done, the next question starts."
 
-#: src/games/oca/OcaBoard.tsx
-msgid "Locanda: fermo 1 turno"
-msgstr "Inn: miss 1 turn"
+#: src/games/papersecrets/PaperSecretsRules.tsx
+msgid "Se il tempo finisce prima che tu scriva qualcosa, il gioco risponde al posto tuo."
+msgstr "If time runs out before you write anything, the game answers for you."
 
-#: src/games/oca/OcaBoard.tsx
-msgid "Prigione: fermo {n} turni"
-msgstr "Prison: miss {n} turns"
+#: src/games/papersecrets/PaperSecretsRules.tsx
+msgid "Le storie si leggono in ordine sparso, senza sapere chi ha scritto cosa: solo l'host può svelarlo a tutti, con «Mostra i nomi»."
+msgstr "The stories are read in random order, without knowing who wrote what: only the host can reveal it to everyone, with «Show names»."
 
-#: src/games/oca/OcaBoard.tsx
-msgid "Pozzo: fermo finché non arriva un altro giocatore"
-msgstr "Well: stuck until another player arrives"
+#: src/games/papersecrets/PaperSecretsRules.tsx
+msgid "L'host sceglie quanti round giocare: in ogni round ognuno inizia un foglietto nuovo."
+msgstr "The host chooses how many rounds to play: each round, everyone starts a new sheet."
 
-#: src/games/oca/OcaBoard.tsx
-msgid "Oca"
-msgstr "Goose"
+#: src/games/papersecrets/PaperSecretsRules.tsx
+msgid "Alla fine il foglietto si apre e si legge la storia."
+msgstr "At the end the sheet is unfolded and the story is read."
 
-#: src/games/oca/OcaBoard.tsx
-msgid "Ponte"
-msgstr "Bridge"
+#: src/games/papersecrets/PaperSecretsRules.tsx
+msgid "Non vince nessuno: alla fine di ogni round l'host apre i foglietti per tutti, una storia alla volta. Online tutti ricevono gli stessi punti, come in un pareggio."
+msgstr "Nobody wins: at the end of each round the host unfolds the sheets for everyone, one story at a time. Online everyone gets the same points, as in a draw."
 
-#: src/games/oca/OcaBoard.tsx
-msgid "Indietro"
-msgstr "Back"
+#: src/games/papersecrets/PaperSecretsStories.tsx
+msgid "risposta del gioco: {author} non ha fatto in tempo"
+msgstr "answer of the game: {author} ran out of time"
 
-#: src/games/oca/OcaBoard.tsx
-msgid "Labirinto"
-msgstr "Maze"
+#: src/games/papersecrets/PaperSecretsStories.tsx
+msgid "risposta del gioco"
+msgstr "answer of the game"
 
-#: src/games/oca/OcaBoard.tsx
-msgid "Scheletro"
-msgstr "Skeleton"
+#: src/games/papersecrets/PaperSecretsStories.tsx
+msgid "Il foglietto di {owner}"
+msgstr "{owner}'s sheet"
 
-#: src/games/oca/OcaBoard.tsx
-msgid "Locanda"
-msgstr "Inn"
+#: src/games/papersecrets/PaperSecretsStories.tsx
+msgid "Storia {n}"
+msgstr "Story {n}"
 
-#: src/games/oca/OcaBoard.tsx
-msgid "Prigione"
-msgstr "Prison"
+#: src/games/papersecrets/PaperSecretsStories.tsx
+msgid "Nascondi i nomi"
+msgstr "Hide names"
 
-#: src/games/oca/OcaBoard.tsx
-msgid "Tabellone del Gioco dell'Oca"
-msgstr "Game of the Goose board"
+#: src/games/papersecrets/PaperSecretsStories.tsx
+msgid "Mostra i nomi"
+msgstr "Show names"
 
-#: src/games/oca/OcaBoard.tsx
-msgid "Via"
-msgstr "Go"
+#: src/games/papersecrets/PaperSecretsStories.tsx
+msgid "Prossima storia"
+msgstr "Next story"
 
-#: src/games/oca/OcaLocal.tsx
-msgid "Lancia i due dadi e arriva per primo alla casella 63, con il numero esatto."
-msgstr "Roll the two dice and be the first to reach square 63, with the exact number."
+#: src/games/papersecrets/PaperSecretsStories.tsx
+msgid "Prossimo round"
+msgstr "Next round"
 
-#: src/games/oca/OcaRules.tsx
-msgid "Arrivare per primo alla casella {goal}, in fondo al percorso a spirale."
-msgstr "Be the first to reach square {goal}, at the end of the spiral path."
+#: src/games/papersecrets/PaperSecretsStories.tsx
+msgid "{host} apre i foglietti per tutti."
+msgstr "{host} unfolds the sheets for everyone."
 
-#: src/games/oca/OcaRules.tsx
-msgid "Si gioca da 2 a 4, ognuno con la sua pedina. A turno lanci i due dadi e avanzi di tante caselle quanto è la loro somma. Alcune caselle hanno un effetto:"
-msgstr "2 to 4 players, each with a pawn. In turn you roll the two dice and move forward as many squares as their sum. Some squares have an effect:"
+#: src/games/papersecrets/PaperSecretsStories.tsx
+msgid "Tutte le storie"
+msgstr "All the stories"
 
-#: src/games/oca/OcaRules.tsx
-msgid "Per arrivare serve il numero <0>esatto</0>: i passi in più li fai all'indietro, rimbalzando dall'arrivo."
-msgstr "To finish you need the <0>exact</0> number: extra steps are walked backwards, bouncing off the finish."
+#: src/games/papersecrets/PaperSecretsStories.tsx
+msgid "Round"
+msgstr "Rounds"
 
-#: src/games/oca/OcaRules.tsx
-msgid "<0>Oca</0> ({geese}): avanzi di nuovo dello stesso numero, raddoppiando il lancio."
-msgstr "<0>Goose</0> ({geese}): move again by the same number, doubling your roll."
+#: src/games/papersecrets/PaperSecretsStories.tsx
+msgid "Round {n}"
+msgstr "Round {n}"
 
-#: src/games/oca/OcaRules.tsx
-msgid "<0>Scala</0> ({ladders}): ai piedi sali subito in cima, ma se ti fermi in cima scendi giù."
-msgstr "<0>Ladder</0> ({ladders}): at its foot you climb straight to the top, but if you stop at the top you slide down."
+#: src/games/papersecrets/paperSecretsTexts.ts
+msgid "Chi? (lui)"
+msgstr "Who? (him)"
 
-#: src/games/oca/OcaRules.tsx
-msgid "<0>Ponte</0>: passi il fiume e vai avanti fino alla casella indicata."
-msgstr "<0>Bridge</0>: cross the river and go forward to the square shown."
+#: src/games/papersecrets/paperSecretsTexts.ts
+msgid "Es. un pinguino in frac"
+msgstr "E.g. a penguin in a tuxedo"
 
-#: src/games/oca/OcaRules.tsx
-msgid "<0>Avanti</0>: vai alla casella indicata dalla freccia."
-msgstr "<0>Forward</0>: go to the square shown by the arrow."
+#: src/games/papersecrets/paperSecretsTexts.ts
+msgid "Chi? (lei)"
+msgstr "Who? (her)"
 
-#: src/games/oca/OcaRules.tsx
-msgid "<0>Indietro</0>: torni alla casella indicata dalla freccia."
-msgstr "<0>Back</0>: go back to the square shown by the arrow."
+#: src/games/papersecrets/paperSecretsTexts.ts
+msgid "Es. una ballerina di flamenco"
+msgstr "E.g. a flamenco dancer"
 
-#: src/games/oca/OcaRules.tsx
-msgid "<0>Labirinto</0>: ti perdi e torni indietro."
-msgstr "<0>Maze</0>: you get lost and go back."
+#: src/games/papersecrets/paperSecretsTexts.ts
+msgid "Dove?"
+msgstr "Where?"
 
-#: src/games/oca/OcaRules.tsx
-msgid "<0>Scheletro</0>: ricominci dalla casella 1."
-msgstr "<0>Skeleton</0>: start again from square 1."
+#: src/games/papersecrets/paperSecretsTexts.ts
+msgid "Es. sul tetto di un supermercato"
+msgstr "E.g. on the roof of a supermarket"
 
-#: src/games/oca/OcaRules.tsx
-msgid "<0>Locanda</0>: resti fermo 1 turno."
-msgstr "<0>Inn</0>: miss 1 turn."
+#: src/games/papersecrets/paperSecretsTexts.ts
+msgid "Quando?"
+msgstr "When?"
 
-#: src/games/oca/OcaRules.tsx
-msgid "<0>Prigione</0>: resti fermo 2 turni."
-msgstr "<0>Prison</0>: miss 2 turns."
+#: src/games/papersecrets/paperSecretsTexts.ts
+msgid "Es. alle tre del mattino"
+msgstr "E.g. at three in the morning"
 
-#: src/games/oca/OcaRules.tsx
-msgid "<0>Pozzo</0>: resti fermo finché un altro giocatore non ci cade e ti libera, al massimo {well} turni."
-msgstr "<0>Well</0>: you're stuck until another player falls in and frees you, {well} turns at most."
+#: src/games/papersecrets/paperSecretsTexts.ts
+msgid "Cosa facevano?"
+msgstr "What were they doing?"
 
-#: src/games/oca/OcaRules.tsx
-msgid "Chi deve stare fermo salta il turno: i dadi passano al giocatore dopo."
-msgstr "Whoever must stay still misses their turn: the dice pass to the next player."
+#: src/games/papersecrets/paperSecretsTexts.ts
+msgid "Es. cercavano di cucinare una lasagna"
+msgstr "E.g. they were trying to cook a lasagne"
 
-#: src/games/oca/OcaRules.tsx
-msgid "Gli effetti valgono anche quando ci arrivi con un'oca o rimbalzando."
-msgstr "Effects also apply when you land there with a goose or by bouncing."
+#: src/games/papersecrets/paperSecretsTexts.ts
+msgid "Lui dice a lei…"
+msgstr "He says to her…"
 
-#: src/games/oca/OcaRules.tsx
-msgid "Vince chi arriva per primo esattamente sulla casella {goal}. Non ci sono punti: conta solo arrivare."
-msgstr "The first to land exactly on square {goal} wins. There are no points: only finishing counts."
+#: src/games/papersecrets/paperSecretsTexts.ts
+msgid "Es. hai dimenticato il parmigiano su Marte"
+msgstr "E.g. you left the parmesan on Mars"
 
-#: src/games/oca/OcaTable.tsx
-msgid "Troppo lungo: rimbalza indietro dall'arrivo"
-msgstr "Too far: bounces back off the finish"
+#: src/games/papersecrets/paperSecretsTexts.ts
+msgid "Lei dice a lui…"
+msgstr "She says to him…"
 
-#: src/games/oca/OcaTable.tsx
-msgid "Arrivo!"
-msgstr "Finish!"
+#: src/games/papersecrets/paperSecretsTexts.ts
+msgid "Es. non preoccuparti, tanto io amo i toast"
+msgstr "E.g. don't worry, I love toast anyway"
 
-#: src/games/oca/OcaTable.tsx
-msgid "{square}: {name} è libero"
-msgstr "{square}: {name} is free"
+#: src/games/papersecrets/paperSecretsTexts.ts
+msgid "Com'è finita?"
+msgstr "How did it end?"
 
-#: src/games/oca/OcaTable.tsx
-msgid "Hai fatto {total}"
-msgstr "You rolled {total}"
-
-#: src/games/oca/OcaTable.tsx
-msgid "{name} ha fatto {total}"
-msgstr "{name} rolled {total}"
-
-#: src/games/oca/OcaTable.tsx
-msgid "Tocca a te: lancia i dadi"
-msgstr "Your turn: roll the dice"
-
-#: src/games/oca/OcaTable.tsx
-msgid "{name}: lancia i dadi"
-msgstr "{name}: roll the dice"
-
-#: src/games/oca/OcaTable.tsx
-#: src/games/scartino/ScartinoTable.tsx
-msgid "{name} salta il turno"
-msgstr "{name} misses a turn"
-
-#: src/games/oca/OcaTable.tsx
-msgid "Turni da saltare"
-msgstr "Turns to miss"
-
-#: src/games/oca/OcaTable.tsx
-msgid "Casella"
-msgstr "Square"
-
-#: src/games/oca/OcaTable.tsx
-msgid "Dadi: {a} e {b}"
-msgstr "Dice: {a} and {b}"
+#: src/games/papersecrets/paperSecretsTexts.ts
+msgid "Es. e da allora aprirono una panetteria insieme"
+msgstr "E.g. and ever since they've run a bakery together"
 
 #: src/games/rps/RpsRules.tsx
 msgid "Battere l'avversario scegliendo il simbolo giusto, round dopo round."
@@ -11617,7 +11789,7 @@ msgid "{name} lascia {card} in tavola"
 msgstr "{name} leaves the {card} on the table"
 
 #: src/games/rubamazzo/RubamazzoTable.tsx
-#: src/games/tris/TrisLocal.tsx
+#: src/games/tictactoe/TicTacToeLocal.tsx
 #: src/pages/WatchPage.tsx
 msgid "Pareggio!"
 msgstr "It's a draw!"
@@ -12203,178 +12375,6 @@ msgstr "Whoever scores more points wins the hand; the first to win {wins} hands 
 #: src/games/scopa/ScopaTable.tsx
 msgid "Vince chi arriva per primo a {target}; se si è pari si continua."
 msgstr "The first to reach {target} wins; if tied, play goes on."
-
-#: src/games/segreti/SegretiOnline.tsx
-msgid "Round {round} di {rounds}"
-msgstr "Round {round} of {rounds}"
-
-#: src/games/segreti/SegretiOnline.tsx
-msgid "Domanda {step} di {steps}"
-msgstr "Question {step} of {steps}"
-
-#: src/games/segreti/SegretiOnline.tsx
-msgid "Finisci il turno"
-msgstr "End your turn"
-
-#: src/games/segreti/SegretiOnline.tsx
-msgid "Foglio piegato! In attesa degli altri partecipanti… ({ready}/{total} pronti)"
-msgstr "Sheet folded! Waiting for the others… ({ready}/{total} ready)"
-
-#: src/games/segreti/SegretiOnline.tsx
-msgid "Tutti stanno scrivendo…"
-msgstr "Everyone is writing…"
-
-#: src/games/segreti/SegretiRules.tsx
-msgid "Scrivere insieme storie assurde, senza sapere cosa hanno scritto gli altri."
-msgstr "Write absurd stories together, without knowing what the others wrote."
-
-#: src/games/segreti/SegretiRules.tsx
-msgid "Ognuno inizia un foglietto. Si gioca tutti insieme: a ogni domanda rispondi sul foglietto che hai davanti, poi lo pieghi e passa al giocatore dopo."
-msgstr "Everyone starts a sheet. You all play at once: for each question you answer on the sheet in front of you, then fold it and it goes to the next player."
-
-#: src/games/segreti/SegretiRules.tsx
-msgid "Le domande sono {count}, sempre in quest'ordine. Per ognuna hai {seconds} secondi."
-msgstr "There are {count} questions, always in this order. You have {seconds} seconds for each."
-
-#: src/games/segreti/SegretiRules.tsx
-msgid "Non vedi mai le risposte già scritte: sono piegate via."
-msgstr "You never see the answers already written: they are folded away."
-
-#: src/games/segreti/SegretiRules.tsx
-msgid "Premi «Finisci il turno» per piegare il foglio. Appena tutti hanno finito, si passa alla domanda dopo."
-msgstr "Press “End your turn” to fold the sheet. As soon as everyone is done, the next question starts."
-
-#: src/games/segreti/SegretiRules.tsx
-msgid "Se il tempo finisce prima che tu scriva qualcosa, il gioco risponde al posto tuo."
-msgstr "If time runs out before you write anything, the game answers for you."
-
-#: src/games/segreti/SegretiRules.tsx
-msgid "Le storie si leggono in ordine sparso, senza sapere chi ha scritto cosa: solo l'host può svelarlo a tutti, con «Mostra i nomi»."
-msgstr "The stories are read in random order, without knowing who wrote what: only the host can reveal it to everyone, with «Show names»."
-
-#: src/games/segreti/SegretiRules.tsx
-msgid "L'host sceglie quanti round giocare: in ogni round ognuno inizia un foglietto nuovo."
-msgstr "The host chooses how many rounds to play: each round, everyone starts a new sheet."
-
-#: src/games/segreti/SegretiRules.tsx
-msgid "Alla fine il foglietto si apre e si legge la storia."
-msgstr "At the end the sheet is unfolded and the story is read."
-
-#: src/games/segreti/SegretiRules.tsx
-msgid "Non vince nessuno: alla fine di ogni round l'host apre i foglietti per tutti, una storia alla volta. Online tutti ricevono gli stessi punti, come in un pareggio."
-msgstr "Nobody wins: at the end of each round the host unfolds the sheets for everyone, one story at a time. Online everyone gets the same points, as in a draw."
-
-#: src/games/segreti/SegretiStories.tsx
-msgid "risposta del gioco: {author} non ha fatto in tempo"
-msgstr "answer of the game: {author} ran out of time"
-
-#: src/games/segreti/SegretiStories.tsx
-msgid "risposta del gioco"
-msgstr "answer of the game"
-
-#: src/games/segreti/SegretiStories.tsx
-msgid "Il foglietto di {owner}"
-msgstr "{owner}'s sheet"
-
-#: src/games/segreti/SegretiStories.tsx
-msgid "Storia {n}"
-msgstr "Story {n}"
-
-#: src/games/segreti/SegretiStories.tsx
-msgid "Nascondi i nomi"
-msgstr "Hide names"
-
-#: src/games/segreti/SegretiStories.tsx
-msgid "Mostra i nomi"
-msgstr "Show names"
-
-#: src/games/segreti/SegretiStories.tsx
-msgid "Prossima storia"
-msgstr "Next story"
-
-#: src/games/segreti/SegretiStories.tsx
-msgid "Prossimo round"
-msgstr "Next round"
-
-#: src/games/segreti/SegretiStories.tsx
-msgid "{host} apre i foglietti per tutti."
-msgstr "{host} unfolds the sheets for everyone."
-
-#: src/games/segreti/SegretiStories.tsx
-msgid "Tutte le storie"
-msgstr "All the stories"
-
-#: src/games/segreti/SegretiStories.tsx
-msgid "Round"
-msgstr "Rounds"
-
-#: src/games/segreti/SegretiStories.tsx
-msgid "Round {n}"
-msgstr "Round {n}"
-
-#: src/games/segreti/segretiTexts.ts
-msgid "Chi? (lui)"
-msgstr "Who? (him)"
-
-#: src/games/segreti/segretiTexts.ts
-msgid "Es. un pinguino in frac"
-msgstr "E.g. a penguin in a tuxedo"
-
-#: src/games/segreti/segretiTexts.ts
-msgid "Chi? (lei)"
-msgstr "Who? (her)"
-
-#: src/games/segreti/segretiTexts.ts
-msgid "Es. una ballerina di flamenco"
-msgstr "E.g. a flamenco dancer"
-
-#: src/games/segreti/segretiTexts.ts
-msgid "Dove?"
-msgstr "Where?"
-
-#: src/games/segreti/segretiTexts.ts
-msgid "Es. sul tetto di un supermercato"
-msgstr "E.g. on the roof of a supermarket"
-
-#: src/games/segreti/segretiTexts.ts
-msgid "Quando?"
-msgstr "When?"
-
-#: src/games/segreti/segretiTexts.ts
-msgid "Es. alle tre del mattino"
-msgstr "E.g. at three in the morning"
-
-#: src/games/segreti/segretiTexts.ts
-msgid "Cosa facevano?"
-msgstr "What were they doing?"
-
-#: src/games/segreti/segretiTexts.ts
-msgid "Es. cercavano di cucinare una lasagna"
-msgstr "E.g. they were trying to cook a lasagne"
-
-#: src/games/segreti/segretiTexts.ts
-msgid "Lui dice a lei…"
-msgstr "He says to her…"
-
-#: src/games/segreti/segretiTexts.ts
-msgid "Es. hai dimenticato il parmigiano su Marte"
-msgstr "E.g. you left the parmesan on Mars"
-
-#: src/games/segreti/segretiTexts.ts
-msgid "Lei dice a lui…"
-msgstr "She says to him…"
-
-#: src/games/segreti/segretiTexts.ts
-msgid "Es. non preoccuparti, tanto io amo i toast"
-msgstr "E.g. don't worry, I love toast anyway"
-
-#: src/games/segreti/segretiTexts.ts
-msgid "Com'è finita?"
-msgstr "How did it end?"
-
-#: src/games/segreti/segretiTexts.ts
-msgid "Es. e da allora aprirono una panetteria insieme"
-msgstr "E.g. and ever since they've run a bakery together"
 
 #. placeholder {0}: goal.count
 #: src/games/snake/SnakeCollection.tsx
@@ -13033,51 +13033,51 @@ msgstr "<0>1 vs 1 online challenge</0>: when the grid is complete, whoever found
 msgid "Solitario"
 msgstr "Solitaire"
 
-#: src/games/tris/TrisBoard.tsx
+#: src/games/tictactoe/TicTacToeBoard.tsx
 msgid "croce"
 msgstr "cross"
 
-#: src/games/tris/TrisBoard.tsx
+#: src/games/tictactoe/TicTacToeBoard.tsx
 msgid "cerchio"
 msgstr "circle"
 
-#: src/games/tris/TrisBoard.tsx
+#: src/games/tictactoe/TicTacToeBoard.tsx
 msgid "Casella {n}: {mark}"
 msgstr "Square {n}: {mark}"
 
-#: src/games/tris/TrisBoard.tsx
+#: src/games/tictactoe/TicTacToeBoard.tsx
 msgid "Casella {n}"
 msgstr "Square {n}"
 
-#: src/games/tris/TrisLocal.tsx
+#: src/games/tictactoe/TicTacToeLocal.tsx
 msgid "Impossibile"
 msgstr "Impossible"
 
-#: src/games/tris/TrisLocal.tsx
+#: src/games/tictactoe/TicTacToeLocal.tsx
 msgid "Turno di {name}"
 msgstr "{name}'s turn"
 
-#: src/games/tris/TrisRules.tsx
+#: src/games/tictactoe/TicTacToeRules.tsx
 msgid "Mettere tre dei tuoi segni in fila prima dell'avversario."
 msgstr "Get three of your marks in a row before your opponent."
 
-#: src/games/tris/TrisRules.tsx
+#: src/games/tictactoe/TicTacToeRules.tsx
 msgid "Si gioca in due su una griglia 3×3: uno ha la <0>croce</0>, l'altro il <1>cerchio</1>. Comincia la croce, poi a turno ognuno mette il proprio segno in una casella libera."
 msgstr "Two players on a 3×3 grid: one has the <0>cross</0>, the other the <1>circle</1>. The cross starts, then in turn each places their mark in a free square."
 
-#: src/games/tris/TrisRules.tsx
+#: src/games/tictactoe/TicTacToeRules.tsx
 msgid "Un segno per turno, solo nelle caselle libere."
 msgstr "One mark per turn, only in free squares."
 
-#: src/games/tris/TrisRules.tsx
+#: src/games/tictactoe/TicTacToeRules.tsx
 msgid "Vince chi completa per primo una fila di tre: orizzontale, verticale o diagonale."
 msgstr "The first to complete a row of three wins: horizontal, vertical or diagonal."
 
-#: src/games/tris/TrisRules.tsx
+#: src/games/tictactoe/TicTacToeRules.tsx
 msgid "Tre file vincenti: in orizzontale, in verticale e in diagonale."
 msgstr "Three winning rows: horizontal, vertical and diagonal."
 
-#: src/games/tris/TrisRules.tsx
+#: src/games/tictactoe/TicTacToeRules.tsx
 msgid "Se la griglia si riempie senza nessuna fila, la partita finisce in pareggio."
 msgstr "If the grid fills up with no row, the game is a draw."
 

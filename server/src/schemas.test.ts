@@ -80,17 +80,23 @@ describe('socket payloads', () => {
   it('reads lenient payloads with defaults', () => {
     expect(lenient(leaderboardPayload, undefined)).toEqual({ gameId: null, friends: false });
     expect(lenient(leaderboardPayload, { gameId: 4, friends: 'yes' })).toEqual({ gameId: null, friends: false });
-    expect(lenient(leaderboardPayload, { gameId: 'tris', friends: true })).toEqual({ gameId: 'tris', friends: true });
+    expect(lenient(leaderboardPayload, { gameId: 'tictactoe', friends: true })).toEqual({
+      gameId: 'tictactoe',
+      friends: true,
+    });
     expect(lenient(searchPayload, { query: 'x'.repeat(30) }).query).toHaveLength(20);
     expect(lenient(searchPayload, null).query).toBe('');
   });
 
   it('refuses invalid payloads', () => {
-    expect(payload(favoritePayload, { gameId: 'tris', favorite: true })).toEqual({ gameId: 'tris', favorite: true });
+    expect(payload(favoritePayload, { gameId: 'tictactoe', favorite: true })).toEqual({
+      gameId: 'tictactoe',
+      favorite: true,
+    });
     expect(payload(favoritePayload, { gameId: 'nope', favorite: true })).toBeNull();
-    expect(payload(favoritePayload, { gameId: 'tris', favorite: 1 })).toBeNull();
+    expect(payload(favoritePayload, { gameId: 'tictactoe', favorite: 1 })).toBeNull();
     expect(payload(recordsPayload, { gameId: 'sudoku' })).toEqual({ gameId: 'sudoku', level: null, friends: false });
-    expect(payload(recordsPayload, { gameId: 'tris' })).toBeNull();
+    expect(payload(recordsPayload, { gameId: 'tictactoe' })).toBeNull();
     expect(payload(soloPayload, { results: [] })).toBeNull();
     expect(payload(soloPayload, { results: Array(51).fill({}) })).toBeNull();
   });

@@ -12,7 +12,7 @@
 5. **Texts and sounds**: see [Translations](translations.md) and [Sounds](sounds.md).
 6. **Date added**: set `ADDED_AT` in `shared/src/registry.ts` to the merge time, in a last commit right before merging. The "Newest" order prefers the date from git and uses `ADDED_AT` only when the history is missing. When the release with the game goes live, players with notifications on get a notification about it, with no extra step: the server announces every game of `ADDED_AT` it hasn't announced yet.
 
-Copy an existing game that looks like yours. Linea 4 (`forza4`) is a good small example.
+Copy an existing game that looks like yours. Linea 4 (`line4`) is a good small example.
 
 ## Kinds of games
 

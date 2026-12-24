@@ -1454,7 +1454,7 @@ h2,
   color: var(--warn);
 }
 
-.tris-board {
+.tictactoe-board {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   grid-template-rows: repeat(3, 1fr);
@@ -1465,7 +1465,7 @@ h2,
   border-radius: var(--radius);
   background: var(--line);
 }
-.tris-cell {
+.tictactoe-cell {
   border: none;
   border-radius: 12px;
   background: var(--bg-2);
@@ -1476,20 +1476,20 @@ h2,
   place-items: center;
   transition: background 0.15s;
 }
-.tris-cell:not(:disabled):hover {
+.tictactoe-cell:not(:disabled):hover {
   background: var(--card);
 }
-.tris-cell.mark-0 {
+.tictactoe-cell.mark-0 {
   color: var(--x);
 }
-.tris-cell.mark-1 {
+.tictactoe-cell.mark-1 {
   color: var(--o);
 }
-.tris-cell.mark-0,
-.tris-cell.mark-1 {
+.tictactoe-cell.mark-0,
+.tictactoe-cell.mark-1 {
   animation: pop 0.2s ease-out;
 }
-.tris-cell.win {
+.tictactoe-cell.win {
   background: color-mix(in srgb, var(--gold) 25%, var(--bg-2));
 }
 @keyframes pop {
@@ -1966,7 +1966,7 @@ main:has(.reactions):not(:has(.game-bar)) {
 .medal-3 {
   color: #c2703d;
 }
-.tris-cell svg {
+.tictactoe-cell svg {
   width: 62%;
   height: 62%;
 }
@@ -2653,7 +2653,7 @@ main:has(.reactions):not(:has(.game-bar)) {
   font-size: 0.8rem;
   font-weight: 700;
 }
-.rules-tris {
+.rules-tictactoe {
   display: grid;
   grid-template-columns: repeat(3, 22px);
   gap: 2px;
@@ -2661,7 +2661,7 @@ main:has(.reactions):not(:has(.game-bar)) {
   border-radius: 6px;
   background: var(--line);
 }
-.rules-tris span {
+.rules-tictactoe span {
   display: grid;
   place-items: center;
   width: 22px;
@@ -2669,13 +2669,13 @@ main:has(.reactions):not(:has(.game-bar)) {
   border-radius: 4px;
   background: var(--card);
 }
-.rules-tris span.win {
+.rules-tictactoe span.win {
   background: color-mix(in srgb, var(--ok) 25%, var(--card));
 }
-.rules-tris .mark-0 {
+.rules-tictactoe .mark-0 {
   color: var(--x);
 }
-.rules-tris .mark-1 {
+.rules-tictactoe .mark-1 {
   color: var(--o);
 }
 .modal h2 {

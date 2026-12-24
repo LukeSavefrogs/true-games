@@ -2,12 +2,12 @@ import { expect, type Page, test } from '@playwright/test';
 import { open } from './helpers';
 
 test('Tris against the computer: the computer answers your move', async ({ page }) => {
-  await open(page, '/game/tris/cpu');
-  const cells = page.locator('.tris-cell');
+  await open(page, '/game/tictactoe/cpu');
+  const cells = page.locator('.tictactoe-cell');
   await expect(cells).toHaveCount(9);
   await page.getByRole('button', { name: 'Casella 5', exact: true }).click();
   // Your mark, then the computer's.
-  await expect(page.locator('.tris-cell:not(.mark-none)')).toHaveCount(2);
+  await expect(page.locator('.tictactoe-cell:not(.mark-none)')).toHaveCount(2);
 });
 
 test('2048 alone: a move slides the tiles', async ({ page }) => {
@@ -22,12 +22,12 @@ test('2048 alone: a move slides the tiles', async ({ page }) => {
 });
 
 test('a local game picks up where it was after a reload', async ({ page }) => {
-  await open(page, '/game/tris/cpu');
+  await open(page, '/game/tictactoe/cpu');
   await page.getByRole('button', { name: 'Casella 5', exact: true }).click();
-  const marks = page.locator('.tris-cell:not(.mark-none)');
+  const marks = page.locator('.tictactoe-cell:not(.mark-none)');
   await expect(marks).toHaveCount(2);
   await page.reload();
-  await expect(page.locator('.tris-cell')).toHaveCount(9);
+  await expect(page.locator('.tictactoe-cell')).toHaveCount(9);
   await expect(marks).toHaveCount(2);
 });
 
@@ -35,11 +35,11 @@ test('starting another game asks first about a game left halfway', async ({ page
   await open(page, '/game/2048/solo');
   await expect(page.locator('.g2048-board .g2048-tile').first()).toBeVisible();
   for (const key of ['ArrowLeft', 'ArrowUp', 'ArrowRight', 'ArrowDown']) await page.keyboard.press(key);
-  await open(page, '/game/tris/cpu');
+  await open(page, '/game/tictactoe/cpu');
   await expect(page.getByRole('alertdialog', { name: 'Partita in sospeso' })).toBeVisible();
-  await expect(page.locator('.tris-cell')).toHaveCount(0);
+  await expect(page.locator('.tictactoe-cell')).toHaveCount(0);
   await page.getByRole('button', { name: 'Gioca comunque' }).click();
-  await expect(page.locator('.tris-cell')).toHaveCount(9);
+  await expect(page.locator('.tictactoe-cell')).toHaveCount(9);
 });
 
 /**
@@ -67,7 +67,7 @@ test('each game finished on the device is reported once, even after a reload', a
       await page.getByRole('button', { name: `Casella ${n}`, exact: true }).dispatchEvent('click');
   };
   const rematch = page.getByRole('button', { name: 'Rivincita' });
-  await open(page, '/game/tris/local');
+  await open(page, '/game/tictactoe/local');
   await play();
   await expect.poll(reports).toBe(1);
 
@@ -128,18 +128,18 @@ test('on a phone, a game alone has the bar with its name, which opens the rules'
 
 test('against the computer, the bar shows who plays', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await open(page, '/game/tris/cpu');
+  await open(page, '/game/tictactoe/cpu');
   await expect(page.locator('.game-bar .bar-chips .seat')).toHaveText([/Tu/, /CPU/]);
 });
 
 test('on a phone, four players fit in the bar and a tap shows their names', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 640 });
-  await open(page, '/game/oca/local');
+  await open(page, '/game/goose/local');
   await page.getByRole('button', { name: '4', exact: true }).click();
   const bar = page.locator('.game-bar');
   await expect(bar.locator('.bar-chips .seat')).toHaveCount(4);
   await expect(page.locator('.seats')).toHaveCount(0);
-  await expect(page.locator('.oca-dice')).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('.goose-dice')).toBeInViewport({ ratio: 1 });
   await bar.locator('.bar-avatars').click();
   await expect(bar.locator('.bar-list .seat-name').last()).toBeInViewport();
 });

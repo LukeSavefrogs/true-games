@@ -126,7 +126,7 @@ export function awards(result: GameResult, participants: PlayerId[], seconds: nu
 /** A marathon being played in a room, with the points its games gave. */
 interface RoomMarathon extends Marathon {
   points: Record<PlayerId, number>;
-  /** Language for games with words (e.g. L'Impiccato). */
+  /** Language for games with words (e.g. Hangman). */
   lang: Lang | null;
   /** Active play time of its games so far: the bonus needs enough of it. */
   seconds: number;

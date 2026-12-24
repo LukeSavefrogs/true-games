@@ -36,7 +36,7 @@ export function MarathonPage() {
     if (!name.trim()) return;
     if (!account) saveName(name);
     setBusy(true);
-    // Games with words (e.g. L'Impiccato) are played in the host's language.
+    // Games with words (e.g. Hangman) are played in the host's language.
     const res = await request((s) =>
       s.emitWithAck('room:create', { gameId: '', name, marathon: { length, lang: getLang() } }),
     );

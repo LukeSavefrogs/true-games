@@ -28,7 +28,7 @@ const SOUNDS = {
   /** Memory: a card turned over; a pair found. */
   flip: files('flip-1', 'flip-2'),
   match: files('match'),
-  /** Tris: a mark placed. */
+  /** Tic-tac-toe: a mark placed. */
   place: files('place-1', 'place-2', 'place-3'),
   /** Forza Quattro: a disc landing. */
   disc: files('disc-1', 'disc-2', 'disc-3'),
