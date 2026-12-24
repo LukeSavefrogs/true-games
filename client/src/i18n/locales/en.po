@@ -4775,6 +4775,46 @@ msgstr "What's your name?"
 msgid "Continua"
 msgstr "Continue"
 
+#: src/components/OnlinePlay.tsx
+msgid "Gioca online"
+msgstr "Play online"
+
+#. placeholder {0}: account.username
+#: src/components/OnlinePlay.tsx
+msgid "Giochi come <0>{0}</0>"
+msgstr "You play as <0>{0}</0>"
+
+#: src/components/OnlinePlay.tsx
+msgid "Il tuo nome"
+msgstr "Your name"
+
+#: src/components/OnlinePlay.tsx
+msgid "Prima scrivi il tuo nome."
+msgstr "Enter your name first."
+
+#: src/components/OnlinePlay.tsx
+msgid "Crea una stanza"
+msgstr "Create a room"
+
+#: src/components/OnlinePlay.tsx
+#: src/components/RoomInvites.tsx
+msgid "oppure"
+msgstr "or"
+
+#: src/components/OnlinePlay.tsx
+#: src/pages/RoomPage.tsx
+msgid "Entra"
+msgstr "Join"
+
+#: src/components/OnlinePlay.tsx
+msgid "Guarda la partita su questo schermo, senza giocare"
+msgstr "Watch the game on this screen, without playing"
+
+#: src/components/OnlinePlay.tsx
+#: src/pages/WatchPage.tsx
+msgid "Guarda"
+msgstr "Watch"
+
 #: src/components/OutcomeTitle.tsx
 #: src/games/boardrent/BoardRentTable.tsx
 #: src/games/briscola/BriscolaTable.tsx
@@ -5065,10 +5105,6 @@ msgstr "Link copied"
 #: src/components/RoomInvites.tsx
 msgid "Condividi tramite link"
 msgstr "Share via link"
-
-#: src/components/RoomInvites.tsx
-msgid "oppure"
-msgstr "or"
 
 #: src/components/RoomInvites.tsx
 msgid "Nelle partite a coppie, «In squadra» mette l'amico nella tua squadra."
@@ -14182,38 +14218,6 @@ msgstr "Play offline"
 msgid "Sullo stesso dispositivo"
 msgstr "On the same device"
 
-#: src/marathon/MarathonPage.tsx
-#: src/pages/GamePage.tsx
-#: src/tournament/TournamentPage.tsx
-msgid "Gioca online"
-msgstr "Play online"
-
-#. placeholder {0}: account.username
-#: src/marathon/MarathonPage.tsx
-#: src/pages/GamePage.tsx
-#: src/tournament/TournamentPage.tsx
-msgid "Giochi come <0>{0}</0>"
-msgstr "You play as <0>{0}</0>"
-
-#: src/marathon/MarathonPage.tsx
-#: src/pages/GamePage.tsx
-#: src/tournament/TournamentPage.tsx
-msgid "Il tuo nome"
-msgstr "Your name"
-
-#: src/marathon/MarathonPage.tsx
-#: src/pages/GamePage.tsx
-#: src/tournament/TournamentPage.tsx
-msgid "Crea una stanza"
-msgstr "Create a room"
-
-#: src/marathon/MarathonPage.tsx
-#: src/pages/GamePage.tsx
-#: src/pages/RoomPage.tsx
-#: src/tournament/TournamentPage.tsx
-msgid "Entra"
-msgstr "Join"
-
 #: src/marathon/MarathonParts.tsx
 msgid "Partita {n} di {total}"
 msgstr "Game {n} of {total}"
@@ -14640,15 +14644,6 @@ msgstr "Online games award points based on how long they last: a win from {winMi
 msgid "Qui non c'è un vincitore: tutti ricevono da {drawMin} a {drawMax} punti, in base alla durata."
 msgstr "There's no winner here: everyone gets {drawMin} to {drawMax} points, depending on how long the game lasts."
 
-#: src/pages/GamePage.tsx
-msgid "Guarda la partita su questo schermo, senza giocare"
-msgstr "Watch the game on this screen, without playing"
-
-#: src/pages/GamePage.tsx
-#: src/pages/WatchPage.tsx
-msgid "Guarda"
-msgstr "Watch"
-
 #: src/pages/Home.tsx
 msgid "A cosa vuoi giocare?"
 msgstr "What do you want to play?"
@@ -15069,6 +15064,10 @@ msgid "Scegli il gioco"
 msgstr "Choose the game"
 
 #: src/tournament/TournamentPage.tsx
+msgid "Prima scegli il gioco."
+msgstr "Choose the game first."
+
+#: src/tournament/TournamentPage.tsx
 msgid "Il tabellone è a sorte: due giocatori saltano il primo turno."
 msgstr "The bracket is drawn at random: two players skip the first round."
 
@@ -15079,10 +15078,6 @@ msgstr "A draw is played again; after 3 draws, the match is decided at random."
 #: src/tournament/TournamentPage.tsx
 msgid "Ogni partita dà i suoi punti, e chi vince il torneo guadagna un bonus: +{bonus6} con 6 giocatori, +{bonus14} con 14, se le sue partite durano in media almeno un minuto."
 msgstr "Every game gives its points, and the winner of the tournament earns a bonus: +{bonus6} with 6 players, +{bonus14} with 14, if their games last at least a minute on average."
-
-#: src/tournament/TournamentPage.tsx
-msgid "Prima scegli il gioco."
-msgstr "Choose the game first."
 
 #: src/tournament/TournamentParts.tsx
 msgid "Quarti di finale"
