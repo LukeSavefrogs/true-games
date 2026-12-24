@@ -91,7 +91,7 @@ afterAll(async () => {
 const saved = async () => ({
   results: (await conn.db.select().from(results).orderBy(results.id)).map((r) => [r.gameId, r.options]),
   local: (await conn.db.select().from(localGames)).map((r) => r.gameId),
-  looks: (await conn.db.select().from(users)).map((u) => [u.avatar, u.title, u.frame]),
+  looks: (await conn.db.select().from(users).orderBy(users.id)).map((u) => [u.avatar, u.title, u.frame]),
   favorites: (await conn.db.select().from(favorites)).map((f) => `${f.playerId} ${f.gameId}`).sort(),
   missions: (await conn.db.select().from(missionRewards)).map((m) => m.missionId).sort(),
 });
