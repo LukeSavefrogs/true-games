@@ -4774,6 +4774,58 @@ msgstr "Come ti chiami?"
 msgid "Continua"
 msgstr "Continua"
 
+#: src/components/OnlinePlay.tsx
+msgid "Gioca online"
+msgstr "Gioca online"
+
+#. placeholder {0}: account.username
+#: src/components/OnlinePlay.tsx
+msgid "Giochi come <0>{0}</0>"
+msgstr "Giochi come <0>{0}</0>"
+
+#: src/components/OnlinePlay.tsx
+msgid "Il tuo nome"
+msgstr "Il tuo nome"
+
+#: src/components/OnlinePlay.tsx
+msgid "Serve sia per creare una stanza sia per entrare in quella di un amico."
+msgstr "Serve sia per creare una stanza sia per entrare in quella di un amico."
+
+#: src/components/OnlinePlay.tsx
+msgid "Crea una stanza"
+msgstr "Crea una stanza"
+
+#: src/components/OnlinePlay.tsx
+msgid "Avrai un codice da dare agli amici per farli entrare."
+msgstr "Avrai un codice da dare agli amici per farli entrare."
+
+#: src/components/OnlinePlay.tsx
+#: src/components/RoomInvites.tsx
+msgid "oppure"
+msgstr "oppure"
+
+#: src/components/OnlinePlay.tsx
+msgid "Hai già il codice di una stanza?"
+msgstr "Hai già il codice di una stanza?"
+
+#: src/components/OnlinePlay.tsx
+#: src/pages/RoomPage.tsx
+msgid "Entra"
+msgstr "Entra"
+
+#: src/components/OnlinePlay.tsx
+#: src/pages/WatchPage.tsx
+msgid "Guarda"
+msgstr "Guarda"
+
+#: src/components/OnlinePlay.tsx
+msgid "<0>Entra</0> per giocare, <1>Guarda</1> per seguire la partita su questo schermo senza giocare."
+msgstr "<0>Entra</0> per giocare, <1>Guarda</1> per seguire la partita su questo schermo senza giocare."
+
+#: src/components/OnlinePlay.tsx
+msgid "Per guardare il nome non serve."
+msgstr "Per guardare il nome non serve."
+
 #: src/components/OutcomeTitle.tsx
 #: src/games/boardrent/BoardRentTable.tsx
 #: src/games/briscola/BriscolaTable.tsx
@@ -5064,10 +5116,6 @@ msgstr "Link copiato"
 #: src/components/RoomInvites.tsx
 msgid "Condividi tramite link"
 msgstr "Condividi tramite link"
-
-#: src/components/RoomInvites.tsx
-msgid "oppure"
-msgstr "oppure"
 
 #: src/components/RoomInvites.tsx
 msgid "Nelle partite a coppie, «In squadra» mette l'amico nella tua squadra."
@@ -14181,38 +14229,6 @@ msgstr "Gioca offline"
 msgid "Sullo stesso dispositivo"
 msgstr "Sullo stesso dispositivo"
 
-#: src/marathon/MarathonPage.tsx
-#: src/pages/GamePage.tsx
-#: src/tournament/TournamentPage.tsx
-msgid "Gioca online"
-msgstr "Gioca online"
-
-#. placeholder {0}: account.username
-#: src/marathon/MarathonPage.tsx
-#: src/pages/GamePage.tsx
-#: src/tournament/TournamentPage.tsx
-msgid "Giochi come <0>{0}</0>"
-msgstr "Giochi come <0>{0}</0>"
-
-#: src/marathon/MarathonPage.tsx
-#: src/pages/GamePage.tsx
-#: src/tournament/TournamentPage.tsx
-msgid "Il tuo nome"
-msgstr "Il tuo nome"
-
-#: src/marathon/MarathonPage.tsx
-#: src/pages/GamePage.tsx
-#: src/tournament/TournamentPage.tsx
-msgid "Crea una stanza"
-msgstr "Crea una stanza"
-
-#: src/marathon/MarathonPage.tsx
-#: src/pages/GamePage.tsx
-#: src/pages/RoomPage.tsx
-#: src/tournament/TournamentPage.tsx
-msgid "Entra"
-msgstr "Entra"
-
 #: src/marathon/MarathonParts.tsx
 msgid "Partita {n} di {total}"
 msgstr "Partita {n} di {total}"
@@ -14638,15 +14654,6 @@ msgstr "Le partite online assegnano punti in base alla durata: vittoria da {winM
 #: src/pages/GamePage.tsx
 msgid "Qui non c'è un vincitore: tutti ricevono da {drawMin} a {drawMax} punti, in base alla durata."
 msgstr "Qui non c'è un vincitore: tutti ricevono da {drawMin} a {drawMax} punti, in base alla durata."
-
-#: src/pages/GamePage.tsx
-msgid "Guarda la partita su questo schermo, senza giocare"
-msgstr "Guarda la partita su questo schermo, senza giocare"
-
-#: src/pages/GamePage.tsx
-#: src/pages/WatchPage.tsx
-msgid "Guarda"
-msgstr "Guarda"
 
 #: src/pages/Home.tsx
 msgid "A cosa vuoi giocare?"

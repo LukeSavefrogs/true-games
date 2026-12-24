@@ -1,56 +1,24 @@
-import { Form } from '@base-ui/react/form';
-import { Trans } from '@lingui/react/macro';
 import { ph, t } from '@lingui/core/macro';
 import { MARATHON_BONUS, MARATHON_LENGTHS, type MarathonLength } from '@veroplay/shared';
-import { ArrowLeft, Globe, Trophy, Users } from 'lucide-react';
-import { useEffect, useState, type FormEvent } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { ArrowLeft, Trophy, Users } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router';
 import { Choice } from '../components/ui/Choice';
-import { getLang, tError } from '../i18n';
-import { useAccount } from '../net/account';
+import { getLang } from '../i18n';
 import { leaveIdleRoom } from '../net/activeGame';
 import { request } from '../net/socket';
-import { getName, saveName } from '../net/storage';
-import { useSuspendedConfirm } from '../components/SuspendedGuard';
-import { CodeField } from '../components/ui/CodeField';
-import { TextField } from '../components/ui/TextField';
-import { Button } from '../components/ui/Button';
+import { OnlinePlay } from '../components/OnlinePlay';
 import './marathon.css';
 
 /** Marathon setup: how many games, then on this device or online. */
 export function MarathonPage() {
-  const navigate = useNavigate();
-  const account = useAccount();
   const [length, setLength] = useState<MarathonLength>(3);
-  const [guestName, setName] = useState(getName());
-  const name = account ? account.username : guestName;
-  const [code, setCode] = useState('');
-  const [error, setError] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
-  // Creating a room ends the single-player games left halfway, once confirmed.
-  const suspended = useSuspendedConfirm();
 
   useEffect(leaveIdleRoom, []);
 
-  async function create() {
-    if (!name.trim()) return;
-    if (!account) saveName(name);
-    setBusy(true);
+  const create = (name: string) =>
     // Games with words (e.g. L'Impiccato) are played in the host's language.
-    const res = await request((s) =>
-      s.emitWithAck('room:create', { gameId: '', name, marathon: { length, lang: getLang() } }),
-    );
-    setBusy(false);
-    if (res.ok) navigate(`/room/${res.code}`);
-    else setError(tError(res));
-  }
-
-  function join(e: FormEvent) {
-    e.preventDefault();
-    if (!name.trim() || !code.trim()) return;
-    if (!account) saveName(name);
-    navigate(`/room/${code.trim().toUpperCase()}`);
-  }
+    request((s) => s.emitWithAck('room:create', { gameId: '', name, marathon: { length, lang: getLang() } }));
 
   return (
     <div className="form-page">
@@ -90,37 +58,7 @@ export function MarathonPage() {
         </Link>
       </section>
 
-      <section className="card stack">
-        <h2 className="with-icon">
-          <Globe size={20} /> {t`Gioca online`}
-        </h2>
-        {account ? (
-          <p>
-            <Trans>
-              Giochi come <strong>{account.username}</strong>
-            </Trans>
-          </p>
-        ) : (
-          <>
-            <TextField label={t`Il tuo nome`} value={guestName} maxLength={20} onValueChange={setName} />
-          </>
-        )}
-        <Button
-          className="btn primary"
-          onClick={() => suspended.ask(() => void create())}
-          disabled={!name.trim() || busy}
-        >
-          {t`Crea una stanza`}
-        </Button>
-        <Form className="row" onSubmit={join}>
-          <CodeField value={code} onChange={setCode} />
-          <Button type="submit" className="btn" disabled={!name.trim() || code.trim().length < 4}>
-            {t`Entra`}
-          </Button>
-        </Form>
-        {error && <p className="error">{error}</p>}
-      </section>
-      {suspended.dialog}
+      <OnlinePlay create={create} />
     </div>
   );
 }

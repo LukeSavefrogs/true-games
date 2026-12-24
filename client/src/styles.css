@@ -3313,6 +3313,9 @@ main:has(.reactions):not(:has(.game-bar)) {
   flex: 1;
   border-top: 1px solid var(--line);
 }
+.stack > .or {
+  margin: 0.2rem 0;
+}
 .hint + .search-field {
   margin-top: 0.6rem;
 }
