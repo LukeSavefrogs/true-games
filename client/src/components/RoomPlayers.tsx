@@ -1,7 +1,7 @@
 import { ph, plural, t } from '@lingui/core/macro';
 import type { PlayerId, RoomView } from '@veroplay/shared';
 import { Crown, Eye, LogOut, WifiOff } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { ShownReactions } from '../net/useReactions';
 import { Avatar } from './Avatar';
 import { ConfirmDialog } from './ConfirmDialog';
@@ -23,8 +23,12 @@ export function RoomPlayers({
   onHost?: (id: PlayerId) => void;
 }) {
   const [heirId, setHeirId] = useState<PlayerId | null>(null);
-  // Gone if they leave meanwhile: there is nothing to confirm any more.
+  // Nobody if they leave meanwhile: there is nothing to confirm any more.
   const heir = onHost && room.players.find((p) => p.id === heirId && p.connected);
+  // Forgotten then, or the question would open again by itself once they are back.
+  useEffect(() => {
+    if (heirId && !heir) setHeirId(null);
+  }, [heirId, heir]);
   const list = (
     <ul className="players">
       {room.players.map((p, i) => (

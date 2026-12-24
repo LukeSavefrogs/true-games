@@ -134,7 +134,19 @@ test('online room: the host hands the role over', async ({ browser }) => {
   // Only the host can do it.
   await expect(bruno.getByRole('button', { name: 'Rendi host Anna' })).toHaveCount(0);
 
-  await anna.getByRole('button', { name: 'Rendi host Bruno' }).click();
+  // If the other player drops, the question closes and doesn't come back by itself.
+  const question = anna.getByRole('alertdialog');
+  const choose = anna.getByRole('button', { name: 'Rendi host Bruno' });
+  await choose.click();
+  await expect(question).toBeVisible();
+  const link = bruno.url();
+  await bruno.goto('about:blank');
+  await expect(question).toHaveCount(0);
+  await open(bruno, link);
+  await expect(choose).toBeVisible();
+  await expect(question).toHaveCount(0);
+
+  await choose.click();
   await anna.getByRole('alertdialog').getByRole('button', { name: 'Rendi host' }).click();
   await expect(anna.getByText("In attesa che l'host avvii la partita…")).toBeVisible();
   await expect(bruno.getByRole('button', { name: 'Rendi host Anna' })).toBeVisible();
