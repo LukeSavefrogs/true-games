@@ -3316,7 +3316,10 @@ main:has(.reactions):not(:has(.game-bar)) {
 /* Creating a room and joining one: side by side under the name, or one below the other, with "or" between them. */
 .online-ways {
   container-type: inline-size;
-  margin-top: 0.4rem;
+  /* A line across the whole card sets the name apart. */
+  margin: 0.5rem -1rem 0;
+  padding: 1.1rem 1rem 0;
+  border-top: 1px solid var(--line);
 }
 .online-ways > div {
   display: grid;
