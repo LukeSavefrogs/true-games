@@ -96,6 +96,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
     streamMove,
     setOptions,
     setGame,
+    setHost,
     react,
     pick,
   } = useRoom(code, name);
@@ -349,7 +350,15 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
       <div className="room-main">
         <ConnectionNotice problem={updating ? 'updating' : !connected ? 'lost' : stalled ? 'stalled' : null} />
 
-        {!inGame && !started && <RoomPlayers room={room} me={me} reactions={shownReactions} />}
+        {!inGame && !started && (
+          <RoomPlayers
+            room={room}
+            me={me}
+            reactions={shownReactions}
+            // In marathons and tournament matches the host has nothing to decide.
+            onHost={isHost && !marathon && !match ? setHost : undefined}
+          />
+        )}
         {/* A started tournament counts its own players among the spectators. */}
         {!inGame && !started && <RoomSpectators count={room.spectators} />}
 

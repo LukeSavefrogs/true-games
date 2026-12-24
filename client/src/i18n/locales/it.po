@@ -421,6 +421,26 @@ msgstr "Le regole le ha scelte chi ha creato il torneo"
 
 #. js-lingui-explicit-id
 #: ../server/src/lobby.ts
+msgid "Only the host can choose a new host"
+msgstr "Solo l'host può scegliere un nuovo host"
+
+#. js-lingui-explicit-id
+#: ../server/src/lobby.ts
+msgid "This room has no host"
+msgstr "Questa stanza non ha un host"
+
+#. js-lingui-explicit-id
+#: ../server/src/lobby.ts
+msgid "This player is no longer in the room"
+msgstr "Questo giocatore non è più nella stanza"
+
+#. js-lingui-explicit-id
+#: ../server/src/lobby.ts
+msgid "This player is disconnected"
+msgstr "Questo giocatore è disconnesso"
+
+#. js-lingui-explicit-id
+#: ../server/src/lobby.ts
 msgid "This isn't a marathon"
 msgstr "Non è una maratona"
 
@@ -5185,12 +5205,24 @@ msgid "you"
 msgstr "tu"
 
 #: src/components/RoomPlayers.tsx
+msgid "Make host"
+msgstr "Rendi host"
+
+#: src/components/RoomPlayers.tsx
+msgid "Make {name} the host"
+msgstr "Rendi host {name}"
+
+#: src/components/RoomPlayers.tsx
 msgid "Team {n}"
 msgstr "Squadra {n}"
 
 #: src/components/RoomPlayers.tsx
 msgid "Waiting…"
 msgstr "In attesa…"
+
+#: src/components/RoomPlayers.tsx
+msgid "Make {name} the host? They will choose the rules and start the game instead of you."
+msgstr "Vuoi rendere host {name}? Sceglierà le regole e avvierà la partita al posto tuo."
 
 #: src/components/RoomPlayers.tsx
 msgid "{count, plural, one {# spectator screen} other {# spectator screens}}"

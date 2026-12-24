@@ -1,14 +1,31 @@
 import { ph, plural, t } from '@lingui/core/macro';
-import type { RoomView } from '@veroplay/shared';
+import type { PlayerId, RoomView } from '@veroplay/shared';
 import { Crown, Eye, LogOut, WifiOff } from 'lucide-react';
+import { useState } from 'react';
 import type { ShownReactions } from '../net/useReactions';
 import { Avatar } from './Avatar';
+import { ConfirmDialog } from './ConfirmDialog';
 import { PlayerTitle } from './PlayerTitle';
 import { ReactionBubble } from './Reactions';
+import { Button } from './ui/Button';
 
 /** Everyone in the room, who left included, with the reactions they send. */
-export function RoomPlayers({ room, me, reactions }: { room: RoomView; me: string; reactions: ShownReactions }) {
-  return (
+export function RoomPlayers({
+  room,
+  me,
+  reactions,
+  onHost,
+}: {
+  room: RoomView;
+  me: string;
+  reactions: ShownReactions;
+  /** For the host: hands the role over to another player. */
+  onHost?: (id: PlayerId) => void;
+}) {
+  const [heirId, setHeirId] = useState<PlayerId | null>(null);
+  // Gone if they leave meanwhile: there is nothing to confirm any more.
+  const heir = onHost && room.players.find((p) => p.id === heirId && p.connected);
+  const list = (
     <ul className="players">
       {room.players.map((p, i) => (
         <li key={p.id} className={p.connected ? '' : 'offline'}>
@@ -17,6 +34,16 @@ export function RoomPlayers({ room, me, reactions }: { room: RoomView; me: strin
           <PlayerTitle id={p.title} />
           {p.id === me && ` (${t`you`})`}
           {p.id === room.hostId && <Crown size={14} className="crown" aria-label={t`Host`} />}
+          {onHost && p.id !== me && p.connected && (
+            <Button
+              className="make-host"
+              onClick={() => setHeirId(p.id)}
+              title={t`Make host`}
+              aria-label={t`Make ${ph({ name: p.name })} the host`}
+            >
+              <Crown size={14} aria-hidden />
+            </Button>
+          )}
           {!p.connected && <WifiOff size={14} aria-label={t`Disconnected`} />}
           {room.teams && (
             <span className={`team-tag team-${room.teams[i]}`}>{t`Team ${ph({ n: room.teams[i] + 1 })}`}</span>
@@ -35,6 +62,22 @@ export function RoomPlayers({ room, me, reactions }: { room: RoomView; me: strin
         <li key={`empty-${i}`} className="empty">{t`Waiting…`}</li>
       ))}
     </ul>
+  );
+  return (
+    <>
+      {list}
+      {heir && (
+        <ConfirmDialog
+          question={t`Make ${ph({ name: heir.name })} the host? They will choose the rules and start the game instead of you.`}
+          yes={t`Make host`}
+          onYes={() => {
+            setHeirId(null);
+            onHost(heir.id);
+          }}
+          onNo={() => setHeirId(null)}
+        />
+      )}
+    </>
   );
 }
 
