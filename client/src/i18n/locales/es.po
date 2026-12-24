@@ -4255,6 +4255,10 @@ msgid "{requests, plural, one {Menu, # friend request} other {Menu, # friend req
 msgstr "{requests, plural, one {Menú, # solicitud de amistad} other {Menú, # solicitudes de amistad}}"
 
 #: src/components/AccountMenu.tsx
+msgid "Profile"
+msgstr "Perfil"
+
+#: src/components/AccountMenu.tsx
 #: src/components/GameBar.tsx
 msgid "Menu"
 msgstr "Menú"

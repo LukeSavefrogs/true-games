@@ -131,6 +131,22 @@ test('online room: the host hands the role over', async ({ browser }) => {
   await bruno.getByRole('textbox').fill('Bruno');
   await bruno.getByRole('button', { name: 'Entra nella stanza' }).click();
   await expect(bruno.getByText("In attesa che l'host avvii la partita…")).toBeVisible();
+  // The bar doesn't cover the reactions, upright or on its side.
+  for (const size of [
+    { width: 360, height: 640 },
+    { width: 740, height: 360 },
+  ]) {
+    await anna.setViewportSize(size);
+    await bruno.getByRole('button', { name: 'Reazioni' }).click();
+    await bruno.getByRole('button', { name: '🔥' }).click();
+    const bubble = anna.locator('.reaction-bubble');
+    await expect(bubble).toBeVisible();
+    const box = (await bubble.boundingBox())!;
+    const bar = (await anna.locator('.game-bar').boundingBox())!;
+    expect(box.y).toBeGreaterThan(0);
+    expect(box.y >= bar.y + bar.height || box.x >= bar.x + bar.width).toBe(true);
+    await expect(bubble).toHaveCount(0);
+  }
   // Only the host can do it.
   await expect(bruno.getByRole('button', { name: 'Rendi host Anna' })).toHaveCount(0);
 
@@ -152,6 +168,40 @@ test('online room: the host hands the role over', async ({ browser }) => {
   await expect(bruno.getByRole('button', { name: 'Rendi host Anna' })).toBeVisible();
   await bruno.getByRole('button', { name: 'Inizia la partita' }).click();
   for (const page of [anna, bruno]) await expect(page.locator('.tictactoe-cell')).toHaveCount(9);
+});
+
+test('online room: the bar is there while waiting for the game', async ({ browser }) => {
+  const anna = await (await browser.newContext()).newPage();
+  await open(anna, '/game/tictactoe');
+  await anna.getByLabel('Il tuo nome').fill('Anna');
+  await anna.getByRole('button', { name: 'Crea una stanza' }).click();
+  await expect(anna).toHaveURL(/\/room\/\w{4}$/);
+  const bar = anna.locator('.game-bar');
+  const share = bar.getByRole('button', { name: anna.url().split('/').pop()! });
+  const players = anna.locator('.players');
+  // On a phone the players are in the page, and the code is always at hand.
+  await expect(share).toBeVisible();
+  await expect(bar.locator('.players')).toHaveCount(0);
+  await expect(players).toContainText('Anna');
+  await bar.getByRole('button', { name: 'Menu' }).click();
+  await bar.getByRole('button', { name: /Regole/ }).click();
+  await expect(anna.getByRole('dialog', { name: /Regole/ })).toBeVisible();
+  await anna.getByRole('button', { name: 'Chiudi' }).click();
+  // The profile is there too, and coming back the seat is still yours.
+  await bar.getByRole('button', { name: 'Profilo' }).click();
+  await anna.getByRole('button', { name: 'Tema: notte' }).click();
+  await expect(bar.getByRole('button', { name: 'Profilo' })).toBeVisible();
+  await anna.getByRole('link', { name: /Accedi o registrati/ }).click();
+  await expect(anna).toHaveURL(/\/account$/);
+  await anna.goBack();
+  await expect(players).toContainText('Anna');
+  // On a computer they are in the bar, once.
+  await anna.setViewportSize({ width: 1366, height: 768 });
+  await expect(bar.locator('.players')).toContainText('Anna');
+  await expect(players).toHaveCount(1);
+  await expect(share).toBeVisible();
+  await bar.getByRole('button', { name: 'Esci' }).click();
+  await expect(anna).toHaveURL(/\/game\/tictactoe$/);
 });
 
 test('online room: a game goes on from another page after a reload', async ({ browser }) => {
