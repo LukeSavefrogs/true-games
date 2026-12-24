@@ -3,7 +3,7 @@ import { Trans } from '@lingui/react/macro';
 import { t } from '@lingui/core/macro';
 import type { Ack } from '@veroplay/shared';
 import { Globe, LogIn, Plus, Tv } from 'lucide-react';
-import { useState, type FormEvent, type ReactNode } from 'react';
+import { useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { useNavigate } from 'react-router';
 import { tError } from '../i18n';
 import { useAccount } from '../net/account';
@@ -16,15 +16,19 @@ import { TextField } from './ui/TextField';
 interface Props {
   /** Creates the room, for the player with this name. */
   create: (name: string) => Promise<Ack<{ code: string }>>;
-  /** What is still to choose before creating a room, if anything. */
-  missing?: string | null;
+  /** What is still to choose before creating a room, if anything, and how to take the player there. */
+  missing?: { text: string; show: () => void } | null;
   /** Whether a room can also be watched, without playing. */
   watch?: boolean;
   /** Shown under the title, e.g. the points. */
   children?: ReactNode;
 }
 
-/** The card to play online: the player's name, then a new room or the code of a friend's one. */
+/**
+ * The card to play online: the player's name, then a new room or the code of a
+ * friend's one. The buttons are always on: without what they need, they take
+ * the player to it.
+ */
 export function OnlinePlay({ create, missing, watch, children }: Props) {
   const navigate = useNavigate();
   const account = useAccount();
@@ -36,8 +40,28 @@ export function OnlinePlay({ create, missing, watch, children }: Props) {
   const suspended = useSuspendedConfirm();
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const noName = !name.trim();
-  const noCode = code.trim().length < 4;
+  const nameField = useRef<HTMLInputElement>(null);
+  const codeField = useRef<HTMLInputElement>(null);
+
+  /** Whether there is a name; if not, the player is taken to its field. */
+  function hasName() {
+    if (name.trim()) return true;
+    nameField.current?.focus();
+    return false;
+  }
+
+  /** Whether there is a whole code; if not, the player is taken to its field. */
+  function hasCode() {
+    if (code.trim().length === 4) return true;
+    codeField.current?.focus();
+    return false;
+  }
+
+  function askRoom() {
+    if (!hasName()) return;
+    if (missing) missing.show();
+    else suspended.ask(() => void createRoom());
+  }
 
   async function createRoom() {
     if (!account) saveName(name);
@@ -50,9 +74,13 @@ export function OnlinePlay({ create, missing, watch, children }: Props) {
 
   function join(e: FormEvent) {
     e.preventDefault();
-    if (noName || noCode) return;
+    if (!hasName() || !hasCode()) return;
     if (!account) saveName(name);
     navigate(`/room/${code.trim().toUpperCase()}`);
+  }
+
+  function watchRoom() {
+    if (hasCode()) navigate(`/watch/${code.trim().toUpperCase()}`);
   }
 
   return (
@@ -68,34 +96,29 @@ export function OnlinePlay({ create, missing, watch, children }: Props) {
           </Trans>
         </p>
       ) : (
-        <TextField label={t`Il tuo nome`} value={guestName} maxLength={20} onValueChange={setName} />
+        <TextField ref={nameField} label={t`Il tuo nome`} value={guestName} maxLength={20} onValueChange={setName} />
       )}
       {/* The name above is for both ways to play: a new room, or a friend's one. */}
       <div className="online-ways">
         <div>
           <div className="stack">
-            <Button
-              className="btn primary grow"
-              onClick={() => suspended.ask(() => void createRoom())}
-              disabled={noName || !!missing || busy}
-            >
+            <Button className="btn primary grow" onClick={askRoom} disabled={busy}>
               <Plus size={18} /> {t`Crea una stanza`}
             </Button>
-            {missing && <p className="hint">{missing}</p>}
+            {missing && <p className="hint">{missing.text}</p>}
           </div>
           <p className="or">{t`oppure`}</p>
           <Form className="stack" onSubmit={join}>
-            <CodeField value={code} onChange={setCode} />
+            <CodeField ref={codeField} value={code} onChange={setCode} />
             <div className="row">
-              <Button type="submit" className="btn grow" disabled={noName || noCode}>
+              <Button type="submit" className="btn grow">
                 <LogIn size={18} /> {t`Entra`}
               </Button>
               {watch && (
                 <Button
                   className="btn grow"
                   title={t`Guarda la partita su questo schermo, senza giocare`}
-                  disabled={noCode}
-                  onClick={() => navigate(`/watch/${code.trim().toUpperCase()}`)}
+                  onClick={watchRoom}
                 >
                   <Tv size={18} /> {t`Guarda`}
                 </Button>

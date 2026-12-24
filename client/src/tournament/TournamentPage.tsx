@@ -1,7 +1,7 @@
 import { ph, t } from '@lingui/core/macro';
 import { TOURNAMENT_BONUS, TOURNAMENT_SIZES, type TournamentSize } from '@veroplay/shared';
 import { ArrowLeft, Network } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { Choice } from '../components/ui/Choice';
 import { OnlinePlay } from '../components/OnlinePlay';
@@ -12,12 +12,19 @@ import { GamePicker } from './TournamentParts';
 /** Tournament setup: the game and how many players; the rules are chosen in the room. */
 export function TournamentPage() {
   const [gameId, setGameId] = useState<string | null>(null);
+  const picker = useRef<HTMLElement>(null);
   const [size, setSize] = useState<TournamentSize>(6);
 
   useEffect(leaveIdleRoom, []);
 
   const create = (name: string) =>
     request((s) => s.emitWithAck('room:create', { gameId: gameId ?? '', name, tournament: { size } }));
+
+  /** Takes the player to the first game to choose. */
+  function showGames() {
+    picker.current?.scrollIntoView({ behavior: 'smooth' });
+    picker.current?.querySelector('button')?.focus({ preventScroll: true });
+  }
 
   return (
     <div className="form-page tournament-page">
@@ -32,7 +39,7 @@ export function TournamentPage() {
       <p className="muted">{t`Sfide uno contro uno a eliminazione diretta, online: chi perde esce, chi vince va avanti fino alla finale.`}</p>
 
       <div className="tournament-setup">
-        <section className="card stack">
+        <section ref={picker} className="card stack">
           <h2>{t`Scegli il gioco`}</h2>
           <GamePicker selected={gameId} onPick={setGameId} />
         </section>
@@ -55,7 +62,7 @@ export function TournamentPage() {
             </ul>
           </section>
 
-          <OnlinePlay create={create} missing={gameId ? null : t`Prima scegli il gioco.`} />
+          <OnlinePlay create={create} missing={gameId ? null : { text: t`Prima scegli il gioco.`, show: showGames }} />
         </div>
       </div>
     </div>

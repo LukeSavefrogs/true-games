@@ -8,6 +8,29 @@ test('online room: two players play Tris', async ({ browser }) => {
   await play(second, first, 5);
 });
 
+test('the buttons to play online lead to what is missing', async ({ page }) => {
+  await open(page, '/game/tris');
+  const name = page.getByLabel('Il tuo nome');
+  const code = page.getByPlaceholder('CODICE');
+  await page.getByRole('button', { name: 'Guarda', exact: true }).click();
+  await expect(code).toBeFocused();
+  for (const button of ['Crea una stanza', 'Entra']) {
+    await page.getByRole('button', { name: button, exact: true }).click();
+    await expect(name).toBeFocused();
+    await name.blur();
+  }
+  await name.fill('Anna');
+  await page.getByRole('button', { name: 'Entra', exact: true }).click();
+  await expect(code).toBeFocused();
+  await expect(page).toHaveURL(/\/game\/tris$/);
+
+  // A tournament also needs its game.
+  await open(page, '/tournament');
+  await page.getByLabel('Il tuo nome').fill('Anna');
+  await page.getByRole('button', { name: 'Crea una stanza' }).click();
+  await expect(page.getByRole('button', { name: 'Tris', exact: true })).toBeFocused();
+});
+
 test('online room: the marks are drawn on a small phone too', async ({ browser }) => {
   const { first, second } = await startTris(browser);
   await first.setViewportSize({ width: 360, height: 640 });
