@@ -19,7 +19,7 @@ import { meetsMinLevel, type SoloRecord } from './solo';
  * agree on them; the server records
  * each completion once (with its bonus points) when the player finishes a
  * game or opens the profile. Ids are stored in the database: never rename
- * or reuse one (a game renamed in ./legacy.ts keeps its missions).
+ * or reuse one.
  */
 
 /** An online game of the player, as saved by the server. */

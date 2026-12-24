@@ -3,7 +3,7 @@ import { msg } from './i18n';
 /*
  * Titles and avatar frames, unlocked by reaching a level (see ./points.ts).
  * Every milestone gives one of each; players wear any unlocked title with any
- * unlocked frame. Ids are stored in the database: to rename one, add it to `legacy.ts`; never reuse one.
+ * unlocked frame. Ids are stored in the database: never rename or reuse one.
  */
 
 /** Levels that unlock a title and a frame. */

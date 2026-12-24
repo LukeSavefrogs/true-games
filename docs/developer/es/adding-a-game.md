@@ -68,4 +68,4 @@ Los juegos individuales (Snake, 2048, Gioco del 15) se ejecutan solo en el dispo
 
 ## Lo que no se cambia
 
-Nunca reutilices un id guardado en la base de datos: ids de juegos, misiones, avatares, títulos y marcos. Para renombrar uno, añade el id antiguo a `shared/src/legacy.ts`: el servidor convierte los datos guardados al arrancar, y los enlaces antiguos siguen funcionando. Los ids de las misiones no se pueden renombrar, salvo por el juego que contienen.
+Los ids guardados en la base de datos nunca se renombran ni se reutilizan: ids de juegos, misiones, avatares, títulos y marcos.

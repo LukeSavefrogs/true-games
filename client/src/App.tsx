@@ -1,7 +1,6 @@
 import { t } from '@lingui/core/macro';
-import { currentGameId } from '@veroplay/shared';
-import { lazy, Suspense, useEffect, useRef, type ReactNode } from 'react';
-import { Link, Navigate, NavLink, Route, Routes, useLocation, useParams } from 'react-router';
+import { lazy, Suspense, useEffect, useRef } from 'react';
+import { Link, Navigate, NavLink, Route, Routes, useLocation } from 'react-router';
 import { Trophy } from 'lucide-react';
 import { ErrorBoundary } from 'react-error-boundary';
 import { AccountMenu } from './components/AccountMenu';
@@ -88,21 +87,13 @@ export function App() {
                   </Suspense>
                 }
               />
-              <Route path="/game/:gameId" element={<CurrentGame page={<GamePage />} />} />
-              <Route path="/game/:gameId/:mode" element={<CurrentGame page={<LocalPage />} />} />
+              <Route path="/game/:gameId" element={<GamePage />} />
+              <Route path="/game/:gameId/:mode" element={<LocalPage />} />
               <Route path="/marathon" element={<MarathonPage />} />
               <Route path="/tournament" element={<TournamentPage />} />
               <Route path="/marathon/local/:length" element={<MarathonLocal />} />
               <Route path="/room/:code" element={<RoomPage />} />
               <Route path="/watch/:code" element={<WatchPage />} />
-              {/* Old Italian URLs, for links already shared */}
-              <Route path="/classifica" element={<Navigate to="/leaderboard" replace />} />
-              <Route path="/gioco/:gameId" element={<Redirect to="/game/:gameId" />} />
-              <Route
-                path="/gioco/:gameId/:mode"
-                element={<Redirect to="/game/:gameId/:mode" rename={{ locale: 'local' }} />}
-              />
-              <Route path="/stanza/:code" element={<Redirect to="/room/:code" />} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </ErrorBoundary>
@@ -125,30 +116,9 @@ function useLeaveOutsideRooms() {
   path.current = pathname;
   useEffect(() => {
     const leave = () => {
-      if (!/^\/(room|watch|stanza)\//.test(path.current)) leaveIdleRoom();
+      if (!/^\/(room|watch)\//.test(path.current)) leaveIdleRoom();
     };
     socket.on('connect', leave);
     return () => void socket.off('connect', leave);
   }, []);
-}
-
-/** The page of a game; links with an old id of the game go to its current one. */
-function CurrentGame({ page }: { page: ReactNode }) {
-  const { gameId = '', mode } = useParams();
-  const current = currentGameId(gameId);
-  if (current === gameId) return page;
-  return <Navigate to={`/game/${current}${mode ? `/${encodeURIComponent(mode)}` : ''}`} replace />;
-}
-
-/**
- * Redirects, substituting the params (`:name`) in the target path;
- * `rename` maps old values (e.g. `locale` -> `local`).
- */
-function Redirect({ to, rename = {} }: { to: string; rename?: Record<string, string> }) {
-  const params = useParams();
-  const path = to.replace(/:(\w+)/g, (_, key: string) => {
-    const value = params[key] ?? '';
-    return encodeURIComponent(rename[value] ?? value);
-  });
-  return <Navigate to={path} replace />;
 }

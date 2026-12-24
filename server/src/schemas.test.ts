@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  equippedAvatar,
+  equippedItem,
   favoritePayload,
   lenient,
   leaderboardPayload,
@@ -69,10 +69,10 @@ describe('account bodies', () => {
   });
 
   it('equips an item id or nothing', () => {
-    expect(equippedAvatar.safeParse(null).success).toBe(true);
-    expect(equippedAvatar.safeParse('cat').success).toBe(true);
-    expect(equippedAvatar.safeParse(undefined).success).toBe(false);
-    expect(equippedAvatar.safeParse(3).success).toBe(false);
+    expect(equippedItem.safeParse(null).success).toBe(true);
+    expect(equippedItem.safeParse('cat').success).toBe(true);
+    expect(equippedItem.safeParse(undefined).success).toBe(false);
+    expect(equippedItem.safeParse(3).success).toBe(false);
   });
 });
 

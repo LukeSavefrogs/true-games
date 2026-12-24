@@ -7,7 +7,6 @@ import express from 'express';
 import { Server } from 'socket.io';
 import {
   checkSoloResult,
-  currentGameId,
   msg,
   REINVITE_MS,
   SOLO_RULES,
@@ -66,7 +65,6 @@ import {
   recordSolo,
   removeFriend,
   removePushSubscription,
-  renameSavedIds,
   setPushKind,
   requestFriend,
   saveRooms,
@@ -390,16 +388,7 @@ io.on('connection', (socket) => {
     // Disconnected while waiting for the database: don't seat a dead socket.
     if (!socket.connected) return;
     if (!named.ok) return reply(ack, named);
-    const res = lobby.create(
-      playerId,
-      socket.id,
-      named.name,
-      named.look,
-      currentGameId(p?.gameId),
-      p?.marathon,
-      tab,
-      p?.tournament,
-    );
+    const res = lobby.create(playerId, socket.id, named.name, named.look, p?.gameId, p?.marathon, tab, p?.tournament);
     if (!res.ok) return reply(ack, res);
     lobby.unwatch(socket.id);
     void upsertPlayer(playerId, named.name).catch((e) => console.error('Saving player failed', e));
@@ -456,12 +445,12 @@ io.on('connection', (socket) => {
   });
 
   socket.on('marathon:pick', (p, ack) => {
-    const error = lobby.pick(playerId, currentGameId(p?.gameId), p?.options);
+    const error = lobby.pick(playerId, p?.gameId, p?.options);
     reply<object>(ack, error ? { ok: false, error } : { ok: true });
   });
 
   socket.on('tournament:game', (p, ack) => {
-    const error = lobby.setTournamentGame(playerId, currentGameId(p?.gameId));
+    const error = lobby.setTournamentGame(playerId, p?.gameId);
     reply<object>(ack, error ? { ok: false, error } : { ok: true });
   });
 
@@ -810,8 +799,3 @@ await restoreSaved();
 httpServer.listen(PORT, () => console.log(`TRUESAVE server on :${PORT} (${ENVIRONMENT})`));
 // After a minute, so that on a deploy players tapping it reach this version, not the one shutting down.
 setTimeout(() => void announceNewGames(), 60_000).unref();
-// Again once the old server is gone: until then it saved ids with their old names.
-setTimeout(
-  () => void renameSavedIds().catch((e) => console.error('Renaming saved ids failed', e)),
-  RESTORE_WINDOW_MS,
-).unref();

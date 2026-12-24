@@ -11,9 +11,7 @@ import {
   type MsgParams,
 } from '@veroplay/shared';
 import {
-  equippedAvatar,
-  equippedFrame,
-  equippedTitle,
+  equippedItem,
   forgotBody,
   langBody,
   loginBody,
@@ -433,7 +431,7 @@ authRouter.post('/avatar', async (req, res) => {
   const account = userId ? await accountById(userId) : null;
   if (!userId || !account) return fail(res, 401, msg("Devi accedere per scegliere l'avatar"));
 
-  const id = equippedAvatar.safeParse(req.body?.avatar);
+  const id = equippedItem.safeParse(req.body?.avatar);
   const avatar = !id.success ? undefined : id.data === null ? null : getAvatar(id.data);
   if (avatar === undefined) return fail(res, 400, msg('Avatar sconosciuto'));
   if (avatar && !isUnlocked(avatar.unlock, await playerProgress(userId))) {
@@ -451,7 +449,7 @@ for (const kind of ['title', 'frame'] as const) {
     const account = userId ? await accountById(userId) : null;
     if (!userId || !account) return fail(res, 401, msg('Devi accedere per personalizzare il profilo'));
 
-    const id = (kind === 'title' ? equippedTitle : equippedFrame).safeParse(req.body?.[kind]);
+    const id = equippedItem.safeParse(req.body?.[kind]);
     const find = kind === 'title' ? getTitle : getFrame;
     const reward = !id.success ? undefined : id.data === null ? null : find(id.data);
     if (reward === undefined)

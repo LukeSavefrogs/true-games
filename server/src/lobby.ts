@@ -47,7 +47,6 @@ import {
   type Bracket,
   type TournamentSize,
 } from '@veroplay/shared';
-import { renameRoom } from './legacy';
 
 const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
 /** How long before a disconnected player is removed from the room. */
@@ -454,8 +453,7 @@ export class Lobby {
    * A player only waiting in another room (e.g. opened during the deploy)
    * leaves it: the game in progress comes first.
    */
-  restore(saved: RoomSnapshot, now = Date.now()): boolean {
-    const s = renameRoom(saved);
+  restore(s: RoomSnapshot, now = Date.now()): boolean {
     // A started tournament has no players of its own: they play their matches in other rooms.
     const hub = s.tournament?.bracket && !s.tournament.outcome;
     if (this.frozen || !isGameId(s.gameId) || (s.players.length === 0 && !hub) || this.rooms.has(s.code)) return false;

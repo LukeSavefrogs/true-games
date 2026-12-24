@@ -3,7 +3,7 @@ import { msg } from './i18n';
 /*
  * Profile avatars: 5 free for everyone, the others unlocked by playing.
  * The catalogue lives here so the client shows the same rules the server
- * enforces. Ids are stored in the database: to rename one, add it to `legacy.ts`; never reuse one.
+ * enforces. Ids are stored in the database: never rename or reuse one.
  */
 
 /** What a player has done so far, the input of every unlock rule. */
