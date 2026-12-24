@@ -3,11 +3,16 @@
  * socket payloads. Error texts are shown to players (Italian, via msg()).
  */
 import {
+  currentGameId,
+  currentId,
   isCatalogGameId,
   isGameId,
   LANGS,
   msg,
   PUSH_KINDS,
+  RENAMED_AVATARS,
+  RENAMED_FRAMES,
+  RENAMED_TITLES,
   SOLO_BATCH,
   SOLO_RESULT_GAMES,
   VISIBILITIES,
@@ -85,12 +90,24 @@ export const usernameBody = z.object({ username });
 export const langBody = z.object({ lang: z.enum(LANGS) });
 export const visibilityBody = z.object({ visibility: z.enum(VISIBILITIES) });
 
-/** An item id to equip (avatar, title, frame), or null for none. */
-export const equippedItem = z.string().max(64).nullable();
+/** An item id to equip, also with its old name, or null for none. */
+const equippedItem = (renamed: Readonly<Record<string, string>>) =>
+  z
+    .string()
+    .max(64)
+    .transform((id) => currentId(renamed, id))
+    .nullable();
+export const equippedAvatar = equippedItem(RENAMED_AVATARS);
+export const equippedTitle = equippedItem(RENAMED_TITLES);
+export const equippedFrame = equippedItem(RENAMED_FRAMES);
 
 // --- Socket payloads ---
 
-const gameId = z.custom<GameId | SoloGameId>((v) => isCatalogGameId(v));
+/** A game id, also with its old name (tabs opened before a rename). */
+const gameId = z.preprocess(
+  currentGameId,
+  z.custom<GameId | SoloGameId>((v) => isCatalogGameId(v)),
+);
 /** Another player's id. */
 const userId = z.string().min(1).max(64);
 /** An https address of a known push service. */
@@ -99,7 +116,7 @@ const pushKey = z.string().min(1).max(200);
 
 export const leaderboardPayload = z.object({
   // Anything but a game id means the overall ranking.
-  gameId: z.string().nullable().catch(null),
+  gameId: z.string().transform(currentGameId).nullable().catch(null),
   friends: flag,
 });
 export const recordsPayload = z.object({
@@ -115,7 +132,10 @@ export const localPayload = z.object({ results: z.array(z.unknown()).min(1).max(
 /** One of the games of `localPayload`. */
 export const localGame = z.object({
   id: z.string().regex(/^[\w-]{8,64}$/),
-  gameId: z.custom<GameId>((v) => isGameId(v)),
+  gameId: z.preprocess(
+    currentGameId,
+    z.custom<GameId>((v) => isGameId(v)),
+  ),
   mode: z.enum(['cpu', 'local']),
 });
 export const favoritePayload = z.object({ gameId, favorite: z.boolean() });

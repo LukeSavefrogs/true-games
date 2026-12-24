@@ -9,6 +9,7 @@ export * from './tournament';
 export * from './solo';
 export * from './registry';
 export * from './gameNames';
+export * from './legacy';
 export * from './protocol';
 export * from './reactions';
 export * from './games/tictactoe';

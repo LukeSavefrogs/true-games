@@ -3,7 +3,7 @@ import { dirname } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 import { createClient } from '@libsql/client';
-import { and, asc, count, desc, eq, inArray, isNull, ne, notInArray, or, sql, type SQL } from 'drizzle-orm';
+import { and, asc, count, desc, eq, inArray, isNull, like, ne, notInArray, or, sql, type SQL } from 'drizzle-orm';
 import { drizzle as drizzleLibsql, type LibSQLDatabase } from 'drizzle-orm/libsql';
 import { migrate as migrateLibsql } from 'drizzle-orm/libsql/migrator';
 import { drizzle as drizzlePg } from 'drizzle-orm/node-postgres';
@@ -11,6 +11,8 @@ import { migrate as migratePg } from 'drizzle-orm/node-postgres/migrator';
 import pg from 'pg';
 import {
   ADDED_AT,
+  currentGameId,
+  currentId,
   dayOf,
   evaluateMissions,
   fitSoloBudget,
@@ -19,6 +21,10 @@ import {
   msg,
   ONLINE_ADDED_AT,
   PUSH_KINDS,
+  RENAMED_AVATARS,
+  RENAMED_FRAMES,
+  RENAMED_GAMES,
+  RENAMED_TITLES,
   SOLO_MAX_SECONDS,
   SOLO_RULES,
   type Account,
@@ -47,6 +53,7 @@ import {
   type Visibility,
 } from '@veroplay/shared';
 import { isPreview } from './env';
+import { RENAMED_WORDS } from './legacy';
 import { newGames, newReleases } from './releases';
 import * as pgSchema from './schema/pg';
 import * as sqliteSchema from './schema/sqlite';
@@ -133,7 +140,91 @@ const now = () => new Date().toISOString().replace('T', ' ').slice(0, 19);
 export async function initDb() {
   if (isPreview) console.log('Preview: temporary database', PREVIEW_DB);
   await conn.migrate();
+  // Before the releases: a renamed game must not look like a new one.
+  await renameSavedIds();
   await trackReleases();
+}
+
+const OLD_GAMES = Object.keys(RENAMED_GAMES);
+
+/**
+ * Brings the ids saved in the database to their current names (see
+ * shared/src/legacy.ts). Not a migration: during a deploy the old server
+ * still writes old ids after the new one started, so it runs again later;
+ * with nothing to rename it changes nothing.
+ */
+export async function renameSavedIds() {
+  await db.transaction(async (tx) => {
+    for (const [old, gameId] of Object.entries(RENAMED_GAMES)) {
+      await tx.update(results).set({ gameId }).where(eq(results.gameId, old));
+      await tx.update(localGames).set({ gameId }).where(eq(localGames.gameId, old));
+    }
+    for (const [gameId, words] of Object.entries(RENAMED_WORDS)) {
+      for (const [old, name] of Object.entries(words)) {
+        await tx
+          .update(results)
+          .set({ options: sql`replace(${results.options}, ${`"${old}"`}, ${`"${name}"`})` })
+          .where(and(eq(results.gameId, gameId), like(results.options, `%"${old}"%`)));
+      }
+    }
+    for (const [column, renamed] of [
+      ['avatar', RENAMED_AVATARS],
+      ['title', RENAMED_TITLES],
+      ['frame', RENAMED_FRAMES],
+    ] as const) {
+      const worn = await tx
+        .selectDistinct({ id: users[column] })
+        .from(users)
+        .where(inArray(users[column], Object.keys(renamed)));
+      for (const { id } of worn) {
+        await tx
+          .update(users)
+          .set({ [column]: currentId(renamed, id) })
+          .where(eq(users[column], id!));
+      }
+    }
+    // The id is part of the key here, and the new one may be there already:
+    // take the old rows out, then put back those that are missing.
+    const stars = await tx.delete(favorites).where(inArray(favorites.gameId, OLD_GAMES)).returning();
+    for (const r of stars) {
+      await tx
+        .insert(favorites)
+        .values({ ...r, gameId: currentGameId(r.gameId) })
+        .onConflictDoNothing();
+    }
+    const releases = await tx.delete(gameReleases).where(inArray(gameReleases.gameId, OLD_GAMES)).returning();
+    for (const r of releases) {
+      await tx
+        .insert(gameReleases)
+        .values({ ...r, gameId: currentGameId(r.gameId) })
+        .onConflictDoNothing();
+    }
+    const announced = await tx
+      .delete(gameAnnouncements)
+      .where(inArray(gameAnnouncements.gameId, OLD_GAMES))
+      .returning();
+    for (const r of announced) {
+      await tx
+        .insert(gameAnnouncements)
+        .values({ ...r, gameId: currentGameId(r.gameId) })
+        .onConflictDoNothing();
+    }
+    // Missions about a game end with its id, e.g. `master-<game>` or `daily:<day>:play-<game>`.
+    const missions = await tx
+      .delete(missionRewards)
+      .where(or(...OLD_GAMES.map((old) => like(missionRewards.missionId, `%-${old}`))))
+      .returning();
+    const renamedMissions = missions.map((r) => ({
+      ...r,
+      missionId: r.missionId.replace(/[^-]+$/, (old) => currentGameId(old)),
+    }));
+    for (let i = 0; i < renamedMissions.length; i += 100) {
+      await tx
+        .insert(missionRewards)
+        .values(renamedMissions.slice(i, i + 100))
+        .onConflictDoNothing();
+    }
+  });
 }
 
 /** When each online game went live on this server, for the daily missions. */

@@ -68,4 +68,4 @@ I giochi in singolo (Snake, 2048, Gioco del 15) girano solo sul dispositivo: nie
 
 ## Cose da non cambiare
 
-Gli id salvati nel database non vanno mai rinominati né riusati: id dei giochi, delle missioni, degli avatar, dei titoli e delle cornici.
+Non riusare mai un id salvato nel database: id dei giochi, delle missioni, degli avatar, dei titoli e delle cornici. Per rinominarne uno, aggiungi il vecchio id a `shared/src/legacy.ts`: il server converte i dati salvati quando si avvia, e i vecchi link continuano a funzionare. Gli id delle missioni non si possono rinominare, tranne che per il gioco che contengono.

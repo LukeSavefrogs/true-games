@@ -68,4 +68,4 @@ Single-player games (Snake, 2048, Gioco del 15) run only on the device: no rooms
 
 ## Things to keep stable
 
-Ids saved in the database must never be renamed or reused: game ids, mission ids, avatar ids, title and frame ids.
+Never reuse an id saved in the database: game ids, mission ids, avatar ids, title and frame ids. To rename one, add the old id to `shared/src/legacy.ts`: the server converts the saved data when it starts, and old links keep working. Mission ids can't be renamed, except for the game they contain.
