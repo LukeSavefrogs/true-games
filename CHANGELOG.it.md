@@ -29,7 +29,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 - **Regole dei giochi e impostazioni**: quello che attivi e disattivi ora è un interruttore, e gli elenchi sono uguali su ogni dispositivo.
 - **Invita amici**: **Condividi tramite link** manda il link della stanza a chiunque, con WhatsApp, Telegram o un'altra app. Gli amici offline che ricevono l'invito con una notifica hanno la scritta **Notifiche attive**. Puoi anche cercare gli amici per nome.
 - **Pagina iniziale**: il sito si apre direttamente sulla scelta dei giochi, senza la schermata di benvenuto. Sui telefoni il nome del sito è accanto al logo, tranne sugli schermi più piccoli.
-- **Gioca online**: è più chiaro a cosa servono i campi e i pulsanti. Il nome serve sia per creare una stanza sia per entrarci, e il codice della stanza di un amico ha una parte tutta sua, con **Entra** e **Guarda** spiegati.
+- **Gioca online**: il nome è in cima, e sotto creare una stanza ed entrare in quella di un amico con il codice sono due parti separate, perché il nome serve per entrambe.
 - **Elenco dei giochi**: la ricerca e **Filtri** restano in vista mentre scorri i giochi.
 - **Missioni**: ogni gioco online ora ha tre traguardi, e tre sfide a tempo se ha un vincitore, invece di uno. Nel profilo sono divise per gioco, tocca un gioco per aprire o chiudere le sue missioni.
 - **Board Rent**: ogni mazzo ha ora 16 carte invece di 12. Tra le nuove, una ti porta alla prossima società, dove paghi 10 volte un nuovo lancio dei dadi, e una ti riporta a Vicolo Corto. La carta per Corso Roma ora ti manda in Via Marconi.
