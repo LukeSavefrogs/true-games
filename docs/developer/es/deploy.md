@@ -79,7 +79,7 @@ Sin él, el workflow solo borra los deployments. El token caduca: renuévalo cua
 | `PUSH_SUBJECT` | Contacto para los servicios push de los navegadores: `mailto:tu@example.com` o la dirección del sitio (predeterminado: `MAIL_APP_URL` si empieza por `https://`) |
 | `ENVIRONMENT` | `production` (por defecto) o `preview`; las vistas previas siempre son `preview` |
 | `VITE_DISCORD_URL` | Invitación al servidor de Discord (`https://discord.gg/...`): muestra un botón de Discord en la barra superior. Se lee al crear la imagen (`docker build --build-arg`; Render la pasa solo). Si falta: ningún botón |
-| `VITE_ONBOARDING_ENABLED` | `false` desactiva la invitación a configurar una cuenta nueva y la visita del sitio. Se lee al crear la imagen, como `VITE_DISCORD_URL`. Si falta: activado |
+| `VITE_ONBOARDING_ENABLED` | `true` activa la invitación a configurar una cuenta nueva y la visita del sitio. Se lee al crear la imagen, como `VITE_DISCORD_URL`. Si falta: desactivado |
 
 ## Actualizaciones de la app
 

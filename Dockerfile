@@ -17,7 +17,7 @@ ARG VITE_TURN_REMINDER_MS
 ARG VITE_CPU_PAUSE_LONGER_PERCENT
 # Invite to the Discord server (empty: no Discord button).
 ARG VITE_DISCORD_URL
-# Invite new accounts to set up, and the tour of the site (empty: on).
+# Invite new accounts to set up, and the tour of the site (true: on).
 ARG VITE_ONBOARDING_ENABLED
 RUN npm run build -w client && npm run build -w server
 

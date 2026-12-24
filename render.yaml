@@ -61,6 +61,6 @@ services:
       - key: VITE_DISCORD_URL
         sync: false
       # Invite new accounts to set up, and the tour of the site, read when
-      # the client is built (false: off).
+      # the client is built (true: on).
       - key: VITE_ONBOARDING_ENABLED
         sync: false
