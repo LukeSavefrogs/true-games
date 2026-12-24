@@ -1,4 +1,4 @@
-import type { AwayGame, GameId, PlayerId, RoomView } from '@veroplay/shared';
+import { currentGameId, type AwayGame, type GameId, type PlayerId, type RoomView } from '@veroplay/shared';
 import { useSyncExternalStore } from 'react';
 import { setPlaying } from './friends';
 import { leaveRoom, socket } from './socket';
@@ -22,7 +22,9 @@ const KEY = 'veroplay:active-game';
 
 function load(): ActiveGame | null {
   try {
-    return JSON.parse(sessionStorage.getItem(KEY) ?? 'null') as ActiveGame | null;
+    const saved = JSON.parse(sessionStorage.getItem(KEY) ?? 'null') as ActiveGame | null;
+    // Saved before an update that renamed the game.
+    return saved && { ...saved, gameId: currentGameId(saved.gameId) };
   } catch {
     return null;
   }

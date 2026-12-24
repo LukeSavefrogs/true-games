@@ -1,5 +1,6 @@
 import { t } from '@lingui/core/macro';
-import { lazy, Suspense, useEffect, useRef } from 'react';
+import { currentGameId } from '@veroplay/shared';
+import { lazy, Suspense, useEffect, useRef, type ReactNode } from 'react';
 import { Link, Navigate, NavLink, Route, Routes, useLocation, useParams } from 'react-router';
 import { Trophy } from 'lucide-react';
 import { ErrorBoundary } from 'react-error-boundary';
@@ -87,8 +88,8 @@ export function App() {
                   </Suspense>
                 }
               />
-              <Route path="/game/:gameId" element={<GamePage />} />
-              <Route path="/game/:gameId/:mode" element={<LocalPage />} />
+              <Route path="/game/:gameId" element={<CurrentGame page={<GamePage />} />} />
+              <Route path="/game/:gameId/:mode" element={<CurrentGame page={<LocalPage />} />} />
               <Route path="/marathon" element={<MarathonPage />} />
               <Route path="/tournament" element={<TournamentPage />} />
               <Route path="/marathon/local/:length" element={<MarathonLocal />} />
@@ -129,6 +130,14 @@ function useLeaveOutsideRooms() {
     socket.on('connect', leave);
     return () => void socket.off('connect', leave);
   }, []);
+}
+
+/** The page of a game; links with an old id of the game go to its current one. */
+function CurrentGame({ page }: { page: ReactNode }) {
+  const { gameId = '', mode } = useParams();
+  const current = currentGameId(gameId);
+  if (current === gameId) return page;
+  return <Navigate to={`/game/${current}${mode ? `/${encodeURIComponent(mode)}` : ''}`} replace />;
 }
 
 /**
