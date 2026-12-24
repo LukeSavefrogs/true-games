@@ -14,12 +14,12 @@ import { TurnBanner } from '../../components/TurnBanner';
 import { tr } from '../../i18n';
 import { MarkIcon, markColor, TrisBoard } from './TrisBoard';
 
-const DIFFICULTY = { facile: 0.4, media: 0.15, impossibile: 0 } as const;
+const DIFFICULTY = { easy: 0.4, medium: 0.15, impossible: 0 } as const;
 type Difficulty = keyof typeof DIFFICULTY;
 const DIFFICULTY_NAMES: Record<Difficulty, MessageDescriptor> = {
-  facile: msg`Facile`,
-  media: msg`Media`,
-  impossibile: msg`Impossibile`,
+  easy: msg`Facile`,
+  medium: msg`Media`,
+  impossible: msg`Impossibile`,
 };
 
 export function TrisLocal({ mode }: { mode: LocalMode }) {
@@ -30,7 +30,7 @@ export function TrisLocal({ mode }: { mode: LocalMode }) {
     ? { tu: t`Tu`, cpu: 'CPU' }
     : { p1: t`Giocatore ${ph({ n: 1 })}`, p2: t`Giocatore ${ph({ n: 2 })}` };
 
-  const [difficulty, setDifficulty] = useSaved<Difficulty>('difficulty', 'media');
+  const [difficulty, setDifficulty] = useSaved<Difficulty>('difficulty', 'medium');
   const [round, setRound] = useSaved('round', 0);
   const [state, setState] = useSaved<TrisState>('state', () => tris.setup(ids));
   const [score, setScore] = useSaved<Record<string, number>>('score', {});
@@ -42,7 +42,7 @@ export function TrisLocal({ mode }: { mode: LocalMode }) {
     setState(next);
     const r = tris.result(next);
     if (r) {
-      const key = r.winners[0] ?? 'pari';
+      const key = r.winners[0] ?? 'draw';
       setScore((s) => ({ ...s, [key]: (s[key] ?? 0) + 1 }));
     }
   }
@@ -115,7 +115,7 @@ export function TrisLocal({ mode }: { mode: LocalMode }) {
           </span>
         ))}
         <span>
-          {t`Pari`}: <b>{score.pari ?? 0}</b>
+          {t`Pari`}: <b>{score.draw ?? 0}</b>
         </span>
       </div>
       <p className={`status with-icon ${result ? 'done' : ''}`}>{status}</p>

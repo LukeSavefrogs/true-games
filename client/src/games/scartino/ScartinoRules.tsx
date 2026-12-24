@@ -45,11 +45,11 @@ export function ScartinoRules() {
           <p>{t`Se non puoi scartare peschi una carta: se si può giocare puoi scartarla subito, altrimenti passi.`}</p>
           <p>{t`Le carte speciali:`}</p>
           <ul className="rules-tiles">
-            <Special c={card(1, 'salta')}>{t`Salta: il prossimo giocatore perde il turno.`}</Special>
-            <Special c={card(2, 'inverti')}>{t`Inverti: cambia il verso del giro (in due, rigiochi tu).`}</Special>
-            <Special c={card(3, 'pesca2')}>{t`Pesca 2: il prossimo pesca 2 carte e salta il turno.`}</Special>
-            <Special c={card(null, 'cambia')}>{t`Cambia colore: si gioca su tutto e scegli il colore.`}</Special>
-            <Special c={card(null, 'cambia4')}>
+            <Special c={card(1, 'skip')}>{t`Salta: il prossimo giocatore perde il turno.`}</Special>
+            <Special c={card(2, 'reverse')}>{t`Inverti: cambia il verso del giro (in due, rigiochi tu).`}</Special>
+            <Special c={card(3, 'draw2')}>{t`Pesca 2: il prossimo pesca 2 carte e salta il turno.`}</Special>
+            <Special c={card(null, 'wild')}>{t`Cambia colore: si gioca su tutto e scegli il colore.`}</Special>
+            <Special c={card(null, 'wild4')}>
               {t`Cambia colore + Pesca 4: scegli il colore e il prossimo pesca 4 carte e salta il turno.`}
             </Special>
           </ul>

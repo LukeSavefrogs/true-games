@@ -186,7 +186,7 @@ describe('battleship', () => {
     let s = ready({ extraShot: false });
     s = move(s, 'a', { fire: 22 }); // the 4-cell ship in row 2
     s = move(s, 'b', { fire: 99 });
-    for (const level of ['media', 'difficile'] as const) {
+    for (const level of ['medium', 'hard'] as const) {
       const shot = battleshipCpuShot(battleshipView(s, 'a').seas[1], s.land, level);
       expect([12, 21, 23, 32]).toContain(shot);
     }
@@ -198,7 +198,7 @@ describe('battleship', () => {
     for (let i = 0; i < 60; i++) {
       const p = battleship.currentPlayer(s)!;
       const me = s.players.indexOf(p);
-      const shot = battleshipCpuShot(battleshipView(s, p).seas[1 - me], s.land, 'difficile');
+      const shot = battleshipCpuShot(battleshipView(s, p).seas[1 - me], s.land, 'hard');
       expect(s.land[shot]).toBe(false);
       s = move(s, p, { fire: shot });
       if (battleship.result(s)) break;

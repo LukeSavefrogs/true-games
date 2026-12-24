@@ -394,15 +394,15 @@ export function farkleView(s: FarkleState, now = Date.now()): FarkleView {
 
 /* Computer */
 
-export type FarkleLevel = 'facile' | 'media' | 'difficile';
+export type FarkleLevel = 'easy' | 'medium' | 'hard';
 
 /** Rough value of rolling again with this many dice (0 = Hot Dice, all six). */
 const DICE_VALUE = [400, 25, 60, 110, 180, 270, 400];
 /** Turn points from which the computer banks, by the dice it would roll again. */
 const BANK_AT: Record<FarkleLevel, number[]> = {
-  facile: [Infinity, 300, 300, 300, 300, 400, Infinity],
-  media: [Infinity, 300, 300, 400, 600, 1500, Infinity],
-  difficile: [Infinity, 250, 300, 400, 800, 2000, Infinity],
+  easy: [Infinity, 300, 300, 300, 300, 400, Infinity],
+  medium: [Infinity, 300, 300, 400, 600, 1500, Infinity],
+  hard: [Infinity, 250, 300, 400, 800, 2000, Infinity],
 };
 
 /**
@@ -410,11 +410,11 @@ const BANK_AT: Record<FarkleLevel, number[]> = {
  * level all the ones it can, the others keeping more dice to roll) and banks
  * when the turn points are worth more than the risk.
  */
-export function farkleCpuMove(s: FarkleState, level: FarkleLevel = 'media'): FarkleMove {
+export function farkleCpuMove(s: FarkleState, level: FarkleLevel = 'medium'): FarkleMove {
   if (s.phase === 'roll') return { type: 'roll' };
   const options = farkleSelections(s.dice, s.combos).map((o) => {
     const left = s.dice.length - o.picks.length;
-    const value = level === 'facile' ? o.points * 10 + o.picks.length : o.points + DICE_VALUE[left];
+    const value = level === 'easy' ? o.points * 10 + o.picks.length : o.points + DICE_VALUE[left];
     return { ...o, left, value: value + Math.random() };
   });
   options.sort((a, b) => b.value - a.value);

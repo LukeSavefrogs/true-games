@@ -28,20 +28,20 @@ import { Button } from '../../components/ui/Button';
 
 /** How far the computer looks ahead, and how often it plays at random. */
 const DIFFICULTY = {
-  facile: { depth: 2, mistakes: 0.25 },
-  media: { depth: 4, mistakes: 0.05 },
-  difficile: { depth: 7, mistakes: 0 },
+  easy: { depth: 2, mistakes: 0.25 },
+  medium: { depth: 4, mistakes: 0.05 },
+  hard: { depth: 7, mistakes: 0 },
 } as const;
 type Difficulty = keyof typeof DIFFICULTY;
 const DIFFICULTY_NAMES: Record<Difficulty, MessageDescriptor> = {
-  facile: msg`Facile`,
-  media: msg`Media`,
-  difficile: msg`Difficile`,
+  easy: msg`Facile`,
+  medium: msg`Media`,
+  hard: msg`Difficile`,
 };
 
 export function DamaLocal({ mode }: { mode: LocalMode }) {
   const [options, setOptions] = useSaved<GameOptions>('options', () => defaultOptions(DAMA_OPTIONS));
-  const [difficulty, setDifficulty] = useSaved<Difficulty>('difficulty', 'media');
+  const [difficulty, setDifficulty] = useSaved<Difficulty>('difficulty', 'medium');
   // In a marathon: standard rules, straight to the game.
   const [playing, setPlaying] = useSaved('playing', !!useMarathon());
   const vsCpu = mode === 'cpu';
@@ -103,7 +103,7 @@ function DamaGame({ vsCpu, options, difficulty, onChange }: GameProps) {
     setState(next);
     const r = dama.result(next);
     if (r) {
-      const key = r.winners[0] ?? 'pari';
+      const key = r.winners[0] ?? 'draw';
       setScore((s) => ({ ...s, [key]: (s[key] ?? 0) + 1 }));
     }
   }
@@ -174,7 +174,7 @@ function DamaGame({ vsCpu, options, difficulty, onChange }: GameProps) {
               </span>
             ))}
             <span>
-              {t`Pari`}: <b>{score.pari ?? 0}</b>
+              {t`Pari`}: <b>{score.draw ?? 0}</b>
             </span>
           </div>
         }

@@ -9,8 +9,8 @@ describe('oca board', () => {
   it('sends every jump to a plain square, and ladders to their other end', () => {
     for (const [at, sq] of Object.entries(OCA_SQUARES)) {
       if (!('to' in sq)) continue;
-      if (sq.kind === 'scala') {
-        expect(OCA_SQUARES[sq.to]).toEqual({ kind: 'scala', to: Number(at) });
+      if (sq.kind === 'ladder') {
+        expect(OCA_SQUARES[sq.to]).toEqual({ kind: 'ladder', to: Number(at) });
         continue;
       }
       expect(OCA_SQUARES[sq.to]).toBeUndefined();
@@ -21,8 +21,8 @@ describe('oca board', () => {
 
   it('moves forward with jumps and backward with penalties', () => {
     for (const [at, sq] of Object.entries(OCA_SQUARES)) {
-      if (!('to' in sq) || sq.kind === 'scala') continue;
-      const forward = sq.kind === 'ponte' || sq.kind === 'avanti';
+      if (!('to' in sq) || sq.kind === 'ladder') continue;
+      const forward = sq.kind === 'bridge' || sq.kind === 'forward';
       expect(sq.to > Number(at)).toBe(forward);
     }
   });
@@ -42,7 +42,7 @@ describe('oca moves', () => {
     // 19 + 4 = 23 (goose) → 27 (goose) → 31 (well).
     const s = ocaRoll(state({ pos: [19, 0] }), [2, 2]);
     expect(s.pos[0]).toBe(31);
-    expect(s.last?.effects.map((e) => e.kind)).toEqual(['oca', 'oca', 'pozzo']);
+    expect(s.last?.effects.map((e) => e.kind)).toEqual(['goose', 'goose', 'well']);
   });
 
   it('applies bridge, ladders, jumps and the skeleton', () => {
@@ -94,7 +94,7 @@ describe('oca moves', () => {
     expect(s.well).toEqual([false, true]);
     expect(s.wait[0]).toBe(0);
     expect(s.turn).toBe(0);
-    expect(s.last?.effects[0]).toMatchObject({ kind: 'pozzo', freed: 0 });
+    expect(s.last?.effects[0]).toMatchObject({ kind: 'well', freed: 0 });
 
     // Alone in the well: out after sitting out OCA_WELL_TURNS turns.
     s = ocaRoll(state({ pos: [29, 1] }), [1, 1]);

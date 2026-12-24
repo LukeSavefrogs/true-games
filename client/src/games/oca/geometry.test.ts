@@ -9,7 +9,7 @@ describe('oca board geometry', () => {
 
   it('puts each ladder between neighboring squares of two turns', () => {
     for (const [from, sq] of Object.entries(OCA_SQUARES)) {
-      if (sq.kind !== 'scala') continue;
+      if (sq.kind !== 'ladder') continue;
       const [a, b] = [OCA_CELLS[Number(from)].c, OCA_CELLS[sq.to].c];
       expect(Math.hypot(a[0] - b[0], a[1] - b[1])).toBeLessThan(OCA_STEP * 1.25);
     }

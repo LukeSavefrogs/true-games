@@ -18,15 +18,15 @@ import { OCA_DICE_MS, OCA_JUMP_MS, OCA_STEP_MS } from './timing';
 import './oca.css';
 
 const ICONS: Partial<Record<OcaKind, ComponentType<SVGProps<SVGSVGElement>>>> = {
-  oca: GooseIcon,
-  ponte: BridgeIcon,
-  avanti: ArrowIcon,
-  indietro: (props) => <ArrowIcon back {...props} />,
-  labirinto: MazeIcon,
-  scheletro: SkullIcon,
-  locanda: InnIcon,
-  prigione: PrisonIcon,
-  pozzo: WellIcon,
+  goose: GooseIcon,
+  bridge: BridgeIcon,
+  forward: ArrowIcon,
+  back: (props) => <ArrowIcon back {...props} />,
+  maze: MazeIcon,
+  skeleton: SkullIcon,
+  inn: InnIcon,
+  prison: PrisonIcon,
+  well: WellIcon,
 };
 
 /** Long name of a special square (tooltip and rules). */
@@ -36,51 +36,51 @@ export function ocaSquareLabel(square: number): string {
   if (square === OCA_GOAL) return t`Arrivo`;
   if (!sq) return String(square);
   switch (sq.kind) {
-    case 'oca':
+    case 'goose':
       return t`Oca: raddoppia il lancio`;
-    case 'ponte':
+    case 'bridge':
       return t`Ponte: vai alla casella ${ph({ to: sq.to })}`;
-    case 'scala':
+    case 'ladder':
       return sq.to > square
         ? t`Scala: sali alla casella ${ph({ to: sq.to })}`
         : t`Scala: scendi alla casella ${ph({ to: sq.to })}`;
-    case 'avanti':
+    case 'forward':
       return t`Avanti fino alla casella ${ph({ to: sq.to })}`;
-    case 'indietro':
+    case 'back':
       return t`Indietro fino alla casella ${ph({ to: sq.to })}`;
-    case 'labirinto':
+    case 'maze':
       return t`Labirinto: torna alla casella ${ph({ to: sq.to })}`;
-    case 'scheletro':
+    case 'skeleton':
       return t`Scheletro: torna alla casella ${ph({ to: sq.to })}`;
-    case 'locanda':
+    case 'inn':
       return t`Locanda: fermo 1 turno`;
-    case 'prigione':
+    case 'prison':
       return t`Prigione: fermo ${ph({ n: sq.turns })} turni`;
-    case 'pozzo':
+    case 'well':
       return t`Pozzo: fermo finché non arriva un altro giocatore`;
   }
 }
 
 /** Short name written on a special square, as on a printed board. */
-function ocaCaption(kind: Exclude<OcaKind, 'scala'>): string {
+function ocaCaption(kind: Exclude<OcaKind, 'ladder'>): string {
   switch (kind) {
-    case 'oca':
+    case 'goose':
       return t`Oca`;
-    case 'ponte':
+    case 'bridge':
       return t`Ponte`;
-    case 'avanti':
+    case 'forward':
       return t`Avanti`;
-    case 'indietro':
+    case 'back':
       return t`Indietro`;
-    case 'labirinto':
+    case 'maze':
       return t`Labirinto`;
-    case 'scheletro':
+    case 'skeleton':
       return t`Scheletro`;
-    case 'locanda':
+    case 'inn':
       return t`Locanda`;
-    case 'prigione':
+    case 'prison':
       return t`Prigione`;
-    case 'pozzo':
+    case 'well':
       return t`Pozzo`;
   }
 }
@@ -199,7 +199,7 @@ const WASHES: [number, number, number, number][] = [
 export function OcaBoard({ state, shown, active, colorOf, labels }: Props) {
   const id = useId();
   const ladders = Object.entries(OCA_SQUARES).flatMap(([from, sq]) =>
-    sq.kind === 'scala' && sq.to > Number(from) ? [{ from: ocaCenter(Number(from)), to: ocaCenter(sq.to) }] : [],
+    sq.kind === 'ladder' && sq.to > Number(from) ? [{ from: ocaCenter(Number(from)), to: ocaCenter(sq.to) }] : [],
   );
   const groups = new Map<number, number[]>();
   shown.forEach((sq, i) => groups.set(sq, [...(groups.get(sq) ?? []), i]));
@@ -228,14 +228,14 @@ export function OcaBoard({ state, shown, active, colorOf, labels }: Props) {
           const special = OCA_SQUARES[sq];
           const kind = sq === 0 ? 'start' : (special?.kind ?? 'plain');
           const Icon = special ? ICONS[special.kind] : undefined;
-          const to = special && 'to' in special && special.kind !== 'scala' ? special.to : null;
+          const to = special && 'to' in special && special.kind !== 'ladder' ? special.to : null;
           return (
             <g key={sq} className={`oca-cell k-${kind}`}>
               <title>{ocaSquareLabel(sq)}</title>
               <path d={d} />
               {sq === 0 ? (
                 <text x={x} y={y + 0.5} className="oca-start">{t`Via`}</text>
-              ) : Icon && special && special.kind !== 'scala' ? (
+              ) : Icon && special && special.kind !== 'ladder' ? (
                 <>
                   <Icon x={x - 8.5} y={y - 12.5} width="17" height="17" aria-hidden="true" />
                   <text x={x - 11} y={y - 9} className="oca-num small">

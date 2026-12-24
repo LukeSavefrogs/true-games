@@ -82,19 +82,19 @@
   stroke-width: 0.8;
   stroke-linejoin: round;
 }
-.oca-cell.k-oca > path {
+.oca-cell.k-goose > path {
   fill: var(--oca-goose);
 }
-.oca-cell:is(.k-ponte, .k-scala, .k-avanti) > path {
+.oca-cell:is(.k-bridge, .k-ladder, .k-forward) > path {
   fill: var(--oca-up);
 }
-.oca-cell:is(.k-indietro, .k-labirinto) > path {
+.oca-cell:is(.k-back, .k-maze) > path {
   fill: var(--oca-down);
 }
-.oca-cell.k-scheletro > path {
+.oca-cell.k-skeleton > path {
   fill: light-dark(#d9a5c6, #a5718f);
 }
-.oca-cell:is(.k-locanda, .k-prigione, .k-pozzo) > path {
+.oca-cell:is(.k-inn, .k-prison, .k-well) > path {
   fill: var(--oca-stop);
 }
 .oca-cell.k-start > path {

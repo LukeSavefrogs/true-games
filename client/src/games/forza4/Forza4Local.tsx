@@ -25,20 +25,20 @@ import { Button } from '../../components/ui/Button';
 
 /** How far the computer looks ahead, and how often it plays at random. */
 const DIFFICULTY = {
-  facile: { depth: 2, mistakes: 0.3 },
-  media: { depth: 4, mistakes: 0.05 },
-  difficile: { depth: 6, mistakes: 0 },
+  easy: { depth: 2, mistakes: 0.3 },
+  medium: { depth: 4, mistakes: 0.05 },
+  hard: { depth: 6, mistakes: 0 },
 } as const;
 type Difficulty = keyof typeof DIFFICULTY;
 const DIFFICULTY_NAMES: Record<Difficulty, MessageDescriptor> = {
-  facile: msg`Facile`,
-  media: msg`Media`,
-  difficile: msg`Difficile`,
+  easy: msg`Facile`,
+  medium: msg`Media`,
+  hard: msg`Difficile`,
 };
 
 export function Forza4Local({ mode }: { mode: LocalMode }) {
   const [options, setOptions] = useSaved<GameOptions>('options', () => defaultOptions(FORZA4_OPTIONS));
-  const [difficulty, setDifficulty] = useSaved<Difficulty>('difficulty', 'media');
+  const [difficulty, setDifficulty] = useSaved<Difficulty>('difficulty', 'medium');
   // In a marathon: standard rules, straight to the game.
   const [playing, setPlaying] = useSaved('playing', !!useMarathon());
   const vsCpu = mode === 'cpu';
@@ -99,7 +99,7 @@ function Forza4Game({ vsCpu, options, difficulty, onChange }: GameProps) {
     setState(next);
     const r = forza4.result(next);
     if (r) {
-      const key = r.winners[0] ?? 'pari';
+      const key = r.winners[0] ?? 'draw';
       setScore((s) => ({ ...s, [key]: (s[key] ?? 0) + 1 }));
     }
   }
@@ -152,7 +152,7 @@ function Forza4Game({ vsCpu, options, difficulty, onChange }: GameProps) {
               </span>
             ))}
             <span>
-              {t`Pari`}: <b>{score.pari ?? 0}</b>
+              {t`Pari`}: <b>{score.draw ?? 0}</b>
             </span>
           </div>
         }

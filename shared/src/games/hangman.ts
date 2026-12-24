@@ -16,13 +16,13 @@ export const HANGMAN_WORD_MAX = 30;
 export type HangmanMode = 'custom' | 'system';
 export type HangmanTimer = 'none' | 'letter' | 'word';
 export type HangmanWordCategory = keyof (typeof HANGMAN_WORDS)['it'];
-export type HangmanCategory = HangmanWordCategory | 'tutte';
+export type HangmanCategory = HangmanWordCategory | 'all';
 
 export const HANGMAN_CATEGORY_LABELS: Record<HangmanCategory, string> = {
-  tutte: msg('Tutte'),
-  animali: msg('Animali'),
-  citta: msg('Città'),
-  cibi: msg('Cibi'),
+  all: msg('Tutte'),
+  animals: msg('Animali'),
+  cities: msg('Città'),
+  food: msg('Cibi'),
   sport: msg('Sport'),
   film: msg('Film e serie'),
 };
@@ -77,7 +77,7 @@ export const HANGMAN_OPTIONS: readonly GameOption[] = [
   {
     id: 'category',
     label: msg('Categoria'),
-    default: 'tutte',
+    default: 'all',
     choices: categoryChoices,
     shownIf: (o) => o.mode !== 'custom',
   },
@@ -88,7 +88,7 @@ export const HANGMAN_OPTIONS: readonly GameOption[] = [
 /** Variants of a game against the computer (it always picks the word). */
 export const HANGMAN_CPU_OPTIONS: readonly GameOption[] = [
   LANG_OPTION,
-  { id: 'category', label: msg('Categoria'), default: 'tutte', choices: categoryChoices },
+  { id: 'category', label: msg('Categoria'), default: 'all', choices: categoryChoices },
   TIMER_OPTION,
   ENDS_OPTION,
 ];
@@ -170,7 +170,7 @@ export function hangmanPickWord(
   lang: Lang = DEFAULT_LANG,
 ): { word: string; category: HangmanWordCategory } {
   const words: Record<HangmanWordCategory, readonly string[]> = HANGMAN_WORDS[lang];
-  const cats = category === 'tutte' ? (Object.keys(words) as HangmanWordCategory[]) : [category];
+  const cats = category === 'all' ? (Object.keys(words) as HangmanWordCategory[]) : [category];
   const pool = cats.flatMap((c) => words[c].map((word) => ({ word, category: c })));
   const usable = pool.filter((p) => !showEnds || !solved(p.word, hangmanEnds(p.word)));
   return randomItem(usable);
@@ -217,7 +217,7 @@ export const hangman: TurnBasedGame<HangmanState, HangmanMove> = {
   setup(players, options?: GameOptions) {
     const mode = pick<HangmanMode>(options?.mode, ['custom', 'system'], 'system');
     const timer = pick<HangmanTimer>(options?.timer, ['none', 'letter', 'word'], 'none');
-    const category = pick(options?.category, Object.keys(HANGMAN_CATEGORY_LABELS) as HangmanCategory[], 'tutte');
+    const category = pick(options?.category, Object.keys(HANGMAN_CATEGORY_LABELS) as HangmanCategory[], 'all');
     const lang = pick<Lang>(options?.lang, LANGS, DEFAULT_LANG);
     const now = Date.now();
     const s: HangmanState = {
@@ -389,7 +389,7 @@ export function hangmanView(s: HangmanState, viewer: PlayerId | null, now = Date
     phase: over ? 'over' : s.word === null ? 'choose' : 'guess',
     word: over || (me >= 0 && me === s.setter) ? s.word : null,
     hint: s.hint,
-    category: (over || s.category !== 'tutte') && s.wordCategory ? HANGMAN_CATEGORY_LABELS[s.wordCategory] : null,
+    category: (over || s.category !== 'all') && s.wordCategory ? HANGMAN_CATEGORY_LABELS[s.wordCategory] : null,
     boards: s.boards.map((b) => {
       const visible = s.word !== null && (over || s.setter !== null || b.player === me);
       const shown = chars.map((ch) => {

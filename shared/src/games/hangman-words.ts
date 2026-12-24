@@ -7,7 +7,7 @@ import type { Lang } from '../i18n';
  */
 export const HANGMAN_WORDS = {
   it: {
-    animali: [
+    animals: [
       'ELEFANTE',
       'GIRAFFA',
       'COCCODRILLO',
@@ -109,7 +109,7 @@ export const HANGMAN_WORDS = {
       'GRANCHIO',
       'ARAGOSTA',
     ],
-    citta: [
+    cities: [
       'ROMA',
       'MILANO',
       'NAPOLI',
@@ -211,7 +211,7 @@ export const HANGMAN_WORDS = {
       'DUBAI',
       'BANGKOK',
     ],
-    cibi: [
+    food: [
       'LASAGNE',
       'TORTELLINI',
       'RISOTTO',
@@ -519,7 +519,7 @@ export const HANGMAN_WORDS = {
     ],
   },
   en: {
-    animali: [
+    animals: [
       'ELEPHANT',
       'GIRAFFE',
       'CROCODILE',
@@ -621,7 +621,7 @@ export const HANGMAN_WORDS = {
       'BISON',
       'LLAMA',
     ],
-    citta: [
+    cities: [
       'LONDON',
       'MANCHESTER',
       'LIVERPOOL',
@@ -723,7 +723,7 @@ export const HANGMAN_WORDS = {
       'SEOUL',
       'SHANGHAI',
     ],
-    cibi: [
+    food: [
       'LASAGNA',
       'RISOTTO',
       'SPAGHETTI',
@@ -1031,7 +1031,7 @@ export const HANGMAN_WORDS = {
     ],
   },
   es: {
-    animali: [
+    animals: [
       'ELEFANTE',
       'JIRAFA',
       'COCODRILO',
@@ -1133,7 +1133,7 @@ export const HANGMAN_WORDS = {
       'LANGOSTA',
       'ALCE',
     ],
-    citta: [
+    cities: [
       'MADRID',
       'BARCELONA',
       'VALENCIA',
@@ -1235,7 +1235,7 @@ export const HANGMAN_WORDS = {
       'DUBÁI',
       'SINGAPUR',
     ],
-    cibi: [
+    food: [
       'PAELLA',
       'TORTILLA',
       'GAZPACHO',

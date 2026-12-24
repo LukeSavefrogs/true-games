@@ -213,7 +213,7 @@ export const fivedice: TurnBasedGame<FiveDiceState, FiveDiceMove> = {
 
 /* Computer */
 
-export type FiveDiceLevel = 'facile' | 'media' | 'difficile';
+export type FiveDiceLevel = 'easy' | 'medium' | 'hard';
 
 /** About what each box scores in a normal game: filling it with less is a loss. */
 const PAR: Record<FiveDiceBox, number> = {
@@ -260,17 +260,17 @@ function easyHold(dice: readonly number[]) {
   return dice.flatMap((d, i) => (d === face ? [i] : []));
 }
 
-const SAMPLES: Record<FiveDiceLevel, number> = { facile: 0, media: 8, difficile: 120 };
+const SAMPLES: Record<FiveDiceLevel, number> = { easy: 0, medium: 8, hard: 120 };
 
 /**
  * Computer move. The easy level keeps its most common face and scores the
  * box with the most points now; the others try every set of dice to keep, roll the
  * rest many times in their head and keep the set whose rolls end best.
  */
-export function fiveDiceCpuMove(s: FiveDiceState, level: FiveDiceLevel = 'media'): FiveDiceMove {
+export function fiveDiceCpuMove(s: FiveDiceState, level: FiveDiceLevel = 'medium'): FiveDiceMove {
   const sheet = s.sheets[s.turn];
   if (s.rolls === 0) return { type: 'roll', hold: [] };
-  if (level === 'facile') {
+  if (level === 'easy') {
     // The box with the most points right now, whatever it costs later.
     const free = freeBoxes(sheet);
     const box = free.reduce((a, b) => (fiveDiceScore(b, s.dice) > fiveDiceScore(a, s.dice) ? b : a));

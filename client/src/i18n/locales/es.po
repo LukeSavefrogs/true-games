@@ -7286,8 +7286,8 @@ msgid "Punti: {score}"
 msgstr "Puntos: {score}"
 
 #: src/games/burraco/BurracoRules.tsx
-msgid "Calare le carte in <0>scale</0> e <1>tris</1>, fare <2>burraco</2> (combinazioni di almeno 7 carte) e arrivare per primi al traguardo: {classica} punti nella partita Classica, {rapida} nella Rapida e {lunga} nella Lunga."
-msgstr "Bajar cartas en <0>escaleras</0> y <1>tríos</1>, hacer <2>burracos</2> (combinaciones de al menos 7 cartas) y llegar primero a la meta: {classica} puntos en la partida Clásica, {rapida} en la Rápida y {lunga} en la Larga."
+msgid "Calare le carte in <0>scale</0> e <1>tris</1>, fare <2>burraco</2> (combinazioni di almeno 7 carte) e arrivare per primi al traguardo: {classic} punti nella partita Classica, {quick} nella Rapida e {long} nella Lunga."
+msgstr "Bajar cartas en <0>escaleras</0> y <1>tríos</1>, hacer <2>burracos</2> (combinaciones de al menos 7 cartas) y llegar primero a la meta: {classic} puntos en la partida Clásica, {quick} en la Rápida y {long} en la Larga."
 
 #: src/games/burraco/BurracoRules.tsx
 msgid "Si gioca in 2 (uno contro uno), in 3 o in 4 (a coppie, col compagno di fronte), con due mazzi di carte francesi e 4 jolly: 108 carte. Ognuno riceve {hand} carte e a parte si preparano due <0>pozzetti</0> coperti da {hand} carte. Nelle partite online i posti liberi possono andare al computer."
@@ -7362,8 +7362,8 @@ msgid "meno il valore delle carte rimaste in mano, e {pozzetto} punti in meno se
 msgstr "menos el valor de las cartas que quedan en la mano, y {pozzetto} puntos menos si no tomó el pozzetto."
 
 #: src/games/burraco/BurracoRules.tsx
-msgid "Vince chi arriva per primo al traguardo ({rapida}, {classica} o {lunga} punti); se più squadre lo superano nella stessa smazzata vince chi ha più punti. Le partite con il computer non assegnano punti in classifica."
-msgstr "Gana quien llega primero a la meta ({rapida}, {classica} o {lunga} puntos); si varios equipos la superan en la misma mano, gana quien tenga más puntos. Las partidas con el ordenador no dan puntos en la clasificación."
+msgid "Vince chi arriva per primo al traguardo ({quick}, {classic} o {long} punti); se più squadre lo superano nella stessa smazzata vince chi ha più punti. Le partite con il computer non assegnano punti in classifica."
+msgstr "Gana quien llega primero a la meta ({quick}, {classic} o {long} puntos); si varios equipos la superan en la misma mano, gana quien tenga más puntos. Las partidas con el ordenador no dan puntos en la clasificación."
 
 #: src/games/burraco/BurracoTable.tsx
 msgid "Noi"

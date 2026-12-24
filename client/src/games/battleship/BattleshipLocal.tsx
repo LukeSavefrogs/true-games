@@ -25,17 +25,17 @@ import { BattleshipTable } from './BattleshipTable';
 import { SetupButton } from '../../marathon/SetupButton';
 import { Button } from '../../components/ui/Button';
 
-const LEVELS: BattleshipLevel[] = ['facile', 'media', 'difficile'];
+const LEVELS: BattleshipLevel[] = ['easy', 'medium', 'hard'];
 const LEVEL_NAMES: Record<BattleshipLevel, MessageDescriptor> = {
-  facile: msg`Facile`,
-  media: msg`Media`,
-  difficile: msg`Difficile`,
+  easy: msg`Facile`,
+  medium: msg`Media`,
+  hard: msg`Difficile`,
 };
 
 /** Training against the computer (only this: the fleets must stay secret, so not two on one device). */
 export function BattleshipLocal(_: { mode: LocalMode }) {
   const [options, setOptions] = useSaved<GameOptions>('options', () => defaultOptions(BATTLESHIP_OPTIONS));
-  const [level, setLevel] = useSaved<BattleshipLevel>('level', 'media');
+  const [level, setLevel] = useSaved<BattleshipLevel>('level', 'medium');
   const [playing, setPlaying] = useSaved('playing', false);
 
   if (!playing) {

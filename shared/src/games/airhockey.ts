@@ -363,7 +363,7 @@ export function airHockeyFromView(v: AirHockeyView, now: number): AirHockeyState
 
 /* ---- Computer player ---- */
 
-export type AirHockeyLevel = 'facile' | 'media' | 'difficile';
+export type AirHockeyLevel = 'easy' | 'medium' | 'hard';
 
 interface CpuLevel {
   /** How fast it moves its mallet (units per second). */
@@ -377,9 +377,9 @@ interface CpuLevel {
 }
 
 export const AH_CPU_LEVELS: Record<AirHockeyLevel, CpuLevel> = {
-  facile: { speed: 1.6, reactMs: 260, error: 0.1, predict: false },
-  media: { speed: 2.8, reactMs: 140, error: 0.05, predict: true },
-  difficile: { speed: 5, reactMs: 50, error: 0.015, predict: true },
+  easy: { speed: 1.6, reactMs: 260, error: 0.1, predict: false },
+  medium: { speed: 2.8, reactMs: 140, error: 0.05, predict: true },
+  hard: { speed: 5, reactMs: 50, error: 0.015, predict: true },
 };
 
 /** What the computer remembers between frames. */

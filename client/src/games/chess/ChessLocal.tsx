@@ -27,16 +27,16 @@ import { ChessTable } from './ChessTable';
 import { stockfishMove, stockfishLoading, type ChessLevel } from './stockfish';
 import { Button } from '../../components/ui/Button';
 
-const LEVELS: ChessLevel[] = ['facile', 'media', 'difficile'];
+const LEVELS: ChessLevel[] = ['easy', 'medium', 'hard'];
 const LEVEL_NAMES: Record<ChessLevel, MessageDescriptor> = {
-  facile: msg`Facile`,
-  media: msg`Media`,
-  difficile: msg`Difficile`,
+  easy: msg`Facile`,
+  medium: msg`Media`,
+  hard: msg`Difficile`,
 };
 
 export function ChessLocal({ mode }: { mode: LocalMode }) {
   const [options, setOptions] = useSaved<GameOptions>('options', () => defaultOptions(CHESS_OPTIONS));
-  const [level, setLevel] = useSaved<ChessLevel>('level', 'media');
+  const [level, setLevel] = useSaved<ChessLevel>('level', 'medium');
   // In a marathon: standard rules, straight to the game.
   const [playing, setPlaying] = useSaved('playing', !!useMarathon());
   const vsCpu = mode === 'cpu';
@@ -95,7 +95,7 @@ function ChessGame({ vsCpu, options, level, onChange }: GameProps) {
     setState(next);
     const r = chess.result(next);
     if (r) {
-      const key = r.winners[0] ?? 'pari';
+      const key = r.winners[0] ?? 'draw';
       setScore((s) => ({ ...s, [key]: (s[key] ?? 0) + 1 }));
     }
   }
@@ -176,7 +176,7 @@ function ChessGame({ vsCpu, options, level, onChange }: GameProps) {
               </span>
             ))}
             <span>
-              {t`Pari`}: <b>{score.pari ?? 0}</b>
+              {t`Pari`}: <b>{score.draw ?? 0}</b>
             </span>
           </div>
         }

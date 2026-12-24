@@ -23,9 +23,9 @@ interface Props {
 
 /** One step of the last move, told in a few words. */
 function effectText(e: OcaEffect, name: (i: number) => string): string {
-  if (e.kind === 'rimbalzo') return t`Troppo lungo: rimbalza indietro dall'arrivo`;
-  if (e.kind === 'arrivo') return t`Arrivo!`;
-  if (e.kind === 'pozzo' && e.freed !== undefined) {
+  if (e.kind === 'bounce') return t`Troppo lungo: rimbalza indietro dall'arrivo`;
+  if (e.kind === 'finish') return t`Arrivo!`;
+  if (e.kind === 'well' && e.freed !== undefined) {
     return t`${ph({ square: ocaSquareLabel(e.square) })}: ${ph({ name: name(e.freed) })} è libero`;
   }
   return ocaSquareLabel(e.square);

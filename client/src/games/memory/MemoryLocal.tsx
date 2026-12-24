@@ -28,21 +28,21 @@ import { Button } from '../../components/ui/Button';
 
 /** How likely the computer is to remember each card it sees. */
 const DIFFICULTY = {
-  facile: 0.25,
-  media: 0.6,
-  difficile: 0.9,
+  easy: 0.25,
+  medium: 0.6,
+  hard: 0.9,
 } as const;
 type Difficulty = keyof typeof DIFFICULTY;
 const DIFFICULTY_NAMES: Record<Difficulty, MessageDescriptor> = {
-  facile: msg`Facile`,
-  media: msg`Media`,
-  difficile: msg`Difficile`,
+  easy: msg`Facile`,
+  medium: msg`Media`,
+  hard: msg`Difficile`,
 };
 /** Pause of the computer before turning a card. */
 
 export function MemoryLocal({ mode }: { mode: LocalMode }) {
   const [options, setOptions] = useSaved<GameOptions>('options', () => defaultOptions(MEMORY_OPTIONS));
-  const [difficulty, setDifficulty] = useSaved<Difficulty>('difficulty', 'media');
+  const [difficulty, setDifficulty] = useSaved<Difficulty>('difficulty', 'medium');
   // In a marathon: standard rules, straight to the game.
   const [playing, setPlaying] = useSaved('playing', !!useMarathon());
   const vsCpu = mode === 'cpu';
@@ -118,7 +118,7 @@ function MemoryGame({ vsCpu, options, difficulty, onChange }: GameProps) {
     setState(next);
     const r = memory.result(next);
     if (r) {
-      const key = r.winners[0] ?? 'pari';
+      const key = r.winners[0] ?? 'draw';
       setScore((s) => ({ ...s, [key]: (s[key] ?? 0) + 1 }));
     }
   }
@@ -173,7 +173,7 @@ function MemoryGame({ vsCpu, options, difficulty, onChange }: GameProps) {
               </span>
             ))}
             <span>
-              {t`Pari`}: <b>{score.pari ?? 0}</b>
+              {t`Pari`}: <b>{score.draw ?? 0}</b>
             </span>
           </div>
         }

@@ -7,14 +7,11 @@ export const OCA_GOAL = 63;
 /** Most turns spent in the Well when nobody comes to free you. */
 export const OCA_WELL_TURNS = 3;
 
-export type OcaJumpKind = 'ponte' | 'scala' | 'avanti' | 'indietro' | 'labirinto' | 'scheletro';
+export type OcaJumpKind = 'bridge' | 'ladder' | 'forward' | 'back' | 'maze' | 'skeleton';
 
 /** What a special square does to who stops on it. */
 export type OcaSquare =
-  | { kind: 'oca' }
-  | { kind: OcaJumpKind; to: number }
-  | { kind: 'locanda' | 'prigione'; turns: number }
-  | { kind: 'pozzo' };
+  { kind: 'goose' } | { kind: OcaJumpKind; to: number } | { kind: 'inn' | 'prison'; turns: number } | { kind: 'well' };
 
 export type OcaKind = OcaSquare['kind'];
 
@@ -24,39 +21,39 @@ export type OcaKind = OcaSquare['kind'];
  * never chain except through the geese.
  */
 export const OCA_SQUARES: Readonly<Record<number, OcaSquare>> = {
-  4: { kind: 'scala', to: 30 },
-  5: { kind: 'oca' },
-  6: { kind: 'ponte', to: 12 },
-  9: { kind: 'oca' },
-  13: { kind: 'scala', to: 37 },
-  14: { kind: 'oca' },
-  16: { kind: 'avanti', to: 20 },
-  19: { kind: 'locanda', turns: 1 },
-  23: { kind: 'oca' },
-  26: { kind: 'indietro', to: 24 },
-  27: { kind: 'oca' },
-  30: { kind: 'scala', to: 4 },
-  31: { kind: 'pozzo' },
-  32: { kind: 'oca' },
-  34: { kind: 'avanti', to: 40 },
-  37: { kind: 'scala', to: 13 },
-  39: { kind: 'scala', to: 56 },
-  43: { kind: 'labirinto', to: 33 },
-  45: { kind: 'oca' },
-  47: { kind: 'indietro', to: 44 },
-  50: { kind: 'oca' },
-  52: { kind: 'prigione', turns: 2 },
-  54: { kind: 'oca' },
-  56: { kind: 'scala', to: 39 },
-  57: { kind: 'indietro', to: 55 },
-  58: { kind: 'scheletro', to: 1 },
-  59: { kind: 'oca' },
+  4: { kind: 'ladder', to: 30 },
+  5: { kind: 'goose' },
+  6: { kind: 'bridge', to: 12 },
+  9: { kind: 'goose' },
+  13: { kind: 'ladder', to: 37 },
+  14: { kind: 'goose' },
+  16: { kind: 'forward', to: 20 },
+  19: { kind: 'inn', turns: 1 },
+  23: { kind: 'goose' },
+  26: { kind: 'back', to: 24 },
+  27: { kind: 'goose' },
+  30: { kind: 'ladder', to: 4 },
+  31: { kind: 'well' },
+  32: { kind: 'goose' },
+  34: { kind: 'forward', to: 40 },
+  37: { kind: 'ladder', to: 13 },
+  39: { kind: 'ladder', to: 56 },
+  43: { kind: 'maze', to: 33 },
+  45: { kind: 'goose' },
+  47: { kind: 'back', to: 44 },
+  50: { kind: 'goose' },
+  52: { kind: 'prison', turns: 2 },
+  54: { kind: 'goose' },
+  56: { kind: 'ladder', to: 39 },
+  57: { kind: 'back', to: 55 },
+  58: { kind: 'skeleton', to: 1 },
+  59: { kind: 'goose' },
 };
 
 /** What happened during a move, in order, to tell it in the UI. */
 export interface OcaEffect {
   square: number;
-  kind: OcaKind | 'rimbalzo' | 'arrivo';
+  kind: OcaKind | 'bounce' | 'finish';
   /** Pozzo: the player freed by the one who fell in. */
   freed?: number;
 }
@@ -135,7 +132,7 @@ export function ocaRoll(s: OcaState, dice: [number, number]): OcaState {
   const effects: OcaEffect[] = [];
 
   let { path, dir } = walk(s.pos[me], total, 1);
-  if (dir === -1) effects.push({ square: OCA_GOAL, kind: 'rimbalzo' });
+  if (dir === -1) effects.push({ square: OCA_GOAL, kind: 'bounce' });
   let at = path.at(-1)!;
 
   // Geese can chain (a goose sends you onto another one): bounded anyway.
@@ -143,9 +140,9 @@ export function ocaRoll(s: OcaState, dice: [number, number]): OcaState {
     const sq = OCA_SQUARES[at];
     if (!sq) break;
     effects.push({ square: at, kind: sq.kind });
-    if (sq.kind === 'oca') {
+    if (sq.kind === 'goose') {
       const again = walk(at, total, dir);
-      if (again.dir !== dir && again.dir === -1) effects.push({ square: OCA_GOAL, kind: 'rimbalzo' });
+      if (again.dir !== dir && again.dir === -1) effects.push({ square: OCA_GOAL, kind: 'bounce' });
       dir = again.dir;
       path = path.concat(again.path);
       at = path.at(-1)!;
@@ -154,7 +151,7 @@ export function ocaRoll(s: OcaState, dice: [number, number]): OcaState {
     if ('to' in sq) {
       at = sq.to;
       path.push(at);
-    } else if (sq.kind === 'pozzo') {
+    } else if (sq.kind === 'well') {
       s.players.forEach((_, i) => {
         if (i !== me && well[i] && s.pos[i] === at) {
           well[i] = false;
@@ -174,7 +171,7 @@ export function ocaRoll(s: OcaState, dice: [number, number]): OcaState {
   pos[me] = at;
   const base = { ...s, pos, rolls: s.rolls + 1 };
   if (at === OCA_GOAL) {
-    effects.push({ square: at, kind: 'arrivo' });
+    effects.push({ square: at, kind: 'finish' });
     return { ...base, wait, well, winner: me, last: { player: me, from: s.pos[me], dice, path, effects, skipped: [] } };
   }
   const next = nextTurn({ ...s, wait, well });

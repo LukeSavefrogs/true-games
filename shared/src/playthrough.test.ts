@@ -99,7 +99,7 @@ const cases = [
   {
     game: scopa,
     players: [2, 4],
-    options: [{}, { assoPigliaTutto: true, scopaDAssi: true, napola: true, presaFacoltativa: true }],
+    options: [{}, { aceTakesAll: true, aceScopa: true, napola: true, optionalCapture: true }],
     cpu: (s: ScopaState, p: PlayerId) => scopaCpuMove(scopaView(s, p)),
     cards: (s: ScopaState) => s.deck.length + s.table.length + s.hands.flat().length + s.captures.flat().length,
     total: 40,
@@ -124,7 +124,7 @@ const cases = [
     game: kaboo,
     players: [2, 3, 4],
     options: [{}, { length: '50' }, { king: 'look' }],
-    cpu: (s: KabooState, p: PlayerId) => kabooCpuMove(s, p, s.hand % 2 ? 'facile' : 'difficile'),
+    cpu: (s: KabooState, p: PlayerId) => kabooCpuMove(s, p, s.hand % 2 ? 'easy' : 'hard'),
     cards: (s: KabooState) =>
       s.deck.length + s.discard.length + s.slots.flat().filter(Boolean).length + (s.drawn ? 1 : 0),
     total: 54,
@@ -148,7 +148,7 @@ const cases = [
     ],
     cpu: (s: BattleshipState, p: PlayerId) => {
       const me = s.players.indexOf(p);
-      const levels: BattleshipLevel[] = ['facile', 'media', 'difficile'];
+      const levels: BattleshipLevel[] = ['easy', 'medium', 'hard'];
       return {
         fire: battleshipCpuShot(battleshipView(s, p).seas[1 - me], s.land, levels[(me + s.shots[0].length) % 3]),
       };
@@ -199,20 +199,20 @@ const cases = [
     game: farkle,
     players: [2, 3, 4],
     options: [{}, { mode: 'classic' }, { timer: 'turn20' }, { combos: 'basic' }],
-    cpu: (s: FarkleState) => farkleCpuMove(s, (['facile', 'media', 'difficile'] as FarkleLevel[])[s.turn % 3]),
+    cpu: (s: FarkleState) => farkleCpuMove(s, (['easy', 'medium', 'hard'] as FarkleLevel[])[s.turn % 3]),
   } satisfies Case<FarkleState>,
   {
     game: fivedice,
     players: [2, 3, 4],
-    cpu: (s: FiveDiceState) => fiveDiceCpuMove(s, (['facile', 'media', 'difficile'] as FiveDiceLevel[])[s.turn % 3]),
+    cpu: (s: FiveDiceState) => fiveDiceCpuMove(s, (['easy', 'medium', 'hard'] as FiveDiceLevel[])[s.turn % 3]),
   } satisfies Case<FiveDiceState>,
   {
     game: habanero,
     players: [2, 3, 4, 5, 6],
     options: [{}, { timer: '20' }],
-    // Nobody answers with a Sputa here: the time to answer runs out.
+    // Nobody answers with a Spit here: the time to answer runs out.
     cpu(s: HabaneroState, p: PlayerId) {
-      const level = (['facile', 'medio', 'difficile'] as HabaneroLevel[])[s.turn % 3];
+      const level = (['easy', 'medium', 'hard'] as HabaneroLevel[])[s.turn % 3];
       return habaneroCpuDiscard(s, p, level) ?? habaneroCpuMove(s, p, level);
     },
     anyone: (s: HabaneroState) => (s.phase === 'discard' ? s.players[s.discarding![0]] : null),
@@ -287,8 +287,8 @@ describe.each(cases.map((c) => [c.game.id, c] as const))('%s played to the end',
 // Real time: two computers play each other, frame by frame, as on a device.
 describe('airhockey played to the end', () => {
   it.each<[AirHockeyLevel, AirHockeyLevel]>([
-    ['difficile', 'facile'],
-    ['media', 'media'],
+    ['hard', 'easy'],
+    ['medium', 'medium'],
   ])('%s against %s', (a, b) => {
     for (let round = 0; round < 3; round++) {
       let s = airhockey.setup(['p0', 'p1'], { goals: '5', table: 'random' });

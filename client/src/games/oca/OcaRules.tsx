@@ -36,9 +36,9 @@ function Tile({ icon: Icon, children }: { icon: ComponentType<SVGProps<SVGSVGEle
 
 export function OcaRules() {
   const goal = OCA_GOAL;
-  const geese = squaresOf('oca');
+  const geese = squaresOf('goose');
   const ladders = Object.entries(OCA_SQUARES)
-    .flatMap(([n, sq]) => (sq.kind === 'scala' && sq.to > Number(n) ? [`${n}↔${sq.to}`] : []))
+    .flatMap(([n, sq]) => (sq.kind === 'ladder' && sq.to > Number(n) ? [`${n}↔${sq.to}`] : []))
     .join(', ');
   const well = OCA_WELL_TURNS;
   return (

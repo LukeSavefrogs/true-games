@@ -188,7 +188,7 @@ describe('farkle computer', () => {
     rigRolls([1, 2, 2, 3, 4, 6]);
     let s: FarkleState = { ...setup(), banked: [4200, 3000], finalBy: 0, turn: 1 };
     s = play(s, { type: 'roll' });
-    expect(farkleCpuMove({ ...s, turnPoints: 900 }, 'media')).toMatchObject({ then: 'roll' });
-    expect(farkleCpuMove({ ...s, turnPoints: 1200 }, 'media')).toMatchObject({ then: 'bank' });
+    expect(farkleCpuMove({ ...s, turnPoints: 900 }, 'medium')).toMatchObject({ then: 'roll' });
+    expect(farkleCpuMove({ ...s, turnPoints: 1200 }, 'medium')).toMatchObject({ then: 'bank' });
   });
 });

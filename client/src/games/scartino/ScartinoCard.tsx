@@ -27,15 +27,15 @@ export function ColorShape({ color, size = 12 }: { color: number; size?: number 
 export function cardName(c: Card): string {
   const color = c.color === null ? '' : tr(COLOR_NAMES[c.color]);
   switch (c.face) {
-    case 'salta':
+    case 'skip':
       return t`Salta ${color}`.trim();
-    case 'inverti':
+    case 'reverse':
       return t`Inverti ${color}`.trim();
-    case 'pesca2':
+    case 'draw2':
       return t`Pesca 2 ${color}`.trim();
-    case 'cambia':
+    case 'wild':
       return t`Cambia colore`;
-    case 'cambia4':
+    case 'wild4':
       return t`Cambia colore + Pesca 4`;
     default:
       return t`${ph({ n: c.face })} ${color}`.trim();
@@ -45,15 +45,15 @@ export function cardName(c: Card): string {
 /** Card symbol: number, icon or "+2"/"+4". */
 function symbol(c: Card, size: number): ReactNode {
   switch (c.face) {
-    case 'salta':
+    case 'skip':
       return <Ban size={size} strokeWidth={2.6} />;
-    case 'inverti':
+    case 'reverse':
       return <Repeat2 size={size} strokeWidth={2.6} />;
-    case 'pesca2':
+    case 'draw2':
       return <span className="sc-plus">+2</span>;
-    case 'cambia':
+    case 'wild':
       return <Palette size={size} strokeWidth={2.4} />;
-    case 'cambia4':
+    case 'wild4':
       return <span className="sc-plus">+4</span>;
     // 6 and 9 underlined, to tell them apart in the upside-down corner.
     default:
@@ -86,7 +86,7 @@ export function CardFace({ card, chosen, playable, dim, onClick, className = '',
       </span>
       <span className="sc-badge">
         {symbol(card, 30)}
-        {card.face === 'cambia4' && <Palette size={16} strokeWidth={2.4} />}
+        {card.face === 'wild4' && <Palette size={16} strokeWidth={2.4} />}
       </span>
       <span className="sc-corner br">
         {symbol(card, 14)}
