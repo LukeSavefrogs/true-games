@@ -1536,6 +1536,336 @@ msgstr "Vuelve a la Tienda del Pan (sin cobrar las 200 Gotas de chocolate de la 
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
+msgid "Arcade Retrogame"
+msgstr "Arcade Retro"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "START! / Inserisci Gettone"
+msgstr "¡START! / Inserta Ficha"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Angolo Flipper"
+msgstr "Rincón del Pinball"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Power-Up"
+msgstr "Power-Up"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Stanza dei Gettoni"
+msgstr "Sala de las Fichas"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Riparazione Cabinato"
+msgstr "Reparación de Máquina"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Warp Zone Nord"
+msgstr "Warp Zone Norte"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Corridoio Retro"
+msgstr "Pasillo Retro"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Glitch!"
+msgstr "¡Glitch!"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Zona Calcio Balilla"
+msgstr "Zona de Futbolín"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Angolo Macchinette"
+msgstr "Rincón de las Expendedoras"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Spettatore / Game Over (In Pausa)"
+msgstr "Espectador / Game Over (En Pausa)"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Pista Neon"
+msgstr "Pista Neón"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Generatore Elettrico"
+msgstr "Generador Eléctrico"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Area Puzzle"
+msgstr "Área Puzle"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Saletta Platform"
+msgstr "Salita de Plataformas"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Warp Zone Est"
+msgstr "Warp Zone Este"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Sala Picchiaduro"
+msgstr "Sala de Lucha"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Arena Corse"
+msgstr "Arena de Carreras"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Zona Sparatutto"
+msgstr "Zona de Disparos"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Area Relax / Checkpoint"
+msgstr "Área de Descanso / Checkpoint"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Tunnel Cyberpunk"
+msgstr "Túnel Cyberpunk"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Terrazza Pixel"
+msgstr "Terraza Píxel"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Cupola Laser"
+msgstr "Cúpula Láser"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Warp Zone Sud"
+msgstr "Warp Zone Sur"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Studio Sviluppatori"
+msgstr "Estudio de Desarrolladores"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Laboratorio Console"
+msgstr "Laboratorio de Consolas"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Server Centrale"
+msgstr "Servidor Central"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Museo del Videogioco"
+msgstr "Museo del Videojuego"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Schermata Blu! Vai al Game Over"
+msgstr "¡Pantalla Azul! Ve al Game Over"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Gran Sala VR"
+msgstr "Gran Sala VR"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Arena Torneo"
+msgstr "Arena del Torneo"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Palazzo Esports"
+msgstr "Palacio de Esports"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Warp Zone Ovest"
+msgstr "Warp Zone Oeste"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Torre High Score"
+msgstr "Torre High Score"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Abbonamento Sala Giochi"
+msgstr "Abono del Salón Recreativo"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Gran Sala Arcade"
+msgstr "Gran Sala Arcade"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Vai allo START! (Incassi 200 Gettoni)."
+msgstr "¡Ve al START! (Cobras 200 Fichas)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Schermata Blu! Vai direttamente al Game Over senza passare dallo START! e senza incassare i 200 Gettoni."
+msgstr "¡Pantalla Azul! Ve directamente al Game Over sin pasar por el START! y sin cobrar las 200 Fichas."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Vita Extra (Esci gratis dal Game Over): conserva questa carta finché non ti serve (puoi anche venderla)."
+msgstr "Vida Extra (Sal gratis del Game Over): guarda esta carta hasta que la necesites (también puedes venderla)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Riflessi al neon: vai alla Pista Neon. (Se passi dallo START!, incassa 200 Gettoni)."
+msgstr "Reflejos de neón: ve a la Pista Neón. (Si pasas por el START!, cobra 200 Fichas)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Corri alla Gran Sala Arcade! (Se passi dallo START!, incassa 200 Gettoni)."
+msgstr "¡Corre a la Gran Sala Arcade! (Si pasas por el START!, cobra 200 Fichas)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Teletrasporto d'emergenza: avanza fino alla Warp Zone più vicina. Se è libera puoi comprarla; se ha già un proprietario, paga il doppio del normale affitto."
+msgstr "Teletransporte de emergencia: avanza hasta la Warp Zone más cercana. Si está libre puedes comprarla; si ya tiene propietario, paga el doble del alquiler normal."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Lag improvviso: torna indietro di 3 caselle."
+msgstr "Lag repentino: retrocede 3 casillas."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Multa per spam nel leaderboard: paga 15 Gettoni."
+msgstr "Multa por spam en la clasificación: paga 15 Fichas."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Combo perfetta: la sala giochi ti paga un bonus di 50 Gettoni."
+msgstr "Combo perfecto: el salón recreativo te paga un bonus de 50 Fichas."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Aggiornamento firmware: paga 25 Gettoni per ogni Cabinato e 100 Gettoni per ogni Sala Giochi che possiedi."
+msgstr "Actualización de firmware: paga 25 Fichas por cada Máquina y 100 Fichas por cada Salón Recreativo que tengas."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Sei stato eletto Campione del Torneo: paga 50 Gettoni a ciascun altro giocatore."
+msgstr "Te han elegido Campeón del Torneo: paga 50 Fichas a cada uno de los demás jugadores."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Hai battuto il record del mese: incassa 150 Gettoni."
+msgstr "Has batido el récord del mes: cobra 150 Fichas."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Interferenza laser: vai alla Cupola Laser. (Se passi dallo START!, incassa 200 Gettoni)."
+msgstr "Interferencia láser: ve a la Cúpula Láser. (Si pasas por el START!, cobra 200 Fichas)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Bug nel portale: avanza fino alla Warp Zone più vicina. Se è libera puoi comprarla; se ha già un proprietario, paga il doppio del normale affitto."
+msgstr "Bug en el portal: avanza hasta la Warp Zone más cercana. Si está libre puedes comprarla; si ya tiene propietario, paga el doble del alquiler normal."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Calo di tensione: avanza fino al Generatore Elettrico o al Server Centrale (il più vicino). Se è libero puoi comprarlo; se ha già un proprietario, tira i dadi e paga 10 volte il risultato in Gettoni."
+msgstr "Bajada de tensión: avanza hasta el Generador Eléctrico o el Servidor Central (el más cercano). Si está libre puedes comprarlo; si ya tiene propietario, tira los dados y paga 10 veces el resultado en Fichas."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Partita lampo: vai alla Warp Zone Nord. (Se passi dallo START!, incassa 200 Gettoni)."
+msgstr "Partida rápida: ve a la Warp Zone Norte. (Si pasas por el START!, cobra 200 Fichas)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Jackpot alla gettoniera: incassa 200 Gettoni."
+msgstr "Jackpot en la máquina de fichas: cobra 200 Fichas."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Sostituzione joystick rotto: paga 50 Gettoni."
+msgstr "Cambio de joystick roto: paga 50 Fichas."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Vendita di una cartuccia rara: incassa 50 Gettoni."
+msgstr "Venta de un cartucho raro: cobra 50 Fichas."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Sfida di compleanno in sala giochi: ricevi 10 Gettoni da ogni altro giocatore."
+msgstr "Desafío de cumpleaños en el salón recreativo: recibe 10 Fichas de cada uno de los demás jugadores."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Rimborso gettone incastrato: incassa 20 Gettoni."
+msgstr "Reembolso por ficha atascada: cobra 20 Fichas."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Iscrizione al torneo regionale: paga 50 Gettoni."
+msgstr "Inscripción en el torneo regional: paga 50 Fichas."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "La tua speedrun è virale: incassa 100 Gettoni."
+msgstr "Tu speedrun es viral: cobra 100 Fichas."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Secondo posto alla gara di flipper: incassa 10 Gettoni."
+msgstr "Segundo puesto en el concurso de pinball: cobra 10 Fichas."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Revisione elettrica della sala: paga 40 Gettoni per ogni Cabinato e 115 Gettoni per ogni Sala Giochi che possiedi."
+msgstr "Revisión eléctrica de la sala: paga 40 Fichas por cada Máquina y 115 Fichas por cada Salón Recreativo que tengas."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Hai trovato una console vintage sigillata: incassa 100 Gettoni."
+msgstr "Has encontrado una consola vintage precintada: cobra 100 Fichas."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Manutenzione schermi CRT: paga 100 Gettoni."
+msgstr "Mantenimiento de las pantallas CRT: paga 100 Fichas."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Consulenza da pro-player: incassa 25 Gettoni."
+msgstr "Asesoría de un pro-player: cobra 25 Fichas."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Ritorna all'Angolo Flipper (senza incassare i 200 Gettoni dello START!)."
+msgstr "Vuelve al Rincón del Pinball (sin cobrar las 200 Fichas del START!)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
 msgid "Viaggio in Giappone"
 msgstr "Viaje a Japón"
 
@@ -6653,6 +6983,10 @@ msgid "Con «Scegli tema» il tabellone cambia nomi e aspetto, le regole no. Nel
 msgstr "Con «Elige el tema» el tablero cambia de nombres y de aspecto, las reglas no. En el Reino de los Dulces se paga con Gotas de chocolate, las casas son Cupcakes, los hoteles Tartas nupciales de 3 pisos, las estaciones medios de reparto y la cárcel es la Nevera."
 
 #: src/games/boardrent/BoardRentRules.tsx
+msgid "Nell'Arcade Retrogame si paga in Gettoni, le case sono Cabinati, gli alberghi Sale Giochi, le stazioni Warp Zone e la prigione è il Game Over."
+msgstr "En el Arcade Retro se paga en Fichas, las casas son Máquinas, los hoteles Salones Recreativos, las estaciones Warp Zones y la cárcel es el Game Over."
+
+#: src/games/boardrent/BoardRentRules.tsx
 msgid "Nel Viaggio in Giappone si paga in yen, le case sono Chioschi di Ramen, gli alberghi Grattacieli Neon, le stazioni Linee del Treno Proiettile e la prigione è Smarrito nella Metro."
 msgstr "En el Viaje a Japón se paga en yenes, las casas son Puestos de Ramen, los hoteles Rascacielos de Neón, las estaciones Líneas del Tren Bala y la cárcel es Perdido en el Metro."
 
@@ -7380,6 +7714,178 @@ msgstr "No tienes suficientes Gotas"
 #: src/games/boardrent/skins.tsx
 msgid "Non ci sono abbastanza Gocce per lo scambio"
 msgstr "No hay suficientes Gotas para el intercambio"
+
+#: src/games/boardrent/skins.tsx
+msgid "Joystick"
+msgstr "Joystick"
+
+#: src/games/boardrent/skins.tsx
+msgid "Console portatile"
+msgstr "Consola portátil"
+
+#: src/games/boardrent/skins.tsx
+msgid "Fantasma retro"
+msgstr "Fantasma retro"
+
+#: src/games/boardrent/skins.tsx
+msgid "Astronave"
+msgstr "Nave espacial"
+
+#: src/games/boardrent/skins.tsx
+msgid "Fungo pixel"
+msgstr "Seta píxel"
+
+#: src/games/boardrent/skins.tsx
+msgid "Floppy disk"
+msgstr "Disquete"
+
+#: src/games/boardrent/skins.tsx
+msgid "Cuffie"
+msgstr "Auriculares"
+
+#: src/games/boardrent/skins.tsx
+msgid "Dado luminoso"
+msgstr "Dado luminoso"
+
+#: src/games/boardrent/skins.tsx
+msgid "{amount, plural, one {# Gettone} other {# Gettoni}}"
+msgstr "{amount, plural, one {# Ficha} other {# Fichas}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Sala Giochi"
+msgstr "Salón Recreativo"
+
+#: src/games/boardrent/skins.tsx
+msgid "{level, plural, =0 {nessun Cabinato} one {# Cabinato} other {# Cabinati}}"
+msgstr "{level, plural, =0 {ninguna Máquina} one {# Máquina} other {# Máquinas}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Cabinati: {n}"
+msgstr "Máquinas: {n}"
+
+#: src/games/boardrent/skins.tsx
+msgid "{n, plural, one {Con # Cabinato} other {Con # Cabinati}}"
+msgstr "{n, plural, one {Con # Máquina} other {Con # Máquinas}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Con Sala Giochi"
+msgstr "Con Salón Recreativo"
+
+#: src/games/boardrent/skins.tsx
+msgid "{n, plural, one {Con # Warp Zone} other {Con # Warp Zone}}"
+msgstr "{n, plural, one {Con # Warp Zone} other {Con # Warp Zones}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Costo Cabinato / Sala Giochi: {amount} ciascuno"
+msgstr "Coste de Máquina / Salón Recreativo: {amount} cada uno"
+
+#: src/games/boardrent/skins.tsx
+msgid "Ogni Cabinato o Sala Giochi: {amount}"
+msgstr "Cada Máquina o Salón Recreativo: {amount}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Costruisci in modo uniforme: prima un Cabinato su ogni proprietà del gruppo, poi il secondo. Dopo 4 Cabinati viene la Sala Giochi. Vendendo riprendi metà del costo."
+msgstr "Construye de forma uniforme: primero una Máquina en cada propiedad del grupo, luego la segunda. Después de 4 Máquinas viene el Salón Recreativo. Al vender recuperas la mitad del coste."
+
+#: src/games/boardrent/skins.tsx
+msgid "Puoi costruire solo sulla proprietà dove ti sei appena fermato, se hai tutto il gruppo. Dopo 4 Cabinati viene la Sala Giochi. Vendendo riprendi metà del costo."
+msgstr "Solo puedes construir en la propiedad donde te acabas de parar, si tienes todo el grupo. Después de 4 Máquinas viene el Salón Recreativo. Al vender recuperas la mitad del coste."
+
+#: src/games/boardrent/skins.tsx
+msgid "Scegli i Cabinati da vendere e le proprietà da ipotecare: si fa tutto insieme. Per ipotecare un gruppo, prima vendi tutti i suoi Cabinati."
+msgstr "Elige las Máquinas que vender y las propiedades que hipotecar: se hace todo junto. Para hipotecar un grupo, primero vende todas sus Máquinas."
+
+#: src/games/boardrent/skins.tsx
+msgid "Tieni il Cabinato su {name}"
+msgstr "Conserva la Máquina en {name}"
+
+#: src/games/boardrent/skins.tsx
+msgid "{n, plural, one {# Cabinato venduto} other {# Cabinati venduti}}"
+msgstr "{n, plural, one {# Máquina vendida} other {# Máquinas vendidas}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Ti mancano {missing}: vendi Cabinati o ipoteca. Puoi ricavare in tutto {worth}."
+msgstr "Te faltan {missing}: vende Máquinas o hipoteca. Puedes obtener {worth} en total."
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: passaggio dallo START!, +{amount}"
+msgstr "{name}: paso por el START!, +{amount}"
+
+#: src/games/boardrent/skins.tsx
+msgid "In Game Over"
+msgstr "En Game Over"
+
+#: src/games/boardrent/skins.tsx
+msgid "Sei in Game Over"
+msgstr "Estás en Game Over"
+
+#: src/games/boardrent/skins.tsx
+msgid "proprietario in Game Over: niente affitto"
+msgstr "propietario en Game Over: sin alquiler"
+
+#: src/games/boardrent/skins.tsx
+msgid "in Game Over, non si paga affitto"
+msgstr "en Game Over, no se paga alquiler"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: niente affitto per {square}, {owner} in Game Over"
+msgstr "{name}: sin alquiler por {square}, {owner} en Game Over"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: in Game Over"
+msgstr "{name}: en Game Over"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: dadi {a}+{b}, ancora in Game Over"
+msgstr "{name}: dados {a}+{b}, sigue en Game Over"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: fuori dal Game Over con un doppio"
+msgstr "{name}: fuera del Game Over con un doble"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: fuori dal Game Over a pagamento"
+msgstr "{name}: fuera del Game Over pagando"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: fuori dal Game Over con la carta"
+msgstr "{name}: fuera del Game Over con la carta"
+
+#: src/games/boardrent/skins.tsx
+msgid "Uscita dal Game Over"
+msgstr "Salida del Game Over"
+
+#: src/games/boardrent/skins.tsx
+msgid "Vite Extra"
+msgstr "Vidas Extra"
+
+#: src/games/boardrent/skins.tsx
+msgid "Vite Extra: {cards}"
+msgstr "Vidas Extra: {cards}"
+
+#: src/games/boardrent/skins.tsx
+msgid "{title}: Vite Extra"
+msgstr "{title}: Vidas Extra"
+
+#: src/games/boardrent/skins.tsx
+msgid "Prima vendi i Cabinati del gruppo"
+msgstr "Primero vende las Máquinas del grupo"
+
+#: src/games/boardrent/skins.tsx
+msgid "Non ci sono Cabinati da vendere"
+msgstr "No hay Máquinas que vender"
+
+#: src/games/boardrent/skins.tsx
+msgid "C'è già una Sala Giochi"
+msgstr "Ya hay un Salón Recreativo"
+
+#: src/games/boardrent/skins.tsx
+msgid "Non hai abbastanza Gettoni"
+msgstr "No tienes suficientes Fichas"
+
+#: src/games/boardrent/skins.tsx
+msgid "Non ci sono abbastanza Gettoni per lo scambio"
+msgstr "No hay suficientes Fichas para el intercambio"
 
 #: src/games/boardrent/skins.tsx
 msgid "Lanterna rossa"

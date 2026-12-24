@@ -1474,6 +1474,149 @@ button.br-dice:focus-visible {
   }
 }
 
+/* "Arcade Retrogame": a dark arcade with soft neon lights and the grid of a CRT screen, also with the light theme. */
+:is(.br-table, .br-dialog).arcade {
+  color-scheme: dark;
+  --ink: #1a1b2e;
+  --cyan: #00e5ff;
+  --magenta: #ff2e93;
+  --coin: #ffd166;
+  --bg: #14152a;
+  --bg-2: #2b2d4d;
+  --card: #22243f;
+  --line: #454976;
+  --text: #f4f4f9;
+  --muted: #b6b8d6;
+  --accent: var(--cyan);
+  --accent-2: #ff7ab8;
+  --on-accent: #1a1b2e;
+  --gold: var(--coin);
+  --br-paper: #1a1b2e;
+  --br-line: #5a5f96;
+  --br-house: var(--cyan);
+  --br-hotel: #ff7ab8;
+  --br-chance: #4a1f49;
+  --br-chest: #16434f;
+  --wash: linear-gradient(120deg, #7df1ff, #ffb0d5 50%, var(--coin));
+  --crt:
+    repeating-linear-gradient(0deg, rgb(0 229 255 / 0.07) 0 1px, transparent 1px 12px),
+    repeating-linear-gradient(90deg, rgb(0 229 255 / 0.07) 0 1px, transparent 1px 12px);
+  color: var(--text);
+
+  & .g-brown {
+    --g: #c08a5e;
+  }
+  & .g-sky {
+    --g: #7cd4f5;
+  }
+  & .g-pink {
+    --g: #ff7ab8;
+  }
+  & .g-orange {
+    --g: #ff9f45;
+  }
+  & .g-red {
+    --g: #ff6464;
+  }
+  & .g-yellow {
+    --g: var(--coin);
+  }
+  & .g-green {
+    --g: #3ddc84;
+  }
+  & .g-blue {
+    --g: #7b96ff;
+  }
+  & :is(.g-brown, .g-red, .g-green, .g-blue) {
+    --on-g: var(--ink);
+  }
+  & :is(.k-station, .k-utility) {
+    --g: #b69cff;
+  }
+
+  & .card {
+    border-color: var(--line);
+    color: var(--text);
+  }
+  & .br-board {
+    box-shadow:
+      0 0 0 3px var(--coin),
+      0 0 0 6px var(--br-paper),
+      0 0 0 8px var(--magenta),
+      0 0 22px 6px rgb(255 46 147 / 0.35);
+  }
+  /* Longer names than the streets of the classic board. */
+  & .br-square:not(.corner) .br-name {
+    font-size: 1.28cqw;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+  & .br-face {
+    gap: 0.2cqw;
+  }
+  & .br-price {
+    color: var(--coin);
+  }
+  & :is(.br-square.chance, .br-drawn) {
+    background-color: var(--br-chance);
+  }
+  & :is(.br-square.chest, .br-drawn.chest) {
+    background-color: var(--br-chest);
+  }
+  & .br-square.k-start {
+    background-color: #4d4020;
+  }
+  & .br-square.k-goToJail {
+    background-color: #1f3fa8;
+  }
+  & .br-square.k-jail {
+    background-color: #3a2145;
+  }
+  & .br-square.k-parking {
+    background-color: #1c4440;
+  }
+  & :is(.br-deck, .br-big-card) {
+    --tone: var(--br-chance);
+    border-color: var(--magenta);
+    background-image: var(--crt);
+  }
+  & :is(.br-deck, .br-big-card).chest {
+    --tone: var(--br-chest);
+    border-color: var(--cyan);
+  }
+  & .br-big-card.payment {
+    --tone: var(--br-paper);
+    border-color: var(--coin);
+  }
+  & .br-middle {
+    background:
+      var(--crt), radial-gradient(60% 50% at 20% 20%, rgb(255 46 147 / 0.22), transparent),
+      radial-gradient(60% 50% at 82% 30%, rgb(0 229 255 / 0.18), transparent),
+      radial-gradient(60% 45% at 50% 95%, rgb(255 209 102 / 0.14), transparent);
+  }
+  & :is(.br-icon, .br-deck svg, .br-big-icon) {
+    color: var(--cyan);
+    filter: drop-shadow(0 0 2px rgb(0 229 255 / 0.6));
+  }
+  & :is(.br-square.chance .br-icon, .br-deck:not(.chest) svg) {
+    color: #ff7ab8;
+    filter: drop-shadow(0 0 2px rgb(255 46 147 / 0.7));
+  }
+  & .br-square.k-start .br-icon {
+    color: var(--coin);
+  }
+  /* Longer amounts than the dollars. */
+  & .br-deed-actions .btn {
+    white-space: normal;
+  }
+  & .br-strip .br-buildings {
+    color: var(--ink);
+  }
+  & .br-strip .br-buildings svg {
+    stroke-width: 2.4;
+  }
+}
+
 /* "Viaggio in Giappone": washi paper, sumi ink, red lacquer and indigo; by night the ink is the paper, under the lanterns. */
 :is(.br-table, .br-dialog).japan {
   --torii: #c83e3b;
