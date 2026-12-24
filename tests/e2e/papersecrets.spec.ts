@@ -84,6 +84,21 @@ test('online room: two players fold the sheets and read the stories', async ({ b
   await anna.getByRole('button', { name: 'Esporta come immagine' }).click();
   const annaImage = anna.getByRole('dialog', { name: 'Esporta come immagine' });
   await expect(annaImage.getByRole('img')).toBeVisible();
+  // The story is written on it: a failed drawing would leave only the paper.
+  const ink = await annaImage.getByRole('img').evaluate(async (img: HTMLImageElement) => {
+    await img.decode();
+    const canvas = Object.assign(document.createElement('canvas'), {
+      width: img.naturalWidth,
+      height: img.naturalHeight,
+    });
+    const context = canvas.getContext('2d')!;
+    context.drawImage(img, 0, 0);
+    const { data } = context.getImageData(0, 0, canvas.width, canvas.height);
+    let dark = 0;
+    for (let i = 0; i < data.length; i += 4) if (data[i] < 80 && data[i + 1] < 80) dark++;
+    return dark;
+  });
+  expect(ink).toBeGreaterThan(5_000);
   await expect(annaImage.getByRole('button', { name: 'Condividi' })).toHaveCount(0);
   const download = anna.waitForEvent('download');
   await annaImage.getByRole('link', { name: 'Scarica' }).click();
