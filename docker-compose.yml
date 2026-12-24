@@ -53,6 +53,7 @@ services:
       VITE_TURN_REMINDER_MS: ${VITE_TURN_REMINDER_MS:-}
       VITE_CPU_PAUSE_LONGER_PERCENT: ${VITE_CPU_PAUSE_LONGER_PERCENT:-}
       VITE_DISCORD_URL: ${VITE_DISCORD_URL:-}
+      VITE_ONBOARDING: ${VITE_ONBOARDING:-}
     depends_on:
       deps: { condition: service_completed_successfully }
       server: { condition: service_started }
@@ -68,6 +69,7 @@ services:
         VITE_TURN_REMINDER_MS: ${VITE_TURN_REMINDER_MS:-}
         VITE_CPU_PAUSE_LONGER_PERCENT: ${VITE_CPU_PAUSE_LONGER_PERCENT:-}
         VITE_DISCORD_URL: ${VITE_DISCORD_URL:-}
+        VITE_ONBOARDING: ${VITE_ONBOARDING:-}
     ports: ["8080:3001"]
     environment:
       TRUST_PROXY: 1 # behind the tunnel

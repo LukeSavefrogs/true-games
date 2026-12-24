@@ -1,5 +1,6 @@
 import type { Account } from '@veroplay/shared';
 import { useSyncExternalStore } from 'react';
+import { env } from '../env';
 import { useAccount } from './account';
 
 /*
@@ -37,7 +38,9 @@ function set(next: string | null) {
 }
 
 /** Invites an account that has just signed up. */
-export const inviteOnboarding = (account: Account) => set(account.createdAt);
+export function inviteOnboarding(account: Account) {
+  if (env.VITE_ONBOARDING) set(account.createdAt);
+}
 
 /** The player went through it or said no: never again. */
 export function answerOnboarding() {
@@ -54,7 +57,7 @@ export function useOnboarding(): Onboarding {
     },
     () => invited,
   );
-  if (!account) return 'none';
+  if (!account || !env.VITE_ONBOARDING) return 'none';
   if (account.createdAt === pending) return 'invited';
   return account.createdAt === answered ? 'answered' : 'none';
 }

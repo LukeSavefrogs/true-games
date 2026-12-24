@@ -3,6 +3,7 @@ import { t, plural } from '@lingui/core/macro';
 import { ChevronRight, CircleHelp, Languages, Sparkles, SunMoon, UserRound, Users } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router';
+import { env } from '../env';
 import { useAccount } from '../net/account';
 import { useFriends } from '../net/friends';
 import { Avatar } from './Avatar';
@@ -68,9 +69,11 @@ export function AccountMenu() {
               <Sparkles size={18} /> {t`Novità`}
               <span className="account-version">v{__APP_VERSION__}</span>
             </Link>
-            <Link to="/games" state={TOUR_STATE} className="account-row" onClick={() => setOpen(false)}>
-              <CircleHelp size={18} /> {t`Tutorial`}
-            </Link>
+            {env.VITE_ONBOARDING && (
+              <Link to="/games" state={TOUR_STATE} className="account-row" onClick={() => setOpen(false)}>
+                <CircleHelp size={18} /> {t`Tutorial`}
+              </Link>
+            )}
             <div className="account-setting">
               <span className="with-icon">
                 <Languages size={18} /> {t`Lingua`}

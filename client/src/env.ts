@@ -21,6 +21,8 @@ export const envSchema = z.object({
   VITE_CPU_PAUSE_LONGER_PERCENT: z.catch(z.pipe(trimmed, z._default(nonNegative, 20)), 20),
   /** Invite to the Discord server, https (unset: no Discord button). */
   VITE_DISCORD_URL: z.catch(z.pipe(trimmed, z.optional(https)), undefined),
+  /** Invite new accounts to set up, and the tour of the site (`false`: neither). */
+  VITE_ONBOARDING: z.catch(z.pipe(trimmed, z._default(z.stringbool(), true)), true),
 });
 
 /** The build settings, checked. */
