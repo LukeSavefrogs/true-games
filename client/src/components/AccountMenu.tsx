@@ -19,9 +19,9 @@ export function AccountMenu() {
   // biome-ignore lint/correctness/useExhaustiveDependencies: closes on navigation
   useEffect(() => setOpen(false), [pathname]);
 
-  const name = account?.username ?? t`Ospite`;
+  const name = account?.username ?? t`Guest`;
   const label = requests
-    ? plural(requests, { one: 'Menu, # richiesta di amicizia', other: 'Menu, # richieste di amicizia' })
+    ? plural(requests, { one: 'Menu, # friend request', other: 'Menu, # friend requests' })
     : t`Menu`;
 
   return (
@@ -55,27 +55,27 @@ export function AccountMenu() {
               )}
               <span className="account-who">
                 <b>{name}</b>
-                <small>{account ? t`Vedi il profilo` : t`Accedi o registrati`}</small>
+                <small>{account ? t`View profile` : t`Log in or sign up`}</small>
               </span>
               <ChevronRight size={18} className="account-chevron" />
             </Link>
             <Link to="/friends" className="account-row" onClick={() => setOpen(false)}>
-              <Users size={18} /> {t`Amici`}
+              <Users size={18} /> {t`Friends`}
               {requests > 0 && <span className="account-count">{requests}</span>}
             </Link>
             <Link to="/changelog" className="account-row" onClick={() => setOpen(false)}>
-              <Sparkles size={18} /> {t`Novità`}
+              <Sparkles size={18} /> {t`What's new`}
               <span className="account-version">v{__APP_VERSION__}</span>
             </Link>
             <div className="account-setting">
               <span className="with-icon">
-                <Languages size={18} /> {t`Lingua`}
+                <Languages size={18} /> {t`Language`}
               </span>
               <LanguageChoice short />
             </div>
             <div className="account-setting">
               <span className="with-icon">
-                <SunMoon size={18} /> {t`Tema`}
+                <SunMoon size={18} /> {t`Theme`}
               </span>
               <ThemeChoice />
             </div>

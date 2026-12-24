@@ -103,8 +103,8 @@ export async function pushMessage(event: PushEvent, lang: Parameters<typeof tran
     case 'friend-request': {
       const { name } = event;
       return {
-        title: await translate(lang, msg('Nuova richiesta di amicizia')),
-        body: await translate(lang, msg('{name} vuole aggiungerti agli amici'), { name }),
+        title: await translate(lang, msg('New friend request')),
+        body: await translate(lang, msg('{name} wants to add you as a friend'), { name }),
         url: '/friends',
         tag: `friend-request-${name}`,
       };
@@ -112,8 +112,8 @@ export async function pushMessage(event: PushEvent, lang: Parameters<typeof tran
     case 'friend-accepted': {
       const { name } = event;
       return {
-        title: await translate(lang, msg('Nuovo amico')),
-        body: await translate(lang, msg('{name} ha accettato la tua richiesta di amicizia'), { name }),
+        title: await translate(lang, msg('New friend')),
+        body: await translate(lang, msg('{name} accepted your friend request'), { name }),
         url: '/friends',
         tag: `friend-accepted-${name}`,
       };
@@ -122,14 +122,14 @@ export async function pushMessage(event: PushEvent, lang: Parameters<typeof tran
       const { name } = event;
       const game = await translate(lang, GAME_NAMES[event.gameId]);
       const body = event.marathon
-        ? msg('{name} ti invita a giocare una maratona')
+        ? msg('{name} invites you to play a marathon')
         : event.tournament
-          ? msg('{name} ti invita a un torneo di {game}')
+          ? msg('{name} invites you to a {game} tournament')
           : event.team
-            ? msg('{name} ti invita a giocare in coppia a {game}')
-            : msg('{name} ti invita a giocare a {game}');
+            ? msg('{name} invites you to play {game} as partners')
+            : msg('{name} invites you to play {game}');
       return {
-        title: await translate(lang, msg('Invito a giocare')),
+        title: await translate(lang, msg('Invitation to play')),
         body: await translate(lang, body, { name, game }),
         url: `/room/${event.code}`,
         tag: `invite-${event.code}`,
@@ -138,13 +138,13 @@ export async function pushMessage(event: PushEvent, lang: Parameters<typeof tran
       };
     }
     case 'new-game': {
-      // Quoted, so names like "Gioco del 15" read as names in the sentence.
+      // Quoted, so names like "15 Puzzle" read as names in the sentence.
       const names = await Promise.all(event.games.map(async (g) => `“${await translate(lang, GAME_NAMES[g])}”`));
       const games = new Intl.ListFormat(lang ?? DEFAULT_LANG, { type: 'conjunction' }).format(names);
       const one = names.length === 1;
       return {
-        title: await translate(lang, one ? msg('Nuovo gioco su TRUESAVE') : msg('Nuovi giochi su TRUESAVE')),
-        body: await translate(lang, msg('Ora puoi giocare a {games}'), { games }),
+        title: await translate(lang, one ? msg('New game on TRUESAVE') : msg('New games on TRUESAVE')),
+        body: await translate(lang, msg('You can now play {games}'), { games }),
         url: one ? `/game/${event.games[0]}` : '/games',
         tag: 'new-game',
       };

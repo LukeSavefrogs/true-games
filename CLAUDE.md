@@ -25,7 +25,7 @@
 ## Language
 
 - Write code, comments, logs and developer-facing messages in English
-- Keep user-facing text (UI, game messages, errors shown to players) in Italian and translate it to English and Spanish (see `docs/developer/en/translations.md`)
+- Write user-facing text (UI, game messages, errors shown to players) in English and translate it to Italian (the default language of the site) and Spanish (see `docs/developer/en/translations.md`)
 
 ## Docs
 

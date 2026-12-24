@@ -58,7 +58,7 @@ export function RoomPage() {
   if (account === undefined) return null;
   // With an account the server always uses the username.
   const name = account ? account.username : guestName;
-  if (!name) return <NameForm onDone={setName} cta={t`Entra nella stanza`} />;
+  if (!name) return <NameForm onDone={setName} cta={t`Join the room`} />;
   // Guests can pick another name, e.g. if theirs belongs to an account.
   const room = (
     <Room
@@ -173,15 +173,15 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
       <ErrorState
         icon={<Door />}
         title={error}
-        message={notFound ? t`Il codice potrebbe essere sbagliato, o la partita è già finita.` : undefined}
+        message={notFound ? t`The code may be wrong, or the game is already over.` : undefined}
       >
         <Button className="btn primary" onClick={exit}>
-          {room ? t`Torna indietro` : t`Vai ai giochi`}
+          {room ? t`Go back` : t`Go to the games`}
         </Button>
         {notFound ? (
           <OtherCode />
         ) : (
-          changeName && <Button className="btn" onClick={changeName}>{t`Cambia nome`}</Button>
+          changeName && <Button className="btn" onClick={changeName}>{t`Change name`}</Button>
         )}
       </ErrorState>
     );
@@ -190,8 +190,8 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   if (!room || !me) {
     return (
       <div className="card stack">
-        <p>{t`Connessione alla stanza…`}</p>
-        <Button className="btn" onClick={exit}>{t`Torna indietro`}</Button>
+        <p>{t`Connecting to the room…`}</p>
+        <Button className="btn" onClick={exit}>{t`Go back`}</Button>
       </div>
     );
   }
@@ -228,7 +228,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   if (room.result && ended) {
     const w = room.result.winners;
     const pts = room.awarded?.[me];
-    const earned = pts === undefined ? '' : plural(pts, { one: '+# punto', other: '+# punti' });
+    const earned = pts === undefined ? '' : plural(pts, { one: '+# point', other: '+# points' });
     const outcome = w.length === 0 ? 'draw' : w.includes(me) ? 'win' : 'loss';
     const playedMs = game?.playedMs?.(room.state) ?? null;
     const summary =
@@ -237,8 +237,8 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
       ) : (
         <>
           {plural(w.length, {
-            one: `Ha vinto ${ph({ names: listNames(w.map(playerName)) })}`,
-            other: `Hanno vinto ${ph({ names: listNames(w.map(playerName)) })}`,
+            one: `${ph({ names: listNames(w.map(playerName)) })} won`,
+            other: `${ph({ names: listNames(w.map(playerName)) })} won`,
           })}
           {pts ? ` · ${earned}` : ''}
         </>
@@ -264,16 +264,16 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
         : room.gone.length > 0
           ? winnable
             ? plural(room.gone.length, {
-                one: `${ph({ goneNames })} ha lasciato la stanza: la rivincita non è più possibile.`,
-                other: `${ph({ goneNames })} hanno lasciato la stanza: la rivincita non è più possibile.`,
+                one: `${ph({ goneNames })} left the room: a rematch is no longer possible.`,
+                other: `${ph({ goneNames })} left the room: a rematch is no longer possible.`,
               })
             : plural(room.gone.length, {
-                one: `${ph({ goneNames })} ha lasciato la stanza: non si può più iniziare una nuova partita.`,
-                other: `${ph({ goneNames })} hanno lasciato la stanza: non si può più iniziare una nuova partita.`,
+                one: `${ph({ goneNames })} left the room: a new game is no longer possible.`,
+                other: `${ph({ goneNames })} left the room: a new game is no longer possible.`,
               })
           : winnable
-            ? t`Non ci sono più abbastanza giocatori per la rivincita.`
-            : t`Non ci sono più abbastanza giocatori per una nuova partita.`;
+            ? t`There aren't enough players left for a rematch.`
+            : t`There aren't enough players left for a new game.`;
     end = marathon ? (
       <MarathonEnd room={marathon} me={me} points={detail} onStart={start} onBack={() => leaveGame(code)} />
     ) : match ? (
@@ -281,8 +281,8 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
     ) : (
       <EndScreen
         outcome={outcome}
-        title={winnable ? undefined : t`Partita finita!`}
-        rematchLabel={winnable ? undefined : t`Nuova partita`}
+        title={winnable ? undefined : t`Game over!`}
+        rematchLabel={winnable ? undefined : t`New game`}
         detail={detail}
         onRematch={() => rematch(!asked)}
         rematchDisabled={!!blocked}
@@ -303,10 +303,10 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   const chat = room.players.length > 1 && <ReactionPicker onSend={react} muted={muted} onMute={setMuted} />;
   const links = (
     <>
-      <Link to={`/watch/${code}`} target="_blank" className="room-code" title={t`Apri lo schermo spettatore`}>
+      <Link to={`/watch/${code}`} target="_blank" className="room-code" title={t`Open the spectator screen`}>
         <Tv size={16} />
       </Link>
-      <Button className="room-code" onClick={share} title={t`Condividi`}>
+      <Button className="room-code" onClick={share} title={t`Share`}>
         {code} {copied ? <Check size={16} /> : <Share2 size={16} />}
       </Button>
     </>
@@ -327,11 +327,11 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
       ) : (
         <div className="room-head">
           <Button className="back" onClick={askExit}>
-            <ArrowLeft size={18} /> {t`Esci`}
+            <ArrowLeft size={18} /> {t`Leave`}
           </Button>
           <span className="room-name muted with-icon">
             {marathon && <Trophy size={16} />}
-            {marathon && room.status === 'lobby' && t`Maratona`}
+            {marathon && room.status === 'lobby' && t`Marathon`}
             {game && !(marathon && room.status === 'lobby') && (
               <>
                 <game.icon size={16} /> <span>{tr(game.name)}</span>
@@ -389,14 +389,14 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
               invalidPlayers ? (
                 <p className="error">{tr(invalidPlayers)}</p>
               ) : isHost ? (
-                <Button className="btn primary" onClick={start}>{t`Inizia la partita`}</Button>
+                <Button className="btn primary" onClick={start}>{t`Start the game`}</Button>
               ) : (
-                <p>{t`In attesa che l'host avvii la partita…`}</p>
+                <p>{t`Waiting for the host to start the game…`}</p>
               )
             ) : (
               <p>
                 <Trans>
-                  Condividi il codice <b>{code}</b> per invitare qualcuno.
+                  Share the code <b>{code}</b> to invite someone.
                 </Trans>
               </p>
             )}
@@ -430,9 +430,9 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
           onStay={() => setConfirmLeave(false)}
           message={
             match
-              ? t`Se esci, perdi la sfida e sei fuori dal torneo.`
+              ? t`If you leave, you lose the match and you're out of the tournament.`
               : out
-                ? t`Sei fuori dalla partita: se esci, gli altri continuano a giocare.`
+                ? t`You are out of the game: if you leave, the others keep playing.`
                 : undefined
           }
         />
@@ -459,7 +459,7 @@ function OtherCode() {
   return (
     <Form className="row" onSubmit={join}>
       <CodeField value={code} onChange={setCode} />
-      <Button type="submit" className="btn" disabled={code.trim().length < 4}>{t`Entra`}</Button>
+      <Button type="submit" className="btn" disabled={code.trim().length < 4}>{t`Join`}</Button>
     </Form>
   );
 }

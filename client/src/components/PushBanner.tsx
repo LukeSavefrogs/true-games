@@ -40,7 +40,7 @@ export function PushBanner({ afterInstall = false }: { afterInstall?: boolean })
     <div className="banner" role="status">
       <Bell size={18} aria-hidden />
       <span>
-        {t`Attiva le notifiche: saprai subito quando un amico ti invita a giocare o ti chiede l'amicizia, anche con l'app chiusa.`}
+        {t`Turn on notifications: you'll know right away when a friend invites you to play or sends you a friend request, even with the app closed.`}
         {error && <small className="error banner-error">{error}</small>}
       </span>
       <div className="banner-actions">
@@ -51,10 +51,10 @@ export function PushBanner({ afterInstall = false }: { afterInstall?: boolean })
             setHidden(true);
           }}
         >
-          {t`Non ora`}
+          {t`Not now`}
         </Button>
         <Button className="btn primary" disabled={busy} onClick={() => void enable()}>
-          {t`Attiva`}
+          {t`Turn on`}
         </Button>
       </div>
     </div>

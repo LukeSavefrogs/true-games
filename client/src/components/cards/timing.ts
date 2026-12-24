@@ -100,17 +100,17 @@ export const KABOO = {
   /** How long a CPU waits before looking at its cards. */
   cpuPeekStartMs: 500,
   /** How quick a CPU is at a quick discard, by level. */
-  cpuQuickDiscardMs: { facile: 1300, medio: 1000, difficile: 700 },
+  cpuQuickDiscardMs: { easy: 1300, medium: 1000, hard: 700 },
 } as const;
 
 export const HABANERO = {
   /** How long the «Habanero!» shout (a Habanero drawn) stays on screen. */
   shoutMs: 2200,
-  /** When a CPU answers a card with a Sputa, by level: a random time in this range. */
-  cpuSputaMs: { facile: [1000, 1800], medio: [700, 1500], difficile: [400, 1100] },
+  /** When a CPU answers a card with a Spit, by level: a random time in this range. */
+  cpuSpitMs: { easy: [1000, 1800], medium: [700, 1500], hard: [400, 1100] },
   /** When a CPU lets a card pass: a random time in this range. */
   cpuPassMs: [700, 1600],
-  /** You let a card pass by yourself when you have no Sputa: just the time to see it. */
+  /** You let a card pass by yourself when you have no Spit: just the time to see it. */
   autoPassMs: 600,
   /** How long the card you drew (or stole) stays big in the middle of the table. */
   drawnCardRevealMs: 2000,

@@ -1,10 +1,10 @@
 .scopa {
   --sp-face: light-dark(#fffdf6, #f3eee0);
   --sp-ink: #2a2440;
-  --sp-denari: #c08a12;
-  --sp-coppe: #c8323b;
-  --sp-spade: #2f5fb3;
-  --sp-bastoni: #2f8a45;
+  --sp-coins: #c08a12;
+  --sp-cups: #c8323b;
+  --sp-swords: #2f5fb3;
+  --sp-clubs: #2f8a45;
   --card-w: clamp(54px, 17vw, 84px);
   width: 100%;
   display: flex;
@@ -40,17 +40,17 @@
 .sp-card.small {
   --card-w: 38px;
 }
-.scopa .suit-denari {
-  color: var(--sp-denari);
+.scopa .suit-coins {
+  color: var(--sp-coins);
 }
-.scopa .suit-coppe {
-  color: var(--sp-coppe);
+.scopa .suit-cups {
+  color: var(--sp-cups);
 }
-.scopa .suit-spade {
-  color: var(--sp-spade);
+.scopa .suit-swords {
+  color: var(--sp-swords);
 }
-.scopa .suit-bastoni {
-  color: var(--sp-bastoni);
+.scopa .suit-clubs {
+  color: var(--sp-clubs);
 }
 .sp-chip-card {
   gap: 0.15rem;

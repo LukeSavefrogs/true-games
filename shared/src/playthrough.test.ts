@@ -16,11 +16,11 @@ import {
 import { boardrent, boardRentCpuMove, type BoardRentState } from './games/boardrent';
 import { Chess } from 'chess.js';
 import { chess, chessCell, type ChessState } from './games/chess';
-import { dama, damaCpuMove, type DamaState } from './games/dama';
+import { checkers, checkersCpuMove, type CheckersState } from './games/checkers';
 import { briscola, briscolaCpuMove, briscolaView, type BriscolaState } from './games/briscola';
 import { domino, dominoCpuMove, dominoView, type DominoState } from './games/domino';
 import { drawpass, drawPassKind, drawPassView, type DrawPassState } from './games/drawpass';
-import { segreti, segretiView, type SegretiState } from './games/segreti';
+import { papersecrets, paperSecretsView, type PaperSecretsState } from './games/papersecrets';
 import { farkle, farkleCpuMove, type FarkleLevel, type FarkleState } from './games/farkle';
 import { fivedice, fiveDiceCpuMove, type FiveDiceLevel, type FiveDiceState } from './games/fivedice';
 import {
@@ -31,15 +31,15 @@ import {
   type HabaneroState,
 } from './games/habanero';
 import { kaboo, kabooCpuMove, type KabooState } from './games/kaboo';
-import { forza4, forza4CpuMove, type Forza4State } from './games/forza4';
+import { line4, line4CpuMove, type Line4State } from './games/line4';
 import { ludo, ludoCpuMove, type LudoState } from './games/ludo';
-import { oca, ocaCpuMove, type OcaState } from './games/oca';
+import { goose, gooseCpuMove, type GooseState } from './games/goose';
 import { mole, type MoleDuelState } from './games/mole';
 import { memory, memoryCpuMove, memoryView, type MemoryState } from './games/memory';
 import { rubamazzo, rubamazzoCpuMove, type RubamazzoState, type RubamazzoView } from './games/rubamazzo';
 import { scartino, scartinoCpuMove, scartinoView, type ScartinoState } from './games/scartino';
 import { scopa, scopaCpuMove, scopaView, type ScopaState } from './games/scopa';
-import { tris, trisCpuMove, type TrisState } from './games/tris';
+import { tictactoe, ticTacToeCpuMove, type TicTacToeState } from './games/tictactoe';
 import { seededRng } from './random';
 
 interface Case<S> {
@@ -79,10 +79,10 @@ function playOut<S>(c: Case<S>, players: PlayerId[], options?: Record<string, bo
 
 const cases = [
   {
-    game: tris,
+    game: tictactoe,
     players: [2],
-    cpu: (s: TrisState) => ({ cell: trisCpuMove(s.board, s.turn, 0.5) }),
-  } satisfies Case<TrisState>,
+    cpu: (s: TicTacToeState) => ({ cell: ticTacToeCpuMove(s.board, s.turn, 0.5) }),
+  } satisfies Case<TicTacToeState>,
   {
     game: ludo,
     players: [2, 3, 4],
@@ -99,7 +99,7 @@ const cases = [
   {
     game: scopa,
     players: [2, 4],
-    options: [{}, { assoPigliaTutto: true, scopaDAssi: true, napola: true, presaFacoltativa: true }],
+    options: [{}, { aceTakesAll: true, aceScopa: true, napola: true, optionalCapture: true }],
     cpu: (s: ScopaState, p: PlayerId) => scopaCpuMove(scopaView(s, p)),
     cards: (s: ScopaState) => s.deck.length + s.table.length + s.hands.flat().length + s.captures.flat().length,
     total: 40,
@@ -124,17 +124,17 @@ const cases = [
     game: kaboo,
     players: [2, 3, 4],
     options: [{}, { length: '50' }, { king: 'look' }],
-    cpu: (s: KabooState, p: PlayerId) => kabooCpuMove(s, p, s.hand % 2 ? 'facile' : 'difficile'),
+    cpu: (s: KabooState, p: PlayerId) => kabooCpuMove(s, p, s.hand % 2 ? 'easy' : 'hard'),
     cards: (s: KabooState) =>
       s.deck.length + s.discard.length + s.slots.flat().filter(Boolean).length + (s.drawn ? 1 : 0),
     total: 54,
   } satisfies Case<KabooState>,
   {
-    game: forza4,
+    game: line4,
     players: [2],
     options: [{}, { mode: 'big', size: '8x7' }, { mode: 'big', size: '9x7' }, { mode: 'remove' }],
-    cpu: (s: Forza4State) => ({ col: forza4CpuMove(s, 2, 0.3) }),
-  } satisfies Case<Forza4State>,
+    cpu: (s: Line4State) => ({ col: line4CpuMove(s, 2, 0.3) }),
+  } satisfies Case<Line4State>,
   {
     game: battleship,
     players: [2],
@@ -148,7 +148,7 @@ const cases = [
     ],
     cpu: (s: BattleshipState, p: PlayerId) => {
       const me = s.players.indexOf(p);
-      const levels: BattleshipLevel[] = ['facile', 'media', 'difficile'];
+      const levels: BattleshipLevel[] = ['easy', 'medium', 'hard'];
       return {
         fire: battleshipCpuShot(battleshipView(s, p).seas[1 - me], s.land, levels[(me + s.shots[0].length) % 3]),
       };
@@ -185,44 +185,45 @@ const cases = [
     anyone: (s: DrawPassState) => s.players[s.phase === 'reveal' ? s.host : drawPassView(s, null).ready.indexOf(false)],
   } satisfies Case<DrawPassState>,
   {
-    game: segreti,
+    game: papersecrets,
     players: [2, 3, 10],
     options: [{ rounds: '1' }, { rounds: '3' }],
-    cpu: (s: SegretiState) =>
+    cpu: (s: PaperSecretsState) =>
       s.phase === 'reveal'
         ? { nav: 'next', round: s.round, shown: s.shown }
         : { round: s.round, step: s.step, text: 'un gatto' },
     // Everyone answers in order, then the host unfolds the sheets.
-    anyone: (s: SegretiState) => s.players[s.phase === 'reveal' ? s.host : segretiView(s, null).ready.indexOf(false)],
-  } satisfies Case<SegretiState>,
+    anyone: (s: PaperSecretsState) =>
+      s.players[s.phase === 'reveal' ? s.host : paperSecretsView(s, null).ready.indexOf(false)],
+  } satisfies Case<PaperSecretsState>,
   {
     game: farkle,
     players: [2, 3, 4],
     options: [{}, { mode: 'classic' }, { timer: 'turn20' }, { combos: 'basic' }],
-    cpu: (s: FarkleState) => farkleCpuMove(s, (['facile', 'media', 'difficile'] as FarkleLevel[])[s.turn % 3]),
+    cpu: (s: FarkleState) => farkleCpuMove(s, (['easy', 'medium', 'hard'] as FarkleLevel[])[s.turn % 3]),
   } satisfies Case<FarkleState>,
   {
     game: fivedice,
     players: [2, 3, 4],
-    cpu: (s: FiveDiceState) => fiveDiceCpuMove(s, (['facile', 'media', 'difficile'] as FiveDiceLevel[])[s.turn % 3]),
+    cpu: (s: FiveDiceState) => fiveDiceCpuMove(s, (['easy', 'medium', 'hard'] as FiveDiceLevel[])[s.turn % 3]),
   } satisfies Case<FiveDiceState>,
   {
     game: habanero,
     players: [2, 3, 4, 5, 6],
     options: [{}, { timer: '20' }],
-    // Nobody answers with a Sputa here: the time to answer runs out.
+    // Nobody answers with a Spit here: the time to answer runs out.
     cpu(s: HabaneroState, p: PlayerId) {
-      const level = (['facile', 'medio', 'difficile'] as HabaneroLevel[])[s.turn % 3];
+      const level = (['easy', 'medium', 'hard'] as HabaneroLevel[])[s.turn % 3];
       return habaneroCpuDiscard(s, p, level) ?? habaneroCpuMove(s, p, level);
     },
     anyone: (s: HabaneroState) => (s.phase === 'discard' ? s.players[s.discarding![0]] : null),
   } satisfies Case<HabaneroState>,
   {
-    game: dama,
+    game: checkers,
     players: [2],
     options: [{}, { capture: 'free' }, { menTakeKings: true }, { timer: 'turn30' }],
-    cpu: (s: DamaState) => ({ path: damaCpuMove(s, s.turn ? 1 : 3, 0.2) }),
-  } satisfies Case<DamaState>,
+    cpu: (s: CheckersState) => ({ path: checkersCpuMove(s, s.turn ? 1 : 3, 0.2) }),
+  } satisfies Case<CheckersState>,
   {
     game: chess,
     players: [2],
@@ -236,14 +237,19 @@ const cases = [
     },
   } satisfies Case<ChessState>,
   {
-    game: oca,
+    game: goose,
     players: [2, 3, 4],
-    cpu: () => ocaCpuMove(),
-  } satisfies Case<OcaState>,
+    cpu: () => gooseCpuMove(),
+  } satisfies Case<GooseState>,
   {
     game: boardrent,
     players: [2, 3, 6],
-    options: [{}, { building: 'landing', bankruptcy: 'bank' }],
+    options: [
+      {},
+      { building: 'landing', bankruptcy: 'bank', theme: 'sweets' },
+      { theme: 'arcade' },
+      { theme: 'japan' },
+    ],
     cpu: (s: BoardRentState, p: PlayerId) => boardRentCpuMove(s, p),
     // Auctions: the next one who can still bid.
     anyone: (s: BoardRentState) =>
@@ -287,8 +293,8 @@ describe.each(cases.map((c) => [c.game.id, c] as const))('%s played to the end',
 // Real time: two computers play each other, frame by frame, as on a device.
 describe('airhockey played to the end', () => {
   it.each<[AirHockeyLevel, AirHockeyLevel]>([
-    ['difficile', 'facile'],
-    ['media', 'media'],
+    ['hard', 'easy'],
+    ['medium', 'medium'],
   ])('%s against %s', (a, b) => {
     for (let round = 0; round < 3; round++) {
       let s = airhockey.setup(['p0', 'p1'], { goals: '5', table: 'random' });

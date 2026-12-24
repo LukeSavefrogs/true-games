@@ -10,7 +10,7 @@ export interface MarathonPlayer {
   name: string;
 }
 
-/** "Partita 2 di 3" and the score of the series, e.g. "Anna 1 – 0 Bea". */
+/** "Game 2 of 3" and the score of the series, e.g. "Anna 1 – 0 Bea". */
 export function MarathonScore({
   length,
   game,
@@ -27,7 +27,7 @@ export function MarathonScore({
   return (
     <div className="marathon-score" role="status">
       <span className="marathon-step">
-        {game < length ? t`Partita ${ph({ n: game + 1 })} di ${ph({ total: length })}` : t`Maratona conclusa`}
+        {game < length ? t`Game ${ph({ n: game + 1 })} of ${ph({ total: length })}` : t`Marathon over`}
       </span>
       {a && b && (
         <span className="marathon-series">
@@ -66,13 +66,13 @@ export function MarathonQueue({
         const winner = results[i];
         const state = played
           ? winner
-            ? t`Vince ${ph({ name: name(winner) })}`
-            : t`Pareggio`
+            ? t`${ph({ name: name(winner) })} wins`
+            : t({ message: 'Draw', context: 'result' })
           : over
-            ? t`Non giocata`
+            ? t`Not played`
             : i === results.length && playing
-              ? t`In corso`
-              : t`Da giocare`;
+              ? t`In progress`
+              : t`To play`;
         const current = !played && !over && i === results.length;
         return (
           <li key={id} className={played ? 'played' : current ? 'current' : over ? 'skipped' : ''}>
@@ -110,16 +110,16 @@ export function MarathonDraft({
   const left = length - picks.length;
   return (
     <div className="card stack marathon-draft">
-      <h2>{t`Scelta dei giochi`}</h2>
+      <h2>{t`Picking the games`}</h2>
       <p className="muted">
         {you
-          ? t`Tocca a te scegliere un gioco.`
+          ? t`Your turn to pick a game.`
           : picker
             ? canPick
-              ? t`Tocca a ${ph({ name: picker })} scegliere un gioco.`
-              : t`${ph({ name: picker })} sta scegliendo un gioco…`
-            : t`In attesa dell'avversario…`}{' '}
-        {plural(left, { one: 'Manca # gioco.', other: 'Mancano # giochi.' })}
+              ? t`${ph({ name: picker })}'s turn to pick a game.`
+              : t`${ph({ name: picker })} is picking a game…`
+            : t`Waiting for the opponent…`}{' '}
+        {plural(left, { one: '# game left.', other: '# games left.' })}
       </p>
       <div className="marathon-pick-grid">
         {games.map((g) => {

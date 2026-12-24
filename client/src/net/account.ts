@@ -51,7 +51,7 @@ async function api<T>(
     });
     return await res.json();
   } catch {
-    return { ok: false, error: t`Server non raggiungibile` };
+    return { ok: false, error: t`Server unreachable` };
   }
 }
 

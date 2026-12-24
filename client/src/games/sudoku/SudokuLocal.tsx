@@ -34,17 +34,17 @@ import './sudoku.css';
 const RECORDS_KEY = 'veroplay:sudoku-records';
 
 export const LEVEL_NAMES: Record<SudokuLevel, MessageDescriptor> = {
-  easy: msg`Facile`,
-  medium: msg`Medio`,
-  hard: msg`Difficile`,
+  easy: msg`Easy`,
+  medium: msg`Medium`,
+  hard: msg`Hard`,
   master: msg`Master`,
 };
 
 const LEVEL_HINTS: Record<SudokuLevel, MessageDescriptor> = {
-  easy: msg`Tanti numeri già scritti, si risolve passo dopo passo. Al 5° errore la partita finisce.`,
-  medium: msg`Meno numeri di partenza, serve più attenzione. Al 5° errore la partita finisce.`,
-  hard: msg`Servono gli appunti e qualche tecnica in più. Al 3° errore la partita finisce.`,
-  master: msg`Schemi per esperti, con tecniche avanzate. Al 3° errore la partita finisce.`,
+  easy: msg`Lots of numbers already written, solved step by step. The game ends at the 5th mistake.`,
+  medium: msg`Fewer starting numbers, it takes more care. The game ends at the 5th mistake.`,
+  hard: msg`You'll need notes and a few more techniques. The game ends at the 3rd mistake.`,
+  master: msg`Puzzles for experts, with advanced techniques. The game ends at the 3rd mistake.`,
 };
 
 type Records = Partial<Record<SudokuLevel, number>>;
@@ -92,17 +92,16 @@ export function SudokuLocal() {
   return (
     <div className="game-area">
       <div className="card stack center sudoku-setup">
-        <h2>{t`Partita in solitaria`}</h2>
+        <h2>{t`Solo game`}</h2>
         {saved && (
           <Button className="btn sudoku-resume" onClick={() => setGame(saved)}>
-            <Play size={18} /> {t`Continua la partita`} · {tr(LEVEL_NAMES[saved.state.level])} ·{' '}
-            {formatTime(saved.seconds)}
+            <Play size={18} /> {t`Resume the game`} · {tr(LEVEL_NAMES[saved.state.level])} · {formatTime(saved.seconds)}
           </Button>
         )}
-        {saved && <p className="hint">{t`Se giochi a un altro gioco, la partita in sospeso finisce come persa.`}</p>}
-        <p className="hint">{t`Difficoltà`}</p>
+        {saved && <p className="hint">{t`If you play another game, the unfinished game ends as lost.`}</p>}
+        <p className="hint">{t`Difficulty`}</p>
         <Choice
-          label={t`Difficoltà`}
+          label={t`Difficulty`}
           options={SUDOKU_LEVELS.map((l) => ({ value: l, label: tr(LEVEL_NAMES[l]) }))}
           value={level}
           onChange={setLevel}
@@ -114,7 +113,7 @@ export function SudokuLocal() {
           </p>
         )}
         <Button className="btn primary" onClick={() => setGame('new')}>
-          {saved ? t`Nuova partita` : t`Inizia`}
+          {saved ? t`New game` : t`Start`}
         </Button>
       </div>
     </div>
@@ -283,7 +282,7 @@ function SudokuGame({ level, resume, onChange }: GameProps) {
     return (
       <div className="game-area">
         <div className="card stack center sudoku-setup" role="status">
-          <p>{t`Preparo lo schema…`}</p>
+          <p>{t`Preparing the puzzle…`}</p>
         </div>
       </div>
     );
@@ -295,13 +294,13 @@ function SudokuGame({ level, resume, onChange }: GameProps) {
     <div className="game-area sudoku-area">
       <div className="card sudoku-bar">
         <span className="sudoku-level">{tr(LEVEL_NAMES[level])}</span>
-        <span className={`with-icon sudoku-mistakes${state.mistakes ? ' some' : ''}`} title={t`Errori`}>
-          <X size={16} aria-hidden /> {t`Errori`}:{' '}
+        <span className={`with-icon sudoku-mistakes${state.mistakes ? ' some' : ''}`} title={t`Mistakes`}>
+          <X size={16} aria-hidden /> {t`Mistakes`}:{' '}
           <b>
             {state.mistakes}/{max}
           </b>
         </span>
-        <span className="with-icon sudoku-time" title={t`Tempo`}>
+        <span className="with-icon sudoku-time" title={t`Time`}>
           <Timer size={16} aria-hidden /> <b>{formatTime(seconds)}</b>
         </span>
         {record !== undefined && (
@@ -318,16 +317,22 @@ function SudokuGame({ level, resume, onChange }: GameProps) {
       {state.over && (
         <EndScreen
           outcome={state.over === 'won' ? 'win' : 'loss'}
-          title={state.over === 'lost' ? t`Partita finita` : newRecord ? t`Nuovo record!` : t`Sudoku risolto!`}
+          title={
+            state.over === 'lost'
+              ? t({ message: 'Game over', context: 'announcement' })
+              : newRecord
+                ? t`New record!`
+                : t`Sudoku solved!`
+          }
           detail={
             state.over === 'won'
-              ? t`Tempo: ${formatTime(seconds)}`
-              : plural(state.mistakes, { one: 'Hai fatto # errore', other: 'Hai fatto # errori' })
+              ? t`Time: ${formatTime(seconds)}`
+              : plural(state.mistakes, { one: 'You made # mistake', other: 'You made # mistakes' })
           }
           onRematch={restart}
         >
           <Button className="btn" onClick={onChange}>
-            {t`Cambia difficoltà`}
+            {t`Change difficulty`}
           </Button>
         </EndScreen>
       )}
@@ -335,7 +340,7 @@ function SudokuGame({ level, resume, onChange }: GameProps) {
       <div className="sudoku-tools">
         <Button className="sudoku-tool" onClick={erase} disabled={!!state.over || selected === null}>
           <Eraser size={22} aria-hidden />
-          <span>{t`Cancella`}</span>
+          <span>{t`Erase`}</span>
         </Button>
         <Button
           className={`sudoku-tool${pencil ? ' on' : ''}`}
@@ -344,28 +349,24 @@ function SudokuGame({ level, resume, onChange }: GameProps) {
           disabled={!!state.over}
         >
           <Pencil size={22} aria-hidden />
-          <span>{t`Matita`}</span>
+          <span>{t`Pencil`}</span>
           <small className="sudoku-badge">{pencil ? t`ON` : t`OFF`}</small>
         </Button>
         <Button
           className={`sudoku-tool${state.hints ? ' charged' : ''}`}
           onClick={hint}
           disabled={!canHint}
-          title={
-            state.hints
-              ? t`Rivela il numero della casella selezionata`
-              : t`Completa un riquadro 3×3 per sbloccare un aiuto`
-          }
+          title={state.hints ? t`Reveals the number of the selected cell` : t`Complete a 3×3 box to unlock a hint`}
         >
           <Lightbulb size={22} aria-hidden />
-          <span>{t`Aiuto`}</span>
+          <span>{t`Hint`}</span>
           <small className="sudoku-badge" key={state.hints}>
             {state.hints}
           </small>
         </Button>
       </div>
 
-      <div className={`sudoku-pad${pencil ? ' pencil' : ''}`} role="group" aria-label={pencil ? t`Appunti` : t`Numeri`}>
+      <div className={`sudoku-pad${pencil ? ' pencil' : ''}`} role="group" aria-label={pencil ? t`Notes` : t`Numbers`}>
         {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => {
           const left = 9 - sudokuPlaced(state, d);
           return (
@@ -373,7 +374,7 @@ function SudokuGame({ level, resume, onChange }: GameProps) {
               key={d}
               onClick={() => input(d)}
               disabled={!!state.over || left === 0}
-              aria-label={pencil ? t`Appunto ${d}` : String(d)}
+              aria-label={pencil ? t`Note ${d}` : String(d)}
             >
               {d}
               <small aria-hidden>{left || ''}</small>
@@ -384,13 +385,13 @@ function SudokuGame({ level, resume, onChange }: GameProps) {
 
       <p className="hint sudoku-hint">
         {state.over
-          ? t`1 giocatore · Punti solo con le missioni`
+          ? t`1 player · Points only from missions`
           : state.hints
             ? plural(state.hints, {
-                one: '# aiuto disponibile: seleziona una casella e premi Aiuto',
-                other: '# aiuti disponibili: seleziona una casella e premi Aiuto',
+                one: '# hint available: select a cell and press Hint',
+                other: '# hints available: select a cell and press Hint',
               })
-            : t`Completa un riquadro 3×3 per sbloccare un aiuto · Punti solo con le missioni`}
+            : t`Complete a 3×3 box to unlock a hint · Points only from missions`}
       </p>
     </div>
   );

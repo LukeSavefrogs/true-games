@@ -15,24 +15,24 @@ export function RoomPlayers({ room, me, reactions }: { room: RoomView; me: strin
           <Avatar id={p.avatar} name={p.name} size={26} frame={p.frame} />
           {p.name}
           <PlayerTitle id={p.title} />
-          {p.id === me && ` (${t`tu`})`}
+          {p.id === me && ` (${t`you`})`}
           {p.id === room.hostId && <Crown size={14} className="crown" aria-label={t`Host`} />}
-          {!p.connected && <WifiOff size={14} aria-label={t`Scollegato`} />}
+          {!p.connected && <WifiOff size={14} aria-label={t`Disconnected`} />}
           {room.teams && (
-            <span className={`team-tag team-${room.teams[i]}`}>{t`Squadra ${ph({ n: room.teams[i] + 1 })}`}</span>
+            <span className={`team-tag team-${room.teams[i]}`}>{t`Team ${ph({ n: room.teams[i] + 1 })}`}</span>
           )}
           {reactions[p.id] && <ReactionBubble key={reactions[p.id].key} reaction={reactions[p.id].reaction} />}
         </li>
       ))}
       {room.gone.map((p) => (
-        <li key={p.id} className="offline gone" title={t`Ha lasciato la stanza`}>
+        <li key={p.id} className="offline gone" title={t`Left the room`}>
           <Avatar id={p.avatar} name={p.name} size={26} frame={p.frame} />
           {p.name}
-          <LogOut size={14} aria-label={t`Ha lasciato la stanza`} />
+          <LogOut size={14} aria-label={t`Left the room`} />
         </li>
       ))}
       {Array.from({ length: Math.max(0, room.minPlayers - room.players.length - room.gone.length) }, (_, i) => (
-        <li key={`empty-${i}`} className="empty">{t`In attesa…`}</li>
+        <li key={`empty-${i}`} className="empty">{t`Waiting…`}</li>
       ))}
     </ul>
   );
@@ -43,7 +43,7 @@ export function RoomSpectators({ count }: { count: number }) {
   if (count === 0) return null;
   return (
     <p className="hint with-icon room-spectators">
-      <Eye size={14} /> {plural(count, { one: `# schermo spettatore`, other: `# schermi spettatore` })}
+      <Eye size={14} /> {plural(count, { one: '# spectator screen', other: '# spectator screens' })}
     </p>
   );
 }

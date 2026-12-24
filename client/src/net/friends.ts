@@ -72,7 +72,7 @@ function keepUnavailable(unavailable: boolean) {
   socket.auth = { ...socket.auth, unavailable };
 }
 
-/** Turns "Non disponibile" on or off; returns the error to show, if any. */
+/** Turns "Unavailable" on or off; returns the error to show, if any. */
 export async function setUnavailable(unavailable: boolean): Promise<string | null> {
   const res: Ack = await request((s) => s.emitWithAck('presence:unavailable', { unavailable }));
   if (!res.ok) return tError(res);

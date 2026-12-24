@@ -151,7 +151,7 @@ export function LudoBoard({ state, tokens, movable, onToken }: Props) {
             style={{ left: `${((x + shift) / 15) * 100}%`, top: `${(y / 15) * 100}%`, zIndex: canMove ? 3 : 2 }}
             disabled={!canMove}
             onClick={() => onToken(token)}
-            aria-label={t`Pedina ${ph({ n: token + 1 })} ${ph({ color: tr(COLOR_NAMES[color]) })}`}
+            aria-label={t`${ph({ color: tr(COLOR_NAMES[color]) })} pawn ${ph({ n: token + 1 })}`}
           />
         );
       })}
@@ -184,7 +184,7 @@ export function LudoDice({ value, rolling, color, canRoll, waiting, onRoll }: Di
       className={`ludo-roll dice-roll c${color} ${state} ${value === null && !rolling ? 'idle' : ''}`}
       disabled={!canRoll || rolling}
       onClick={onRoll}
-      aria-label={canRoll ? t`Lancia il dado` : t`Dado: ${ph({ n: shown })}`}
+      aria-label={canRoll ? t`Roll the die` : t`Die: ${ph({ n: shown })}`}
     >
       <DieFace value={shown} rolling={rolling} tinted />
     </Button>

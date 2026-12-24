@@ -41,26 +41,26 @@ export const AH_TABLES: readonly AirHockeyTable[] = ['ice', 'neon', 'redblue', '
 export const AIRHOCKEY_OPTIONS: readonly GameOption[] = [
   {
     id: 'goals',
-    label: msg('Obiettivo di gol'),
+    label: msg('Goal target'),
     default: '7',
     choices: [
-      { value: '5', label: msg('Rapida: vince chi segna 5 gol') },
-      { value: '7', label: msg('Classica: vince chi segna 7 gol') },
-      { value: '10', label: msg('Sfida lunga: vince chi segna 10 gol') },
+      { value: '5', label: msg('Quick: first to score 5 goals wins') },
+      { value: '7', label: msg('Classic: first to score 7 goals wins') },
+      { value: '10', label: msg('Long match: first to score 10 goals wins') },
     ],
   },
   {
     id: 'table',
-    label: msg('Stile del tavolo'),
+    label: msg('Table style'),
     default: 'random',
     choices: [
-      { value: 'random', label: msg('Casuale') },
-      { value: 'ice', label: msg('Ghiaccio classico') },
-      { value: 'neon', label: msg('Neon / Sala giochi') },
-      { value: 'redblue', label: msg('Rosso & Blu') },
-      { value: 'soccer', label: msg('Campo da calcio') },
-      { value: 'space', label: msg('Spazio') },
-      { value: 'watercolor', label: msg('Acquerello') },
+      { value: 'random', label: msg('Random') },
+      { value: 'ice', label: msg('Classic ice') },
+      { value: 'neon', label: msg('Neon / Arcade') },
+      { value: 'redblue', label: msg('Red & Blue') },
+      { value: 'soccer', label: msg('Football pitch') },
+      { value: 'space', label: msg('Space') },
+      { value: 'watercolor', label: msg('Watercolor') },
     ],
   },
 ];
@@ -305,11 +305,11 @@ export const airhockey: TurnBasedGame<AirHockeyState, AirHockeyMove> = {
   currentPlayer: () => null,
 
   checkMove(s, move, player) {
-    if (s.winner !== null) return fail(msg('La partita è finita'));
-    if (!s.players.includes(player)) return fail(msg('Non sei in questa partita'));
+    if (s.winner !== null) return fail(msg('The game is over'));
+    if (!s.players.includes(player)) return fail(msg("You're not in this game"));
     const { x, y } = (typeof move === 'object' && move !== null ? move : {}) as Record<string, unknown>;
     if (typeof x !== 'number' || typeof y !== 'number' || !Number.isFinite(x) || !Number.isFinite(y)) {
-      return fail(msg('Mossa non valida'));
+      return fail(msg('Invalid move'));
     }
     return { ok: true, move: { x, y } };
   },
@@ -363,7 +363,7 @@ export function airHockeyFromView(v: AirHockeyView, now: number): AirHockeyState
 
 /* ---- Computer player ---- */
 
-export type AirHockeyLevel = 'facile' | 'media' | 'difficile';
+export type AirHockeyLevel = 'easy' | 'medium' | 'hard';
 
 interface CpuLevel {
   /** How fast it moves its mallet (units per second). */
@@ -377,9 +377,9 @@ interface CpuLevel {
 }
 
 export const AH_CPU_LEVELS: Record<AirHockeyLevel, CpuLevel> = {
-  facile: { speed: 1.6, reactMs: 260, error: 0.1, predict: false },
-  media: { speed: 2.8, reactMs: 140, error: 0.05, predict: true },
-  difficile: { speed: 5, reactMs: 50, error: 0.015, predict: true },
+  easy: { speed: 1.6, reactMs: 260, error: 0.1, predict: false },
+  medium: { speed: 2.8, reactMs: 140, error: 0.05, predict: true },
+  hard: { speed: 5, reactMs: 50, error: 0.015, predict: true },
 };
 
 /** What the computer remembers between frames. */

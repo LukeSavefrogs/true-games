@@ -93,27 +93,27 @@ function TextTurn({ view, sendMove }: TurnProps) {
   return (
     <Form className="card stack dp-turn" onSubmit={submit}>
       <div className="dp-head">
-        <h2>{first ? t`Scrivi una frase da far disegnare` : t`Che cosa rappresenta?`}</h2>
-        <TimerChip seconds={seconds} label={t`Tempo rimasto`} />
+        <h2>{first ? t`Write a sentence for others to draw` : t`What does it show?`}</h2>
+        <TimerChip seconds={seconds} label={t`Time left`} />
       </div>
       {!first && !strokes && (
-        <p className="dp-missing">{t`Chi doveva disegnare non ha fatto in tempo: scrivi una frase a piacere.`}</p>
+        <p className="dp-missing">{t`The player before you ran out of time to draw: write any sentence you like.`}</p>
       )}
       <div className="dp-work">
-        {strokes && <Drawing strokes={strokes} label={t`Disegno da indovinare`} />}
+        {strokes && <Drawing strokes={strokes} label={t`Drawing to guess`} />}
         <Field.Root className="dp-side">
-          <Field.Label>{first ? t`La tua frase` : t`La tua risposta`}</Field.Label>
+          <Field.Label>{first ? t`Your sentence` : t`Your answer`}</Field.Label>
           <Field.Control
             value={text}
             maxLength={DRAWPASS_TEXT_MAX}
             autoComplete="off"
             enterKeyHint="send"
-            placeholder={first ? t`Es. un gatto che guida l'autobus` : t`Scrivi cosa vedi`}
+            placeholder={first ? t`E.g. a cat driving a bus` : t`Write what you see`}
             onValueChange={(text) => setDraft({ text })}
           />
-          <p className="hint dp-left">{t`Caratteri rimasti: ${left}`}</p>
+          <p className="hint dp-left">{t`Characters left: ${left}`}</p>
           <Button type="submit" className="btn primary" disabled={!ready}>
-            <Send size={18} /> {t`Invia`}
+            <Send size={18} /> {t`Send`}
           </Button>
         </Field.Root>
       </div>
@@ -179,18 +179,18 @@ function DrawTurn({ view, sendMove }: TurnProps) {
   return (
     <div className={`card stack dp-turn${hurry ? ' hurry' : ''}`}>
       <div className="dp-head">
-        <h2>{text === null ? t`Disegna quello che vuoi` : t`Disegna`}</h2>
-        {hurry && <strong className="dp-hurry" role="status">{t`Il tempo sta per finire!`}</strong>}
-        <TimerChip seconds={seconds} label={t`Tempo rimasto`} />
+        <h2>{text === null ? t`Draw whatever you like` : t`Draw this`}</h2>
+        {hurry && <strong className="dp-hurry" role="status">{t`Time is running out!`}</strong>}
+        <TimerChip seconds={seconds} label={t`Time left`} />
       </div>
       {text === null ? (
-        <p className="dp-missing">{t`Chi doveva scrivere non ha fatto in tempo: disegna quello che vuoi.`}</p>
+        <p className="dp-missing">{t`The player before you ran out of time to write: draw whatever you like.`}</p>
       ) : (
         <p className="dp-sentence">{text}</p>
       )}
       <div className="dp-work">
         <Paper
-          label={t`Foglio da disegno`}
+          label={t`Drawing sheet`}
           onPointerDown={(e) => {
             if (e.pointerType !== 'mouse' || e.button === 0) drawing.current = e.pointerId;
           }}
@@ -251,7 +251,7 @@ function DrawTurn({ view, sendMove }: TurnProps) {
             }
           />
           <Button className="btn primary" disabled={empty} onClick={send}>
-            <Send size={18} /> {t`Invia`}
+            <Send size={18} /> {t`Send`}
           </Button>
         </div>
       </div>

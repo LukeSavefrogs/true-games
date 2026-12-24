@@ -122,13 +122,13 @@ function MoleDuel({ view, name, canPlay, onMove }: DuelProps) {
           id,
           color: `var(--mole-s${i})`,
           value: view.scores[i],
-          valueLabel: t`Punti`,
+          valueLabel: t`Points`,
         }))}
         name={name}
         you={view.players[view.me]}
       />
       <div className="mole-bar">
-        <div className="mole-chip" aria-label={t`Tempo: ${formatClock(left ?? 0)}`}>
+        <div className="mole-chip" aria-label={t`Time: ${formatClock(left ?? 0)}`}>
           <Timer size={17} aria-hidden />
           <b>{formatClock(left ?? 0)}</b>
         </div>
@@ -154,7 +154,7 @@ function MoleDuel({ view, name, canPlay, onMove }: DuelProps) {
 
       <div className="card mole-foot">
         <p className="hint mole-hint">
-          {canPlay ? t`La talpa va a chi la tocca per primo. Non colpire il coniglio!` : t`Stai guardando la partita.`}
+          {canPlay ? t`The mole goes to whoever taps it first. Don't hit the bunny!` : t`You're watching the game.`}
         </p>
       </div>
     </div>

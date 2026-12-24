@@ -25,11 +25,11 @@ export type Unlock =
   /** Completing a long-term mission (see ./missions.ts). */
   | { kind: 'mission'; missionId: string };
 
-export type AvatarTheme = 'dadi' | 'carte' | 'trofei' | 'mascotte' | 'animali';
+export type AvatarTheme = 'dice' | 'cards' | 'trophies' | 'mascots' | 'animals';
 
 export interface AvatarDef<Id extends string = string> {
   id: Id;
-  /** Shown to players: Italian, translated by the client. */
+  /** Shown to players: in English, translated by the client. */
   name: string;
   theme: AvatarTheme;
   unlock: Unlock;
@@ -45,37 +45,37 @@ const free: Unlock = { kind: 'free' };
 
 export const AVATARS = [
   // Base set, available from the start.
-  def('dado', msg('Dado'), 'dadi', free),
-  def('cuori', msg('Cuori'), 'carte', free),
-  def('gatto', msg('Gatto'), 'animali', free),
-  def('cane', msg('Cane'), 'animali', free),
-  def('stella', msg('Stella'), 'trofei', free),
+  def('die', msg('Die'), 'dice', free),
+  def('hearts', msg('Hearts'), 'cards', free),
+  def('cat', msg('Cat'), 'animals', free),
+  def('dog', msg('Dog'), 'animals', free),
+  def('star', msg('Star'), 'trophies', free),
   // Games played.
-  def('pulcino', msg('Pulcino'), 'animali', { kind: 'games', count: 5 }),
-  def('fiori', msg('Fiori'), 'carte', { kind: 'games', count: 10 }),
-  def('jolly', msg('Jolly'), 'carte', { kind: 'games', count: 25 }),
-  def('quadri', msg('Quadri'), 'carte', { kind: 'games', count: 50 }),
-  def('picche', msg('Picche'), 'carte', { kind: 'games', count: 100 }),
-  def('lupo', msg('Lupo'), 'animali', { kind: 'games', count: 150 }),
-  def('corona', msg('Corona'), 'trofei', { kind: 'games', count: 250 }),
+  def('chick', msg('Chick'), 'animals', { kind: 'games', count: 5 }),
+  def('clubs', msg('Clubs'), 'cards', { kind: 'games', count: 10 }),
+  def('joker', msg('Joker'), 'cards', { kind: 'games', count: 25 }),
+  def('diamonds', msg('Diamonds'), 'cards', { kind: 'games', count: 50 }),
+  def('spades', msg('Spades'), 'cards', { kind: 'games', count: 100 }),
+  def('wolf', msg('Wolf'), 'animals', { kind: 'games', count: 150 }),
+  def('crown', msg('Crown'), 'trophies', { kind: 'games', count: 250 }),
   // Wins.
-  def('medaglia', msg('Medaglia'), 'trofei', { kind: 'wins', count: 10 }),
-  def('criceto', msg('Criceto'), 'animali', { kind: 'wins', count: 25 }),
-  def('coccarda', msg('Coccarda'), 'trofei', { kind: 'wins', count: 50 }),
-  def('aquila', msg('Aquila'), 'animali', { kind: 'wins', count: 75 }),
-  def('trofeo', msg('Trofeo'), 'trofei', { kind: 'wins', count: 100 }),
+  def('medal', msg('Medal'), 'trophies', { kind: 'wins', count: 10 }),
+  def('hamster', msg('Hamster'), 'animals', { kind: 'wins', count: 25 }),
+  def('rosette', msg('Rosette'), 'trophies', { kind: 'wins', count: 50 }),
+  def('eagle', msg('Eagle'), 'animals', { kind: 'wins', count: 75 }),
+  def('trophy', msg('Trophy'), 'trophies', { kind: 'wins', count: 100 }),
   // Time played.
-  def('coniglio', msg('Coniglio'), 'animali', { kind: 'playtime', minutes: 30 }),
-  def('delfino', msg('Delfino'), 'animali', { kind: 'playtime', minutes: 60 }),
-  def('uccellino', msg('Uccellino'), 'animali', { kind: 'playtime', minutes: 2 * 60 }),
-  def('tartaruga', msg('Tartaruga'), 'animali', { kind: 'playtime', minutes: 5 * 60 }),
-  def('robot', msg('Robot'), 'mascotte', { kind: 'playtime', minutes: 10 * 60 }),
-  def('fantasma', msg('Fantasma'), 'mascotte', { kind: 'playtime', minutes: 24 * 60 }),
+  def('rabbit', msg('Rabbit'), 'animals', { kind: 'playtime', minutes: 30 }),
+  def('dolphin', msg('Dolphin'), 'animals', { kind: 'playtime', minutes: 60 }),
+  def('bird', msg('Bird'), 'animals', { kind: 'playtime', minutes: 2 * 60 }),
+  def('turtle', msg('Turtle'), 'animals', { kind: 'playtime', minutes: 5 * 60 }),
+  def('robot', msg('Robot'), 'mascots', { kind: 'playtime', minutes: 10 * 60 }),
+  def('ghost', msg('Ghost'), 'mascots', { kind: 'playtime', minutes: 24 * 60 }),
   // Advanced missions.
-  def('fulmine', msg('Fulmine'), 'trofei', { kind: 'mission', missionId: 'fast-3' }),
-  def('razzo', msg('Razzo'), 'mascotte', { kind: 'mission', missionId: 'fast-all' }),
-  def('gufo', msg('Gufo'), 'animali', { kind: 'mission', missionId: 'masters-3' }),
-  def('drago', msg('Drago'), 'animali', { kind: 'mission', missionId: 'dailies-30' }),
+  def('lightning', msg('Lightning'), 'trophies', { kind: 'mission', missionId: 'fast-3' }),
+  def('rocket', msg('Rocket'), 'mascots', { kind: 'mission', missionId: 'fast-all' }),
+  def('owl', msg('Owl'), 'animals', { kind: 'mission', missionId: 'masters-3' }),
+  def('dragon', msg('Dragon'), 'animals', { kind: 'mission', missionId: 'dailies-30' }),
 ] as const;
 
 export type AvatarId = (typeof AVATARS)[number]['id'];

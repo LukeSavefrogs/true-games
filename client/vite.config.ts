@@ -7,7 +7,7 @@ import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import { gameDates } from './vite/gameDates';
 
-// App version shown in the avatar menu and on "Novità", bumped at each release.
+// App version shown in the avatar menu and on "What's new", bumped at each release.
 const { version } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')) as {
   version: string;
 };
@@ -16,7 +16,7 @@ export default defineConfig({
   define: { __APP_VERSION__: JSON.stringify(version) },
   plugins: [
     react(),
-    // "Più recenti": when each game was added, from git.
+    // "Newest": when each game was added, from git.
     gameDates(fileURLToPath(new URL('./src/games', import.meta.url))),
     // Compiles the .po catalogs and the Lingui macros (see lingui.config.ts).
     lingui({ macroTransform: true }),

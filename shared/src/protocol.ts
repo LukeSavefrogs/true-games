@@ -373,7 +373,7 @@ export interface ClientToServer {
   'push:unsubscribe': (p: { endpoint: string }, ack: (r: Ack) => void) => void;
   /** This tab started or stopped a game played on the device (CPU, alone, same screen): friends see you "in partita". */
   'presence:local': (p: { playing: boolean }) => void;
-  /** "Non disponibile" on or off, for all the player's tabs and devices, until the last one closes. */
+  /** "Unavailable" on or off, for all the player's tabs and devices, until the last one closes. */
   'presence:unavailable': (p: { unavailable: boolean }, ack: (r: Ack) => void) => void;
 }
 
@@ -393,7 +393,7 @@ export interface ServerToClient {
   'friends:changed': () => void;
   /** A friend went online, offline, into or out of a game (online or on their device). */
   'friends:presence': (p: { id: PlayerId; status: Presence }) => void;
-  /** You are "Non disponibile" or not: changed on another tab or device, or already set when this one connected. */
+  /** You are "Unavailable" or not: changed on another tab or device, or already set when this one connected. */
   'presence:unavailable': (p: { unavailable: boolean }) => void;
   'friends:invited': (invite: GameInvite) => void;
   /** A friend turned down your invite. */

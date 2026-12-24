@@ -5,7 +5,7 @@ import { open } from './helpers';
 const hasFocus = (l: Locator) => expect.poll(() => l.evaluate((el) => el.contains(document.activeElement))).toBe(true);
 
 test('a window keeps the focus inside and gives it back when closed', async ({ page }) => {
-  await open(page, '/game/tris');
+  await open(page, '/game/tictactoe');
   const rules = page.getByRole('button', { name: /Regole/ }).first();
   await rules.focus();
   await page.keyboard.press('Enter');
@@ -89,7 +89,7 @@ for (const how of ['the button', 'Enter'])
     await send(page.locator('#password'), 'Accedi');
     await expect(page.locator('.error')).toBeVisible();
 
-    await open(page, '/game/tris');
+    await open(page, '/game/tictactoe');
     await page.getByLabel('Il tuo nome').fill('Anna');
     const code = page.getByPlaceholder('CODICE');
     await code.fill('zzzz');

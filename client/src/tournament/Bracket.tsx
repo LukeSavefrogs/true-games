@@ -18,13 +18,13 @@ interface Props {
 function shortRoundName(round: number, rounds: number): string {
   switch (rounds - round) {
     case 1:
-      return t`Finale`;
+      return t`Final`;
     case 2:
-      return t`Semifinali`;
+      return t`Semifinals`;
     case 3:
-      return t`Quarti`;
+      return t`Quarters`;
     default:
-      return t`Ottavi`;
+      return t`Last 16`;
   }
 }
 
@@ -45,11 +45,11 @@ export const watchable = (m: TournamentMatch, me: PlayerId | null) =>
 function MatchNote({ match, tournament, me, back }: Props & { match: TournamentMatch }) {
   const live = match.winner === null && !!match.code;
   const text = match.forfeit
-    ? t`Avversario assente`
+    ? t`Opponent absent`
     : match.winner === null && match.draws > 0
-      ? plural(match.draws, { one: '# pareggio: si rigioca', other: '# pareggi: si rigioca' })
+      ? plural(match.draws, { one: '# draw: playing again', other: '# draws: playing again' })
       : live
-        ? t`In corso`
+        ? t`In progress`
         : null;
   if (!text) return null;
   if (!watchable(match, me)) return <span className={live ? 'bracket-note live' : 'bracket-note'}>{text}</span>;
@@ -59,7 +59,7 @@ function MatchNote({ match, tournament, me, back }: Props & { match: TournamentM
       to={`/watch/${match.code}`}
       state={{ back }}
       className="bracket-note live"
-      aria-label={t`Guarda ${ph({ a: name(match.a) })} contro ${ph({ b: name(match.b) })}`}
+      aria-label={t`Watch ${ph({ a: name(match.a) })} against ${ph({ b: name(match.b) })}`}
     >
       <Eye size={13} aria-hidden /> {text}
     </Link>
@@ -108,7 +108,7 @@ function Label({ tournament, me, back, bracket, round, index }: PartProps & { ro
   const id = index % 2 ? match.b : match.a;
   const arriving = useArriving(id);
   const player = tournament.entrants.find((e) => e.id === id);
-  if (!player) return <span className="bracket-label unknown">{t`Da decidere`}</span>;
+  if (!player) return <span className="bracket-label unknown">{t`To be decided`}</span>;
   const won = match.winner === id;
   const state = won ? 'won' : match.winner !== null ? 'lost' : match.code ? 'live' : '';
   const className = `bracket-label ${state}${id === me ? ' me' : ''}${arriving ? ' arriving' : ''}`;
@@ -116,7 +116,7 @@ function Label({ tournament, me, back, bracket, round, index }: PartProps & { ro
     <>
       <Avatar id={player.avatar} name={player.name} size={28} frame={player.frame} />
       <span className="bracket-name">{player.name}</span>
-      {won && <Check size={16} aria-label={t`Passa il turno`} />}
+      {won && <Check size={16} aria-label={t`Goes through`} />}
     </>
   );
   // A bigger target than the note, which is the link for keyboards and screen readers.
@@ -315,7 +315,7 @@ function BracketPages(props: PartProps) {
   return (
     <div className="bracket-pages">
       <Choice
-        label={t`Turno`}
+        label={t`Turn`}
         options={bracket.map((_, round) => ({ value: round, label: shortRoundName(round, bracket.length) }))}
         value={shown}
         onChange={show}
@@ -349,7 +349,7 @@ function BracketPages(props: PartProps) {
                 <Cup won={matches[0].winner !== null} size={64} />
                 <Label {...props} round={round} index={0} />
                 {matches[0].winner === null && !matches[0].code ? (
-                  <span className="muted">{t`contro`}</span>
+                  <span className="muted">{t`vs`}</span>
                 ) : (
                   <MatchNote {...props} match={matches[0]} />
                 )}

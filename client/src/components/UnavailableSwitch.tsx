@@ -5,7 +5,7 @@ import { setUnavailable } from '../net/friends';
 import { useUnavailable } from '../net/unavailable';
 import { SwitchRow } from './ui/SwitchRow';
 
-/** "Non disponibile" in the profile: play without being disturbed, until you close the site. */
+/** "Unavailable" in the profile: play without being disturbed, until you close the site. */
 export function UnavailableSwitch() {
   const unavailable = useUnavailable();
   const [busy, setBusy] = useState(false);
@@ -21,10 +21,10 @@ export function UnavailableSwitch() {
     <section className="card stack">
       <SwitchRow checked={unavailable} disabled={busy} onChange={(on) => void toggle(on)}>
         <span className={`with-icon ${unavailable ? 'unavailable-on' : ''}`}>
-          <CircleMinus size={18} /> {t`Non disponibile`}
+          <CircleMinus size={18} /> {t`Unavailable`}
         </span>
         <small className="muted">
-          {t`Gli amici non vedono se sei online o in partita, e nessuno può mandarti inviti o richieste di amicizia. Si disattiva quando chiudi il sito.`}
+          {t`Friends don't see whether you're online or in a game, and nobody can send you invites or friend requests. It turns off when you close the site.`}
         </small>
       </SwitchRow>
       {error && (

@@ -15,7 +15,7 @@ import { useSkin, type BoardRentSkin } from './skins';
 
 /** Names of the colours (`--br-p0`…), in the same order. */
 export const colorName = (color: number) =>
-  [t`Verde`, t`Fucsia`, t`Blu`, t`Ocra`, t`Viola`, t`Rosso`, t`Turchese`, t`Arancione`, t`Ardesia`, t`Marrone`][color];
+  [t`Green`, t`Fuchsia`, t`Blue`, t`Ochre`, t`Purple`, t`Red`, t`Teal`, t`Orange`, t`Slate`, t`Brown`][color];
 
 /** Pawn and colour of each player of the game on screen. */
 export const LooksContext = createContext<readonly BoardRentLook[] | undefined>(undefined);
@@ -63,8 +63,8 @@ function squareLabel(
 ): string {
   const parts = [squareName(at)];
   const owner = view.owner[at];
-  if (owner !== null) parts.push(t`proprietario: ${ph({ name: name(owner) })}`);
-  if (view.mortgaged[at]) parts.push(t`ipotecata`);
+  if (owner !== null) parts.push(t`owner: ${ph({ name: name(owner) })}`);
+  if (view.mortgaged[at]) parts.push(t`mortgaged`);
   if (boardRentJailed(view, at)) parts.push(words.ownerInJail());
   if (view.level[at] === BOARD_RENT_HOTEL) parts.push(words.hotel());
   else if (view.level[at]) parts.push(words.houses(view.level[at]));
@@ -116,6 +116,7 @@ export function BoardRentBoard({ view, pos, name, focus, built, onOpen, children
             )}
             <span className="br-face">
               {sq.kind === 'jail' &&
+                !Icon &&
                 (Jail ? <Jail className="br-icon" aria-hidden /> : <span className="br-bars" aria-hidden />)}
               <span className="br-name">{squareName(at)}</span>
               {Icon && <Icon className="br-icon" aria-hidden />}
@@ -141,7 +142,10 @@ export function BoardRentBoard({ view, pos, name, focus, built, onOpen, children
           </div>
         );
       })}
-      <div className="br-middle">{children}</div>
+      <div className="br-middle">
+        {skin.scene}
+        {children}
+      </div>
       {view.players.map((id, i) => {
         if (!view.alive[i]) return null;
         const { x, y } = squareCenter(pos[i]);

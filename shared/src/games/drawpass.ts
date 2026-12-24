@@ -71,34 +71,34 @@ export type DrawPassEntry =
 export const DRAWPASS_OPTIONS: readonly GameOption[] = [
   {
     id: 'phrases',
-    label: msg('Frasi da disegnare'),
+    label: msg('Sentences to draw'),
     default: 'players',
     choices: [
-      { value: 'players', label: msg('Scritte dai giocatori') },
-      { value: 'game', label: msg('Generate dal gioco') },
+      { value: 'players', label: msg('Written by the players') },
+      { value: 'game', label: msg('Made up by the game') },
     ],
     shownIf: (_, players) => players !== undefined && players > 2,
   },
   {
     // The client sets it to the host's language.
     id: 'lang',
-    label: msg('Lingua delle frasi'),
+    label: msg('Language of the sentences'),
     default: DEFAULT_LANG,
     choices: [
-      { value: 'it', label: msg('Italiano') },
-      { value: 'en', label: msg('Inglese') },
-      { value: 'es', label: msg('Spagnolo') },
+      { value: 'it', label: msg('Italian') },
+      { value: 'en', label: msg('English') },
+      { value: 'es', label: msg('Spanish') },
     ],
     shownIf: (values, players) => players === 2 || (players !== undefined && players > 2 && values.phrases === 'game'),
   },
   {
     id: 'turns',
-    label: msg('Numero di turni'),
-    description: msg('A turno disegnate e indovinate, ogni volta con una frase nuova del gioco.'),
+    label: msg('Number of turns'),
+    description: msg('Take turns drawing and guessing, each time with a new sentence from the game.'),
     default: '4',
     choices: [
-      { value: '4', label: msg('4 turni') },
-      { value: '6', label: msg('6 turni') },
+      { value: '4', label: msg('4 turns') },
+      { value: '6', label: msg('6 turns') },
     ],
     shownIf: (_, players) => players === 2,
   },
@@ -261,23 +261,23 @@ export const drawpass: TurnBasedGame<DrawPassState, DrawPassMove> = {
 
   checkMove(s, raw, player) {
     const me = s.players.indexOf(player);
-    if (me < 0) return fail(msg('Non sei in questa partita'));
-    if (s.phase === 'over') return fail(msg('La partita è finita'));
+    if (me < 0) return fail(msg("You're not in this game"));
+    if (s.phase === 'over') return fail(msg('The game is over'));
     const move = (typeof raw === 'object' && raw !== null ? raw : {}) as Record<string, unknown>;
     if (s.phase === 'reveal') {
-      if (move.nav !== 'next' && move.nav !== 'prev') return fail(msg('Mossa non valida'));
-      if (me !== s.host) return fail(msg("Solo l'host può sfogliare gli album"));
-      if (move.nav === 'prev' && s.shown.album === 0 && s.shown.step === 0) return fail(msg('Mossa non valida'));
+      if (move.nav !== 'next' && move.nav !== 'prev') return fail(msg('Invalid move'));
+      if (me !== s.host) return fail(msg('Only the host can turn the pages of the albums'));
+      if (move.nav === 'prev' && s.shown.album === 0 && s.shown.step === 0) return fail(msg('Invalid move'));
       return { ok: true, move: { nav: move.nav } };
     }
-    if (move.turn !== s.turn) return fail(msg('Il tempo per questo turno è finito'));
-    if (isReady(s, me)) return fail(msg('Hai già inviato'));
+    if (move.turn !== s.turn) return fail(msg('The time for this turn is over'));
+    if (isReady(s, me)) return fail(msg("You've already sent it"));
     if (drawPassKind(s.turn, s.players.length) === 'text') {
       const text = typeof move.text === 'string' ? drawPassCleanText(move.text) : '';
-      return text ? { ok: true, move: { turn: s.turn, text } } : fail(msg('Scrivi qualcosa prima di inviare'));
+      return text ? { ok: true, move: { turn: s.turn, text } } : fail(msg('Write something before sending'));
     }
     const strokes = readStrokes(move.strokes);
-    return strokes ? { ok: true, move: { turn: s.turn, strokes } } : fail(msg('Disegno non valido'));
+    return strokes ? { ok: true, move: { turn: s.turn, strokes } } : fail(msg('Invalid drawing'));
   },
 
   applyMove(s, move, player) {

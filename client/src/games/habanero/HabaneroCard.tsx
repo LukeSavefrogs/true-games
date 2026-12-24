@@ -20,19 +20,19 @@ import {
   X,
 } from 'lucide-react';
 import type { CSSProperties } from 'react';
-import assaggia from '../../assets/habanero/assaggia.webp';
-import digiuno from '../../assets/habanero/digiuno.webp';
-import fiamma from '../../assets/habanero/fiamma.webp';
+import taste from '../../assets/habanero/taste.webp';
+import fasting from '../../assets/habanero/fasting.webp';
+import flame from '../../assets/habanero/flame.webp';
 import habanero from '../../assets/habanero/habanero.webp';
-import impiattamento from '../../assets/habanero/impiattamento.webp';
-import latte from '../../assets/habanero/latte.webp';
-import mano from '../../assets/habanero/mano.webp';
-import raschia from '../../assets/habanero/raschia.webp';
-import rimescola from '../../assets/habanero/rimescola.webp';
-import ruba from '../../assets/habanero/ruba.webp';
-import sbirciata from '../../assets/habanero/sbirciata.webp';
-import spicchio from '../../assets/habanero/spicchio.webp';
-import sputa from '../../assets/habanero/sputa.webp';
+import plating from '../../assets/habanero/plating.webp';
+import milk from '../../assets/habanero/milk.webp';
+import hand from '../../assets/habanero/hand.webp';
+import scrape from '../../assets/habanero/scrape.webp';
+import stir from '../../assets/habanero/stir.webp';
+import steal from '../../assets/habanero/steal.webp';
+import peek from '../../assets/habanero/peek.webp';
+import garlic from '../../assets/habanero/garlic.webp';
+import spit from '../../assets/habanero/spit.webp';
 import { tr } from '../../i18n';
 import './habanero.css';
 
@@ -50,92 +50,92 @@ interface CardInfo {
 export const CARDS: Record<HabaneroKind, CardInfo> = {
   habanero: {
     name: msg`Habanero`,
-    text: msg`Se non hai il Latte, vieni eliminato!`,
+    text: msg`Without the Milk, you're out!`,
     art: habanero,
     icon: Flame,
     color: '#d4503f',
   },
-  latte: {
-    name: msg`Bicchiere di Latte`,
-    text: msg`Ti salva dall’Habanero e lo rimetti nel mazzo.`,
-    art: latte,
+  milk: {
+    name: msg`Glass of Milk`,
+    text: msg`Saves you from the Habanero; put it back in the deck.`,
+    art: milk,
     icon: Milk,
     color: '#6f93c4',
   },
-  digiuno: {
-    name: msg`Digiuno`,
-    text: msg`Salta il turno senza pescare.`,
-    art: digiuno,
+  fasting: {
+    name: msg`Fasting`,
+    text: msg`Skip your turn without drawing.`,
+    art: fasting,
     icon: Utensils,
     color: '#6c9a5c',
   },
-  assaggia: {
-    name: msg`Assaggia tu`,
-    text: msg`Passa il turno. Il prossimo gioca 2 turni.`,
-    art: assaggia,
+  taste: {
+    name: msg`You Taste It`,
+    text: msg`End your turn. The next player plays 2 turns.`,
+    art: taste,
     icon: ChevronsRight,
     color: '#e08a32',
   },
-  sbirciata: {
-    name: msg`Sbirciata in pentola`,
-    text: msg`Guarda le prime 3 carte del mazzo.`,
-    art: sbirciata,
+  peek: {
+    name: msg`Peek in the Pot`,
+    text: msg`Look at the top 3 cards of the deck.`,
+    art: peek,
     icon: Eye,
     color: '#d3a935',
   },
-  impiattamento: {
-    name: msg`Impiattamento`,
-    text: msg`Guarda le prime 3 carte e riordinale.`,
-    art: impiattamento,
+  plating: {
+    name: msg`Plating`,
+    text: msg`Look at the top 3 cards and reorder them.`,
+    art: plating,
     icon: Sparkles,
     color: '#9576bd',
   },
-  raschia: {
-    name: msg`Raschia il fondo`,
-    text: msg`Pesca l’ultima carta dal fondo del mazzo.`,
-    art: raschia,
+  scrape: {
+    name: msg`Scrape the Bottom`,
+    text: msg`Draw the last card from the bottom of the deck.`,
+    art: scrape,
     icon: CookingPot,
     color: '#4f938d',
   },
-  rimescola: {
-    name: msg`Rimescola`,
-    text: msg`Mescola il mazzo di pesca.`,
-    art: rimescola,
+  stir: {
+    name: msg`Stir It Up`,
+    text: msg`Shuffle the draw pile.`,
+    art: stir,
     icon: Shuffle,
     color: '#e0703f',
   },
-  ruba: {
-    name: msg`Ruba ingrediente`,
-    text: msg`Prendi una carta a caso dalla mano di un avversario.`,
-    art: ruba,
+  steal: {
+    name: msg`Steal an Ingredient`,
+    text: msg`Take a random card from an opponent's hand.`,
+    art: steal,
     icon: HandGrab,
     color: '#7470b3',
   },
-  fiamma: {
-    name: msg`Fiamma Alta`,
-    text: msg`Fai pescare 2 carte a un giocatore a tua scelta.`,
-    art: fiamma,
+  flame: {
+    name: msg`High Flame`,
+    text: msg`Make a player of your choice draw 2 cards.`,
+    art: flame,
     icon: FlameKindling,
     color: '#f0a020',
   },
-  mano: {
-    name: msg`Mano in pentola`,
-    text: msg`Scegli un giocatore e dichiara una carta: se ce l’ha, la rubi.`,
-    art: mano,
+  hand: {
+    name: msg`Hand in the Pot`,
+    text: msg`Choose a player and name a card: if they have it, you steal it.`,
+    art: hand,
     icon: Soup,
     color: '#a98bd6',
   },
-  spicchio: {
-    name: msg`Spicchio d’Aglio`,
-    text: msg`Tutti gli avversari scartano una carta a loro scelta.`,
-    art: spicchio,
+  garlic: {
+    name: msg`Garlic Clove`,
+    text: msg`Every opponent discards a card of their choice.`,
+    art: garlic,
     icon: Sprout,
     color: '#7fb08f',
   },
-  sputa: {
-    name: msg`Sputa`,
-    text: msg`Annulla l’azione appena giocata da un avversario.`,
-    art: sputa,
+  spit: {
+    name: msg`Spit`,
+    text: msg`Cancel the action an opponent just played.`,
+    art: spit,
     icon: Hand,
     color: '#d0584f',
   },
@@ -191,7 +191,7 @@ export function CardBack({ className = '', style }: { className?: string; style?
 /** The X in the corner of a window about a card. */
 export function CloseCard() {
   return (
-    <Dialog.Close className="icon-btn hb-detail-close" aria-label={t`Chiudi`}>
+    <Dialog.Close className="icon-btn hb-detail-close" aria-label={t`Close`}>
       <X size={20} />
     </Dialog.Close>
   );

@@ -12,20 +12,20 @@ export function InstallBanner() {
     <div className="banner" role="status">
       <Download size={18} aria-hidden />
       {offer === 'prompt' ? (
-        <span>{t`Installa TRUESAVE per aprirlo come un'app, anche a schermo intero.`}</span>
+        <span>{t`Install TRUESAVE to open it like an app, even in full screen.`}</span>
       ) : (
         <span>
-          {t`Installa TRUESAVE: tocca`} <Share size={16} aria-label={t`Condividi`} className="inline-icon" />{' '}
-          {t`e poi «Aggiungi alla schermata Home».`}
+          {t`Install TRUESAVE: tap`} <Share size={16} aria-label={t`Share`} className="inline-icon" />{' '}
+          {t`and then “Add to Home Screen”.`}
         </span>
       )}
       <div className="banner-actions">
         <Button className="btn" onClick={dismissInstall}>
-          {t`Non ora`}
+          {t`Not now`}
         </Button>
         {offer === 'prompt' && (
           <Button className="btn primary" onClick={() => void install()}>
-            {t`Installa`}
+            {t`Install`}
           </Button>
         )}
       </div>

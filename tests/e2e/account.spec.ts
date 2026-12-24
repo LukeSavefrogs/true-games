@@ -150,7 +150,7 @@ test('an offline friend is invited with the link to the room', async ({ page, br
   await friend.getByRole('button', { name: 'Accetta richiesta' }).click();
   await expect(friend.locator('.profile-actions').getByText('Amici', { exact: true })).toBeVisible();
 
-  await open(page, '/game/tris');
+  await open(page, '/game/tictactoe');
   await page.getByRole('button', { name: 'Crea una stanza' }).click();
   await expect(page).toHaveURL(/\/room\/\w{4}$/);
   const url = page.url();
@@ -230,7 +230,7 @@ test('an invisible player is not in the search, at their link or in the leaderbo
   await open(page, `/user/${olga}`);
   await page.getByRole('button', { name: 'Accetta richiesta' }).click();
   await expect(page.locator('.profile-actions').getByText('Amici', { exact: true })).toBeVisible();
-  await open(page, '/game/tris');
+  await open(page, '/game/tictactoe');
   await page.getByRole('button', { name: 'Crea una stanza' }).click();
   await expect(page).toHaveURL(/\/room\/\w{4}$/);
   await open(friend, new URL(page.url()).pathname);
@@ -384,7 +384,7 @@ test('an unavailable player is left alone until they close the site', async ({ p
   await expect(stranger.getByRole('alert')).toHaveText('Questo giocatore non è disponibile: riprova più tardi');
 
   // A game on the device works, and doesn't show.
-  await open(page, '/game/tris/cpu');
+  await open(page, '/game/tictactoe/cpu');
   await expect(row.getByText('Non disponibile')).toBeVisible();
 
   // Closing the site and coming back turns it off.

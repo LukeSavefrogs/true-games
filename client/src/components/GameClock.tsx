@@ -14,7 +14,7 @@ export function GameClock({ ms, running, tick }: { ms: number; running: boolean;
     return () => clearInterval(id);
   }, [running]);
   const time = formatClock(Math.floor((running ? ms + now - start : ms) / 1000));
-  const label = t`Durata della partita: ${time}`;
+  const label = t`Game length: ${time}`;
   return (
     <span className="game-clock" role="timer" aria-label={label} title={label}>
       <Clock size={14} aria-hidden /> {time}
@@ -27,7 +27,7 @@ export function GameLength({ ms }: { ms: number }) {
   const time = formatClock(Math.floor(ms / 1000));
   return (
     <span className="game-clock">
-      <Clock size={14} aria-hidden /> {t`Durata della partita: ${time}`}
+      <Clock size={14} aria-hidden /> {t`Game length: ${time}`}
     </span>
   );
 }

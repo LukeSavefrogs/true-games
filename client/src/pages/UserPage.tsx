@@ -47,14 +47,10 @@ function Profile({ username }: { username: string }) {
   }, [username, attempt]);
 
   if (error) return <RetryError error={error} onRetry={() => setAttempt((n) => n + 1)} />;
-  if (profile === undefined) return <p className="muted">{t`Caricamento…`}</p>;
+  if (profile === undefined) return <p className="muted">{t`Loading…`}</p>;
   if (profile === null && hidden) {
     return (
-      <ErrorState
-        icon={<Locked />}
-        title={t`Profilo nascosto`}
-        message={t`Questo giocatore ha scelto di non mostrare il suo profilo.`}
-      >
+      <ErrorState icon={<Locked />} title={t`Hidden profile`} message={t`This player chose not to show their profile.`}>
         <GamesLink />
         <BackButton />
       </ErrorState>
@@ -64,8 +60,8 @@ function Profile({ username }: { username: string }) {
     return (
       <ErrorState
         icon={<Compass />}
-        title={t`Giocatore non trovato`}
-        message={t`Il link potrebbe essere sbagliato, o il giocatore ha cambiato nome utente.`}
+        title={t`Player not found`}
+        message={t`The link may be wrong, or the player changed their username.`}
       >
         <GamesLink />
         <BackButton />
@@ -87,23 +83,23 @@ function Profile({ username }: { username: string }) {
           title={profile.title}
           frame={profile.frame}
           total={profile.total}
-          unranked={invisible ? t`Profilo invisibile: non sei in classifica` : t`Non ancora in classifica`}
+          unranked={invisible ? t`Invisible profile: you're not in the leaderboard` : t`Not in the leaderboard yet`}
           shareable={!secret}
           invisible={invisible}
         >
           <FriendActions user={profile} />
         </ProfileCard>
-        {secret && <p className="notice">{t`Solo tu vedi questa pagina: il tuo profilo non è pubblico.`}</p>}
+        {secret && <p className="notice">{t`Only you can see this page: your profile isn't public.`}</p>}
         <FavoriteGame perGame={profile.perGame} />
-        <p className="hint profile-meta">{t`Su TRUESAVE dal ${ph({ date: formatDate(profile.createdAt) })}`}</p>
+        <p className="hint profile-meta">{t`On TRUESAVE since ${ph({ date: formatDate(profile.createdAt) })}`}</p>
       </div>
       <div className="profile-progress">
         <section className="card stack">
-          <h2>{t`Per gioco`}</h2>
+          <h2>{t`By game`}</h2>
           {profile.perGame.length > 0 ? (
             <GameStats perGame={profile.perGame} />
           ) : (
-            <p className="muted">{t`Nessuna partita online ancora.`}</p>
+            <p className="muted">{t`No online games yet.`}</p>
           )}
         </section>
       </div>
@@ -126,14 +122,14 @@ function FriendActions({ user }: { user: PublicProfile }) {
   if (account === null) {
     return (
       <Link to="/account" state={{ from: profilePath(user.name) }} className="btn small primary">
-        <UserPlus size={16} /> {t`Accedi per aggiungere agli amici`}
+        <UserPlus size={16} /> {t`Log in to add as a friend`}
       </Link>
     );
   }
   if (isAccount(account, user)) {
     return (
       <Link to="/account" className="btn small">
-        <Pencil size={16} /> {t`Modifica profilo`}
+        <Pencil size={16} /> {t`Edit profile`}
       </Link>
     );
   }
@@ -153,29 +149,29 @@ function FriendActions({ user }: { user: PublicProfile }) {
       {friend ? (
         <>
           <span className="muted with-icon">
-            <UserCheck size={16} /> {t`Amici`}
+            <UserCheck size={16} /> {t`Friends`}
           </span>
           <PresenceTag status={friend.status} />
         </>
       ) : among(view.incoming) ? (
         <>
           <Button className="btn small primary" disabled={busy} onClick={() => run(answerFriend(user.id, true))}>
-            <Check size={16} /> {t`Accetta richiesta`}
+            <Check size={16} /> {t`Accept request`}
           </Button>
           <Button className="btn small" disabled={busy} onClick={() => run(answerFriend(user.id, false))}>
-            <X size={16} /> {t`Rifiuta`}
+            <X size={16} /> {t`Decline`}
           </Button>
         </>
       ) : among(view.outgoing) ? (
         <>
-          <span className="muted">{t`Richiesta inviata`}</span>
+          <span className="muted">{t`Request sent`}</span>
           <Button className="btn small" disabled={busy} onClick={() => run(removeFriend(user.id))}>
-            <X size={16} /> {t`Annulla`}
+            <X size={16} /> {t`Cancel`}
           </Button>
         </>
       ) : (
         <Button className="btn small primary" disabled={busy} onClick={() => run(askFriend(user.id))}>
-          <UserPlus size={16} /> {t`Aggiungi agli amici`}
+          <UserPlus size={16} /> {t`Add friend`}
         </Button>
       )}
       {error && (

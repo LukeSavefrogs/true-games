@@ -19,12 +19,12 @@ describe('game search', () => {
     ['tetris', 'blocks'],
     ['tetriz', 'blocks'],
     ['TETR', 'blocks'],
-    ['forza 4', 'forza4'],
-    ['four in a row', 'forza4'],
+    ['forza 4', 'line4'],
+    ['four in a row', 'line4'],
     ['parchis', 'ludo'],
     ['uno', 'scartino'],
-    ['tris', 'tris'],
-    ['tictactoe', 'tris'],
+    ['tris', 'tictactoe'],
+    ['tictactoe', 'tictactoe'],
     ['sudocu', 'sudoku'],
     ['flotta', 'battleship'],
     ['scissors', 'rps'],
@@ -40,7 +40,7 @@ describe('game search', () => {
   });
 
   it.each(['3 in fila', '3 in a row', '3 en raya'])('finds Tris for "%s"', (query) => {
-    expect(search(query)).toContain('tris');
+    expect(search(query)).toContain('tictactoe');
   });
 
   it('finds both dice games for "dadi"', () => {

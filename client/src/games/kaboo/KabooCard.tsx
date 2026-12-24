@@ -7,24 +7,24 @@ import './kaboo.css';
 
 /** Hearts, diamonds, spades, clubs. */
 export const SUITS = ['♥', '♦', '♠', '♣'] as const;
-const SUIT_NAMES = [msg`cuori`, msg`quadri`, msg`picche`, msg`fiori`] as const;
+const SUIT_NAMES = [msg`hearts`, msg`diamonds`, msg`spades`, msg`clubs`] as const;
 
 const rankLabel = (rank: number) => ({ 1: 'A', 11: 'J', 12: 'Q', 13: 'K' })[rank] ?? String(rank);
 
 export function cardName(c: KabooCard): string {
-  if (c.rank === 0) return t`Jolly`;
+  if (c.rank === 0) return t`Joker`;
   const suit = tr(SUIT_NAMES[c.suit!]);
   switch (c.rank) {
     case 1:
-      return t`Asso di ${ph({ suit })}`;
+      return t`Ace of ${ph({ suit })}`;
     case 11:
-      return t`Jack di ${ph({ suit })}`;
+      return t`Jack of ${ph({ suit })}`;
     case 12:
-      return t`Donna di ${ph({ suit })}`;
+      return t`Queen of ${ph({ suit })}`;
     case 13:
-      return t`Re di ${ph({ suit })}`;
+      return t`King of ${ph({ suit })}`;
     default:
-      return t`${ph({ n: c.rank })} di ${ph({ suit })}`;
+      return t`${ph({ n: c.rank })} of ${ph({ suit })}`;
   }
 }
 
@@ -49,7 +49,7 @@ export function CardFace({ card, className = '', style, 'data-card': key }: Face
       >
         <span className="kb-corner tl">★</span>
         <Star className="kb-pip" aria-hidden />
-        <span className="kb-joker">{t`Jolly`}</span>
+        <span className="kb-joker">{t`Joker`}</span>
       </span>
     );
   }

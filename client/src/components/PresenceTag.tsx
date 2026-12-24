@@ -20,9 +20,9 @@ export const invitable = ({ status, notifiable }: { status: Presence; notifiable
 export function PresenceTag({ status }: { status: Presence }) {
   const label = {
     online: t`Online`,
-    playing: t`In partita`,
-    playingLocal: t`In partita`,
-    unavailable: t`Non disponibile`,
+    playing: t`In a game`,
+    playingLocal: t`In a game`,
+    unavailable: t`Unavailable`,
     offline: t`Offline`,
   }[status];
   // On the device or online, it's the same for friends.

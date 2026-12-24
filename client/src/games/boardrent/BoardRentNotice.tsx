@@ -39,8 +39,8 @@ export function BoardRentNotice({ notice: { event }, me, name, over, onDone }: P
     <Button
       className={`br-notice ${event.player === me ? 'mine' : ''}`}
       onClick={onDone}
-      aria-label={event.kind === 'card' ? deckName(event.deck) : t`Pagamento`}
-      title={t`Tocca per chiudere`}
+      aria-label={event.kind === 'card' ? deckName(event.deck) : t`Payment`}
+      title={t`Tap to close`}
     >
       {event.kind === 'card' ? (
         <Card event={event} me={me} name={name} />
@@ -66,7 +66,7 @@ function Card({ event, me, name }: ContentProps<Extract<Notice['event'], { kind:
       <span className="br-big-text">{cardText(event.deck, event.card)}</span>
       {gain !== 0 && (
         <span className={`br-big-gain ${gain > 0 ? 'in' : ''}`}>
-          {gain > 0 ? t`Ricevi ${ph({ amount: money(gain) })}` : t`Paghi ${ph({ amount: money(-gain) })}`}
+          {gain > 0 ? t`You get ${ph({ amount: money(gain) })}` : t`You pay ${ph({ amount: money(-gain) })}`}
         </span>
       )}
       <span className="br-big-player">
@@ -81,14 +81,14 @@ function Payment({ event, me, name }: ContentProps<Exclude<Notice['event'], { ki
   return (
     <span className="br-big-card payment">
       <span className="br-big-title">
-        {event.player === me ? t`Devi pagare` : t`${ph({ name: name(event.player) })} paga`}
+        {event.player === me ? t`You have to pay` : t`${ph({ name: name(event.player) })} pays`}
       </span>
       <HandCoins className="br-big-icon" aria-hidden />
       <span className="br-big-amount">{money(event.kind === 'freed' ? BOARD_RENT_JAIL_FEE : event.amount)}</span>
       <span className="br-big-text">{event.kind === 'tax' ? squareName(event.at) : words.jailFee()}</span>
       <span className="br-big-player">
         {event.player !== me && <Pawn player={event.player} />}
-        {t`alla banca`}
+        {t`to the bank`}
       </span>
     </span>
   );

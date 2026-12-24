@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react';
 
 /*
- * "Non disponibile": friends don't see what you are doing and can't invite you.
+ * "Unavailable": friends don't see what you are doing and can't invite you.
  * The server decides (see `setUnavailable` in friends.ts); this tab remembers it
  * to tell the server again after a reload or a lost connection, and forgets it
  * when it closes.
