@@ -15064,6 +15064,10 @@ msgid "Scegli il gioco"
 msgstr "Elige el juego"
 
 #: src/tournament/TournamentPage.tsx
+msgid "Prima scegli il gioco."
+msgstr "Primero elige el juego."
+
+#: src/tournament/TournamentPage.tsx
 msgid "Il tabellone è a sorte: due giocatori saltano il primo turno."
 msgstr "El cuadro se sortea: dos jugadores se saltan la primera ronda."
 
@@ -15074,10 +15078,6 @@ msgstr "En caso de empate se vuelve a jugar; tras 3 empates decide la suerte."
 #: src/tournament/TournamentPage.tsx
 msgid "Ogni partita dà i suoi punti, e chi vince il torneo guadagna un bonus: +{bonus6} con 6 giocatori, +{bonus14} con 14, se le sue partite durano in media almeno un minuto."
 msgstr "Cada partida da sus puntos, y quien gana el torneo consigue un bonus: +{bonus6} con 6 jugadores, +{bonus14} con 14, si sus partidas duran de media al menos un minuto."
-
-#: src/tournament/TournamentPage.tsx
-msgid "Prima scegli il gioco."
-msgstr "Primero elige el juego."
 
 #: src/tournament/TournamentParts.tsx
 msgid "Quarti di finale"

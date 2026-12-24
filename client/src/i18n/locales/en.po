@@ -15064,6 +15064,10 @@ msgid "Scegli il gioco"
 msgstr "Choose the game"
 
 #: src/tournament/TournamentPage.tsx
+msgid "Prima scegli il gioco."
+msgstr "Choose the game first."
+
+#: src/tournament/TournamentPage.tsx
 msgid "Il tabellone è a sorte: due giocatori saltano il primo turno."
 msgstr "The bracket is drawn at random: two players skip the first round."
 
@@ -15074,10 +15078,6 @@ msgstr "A draw is played again; after 3 draws, the match is decided at random."
 #: src/tournament/TournamentPage.tsx
 msgid "Ogni partita dà i suoi punti, e chi vince il torneo guadagna un bonus: +{bonus6} con 6 giocatori, +{bonus14} con 14, se le sue partite durano in media almeno un minuto."
 msgstr "Every game gives its points, and the winner of the tournament earns a bonus: +{bonus6} with 6 players, +{bonus14} with 14, if their games last at least a minute on average."
-
-#: src/tournament/TournamentPage.tsx
-msgid "Prima scegli il gioco."
-msgstr "Choose the game first."
 
 #: src/tournament/TournamentParts.tsx
 msgid "Quarti di finale"

@@ -34,7 +34,12 @@ test('the buttons to play online lead to what is missing', async ({ page }) => {
   await open(page, '/tournament');
   await page.getByLabel('Il tuo nome').fill('Anna');
   await page.getByRole('button', { name: 'Crea una stanza' }).click();
-  await expect(page.getByRole('button', { name: 'Tris', exact: true })).toBeFocused();
+  const tris = page.getByRole('button', { name: 'Tris', exact: true });
+  await expect(tris).toBeFocused();
+  await expect(tris).toBeInViewport();
+  await expect(page.locator('.error', { hasText: 'Prima scegli il gioco.' })).toBeInViewport();
+  await tris.click();
+  await expect(page.getByText('Prima scegli il gioco.')).toHaveCount(0);
 });
 
 test('online room: the marks are drawn on a small phone too', async ({ browser }) => {

@@ -12,6 +12,8 @@ import { GamePicker } from './TournamentParts';
 /** Tournament setup: the game and how many players; the rules are chosen in the room. */
 export function TournamentPage() {
   const [gameId, setGameId] = useState<string | null>(null);
+  // Asked for a room without a game: said over the games, until one is chosen.
+  const [gameMissing, setGameMissing] = useState(false);
   const picker = useRef<HTMLElement>(null);
   const [size, setSize] = useState<TournamentSize>(6);
 
@@ -22,8 +24,9 @@ export function TournamentPage() {
 
   /** Takes the player to the first game to choose. */
   function showGames() {
-    picker.current?.scrollIntoView({ behavior: 'smooth' });
-    picker.current?.querySelector('button')?.focus({ preventScroll: true });
+    setGameMissing(true);
+    picker.current?.scrollIntoView();
+    picker.current?.querySelector('button')?.focus();
   }
 
   return (
@@ -41,6 +44,7 @@ export function TournamentPage() {
       <div className="tournament-setup">
         <section ref={picker} className="card stack">
           <h2>{t`Scegli il gioco`}</h2>
+          {gameMissing && !gameId && <p className="error">{t`Prima scegli il gioco.`}</p>}
           <GamePicker selected={gameId} onPick={setGameId} />
         </section>
 
