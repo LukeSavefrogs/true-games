@@ -3,13 +3,19 @@ import type { Ack, ClientToServer, ServerToClient } from '@veroplay/shared';
 import { io, type Socket } from 'socket.io-client';
 import { getToken } from './storage';
 import { getTab } from './tab';
+import { isUnavailable } from './unavailable';
 
-/** Who is connecting: this browser's token and this tab. */
-export const socketAuth = () => ({ token: getToken(), tab: getTab() });
+/** Who is connecting: this browser's token, this tab and whether the player is unavailable. */
+export const socketAuth = () => ({ token: getToken(), tab: getTab(), unavailable: isUnavailable() });
 
 export const socket: Socket<ServerToClient, ClientToServer> = io({
   auth: socketAuth(),
   autoConnect: false,
+});
+
+// Tells the server that the tab is closing, not just losing the connection.
+globalThis.window?.addEventListener('pagehide', (e) => {
+  if (!e.persisted) socket.disconnect();
 });
 
 const TIMEOUT = 5000;

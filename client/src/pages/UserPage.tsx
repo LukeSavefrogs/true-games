@@ -7,6 +7,7 @@ import Compass from '~icons/noto/compass';
 import Locked from '~icons/noto/locked';
 import { BackButton, ErrorState, GamesLink } from '../components/ErrorState';
 import { GameStats } from '../components/GameStats';
+import { PresenceTag } from '../components/PresenceTag';
 import { FavoriteGame, ProfileCard } from '../components/ProfileCard';
 import { RetryError } from '../components/RetryError';
 import { formatDate, tError } from '../i18n';
@@ -140,14 +141,18 @@ function FriendActions({ user }: { user: PublicProfile }) {
     setError(await action);
     setBusy(false);
   };
+  const friend = view.friends.find((f) => f.id === user.id);
   const among = (list: { id: string }[]) => list.some((u) => u.id === user.id);
 
   return (
     <>
-      {among(view.friends) ? (
-        <span className="muted with-icon">
-          <UserCheck size={16} /> {t`Friends`}
-        </span>
+      {friend ? (
+        <>
+          <span className="muted with-icon">
+            <UserCheck size={16} /> {t`Friends`}
+          </span>
+          <PresenceTag status={friend.status} />
+        </>
       ) : among(view.incoming) ? (
         <>
           <Button className="btn small primary" disabled={busy} onClick={() => run(answerFriend(user.id, true))}>

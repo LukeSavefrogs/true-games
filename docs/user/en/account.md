@@ -14,7 +14,7 @@ Tap **Log in** to sign up with a username, email and password. Points you made a
 
 Every account has a page at `/user/` followed by the username, e.g. `/user/anna`. To send the link, tap the share icon (**Share profile**) at the top right of the profile.
 
-Anyone with the link can open it, even without an account, unless you [hide it](#profile-visibility). It shows your avatar, level, place in the leaderboard, the day you signed up and your results in each online game. Your email, your latest games and whether you're online are not shown.
+Anyone with the link can open it, even without an account, unless you [hide it](#profile-visibility). It shows your avatar, level, place in the leaderboard, the day you signed up and your results in each online game. Your email and your latest games are not shown. Only your friends see whether you're online.
 
 With an account you can tap **Add friend** on another player's page. You also get there by tapping a name in the leaderboard or in **Friends**.
 
@@ -28,9 +28,19 @@ In the profile, under **Profile visibility**, choose who can find you. Every acc
 
 This applies to your friends too. You stay in their list, and you can still play together.
 
+## Unavailable
+
+Turn on **Unavailable** in the profile to play without being disturbed.
+
+- Friends see **Unavailable** in red, not whether you're online or in a game.
+- Nobody can invite you or send you friend requests.
+- You can use the site and play as usual.
+
+It applies to every device you have the site open on. It turns off when you close the site everywhere. If you only lose the connection, for example with the phone locked, it stays on for a while (usually 30 minutes). If you use [notifications](#notifications), friends can then invite you again.
+
 ## Friends
 
-Open **Friends** to search players by name and send requests. You see whether your friends are online or in a game.
+Open **Friends** to search players by name and send requests. You see whether your friends are online, in a game or [unavailable](#unavailable).
 
 - **Invite / Challenge**: pick a game and its rules; your friend gets an invite.
 - In a room, **Invite friends** calls more friends. In team games you can put them on your team. With many friends, search them by name.

@@ -3431,6 +3431,13 @@ main:has(.reactions):not(:has(.game-bar)) {
 .presence-playing {
   color: var(--gold);
 }
+.presence-unavailable .presence-dot {
+  background: var(--bad);
+}
+.presence-unavailable,
+.unavailable-on {
+  color: var(--bad);
+}
 .challenge-modal {
   width: min(94vw, 520px);
   max-height: 90dvh;

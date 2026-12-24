@@ -16,6 +16,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 - **Board Rent**: nuovo tema, **Regno dei Dolci**, dove compri pasticcerie, paghi in Gocce di cioccolato e costruisci Cupcake e Torte nuziali a 3 piani. Lo sceglie l'host con **Scegli tema** prima della partita, e le regole restano le stesse.
 - **Board Rent**: nuovo tema, **Arcade Retrogame**, un tabellone scuro con luci al neon dove compri le zone di una sala giochi, paghi in Gettoni e costruisci Cabinati e Sale Giochi. Lo sceglie chi crea la partita con **Scegli tema**, e le regole restano le stesse.
 - **Visibilità del profilo**: scegli chi può trovarti, nel profilo. **Privato** ti toglie dalla ricerca e nasconde la tua pagina, **Invisibile** ti toglie anche da tutte le classifiche, dove solo tu vedi la posizione che avresti. I profili restano **Pubblici** finché non lo cambi.
+- **Non disponibile**: un nuovo interruttore nel profilo, per giocare senza essere disturbato. I tuoi amici vedono **Non disponibile** in rosso invece di sapere se sei online o in partita, e nessuno può mandarti inviti o richieste di amicizia. Si disattiva quando chiudi il sito.
 
 ### Modificato
 
