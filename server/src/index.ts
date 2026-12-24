@@ -41,7 +41,7 @@ import {
   userPayload,
 } from './schemas';
 import { authRouter, guestId, isValidToken, limiter, onSessionsRevoked, resolvePlayer, sha256 } from './auth';
-import { ENVIRONMENT } from './env';
+import { ENVIRONMENT, unavailableHoldMs } from './env';
 import {
   accountById,
   addPushSubscription,
@@ -129,6 +129,7 @@ const presence = new Presence(
       })
       .catch((e) => console.error('Sending presence failed', e));
   },
+  unavailableHoldMs(),
 );
 
 /** Players told that they have a game to go back to. */
@@ -377,7 +378,7 @@ io.on('connection', (socket) => {
 
   socket.join(personal(playerId));
   const wasUnavailable = socket.handshake.auth?.unavailable === true;
-  presence.connect(playerId, socket.id, wasUnavailable);
+  presence.connect(playerId, socket.id, wasUnavailable, tab ?? undefined);
   // The player's other tabs and devices decide: tell this one if it remembers otherwise.
   const unavailable = presence.isUnavailable(playerId);
   if (unavailable !== wasUnavailable) socket.emit('presence:unavailable', { unavailable });
@@ -815,10 +816,12 @@ io.on('connection', (socket) => {
       .catch((e) => console.error('Sending decline failed', e));
   });
 
-  socket.on('disconnect', () => {
+  socket.on('disconnect', (reason) => {
     lobby.unwatch(socket.id);
     lobby.disconnect(playerId, socket.id);
-    presence.disconnect(playerId, socket.id);
+    // A tab says goodbye when it closes (see socket.ts in the client): otherwise the connection was lost.
+    const closed = reason === 'client namespace disconnect' || reason === 'server namespace disconnect';
+    presence.disconnect(playerId, socket.id, !closed);
   });
 });
 

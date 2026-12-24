@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { Presence } from './presence';
 
 describe('presence', () => {
@@ -140,6 +140,68 @@ describe('unavailable', () => {
     presence.connect('a', 's1');
     presence.connect('a', 's2', true);
     expect(presence.isUnavailable('a')).toBe(false);
+  });
+
+  describe('when the connection is lost', () => {
+    const HOLD = 1000;
+    beforeEach(() => void vi.useFakeTimers());
+    afterEach(() => void vi.useRealTimers());
+
+    const lose = () => {
+      const presence = new Presence(() => false, vi.fn(), HOLD);
+      presence.connect('a', 's1', false, 'phone');
+      presence.setUnavailable('a', true);
+      presence.disconnect('a', 's1', true);
+      return presence;
+    };
+
+    it('stays on for a while, then ends', () => {
+      const presence = lose();
+      expect(presence.list()).toEqual([]);
+      vi.advanceTimersByTime(HOLD - 1);
+      expect(presence.status('a')).toBe('unavailable');
+      vi.advanceTimersByTime(1);
+      expect(presence.status('a')).toBe('offline');
+    });
+
+    it('stays on when the tab comes back, and ends when it closes', () => {
+      const presence = lose();
+      presence.connect('a', 's2', true, 'phone');
+      vi.advanceTimersByTime(HOLD * 2);
+      expect(presence.status('a')).toBe('unavailable');
+      presence.disconnect('a', 's2', false);
+      expect(presence.status('a')).toBe('offline');
+    });
+
+    it('stays on when another device opens and closes the site', () => {
+      const presence = lose();
+      presence.connect('a', 's2', false, 'pc');
+      expect(presence.status('a')).toBe('unavailable');
+      presence.disconnect('a', 's2', false);
+      expect(presence.status('a')).toBe('unavailable');
+    });
+
+    it.each([
+      ['after', [true, false]],
+      ['before', [false, true]],
+    ])('ends when the tab closes %s its old connection times out', (_, order) => {
+      const presence = new Presence(() => false, vi.fn(), HOLD);
+      presence.connect('a', 's1', false, 'phone');
+      presence.setUnavailable('a', true);
+      presence.connect('a', 's2', true, 'phone');
+      for (const old of order) presence.disconnect('a', old ? 's1' : 's2', old);
+      expect(presence.status('a')).toBe('offline');
+    });
+
+    it('is not turned on again by a tab that comes back after it was turned off', () => {
+      const presence = lose();
+      presence.connect('a', 's2', false, 'pc');
+      presence.setUnavailable('a', false);
+      presence.disconnect('a', 's2', false);
+      vi.advanceTimersByTime(HOLD * 2);
+      presence.connect('a', 's3', true, 'phone');
+      expect(presence.status('a')).toBe('online');
+    });
   });
 
   it('is ignored for players not connected', () => {

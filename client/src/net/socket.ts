@@ -13,6 +13,11 @@ export const socket: Socket<ServerToClient, ClientToServer> = io({
   autoConnect: false,
 });
 
+// Tells the server that the tab is closing, not just losing the connection.
+globalThis.window?.addEventListener('pagehide', (e) => {
+  if (!e.persisted) socket.disconnect();
+});
+
 const TIMEOUT = 5000;
 
 /**
