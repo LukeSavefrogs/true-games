@@ -5,6 +5,7 @@ import {
   BOARD_RENT_GROUPS,
   BOARD_RENT_JAIL,
   BOARD_RENT_MAX_COUNTERS,
+  BOARD_RENT_OPTIONS,
   BOARD_RENT_PICK_MS,
   boardrent,
   boardRentDue,
@@ -991,32 +992,39 @@ describe('themes', () => {
     }
   });
 
-  it.each([{ theme: 'arcade', coins: 'Gettoni', house: 'Cabinato', hotel: 'Sala Giochi', start: 'START!' }] as const)(
-    'says on each $theme card the amounts and the square of its effect',
-    (words) => {
-      const { squares, cards } = BOARD_RENT_THEMES[words.theme];
-      for (const deck of ['chance', 'chest'] as const)
-        BOARD_RENT_CARDS[deck].forEach(({ effect }, i) => {
-          const text = cards[deck][i];
-          if ('amount' in effect) {
-            expect(text).toContain(`${Math.abs(effect.amount)} ${words.coins}`);
-            if (effect.kind === 'cash') expect(/: paga /.test(text)).toBe(effect.amount < 0);
-          }
-          if (effect.kind === 'repairs') {
-            expect(text).toContain(`${effect.house} ${words.coins} per ogni ${words.house}`);
-            expect(text).toContain(`${effect.hotel} ${words.coins} per ogni ${words.hotel}`);
-          }
-          if ('to' in effect) expect(text).toContain(effect.to === 0 ? words.start : squares[effect.to]);
-        });
-    },
-  );
+  it.each([
+    { theme: 'sweets', coins: 'Gocce', house: 'Cupcake', hotel: 'Torta', start: 'Apertura Forno' },
+    { theme: 'arcade', coins: 'Gettoni', house: 'Cabinato', hotel: 'Sala Giochi', start: 'START!' },
+  ] as const)('says on each $theme card the amounts and the square of its effect', (words) => {
+    const { squares, cards } = BOARD_RENT_THEMES[words.theme];
+    for (const deck of ['chance', 'chest'] as const)
+      BOARD_RENT_CARDS[deck].forEach(({ effect }, i) => {
+        const text = cards[deck][i];
+        if ('amount' in effect) {
+          expect(text).toContain(`${Math.abs(effect.amount)} ${words.coins}`);
+          if (effect.kind === 'cash') expect(/: paga /.test(text)).toBe(effect.amount < 0);
+        }
+        if (effect.kind === 'repairs') {
+          expect(text).toContain(`${effect.house} ${words.coins} per ogni ${words.house}`);
+          expect(text).toContain(`${effect.hotel} ${words.coins} per ogni ${words.hotel}`);
+        }
+        if ('to' in effect) expect(text).toContain(effect.to === 0 ? words.start : squares[effect.to]);
+      });
+  });
+
+  it('is asked once', () => {
+    const ids = BOARD_RENT_OPTIONS.map((option) => option.id);
+    expect(ids).toEqual([...new Set(ids)]);
+    expect(ids).toContain('theme');
+  });
 
   it('is kept by the game, with its own pawns', () => {
-    const s = boardrent.setup(ids(2), { theme: 'other' });
-    expect(boardRentView(s, 'p0').theme).toBe('classic');
-    const last = BOARD_RENT_THEMES.classic.pawns - 1;
-    expect(boardrent.checkMove(s, { type: 'look', pawn: last, color: 9 }, 'p0').ok).toBe(true);
-    expect(boardrent.checkMove(s, { type: 'look', pawn: last + 1, color: 9 }, 'p0').ok).toBe(false);
+    const sweets = boardrent.setup(ids(2), { theme: 'sweets' });
+    expect(boardRentView(sweets, 'p0').theme).toBe('sweets');
+    expect(boardrent.setup(ids(2), { theme: 'other' }).theme).toBe('classic');
+    const last = { type: 'look', pawn: 9, color: 9 };
+    expect(boardrent.checkMove(sweets, last, 'p0').ok).toBe(false);
+    expect(boardrent.checkMove(boardrent.setup(ids(2)), last, 'p0').ok).toBe(true);
   });
 });
 

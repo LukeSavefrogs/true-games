@@ -1206,6 +1206,336 @@ msgstr "Classic"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
+msgid "Regno dei Dolci"
+msgstr "Kingdom of Sweets"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Apertura Forno!"
+msgstr "Oven Opening!"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Bottega del Pane"
+msgstr "Bread Shop"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Ricette Segrete"
+msgstr "Secret Recipes"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Chiosco delle Crepes"
+msgstr "Crepe Kiosk"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Tassa sullo Zucchero"
+msgstr "Sugar Tax"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Furgoncino dei Cornetti"
+msgstr "Croissant Van"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Angolo dei Biscotti"
+msgstr "Biscuit Corner"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Fuori Menù"
+msgstr "Off the Menu"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Casa della Marmellata"
+msgstr "House of Jam"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Forno delle Brioche"
+msgstr "Brioche Bakery"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "In Pausa / Nel Frigo"
+msgstr "On a Break / In the Fridge"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Gelateria Artigianale"
+msgstr "Artisan Ice Cream Parlour"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Mulino"
+msgstr "Mill"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Lounge del Tè"
+msgstr "Tea Lounge"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Fabbrica di Caramelle"
+msgstr "Sweet Factory"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Bicicletta del Gelataio"
+msgstr "Ice Cream Seller's Bicycle"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Pasticceria Viennese"
+msgstr "Viennese Patisserie"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Regno del Tiramisù"
+msgstr "Kingdom of Tiramisu"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Atelier della Meringa"
+msgstr "Meringue Atelier"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Pausa Caffè"
+msgstr "Coffee Break"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Villa del Cioccolato"
+msgstr "Chocolate Villa"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Giardino dei Macaron"
+msgstr "Macaron Garden"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Terrazza dei Profiteroles"
+msgstr "Profiterole Terrace"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Vespa delle Torte"
+msgstr "Cake Scooter"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Boutique dei Cupcake"
+msgstr "Cupcake Boutique"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Laboratorio della Glassa"
+msgstr "Icing Workshop"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Zuccherificio"
+msgstr "Sugar Refinery"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Salone del Millefoglie"
+msgstr "Millefeuille Hall"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Torta Bruciata! Vai nel Frigo"
+msgstr "Burnt Cake! Go to the Fridge"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Gran Caffè Liberty"
+msgstr "Grand Liberty Café"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Palazzo della Pralina"
+msgstr "Praline Palace"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Accademia del Dolce"
+msgstr "Academy of Sweets"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Carretto dello Zucchero"
+msgstr "Sugar Cart"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Torre della Torta Reale"
+msgstr "Royal Cake Tower"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Bolletta del Forno"
+msgstr "Oven Bill"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Pasticceria Imperiale"
+msgstr "Imperial Patisserie"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Vai all'Apertura Forno! (Incassi 200 Gocce di cioccolato)."
+msgstr "Go to the Oven Opening! (Collect 200 Chocolate Drops)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Torta bruciata! Vai direttamente nel Frigo senza passare dall'Apertura Forno e senza incassare le 200 Gocce di cioccolato."
+msgstr "Burnt cake! Go straight to the Fridge without passing the Oven Opening and without collecting the 200 Chocolate Drops."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Pass di sbrinamento (Esci gratis dal Frigo): conserva questa carta finché non ti serve (puoi anche venderla)."
+msgstr "Defrosting pass (Leave the Fridge for free): keep this card until you need it (you can also sell it)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Festa del gelato: vai alla Gelateria Artigianale. (Se passi dall'Apertura Forno, incassa 200 Gocce di cioccolato)."
+msgstr "Ice cream party: go to the Artisan Ice Cream Parlour. (If you pass the Oven Opening, collect 200 Chocolate Drops)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Corri alla Pasticceria Imperiale! (Se passi dall'Apertura Forno, incassa 200 Gocce di cioccolato)."
+msgstr "Run to the Imperial Patisserie! (If you pass the Oven Opening, collect 200 Chocolate Drops)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Consegna lampo: avanza fino al Mezzo di consegna più vicino. Se è libero puoi comprarlo; se ha già un proprietario, paga il doppio del normale affitto."
+msgstr "Express delivery: move on to the nearest Delivery Vehicle. If it is free you can buy it; if it has an owner, pay double the normal rent."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Torna indietro di 3 caselle: hai dimenticato lo zucchero a velo sul bancone."
+msgstr "Go back 3 squares: you left the icing sugar on the counter."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Multa per troppe briciole: paga 15 Gocce di cioccolato."
+msgstr "Fine for too many crumbs: pay 15 Chocolate Drops."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Il lievito è perfetto: la banca ti paga un dividendo di 50 Gocce di cioccolato."
+msgstr "The dough has risen perfectly: the bank pays you a dividend of 50 Chocolate Drops."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Manutenzione forno e vetrine: paga 25 Gocce per ogni Cupcake e 100 Gocce per ogni Torta nuziale a 3 piani che possiedi."
+msgstr "Oven and window maintenance: pay 25 Drops for each Cupcake and 100 Drops for each 3-tier Wedding Cake you own."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Sei stato eletto Capo Pasticcere: paga 50 Gocce di cioccolato a ciascun altro giocatore."
+msgstr "You have been elected Head Pastry Chef: pay 50 Chocolate Drops to each other player."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "La tua torta ha conquistato tutti: incassa 150 Gocce di cioccolato."
+msgstr "Your cake has won everyone over: collect 150 Chocolate Drops."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Voglia di cioccolato: vai alla Terrazza dei Profiteroles. (Se passi dall'Apertura Forno, incassa 200 Gocce di cioccolato)."
+msgstr "Chocolate craving: go to the Profiterole Terrace. (If you pass the Oven Opening, collect 200 Chocolate Drops)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Altro ordine urgente: avanza fino al Mezzo di consegna più vicino. Se è libero puoi comprarlo; se ha già un proprietario, paga il doppio del normale affitto."
+msgstr "Another urgent order: move on to the nearest Delivery Vehicle. If it is free you can buy it; if it has an owner, pay double the normal rent."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Manca la farina: avanza fino a Mulino o Zuccherificio (il più vicino). Se è libero puoi comprarlo; se ha già un proprietario, tira i dadi e paga 10 volte il risultato in Gocce di cioccolato."
+msgstr "Out of flour: move on to the Mill or the Sugar Refinery (the nearest one). If it is free you can buy it; if it has an owner, throw the dice and pay 10 times the result in Chocolate Drops."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Gita golosa: vai al Furgoncino dei Cornetti. (Se passi dall'Apertura Forno, incassa 200 Gocce di cioccolato)."
+msgstr "Sweet trip: go to the Croissant Van. (If you pass the Oven Opening, collect 200 Chocolate Drops)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Errore di cassa in pasticceria: incassa 200 Gocce di cioccolato."
+msgstr "Till error at the patisserie: collect 200 Chocolate Drops."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Visita dal dentista (troppi dolci!): paga 50 Gocce di cioccolato."
+msgstr "Visit to the dentist (too many sweets!): pay 50 Chocolate Drops."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Vendita record di biscotti: incassa 50 Gocce di cioccolato."
+msgstr "Record biscuit sales: collect 50 Chocolate Drops."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Compleanno del pasticcere: ricevi 10 Gocce di cioccolato da ogni altro giocatore."
+msgstr "The pastry chef's birthday: collect 10 Chocolate Drops from each other player."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Rimborso sullo zucchero: incassa 20 Gocce di cioccolato."
+msgstr "Sugar refund: collect 20 Chocolate Drops."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Corso di alta decorazione: paga 50 Gocce di cioccolato."
+msgstr "Advanced decorating course: pay 50 Chocolate Drops."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Eredità della nonna (il suo ricettario segreto): incassa 100 Gocce di cioccolato."
+msgstr "Grandma's inheritance (her secret recipe book): collect 100 Chocolate Drops."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Secondo posto al concorso \"Glassa d'Oro\": incassa 10 Gocce di cioccolato."
+msgstr "Second place in the \"Golden Icing\" contest: collect 10 Chocolate Drops."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Controllo igiene e vetrine: paga 40 Gocce per ogni Cupcake e 115 Gocce per ogni Torta nuziale a 3 piani che possiedi."
+msgstr "Hygiene and window inspection: pay 40 Drops for each Cupcake and 115 Drops for each 3-tier Wedding Cake you own."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "La tua ricetta è virale: incassa 100 Gocce di cioccolato."
+msgstr "Your recipe has gone viral: collect 100 Chocolate Drops."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Spese per ingredienti biologici: paga 100 Gocce di cioccolato."
+msgstr "Organic ingredients: pay 100 Chocolate Drops."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Consulenza per una torta su misura: incassa 25 Gocce di cioccolato."
+msgstr "Advice on a custom-made cake: collect 25 Chocolate Drops."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Ritorna alla Bottega del Pane (senza incassare le 200 Gocce di cioccolato dell'Apertura Forno)."
+msgstr "Go back to the Bread Shop (without collecting the 200 Chocolate Drops of the Oven Opening)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
 msgid "Arcade Retrogame"
 msgstr "Retro Arcade"
 
@@ -6319,8 +6649,8 @@ msgid "Temi"
 msgstr "Themes"
 
 #: src/games/boardrent/BoardRentRules.tsx
-msgid "Con «Scegli tema» il tabellone cambia nomi e aspetto, le regole no."
-msgstr "With “Choose a theme” the board changes its names and look, not its rules."
+msgid "Con «Scegli tema» il tabellone cambia nomi e aspetto, le regole no. Nel Regno dei Dolci si paga in Gocce di cioccolato, le case sono Cupcake, gli alberghi Torte nuziali a 3 piani, le stazioni mezzi di consegna e la prigione è il Frigo."
+msgstr "With “Choose a theme” the board changes its names and look, not its rules. In the Kingdom of Sweets you pay in Chocolate Drops, houses are Cupcakes, hotels are 3-tier Wedding Cakes, stations are delivery vehicles and the prison is the Fridge."
 
 #: src/games/boardrent/BoardRentRules.tsx
 msgid "Nell'Arcade Retrogame si paga in Gettoni, le case sono Cabinati, gli alberghi Sale Giochi, le stazioni Warp Zone e la prigione è il Game Over."
@@ -6878,6 +7208,178 @@ msgstr "Get out of prison free cards: {cards}"
 #: src/games/boardrent/skins.tsx
 msgid "{title}: uscite gratis di prigione"
 msgstr "{title}: get out of prison free cards"
+
+#: src/games/boardrent/skins.tsx
+msgid "Frusta"
+msgstr "Whisk"
+
+#: src/games/boardrent/skins.tsx
+msgid "Mattarello"
+msgstr "Rolling pin"
+
+#: src/games/boardrent/skins.tsx
+msgid "Cupcake"
+msgstr "Cupcake"
+
+#: src/games/boardrent/skins.tsx
+msgid "Macaron"
+msgstr "Macaron"
+
+#: src/games/boardrent/skins.tsx
+msgid "Cucchiaino"
+msgstr "Teaspoon"
+
+#: src/games/boardrent/skins.tsx
+msgid "Cappello da chef"
+msgstr "Chef's hat"
+
+#: src/games/boardrent/skins.tsx
+msgid "Fetta di torta"
+msgstr "Slice of cake"
+
+#: src/games/boardrent/skins.tsx
+msgid "Bignè"
+msgstr "Cream puff"
+
+#: src/games/boardrent/skins.tsx
+msgid "{amount, plural, one {# Goccia} other {# Gocce}}"
+msgstr "{amount, plural, one {# Drop} other {# Drops}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Torta nuziale a 3 piani"
+msgstr "3-tier Wedding Cake"
+
+#: src/games/boardrent/skins.tsx
+msgid "{level, plural, =0 {nessun Cupcake} one {# Cupcake} other {# Cupcake}}"
+msgstr "{level, plural, =0 {no Cupcakes} one {# Cupcake} other {# Cupcakes}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Cupcake: {n}"
+msgstr "Cupcakes: {n}"
+
+#: src/games/boardrent/skins.tsx
+msgid "{n, plural, one {Con # Cupcake} other {Con # Cupcake}}"
+msgstr "{n, plural, one {With # Cupcake} other {With # Cupcakes}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Con Torta nuziale a 3 piani"
+msgstr "With a 3-tier Wedding Cake"
+
+#: src/games/boardrent/skins.tsx
+msgid "{n, plural, one {Con # mezzo di consegna} other {Con # mezzi di consegna}}"
+msgstr "{n, plural, one {With # delivery vehicle} other {With # delivery vehicles}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Costo Cupcake / Torta nuziale: {amount} ciascuno"
+msgstr "Cost of a Cupcake / Wedding Cake: {amount} each"
+
+#: src/games/boardrent/skins.tsx
+msgid "Ogni Cupcake o Torta nuziale: {amount}"
+msgstr "Each Cupcake or Wedding Cake: {amount}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Costruisci in modo uniforme: prima un Cupcake su ogni proprietà del gruppo, poi il secondo. Dopo 4 Cupcake viene la Torta nuziale a 3 piani. Vendendo riprendi metà del costo."
+msgstr "Build evenly: first one Cupcake on every property of the group, then the second. After 4 Cupcakes comes the 3-tier Wedding Cake. Selling gives back half of the cost."
+
+#: src/games/boardrent/skins.tsx
+msgid "Puoi costruire solo sulla proprietà dove ti sei appena fermato, se hai tutto il gruppo. Dopo 4 Cupcake viene la Torta nuziale a 3 piani. Vendendo riprendi metà del costo."
+msgstr "You can build only on the property where you have just stopped, if you own the whole group. After 4 Cupcakes comes the 3-tier Wedding Cake. Selling gives back half of the cost."
+
+#: src/games/boardrent/skins.tsx
+msgid "Scegli i Cupcake da vendere e le proprietà da ipotecare: si fa tutto insieme. Per ipotecare un gruppo, prima vendi tutti i suoi Cupcake."
+msgstr "Choose the Cupcakes to sell and the properties to mortgage: it all happens together. To mortgage a group, first sell all of its Cupcakes."
+
+#: src/games/boardrent/skins.tsx
+msgid "Tieni il Cupcake su {name}"
+msgstr "Keep the Cupcake on {name}"
+
+#: src/games/boardrent/skins.tsx
+msgid "{n, plural, one {# Cupcake venduto} other {# Cupcake venduti}}"
+msgstr "{n, plural, one {# Cupcake sold} other {# Cupcakes sold}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Ti mancano {missing}: vendi Cupcake o ipoteca. Puoi ricavare in tutto {worth}."
+msgstr "You are {missing} short: sell Cupcakes or mortgage. You can raise {worth} in all."
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: passaggio dall'Apertura Forno, +{amount}"
+msgstr "{name}: passing the Oven Opening, +{amount}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Nel Frigo"
+msgstr "In the Fridge"
+
+#: src/games/boardrent/skins.tsx
+msgid "Sei nel Frigo"
+msgstr "You are in the Fridge"
+
+#: src/games/boardrent/skins.tsx
+msgid "proprietario nel Frigo: niente affitto"
+msgstr "owner in the Fridge: no rent"
+
+#: src/games/boardrent/skins.tsx
+msgid "nel Frigo, non si paga affitto"
+msgstr "in the Fridge, no rent to pay"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: niente affitto per {square}, {owner} nel Frigo"
+msgstr "{name}: no rent for {square}, {owner} in the Fridge"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: nel Frigo"
+msgstr "{name}: in the Fridge"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: dadi {a}+{b}, ancora nel Frigo"
+msgstr "{name}: dice {a}+{b}, still in the Fridge"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: fuori dal Frigo con un doppio"
+msgstr "{name}: out of the Fridge with a double"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: fuori dal Frigo a pagamento"
+msgstr "{name}: out of the Fridge by paying"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: fuori dal Frigo con la carta"
+msgstr "{name}: out of the Fridge with the card"
+
+#: src/games/boardrent/skins.tsx
+msgid "Uscita dal Frigo"
+msgstr "Leaving the Fridge"
+
+#: src/games/boardrent/skins.tsx
+msgid "Pass di sbrinamento"
+msgstr "Defrosting passes"
+
+#: src/games/boardrent/skins.tsx
+msgid "Pass di sbrinamento: {cards}"
+msgstr "Defrosting passes: {cards}"
+
+#: src/games/boardrent/skins.tsx
+msgid "{title}: Pass di sbrinamento"
+msgstr "{title}: Defrosting passes"
+
+#: src/games/boardrent/skins.tsx
+msgid "Prima vendi i Cupcake del gruppo"
+msgstr "First sell the Cupcakes of the group"
+
+#: src/games/boardrent/skins.tsx
+msgid "Non ci sono Cupcake da vendere"
+msgstr "There are no Cupcakes to sell"
+
+#: src/games/boardrent/skins.tsx
+msgid "C'è già una Torta nuziale"
+msgstr "There is already a Wedding Cake"
+
+#: src/games/boardrent/skins.tsx
+msgid "Non hai abbastanza Gocce"
+msgstr "You don't have enough Drops"
+
+#: src/games/boardrent/skins.tsx
+msgid "Non ci sono abbastanza Gocce per lo scambio"
+msgstr "There aren't enough Drops for the trade"
 
 #: src/games/boardrent/skins.tsx
 msgid "Joystick"

@@ -243,7 +243,7 @@ const cases = [
   {
     game: boardrent,
     players: [2, 3, 6],
-    options: [{}, { building: 'landing', bankruptcy: 'bank', theme: 'arcade' }],
+    options: [{}, { building: 'landing', bankruptcy: 'bank', theme: 'sweets' }, { theme: 'arcade' }],
     cpu: (s: BoardRentState, p: PlayerId) => boardRentCpuMove(s, p),
     // Auctions: the next one who can still bid.
     anyone: (s: BoardRentState) =>
