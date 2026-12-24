@@ -79,6 +79,7 @@ Without it, the workflow deletes only the deployments. The token expires: renew 
 | `PUSH_SUBJECT` | Contact for the browsers' push services: `mailto:you@example.com` or the site's address (default: `MAIL_APP_URL` if it starts with `https://`) |
 | `ENVIRONMENT` | `production` (default) or `preview`; previews are always `preview` |
 | `VITE_DISCORD_URL` | Invite to the Discord server (`https://discord.gg/...`): shows a Discord button in the top bar. Read when the image is built (`docker build --build-arg`; Render passes it on its own). Unset: no button |
+| `VITE_ONBOARDING` | `false` turns off the invite to set up a new account and the tour of the site. Read when the image is built, like `VITE_DISCORD_URL`. Unset: on |
 
 ## App updates
 
