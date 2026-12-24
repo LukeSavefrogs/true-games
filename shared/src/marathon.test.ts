@@ -34,11 +34,11 @@ describe('marathon', () => {
     expect(marathonPicker(m, P)).toBe('a');
     m = pickGame(m, 'tictactoe', ['tictactoe', 'line4', 'memory']) as Marathon<string>;
     expect(marathonPicker(m, P)).toBe('b');
-    expect(pickGame(m, 'tictactoe', ['tictactoe'])).toMatch(/già stato scelto/);
-    expect(pickGame(m, 'ludo', ['tictactoe'])).toMatch(/non si può/);
+    expect(pickGame(m, 'tictactoe', ['tictactoe'])).toMatch(/already been picked/);
+    expect(pickGame(m, 'ludo', ['tictactoe'])).toMatch(/can't be picked/);
     m = pickGame(pickGame(m, 'line4', ['line4']) as Marathon<string>, 'memory', ['memory']) as Marathon<string>;
     expect(marathonPicker(m, P)).toBeNull();
-    expect(pickGame(m, 'scopa', ['scopa'])).toMatch(/già stati scelti/);
+    expect(pickGame(m, 'scopa', ['scopa'])).toMatch(/already been picked/);
   });
 
   it('plays the queue in order', () => {

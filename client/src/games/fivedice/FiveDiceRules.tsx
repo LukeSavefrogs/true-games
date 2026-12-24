@@ -15,24 +15,24 @@ export function FiveDiceRules() {
     <div className="fd-rules-body">
       <RulesSections
         goal={
-          <p>{t`Fare più punti degli avversari riempiendo tutte le ${ph({ rounds: FIVEDICE_ROUNDS })} caselle della tabella con le migliori combinazioni di 5 dadi.`}</p>
+          <p>{t`Score more than your opponents by filling all ${ph({ rounds: FIVEDICE_ROUNDS })} boxes of the sheet with the best combinations of 5 dice.`}</p>
         }
         play={
           <>
-            <p>{t`Si gioca da 2 a 4, online o contro il computer. A ogni turno hai fino a 3 lanci:`}</p>
+            <p>{t`2 to 4 players, online or against the computer. On each turn you have up to 3 rolls:`}</p>
             <ul>
-              <li>{t`tocca i dadi per il primo lancio;`}</li>
+              <li>{t`tap the dice for the first roll;`}</li>
               <li>
                 <Trans>
-                  tocca un dado per <b>bloccarlo</b> (o sbloccarlo): resta fermo nei lanci successivi;
+                  tap a die to <b>lock</b> it (or unlock it): it stays put in the next rolls;
                 </Trans>
               </li>
-              <li>{t`tocca il vassoio intorno ai dadi per rilanciare solo quelli liberi.`}</li>
+              <li>{t`tap the tray around the dice to roll only the free ones again.`}</li>
             </ul>
             <p>
-              {t`Il turno finisce quando tocchi una casella libera della tua colonna: la tabella mostra tra parentesi quanti punti vale ogni casella con i dadi di ora. Se nessuna combinazione va bene devi comunque scegliere una casella, che vale 0 punti.`}
+              {t`Your turn ends when you tap a free box in your column: the sheet shows in brackets how many points each box is worth with the dice you have now. If no combination fits you must still choose a box, which scores 0 points.`}
             </p>
-            <h4>{t`Le caselle`}</h4>
+            <h4>{t`The boxes`}</h4>
             {FIVEDICE_BOXES.map((box) => (
               <RulesExample
                 key={box}
@@ -46,16 +46,16 @@ export function FiveDiceRules() {
               </RulesExample>
             ))}
             <p>
-              {t`Bonus: se le caselle da Assi a Sei arrivano insieme ad almeno ${ph({ upperTarget })} punti, guadagni altri ${ph({ upperBonus })} punti.`}
+              {t`Bonus: if the boxes from Aces to Sixes add up to at least ${ph({ upperTarget })} points, you earn ${ph({ upperBonus })} more points.`}
             </p>
             <p>
-              {t`Ogni altro 5 Dice, dopo averne già segnato uno da ${ph({ five: P.five })} punti, vale ${ph({ extraFive })} punti in più, in qualunque casella lo segni.`}
+              {t`Every further 5 Dice, after scoring one for ${ph({ five: P.five })} points, is worth ${ph({ extraFive })} extra points, whatever box you put it in.`}
             </p>
           </>
         }
         win={
           <p>
-            {t`Dopo ${ph({ rounds: FIVEDICE_ROUNDS })} turni a testa, quando la tabella è piena, vince chi ha il totale più alto. A pari punti è parità.`}
+            {t`After ${ph({ rounds: FIVEDICE_ROUNDS })} turns each, when the sheet is full, the highest total wins. Equal points make a draw.`}
           </p>
         }
       />

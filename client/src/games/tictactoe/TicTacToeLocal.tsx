@@ -17,18 +17,18 @@ import { MarkIcon, markColor, TicTacToeBoard } from './TicTacToeBoard';
 const DIFFICULTY = { easy: 0.4, medium: 0.15, impossible: 0 } as const;
 type Difficulty = keyof typeof DIFFICULTY;
 const DIFFICULTY_NAMES: Record<Difficulty, MessageDescriptor> = {
-  easy: msg`Facile`,
-  medium: msg`Media`,
-  impossible: msg`Impossibile`,
+  easy: msg`Easy`,
+  medium: msg({ message: 'Medium', context: 'feminine' }),
+  impossible: msg`Impossible`,
 };
 
 export function TicTacToeLocal({ mode }: { mode: LocalMode }) {
   const vsCpu = mode === 'cpu';
   const seats = useMarathon()?.seats;
-  const ids = vsCpu ? ['tu', 'cpu'] : (seats ?? ['p1', 'p2']);
+  const ids = vsCpu ? ['you', 'cpu'] : (seats ?? ['p1', 'p2']);
   const names: Record<PlayerId, string> = vsCpu
-    ? { tu: t`Tu`, cpu: 'CPU' }
-    : { p1: t`Giocatore ${ph({ n: 1 })}`, p2: t`Giocatore ${ph({ n: 2 })}` };
+    ? { you: t`You`, cpu: 'CPU' }
+    : { p1: t`Player ${ph({ n: 1 })}`, p2: t`Player ${ph({ n: 2 })}` };
 
   const [difficulty, setDifficulty] = useSaved<Difficulty>('difficulty', 'medium');
   const [round, setRound] = useSaved('round', 0);
@@ -72,19 +72,19 @@ export function TicTacToeLocal({ mode }: { mode: LocalMode }) {
   const status: ReactNode = result ? (
     result.winners.length ? (
       <>
-        {vsCpu && result.winners[0] === 'tu' ? t`Hai vinto!` : t`Vince ${ph({ name: names[result.winners[0]] })}!`}{' '}
+        {vsCpu && result.winners[0] === 'you' ? t`You won!` : t`${ph({ name: names[result.winners[0]] })} wins!`}{' '}
         <PartyPopper size={20} />
       </>
     ) : (
-      t`Pareggio!`
+      t`It's a draw!`
     )
-  ) : current === 'tu' ? (
+  ) : current === 'you' ? (
     <>
-      {t`Tocca a te`} {markOf('tu')}
+      {t`Your turn`} {markOf('you')}
     </>
   ) : (
     <>
-      {t`Turno di ${ph({ name: names[current!] })}`} {markOf(current!)}
+      {t({ message: `${ph({ name: names[current!] })}'s turn`, context: 'tictactoe' })} {markOf(current!)}
     </>
   );
 
@@ -102,7 +102,7 @@ export function TicTacToeLocal({ mode }: { mode: LocalMode }) {
       />
       {vsCpu && (
         <Choice
-          label={t`Difficoltà`}
+          label={t`Difficulty`}
           options={(Object.keys(DIFFICULTY) as Difficulty[]).map((d) => ({ value: d, label: tr(DIFFICULTY_NAMES[d]) }))}
           value={difficulty}
           onChange={setDifficulty}
@@ -115,7 +115,7 @@ export function TicTacToeLocal({ mode }: { mode: LocalMode }) {
           </span>
         ))}
         <span>
-          {t`Pari`}: <b>{score.draw ?? 0}</b>
+          {t`Draws`}: <b>{score.draw ?? 0}</b>
         </span>
       </div>
       <p className={`status with-icon ${result ? 'done' : ''}`}>{status}</p>
@@ -128,15 +128,15 @@ export function TicTacToeLocal({ mode }: { mode: LocalMode }) {
       />
       <TurnBanner
         current={current}
-        you={vsCpu ? 'tu' : undefined}
+        you={vsCpu ? 'you' : undefined}
         name={(id) => names[id]}
         color={(id) => markColor(state.players.indexOf(id))}
         icon={(id) => <MarkIcon mark={state.players.indexOf(id) as Mark} size={44} />}
       />
       {result && (
-        <LocalEnd result={result} name={(id) => names[id]} you={vsCpu ? 'tu' : undefined} onRematch={rematch} />
+        <LocalEnd result={result} name={(id) => names[id]} you={vsCpu ? 'you' : undefined} onRematch={rematch} />
       )}
-      {vsCpu && <p className="hint">{t`Le partite contro la CPU non assegnano punti in classifica.`}</p>}
+      {vsCpu && <p className="hint">{t`Games against the CPU do not count towards the leaderboard.`}</p>}
     </div>
   );
 }

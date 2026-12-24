@@ -19,7 +19,7 @@ import { SetupButton } from '../../marathon/SetupButton';
 import { Button } from '../../components/ui/Button';
 
 /** The computer is the one who writes the word. */
-const IDS = ['cpu', 'tu'];
+const IDS = ['cpu', 'you'];
 
 /** Against the computer: it picks a random word from the dictionary, you guess it. */
 export function HangmanLocal(_: { mode: LocalMode }) {
@@ -34,11 +34,11 @@ export function HangmanLocal(_: { mode: LocalMode }) {
     return (
       <div className="game-area">
         <div className="card stack center hm-setup">
-          <h2>{t`Allenamento contro il computer`}</h2>
-          <p className="hint">{t`Il computer sceglie una parola a caso: indovinala prima di sbagliare 6 lettere.`}</p>
+          <h2>{t`Practice against the computer`}</h2>
+          <p className="hint">{t`The computer picks a random word: guess it before you get 6 letters wrong.`}</p>
           <GameOptionsForm defs={HANGMAN_CPU_OPTIONS} values={options} onChange={setOptions} />
           <Button className="btn primary" onClick={() => setPlaying(true)}>
-            {t`Inizia`}
+            {t`Start`}
           </Button>
         </div>
       </div>
@@ -60,18 +60,18 @@ function HangmanCpuGame({ options, onChange }: { options: GameOptions; onChange:
   // Leaving the page now loses the game: LocalPage asks first.
   const [state, setState] = useSaved('state', () => newGame(options));
   const [score, setScore] = useSaved('score', { win: 0, loss: 0 });
-  const view = useMemo(() => hangmanView(state, 'tu'), [state]);
+  const view = useMemo(() => hangmanView(state, 'you'), [state]);
 
   function advance(next: HangmanState) {
     setState(next);
     const r = hangman.result(next);
-    if (r) setScore((s) => (r.winners.includes('tu') ? { ...s, win: s.win + 1 } : { ...s, loss: s.loss + 1 }));
+    if (r) setScore((s) => (r.winners.includes('you') ? { ...s, win: s.win + 1 } : { ...s, loss: s.loss + 1 }));
   }
 
   const play = useCallback(
     (letter: string) => {
-      const check = hangman.checkMove(state, { letter }, 'tu');
-      if (check.ok) advance(hangman.applyMove(state, check.move, 'tu'));
+      const check = hangman.checkMove(state, { letter }, 'you');
+      if (check.ok) advance(hangman.applyMove(state, check.move, 'you'));
     },
     [state],
   );
@@ -91,28 +91,28 @@ function HangmanCpuGame({ options, onChange }: { options: GameOptions; onChange:
     <div className="game-area">
       <div className="scoreline">
         <span>
-          {t`Vinte:`} <b>{score.win}</b>
+          {t`Won:`} <b>{score.win}</b>
         </span>
         <span>
-          {t`Perse:`} <b>{score.loss}</b>
+          {t`Lost:`} <b>{score.loss}</b>
         </span>
       </div>
       <HangmanTable view={view} board={view.boards[0]} canPlay={!over} onLetter={play} tick={state} />
       {over && (
         <EndScreen
           outcome={won ? 'win' : 'loss'}
-          detail={won ? t`Hai indovinato la parola` : view.timedOut ? t`Tempo scaduto` : t`Impiccato!`}
+          detail={won ? t`You guessed the word` : view.timedOut ? t`Time's up` : t`Hanged!`}
           onRematch={() => setState(newGame(options))}
         >
           <p>
             <Trans>
-              La parola era <b>{view.word}</b>
+              The word was <b>{view.word}</b>
             </Trans>
           </p>
         </EndScreen>
       )}
-      <SetupButton onClick={onChange}>{t`Cambia opzioni`}</SetupButton>
-      <p className="hint">{t`Le partite contro il computer non assegnano punti in classifica.`}</p>
+      <SetupButton onClick={onChange}>{t`Change options`}</SetupButton>
+      <p className="hint">{t`Games against the computer don't award leaderboard points.`}</p>
     </div>
   );
 }

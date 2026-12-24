@@ -144,21 +144,21 @@ describe('scopa rules', () => {
     const s = state({ hands: [[c(5), c(9)], []], table: [c(2), c(3), c(5, 'swords')] });
     expect(scopa.checkMove(s, { card: c(5), take: [] }, 'a')).toEqual({
       ok: false,
-      error: 'Con questa carta devi prendere',
+      error: 'With this card you must capture',
     });
     expect(scopa.checkMove(s, { card: c(5), take: [c(2), c(3)] }, 'a')).toEqual({
       ok: false,
-      error: 'Devi prendere la carta di pari valore',
+      error: 'You must take the card of equal value',
     });
     expect(scopa.checkMove(s, { card: c(9), take: [c(2), c(3)] }, 'a')).toEqual({
       ok: false,
-      error: 'Presa non valida',
+      error: 'Invalid capture',
     });
     expect(scopa.checkMove(s, { card: c(5), take: [c(5, 'swords'), c(5, 'swords')] }, 'a')).toEqual({
       ok: false,
-      error: 'Presa non valida',
+      error: 'Invalid capture',
     });
-    expect(scopa.checkMove(s, { card: c(4), take: [] }, 'a')).toEqual({ ok: false, error: 'Non hai questa carta' });
+    expect(scopa.checkMove(s, { card: c(4), take: [] }, 'a')).toEqual({ ok: false, error: "You don't have this card" });
     expect(scopa.checkMove(s, { card: c(5), take: [c(5, 'swords')] }, 'a').ok).toBe(true);
     expect(scopa.checkMove(s, { card: c(9), take: [] }, 'a').ok).toBe(true);
   });

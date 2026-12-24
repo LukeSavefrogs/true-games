@@ -6,8 +6,13 @@ import { tr } from '../../i18n';
 import { Button } from '../../components/ui/Button';
 import './scartino.css';
 
-/** Color names: Italian keys, translate them with `t()` when shown. */
-export const COLOR_NAMES = [msg`viola`, msg`rosa`, msg`ciano`, msg`arancio`] as const;
+/** Color names: English keys, translate them with `t()` when shown. */
+export const COLOR_NAMES = [
+  msg({ message: 'Purple', context: 'in a sentence' }),
+  msg({ message: 'Pink', context: 'in a sentence' }),
+  msg`Cyan`,
+  msg({ message: 'Orange', context: 'in a sentence' }),
+] as const;
 
 /** Each color also has a shape, to tell them apart without colors. */
 export function ColorShape({ color, size = 12 }: { color: number; size?: number }) {
@@ -28,17 +33,17 @@ export function cardName(c: Card): string {
   const color = c.color === null ? '' : tr(COLOR_NAMES[c.color]);
   switch (c.face) {
     case 'skip':
-      return t`Salta ${color}`.trim();
+      return t`${color} Skip`.trim();
     case 'reverse':
-      return t`Inverti ${color}`.trim();
+      return t`${color} Reverse`.trim();
     case 'draw2':
-      return t`Pesca 2 ${color}`.trim();
+      return t`${color} Draw 2`.trim();
     case 'wild':
-      return t`Cambia colore`;
+      return t`Change colour`;
     case 'wild4':
-      return t`Cambia colore + Pesca 4`;
+      return t`Change colour + Draw 4`;
     default:
-      return t`${ph({ n: c.face })} ${color}`.trim();
+      return t`${color} ${ph({ n: c.face })}`.trim();
   }
 }
 
@@ -63,7 +68,7 @@ function symbol(c: Card, size: number): ReactNode {
 
 interface Props {
   card: Card;
-  /** Chosen color (shown on Cambia colore cards on top of the discard pile). */
+  /** Chosen color (shown on Wild cards on top of the discard pile). */
   chosen?: number;
   playable?: boolean;
   dim?: boolean;

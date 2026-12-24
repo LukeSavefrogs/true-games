@@ -36,7 +36,7 @@ export function BriscolaLocal({ mode }: { mode: LocalMode }) {
     return (
       <div className="game-area bc-area">
         <div className="card stack center">
-          <h2>{vsCpu ? t`Quanti avversari?` : t`Quanti giocatori?`}</h2>
+          <h2>{vsCpu ? t`How many opponents?` : t`How many players?`}</h2>
           <div className="row">
             {(vsCpu ? [1, 3] : [2, 4]).map((k) => (
               <Button key={k} className="btn" style={{ minWidth: 64 }} onClick={() => setCount(k)}>
@@ -46,8 +46,8 @@ export function BriscolaLocal({ mode }: { mode: LocalMode }) {
           </div>
           <p className="hint">
             {vsCpu
-              ? t`Con 3 CPU giochi in coppia con quella di fronte a te.`
-              : t`In 4 si gioca a coppie: il 1° col 3°, il 2° col 4°.`}
+              ? t`With 3 CPUs you team up with the one sitting opposite you.`
+              : t`With 4 players you play in pairs: 1st with 3rd, 2nd with 4th.`}
           </p>
           <GameOptionsForm defs={BRISCOLA_OPTIONS} values={options} onChange={setOptions} />
         </div>
@@ -56,7 +56,7 @@ export function BriscolaLocal({ mode }: { mode: LocalMode }) {
   }
 
   const ids = vsCpu
-    ? ['tu', ...Array.from({ length: count }, (_, i) => `cpu${i + 1}`)]
+    ? ['you', ...Array.from({ length: count }, (_, i) => `cpu${i + 1}`)]
     : (marathon?.seats ?? Array.from({ length: count }, (_, i) => `p${i + 1}`));
   return (
     <SaveScope key={ids.join()} name="game">
@@ -81,12 +81,12 @@ function BriscolaLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
 
   const isCpu = (id: PlayerId) => id.startsWith('cpu');
   const name = (id: PlayerId) => {
-    if (id === 'tu') return t`Tu`;
+    if (id === 'you') return t`You`;
     if (isCpu(id)) {
       if (ids.length === 2) return 'CPU';
-      return id === 'cpu2' ? t`Compagno` : `CPU ${id.slice(3)}`;
+      return id === 'cpu2' ? t`Partner` : `CPU ${id.slice(3)}`;
     }
-    return t`Giocatore ${ph({ n: id.slice(1) })}`;
+    return t`Player ${ph({ n: id.slice(1) })}`;
   };
   const current = briscola.currentPlayer(state);
   const result = briscola.result(state);
@@ -124,13 +124,13 @@ function BriscolaLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
   }
 
   // Against the CPU you always see your own hand; on the same device, the hand of whoever's turn it is.
-  const viewer = vsCpu ? 'tu' : (current ?? revealed);
+  const viewer = vsCpu ? 'you' : (current ?? revealed);
   const view = briscolaView(state, viewer);
   const hidden = !vsCpu && current !== null && revealed !== current;
   const cover = hidden ? (
     <Button className="btn primary bc-pass" onClick={() => setRevealed(current)}>
-      <Hand size={20} /> {t`Passa il dispositivo a ${ph({ name: name(current) })}`}
-      <small>{t`Tocca per vedere le carte`}</small>
+      <Hand size={20} /> {t`Pass the device to ${ph({ name: name(current) })}`}
+      <small>{t`Tap to see the cards`}</small>
     </Button>
   ) : undefined;
 
@@ -149,26 +149,26 @@ function BriscolaLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
           </span>
         ))}
         <span>
-          {t`Pari`}: <b>{score.draw ?? 0}</b>
+          {t`Draws`}: <b>{score.draw ?? 0}</b>
         </span>
       </div>
       <BriscolaTable
         view={view}
         name={name}
-        you={vsCpu ? 'tu' : undefined}
+        you={vsCpu ? 'you' : undefined}
         canPlay={!!current && !isCpu(current) && !hidden}
         onPlay={(card) => current && play(card, current)}
         handCover={cover}
         paused={summary.open}
       />
       {summary.open && (
-        <BriscolaMatchDialog view={view} name={name} you={vsCpu ? 'tu' : undefined} onClose={summary.close} />
+        <BriscolaMatchDialog view={view} name={name} you={vsCpu ? 'you' : undefined} onClose={summary.close} />
       )}
-      {result && <LocalEnd result={result} name={name} you={vsCpu ? 'tu' : undefined} onRematch={rematch} />}
+      {result && <LocalEnd result={result} name={name} you={vsCpu ? 'you' : undefined} onRematch={rematch} />}
       <SetupButton onClick={onChange}>
-        {vsCpu ? t`Cambia numero di avversari` : t`Cambia numero di giocatori`}
+        {vsCpu ? t`Change number of opponents` : t`Change number of players`}
       </SetupButton>
-      {vsCpu && <p className="hint">{t`Le partite contro la CPU non assegnano punti in classifica.`}</p>}
+      {vsCpu && <p className="hint">{t`Games against the CPU do not count towards the leaderboard.`}</p>}
     </div>
   );
 }

@@ -46,9 +46,9 @@ function Playing({
   return (
     <>
       <p className="dp-status">
-        <span>{t`Turno ${turn} di ${turns}`}</span>
+        <span>{t`Turn ${turn} of ${turns}`}</span>
         <span className="with-icon">
-          <Check size={16} /> {t`Pronti: ${ready}/${total}`}
+          <Check size={16} /> {t`Ready: ${ready}/${total}`}
         </span>
       </p>
       {working ? (
@@ -71,7 +71,7 @@ function ReadySeats({ view, name, onTable }: { view: DrawPassView; name: (i: num
         id,
         color: SEAT_COLORS[i % SEAT_COLORS.length],
         value: view.ready[i] ? (
-          <Check size={16} className="dp-ready" aria-label={t`Pronto`} />
+          <Check size={16} className="dp-ready" aria-label={t`Ready`} />
         ) : (
           <Hourglass size={16} className="muted" aria-hidden />
         ),
@@ -91,14 +91,14 @@ function Waiting({ view, name }: { view: DrawPassView; name: (i: number) => stri
       <div className="dp-head">
         <h2>
           {view.me >= 0
-            ? t`Inviato! Aspettiamo gli altri…`
+            ? t`Sent! Waiting for the others…`
             : view.turn === 0
-              ? t`Tutti scrivono una frase…`
+              ? t`Everyone is writing a sentence…`
               : view.kind === 'text'
-                ? t`Tutti indovinano…`
-                : t`Tutti disegnano…`}
+                ? t`Everyone is guessing…`
+                : t`Everyone is drawing…`}
         </h2>
-        <TimerChip seconds={seconds} label={t`Tempo rimasto`} />
+        <TimerChip seconds={seconds} label={t`Time left`} />
       </div>
       <ReadySeats view={view} name={name} />
     </div>

@@ -110,12 +110,12 @@ export interface HabaneroRules {
 
 const TIMER_OPTION: GameOption = {
   id: 'timer',
-  label: msg('Tempo'),
+  label: msg('Time'),
   default: 'none',
   choices: [
-    { value: 'none', label: msg('Senza limiti') },
-    { value: '20', label: msg('A tempo: 20 secondi per mossa') },
-    { value: '40', label: msg('A tempo: 40 secondi per mossa') },
+    { value: 'none', label: msg('No limits') },
+    { value: '20', label: msg('Timed: 20 seconds per move') },
+    { value: '40', label: msg('Timed: 40 seconds per move') },
   ],
 };
 
@@ -610,58 +610,58 @@ export const habanero: TurnBasedGame<HabaneroState, HabaneroMove> = {
   },
 
   checkMove(s, move, player) {
-    if (s.phase === 'over') return fail(msg('La partita è finita'));
+    if (s.phase === 'over') return fail(msg('The game is over'));
     const me = s.players.indexOf(player);
-    if (me < 0) return fail(msg('Non partecipi a questa partita'));
-    if (!s.alive[me]) return fail(msg('Sei fuori dalla partita'));
-    if (typeof move !== 'object' || move === null) return fail(msg('Mossa non valida'));
+    if (me < 0) return fail(msg("You're not playing in this game"));
+    if (!s.alive[me]) return fail(msg("You're out of the game"));
+    if (typeof move !== 'object' || move === null) return fail(msg('Invalid move'));
     const m = move as Record<string, unknown>;
     const hand = s.hands[me];
 
     if (m.type === 'spit') {
       const card = hand.find((c) => c.id === m.card);
-      if (!card || card.kind !== 'spit') return fail(msg('Non hai questa carta'));
-      if ((s.phase !== 'pending' && s.phase !== 'flame') || !s.pending) return fail(msg('Non c’è niente da annullare'));
-      if (!habaneroCanSpit(s, me)) return fail(msg('Non puoi annullare la tua stessa carta'));
-      if (answerLocked(s)) return fail(msg('Qualcuno ha appena sputato: aspetta un attimo'));
+      if (!card || card.kind !== 'spit') return fail(msg("You don't have this card"));
+      if ((s.phase !== 'pending' && s.phase !== 'flame') || !s.pending) return fail(msg("There's nothing to cancel"));
+      if (!habaneroCanSpit(s, me)) return fail(msg("You can't cancel your own card"));
+      if (answerLocked(s)) return fail(msg('Someone just spat: wait a moment'));
       return { ok: true, move: { type: 'spit', card: card.id } };
     }
 
     if (m.type === 'pass') {
-      if (!habaneroWaitingFor(s).includes(me)) return fail(msg('Non c’è niente a cui rispondere'));
-      if (answerLocked(s)) return fail(msg('Qualcuno ha appena sputato: aspetta un attimo'));
+      if (!habaneroWaitingFor(s).includes(me)) return fail(msg("There's nothing to answer"));
+      if (answerLocked(s)) return fail(msg('Someone just spat: wait a moment'));
       return { ok: true, move: { type: 'pass' } };
     }
 
     if (m.type === 'discard') {
-      if (s.phase !== 'discard' || !s.discarding?.includes(me)) return fail(msg('Non devi scartare nessuna carta'));
+      if (s.phase !== 'discard' || !s.discarding?.includes(me)) return fail(msg("You don't have to discard a card"));
       const card = hand.find((c) => c.id === m.card);
-      if (!card) return fail(msg('Non hai questa carta'));
+      if (!card) return fail(msg("You don't have this card"));
       return { ok: true, move: { type: 'discard', card: card.id } };
     }
 
-    if (habaneroActor(s) !== me && (habaneroActor(s) !== null || s.turn !== me)) return fail(msg('Non è il tuo turno'));
+    if (habaneroActor(s) !== me && (habaneroActor(s) !== null || s.turn !== me)) return fail(msg("It's not your turn"));
     switch (m.type) {
       case 'take':
-        if (s.phase !== 'flame') return fail(msg('Non c’è niente a cui rispondere'));
+        if (s.phase !== 'flame') return fail(msg("There's nothing to answer"));
         return { ok: true, move: { type: 'take' } };
       case 'raise': {
-        if (s.phase !== 'flame') return fail(msg('Non c’è niente a cui rispondere'));
+        if (s.phase !== 'flame') return fail(msg("There's nothing to answer"));
         const card = hand.find((c) => c.id === m.card);
-        if (!card || card.kind !== 'flame') return fail(msg('Non hai questa carta'));
+        if (!card || card.kind !== 'flame') return fail(msg("You don't have this card"));
         if (!isIndex(m.target, s.players.length) || !habaneroFlameTargets(s, me).includes(m.target)) {
-          return fail(msg('Scegli un avversario ancora in gioco'));
+          return fail(msg('Choose an opponent who is still in the game'));
         }
         return { ok: true, move: { type: 'raise', card: card.id, target: m.target } };
       }
       case 'play': {
-        if (s.phase !== 'play') return fail(msg('Aspetta che la carta giocata faccia effetto'));
+        if (s.phase !== 'play') return fail(msg('Wait for the card played to take effect'));
         const card = hand.find((c) => c.id === m.card);
-        if (!card) return fail(msg('Non hai questa carta'));
-        if (!isHabaneroAction(card.kind)) return fail(msg('Questa carta non si gioca così'));
+        if (!card) return fail(msg("You don't have this card"));
+        if (!isHabaneroAction(card.kind)) return fail(msg("This card isn't played like that"));
         if (card.kind === 'flame') {
           if (!isIndex(m.target, s.players.length) || !habaneroFlameTargets(s, me).includes(m.target)) {
-            return fail(msg('Scegli un avversario ancora in gioco'));
+            return fail(msg('Choose an opponent who is still in the game'));
           }
           return { ok: true, move: { type: 'play', card: card.id, target: m.target } };
         }
@@ -670,19 +670,19 @@ export const habanero: TurnBasedGame<HabaneroState, HabaneroMove> = {
             !isIndex(m.target, s.players.length) ||
             !habaneroTargets({ alive: s.alive, counts: counts(s) }, me).includes(m.target)
           ) {
-            return fail(msg('Scegli un avversario con delle carte'));
+            return fail(msg('Choose an opponent who has cards'));
           }
           if (card.kind === 'steal') return { ok: true, move: { type: 'play', card: card.id, target: m.target } };
-          if (!habaneroCanDeclare(m.declared)) return fail(msg('Scegli la carta da dichiarare'));
+          if (!habaneroCanDeclare(m.declared)) return fail(msg('Choose the card to name'));
           return { ok: true, move: { type: 'play', card: card.id, target: m.target, declared: m.declared } };
         }
         return { ok: true, move: { type: 'play', card: card.id } };
       }
       case 'draw':
-        if (s.phase !== 'play') return fail(msg('Aspetta che la carta giocata faccia effetto'));
+        if (s.phase !== 'play') return fail(msg('Wait for the card played to take effect'));
         return { ok: true, move: { type: 'draw' } };
       case 'arrange': {
-        if (s.phase !== 'arrange') return fail(msg('Non puoi riordinare il mazzo adesso'));
+        if (s.phase !== 'arrange') return fail(msg("You can't reorder the deck now"));
         const k = Math.min(HABANERO_PEEK, s.deck.length);
         const order = m.order;
         if (
@@ -691,16 +691,16 @@ export const habanero: TurnBasedGame<HabaneroState, HabaneroMove> = {
           !order.every((i) => isIndex(i, k)) ||
           new Set(order).size !== k
         ) {
-          return fail(msg('Ordine non valido'));
+          return fail(msg('Invalid order'));
         }
         return { ok: true, move: { type: 'arrange', order: order as number[] } };
       }
       case 'insert':
-        if (s.phase !== 'insert') return fail(msg('Non hai un Habanero da rimettere nel mazzo'));
-        if (!isIndex(m.pos, s.deck.length + 1)) return fail(msg('Posizione non valida'));
+        if (s.phase !== 'insert') return fail(msg('You have no Habanero to put back in the deck'));
+        if (!isIndex(m.pos, s.deck.length + 1)) return fail(msg('Invalid position'));
         return { ok: true, move: { type: 'insert', pos: m.pos } };
     }
-    return fail(msg('Mossa non valida'));
+    return fail(msg('Invalid move'));
   },
 
   applyMove(prev, move, player) {

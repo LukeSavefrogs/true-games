@@ -23,10 +23,10 @@ interface Props {
 
 /** One step of the last move, told in a few words. */
 function effectText(e: GooseEffect, name: (i: number) => string): string {
-  if (e.kind === 'bounce') return t`Troppo lungo: rimbalza indietro dall'arrivo`;
-  if (e.kind === 'finish') return t`Arrivo!`;
+  if (e.kind === 'bounce') return t`Too far: bounces back off the finish`;
+  if (e.kind === 'finish') return t`Finish!`;
   if (e.kind === 'well' && e.freed !== undefined) {
-    return t`${ph({ square: gooseSquareLabel(e.square) })}: ${ph({ name: name(e.freed) })} è libero`;
+    return t`${ph({ square: gooseSquareLabel(e.square) })}: ${ph({ name: name(e.freed) })} is free`;
   }
   return gooseSquareLabel(e.square);
 }
@@ -52,23 +52,22 @@ export function GooseTable({ state, name, controls, you, onMove, onBusy }: Props
   if (state.winner !== null && !busy) {
     status = (
       <>
-        {isYou(state.winner) ? t`Hai vinto!` : t`Vince ${ph({ name: nameOf(state.winner) })}!`}{' '}
-        <PartyPopper size={20} />
+        {isYou(state.winner) ? t`You won!` : t`${ph({ name: nameOf(state.winner) })} wins!`} <PartyPopper size={20} />
       </>
     );
   } else if (rolling) {
-    status = t`I dadi rotolano…`;
+    status = t`The dice are rolling…`;
   } else if (walking && last) {
     const total = last.dice[0] + last.dice[1];
     status = isYou(last.player)
-      ? t`Hai fatto ${ph({ total })}`
-      : t`${ph({ name: nameOf(last.player) })} ha fatto ${ph({ total })}`;
+      ? t`You rolled ${ph({ total })}`
+      : t`${ph({ name: nameOf(last.player) })} rolled ${ph({ total })}`;
   } else {
     status = isYou(state.turn)
-      ? t`Tocca a te: lancia i dadi`
+      ? t`Your turn: roll the dice`
       : mine
-        ? t`${ph({ name: nameOf(state.turn) })}: lancia i dadi`
-        : t`Tocca a ${ph({ name: nameOf(state.turn) })}…`;
+        ? t`${ph({ name: nameOf(state.turn) })}: roll the dice`
+        : t`${ph({ name: nameOf(state.turn) })}'s turn…`;
   }
 
   // What the last move did, once the pawn has arrived.
@@ -77,11 +76,11 @@ export function GooseTable({ state, name, controls, you, onMove, onBusy }: Props
     const total = last.dice[0] + last.dice[1];
     notes.push(
       isYou(last.player)
-        ? t`Hai fatto ${ph({ total })}`
-        : t`${ph({ name: nameOf(last.player) })} ha fatto ${ph({ total })}`,
+        ? t`You rolled ${ph({ total })}`
+        : t`${ph({ name: nameOf(last.player) })} rolled ${ph({ total })}`,
     );
     for (const e of last.effects) notes.push(effectText(e, nameOf));
-    for (const i of last.skipped) notes.push(t`${ph({ name: nameOf(i) })} salta il turno`);
+    for (const i of last.skipped) notes.push(t`${ph({ name: nameOf(i) })} misses a turn`);
   }
 
   const dice = rolling ? tumble : (last?.dice ?? [1, 1]);
@@ -102,12 +101,12 @@ export function GooseTable({ state, name, controls, you, onMove, onBusy }: Props
               {state.wait[i] > 0 && (
                 <>
                   {' '}
-                  <Hourglass size={12} aria-label={t`Turni da saltare`} /> {state.wait[i]}
+                  <Hourglass size={12} aria-label={t`Turns to miss`} /> {state.wait[i]}
                 </>
               )}
             </>
           ),
-          valueLabel: t`Casella`,
+          valueLabel: t`Square`,
         }))}
         name={name}
         you={you}
@@ -122,7 +121,7 @@ export function GooseTable({ state, name, controls, you, onMove, onBusy }: Props
             shown={shown}
             active={active}
             colorOf={(i) => i}
-            labels={state.players.map((_, i) => (isYou(i) ? t`Tu` : nameOf(i).slice(0, 8)))}
+            labels={state.players.map((_, i) => (isYou(i) ? t`You` : nameOf(i).slice(0, 8)))}
           />
         </div>
         <div className="goose-controls card">
@@ -137,12 +136,12 @@ export function GooseTable({ state, name, controls, you, onMove, onBusy }: Props
                 className={`goose-dice dice-roll tilted c${canRoll ? state.turn : (last?.player ?? state.turn)} ${canRoll ? 'ready' : busy ? '' : 'waiting'} ${last ? '' : 'idle'}`}
                 disabled={!canRoll}
                 onClick={() => onMove({ type: 'roll' })}
-                aria-label={canRoll ? t`Lancia i dadi` : t`Dadi: ${ph({ a: dice[0] })} e ${ph({ b: dice[1] })}`}
+                aria-label={canRoll ? t`Roll the dice` : t`Dice: ${ph({ a: dice[0] })} and ${ph({ b: dice[1] })}`}
               >
                 <DieFace value={dice[0]} rolling={rolling} tinted />
                 <DieFace value={dice[1]} rolling={rolling} tinted />
               </Button>
-              <span className={`dice-hint ${canRoll ? '' : 'off'}`}>{t`Tocca i dadi per lanciarli`}</span>
+              <span className={`dice-hint ${canRoll ? '' : 'off'}`}>{t`Tap the dice to roll them`}</span>
             </div>
           </div>
         </div>

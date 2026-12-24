@@ -53,7 +53,7 @@ export function FilterMenu<C extends string>({
   const toggleRef = useRef<HTMLButtonElement>(null);
   const active = players.length + selectedCategories.length;
 
-  const playersLabel = (n: number) => plural(n, { one: '# giocatore', other: '# giocatori' });
+  const playersLabel = (n: number) => plural(n, { one: '# player', other: '# players' });
 
   return (
     <div className={stuck ? 'catalog-filters stuck' : 'catalog-filters'}>
@@ -61,7 +61,7 @@ export function FilterMenu<C extends string>({
         <div className="filter-row" ref={rowRef}>
           {children}
           <Popover.Trigger ref={toggleRef} className={active ? 'filter-toggle on' : 'filter-toggle'}>
-            <SlidersHorizontal size={16} aria-hidden /> {t`Filtri`}
+            <SlidersHorizontal size={16} aria-hidden /> {t`Filters`}
             {active > 0 && <span className="filter-count">{active}</span>}
           </Popover.Trigger>
         </div>
@@ -74,12 +74,12 @@ export function FilterMenu<C extends string>({
             positionMethod="fixed"
             className="filter-positioner"
           >
-            <Popover.Popup className="filter-panel" aria-label={t`Filtri`}>
-              <h2>{t`Giocatori`}</h2>
+            <Popover.Popup className="filter-panel" aria-label={t`Filters`}>
+              <h2>{t`Players`}</h2>
               <ToggleGroup
                 multiple
                 className="segmented"
-                aria-label={t`Numero di giocatori`}
+                aria-label={t`Number of players`}
                 value={players.length ? players.map(String) : [ALL]}
               >
                 <Toggle
@@ -87,7 +87,7 @@ export function FilterMenu<C extends string>({
                   className={players.length === 0 ? 'active' : ''}
                   onPressedChange={() => onPlayers([])}
                 >
-                  {t`Tutti`}
+                  {t`All`}
                 </Toggle>
                 {playerCounts.map((n) => (
                   <Toggle
@@ -101,11 +101,11 @@ export function FilterMenu<C extends string>({
                   </Toggle>
                 ))}
               </ToggleGroup>
-              <h2>{t`Categoria`}</h2>
+              <h2>{t`Category`}</h2>
               <ToggleGroup
                 multiple
                 className="chips"
-                aria-label={t`Categoria`}
+                aria-label={t`Category`}
                 value={selectedCategories.length ? selectedCategories : ([ALL] as string[])}
               >
                 <Toggle
@@ -113,7 +113,7 @@ export function FilterMenu<C extends string>({
                   className={selectedCategories.length === 0 ? 'active' : ''}
                   onPressedChange={() => onCategories([])}
                 >
-                  {t`Tutte`}
+                  {t({ message: 'All', context: 'feminine' })}
                 </Toggle>
                 {categories.map(({ value, label, icon: Icon }) => (
                   <Toggle
@@ -138,10 +138,10 @@ export function FilterMenu<C extends string>({
                     onCategories([]);
                   }}
                 >
-                  {t`Azzera`}
+                  {t`Reset`}
                 </Button>
                 <Popover.Close className="btn primary">
-                  <Check size={16} aria-hidden /> {plural(results, { one: 'Mostra # gioco', other: 'Mostra # giochi' })}
+                  <Check size={16} aria-hidden /> {plural(results, { one: 'Show # game', other: 'Show # games' })}
                 </Popover.Close>
               </div>
             </Popover.Popup>
@@ -153,7 +153,7 @@ export function FilterMenu<C extends string>({
           {players.map((n) => (
             <Button
               key={n}
-              aria-label={t`Togli il filtro ${ph({ filter: playersLabel(n) })}`}
+              aria-label={t`Remove the filter ${ph({ filter: playersLabel(n) })}`}
               onClick={() => {
                 onPlayers(players.filter((p) => p !== n));
                 toggleRef.current?.focus();
@@ -167,7 +167,7 @@ export function FilterMenu<C extends string>({
             .map(({ value, label }) => (
               <Button
                 key={value}
-                aria-label={t`Togli il filtro ${ph({ filter: tr(label) })}`}
+                aria-label={t`Remove the filter ${ph({ filter: tr(label) })}`}
                 onClick={() => {
                   onCategories(selectedCategories.filter((c) => c !== value));
                   toggleRef.current?.focus();

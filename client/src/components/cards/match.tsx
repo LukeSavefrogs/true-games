@@ -48,12 +48,12 @@ export function MatchBar({ match, sides }: { match: MatchProgress; sides: MatchS
   return (
     <div className="match-bar">
       <span className="muted">
-        {matchWinner(match) === null ? t`Mano ${ph({ round: matchRound(match) })} · al meglio di 3` : t`Al meglio di 3`}
+        {matchWinner(match) === null ? t`Hand ${ph({ round: matchRound(match) })} · best of 3` : t`Best of 3`}
       </span>
       {sides.map((side, i) => (
         <span key={i} className="match-side" style={{ ['--c' as string]: side.color }}>
           {side.name}
-          <span className="match-dots" aria-label={t`Mani vinte: ${ph({ n: match.wins[i] })}`}>
+          <span className="match-dots" aria-label={t`Hands won: ${ph({ n: match.wins[i] })}`}>
             {Array.from({ length: MATCH_WINS }, (_, k) => (
               <i key={k} className={k < match.wins[i] ? 'won' : ''} />
             ))}
@@ -79,17 +79,17 @@ export function MatchDialog({ match, sides, hint, onClose }: DialogProps) {
   const lastHand = match.hands[last - 1];
   return (
     <Window
-      label={t`Fine mano ${ph({ round: last })}`}
+      label={t`End of hand ${ph({ round: last })}`}
       className="card match-summary stack"
       keepOnTapOutside
       onClose={onClose}
     >
-      <h2>{done ? t`Fine partita` : t`Fine mano ${ph({ round: last })}`}</h2>
+      <h2>{done ? t`Game over` : t`End of hand ${ph({ round: last })}`}</h2>
       {!done && (
         <p className="match-outcome">
           {lastHand.winner === null
-            ? t`Mano pari: non conta per nessuno.`
-            : t`Mano a ${ph({ name: sides[lastHand.winner].name })}.`}
+            ? t`Tied hand: it counts for nobody.`
+            : t`Hand to ${ph({ name: sides[lastHand.winner].name })}.`}
         </p>
       )}
       <table>
@@ -106,7 +106,7 @@ export function MatchDialog({ match, sides, hint, onClose }: DialogProps) {
         <tbody>
           {match.hands.map((hand, h) => (
             <tr key={h}>
-              <th scope="row">{t`Mano ${ph({ round: h + 1 })}`}</th>
+              <th scope="row">{t`Hand ${ph({ round: h + 1 })}`}</th>
               {hand.scores.map((score, i) => (
                 <td key={i} className={hand.winner === i ? 'won' : ''}>
                   {score}
@@ -115,7 +115,7 @@ export function MatchDialog({ match, sides, hint, onClose }: DialogProps) {
             </tr>
           ))}
           <tr className="match-total">
-            <th scope="row">{t`Mani vinte`}</th>
+            <th scope="row">{t`Hands won`}</th>
             {match.wins.map((w, i) => (
               <td key={i}>
                 <b>{w}</b>
@@ -125,10 +125,10 @@ export function MatchDialog({ match, sides, hint, onClose }: DialogProps) {
         </tbody>
       </table>
       <p className="hint">
-        {hint} {t`Vince la partita chi vince per primo ${ph({ n: MATCH_WINS })} mani; una mano pari non conta.`}
+        {hint} {t`The first to win ${ph({ n: MATCH_WINS })} hands wins the game; a tied hand doesn't count.`}
       </p>
       <Button className="btn primary" onClick={onClose}>
-        {done ? t`Chiudi` : t`Continua`}
+        {done ? t`Close` : t`Continue`}
       </Button>
     </Window>
   );

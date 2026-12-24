@@ -3,7 +3,7 @@ import type { CSSProperties } from 'react';
 import { cardImage, piacentineName } from '../../components/cards/piacentine';
 import { Button } from '../../components/ui/Button';
 
-/** "7 di coppe", "Re di spade"… */
+/** "7 of cups", "King of swords"… */
 export const cardName = (c: Card) => piacentineName(cardSuit(c), cardRank(c), true);
 
 function Face({ card }: { card: Card }) {

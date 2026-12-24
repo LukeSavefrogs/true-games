@@ -11,7 +11,7 @@ export function ShareProfile({ username }: { username: string }) {
 
   async function share() {
     const url = location.origin + profilePath(username);
-    if (!(await shareLink(url, t`Il profilo di ${ph({ name: username })}`))) return;
+    if (!(await shareLink(url, t`${ph({ name: username })}'s profile`))) return;
     setCopied(true);
     setTimeout(() => setCopied(false), 1500);
   }
@@ -20,13 +20,13 @@ export function ShareProfile({ username }: { username: string }) {
     <>
       <Button
         className="profile-share"
-        title={copied ? undefined : t`Condividi profilo`}
-        aria-label={copied ? t`Link copiato` : t`Condividi profilo`}
+        title={copied ? undefined : t`Share profile`}
+        aria-label={copied ? t`Link copied` : t`Share profile`}
         onClick={() => void share()}
       >
         {copied ? (
           <>
-            <Check size={18} /> {t`Link copiato`}
+            <Check size={18} /> {t`Link copied`}
           </>
         ) : (
           <Share2 size={18} />
@@ -34,7 +34,7 @@ export function ShareProfile({ username }: { username: string }) {
       </Button>
       {/* Always there, so screen readers announce the text when it appears. */}
       <span className="sr-only" role="status">
-        {copied && t`Link copiato`}
+        {copied && t`Link copied`}
       </span>
     </>
   );

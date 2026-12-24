@@ -43,83 +43,81 @@ export function GooseRules() {
   const well = GOOSE_WELL_TURNS;
   return (
     <RulesSections
-      goal={<p>{t`Arrivare per primo alla casella ${goal}, in fondo al percorso a spirale.`}</p>}
+      goal={<p>{t`Be the first to reach square ${goal}, at the end of the spiral path.`}</p>}
       play={
         <>
           <p>
-            {t`Si gioca da 2 a 4, ognuno con la sua pedina. A turno lanci i due dadi e avanzi di tante caselle quanto è la loro somma. Alcune caselle hanno un effetto:`}
+            {t`2 to 4 players, each with a pawn. In turn you roll the two dice and move forward as many squares as their sum. Some squares have an effect:`}
           </p>
           <ul className="rules-tiles">
             <li>
               <Dices size={26} />
               <span>
                 <Trans>
-                  Per arrivare serve il numero <b>esatto</b>: i passi in più li fai all'indietro, rimbalzando
-                  dall'arrivo.
+                  To finish you need the <b>exact</b> number: extra steps are walked backwards, bouncing off the finish.
                 </Trans>
               </span>
             </li>
             <Tile icon={GooseIcon}>
               <Trans>
-                <b>Oca</b> ({geese}): avanzi di nuovo dello stesso numero, raddoppiando il lancio.
+                <b>Goose</b> ({geese}): move again by the same number, doubling your roll.
               </Trans>
             </Tile>
             <Tile icon={LadderIcon}>
               <Trans>
-                <b>Scala</b> ({ladders}): ai piedi sali subito in cima, ma se ti fermi in cima scendi giù.
+                <b>Ladder</b> ({ladders}): at its foot you climb straight to the top, but if you stop at the top you
+                slide down.
               </Trans>
             </Tile>
             <Tile icon={BridgeIcon}>
               <Trans>
-                <b>Ponte</b>: passi il fiume e vai avanti fino alla casella indicata.
+                <b>Bridge</b>: cross the river and go forward to the square shown.
               </Trans>
             </Tile>
             <Tile icon={ArrowIcon}>
               <Trans>
-                <b>Avanti</b>: vai alla casella indicata dalla freccia.
+                <b>Forward</b>: go to the square shown by the arrow.
               </Trans>
             </Tile>
             <Tile icon={BackIcon}>
               <Trans>
-                <b>Indietro</b>: torni alla casella indicata dalla freccia.
+                <b>Back</b>: go back to the square shown by the arrow.
               </Trans>
             </Tile>
             <Tile icon={MazeIcon}>
               <Trans>
-                <b>Labirinto</b>: ti perdi e torni indietro.
+                <b>Maze</b>: you get lost and go back.
               </Trans>
             </Tile>
             <Tile icon={SkullIcon}>
               <Trans>
-                <b>Scheletro</b>: ricominci dalla casella 1.
+                <b>Skeleton</b>: start again from square 1.
               </Trans>
             </Tile>
             <Tile icon={InnIcon}>
               <Trans>
-                <b>Locanda</b>: resti fermo 1 turno.
+                <b>Inn</b>: miss 1 turn.
               </Trans>
             </Tile>
             <Tile icon={PrisonIcon}>
               <Trans>
-                <b>Prigione</b>: resti fermo 2 turni.
+                <b>Prison</b>: miss 2 turns.
               </Trans>
             </Tile>
             <Tile icon={WellIcon}>
               <Trans>
-                <b>Pozzo</b>: resti fermo finché un altro giocatore non ci cade e ti libera, al massimo {well} turni.
+                <b>Well</b>: you're stuck until another player falls in and frees you, {well} turns at most.
               </Trans>
             </Tile>
             <li>
               <Undo2 size={26} />
-              <span>{t`Chi deve stare fermo salta il turno: i dadi passano al giocatore dopo.`}</span>
+              <span>{t`Whoever must stay still misses their turn: the dice pass to the next player.`}</span>
             </li>
           </ul>
-          <p>{t`Gli effetti valgono anche quando ci arrivi con un'oca o rimbalzando.`}</p>
+          <p>{t`Effects also apply when you land there with a goose or by bouncing.`}</p>
         </>
       }
-      win={
-        <p>{t`Vince chi arriva per primo esattamente sulla casella ${goal}. Non ci sono punti: conta solo arrivare.`}</p>
-      }
+      win={<p>{t`The first to land exactly on square ${goal} wins. There are no points: only finishing counts.`}</p>}
     />
   );
 }

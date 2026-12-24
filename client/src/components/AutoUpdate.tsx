@@ -66,11 +66,11 @@ export function UpdateToast() {
     <div className="toast">
       <span className="toast-text">
         <b className="with-icon">
-          <RefreshCw size={16} /> {t`È pronta una nuova versione del sito`}
+          <RefreshCw size={16} /> {t`A new version of the site is ready`}
         </b>
-        <span>{t`Si aggiornerà da sola quando esci dalla partita.`}</span>
+        <span>{t`It will update by itself when you leave the game.`}</span>
       </span>
-      <Button className="icon-btn" onClick={() => setClosed(true)} aria-label={t`Chiudi`}>
+      <Button className="icon-btn" onClick={() => setClosed(true)} aria-label={t`Close`}>
         <X size={18} />
       </Button>
     </div>

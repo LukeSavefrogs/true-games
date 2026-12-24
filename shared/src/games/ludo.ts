@@ -108,24 +108,24 @@ export const ludo: TurnBasedGame<LudoState, LudoMove> = {
   currentPlayer: (s) => (s.winner !== null ? null : s.players[s.turn]),
 
   checkMove(s, move, player) {
-    if (s.winner !== null) return fail(msg('La partita è finita'));
-    if (s.players[s.turn] !== player) return fail(msg('Non è il tuo turno'));
-    if (typeof move !== 'object' || move === null) return fail(msg('Mossa non valida'));
+    if (s.winner !== null) return fail(msg('The game is over'));
+    if (s.players[s.turn] !== player) return fail(msg("It's not your turn"));
+    if (typeof move !== 'object' || move === null) return fail(msg('Invalid move'));
     const m = move as { type?: unknown; token?: unknown };
     if (m.type === 'roll') {
-      if (s.dice !== null) return fail(msg('Devi prima muovere una pedina'));
+      if (s.dice !== null) return fail(msg('Move a token first'));
       return { ok: true, move: { type: 'roll' } };
     }
     if (m.type === 'move') {
-      if (s.dice === null) return fail(msg('Prima tira il dado'));
+      if (s.dice === null) return fail(msg('Roll the die first'));
       const token = m.token;
       if (typeof token !== 'number' || !Number.isInteger(token) || token < 0 || token >= LUDO_TOKENS) {
-        return fail(msg('Pedina non valida'));
+        return fail(msg('Invalid token'));
       }
-      if (!ludoLegalTokens(s).includes(token)) return fail(msg('Questa pedina non può muoversi'));
+      if (!ludoLegalTokens(s).includes(token)) return fail(msg("This token can't move"));
       return { ok: true, move: { type: 'move', token } };
     }
-    return fail(msg('Mossa non valida'));
+    return fail(msg('Invalid move'));
   },
 
   applyMove(s, move) {

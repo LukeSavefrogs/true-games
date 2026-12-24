@@ -132,7 +132,7 @@ export async function enablePush(): Promise<string | null> {
     // E.g. the push service can't be reached, or a private window (Chrome has no push there).
     console.error('Turning on notifications failed', e);
     set('off');
-    return t`Non è stato possibile attivare le notifiche su questo browser`;
+    return t`Couldn't turn on notifications in this browser`;
   }
 }
 

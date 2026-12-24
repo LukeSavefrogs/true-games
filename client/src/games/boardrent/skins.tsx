@@ -188,16 +188,16 @@ const CLASSIC_SQUARES: Partial<Record<number, GameIcon>> = {
 const classic = skin('classic', {
   className: '',
   pawns: [
-    { icon: Cat, name: () => t`Gatto` },
-    { icon: Car, name: () => t`Auto` },
-    { icon: Dog, name: () => t`Cane` },
-    { icon: Bird, name: () => t`Uccello` },
-    { icon: Sailboat, name: () => t`Barca` },
-    { icon: Rabbit, name: () => t`Coniglio` },
-    { icon: Turtle, name: () => t`Tartaruga` },
-    { icon: Rocket, name: () => t`Razzo` },
-    { icon: Squirrel, name: () => t`Scoiattolo` },
-    { icon: Plane, name: () => t`Aereo` },
+    { icon: Cat, name: () => t`Cat` },
+    { icon: Car, name: () => t`Car` },
+    { icon: Dog, name: () => t`Dog` },
+    { icon: Bird, name: () => t`Bird` },
+    { icon: Sailboat, name: () => t`Boat` },
+    { icon: Rabbit, name: () => t`Bunny` },
+    { icon: Turtle, name: () => t`Turtle` },
+    { icon: Rocket, name: () => t`Rocket` },
+    { icon: Squirrel, name: () => t`Squirrel` },
+    { icon: Plane, name: () => t`Plane` },
   ],
   house: House,
   hotel: Hotel,
@@ -209,41 +209,41 @@ const classic = skin('classic', {
   coin: '$',
   words: {
     level: (level) =>
-      level === BOARD_RENT_HOTEL ? t`albergo` : plural(level, { 0: 'nessuna casa', one: '# casa', other: '# case' }),
-    hotel: () => t`albergo`,
-    houses: (n) => t`case: ${n}`,
-    withHouses: (n) => plural(n, { one: 'Con # casa', other: 'Con # case' }),
-    withHotel: () => t`Con albergo`,
-    withStations: (n) => plural(n, { one: 'Con # stazione', other: 'Con # stazioni' }),
-    buildCost: (amount) => t`Costo casa / albergo: ${amount} ciascuno`,
-    eachBuilding: (amount) => t`Ogni casa o albergo: ${amount}`,
+      level === BOARD_RENT_HOTEL ? t`hotel` : plural(level, { 0: 'no houses', one: '# house', other: '# houses' }),
+    hotel: () => t`hotel`,
+    houses: (n) => t`houses: ${n}`,
+    withHouses: (n) => plural(n, { one: 'With # house', other: 'With # houses' }),
+    withHotel: () => t`With a hotel`,
+    withStations: (n) => plural(n, { one: 'With # station', other: 'With # stations' }),
+    buildCost: (amount) => t`House / hotel cost: ${amount} each`,
+    eachBuilding: (amount) => t`Each house or hotel: ${amount}`,
     buildEvenly: () =>
-      t`Costruisci in modo uniforme: prima una casa su ogni proprietà del gruppo, poi la seconda. Dopo 4 case viene l'albergo. Vendendo riprendi metà del costo.`,
+      t`Build evenly: first one house on each property of the group, then the second. After 4 houses comes the hotel. Selling gives back half the cost.`,
     buildWhereStopped: () =>
-      t`Puoi costruire solo sulla proprietà dove ti sei appena fermato, se hai tutto il gruppo. Dopo 4 case viene l'albergo. Vendendo riprendi metà del costo.`,
+      t`You can only build on the property where you have just stopped, if you own the whole group. After 4 houses comes the hotel. Selling gives back half the cost.`,
     raiseHint: () =>
-      t`Scegli le case da vendere e le proprietà da ipotecare: si fa tutto insieme. Per ipotecare un gruppo, prima vendi tutte le sue case.`,
-    keepHouse: (name) => t`Tieni la casa su ${name}`,
-    housesSold: (n) => plural(n, { one: '# casa venduta', other: '# case vendute' }),
-    debtHint: (missing, worth) => t`Ti mancano ${missing}: vendi case o ipoteca. Puoi ricavare in tutto ${worth}.`,
-    salary: (name, amount) => t`${name}: passaggio dal Via!, +${amount}`,
-    inJail: () => t`In prigione`,
-    youInJail: () => t`Sei in prigione`,
-    ownerInJail: () => t`proprietario in prigione: niente affitto`,
-    noRent: () => t`in prigione, non si paga affitto`,
-    spared: (name, square, owner) => t`${name}: niente affitto per ${square}, ${owner} in prigione`,
-    jailed: (name) => t`${name}: in prigione`,
-    stuck: (name, [a, b]) => t`${name}: dadi ${a}+${b}, ancora in prigione`,
+      t`Choose the houses to sell and the properties to mortgage: it all happens at once. To mortgage a group, sell all its houses first.`,
+    keepHouse: (name) => t`Keep the house on ${name}`,
+    housesSold: (n) => plural(n, { one: '# house sold', other: '# houses sold' }),
+    debtHint: (missing, worth) => t`You're ${missing} short: sell houses or mortgage. You can raise ${worth} in all.`,
+    salary: (name, amount) => t`${name}: past Go!, +${amount}`,
+    inJail: () => t`In prison`,
+    youInJail: () => t`You're in prison`,
+    ownerInJail: () => t`owner in prison: no rent`,
+    noRent: () => t`in prison, no rent is due`,
+    spared: (name, square, owner) => t`${name}: no rent for ${square}, ${owner} in prison`,
+    jailed: (name) => t`${name}: to prison`,
+    stuck: (name, [a, b]) => t`${name}: dice ${a}+${b}, still in prison`,
     freed: (name, how) =>
       how === 'double'
-        ? t`${name}: fuori di prigione con un doppio`
+        ? t`${name}: out of prison with a double`
         : how === 'fee'
-          ? t`${name}: fuori di prigione a pagamento`
-          : t`${name}: fuori di prigione con la carta`,
-    jailFee: () => t`Uscita di prigione`,
-    freeCards: () => t`Uscite gratis di prigione`,
-    freeCardsCount: (cards) => t`Uscite gratis di prigione: ${cards}`,
-    freeCardsOf: (title) => t`${title}: uscite gratis di prigione`,
+          ? t`${name}: out of prison by paying`
+          : t`${name}: out of prison with the card`,
+    jailFee: () => t`Getting out of prison`,
+    freeCards: () => t`Get out of prison free cards`,
+    freeCardsCount: (cards) => t`Get out of prison free cards: ${cards}`,
+    freeCardsOf: (title) => t`${title}: get out of prison free cards`,
   },
 });
 
@@ -264,14 +264,14 @@ const SWEETS_SQUARES: Partial<Record<number, GameIcon>> = {
 const sweets = skin('sweets', {
   className: 'sweets',
   pawns: [
-    { icon: Whisk, name: () => t`Frusta` },
-    { icon: RollingPin, name: () => t`Mattarello` },
+    { icon: Whisk, name: () => t`Whisk` },
+    { icon: RollingPin, name: () => t`Rolling pin` },
     { icon: Cupcake, name: () => t`Cupcake` },
     { icon: Macaron, name: () => t`Macaron` },
-    { icon: Teaspoon, name: () => t`Cucchiaino` },
-    { icon: ChefHat, name: () => t`Cappello da chef` },
-    { icon: CakeSlice, name: () => t`Fetta di torta` },
-    { icon: CreamPuff, name: () => t`Bignè` },
+    { icon: Teaspoon, name: () => t`Teaspoon` },
+    { icon: ChefHat, name: () => t`Chef's hat` },
+    { icon: CakeSlice, name: () => t`Slice of cake` },
+    { icon: CreamPuff, name: () => t`Cream puff` },
   ],
   house: Cupcake,
   hotel: WeddingCake,
@@ -279,7 +279,7 @@ const sweets = skin('sweets', {
   square: (at) => SWEETS_SQUARES[at] ?? null,
   jail: GlassCase,
   scene: <CakeCastle />,
-  money: (amount) => plural(amount, { one: '# Goccia', other: '# Gocce' }),
+  money: (amount) => plural(amount, { one: '# Drop', other: '# Drops' }),
   price: (amount) => (
     <span className="br-drops">
       {amount}
@@ -290,49 +290,50 @@ const sweets = skin('sweets', {
   words: {
     level: (level) =>
       level === BOARD_RENT_HOTEL
-        ? t`Torta nuziale a 3 piani`
-        : plural(level, { 0: 'nessun Cupcake', one: '# Cupcake', other: '# Cupcake' }),
-    hotel: () => t`Torta nuziale a 3 piani`,
-    houses: (n) => t`Cupcake: ${n}`,
-    withHouses: (n) => plural(n, { one: 'Con # Cupcake', other: 'Con # Cupcake' }),
-    withHotel: () => t`Con Torta nuziale a 3 piani`,
-    withStations: (n) => plural(n, { one: 'Con # mezzo di consegna', other: 'Con # mezzi di consegna' }),
-    buildCost: (amount) => t`Costo Cupcake / Torta nuziale: ${amount} ciascuno`,
-    eachBuilding: (amount) => t`Ogni Cupcake o Torta nuziale: ${amount}`,
+        ? t`3-tier Wedding Cake`
+        : plural(level, { 0: 'no Cupcakes', one: '# Cupcake', other: '# Cupcakes' }),
+    hotel: () => t`3-tier Wedding Cake`,
+    houses: (n) => t`Cupcakes: ${n}`,
+    withHouses: (n) => plural(n, { one: 'With # Cupcake', other: 'With # Cupcakes' }),
+    withHotel: () => t`With a 3-tier Wedding Cake`,
+    withStations: (n) => plural(n, { one: 'With # delivery vehicle', other: 'With # delivery vehicles' }),
+    buildCost: (amount) => t`Cost of a Cupcake / Wedding Cake: ${amount} each`,
+    eachBuilding: (amount) => t`Each Cupcake or Wedding Cake: ${amount}`,
     buildEvenly: () =>
-      t`Costruisci in modo uniforme: prima un Cupcake su ogni proprietà del gruppo, poi il secondo. Dopo 4 Cupcake viene la Torta nuziale a 3 piani. Vendendo riprendi metà del costo.`,
+      t`Build evenly: first one Cupcake on every property of the group, then the second. After 4 Cupcakes comes the 3-tier Wedding Cake. Selling gives back half of the cost.`,
     buildWhereStopped: () =>
-      t`Puoi costruire solo sulla proprietà dove ti sei appena fermato, se hai tutto il gruppo. Dopo 4 Cupcake viene la Torta nuziale a 3 piani. Vendendo riprendi metà del costo.`,
+      t`You can build only on the property where you have just stopped, if you own the whole group. After 4 Cupcakes comes the 3-tier Wedding Cake. Selling gives back half of the cost.`,
     raiseHint: () =>
-      t`Scegli i Cupcake da vendere e le proprietà da ipotecare: si fa tutto insieme. Per ipotecare un gruppo, prima vendi tutti i suoi Cupcake.`,
-    keepHouse: (name) => t`Tieni il Cupcake su ${name}`,
-    housesSold: (n) => plural(n, { one: '# Cupcake venduto', other: '# Cupcake venduti' }),
-    debtHint: (missing, worth) => t`Ti mancano ${missing}: vendi Cupcake o ipoteca. Puoi ricavare in tutto ${worth}.`,
-    salary: (name, amount) => t`${name}: passaggio dall'Apertura Forno, +${amount}`,
-    inJail: () => t`Nel Frigo`,
-    youInJail: () => t`Sei nel Frigo`,
-    ownerInJail: () => t`proprietario nel Frigo: niente affitto`,
-    noRent: () => t`nel Frigo, non si paga affitto`,
-    spared: (name, square, owner) => t`${name}: niente affitto per ${square}, ${owner} nel Frigo`,
-    jailed: (name) => t`${name}: nel Frigo`,
-    stuck: (name, [a, b]) => t`${name}: dadi ${a}+${b}, ancora nel Frigo`,
+      t`Choose the Cupcakes to sell and the properties to mortgage: it all happens together. To mortgage a group, first sell all of its Cupcakes.`,
+    keepHouse: (name) => t`Keep the Cupcake on ${name}`,
+    housesSold: (n) => plural(n, { one: '# Cupcake sold', other: '# Cupcakes sold' }),
+    debtHint: (missing, worth) =>
+      t`You are ${missing} short: sell Cupcakes or mortgage. You can raise ${worth} in all.`,
+    salary: (name, amount) => t`${name}: passing the Oven Opening, +${amount}`,
+    inJail: () => t`In the Fridge`,
+    youInJail: () => t`You are in the Fridge`,
+    ownerInJail: () => t`owner in the Fridge: no rent`,
+    noRent: () => t`in the Fridge, no rent to pay`,
+    spared: (name, square, owner) => t`${name}: no rent for ${square}, ${owner} in the Fridge`,
+    jailed: (name) => t`${name}: in the Fridge`,
+    stuck: (name, [a, b]) => t`${name}: dice ${a}+${b}, still in the Fridge`,
     freed: (name, how) =>
       how === 'double'
-        ? t`${name}: fuori dal Frigo con un doppio`
+        ? t`${name}: out of the Fridge with a double`
         : how === 'fee'
-          ? t`${name}: fuori dal Frigo a pagamento`
-          : t`${name}: fuori dal Frigo con la carta`,
-    jailFee: () => t`Uscita dal Frigo`,
-    freeCards: () => t`Pass di sbrinamento`,
-    freeCardsCount: (cards) => t`Pass di sbrinamento: ${cards}`,
-    freeCardsOf: (title) => t`${title}: Pass di sbrinamento`,
+          ? t`${name}: out of the Fridge by paying`
+          : t`${name}: out of the Fridge with the card`,
+    jailFee: () => t`Leaving the Fridge`,
+    freeCards: () => t`Defrosting passes`,
+    freeCardsCount: (cards) => t`Defrosting passes: ${cards}`,
+    freeCardsOf: (title) => t`${title}: Defrosting passes`,
   },
   errors: {
-    'Prima vendi le case del gruppo': () => t`Prima vendi i Cupcake del gruppo`,
-    'Non ci sono case da vendere': () => t`Non ci sono Cupcake da vendere`,
-    "C'è già un albergo": () => t`C'è già una Torta nuziale`,
-    'Non hai abbastanza soldi': () => t`Non hai abbastanza Gocce`,
-    'Non ci sono abbastanza soldi per lo scambio': () => t`Non ci sono abbastanza Gocce per lo scambio`,
+    'Sell the houses of the group first': () => t`First sell the Cupcakes of the group`,
+    'There are no houses to sell': () => t`There are no Cupcakes to sell`,
+    "There's already a hotel": () => t`There is already a Wedding Cake`,
+    "You don't have enough money": () => t`You don't have enough Drops`,
+    "There isn't enough money for the trade": () => t`There aren't enough Drops for the trade`,
   },
 });
 
@@ -350,20 +351,20 @@ const arcade = skin('arcade', {
   className: 'arcade',
   pawns: [
     { icon: Joystick, name: () => t`Joystick` },
-    { icon: Handheld, name: () => t`Console portatile` },
-    { icon: Ghost, name: () => t`Fantasma retro` },
-    { icon: Rocket, name: () => t`Astronave` },
-    { icon: PixelMushroom, name: () => t`Fungo pixel` },
+    { icon: Handheld, name: () => t`Handheld console` },
+    { icon: Ghost, name: () => t`Retro ghost` },
+    { icon: Rocket, name: () => t`Spaceship` },
+    { icon: PixelMushroom, name: () => t`Pixel mushroom` },
     { icon: Save, name: () => t`Floppy disk` },
-    { icon: Headphones, name: () => t`Cuffie` },
-    { icon: Dice5, name: () => t`Dado luminoso` },
+    { icon: Headphones, name: () => t`Headphones` },
+    { icon: Dice5, name: () => t`Glowing die` },
   ],
   house: ArcadeCabinet,
   hotel: ArcadeHall,
   decks: { chance: Bug, chest: Star },
   square: (at) => ARCADE_SQUARES[at] ?? (BOARD_RENT_SQUARES[at].kind === 'station' ? Orbit : null),
   jail: Skull,
-  money: (amount) => plural(amount, { one: '# Gettone', other: '# Gettoni' }),
+  money: (amount) => plural(amount, { one: '# Token', other: '# Tokens' }),
   price: (amount) => (
     <span className="br-drops">
       {amount}
@@ -374,49 +375,50 @@ const arcade = skin('arcade', {
   words: {
     level: (level) =>
       level === BOARD_RENT_HOTEL
-        ? t`Sala Giochi`
-        : plural(level, { 0: 'nessun Cabinato', one: '# Cabinato', other: '# Cabinati' }),
-    hotel: () => t`Sala Giochi`,
-    houses: (n) => t`Cabinati: ${n}`,
-    withHouses: (n) => plural(n, { one: 'Con # Cabinato', other: 'Con # Cabinati' }),
-    withHotel: () => t`Con Sala Giochi`,
-    withStations: (n) => plural(n, { one: 'Con # Warp Zone', other: 'Con # Warp Zone' }),
-    buildCost: (amount) => t`Costo Cabinato / Sala Giochi: ${amount} ciascuno`,
-    eachBuilding: (amount) => t`Ogni Cabinato o Sala Giochi: ${amount}`,
+        ? t({ message: 'Arcade', context: 'theme' })
+        : plural(level, { 0: 'no Cabinets', one: '# Cabinet', other: '# Cabinets' }),
+    hotel: () => t({ message: 'Arcade', context: 'theme' }),
+    houses: (n) => t`Cabinets: ${n}`,
+    withHouses: (n) => plural(n, { one: 'With # Cabinet', other: 'With # Cabinets' }),
+    withHotel: () => t`With Arcade`,
+    withStations: (n) => plural(n, { one: 'With # Warp Zone', other: 'With # Warp Zones' }),
+    buildCost: (amount) => t`Cabinet / Arcade cost: ${amount} each`,
+    eachBuilding: (amount) => t`Each Cabinet or Arcade: ${amount}`,
     buildEvenly: () =>
-      t`Costruisci in modo uniforme: prima un Cabinato su ogni proprietà del gruppo, poi il secondo. Dopo 4 Cabinati viene la Sala Giochi. Vendendo riprendi metà del costo.`,
+      t`Build evenly: first one Cabinet on each property of the group, then the second. After 4 Cabinets comes the Arcade. When you sell you get half the cost back.`,
     buildWhereStopped: () =>
-      t`Puoi costruire solo sulla proprietà dove ti sei appena fermato, se hai tutto il gruppo. Dopo 4 Cabinati viene la Sala Giochi. Vendendo riprendi metà del costo.`,
+      t`You can only build on the property where you have just stopped, if you own the whole group. After 4 Cabinets comes the Arcade. When you sell you get half the cost back.`,
     raiseHint: () =>
-      t`Scegli i Cabinati da vendere e le proprietà da ipotecare: si fa tutto insieme. Per ipotecare un gruppo, prima vendi tutti i suoi Cabinati.`,
-    keepHouse: (name) => t`Tieni il Cabinato su ${name}`,
-    housesSold: (n) => plural(n, { one: '# Cabinato venduto', other: '# Cabinati venduti' }),
-    debtHint: (missing, worth) => t`Ti mancano ${missing}: vendi Cabinati o ipoteca. Puoi ricavare in tutto ${worth}.`,
-    salary: (name, amount) => t`${name}: passaggio dallo START!, +${amount}`,
+      t`Choose the Cabinets to sell and the properties to mortgage: it all happens together. To mortgage a group, first sell all its Cabinets.`,
+    keepHouse: (name) => t`Keep the Cabinet on ${name}`,
+    housesSold: (n) => plural(n, { one: '# Cabinet sold', other: '# Cabinets sold' }),
+    debtHint: (missing, worth) =>
+      t`You are ${missing} short: sell Cabinets or mortgage. You can raise ${worth} in all.`,
+    salary: (name, amount) => t`${name}: passed START!, +${amount}`,
     inJail: () => t`In Game Over`,
-    youInJail: () => t`Sei in Game Over`,
-    ownerInJail: () => t`proprietario in Game Over: niente affitto`,
-    noRent: () => t`in Game Over, non si paga affitto`,
-    spared: (name, square, owner) => t`${name}: niente affitto per ${square}, ${owner} in Game Over`,
+    youInJail: () => t`You are in Game Over`,
+    ownerInJail: () => t`owner in Game Over: no rent`,
+    noRent: () => t`in Game Over, no rent to pay`,
+    spared: (name, square, owner) => t`${name}: no rent for ${square}, ${owner} in Game Over`,
     jailed: (name) => t`${name}: in Game Over`,
-    stuck: (name, [a, b]) => t`${name}: dadi ${a}+${b}, ancora in Game Over`,
+    stuck: (name, [a, b]) => t`${name}: dice ${a}+${b}, still in Game Over`,
     freed: (name, how) =>
       how === 'double'
-        ? t`${name}: fuori dal Game Over con un doppio`
+        ? t`${name}: out of Game Over with a double`
         : how === 'fee'
-          ? t`${name}: fuori dal Game Over a pagamento`
-          : t`${name}: fuori dal Game Over con la carta`,
-    jailFee: () => t`Uscita dal Game Over`,
-    freeCards: () => t`Vite Extra`,
-    freeCardsCount: (cards) => t`Vite Extra: ${cards}`,
-    freeCardsOf: (title) => t`${title}: Vite Extra`,
+          ? t`${name}: paid to get out of Game Over`
+          : t`${name}: out of Game Over with the card`,
+    jailFee: () => t`Way out of Game Over`,
+    freeCards: () => t`Extra Lives`,
+    freeCardsCount: (cards) => t`Extra Lives: ${cards}`,
+    freeCardsOf: (title) => t`${title}: Extra Lives`,
   },
   errors: {
-    'Prima vendi le case del gruppo': () => t`Prima vendi i Cabinati del gruppo`,
-    'Non ci sono case da vendere': () => t`Non ci sono Cabinati da vendere`,
-    "C'è già un albergo": () => t`C'è già una Sala Giochi`,
-    'Non hai abbastanza soldi': () => t`Non hai abbastanza Gettoni`,
-    'Non ci sono abbastanza soldi per lo scambio': () => t`Non ci sono abbastanza Gettoni per lo scambio`,
+    'Sell the houses of the group first': () => t`First sell the Cabinets of the group`,
+    'There are no houses to sell': () => t`There are no Cabinets to sell`,
+    "There's already a hotel": () => t`There is already an Arcade`,
+    "You don't have enough money": () => t`You don't have enough Tokens`,
+    "There isn't enough money for the trade": () => t`There aren't enough Tokens for the trade`,
   },
 });
 
@@ -434,13 +436,13 @@ const JAPAN_SQUARES: Partial<Record<number, GameIcon>> = {
 const japan = skin('japan', {
   className: 'japan',
   pawns: [
-    { icon: Lantern, name: () => t`Lanterna rossa` },
-    { icon: ManekiNeko, name: () => t`Gatto portafortuna` },
-    { icon: Matcha, name: () => t`Tazza di matcha` },
-    { icon: Ramen, name: () => t`Ciotola di ramen` },
-    { icon: Fan, name: () => t`Ventaglio` },
-    { icon: Crane, name: () => t`Origami gru` },
-    { icon: Torii, name: () => t`Porta torii` },
+    { icon: Lantern, name: () => t`Red lantern` },
+    { icon: ManekiNeko, name: () => t`Lucky cat` },
+    { icon: Matcha, name: () => t`Cup of matcha` },
+    { icon: Ramen, name: () => t`Bowl of ramen` },
+    { icon: Fan, name: () => t`Fan` },
+    { icon: Crane, name: () => t`Origami crane` },
+    { icon: Torii, name: () => t`Torii gate` },
     { icon: Sushi, name: () => t`Sushi` },
   ],
   house: RamenStall,
@@ -457,55 +459,54 @@ const japan = skin('japan', {
     </span>
   ),
   coin: <Yen size={16} />,
-  // "Smarrito nella Metro" is the name of a place, as on the board: it fits players of any gender.
+  // "Lost in the Metro" is the name of a place, as on the board: it fits players of any gender.
   words: {
     level: (level) =>
       level === BOARD_RENT_HOTEL
-        ? t`Grattacielo Neon`
-        : plural(level, { 0: 'nessun Chiosco di Ramen', one: '# Chiosco di Ramen', other: '# Chioschi di Ramen' }),
-    hotel: () => t`Grattacielo Neon`,
-    houses: (n) => t`Chioschi di Ramen: ${n}`,
-    withHouses: (n) => plural(n, { one: 'Con # Chiosco di Ramen', other: 'Con # Chioschi di Ramen' }),
-    withHotel: () => t`Con Grattacielo Neon`,
-    withStations: (n) =>
-      plural(n, { one: 'Con # Linea del Treno Proiettile', other: 'Con # Linee del Treno Proiettile' }),
-    buildCost: (amount) => t`Costo Chiosco di Ramen / Grattacielo Neon: ${amount} ciascuno`,
-    eachBuilding: (amount) => t`Ogni Chiosco di Ramen o Grattacielo Neon: ${amount}`,
+        ? t`Neon Skyscraper`
+        : plural(level, { 0: 'no Ramen Stalls', one: '# Ramen Stall', other: '# Ramen Stalls' }),
+    hotel: () => t`Neon Skyscraper`,
+    houses: (n) => t`Ramen Stalls: ${n}`,
+    withHouses: (n) => plural(n, { one: 'With # Ramen Stall', other: 'With # Ramen Stalls' }),
+    withHotel: () => t`With a Neon Skyscraper`,
+    withStations: (n) => plural(n, { one: 'With # Bullet Train Line', other: 'With # Bullet Train Lines' }),
+    buildCost: (amount) => t`Cost of a Ramen Stall / Neon Skyscraper: ${amount} each`,
+    eachBuilding: (amount) => t`Each Ramen Stall or Neon Skyscraper: ${amount}`,
     buildEvenly: () =>
-      t`Costruisci in modo uniforme: prima un Chiosco di Ramen su ogni proprietà del gruppo, poi il secondo. Dopo 4 Chioschi viene il Grattacielo Neon. Vendendo riprendi metà del costo.`,
+      t`Build evenly: first one Ramen Stall on every property of the group, then the second. After 4 Stalls comes the Neon Skyscraper. Selling gives back half of the cost.`,
     buildWhereStopped: () =>
-      t`Puoi costruire solo sulla proprietà dove ti sei appena fermato, se hai tutto il gruppo. Dopo 4 Chioschi di Ramen viene il Grattacielo Neon. Vendendo riprendi metà del costo.`,
+      t`You can build only on the property where you have just stopped, if you own the whole group. After 4 Ramen Stalls comes the Neon Skyscraper. Selling gives back half of the cost.`,
     raiseHint: () =>
-      t`Scegli i Chioschi di Ramen da vendere e le proprietà da ipotecare: si fa tutto insieme. Per ipotecare un gruppo, prima vendi tutti i suoi Chioschi.`,
-    keepHouse: (name) => t`Tieni il Chiosco di Ramen su ${name}`,
-    housesSold: (n) => plural(n, { one: '# Chiosco di Ramen venduto', other: '# Chioschi di Ramen venduti' }),
+      t`Choose the Ramen Stalls to sell and the properties to mortgage: it all happens together. To mortgage a group, first sell all of its Stalls.`,
+    keepHouse: (name) => t`Keep the Ramen Stall on ${name}`,
+    housesSold: (n) => plural(n, { one: '# Ramen Stall sold', other: '# Ramen Stalls sold' }),
     debtHint: (missing, worth) =>
-      t`Ti mancano ${missing}: vendi Chioschi di Ramen o ipoteca. Puoi ricavare in tutto ${worth}.`,
-    salary: (name, amount) => t`${name}: passaggio dalla Stazione Centrale, +${amount}`,
-    inJail: () => t`In Smarrito nella Metro`,
-    youInJail: () => t`Sei in Smarrito nella Metro`,
-    ownerInJail: () => t`proprietario in Smarrito nella Metro: niente affitto`,
-    noRent: () => t`in Smarrito nella Metro, non si paga affitto`,
-    spared: (name, square, owner) => t`${name}: niente affitto per ${square}, ${owner} in Smarrito nella Metro`,
-    jailed: (name) => t`${name}: in Smarrito nella Metro`,
-    stuck: (name, [a, b]) => t`${name}: dadi ${a}+${b}, ancora in Smarrito nella Metro`,
+      t`You are ${missing} short: sell Ramen Stalls or mortgage. You can raise ${worth} in all.`,
+    salary: (name, amount) => t`${name}: passing Central Station, +${amount}`,
+    inJail: () => t`Lost in the Metro`,
+    youInJail: () => t`You are Lost in the Metro`,
+    ownerInJail: () => t`owner Lost in the Metro: no rent`,
+    noRent: () => t`Lost in the Metro, no rent to pay`,
+    spared: (name, square, owner) => t`${name}: no rent for ${square}, ${owner} Lost in the Metro`,
+    jailed: (name) => t`${name}: Lost in the Metro`,
+    stuck: (name, [a, b]) => t`${name}: dice ${a}+${b}, still Lost in the Metro`,
     freed: (name, how) =>
       how === 'double'
-        ? t`${name}: fuori dalla Metro con un doppio`
+        ? t`${name}: out of the Metro with a double`
         : how === 'fee'
-          ? t`${name}: fuori dalla Metro a pagamento`
-          : t`${name}: fuori dalla Metro con la carta`,
-    jailFee: () => t`Uscita dalla Metro`,
-    freeCards: () => t`Mappe della Metro`,
-    freeCardsCount: (cards) => t`Mappe della Metro: ${cards}`,
-    freeCardsOf: (title) => t`${title}: Mappe della Metro`,
+          ? t`${name}: out of the Metro by paying`
+          : t`${name}: out of the Metro with the card`,
+    jailFee: () => t`Leaving the Metro`,
+    freeCards: () => t`Metro Maps`,
+    freeCardsCount: (cards) => t`Metro Maps: ${cards}`,
+    freeCardsOf: (title) => t`${title}: Metro Maps`,
   },
   errors: {
-    'Prima vendi le case del gruppo': () => t`Prima vendi i Chioschi di Ramen del gruppo`,
-    'Non ci sono case da vendere': () => t`Non ci sono Chioschi di Ramen da vendere`,
-    "C'è già un albergo": () => t`C'è già un Grattacielo Neon`,
-    'Non hai abbastanza soldi': () => t`Non hai abbastanza yen`,
-    'Non ci sono abbastanza soldi per lo scambio': () => t`Non ci sono abbastanza yen per lo scambio`,
+    'Sell the houses of the group first': () => t`First sell the Ramen Stalls of the group`,
+    'There are no houses to sell': () => t`There are no Ramen Stalls to sell`,
+    "There's already a hotel": () => t`There is already a Neon Skyscraper`,
+    "You don't have enough money": () => t`You don't have enough yen`,
+    "There isn't enough money for the trade": () => t`There aren't enough yen for the trade`,
   },
 });
 

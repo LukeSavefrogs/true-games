@@ -34,9 +34,9 @@ const DIFFICULTY = {
 } as const;
 type Difficulty = keyof typeof DIFFICULTY;
 const DIFFICULTY_NAMES: Record<Difficulty, MessageDescriptor> = {
-  easy: msg`Facile`,
-  medium: msg`Media`,
-  hard: msg`Difficile`,
+  easy: msg`Easy`,
+  medium: msg({ message: 'Medium', context: 'feminine' }),
+  hard: msg`Hard`,
 };
 
 export function CheckersLocal({ mode }: { mode: LocalMode }) {
@@ -50,10 +50,10 @@ export function CheckersLocal({ mode }: { mode: LocalMode }) {
     return (
       <div className="game-area">
         <div className="card stack center checkers-setup">
-          <h2>{vsCpu ? t`Allenamento contro il computer` : t`Partita a due sullo stesso dispositivo`}</h2>
+          <h2>{vsCpu ? t`Practice against the computer` : t`Two players on the same device`}</h2>
           {vsCpu && (
             <Choice
-              label={t`Difficoltà`}
+              label={t`Difficulty`}
               options={(Object.keys(DIFFICULTY) as Difficulty[]).map((d) => ({
                 value: d,
                 label: tr(DIFFICULTY_NAMES[d]),
@@ -64,7 +64,7 @@ export function CheckersLocal({ mode }: { mode: LocalMode }) {
           )}
           <GameOptionsForm defs={CHECKERS_OPTIONS} values={options} onChange={setOptions} />
           <Button className="btn primary" onClick={() => setPlaying(true)}>
-            {t`Inizia`}
+            {t`Start`}
           </Button>
         </div>
       </div>
@@ -86,10 +86,10 @@ interface GameProps {
 
 function CheckersGame({ vsCpu, options, difficulty, onChange }: GameProps) {
   const seats = useMarathon()?.seats;
-  const ids = vsCpu ? ['tu', 'cpu'] : (seats ?? ['p1', 'p2']);
+  const ids = vsCpu ? ['you', 'cpu'] : (seats ?? ['p1', 'p2']);
   const names: Record<PlayerId, string> = vsCpu
-    ? { tu: t`Tu`, cpu: 'CPU' }
-    : { p1: t`Giocatore ${ph({ n: 1 })}`, p2: t`Giocatore ${ph({ n: 2 })}` };
+    ? { you: t`You`, cpu: 'CPU' }
+    : { p1: t`Player ${ph({ n: 1 })}`, p2: t`Player ${ph({ n: 2 })}` };
 
   const [round, setRound] = useSaved('round', 0);
   const [state, setState] = useSaved<CheckersState>('state', () => checkers.setup(ids, options));
@@ -160,7 +160,7 @@ function CheckersGame({ vsCpu, options, difficulty, onChange }: GameProps) {
       <CheckersTable
         view={view}
         name={(id) => names[id]}
-        you={vsCpu ? 'tu' : undefined}
+        you={vsCpu ? 'you' : undefined}
         canPlay={!result && !(vsCpu && current === 'cpu')}
         onPlay={play}
         onDraw={draw}
@@ -174,16 +174,16 @@ function CheckersGame({ vsCpu, options, difficulty, onChange }: GameProps) {
               </span>
             ))}
             <span>
-              {t`Pari`}: <b>{score.draw ?? 0}</b>
+              {t`Draws`}: <b>{score.draw ?? 0}</b>
             </span>
           </div>
         }
       />
       {result && (
-        <LocalEnd result={result} name={(id) => names[id]} you={vsCpu ? 'tu' : undefined} onRematch={rematch} />
+        <LocalEnd result={result} name={(id) => names[id]} you={vsCpu ? 'you' : undefined} onRematch={rematch} />
       )}
-      <SetupButton onClick={onChange}>{t`Cambia opzioni`}</SetupButton>
-      {vsCpu && <p className="hint">{t`Le partite contro il computer non assegnano punti in classifica.`}</p>}
+      <SetupButton onClick={onChange}>{t`Change options`}</SetupButton>
+      {vsCpu && <p className="hint">{t`Games against the computer don't award leaderboard points.`}</p>}
     </div>
   );
 }

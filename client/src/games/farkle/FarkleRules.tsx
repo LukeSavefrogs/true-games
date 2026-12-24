@@ -25,71 +25,71 @@ export function FarkleRules() {
     <div className="fk-rules">
       <RulesSections
         goal={
-          <p>{t`Arrivare per primo al traguardo di punti lanciando 6 dadi e mettendo da parte le combinazioni che fanno punti.`}</p>
+          <p>{t`Be the first to reach the target score by rolling 6 dice and setting aside the combinations that score.`}</p>
         }
         play={
           <>
             <p>
-              {t`Si gioca da 2 a 4. Nel tuo turno lanci i 6 dadi, poi metti da parte almeno un dado (o una combinazione) che fa punti. A quel punto scegli:`}
+              {t`Play with 2 to 4 players. On your turn you roll the 6 dice, then set aside at least one die (or combination) that scores. Then you choose:`}
             </p>
             <ul>
               <li>
                 <Trans>
-                  <b>Rilancia</b> i dadi rimasti per aggiungere altri punti, rischiando di perderli;
+                  <b>Roll again</b> the remaining dice to add more points, at the risk of losing them;
                 </Trans>
               </li>
               <li>
                 <Trans>
-                  <b>Metti in banca</b> i punti del turno: sono tuoi per sempre e il turno passa.
+                  <b>Bank</b> the turn points: they are yours for good and the turn passes.
                 </Trans>
               </li>
             </ul>
-            <RulesExample caption={t`Metti da parte l'1 e il 5 (150 punti) e rilanci gli altri 4 dadi.`}>
+            <RulesExample caption={t`Set aside the 1 and the 5 (150 points) and roll the other 4 dice.`}>
               <Dice values={[1, 3, 5, 2, 6, 4]} dim={[1, 3, 4, 5]} />
             </RulesExample>
-            <p>{t`Mentre scegli i dadi, nella tabella si illuminano le combinazioni presenti nel lancio e vedi subito quanti punti valgono quelli selezionati.`}</p>
+            <p>{t`While you choose the dice, the table lights up the combinations in the roll and shows at once how many points the selected ones are worth.`}</p>
             <FarkleCombos
               available={['one', 'five', 'three']}
               picked={{ points: 300, parts: [{ combo: 'three', dice: [3, 3, 3], points: 300 }] }}
             />
-            <p>{t`Ogni dado messo da parte deve far parte di una combinazione: un 2 o un 3 da solo non vale niente. Le combinazioni contano solo se escono nello stesso lancio.`}</p>
+            <p>{t`Every die you set aside must be part of a combination: a 2 or a 3 on its own is worth nothing. Combinations only count if they come up in the same roll.`}</p>
             <h4>{t`Farkle!`}</h4>
-            <RulesExample caption={t`Nessun 1, nessun 5 e nessun tris: è Farkle, i punti del turno sono persi.`}>
+            <RulesExample caption={t`No 1, no 5 and no three of a kind: it's a Farkle, the turn points are lost.`}>
               <Dice values={[2, 3, 4, 6, 6, 2]} />
             </RulesExample>
             <h4>{t`Hot Dice`}</h4>
             <RulesExample
-              caption={t`Se tutti e 6 i dadi hanno fatto punti, li rilanci tutti tenendo i punti accumulati.`}
+              caption={t`If all 6 dice have scored, you roll them all again and keep the points collected.`}
             >
               <Dice values={[1, 1, 1]} />
               <Dice values={[5, 5, 5]} />
               <RulesArrow />
               <Dice values={[4, 2, 6, 1, 3, 5]} />
             </RulesExample>
-            <p>{t`Prima della partita si sceglie la modalità:`}</p>
+            <p>{t`Before the game you choose the mode:`}</p>
             <ul>
               <li>
                 <Trans>
-                  <b>Rapida</b>: traguardo a {quick} punti, si segna fin dal primo turno.
+                  <b>Quick</b>: target of {quick} points, you score from the very first turn.
                 </Trans>
               </li>
               <li>
                 <Trans>
-                  <b>Classica</b>: traguardo a {classic} punti; per entrare in gioco devi mettere in banca almeno{' '}
-                  {entry} punti in un solo turno.
+                  <b>Classic</b>: target of {classic} points; to get on the board you must bank at least {entry} points
+                  in a single turn.
                 </Trans>
               </li>
             </ul>
-            <p>{t`Puoi scegliere anche le combinazioni: "Tutte", oppure "Essenziali", senza scala, tre coppie e due tris. Con le essenziali gli Hot Dice sono più rari e due tris valgono la somma dei loro punti.`}</p>
+            <p>{t`You can also choose the combinations: "All", or "Essential", without the straight, three pairs and two triplets. With the essential ones Hot Dice are rarer, and two triplets are worth the sum of their points.`}</p>
             <p>
-              {t`Si sceglie anche il tempo: senza limiti, oppure ${ph({ a: turn20 })} o ${ph({ b: turn40 })} secondi per ogni lancio. Se il tempo finisce, il gioco mette da parte i dadi migliori e li mette in banca da solo (se ancora non puoi entrare in gioco, perdi i punti del turno).`}
+              {t`You also choose the time: no limit, or ${ph({ a: turn20 })} or ${ph({ b: turn40 })} seconds per roll. If time runs out, the game sets aside the best dice and banks them for you (if you can't get on the board yet, you lose the turn points).`}
             </p>
           </>
         }
         win={
           <>
-            <p>{t`Quando un giocatore raggiunge o supera il traguardo, tutti gli altri hanno un ultimo turno per provare a superarlo.`}</p>
-            <p>{t`Alla fine vince chi ha più punti in banca. Se in testa ci sono più giocatori a pari punti vincono insieme; se sono tutti pari è parità.`}</p>
+            <p>{t`When a player reaches or passes the target, everyone else gets one last turn to try to beat them.`}</p>
+            <p>{t`In the end, whoever has the most points banked wins. If several players are tied at the top they win together; if everyone is tied it's a draw.`}</p>
           </>
         }
       />

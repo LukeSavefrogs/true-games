@@ -5,8 +5,8 @@ import { playSound, useOnIncrease } from '../../audio';
 import { tr } from '../../i18n';
 import { Button } from '../../components/ui/Button';
 
-/** Italian keys: translate with t() at render. */
-export const MARK_NAMES = [msg`croce`, msg`cerchio`] as const;
+/** English keys: translate with t() at render. */
+export const MARK_NAMES = [msg`cross`, msg`circle`] as const;
 
 export const markColor = (mark: number) => (mark === 0 ? 'var(--x)' : mark === 1 ? 'var(--o)' : 'transparent');
 
@@ -38,8 +38,8 @@ export function TicTacToeBoard({ board, winLine, disabled, onPlay, halo }: Props
           onClick={() => onPlay(i)}
           aria-label={
             c !== null
-              ? t`Casella ${ph({ n: i + 1 })}: ${ph({ mark: tr(MARK_NAMES[c]) })}`
-              : t`Casella ${ph({ n: i + 1 })}`
+              ? t`Square ${ph({ n: i + 1 })}: ${ph({ mark: tr(MARK_NAMES[c]) })}`
+              : t`Square ${ph({ n: i + 1 })}`
           }
         >
           {c !== null && <MarkIcon mark={c} size={64} />}

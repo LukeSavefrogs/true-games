@@ -13,7 +13,7 @@ import { byReach, invitable, PresenceTag } from './PresenceTag';
 import { Button } from './ui/Button';
 import { SearchField } from './ui/SearchField';
 
-/** "Invita amici" in a room's lobby: friends get an invite to this room, everyone else the link to it, sent with another app. */
+/** "Invite friends" in a room's lobby: friends get an invite to this room, everyone else the link to it, sent with another app. */
 export function RoomInvites({ room }: { room: RoomView }) {
   const { view } = useFriends();
   const [open, setOpen] = useState(false);
@@ -73,31 +73,31 @@ export function RoomInvites({ room }: { room: RoomView }) {
   return (
     <>
       <Button className="btn" onClick={() => setOpen(true)}>
-        <UserPlus size={18} /> {t`Invita amici`}
+        <UserPlus size={18} /> {t`Invite friends`}
       </Button>
       {open && (
-        <Dialog title={t`Invita amici`} onClose={close}>
+        <Dialog title={t`Invite friends`} onClose={close}>
           <Button className="btn share-link" onClick={share}>
-            {copied ? <Check size={18} /> : <Share2 size={18} />} {copied ? t`Link copiato` : t`Condividi tramite link`}
+            {copied ? <Check size={18} /> : <Share2 size={18} />} {copied ? t`Link copied` : t`Share via link`}
           </Button>
-          <p className="or">{t`oppure`}</p>
-          {teams && <p className="hint">{t`Nelle partite a coppie, «In squadra» mette l'amico nella tua squadra.`}</p>}
+          <p className="or">{t`or`}</p>
+          {teams && <p className="hint">{t`In team games, “On my team” puts your friend on your team.`}</p>}
           {friends.length === 0 ? (
             <p className="muted">
-              {t`Nessun amico da invitare.`} <Link to="/friends">{t`Aggiungi amici`}</Link>
+              {t`No friends to invite.`} <Link to="/friends">{t`Add friends`}</Link>
             </p>
           ) : (
             <>
-              <SearchField label={t`Cerca un amico`} value={query} onValueChange={changeQuery} />
+              <SearchField label={t`Search for a friend`} value={query} onValueChange={changeQuery} />
               <ul ref={list} className="people room-invites" style={{ minHeight: search ? height : undefined }}>
-                {found.length === 0 && <li className="muted">{t`Nessun amico trovato.`}</li>}
+                {found.length === 0 && <li className="muted">{t`No friends found.`}</li>}
                 {found.map((f) => {
                   const last = sent[f.id];
                   const just = last && now - last.at < REINVITE_MS;
                   const disabled = !invitable(f) || !!just;
                   const done = (
                     <>
-                      <Check size={16} /> {t`Invitato`}
+                      <Check size={16} /> {t`Invited`}
                     </>
                   );
                   return (
@@ -116,7 +116,7 @@ export function RoomInvites({ room }: { room: RoomView }) {
                           disabled={disabled}
                           focusableWhenDisabled
                           aria-label={
-                            last ? t`Invita di nuovo ${ph({ name: f.name })}` : t`Invita ${ph({ name: f.name })}`
+                            last ? t`Invite ${ph({ name: f.name })} again` : t`Invite ${ph({ name: f.name })}`
                           }
                           onClick={() => invite(f.id, false)}
                         >
@@ -124,7 +124,7 @@ export function RoomInvites({ room }: { room: RoomView }) {
                             done
                           ) : (
                             <>
-                              <Send size={16} /> {last ? t`Invita di nuovo` : t`Invita`}
+                              <Send size={16} /> {last ? t`Invite again` : t`Invite`}
                             </>
                           )}
                         </Button>
@@ -139,7 +139,7 @@ export function RoomInvites({ room }: { room: RoomView }) {
                               done
                             ) : (
                               <>
-                                <Users size={16} /> {t`In squadra`}
+                                <Users size={16} /> {t`On my team`}
                               </>
                             )}
                           </Button>
@@ -153,7 +153,7 @@ export function RoomInvites({ room }: { room: RoomView }) {
           )}
           {/* Always there, so screen readers announce the text when it appears. */}
           <span className="sr-only" role="status">
-            {copied ? t`Link copiato` : friends.length > 0 && found.length === 0 && t`Nessun amico trovato.`}
+            {copied ? t`Link copied` : friends.length > 0 && found.length === 0 && t`No friends found.`}
           </span>
           {error && <p className="error">{error}</p>}
         </Dialog>
@@ -167,12 +167,12 @@ function NotifiableTag() {
   return (
     <Popover.Root>
       <Popover.Trigger className="presence notifiable" openOnHover delay={150}>
-        <Bell size={13} aria-hidden /> <span>{t`Notifiche attive`}</span>
+        <Bell size={13} aria-hidden /> <span>{t`Notifications on`}</span>
       </Popover.Trigger>
       <Popover.Portal>
         <Popover.Positioner side="top" sideOffset={6} collisionPadding={8}>
-          <Popover.Popup className="tip" aria-label={t`Notifiche attive`}>
-            <Popover.Description>{t`Riceve l'invito con una notifica, anche ad app chiusa.`}</Popover.Description>
+          <Popover.Popup className="tip" aria-label={t`Notifications on`}>
+            <Popover.Description>{t`They get the invite with a notification, even with the app closed.`}</Popover.Description>
           </Popover.Popup>
         </Popover.Positioner>
       </Popover.Portal>

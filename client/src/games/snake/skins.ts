@@ -48,13 +48,13 @@ export interface SnakeSkin {
 export const SNAKE_SKINS: readonly SnakeSkin[] = [
   {
     id: 'mint',
-    name: msg`Menta`,
+    name: msg`Mint`,
     bands: [['#c8efb4', '#82cf8f', '#4fa592']],
     stroke: '#2f7a6a',
   },
   {
     id: 'coral',
-    name: msg`Corallo`,
+    name: msg`Coral`,
     bands: [['#ffd6cc', '#f59a8c', '#d9667a']],
     stroke: '#a8445a',
     wear: 'bow',
@@ -62,7 +62,7 @@ export const SNAKE_SKINS: readonly SnakeSkin[] = [
   },
   {
     id: 'ocean',
-    name: msg`Oceano`,
+    name: msg`Ocean`,
     bands: [
       ['#c9ecff', '#6fbfe8', '#3b86c4'],
       ['#e8f8ff', '#a8def5', '#6fb3dc'],
@@ -71,14 +71,14 @@ export const SNAKE_SKINS: readonly SnakeSkin[] = [
   },
   {
     id: 'lavender',
-    name: msg`Lavanda`,
+    name: msg`Lavender`,
     bands: [['#ece2ff', '#b9a2ec', '#8a6fcf']],
     stroke: '#5f4a9e',
     wear: 'flower',
   },
   {
     id: 'bee',
-    name: msg`Ape`,
+    name: msg`Bee`,
     bands: [
       ['#fff2a8', '#ffd54d', '#e8a91c'],
       ['#6b5d7a', '#433a52', '#2b2438'],
@@ -95,7 +95,7 @@ export const SNAKE_SKINS: readonly SnakeSkin[] = [
   },
   {
     id: 'berry',
-    name: msg`Frutti di bosco`,
+    name: msg`Wild berries`,
     bands: [
       ['#f7b3d2', '#d9568f', '#a52a63'],
       ['#c9b0ee', '#8b62c4', '#5d3a94'],
@@ -105,7 +105,7 @@ export const SNAKE_SKINS: readonly SnakeSkin[] = [
   },
   {
     id: 'candy',
-    name: msg`Zucchero filato`,
+    name: msg`Cotton candy`,
     bands: [
       ['#fff0f8', '#ffbfe0', '#f08fc0'],
       ['#f3f6ff', '#c3d3ff', '#93a9ea'],
@@ -115,7 +115,7 @@ export const SNAKE_SKINS: readonly SnakeSkin[] = [
   },
   {
     id: 'tiger',
-    name: msg`Tigre`,
+    name: msg`Tiger`,
     bands: [
       ['#ffd9a8', '#f7a24b', '#dd7424'],
       ['#ffd9a8', '#f7a24b', '#dd7424'],
@@ -133,7 +133,7 @@ export const SNAKE_SKINS: readonly SnakeSkin[] = [
   },
   {
     id: 'night',
-    name: msg`Notte stellata`,
+    name: msg`Starry night`,
     bands: [['#a59cf0', '#6a5fd0', '#40389a']],
     stroke: '#1d1947',
     marks: 'stars',
@@ -141,7 +141,7 @@ export const SNAKE_SKINS: readonly SnakeSkin[] = [
   },
   {
     id: 'dragon',
-    name: msg`Drago`,
+    name: msg`Dragon`,
     bands: [['#ff9b8a', '#e0483f', '#a82632']],
     stroke: '#6e1626',
     marks: 'scales',
@@ -150,7 +150,7 @@ export const SNAKE_SKINS: readonly SnakeSkin[] = [
   },
   {
     id: 'ghost',
-    name: msg`Fantasma`,
+    name: msg`Ghost`,
     bands: [['#ffffff', '#eef0ff', '#c9cdf0']],
     stroke: '#9aa0d6',
     fade: true,
@@ -158,7 +158,7 @@ export const SNAKE_SKINS: readonly SnakeSkin[] = [
   },
   {
     id: 'amethyst',
-    name: msg`Ametista`,
+    name: msg`Amethyst`,
     bands: [['#f3c9ff', '#b45be0', '#7226a6']],
     stroke: '#4a1373',
     marks: 'sparkles',
@@ -166,7 +166,7 @@ export const SNAKE_SKINS: readonly SnakeSkin[] = [
   },
   {
     id: 'rainbow',
-    name: msg`Arcobaleno`,
+    name: msg`Rainbow`,
     // Twelve hues around the colour wheel, one per segment.
     bands: Array.from({ length: 12 }, (_, i): SnakeShade => {
       const h = i * 30;
@@ -176,7 +176,7 @@ export const SNAKE_SKINS: readonly SnakeSkin[] = [
   },
   {
     id: 'gold',
-    name: msg`Oro`,
+    name: msg`Gold`,
     bands: [['#fff6c8', '#f2c94c', '#c7912a']],
     stroke: '#8a5d12',
     marks: 'sparkles',

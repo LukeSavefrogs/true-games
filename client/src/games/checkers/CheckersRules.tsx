@@ -46,27 +46,27 @@ const START = Array.from({ length: 8 }, (_, i) =>
 export function CheckersRules() {
   return (
     <RulesSections
-      goal={<p>{t`Catturare tutti i pezzi dell'avversario, o lasciarlo senza mosse possibili.`}</p>}
+      goal={<p>{t`Capture all the opponent's pieces, or leave them with no possible moves.`}</p>}
       play={
         <>
           <p>
             <Trans>
-              Si gioca in due su una damiera 8×8, con la casella scura in basso a destra. Ognuno ha <b>12 pedine</b>{' '}
-              sulle caselle scure delle tre righe più vicine: uno le <b>bianche</b>, l'altro le <b>rosse</b>. Muove per
-              primo il bianco, poi si gioca a turno.
+              Two players on an 8×8 board, with the dark square in the bottom right corner. Each has <b>12 men</b> on
+              the dark squares of the three nearest rows: one the <b>white</b> ones, the other the <b>red</b> ones.
+              White moves first, then the players take turns.
             </Trans>
           </p>
-          <RulesExample caption={t`La posizione di partenza: si gioca solo sulle caselle scure.`}>
+          <RulesExample caption={t`The starting position: only the dark squares are used.`}>
             <MiniBoard rows={START} />
           </RulesExample>
           <p>
             <Trans>
-              Le <b>pedine</b> si muovono di una casella in diagonale, <b>solo in avanti</b>. Si catturano i pezzi
-              avversari saltandoli: il pezzo da prendere deve essere vicino in diagonale, con la casella dopo libera. Se
-              dopo il salto si può prendere ancora, si continua nella stessa mossa (presa multipla).
+              <b>Men</b> move one square diagonally, <b>forward only</b>. You capture the opponent's pieces by jumping
+              over them: the piece must be diagonally next to yours, with the square behind it free. If after the jump
+              you can capture again, you go on in the same move (multiple capture).
             </Trans>
           </p>
-          <RulesExample caption={t`La pedina avanza in diagonale; poi salta quella rossa e la cattura.`}>
+          <RulesExample caption={t`The man moves forward diagonally; then it jumps the red one and captures it.`}>
             <MiniBoard rows={['.....', '.....', '..*.*', '...w.', '.....']} />
             <MiniBoard rows={['.....', '.*...', '..b..', '...w.', '.....']} />
             <RulesArrow />
@@ -74,60 +74,60 @@ export function CheckersRules() {
           </RulesExample>
           <p>
             <Trans>
-              Una pedina che arriva sull'ultima riga diventa <b>dama</b> (con la corona). La dama si muove e prende di
-              una casella in diagonale <b>in tutte le direzioni</b>, anche all'indietro. Le pedine{' '}
-              <b>non possono prendere le dame</b>, a meno che non lo permetta l'opzione qui sotto.
+              A man reaching the last row becomes a <b>king</b> (with the crown). The king moves and captures one square
+              diagonally <b>in every direction</b>, backwards too. Men <b>can't capture kings</b>, unless the option
+              below allows it.
             </Trans>
           </p>
-          <RulesExample caption={t`La dama va avanti e indietro; la pedina non può prendere la dama rossa.`}>
+          <RulesExample caption={t`The king goes forward and back; the man can't capture the red king.`}>
             <MiniBoard rows={['.....', '.*.*.', '..W..', '.*.*.', '.....']} />
             <MiniBoard rows={['.....', '.....', '..B..', '...w.', '.....']} />
           </RulesExample>
-          <p>{t`Prima della partita si sceglie la regola della presa:`}</p>
+          <p>{t`Before the game you choose the capture rule:`}</p>
           <ul>
             <li>
               <Trans>
-                <b>Con presa obbligatoria</b> (classica): se puoi prendere, devi farlo, scegliendo per forza la presa
-                migliore: quella che cattura più pezzi; a parità, quella fatta con la dama; poi quella che prende più
-                dame; poi quella che incontra prima una dama.
+                <b>Forced captures</b> (classic): if you can capture, you must, and with the best capture: the one
+                taking the most pieces; if equal, the one made with a king; then the one taking the most kings; then the
+                one meeting a king first.
               </Trans>
             </li>
             <li>
               <Trans>
-                <b>Senza presa obbligatoria</b> (facoltativa): puoi prendere oppure muovere un altro pezzo. Se prendi,
-                la presa continua finché è possibile.
+                <b>Optional captures</b>: you can capture or move another piece. If you capture, the capture goes on as
+                long as it can.
               </Trans>
             </li>
           </ul>
-          <RulesExample caption={t`Presa obbligatoria: si deve prendere due pezzi, non uno solo.`}>
+          <RulesExample caption={t`Forced captures: you must take two pieces, not just one.`}>
             <MiniBoard rows={['......', '......', '....b.', '.b....', 'w...b.', '.....w']} />
             <RulesArrow />
             <MiniBoard rows={['......', '.....w', '....x.', '.b....', 'w...x.', '......']} />
           </RulesExample>
           <p>
             <Trans>
-              Con l'opzione <b>Le pedine possono prendere le dame</b> (spenta di solito) anche le pedine possono
-              catturare le dame avversarie, come nelle altre varianti della dama.
+              With the option <b>Men can capture kings</b> (usually off) men can capture the opponent's kings too, as in
+              other kinds of checkers.
             </Trans>
           </p>
-          <p>{t`Si sceglie anche il tempo:`}</p>
+          <p>{t`You also choose the time:`}</p>
           <ul>
-            <li>{t`senza limiti;`}</li>
-            <li>{t`un tempo per ogni mossa: se finisce, si gioca una mossa a caso;`}</li>
-            <li>{t`alcuni minuti a testa, come negli scacchi: il tuo orologio scorre solo nel tuo turno e chi resta senza tempo perde.`}</li>
+            <li>{t`no limit;`}</li>
+            <li>{t`a time for each move: if it runs out, a random move is played;`}</li>
+            <li>{t`a few minutes each, as in chess: your clock only runs on your turn and whoever runs out of time loses.`}</li>
           </ul>
         </>
       }
       win={
         <>
-          <p>{t`Vince chi cattura tutti i pezzi avversari, o chi lascia l'avversario senza mosse: chi non può muovere perde.`}</p>
+          <p>{t`Whoever captures all the opponent's pieces wins, or leaves the opponent with no moves: who can't move loses.`}</p>
           <p>
-            {t`La partita finisce in patta (pareggio) se i giocatori sono d'accordo: nel tuo turno puoi proporla con «Proponi la patta» e l'altro la accetta o la rifiuta (muovere vale come rifiuto).`}
+            {t`The game ends in a draw if the players agree: on your turn you can offer it with “Offer a draw” and the other accepts or declines it (moving counts as declining).`}
           </p>
           <p>
-            {t`È patta anche quando la stessa posizione si ripete ${CHECKERS_REPETITIONS} volte, o dopo ${CHECKERS_QUIET_MOVES} mosse a testa senza prese né pedine mosse.`}
+            {t`It's also a draw when the same position comes up ${CHECKERS_REPETITIONS} times, or after ${CHECKERS_QUIET_MOVES} moves each with no captures and no man moved.`}
           </p>
-          <p>{t`Contro il computer la partita è un allenamento: non assegna punti né progressi.`}</p>
+          <p>{t`Against the computer the game is practice: it gives no points or progress.`}</p>
         </>
       }
     />

@@ -24,29 +24,29 @@ export function BattleshipRules() {
   const placeSeconds = BATTLESHIP_PLACE_SECONDS;
   return (
     <RulesSections
-      goal={<p>{t`Affondare tutte le navi dell'avversario prima che lui affondi le tue.`}</p>}
+      goal={<p>{t`Sink all your opponent's ships before they sink yours.`}</p>}
       play={
         <>
           <p>
             <Trans>
-              Ognuno ha un mare di <b>10×10</b> caselle, con le colonne da A a J e le righe da 1 a 10, e una flotta di
-              cinque navi lunghe {fleet} caselle.
+              Each player has a sea of <b>10×10</b> cells, with columns A to J and rows 1 to 10, and a fleet of five
+              ships, {fleet} cells long.
             </Trans>
           </p>
           <p>
             <Trans>
-              Prima della battaglia ognuno <b>schiera la flotta</b> di nascosto: scegli una nave e tocca la casella dove
-              va la prua, oppure <b>trascinala</b> sul mare (anche per spostarla). Il pulsante <b>Orizzontale</b>/
-              <b>Verticale</b> o un <b>doppio tocco</b> sulla nave la ruota. Le navi non possono uscire dalla griglia né
-              sovrapporsi. Chi ha fretta usa <b>Posizionamento casuale</b>.
+              Before the battle everyone <b>deploys their fleet</b> in secret: pick a ship and tap the cell for its bow,
+              or <b>drag it</b> onto the sea (also to move it). The <b>Horizontal</b>/<b>Vertical</b> button or a{' '}
+              <b>double tap</b> on the ship rotates it. Ships can't stick out of the grid or overlap. In a hurry? Use{' '}
+              <b>Random placement</b>.
             </Trans>
           </p>
           <p>
             <Trans>
-              Da tastiera: con le <b>frecce</b> sposti di una casella la nave su cui sei, con <b>R</b> la ruoti.
+              With a keyboard: the <b>arrows</b> move the ship you are on by one cell, <b>R</b> rotates it.
             </Trans>
           </p>
-          <RulesExample caption={t`Una flotta schierata: le navi stanno in orizzontale o in verticale.`}>
+          <RulesExample caption={t`A deployed fleet: ships lie horizontally or vertically.`}>
             <MiniSea
               rows={[
                 'ssss......',
@@ -64,46 +64,43 @@ export function BattleshipRules() {
           </RulesExample>
           <p>
             <Trans>
-              Oltre al <b>mare aperto</b> ci sono mappe con delle <b>isole</b>: sulla terraferma non si possono mettere
-              navi né sparare. La mappa si sceglie prima della partita, oppure si lascia scegliere al caso.
+              Besides the <b>open sea</b> there are maps with <b>islands</b>: you can't place ships or fire on land. The
+              map is chosen before the game, or left to chance.
             </Trans>
           </p>
-          <RulesExample
-            caption={t`Due mappe con isole: la terraferma (in giallo) è uguale per tutti e due i giocatori.`}
-          >
+          <RulesExample caption={t`Two maps with islands: the land (in yellow) is the same for both players.`}>
             <MiniSea rows={BATTLESHIP_MAPS.island} />
             <MiniSea rows={BATTLESHIP_MAPS.atoll} />
           </RulesExample>
           <p>
             <Trans>
-              Poi, a turno, si spara toccando una casella del mare avversario: se c'è una nave è <b>colpito</b> (✕),
-              altrimenti è <b>acqua</b> (•). Quando tutte le caselle di una nave sono colpite, la nave è{' '}
-              <b>affondata</b>.
+              Then, taking turns, you fire by tapping a cell of the enemy sea: if there's a ship it's a <b>hit</b> (✕),
+              otherwise it's a <b>miss</b> (•). When every cell of a ship is hit, the ship is <b>sunk</b>.
             </Trans>
           </p>
-          <RulesExample caption={t`Colpito, colpito... e affondata!`}>
+          <RulesExample caption={t`Hit, hit... and sunk!`}>
             <MiniSea rows={['....', '.xs.', '..o.']} />
             <RulesArrow />
             <MiniSea rows={['....', '.xx.', '..o.']} />
           </RulesExample>
-          <p>{t`Prima della partita si scelgono anche le regole:`}</p>
+          <p>{t`Before the game you also choose the rules:`}</p>
           <ul>
             <li>
               <Trans>
-                <b>Tiro extra su colpo a segno</b> (attivo di base): chi colpisce una nave spara ancora, finché non fa
-                acqua. Se è spento, si spara un colpo a testa.
+                <b>Extra shot on a hit</b> (on by default): whoever hits a ship fires again, until they miss. When it's
+                off, players fire one shot each.
               </Trans>
             </li>
             <li>
               <Trans>
-                <b>Nascondi le navi rimaste</b>: di solito si vede quali navi dell'avversario sono ancora a galla; con
-                questa regola si vede solo quante sono, e quando una nave affonda non si sa quale.
+                <b>Hide the remaining ships</b>: usually you see which enemy ships are still afloat; with this rule you
+                only see how many, and when a ship sinks you don't know which one.
               </Trans>
             </li>
             <li>
               <Trans>
-                <b>Tempo</b>: senza limiti, oppure pochi secondi per ogni tiro. Se finiscono, si spara in una casella a
-                caso; anche per schierare la flotta ci sono {placeSeconds} secondi, poi le navi vengono messe a caso.
+                <b>Time</b>: no limit, or a few seconds per shot. If time runs out, the shot goes to a random cell;
+                deploying the fleet also has {placeSeconds} seconds, then the ships are placed at random.
               </Trans>
             </li>
           </ul>
@@ -111,8 +108,8 @@ export function BattleshipRules() {
       }
       win={
         <>
-          <p>{t`Vince chi affonda per primo tutte e cinque le navi dell'avversario.`}</p>
-          <p>{t`Online la vittoria fa guadagnare punti in classifica; le partite contro il computer sono solo allenamento.`}</p>
+          <p>{t`The first to sink all five enemy ships wins.`}</p>
+          <p>{t`Online, winning earns leaderboard points; games against the computer are just practice.`}</p>
         </>
       }
     />

@@ -13,6 +13,6 @@ export function JoinQr({ url, className = '' }: { url: string; className?: strin
   // The SVG is generated locally by the library from our URL.
   return (
     // biome-ignore lint/security/noDangerouslySetInnerHtml: our own QR code SVG, not user input
-    <div className={`qr ${className}`} aria-label={t`QR code per ${url}`} dangerouslySetInnerHTML={{ __html: svg }} />
+    <div className={`qr ${className}`} aria-label={t`QR code for ${url}`} dangerouslySetInnerHTML={{ __html: svg }} />
   );
 }

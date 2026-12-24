@@ -53,21 +53,21 @@ export function CheckersTable({ view, name, you, tagYou = false, canPlay, onPlay
   const flip = mySide === 1;
 
   const notices: string[] = [];
-  if (view.auto) notices.push(t`Tempo scaduto: mossa a caso`);
+  if (view.auto) notices.push(t`Time's up: random move`);
   if (!over && view.last?.captured.length) {
     const n = view.last.captured.length;
-    notices.push(n === 1 ? t`Presa!` : t`Presa multipla: ${ph({ n })} pezzi!`);
+    notices.push(n === 1 ? t`Capture!` : t`Multiple capture: ${ph({ n })} pieces!`);
   }
-  if (!over && view.last?.promoted) notices.push(t`Pedina promossa a dama!`);
-  if (!over && legal.some((m) => m.captured.length) && view.capture === 'forced') notices.push(t`Devi prendere`);
+  if (!over && view.last?.promoted) notices.push(t`Man crowned king!`);
+  if (!over && legal.some((m) => m.captured.length) && view.capture === 'forced') notices.push(t`You must capture`);
   if (over) {
     const end = {
-      pieces: t`Nessun pezzo rimasto`,
-      blocked: t`Nessuna mossa possibile`,
-      time: t`Tempo scaduto!`,
-      agreement: t`Patta per accordo`,
-      repetition: t`Patta: stessa posizione ripetuta tre volte`,
-      quiet: t`Patta: troppe mosse senza prese né pedine mosse`,
+      pieces: t`No pieces left`,
+      blocked: t`No moves left`,
+      time: t`Time's up!`,
+      agreement: t`Draw by agreement`,
+      repetition: t`Draw: same position three times`,
+      quiet: t`Draw: too many moves without captures or men moved`,
     } as const;
     if (view.end) notices.push(end[view.end]);
   }
@@ -99,12 +99,12 @@ export function CheckersTable({ view, name, you, tagYou = false, canPlay, onPlay
               {counts[i]}
               <TimerChip
                 seconds={clock(i)}
-                label={t`Tempo di ${ph({ name: name(id) })}`}
+                label={t`${ph({ name: name(id) })}'s time`}
                 active={i === view.turn && !over}
               />
             </>
           ),
-          valueLabel: t`Pezzi`,
+          valueLabel: t`Pieces`,
         }))}
         name={name}
         you={tagYou ? you : null}
@@ -112,9 +112,9 @@ export function CheckersTable({ view, name, you, tagYou = false, canPlay, onPlay
       {extra}
       {!over && (
         <p className="status with-icon">
-          {current === you ? t`Tocca a te` : t`Tocca a ${ph({ name: name(current!) })}`}
+          {current === you ? t`Your turn` : t`${ph({ name: name(current!) })}'s turn`}
           <PieceIcon side={view.turn} />
-          <TimerChip seconds={turnLeft} label={t`Tempo per la mossa`} />
+          <TimerChip seconds={turnLeft} label={t`Time for the move`} />
         </p>
       )}
       <p className="checkers-notice" aria-live="polite">
@@ -123,14 +123,14 @@ export function CheckersTable({ view, name, you, tagYou = false, canPlay, onPlay
       {offerer !== null && !over && (
         <div className="checkers-offer" role="status">
           <Handshake size={18} aria-hidden />
-          <span>{t`${ph({ name: name(view.players[offerer]) })} propone la patta`}</span>
+          <span>{t`${ph({ name: name(view.players[offerer]) })} offers a draw`}</span>
           {canAnswer && (
             <>
               <Button className="btn small primary" onClick={() => onDraw!('accept', responder!)}>
-                {t`Accetta`}
+                {t`Accept`}
               </Button>
               <Button className="btn small" onClick={() => onDraw!('decline', responder!)}>
-                {t`Rifiuta`}
+                {t`Decline`}
               </Button>
             </>
           )}
@@ -146,7 +146,7 @@ export function CheckersTable({ view, name, you, tagYou = false, canPlay, onPlay
       />
       {canOffer && canPlay && (
         <Button className="btn small checkers-draw" onClick={() => onDraw!('offer', view.turn)}>
-          <Handshake size={16} aria-hidden /> {t`Proponi la patta`}
+          <Handshake size={16} aria-hidden /> {t`Offer a draw`}
         </Button>
       )}
       <TurnBanner

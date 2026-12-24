@@ -33,40 +33,40 @@ export function TournamentPage() {
     <div className="form-page tournament-page">
       <div className="room-head">
         <Link to="/games" className="back">
-          <ArrowLeft size={18} /> {t`Giochi`}
+          <ArrowLeft size={18} /> {t`Games`}
         </Link>
       </div>
       <h1 className="with-icon">
-        <Network size={30} /> {t`Torneo`}
+        <Network size={30} /> {t`Tournament`}
       </h1>
-      <p className="muted">{t`Sfide uno contro uno a eliminazione diretta, online: chi perde esce, chi vince va avanti fino alla finale.`}</p>
+      <p className="muted">{t`Online one-on-one knockout matches: lose and you're out, win and you go on, up to the final.`}</p>
 
       <div className="tournament-setup">
         <section ref={picker} className="card stack">
-          <h2>{t`Scegli il gioco`}</h2>
-          {gameMissing && !gameId && <p className="error">{t`Prima scegli il gioco.`}</p>}
+          <h2>{t`Choose the game`}</h2>
+          {gameMissing && !gameId && <p className="error">{t`Choose the game first.`}</p>}
           <GamePicker selected={gameId} onPick={setGameId} />
         </section>
 
         <div className="tournament-side">
           <section className="card stack">
-            <h2>{t`Quanti giocatori?`}</h2>
+            <h2>{t`How many players?`}</h2>
             <Choice
-              label={t`Quanti giocatori?`}
+              label={t`How many players?`}
               options={TOURNAMENT_SIZES.map((n) => ({ value: n, label: n }))}
               value={size}
               onChange={setSize}
             />
             <ul className="marathon-rules">
-              <li>{t`Il tabellone è a sorte: due giocatori saltano il primo turno.`}</li>
-              <li>{t`In caso di pareggio si rigioca; dopo 3 pareggi decide la sorte.`}</li>
+              <li>{t`The bracket is drawn at random: two players skip the first round.`}</li>
+              <li>{t`A draw is played again; after 3 draws, the match is decided at random.`}</li>
               <li>
-                {t`Ogni partita dà i suoi punti, e chi vince il torneo guadagna un bonus: +${ph({ bonus6: TOURNAMENT_BONUS[6] })} con 6 giocatori, +${ph({ bonus14: TOURNAMENT_BONUS[14] })} con 14, se le sue partite durano in media almeno un minuto.`}
+                {t`Every game gives its points, and the winner of the tournament earns a bonus: +${ph({ bonus6: TOURNAMENT_BONUS[6] })} with 6 players, +${ph({ bonus14: TOURNAMENT_BONUS[14] })} with 14, if their games last at least a minute on average.`}
               </li>
             </ul>
           </section>
 
-          <OnlinePlay create={create} missing={gameId ? null : { text: t`Prima scegli il gioco.`, show: showGames }} />
+          <OnlinePlay create={create} missing={gameId ? null : { text: t`Choose the game first.`, show: showGames }} />
         </div>
       </div>
     </div>

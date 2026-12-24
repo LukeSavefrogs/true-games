@@ -3,8 +3,8 @@ import type { ScopaCard as Card, ScopaSuit } from '@veroplay/shared';
 import { cardImage, piacentineName } from '../../components/cards/piacentine';
 import { Button } from '../../components/ui/Button';
 
-/** Short rank labels: Fante, Cavallo and Re are translated at render. */
-export const RANK_LABEL = ['', 'A', '2', '3', '4', '5', '6', '7', msg`F`, msg`C`, msg`R`];
+/** Short rank labels: Jack, Knight and King are translated at render. */
+export const RANK_LABEL = ['', 'A', '2', '3', '4', '5', '6', '7', msg`J`, msg`N`, msg`K`];
 export const cardName = (c: Card) => piacentineName(c.suit, c.rank);
 export const cardKey = (c: Card) => `${c.rank}${c.suit}`;
 

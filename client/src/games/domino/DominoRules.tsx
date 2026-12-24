@@ -32,23 +32,23 @@ export function DominoRules() {
   return (
     <div className="domino">
       <RulesSections
-        goal={<p>{t`Restare per primi senza tessere in mano, attaccandole una dopo l'altra alla fila sul tavolo.`}</p>}
+        goal={<p>{t`Be the first to run out of tiles, adding them one by one to the line on the table.`}</p>}
         play={
           <>
             <p>
               <Trans>
-                Si gioca con le 28 tessere, dallo 0-0 al 6-6: ogni tessera ha due metà con da 0 a 6 pallini. Si gioca in
-                2 oppure in 4, tutti contro tutti o <b>a coppie</b> (i compagni siedono di fronte). Ognuno riceve{' '}
-                {DOMINO_HAND} tessere coperte; in 2 le altre formano il <b>pozzo</b>.
+                The game uses the 28 tiles, from 0-0 to 6-6: each tile has two halves with 0 to 6 pips. It is played by
+                2 or 4, everyone for themselves or <b>in pairs</b> (partners sit opposite each other). Everyone gets{' '}
+                {DOMINO_HAND} face-down tiles; with 2 players the others make up the <b>boneyard</b>.
               </Trans>
             </p>
-            <RulesExample caption={t`Un doppio (6-6) e due tessere normali.`}>
+            <RulesExample caption={t`A double (6-6) and two ordinary tiles.`}>
               <TileSvg tile={[6, 6]} />
               <TileSvg tile={[6, 3]} />
               <TileSvg tile={[2, 5]} />
             </RulesExample>
-            <p>{t`Comincia chi ha il doppio più alto, posandolo sul tavolo. Poi, a turno, si attacca una tessera a una delle due estremità libere, con la metà che ha lo stesso numero. I doppi si mettono di traverso.`}</p>
-            <RulesExample caption={t`Sul 6-6 si attacca il 6-3: ora le estremità libere sono 6 e 3.`}>
+            <p>{t`Whoever holds the highest double starts, laying it on the table. Then, in turn, players add a tile to one of the two open ends, with the half showing the same number. Doubles are placed crosswise.`}</p>
+            <RulesExample caption={t`The 6-3 goes on the 6-6: now the open ends are 6 and 3.`}>
               <MiniLine line={{ center: [6, 6], left: [], right: [] }} />
               <RulesArrow />
               <MiniLine
@@ -56,35 +56,34 @@ export function DominoRules() {
                 spot={{ x: 2.5, y: -0.5, vertical: false, values: [3, 0] }}
               />
             </RulesExample>
-            <p>{t`Quando la fila arriva al bordo del tavolo gira da sola. Nel tuo turno le tessere che puoi giocare e le estremità dove attaccarle sono evidenziate.`}</p>
+            <p>{t`When the line reaches the edge of the table it turns by itself. On your turn the tiles you can play and the ends where they fit are highlighted.`}</p>
             <p>
               <Trans>
-                Se non hai tessere da attaccare <b>peschi dal pozzo</b> finché non ne trovi una; se il pozzo è vuoto (o
-                si gioca in 4) <b>passi</b> il turno.
+                If you have no tile that fits you <b>draw from the boneyard</b> until you find one; if the boneyard is
+                empty (or there are 4 players) you <b>pass</b>.
               </Trans>
             </p>
-            <p>{t`Si può giocare senza limiti di tempo oppure a tempo: se il tempo per la mossa finisce, la tessera si gioca da sola.`}</p>
+            <p>{t`You can play with no time limit or against the clock: if the time for a move runs out, a tile is played by itself.`}</p>
           </>
         }
         win={
           <>
             <p>
               <Trans>
-                La mano finisce quando qualcuno resta senza tessere (<b>Domino!</b>) oppure quando nessuno può più
-                giocare (<b>chiusura</b>): allora vince chi ha meno pallini in mano (a coppie, si sommano quelli dei
-                compagni).
+                The hand ends when someone runs out of tiles (<b>Domino!</b>) or when nobody can play any more (
+                <b>blocked</b>): then whoever has the fewest pips in hand wins (in pairs, partners add theirs up).
               </Trans>
             </p>
-            <RulesExample caption={t`Chiusura: 1 pallino contro 9, vince chi ha l'1-0 e prende 9 punti.`}>
+            <RulesExample caption={t`Blocked: 1 pip against 9, whoever holds the 1-0 wins and scores 9 points.`}>
               <TileSvg tile={[1, 0]} />
               <span className="rules-plus">·</span>
               <TileSvg tile={[4, 5]} />
             </RulesExample>
-            <p>{t`Chi vince la mano prende tanti punti quanti i pallini rimasti agli avversari.`}</p>
+            <p>{t`Whoever wins the hand scores as many points as the pips left to the opponents.`}</p>
             <p>
               <Trans>
-                In una partita a <b>mano secca</b> vince chi si aggiudica l'unica mano (se la chiusura è pari, è
-                pareggio). <b>A punti</b> si giocano più mani finché qualcuno arriva a {low} o a {high} punti.
+                In a <b>single hand</b> game whoever wins the only hand wins (a tied block is a draw). <b>On points</b>{' '}
+                you play several hands until someone reaches {low} or {high} points.
               </Trans>
             </p>
           </>

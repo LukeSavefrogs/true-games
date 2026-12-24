@@ -23,9 +23,9 @@ import { Button } from '../../components/ui/Button';
 import './fivedice.css';
 
 const LEVEL_NAMES: Record<FiveDiceLevel, MessageDescriptor> = {
-  easy: msg`Facile`,
-  medium: msg`Media`,
-  hard: msg`Difficile`,
+  easy: msg`Easy`,
+  medium: msg({ message: 'Medium', context: 'feminine' }),
+  hard: msg`Hard`,
 };
 
 /** Against the computer only: 5 Dice has no game for several people on one device. */
@@ -38,18 +38,18 @@ export function FiveDiceLocal(_: { mode: LocalMode }) {
     return (
       <div className="game-area">
         <div className="card stack center">
-          <h2>{t`Allenamento contro il computer`}</h2>
+          <h2>{t`Practice against the computer`}</h2>
           <Choice
-            label={t`Giocatori`}
+            label={t`Players`}
             options={([2, 3, 4] as const).map((n) => ({
               value: n,
-              label: <>{n === 2 ? t`1 contro 1` : t`Tu e ${ph({ cpus: n - 1 })} computer`}</>,
+              label: <>{n === 2 ? t`1 vs 1` : t`You and ${ph({ cpus: n - 1 })} computers`}</>,
             }))}
             value={players}
             onChange={setPlayers}
           />
           <Choice
-            label={t`Difficoltà`}
+            label={t`Difficulty`}
             options={(Object.keys(LEVEL_NAMES) as FiveDiceLevel[]).map((d) => ({
               value: d,
               label: tr(LEVEL_NAMES[d]),
@@ -58,13 +58,13 @@ export function FiveDiceLocal(_: { mode: LocalMode }) {
             onChange={setLevel}
           />
           <Button className="btn primary" onClick={() => setPlaying(true)}>
-            {t`Inizia`}
+            {t`Start`}
           </Button>
         </div>
       </div>
     );
   }
-  const ids = ['tu', ...Array.from({ length: players - 1 }, (_, i) => `cpu${i + 1}`)];
+  const ids = ['you', ...Array.from({ length: players - 1 }, (_, i) => `cpu${i + 1}`)];
   return (
     <SaveScope key={ids.join()} name="game">
       <FiveDiceGame ids={ids} level={level} onChange={() => setPlaying(false)} />
@@ -74,7 +74,7 @@ export function FiveDiceLocal(_: { mode: LocalMode }) {
 
 function FiveDiceGame({ ids, level, onChange }: { ids: PlayerId[]; level: FiveDiceLevel; onChange: () => void }) {
   const isCpu = (id: PlayerId) => id.startsWith('cpu');
-  const name = (id: PlayerId) => (id === 'tu' ? t`Tu` : ids.length > 2 ? `CPU ${id.slice(3)}` : 'CPU');
+  const name = (id: PlayerId) => (id === 'you' ? t`You` : ids.length > 2 ? `CPU ${id.slice(3)}` : 'CPU');
   const seats = ids.map((id) => ({ id, name: name(id), avatar: null, frame: null }));
 
   const [round, setRound] = useSaved('round', 0);
@@ -125,10 +125,10 @@ function FiveDiceGame({ ids, level, onChange }: { ids: PlayerId[]; level: FiveDi
           ))}
         </div>
       )}
-      <FiveDiceTable view={state} players={seats} you="tu" onMove={play} Rules={FiveDiceRules} />
-      {result && <LocalEnd result={result} name={name} you="tu" onRematch={rematch} />}
-      <SetupButton onClick={onChange}>{t`Cambia opzioni`}</SetupButton>
-      <p className="hint">{t`Le partite contro il computer non assegnano punti in classifica.`}</p>
+      <FiveDiceTable view={state} players={seats} you="you" onMove={play} Rules={FiveDiceRules} />
+      {result && <LocalEnd result={result} name={name} you="you" onRematch={rematch} />}
+      <SetupButton onClick={onChange}>{t`Change options`}</SetupButton>
+      <p className="hint">{t`Games against the computer don't award leaderboard points.`}</p>
     </div>
   );
 }

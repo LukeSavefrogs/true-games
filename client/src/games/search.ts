@@ -10,6 +10,7 @@ type CatalogGameId = GameId | SoloGameId;
  */
 export const SEARCH_ALIASES: Record<CatalogGameId, readonly string[]> = {
   tictactoe: [
+    'Tris',
     'Tic Tac Toe',
     'Tictactoe',
     '3 in fila',

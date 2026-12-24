@@ -18,8 +18,8 @@ import { playSound, useOnIncrease } from '../../audio';
 import { tr } from '../../i18n';
 import { Button } from '../../components/ui/Button';
 
-/** Italian keys: translate with t() at render. */
-export const SIDE_NAMES = [msg`bianco`, msg`rosso`] as const;
+/** English keys: translate with t() at render. */
+export const SIDE_NAMES = [msg`white`, msg`red`] as const;
 
 export const sideColor = (side: number) => (side === 0 ? 'var(--checkers-0)' : 'var(--checkers-1)');
 
@@ -50,8 +50,8 @@ export function PieceIcon({ side, king = false, size = 18 }: { side: CheckersSid
 
 function pieceLabel(p: CheckersPiece) {
   const side = checkersSide(p);
-  if (checkersIsKing(p)) return side === 0 ? t`dama bianca` : t`dama rossa`;
-  return side === 0 ? t`pedina bianca` : t`pedina rossa`;
+  if (checkersIsKing(p)) return side === 0 ? t({ message: 'white king', context: 'checkers' }) : t`red king`;
+  return side === 0 ? t`white man` : t`red man`;
 }
 
 interface Props {
@@ -159,7 +159,7 @@ export function CheckersBoard({ state, legal, onPlay, flip = false, halo, showFo
 
   return (
     <div className="checkers-frame turn-halo" style={{ ['--turn-color' as string]: halo }}>
-      <div className="checkers-board" role="group" aria-label={t`Damiera`}>
+      <div className="checkers-board" role="group" aria-label={t({ message: 'Board', context: 'checkers' })}>
         {order.map((cell) => {
           if (!checkersDark(cell)) return <span key={cell} className="checkers-cell light" aria-hidden />;
           const piece: CheckersCell = board[cell];
@@ -182,7 +182,7 @@ export function CheckersBoard({ state, legal, onPlay, flip = false, halo, showFo
               onClick={() => tap(cell)}
               disabled={!legal.length}
               aria-label={
-                piece ? `${name}, ${pieceLabel(piece)}` : targets.has(cell) ? t`${ph({ name })}: muovi qui` : name
+                piece ? `${name}, ${pieceLabel(piece)}` : targets.has(cell) ? t`${ph({ name })}: move here` : name
               }
               aria-pressed={sel[0] === cell || undefined}
             >

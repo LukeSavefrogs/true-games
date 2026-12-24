@@ -287,7 +287,7 @@ button.bc-card:disabled {
   }
 }
 
-/* "Punti visibili" variant */
+/* "Visible points" variant */
 .bc-live {
   display: flex;
   gap: 0.5rem;

@@ -85,7 +85,7 @@ describe('checkers', () => {
   it('forces a capture when there is one', () => {
     const s = withBoard({ f3: 'w', e4: 'b', c2: 'w' });
     expect(paths(s)).toEqual([path('f3', 'd5')]);
-    expect(() => move(s, { path: path('c2', 'd3') })).toThrow('Devi prendere');
+    expect(() => move(s, { path: path('c2', 'd3') })).toThrow('You must capture');
     const after = move(s, { path: path('f3', 'd5') });
     expect(after.board[sq('e4')]).toBeNull();
     expect(after.board[sq('d5')]).toBe('w');

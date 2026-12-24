@@ -21,5 +21,4 @@ export async function shareLink(url: string, text: string): Promise<boolean> {
 }
 
 /** Shares the link to join a room. */
-export const shareRoom = (code: string) =>
-  shareLink(`${location.origin}/room/${code}`, t`Gioca con me! Stanza ${code}`);
+export const shareRoom = (code: string) => shareLink(`${location.origin}/room/${code}`, t`Play with me! Room ${code}`);

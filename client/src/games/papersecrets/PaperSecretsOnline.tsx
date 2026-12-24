@@ -57,11 +57,11 @@ function Playing({ view, name, sendMove }: { view: PaperSecretsView; name: Name;
     <>
       <p className="ps-status">
         <span>
-          {rounds > 1 && <>{t`Round ${round} di ${rounds}`} · </>}
-          {t`Domanda ${step} di ${steps}`}
+          {rounds > 1 && <>{t`Round ${round} of ${rounds}`} · </>}
+          {t`Question ${step} of ${steps}`}
         </span>
         <span className="with-icon">
-          <Check size={16} /> {t`Pronti: ${ready}/${total}`}
+          <Check size={16} /> {t`Ready: ${ready}/${total}`}
         </span>
       </p>
       {working ? (
@@ -84,7 +84,7 @@ function ReadySeats({ view, name, onTable }: { view: PaperSecretsView; name: Nam
         id,
         color: SEAT_COLORS[i % SEAT_COLORS.length],
         value: view.ready[i] ? (
-          <Check size={16} className="ps-ready" aria-label={t`Pronto`} />
+          <Check size={16} className="ps-ready" aria-label={t`Ready`} />
         ) : (
           <Hourglass size={16} className="muted" aria-hidden />
         ),
@@ -158,7 +158,7 @@ function Sheet({ view, sendMove }: { view: PaperSecretsView; sendMove: (move: un
       <Field.Root className="ps-strip">
         <div className="ps-head">
           <Field.Label className="ps-question">{tr(question.label)}</Field.Label>
-          <TimerChip seconds={seconds} label={t`Tempo rimasto`} />
+          <TimerChip seconds={seconds} label={t`Time left`} />
         </div>
         <Field.Control
           className="ps-line"
@@ -170,11 +170,11 @@ function Sheet({ view, sendMove }: { view: PaperSecretsView; sendMove: (move: un
           placeholder={tr(question.example)}
           onValueChange={setText}
         />
-        <p className="hint ps-left">{t`Caratteri rimasti: ${left}`}</p>
+        <p className="hint ps-left">{t`Characters left: ${left}`}</p>
       </Field.Root>
       <div className="ps-actions">
         <Button type="submit" className="btn primary" disabled={!ready || folding}>
-          {t`Finisci il turno`} <CornerRightUp size={18} />
+          {t`End your turn`} <CornerRightUp size={18} />
         </Button>
       </div>
     </Form>
@@ -190,11 +190,9 @@ function Waiting({ view, name }: { view: PaperSecretsView; name: Name }) {
     <div className="card stack ps-waiting">
       <div className="ps-head">
         <h2>
-          {view.me >= 0
-            ? t`Foglio piegato! In attesa degli altri partecipanti… (${ready}/${total} pronti)`
-            : t`Tutti stanno scrivendo…`}
+          {view.me >= 0 ? t`Sheet folded! Waiting for the others… (${ready}/${total} ready)` : t`Everyone is writing…`}
         </h2>
-        <TimerChip seconds={seconds} label={t`Tempo rimasto`} />
+        <TimerChip seconds={seconds} label={t`Time left`} />
       </div>
       <div className="ps-folded" aria-hidden>
         {Array.from({ length: view.step + 1 }, (_, i) => (

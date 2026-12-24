@@ -25,10 +25,10 @@ const TABS: { id: MissionCategory; icon: typeof Medal }[] = [
 ];
 
 const TAB_NAMES: Record<MissionCategory, () => string> = {
-  daily: () => t`Giornaliere`,
-  achievement: () => t`Traguardi`,
-  challenge: () => t`Sfide a tempo`,
-  solo: () => t`In singolo`,
+  daily: () => t`Daily`,
+  achievement: () => t`Milestones`,
+  challenge: () => t`Timed challenges`,
+  solo: () => t`Single-player`,
 };
 
 /** Minutes to the next UTC midnight, when the daily missions change. */
@@ -59,7 +59,7 @@ function groupByGame(missions: MissionStatus[]): Group[] {
     const game = findGame(id);
     groups.set(id, {
       id,
-      name: game ? tr(game.name) : id || t`Tutti i giochi`,
+      name: game ? tr(game.name) : id || t`All games`,
       icon: game?.icon ?? Trophy,
       missions: [m],
     });
@@ -98,10 +98,10 @@ export function Missions({ missions, onReload }: Props) {
   };
 
   return (
-    <CollapsibleCard id="missions" className="missions" title={t`Missioni`}>
-      <p className="hint">{t`Completa le missioni giocando online o nei giochi in singolo: ogni missione dà punti extra per il livello, le più difficili anche un avatar.`}</p>
+    <CollapsibleCard id="missions" className="missions" title={t`Missions`}>
+      <p className="hint">{t`Complete missions by playing online or in single-player games: every mission gives extra points for your level, the hardest ones an avatar too.`}</p>
       <SwitchTabs
-        label={t`Missioni`}
+        label={t`Missions`}
         tabs={TABS.map(({ id, icon: Icon }) => ({
           value: id,
           label: (
@@ -113,12 +113,12 @@ export function Missions({ missions, onReload }: Props) {
         value={tab}
         onChange={setTab}
       >
-        {tab === 'daily' && <p className="hint">{t`Nuove missioni tra ${ph({ time: formatMinutes(reset) })}`}</p>}
+        {tab === 'daily' && <p className="hint">{t`New missions in ${ph({ time: formatMinutes(reset) })}`}</p>}
         {tab === 'solo' && (
-          <p className="hint">{t`Traguardi permanenti dei giochi in singolo, separati da quelli online.`}</p>
+          <p className="hint">{t`Permanent milestones of single-player games, separate from the online ones.`}</p>
         )}
         {!missions ? (
-          <p className="muted">{t`Caricamento…`}</p>
+          <p className="muted">{t`Loading…`}</p>
         ) : tab === 'daily' ? (
           <MissionList missions={shown} />
         ) : (
@@ -178,10 +178,10 @@ function Mission({ mission: m }: { mission: MissionStatus }) {
         <span className="mission-text">{text}</span>
         {m.done ? (
           <span className="mission-state">
-            <CircleCheck size={16} /> {t`Completata`}
+            <CircleCheck size={16} /> {t`Completed`}
           </span>
         ) : (
-          <span className="mission-state muted">{t`In corso`}</span>
+          <span className="mission-state muted">{t`In progress`}</span>
         )}
       </div>
       <ProgressBar className="mission-track" label={text} value={m.current} max={m.target} />
@@ -192,9 +192,9 @@ function Mission({ mission: m }: { mission: MissionStatus }) {
             : `${m.current}/${m.target}`}
         </small>
         <span className="mission-reward">
-          {plural(m.reward, { one: '+# punto', other: '+# punti' })}
+          {plural(m.reward, { one: '+# point', other: '+# points' })}
           {avatar && (
-            <span className="mission-avatar" title={t`Sblocca l'avatar ${ph({ name: tr(avatar.name) })}`}>
+            <span className="mission-avatar" title={t`Unlocks the ${ph({ name: tr(avatar.name) })} avatar`}>
               <Avatar id={avatar.id} name={tr(avatar.name)} size={22} />
               {t`Avatar ${ph({ name: tr(avatar.name) })}`}
             </span>

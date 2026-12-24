@@ -77,11 +77,11 @@ describe('words', () => {
 
   it('states the right limits in the texts', () => {
     const timer = HANGMAN_OPTIONS.find((o) => o.id === 'timer')!.choices!;
-    expect(timer.find((c) => c.value === 'letter')!.label).toContain(`${HANGMAN_LETTER_SECONDS} secondi`);
-    expect(timer.find((c) => c.value === 'word')!.label).toContain(`${HANGMAN_WORD_SECONDS / 60} minuti`);
+    expect(timer.find((c) => c.value === 'letter')!.label).toContain(`${HANGMAN_LETTER_SECONDS} seconds`);
+    expect(timer.find((c) => c.value === 'word')!.label).toContain(`${HANGMAN_WORD_SECONDS / 60} minutes`);
     expect(hangmanCheckWord('x'.repeat(HANGMAN_WORD_MAX + 1), false)).toEqual({
       ok: false,
-      error: `Al massimo ${HANGMAN_WORD_MAX} caratteri`,
+      error: `At most ${HANGMAN_WORD_MAX} characters`,
     });
   });
 
@@ -105,7 +105,7 @@ describe('custom word', () => {
     expect(hangman.checkMove(g, { letter: 'a' }, 'b')).toMatchObject({ ok: false });
     expect(hangman.checkMove(guess(g, 'b', 'A'), { letter: 'A' }, 'b')).toEqual({
       ok: false,
-      error: 'Lettera già usata',
+      error: 'Letter already used',
     });
   });
 
@@ -177,7 +177,7 @@ describe('simultaneous challenge', () => {
   it('shows a category the player chose themselves, right away', () => {
     // "Animali" is what the player picked: no new information, so no reason to hide it.
     const v = hangmanView(start(), 'b');
-    expect(v.category).toBe('Animali');
+    expect(v.category).toBe('Animals');
   });
 
   it('hides the category picked from "Tutte" until the end: it would narrow the search', () => {

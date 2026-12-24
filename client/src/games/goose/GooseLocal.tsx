@@ -22,7 +22,7 @@ export function GooseLocal({ mode }: { mode: LocalMode }) {
     return (
       <div className="game-area goose-area">
         <div className="card stack center">
-          <h2>{t`Quanti giocatori?`}</h2>
+          <h2>{t`How many players?`}</h2>
           <div className="row">
             {[2, 3, 4].map((n) => (
               <Button key={n} className="btn" style={{ minWidth: 64 }} onClick={() => setCount(n)}>
@@ -30,13 +30,13 @@ export function GooseLocal({ mode }: { mode: LocalMode }) {
               </Button>
             ))}
           </div>
-          <p className="hint">{t`Lancia i due dadi e arriva per primo alla casella 63, con il numero esatto.`}</p>
+          <p className="hint">{t`Roll the two dice and be the first to reach square 63, with the exact number.`}</p>
         </div>
       </div>
     );
   }
 
-  const ids = vsCpu ? ['tu', 'cpu1'] : (marathon?.seats ?? Array.from({ length: count }, (_, i) => `p${i + 1}`));
+  const ids = vsCpu ? ['you', 'cpu1'] : (marathon?.seats ?? Array.from({ length: count }, (_, i) => `p${i + 1}`));
   return (
     <SaveScope key={ids.join()} name="game">
       <GooseLocalGame ids={ids} vsCpu={vsCpu} onChange={vsCpu ? undefined : () => setCount(null)} />
@@ -51,7 +51,7 @@ function GooseLocalGame({ ids, vsCpu, onChange }: { ids: PlayerId[]; vsCpu: bool
 
   const isCpu = (id: PlayerId) => id.startsWith('cpu');
   const name = (id: PlayerId) => {
-    if (id === 'tu') return t`Tu`;
+    if (id === 'you') return t`You`;
     if (isCpu(id)) return 'CPU';
     return tr(COLOR_NAMES[state.players.indexOf(id)]);
   };
@@ -88,7 +88,7 @@ function GooseLocalGame({ ids, vsCpu, onChange }: { ids: PlayerId[]; vsCpu: bool
         state={state}
         name={name}
         controls={(id) => !isCpu(id) && !busy}
-        you={vsCpu ? 'tu' : undefined}
+        you={vsCpu ? 'you' : undefined}
         onMove={(m) => current && !busy && play(m, current)}
         onBusy={setBusy}
       />
@@ -96,12 +96,12 @@ function GooseLocalGame({ ids, vsCpu, onChange }: { ids: PlayerId[]; vsCpu: bool
         <LocalEnd
           result={goose.result(state)!}
           name={name}
-          you={vsCpu ? 'tu' : undefined}
+          you={vsCpu ? 'you' : undefined}
           onRematch={() => setState(goose.setup(ids))}
         />
       )}
-      {onChange && <SetupButton onClick={onChange}>{t`Cambia numero di giocatori`}</SetupButton>}
-      {vsCpu && <p className="hint">{t`Le partite contro la CPU non assegnano punti in classifica.`}</p>}
+      {onChange && <SetupButton onClick={onChange}>{t`Change number of players`}</SetupButton>}
+      {vsCpu && <p className="hint">{t`Games against the CPU do not count towards the leaderboard.`}</p>}
     </div>
   );
 }

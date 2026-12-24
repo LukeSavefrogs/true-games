@@ -27,25 +27,25 @@ export const PAPERSECRETS_TEXT_MAX = 80;
 export const PAPERSECRETS_OPTIONS: readonly GameOption[] = [
   {
     id: 'rounds',
-    label: msg('Round'),
-    description: msg('In ogni round ognuno inizia un foglio nuovo.'),
+    label: msg('Rounds'),
+    description: msg('Each round, everyone starts a new sheet.'),
     default: '1',
     choices: [
       { value: '1', label: msg('1 round') },
-      { value: '2', label: msg('2 round') },
-      { value: '3', label: msg('3 round') },
+      { value: '2', label: msg('2 rounds') },
+      { value: '3', label: msg('3 rounds') },
     ],
   },
   {
     // The client sets it to the host's language.
     id: 'lang',
-    label: msg('Lingua delle risposte automatiche'),
-    description: msg('Il gioco risponde da solo per chi finisce il tempo.'),
+    label: msg('Language of the automatic answers'),
+    description: msg('The game answers for whoever runs out of time.'),
     default: DEFAULT_LANG,
     choices: [
-      { value: 'it', label: msg('Italiano') },
-      { value: 'en', label: msg('Inglese') },
-      { value: 'es', label: msg('Spagnolo') },
+      { value: 'it', label: msg('Italian') },
+      { value: 'en', label: msg('English') },
+      { value: 'es', label: msg('Spanish') },
     ],
   },
 ];
@@ -173,25 +173,27 @@ export const papersecrets: TurnBasedGame<PaperSecretsState, PaperSecretsMove> = 
 
   checkMove(s, raw, player) {
     const me = s.players.indexOf(player);
-    if (me < 0) return fail(msg('Non sei in questa partita'));
-    if (s.phase === 'over') return fail(msg('La partita è finita'));
+    if (me < 0) return fail(msg("You're not in this game"));
+    if (s.phase === 'over') return fail(msg('The game is over'));
     const move = (typeof raw === 'object' && raw !== null ? raw : {}) as Record<string, unknown>;
     if (s.phase === 'reveal') {
       if (typeof move.names === 'boolean')
-        return me === s.host ? { ok: true, move: { names: move.names } } : fail(msg("Solo l'host può mostrare i nomi"));
-      if (move.nav !== 'next' && move.nav !== 'prev') return fail(msg('Mossa non valida'));
-      if (me !== s.host) return fail(msg("Solo l'host può aprire i foglietti"));
+        return me === s.host
+          ? { ok: true, move: { names: move.names } }
+          : fail(msg('Only the host can show the names'));
+      if (move.nav !== 'next' && move.nav !== 'prev') return fail(msg('Invalid move'));
+      if (me !== s.host) return fail(msg('Only the host can unfold the sheets'));
       // A double click, or a click as the reveal moves on by itself, must not skip a story.
-      if (move.round !== s.round || move.shown !== s.shown) return fail(msg('Mossa non valida'));
-      if (move.nav === 'prev' && s.shown === 0) return fail(msg('Mossa non valida'));
+      if (move.round !== s.round || move.shown !== s.shown) return fail(msg('Invalid move'));
+      if (move.nav === 'prev' && s.shown === 0) return fail(msg('Invalid move'));
       return { ok: true, move: { nav: move.nav, round: s.round, shown: s.shown } };
     }
-    if (move.round !== s.round || move.step !== s.step) return fail(msg('Il tempo per questa domanda è finito'));
-    if (isReady(s, me)) return fail(msg('Hai già inviato'));
+    if (move.round !== s.round || move.step !== s.step) return fail(msg("Time's up for this question"));
+    if (isReady(s, me)) return fail(msg("You've already sent it"));
     const text = typeof move.text === 'string' ? paperSecretsCleanText(move.text) : '';
     return text
       ? { ok: true, move: { round: s.round, step: s.step, text } }
-      : fail(msg('Scrivi qualcosa prima di inviare'));
+      : fail(msg('Write something before sending'));
   },
 
   applyMove(s, move, player) {

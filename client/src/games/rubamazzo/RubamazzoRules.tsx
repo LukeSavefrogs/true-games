@@ -4,7 +4,7 @@ import { RulesArrow, RulesExample, RulesSections } from '../../components/RulesL
 import { PlayingCard } from './RubamazzoCard';
 import './rubamazzo.css';
 
-// Cards are numbers: suit * 10 + value - 1 (denari, coppe, spade, bastoni).
+// Cards are numbers: suit * 10 + value - 1 (coins, cups, swords, clubs).
 const SEVEN_CUPS = 16;
 const SEVEN_SWORDS = 26;
 const FIVE_COINS = 4;
@@ -14,21 +14,20 @@ const KING_SWORDS = 29;
 export function RubamazzoRules() {
   return (
     <RulesSections
-      goal={<p>{t`Finire la partita con il mazzetto più alto, rubando quelli degli avversari.`}</p>}
+      goal={<p>{t`End the game with the biggest pile, stealing your opponents' piles.`}</p>}
       play={
         <>
           <p>
-            {t`Si gioca da 2 a 4 con le 40 carte italiane: 3 carte a testa e 4 scoperte in tavola. Ognuno ha il proprio mazzetto, con la carta in cima scoperta. A turno giochi una carta:`}
+            {t`Played by 2 to 4 with the 40 Italian cards: 3 cards each and 4 face up on the table. Everyone has their own pile, with the top card face up. In turn you play a card:`}
           </p>
           <ol>
             <li>
               <Trans>
-                <b>Rubi</b>: se la carta in cima al mazzetto di un avversario ha lo stesso valore, ti prendi tutto il
-                suo mazzetto.
+                <b>Steal</b>: if the top card of an opponent's pile has the same value, you take their whole pile.
               </Trans>
             </li>
           </ol>
-          <RulesExample className="rm-area" caption={t`Il tuo 7 ruba il mazzetto con un 7 in cima.`}>
+          <RulesExample className="rm-area" caption={t`Your 7 steals the pile with a 7 on top.`}>
             <PlayingCard card={SEVEN_CUPS} />
             <RulesArrow />
             <PlayingCard card={null} />
@@ -37,31 +36,31 @@ export function RubamazzoRules() {
           <ol start={2}>
             <li>
               <Trans>
-                <b>Prendi</b>: se in tavola c'è una carta dello stesso valore, la prendi e la metti sul tuo mazzetto.
+                <b>Capture</b>: if there is a card of the same value on the table, you take it and put it on your pile.
               </Trans>
             </li>
           </ol>
-          <RulesExample className="rm-area" caption={t`Il 5 prende il 5 in tavola.`}>
+          <RulesExample className="rm-area" caption={t`The 5 captures the 5 on the table.`}>
             <PlayingCard card={FIVE_CLUBS} />
             <RulesArrow />
             <PlayingCard card={FIVE_COINS} />
             <PlayingCard card={KING_SWORDS} />
           </RulesExample>
           <ol start={3}>
-            <li>{t`Altrimenti la carta resta in tavola.`}</li>
+            <li>{t`Otherwise the card stays on the table.`}</li>
           </ol>
           <p>
-            {t`Con le regole base, se puoi rubare devi farlo (rubare viene prima di prendere) e se puoi prendere non puoi lasciare la carta in tavola. Quando tutti finiscono le carte se ne distribuiscono altre 3, finché c'è mazzo. Prima della partita puoi scegliere alcune varianti.`}
+            {t`With the basic rules, if you can steal you must (stealing comes before capturing), and if you can capture you can't leave the card on the table. When everyone runs out of cards, 3 more are dealt while the deck lasts. Before the game you can choose some variants.`}
           </p>
         </>
       }
       win={
         <>
           <p>
-            {t`Quando mazzo e mani sono finiti, vince chi ha il mazzetto con più carte. In caso di parità vincono tutti quelli in testa; se sono tutti pari, nessuno vince.`}
+            {t`When the deck and hands are empty, whoever has the pile with the most cards wins. In a tie everyone in the lead wins; if everyone is tied, nobody wins.`}
           </p>
           <p>
-            {t`Con la durata "Al meglio di 3" si giocano più mani: vince la partita chi ne vince per primo 2. Una mano senza un solo vincitore (per esempio 20 carte a 20) non conta per nessuno e se ne gioca un'altra.`}
+            {t`With the "Best of 3" length you play several hands: the first to win 2 wins the game. A hand without a single winner (for example 20 cards to 20) counts for nobody, and another one is played.`}
           </p>
         </>
       }

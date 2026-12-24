@@ -27,44 +27,44 @@ export const MEMORY_REVEAL_MS = 1200;
 export const MEMORY_OPTIONS: readonly GameOption[] = [
   {
     id: 'size',
-    label: msg('Griglia'),
+    label: msg('Grid'),
     default: '4x4',
     choices: [
-      { value: '4x4', label: msg('Rapida (4×4, 8 coppie)') },
-      { value: '6x6', label: msg('Classica (6×6, 18 coppie)') },
-      { value: '8x6', label: msg('Sfida lunga (8×6, 24 coppie)') },
+      { value: '4x4', label: msg('Quick (4×4, 8 pairs)') },
+      { value: '6x6', label: msg('Classic (6×6, 18 pairs)') },
+      { value: '8x6', label: msg('Long challenge (8×6, 24 pairs)') },
     ],
   },
   {
     id: 'theme',
-    label: msg('Tema'),
+    label: msg('Theme'),
     default: 'animals',
     choices: [
-      { value: 'animals', label: msg('Animali') },
+      { value: 'animals', label: msg('Animals') },
       { value: 'emoji', label: msg('Emoji') },
-      { value: 'flags', label: msg('Bandiere') },
-      { value: 'food', label: msg('Cibi') },
+      { value: 'flags', label: msg('Flags') },
+      { value: 'food', label: msg('Food') },
       { value: 'sport', label: msg('Sport') },
-      { value: 'monuments', label: msg('Monumenti') },
+      { value: 'monuments', label: msg('Monuments') },
     ],
   },
   {
     id: 'turns',
-    label: msg('Turni'),
+    label: msg('Turns'),
     default: 'extra',
     choices: [
-      { value: 'extra', label: msg('Classica: chi trova una coppia rigioca') },
-      { value: 'alternate', label: msg('Turni alternati: un tentativo a testa') },
+      { value: 'extra', label: msg('Classic: find a pair and play again') },
+      { value: 'alternate', label: msg('Alternate turns: one try each') },
     ],
   },
   {
     id: 'timer',
-    label: msg('Tempo'),
+    label: msg('Time'),
     default: 'none',
     choices: [
-      { value: 'none', label: msg('Senza limiti') },
-      { value: 'turn15', label: msg('A tempo: 15 secondi per turno') },
-      { value: 'turn30', label: msg('A tempo: 30 secondi per turno') },
+      { value: 'none', label: msg('No limits') },
+      { value: 'turn15', label: msg('Timed: 15 seconds per turn') },
+      { value: 'turn30', label: msg('Timed: 30 seconds per turn') },
     ],
   },
 ];
@@ -193,13 +193,13 @@ export const memory: TurnBasedGame<MemoryState, MemoryMove> = {
   currentPlayer: (s) => (s.winners ? null : s.players[s.turn]),
 
   checkMove(s, move, player) {
-    if (s.winners) return fail(msg('La partita è finita'));
-    if (s.players[s.turn] !== player) return fail(msg('Non è il tuo turno'));
+    if (s.winners) return fail(msg('The game is over'));
+    if (s.players[s.turn] !== player) return fail(msg("It's not your turn"));
     const cell = typeof move === 'object' && move !== null ? (move as { cell?: unknown }).cell : undefined;
     if (typeof cell !== 'number' || !Number.isInteger(cell) || cell < 0 || cell >= s.cards.length) {
-      return fail(msg('Mossa non valida'));
+      return fail(msg('Invalid move'));
     }
-    if (s.owner[cell] !== null || s.flipped.includes(cell)) return fail(msg('Carta già scoperta'));
+    if (s.owner[cell] !== null || s.flipped.includes(cell)) return fail(msg('Card already face up'));
     return { ok: true, move: { cell } };
   },
 

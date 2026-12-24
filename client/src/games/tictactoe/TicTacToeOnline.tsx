@@ -30,10 +30,10 @@ export function TicTacToeOnline({ room, me, sendMove }: OnlineGameProps) {
         <p className="status with-icon">
           {current === me ? (
             <>
-              {t`Tocca a te`} <MarkIcon mark={myIndex as Mark} />
+              {t`Your turn`} <MarkIcon mark={myIndex as Mark} />
             </>
           ) : (
-            t`Tocca a ${ph({ name: name(current!) })}…`
+            t`${ph({ name: name(current!) })}'s turn…`
           )}
         </p>
       )}

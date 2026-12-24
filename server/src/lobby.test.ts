@@ -40,8 +40,8 @@ describe('cleanName', () => {
   it('trims and limits names', () => {
     expect(cleanName('  Anna  ')).toBe('Anna');
     expect(cleanName('x'.repeat(30))).toHaveLength(20);
-    expect(cleanName('   ')).toBe('Giocatore');
-    expect(cleanName(42, 'Ospite')).toBe('Ospite');
+    expect(cleanName('   ')).toBe('Player');
+    expect(cleanName(42, 'Guest')).toBe('Guest');
   });
 });
 
@@ -52,7 +52,7 @@ describe('rooms', () => {
     expect(room.code).toMatch(/^[A-Z]{4}$/);
     expect(room.hostId).toBe('host');
     expect(lobby.roomOf('host')).toBe(room);
-    expect(lobby.create('x', 's', 'X', null, 'go')).toEqual({ ok: false, error: 'Gioco sconosciuto' });
+    expect(lobby.create('x', 's', 'X', null, 'go')).toEqual({ ok: false, error: 'Unknown game' });
   });
 
   it('joins with the code in any case', () => {
@@ -61,8 +61,8 @@ describe('rooms', () => {
     const res = lobby.join('guest', 's-guest', 'Bea', null, ` ${room.code.toLowerCase()} `);
     expect(res.ok).toBe(true);
     expect(room.players.map((p) => p.name)).toEqual(['Host', 'Bea']);
-    expect(lobby.join('x', 's', 'X', null, 'ZZZZ')).toEqual({ ok: false, error: 'Stanza non trovata' });
-    expect(lobby.join('x', 's', 'X', null, 12)).toEqual({ ok: false, error: 'Codice non valido' });
+    expect(lobby.join('x', 's', 'X', null, 'ZZZZ')).toEqual({ ok: false, error: 'Room not found' });
+    expect(lobby.join('x', 's', 'X', null, 12)).toEqual({ ok: false, error: 'Invalid code' });
   });
 
   it("shows players' avatar, title and frame, updated when they come back", () => {
@@ -81,7 +81,7 @@ describe('rooms', () => {
     const { lobby } = setup();
     const room = created(lobby);
     join(lobby, room, 'b');
-    expect(join(lobby, room, 'c')).toEqual({ ok: false, error: 'La stanza è piena' });
+    expect(join(lobby, room, 'c')).toEqual({ ok: false, error: 'The room is full' });
   });
 
   it('moves a player out of their previous room', () => {
@@ -101,7 +101,7 @@ describe('rooms', () => {
     expect(room.hostId).toBe('b');
     lobby.leave('b');
     expect(hooks.closed).toHaveBeenCalledWith(room);
-    expect(join(lobby, room, 'c')).toEqual({ ok: false, error: 'Stanza non trovata' });
+    expect(join(lobby, room, 'c')).toEqual({ ok: false, error: 'Room not found' });
   });
 
   it('removes disconnected players after a grace period', () => {
@@ -135,7 +135,7 @@ describe('rooms', () => {
     expect(room.players).toHaveLength(2);
     vi.advanceTimersByTime(60_000);
     expect(hooks.closed).toHaveBeenCalledWith(room);
-    expect(join(lobby, room, 'c')).toEqual({ ok: false, error: 'Stanza non trovata' });
+    expect(join(lobby, room, 'c')).toEqual({ ok: false, error: 'Room not found' });
   });
 
   it('ignores disconnections of old sockets', () => {
@@ -267,10 +267,10 @@ describe('options', () => {
     const room = created(lobby, 'briscola');
     join(lobby, room, 'b');
     expect(room.options).toEqual({ match: 'single', showPoints: false });
-    expect(lobby.setOptions('b', { showPoints: true })).toBe("Solo l'host può cambiare le regole");
+    expect(lobby.setOptions('b', { showPoints: true })).toBe('Only the host can change the rules');
     expect(lobby.setOptions('host', { showPoints: true, cheat: true })).toBeNull();
     expect(room.options).toEqual({ match: 'single', showPoints: true });
-    expect(lobby.setOptions('nobody', {})).toBe('Non sei in una stanza');
+    expect(lobby.setOptions('nobody', {})).toBe("You're not in a room");
   });
 });
 
@@ -278,13 +278,13 @@ describe('games', () => {
   it('checks who can start', () => {
     const { lobby } = setup();
     const room = created(lobby);
-    expect(lobby.start('host')).toBe('Servono almeno 2 giocatori');
+    expect(lobby.start('host')).toBe('At least 2 players are needed');
     join(lobby, room, 'b');
-    expect(lobby.start('b')).toBe("Solo l'host può avviare la partita");
+    expect(lobby.start('b')).toBe('Only the host can start the game');
     expect(lobby.start('host')).toBeNull();
     expect(room.status).toBe('playing');
-    expect(lobby.start('host')).toBe('Partita già in corso');
-    expect(join(lobby, room, 'c')).toEqual({ ok: false, error: 'Partita già in corso' });
+    expect(lobby.start('host')).toBe('Game already in progress');
+    expect(join(lobby, room, 'c')).toEqual({ ok: false, error: 'Game already in progress' });
   });
 
   it('applies the rules on the number of players', () => {
@@ -292,7 +292,7 @@ describe('games', () => {
     const room = created(lobby, 'briscola');
     join(lobby, room, 'b');
     join(lobby, room, 'c');
-    expect(lobby.start('host')).toMatch(/2 oppure in 4/);
+    expect(lobby.start('host')).toMatch(/2 or 4/);
   });
 
   it('plays a game, reports the result and rotates the first player', () => {
@@ -300,7 +300,7 @@ describe('games', () => {
     const room = created(lobby);
     join(lobby, room, 'b');
     lobby.start('host');
-    expect(lobby.move('b', { cell: 0 })).toBe('Non è il tuo turno');
+    expect(lobby.move('b', { cell: 0 })).toBe("It's not your turn");
     vi.advanceTimersByTime(90_000);
     for (const [player, cell] of [
       ['host', 0],
@@ -322,7 +322,7 @@ describe('games', () => {
       90,
     );
     expect(room.view('host').awarded).toEqual({ host: 2, b: 0 });
-    expect(lobby.move('b', { cell: 5 })).toBe('Nessuna partita in corso');
+    expect(lobby.move('b', { cell: 5 })).toBe('No game in progress');
 
     // The rematch starts once everyone asked for it, whoever asks first.
     expect(lobby.start('b')).toBeNull();
@@ -333,7 +333,7 @@ describe('games', () => {
     expect(room.status).toBe('lobby');
     expect(room.result).toBeNull();
     expect(room.view('host').rematch).toEqual([]);
-    expect(lobby.start('b')).toBe("Solo l'host può avviare la partita");
+    expect(lobby.start('b')).toBe('Only the host can start the game');
     expect(lobby.start('host')).toBeNull();
     expect((room.state as TicTacToeState).players).toEqual(['b', 'host']);
   });
@@ -348,7 +348,7 @@ describe('games', () => {
     expect(room.status).toBe('finished');
     expect(lobby.rematch('b', true)).toBeNull();
     expect(room.status).toBe('lobby');
-    expect(lobby.rematch('b', true)).toBe('Nessuna partita finita');
+    expect(lobby.rematch('b', true)).toBe('No finished game');
   });
 
   it('keeps the others on the result when a player leaves after the game', () => {
@@ -360,7 +360,7 @@ describe('games', () => {
     expect(room.result).not.toBeNull();
     expect(room.view('host').rematch).toEqual([]);
     expect(room.view('host').gone).toEqual([expect.objectContaining({ id: 'b', name: 'b', connected: false })]);
-    expect(lobby.rematch('host', true)).toBe('Servono almeno 2 giocatori');
+    expect(lobby.rematch('host', true)).toBe('At least 2 players are needed');
     // Someone who didn't play and leaves again isn't listed.
     join(lobby, room, 'x');
     lobby.leave('x');
@@ -478,13 +478,13 @@ describe('invites', () => {
   it('invites into a room that has room', () => {
     const { lobby } = setup();
     const room = created(lobby);
-    expect(lobby.invite('nobody', 'b')).toEqual({ ok: false, error: 'Non sei in una stanza' });
+    expect(lobby.invite('nobody', 'b')).toEqual({ ok: false, error: "You're not in a room" });
     expect(lobby.invite('host', 'b')).toEqual({ ok: true, value: room });
     expect(lobby.decline('b', room.code)).toBe('host');
     expect(lobby.decline('b', room.code)).toBeNull();
     join(lobby, room, 'b');
-    expect(lobby.invite('host', 'b')).toEqual({ ok: false, error: 'È già nella stanza' });
-    expect(lobby.invite('host', 'c')).toEqual({ ok: false, error: 'La stanza è piena' });
+    expect(lobby.invite('host', 'b')).toEqual({ ok: false, error: 'Already in the room' });
+    expect(lobby.invite('host', 'c')).toEqual({ ok: false, error: 'The room is full' });
   });
 
   it('seats a friend invited as partner in the same team', () => {
@@ -512,10 +512,10 @@ describe('invites', () => {
     lobby.start('host');
     expect(lobby.create('b', 's-b', 'B', null, 'tictactoe')).toEqual({
       ok: false,
-      error: 'Finisci prima la partita in corso',
+      error: 'Finish the game in progress first',
     });
     const other = created(lobby, 'tictactoe', 'c');
-    expect(join(lobby, other, 'b')).toEqual({ ok: false, error: 'Finisci prima la partita in corso' });
+    expect(join(lobby, other, 'b')).toEqual({ ok: false, error: 'Finish the game in progress first' });
     // Coming back to the same room is fine, and leaving first frees the player.
     expect(join(lobby, room, 'b').ok).toBe(true);
     lobby.leave('b');
@@ -559,10 +559,10 @@ describe('reactions', () => {
   it('refuses free text and players outside a room', () => {
     const { lobby, hooks } = setup();
     created(lobby);
-    expect(lobby.react('host', 'hello there')).toBe('Reazione non valida');
-    expect(lobby.react('host', 'toString')).toBe('Reazione non valida');
-    expect(lobby.react('host', 42)).toBe('Reazione non valida');
-    expect(lobby.react('nobody', '👍')).toBe('Non sei in una stanza');
+    expect(lobby.react('host', 'hello there')).toBe('Invalid reaction');
+    expect(lobby.react('host', 'toString')).toBe('Invalid reaction');
+    expect(lobby.react('host', 42)).toBe('Invalid reaction');
+    expect(lobby.react('nobody', '👍')).toBe("You're not in a room");
     expect(hooks.reacted).not.toHaveBeenCalled();
   });
 
@@ -571,7 +571,7 @@ describe('reactions', () => {
     const room = created(lobby);
     join(lobby, room, 'b');
     expect(lobby.react('host', '🔥', 10_000)).toBeNull();
-    expect(lobby.react('host', '🔥', 11_900)).toBe('Aspetta un attimo');
+    expect(lobby.react('host', '🔥', 11_900)).toBe('Wait a moment');
     expect(lobby.react('b', '🔥', 11_900)).toBeNull();
     // A second one sent after 2.5 s can arrive a bit earlier than that.
     expect(lobby.react('host', '🔥', 12_100)).toBeNull();
@@ -682,7 +682,7 @@ describe('computer players', () => {
     const room = created(lobby, 'burraco');
     join(lobby, room, 'b');
     join(lobby, room, 'c');
-    expect(lobby.start('host')).toBe('Nel formato 1 contro 1 si gioca in 2: scegli 2 contro 2');
+    expect(lobby.start('host')).toBe('1 vs 1 is for 2 players: choose 2 vs 2');
   });
 });
 
@@ -715,7 +715,7 @@ describe('marathon', () => {
     const { lobby } = setup();
     expect(lobby.create('x', 's', 'X', null, 'tictactoe', { length: 4 })).toEqual({
       ok: false,
-      error: 'Maratona non valida',
+      error: 'Invalid marathon',
     });
     const room = marathonRoom(lobby);
     expect(room.view(null)).toMatchObject({
@@ -723,7 +723,7 @@ describe('marathon', () => {
       maxPlayers: 2,
       marathon: { length: 3, picks: [], outcome: null },
     });
-    expect(join(lobby, room, 'third')).toEqual({ ok: false, error: 'La stanza è piena' });
+    expect(join(lobby, room, 'third')).toEqual({ ok: false, error: 'The room is full' });
   });
 
   it('plays each game with the rules chosen by whoever picked it', () => {
@@ -748,14 +748,14 @@ describe('marathon', () => {
     const hooks = { changed: vi.fn(), finished: vi.fn(), closed: vi.fn(), reacted: vi.fn(), marathonWon: vi.fn() };
     const lobby = new Lobby(hooks);
     const room = marathonRoom(lobby);
-    expect(lobby.start('host')).toBe('Prima scegliete i giochi della maratona');
-    expect(lobby.pick('guest', 'tictactoe')).toBe('Non è il tuo turno di scegliere');
-    expect(lobby.pick('host', 'snake')).toBe('Gioco sconosciuto');
+    expect(lobby.start('host')).toBe("Pick the marathon's games first");
+    expect(lobby.pick('guest', 'tictactoe')).toBe("It's not your turn to pick");
+    expect(lobby.pick('host', 'snake')).toBe('Unknown game');
     expect(lobby.pick('host', 'tictactoe')).toBeNull();
-    expect(lobby.pick('guest', 'tictactoe')).toBe('Questo gioco è già stato scelto');
+    expect(lobby.pick('guest', 'tictactoe')).toBe('This game has already been picked');
     expect(lobby.pick('guest', 'hangman')).toBeNull();
     expect(lobby.pick('host', 'line4')).toBeNull();
-    expect(lobby.setOptions('host', {})).toBe('Nella maratona le regole si scelgono insieme al gioco');
+    expect(lobby.setOptions('host', {})).toBe('In a marathon, the rules are chosen together with the game');
 
     expect(lobby.start('guest')).toBeNull();
     expect(room.gameId).toBe('tictactoe');
@@ -873,7 +873,7 @@ describe('restart', () => {
     join(lobby, room, 'b');
     lobby.start('host');
     lobby.freeze();
-    const updating = 'Server in aggiornamento, riprova tra poco';
+    const updating = 'Server updating, try again shortly';
     expect(lobby.move('host', { cell: 0 })).toBe(updating);
     expect(lobby.create('c', 's-c', 'C', null, 'tictactoe')).toEqual({ ok: false, error: updating });
     lobby.disconnect('b', 's-b');
@@ -1084,7 +1084,7 @@ describe('tournaments', () => {
     expect(lobby.setTournamentGame('p0', 'snake')).not.toBeNull();
     join(lobby, res.value, 'p1');
     expect(lobby.setTournamentGame('p1', 'tictactoe')).not.toBeNull();
-    expect(lobby.start('p0')).toBe('Il torneo non è ancora al completo');
+    expect(lobby.start('p0')).toBe("The tournament isn't full yet");
     for (const p of ['p2', 'p3', 'p4', 'p5']) join(lobby, res.value, p);
     expect(join(lobby, res.value, 'p6').ok).toBe(false);
     expect(lobby.start('p1')).not.toBeNull();
@@ -1257,7 +1257,7 @@ describe('tournaments', () => {
     const [room] = open(lobby, hub);
     const [out, still] = room.players.map((p) => p.id);
     lobby.leave(out);
-    expect(join(lobby, other, still)).toEqual({ ok: false, error: 'Sei ancora in gara in un torneo' });
+    expect(join(lobby, other, still)).toEqual({ ok: false, error: "You're still in a tournament" });
     expect(lobby.create(still, 's', still, null, 'tictactoe').ok).toBe(false);
     expect(join(lobby, other, out).ok).toBe(true);
   });

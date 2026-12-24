@@ -23,7 +23,7 @@ import './rubamazzo.css';
 interface Props {
   view: RubamazzoView;
   name: (id: PlayerId) => string;
-  /** The "you" player, for second-person messages and the "Tocca a te". */
+  /** The "you" player, for second-person messages and the "Your turn". */
   you?: PlayerId | null;
   /** Whose hand is shown (default: `you`). */
   viewer?: PlayerId | null;
@@ -44,7 +44,7 @@ export function rubamazzoSides(
   name: (id: PlayerId) => string,
   you?: PlayerId | null,
 ): MatchSide[] {
-  return view.players.map((id, i) => ({ name: id === you ? t`Tu` : name(id), color: seatColor(i) }));
+  return view.players.map((id, i) => ({ name: id === you ? t`You` : name(id), color: seatColor(i) }));
 }
 
 /** End of a hand of a "best of 3" match. */
@@ -63,7 +63,7 @@ export function RubamazzoMatchDialog({
     <MatchDialog
       match={view.match!}
       sides={rubamazzoSides(view, name, you)}
-      hint={t`Carte nel mazzetto a fine mano: vince la mano chi ne ha di più.`}
+      hint={t`Cards in the pile at the end of the hand: whoever has the most wins the hand.`}
       onClose={onClose}
     />
   );
@@ -99,7 +99,7 @@ export function RubamazzoTable({
   const hand = view.hand;
   const current = view.finished ? null : view.players[view.turn];
   const isYou = (i: number) => view.players[i] === you;
-  const who = (i: number) => (isYou(i) ? t`Tu` : name(view.players[i]));
+  const who = (i: number) => (isYou(i) ? t`You` : name(view.players[i]));
   const colorOf = (id: PlayerId) => seatColor(view.players.indexOf(id));
 
   // The selection only applies to the current play.
@@ -132,36 +132,36 @@ export function RubamazzoTable({
   const last = view.last;
   let note: ReactNode = '';
   if (last) {
-    // "Rubi …" for the viewer, "Anna ruba …" for the others.
+    // "You steal …" for the viewer, "Anna steals …" for the others.
     const you2 = isYou(last.player);
     const player = name(view.players[last.player]);
     if (last.action === 'steal' && last.from !== undefined) {
       const victim = name(view.players[last.from]);
       const text = isYou(last.from)
-        ? t`${ph({ name: player })} ti ruba il mazzetto`
+        ? t`${ph({ name: player })} steals your pile`
         : you2
-          ? t`Rubi il mazzetto di ${victim}`
-          : t`${ph({ name: player })} ruba il mazzetto di ${victim}`;
+          ? t`You steal ${victim}'s pile`
+          : t`${ph({ name: player })} steals ${victim}'s pile`;
       note = (
         <>
-          <HandGrab size={18} /> {text}: {plural(last.count, { one: `+# carta!`, other: `+# carte!` })}
+          <HandGrab size={18} /> {text}: {plural(last.count, { one: '+# card!', other: '+# cards!' })}
         </>
       );
     } else if (last.action === 'take' && last.target !== undefined) {
       const params = { name: player, target: cardName(last.target), card: cardName(last.card) };
       note = you2
-        ? t`Prendi ${ph({ target: params.target })} con ${ph({ card: params.card })}`
-        : t`${ph({ name: params.name })} prende ${ph({ target: params.target })} con ${ph({ card: params.card })}`;
+        ? t`You take the ${ph({ target: params.target })} with the ${ph({ card: params.card })}`
+        : t`${ph({ name: params.name })} takes the ${ph({ target: params.target })} with the ${ph({ card: params.card })}`;
     } else if (last.action === 'own') {
       const params = { name: player, card: cardName(last.card) };
       note = you2
-        ? t`Metti ${ph({ card: params.card })} sul tuo mazzetto`
-        : t`${ph({ name: params.name })} mette ${ph({ card: params.card })} sul suo mazzetto`;
+        ? t`You put the ${ph({ card: params.card })} on your pile`
+        : t`${ph({ name: params.name })} puts the ${ph({ card: params.card })} on their pile`;
     } else {
       const params = { name: player, card: cardName(last.card) };
       note = you2
-        ? t`Lasci ${ph({ card: params.card })} in tavola`
-        : t`${ph({ name: params.name })} lascia ${ph({ card: params.card })} in tavola`;
+        ? t`You leave the ${ph({ card: params.card })} on the table`
+        : t`${ph({ name: params.name })} leaves the ${ph({ card: params.card })} on the table`;
     }
   }
 
@@ -171,44 +171,42 @@ export function RubamazzoTable({
     const best = Math.max(...view.piles.map((p) => p.count));
     status =
       winners.length === 0 ? (
-        t`Pareggio!`
+        t`It's a draw!`
       ) : // A "best of 3" match is won by whoever wins its last hand.
       winners.length === 1 && view.match ? (
         <>
-          {winners[0] === you
-            ? t`Hai vinto la partita al meglio di 3!`
-            : t`Vince ${ph({ name: name(winners[0]) })} al meglio di 3!`}{' '}
+          {winners[0] === you ? t`You won the best of 3!` : t`${ph({ name: name(winners[0]) })} wins the best of 3!`}{' '}
           <PartyPopper size={20} />
         </>
       ) : winners.length === 1 ? (
         <>
           {winners[0] === you
-            ? t`Hai vinto con ${ph({ n: best })} carte!`
-            : t`Vince ${ph({ name: name(winners[0]) })} con ${ph({ n: best })} carte!`}{' '}
+            ? t`You won with ${ph({ n: best })} cards!`
+            : t`${ph({ name: name(winners[0]) })} wins with ${ph({ n: best })} cards!`}{' '}
           <PartyPopper size={20} />
         </>
       ) : (
-        t`Pari merito con ${ph({ n: best })} carte: ${ph({ names: listNames(winners.map((w) => (w === you ? t`tu` : name(w)))) })}`
+        t`Tie with ${ph({ n: best })} cards: ${ph({ names: listNames(winners.map((w) => (w === you ? t`you` : name(w)))) })}`
       );
   } else if (canPlay) {
     status =
       selected === null
         ? isYou(view.turn)
-          ? t`Tocca a te: scegli una carta`
-          : t`${ph({ name: who(view.turn) })}: scegli una carta`
-        : t`Dove la giochi?`;
+          ? t`Your turn: choose a card`
+          : t`${ph({ name: who(view.turn) })}: choose a card`
+        : t`Where do you play it?`;
   } else {
-    status = isYou(view.turn) ? t`Tocca a te` : t`Tocca a ${ph({ name: name(view.players[view.turn]) })}…`;
+    status = isYou(view.turn) ? t`Your turn` : t`${ph({ name: name(view.players[view.turn]) })}'s turn…`;
   }
 
   const optionLabel = (o: RubamazzoMove) =>
     o.action === 'steal'
-      ? t`Ruba il mazzetto di ${ph({ name: who(o.from) })} (${ph({ n: view.piles[o.from].count })})`
+      ? t`Steal ${ph({ name: who(o.from) })}'s pile (${ph({ n: view.piles[o.from].count })})`
       : o.action === 'take'
-        ? t`Prendi ${ph({ card: cardName(o.target) })}`
+        ? t`Take the ${ph({ card: cardName(o.target) })}`
         : o.action === 'own'
-          ? t`Mettila sul tuo mazzetto`
-          : t`Lascia in tavola`;
+          ? t`Put it on your pile`
+          : t`Leave it on the table`;
 
   // Others on top, in turn order starting from the viewer; the viewer at the bottom.
   const n = view.players.length;
@@ -226,7 +224,7 @@ export function RubamazzoTable({
           <SeatLabel id={view.players[i]} name={who(i)} color={seatColor(i)} />
         </div>
         {!mine && (
-          <span className="rm-hand-count" title={t`Carte in mano`}>
+          <span className="rm-hand-count" title={t`Cards in hand`}>
             {Array.from({ length: view.handCounts[i] }, (_, k) => (
               <i key={k} />
             ))}
@@ -246,10 +244,10 @@ export function RubamazzoTable({
           }}
           title={
             ownTarget
-              ? t`Mettila sul tuo mazzetto`
+              ? t`Put it on your pile`
               : target
-                ? t`Ruba questo mazzetto`
-                : plural(pile.count, { one: `Mazzetto: # carta`, other: `Mazzetto: # carte` })
+                ? t`Steal this pile`
+                : plural(pile.count, { one: 'Pile: # card', other: 'Pile: # cards' })
           }
         >
           {pile.top !== null ? (
@@ -284,7 +282,7 @@ export function RubamazzoTable({
               <Layers size={13} /> {view.piles[i].count}
             </>
           ),
-          valueLabel: plural(view.piles[i].count, { one: `Mazzetto: # carta`, other: `Mazzetto: # carte` }),
+          valueLabel: plural(view.piles[i].count, { one: 'Pile: # card', other: 'Pile: # cards' }),
         }))}
         name={name}
         you={you}
@@ -296,7 +294,7 @@ export function RubamazzoTable({
       <div className="turn-halo rm-halo" style={{ ['--turn-color' as string]: current ? colorOf(current) : undefined }}>
         <div className="rm-felt">
           <div className="rm-seats">{others.filter((i) => i !== viewer).map((i) => seat(i))}</div>
-          <div className="rm-deck" title={t`Carte nel mazzo`} data-spot="deck">
+          <div className="rm-deck" title={t`Cards in the deck`} data-spot="deck">
             {view.deckCount > 0 ? <PlayingCard card={null} /> : <span className="rm-slot" />}
             <span className="rm-count">{view.deckCount}</span>
           </div>
@@ -306,9 +304,9 @@ export function RubamazzoTable({
             role={canDrop ? 'button' : undefined}
             tabIndex={canDrop ? 0 : undefined}
             onClick={() => canDrop && selected !== null && play({ card: selected, action: 'drop' })}
-            title={canDrop ? t`Lascia la carta in tavola` : undefined}
+            title={canDrop ? t`Leave the card on the table` : undefined}
           >
-            {view.table.length === 0 && <span className="hint">{t`Tavolo vuoto`}</span>}
+            {view.table.length === 0 && <span className="hint">{t`Empty table`}</span>}
             {view.table.map((c) => {
               const isTarget = takeTargets.has(c);
               return (
@@ -351,7 +349,9 @@ export function RubamazzoTable({
                     />
                   ))}
                   {hand?.length === 0 && (
-                    <span className="hint">{view.finished ? t`Partita finita` : t`Nessuna carta`}</span>
+                    <span className="hint">
+                      {view.finished ? t({ message: 'Game over', context: 'announcement' }) : t`No cards`}
+                    </span>
                   )}
                 </div>
                 {options.length > 0 && (

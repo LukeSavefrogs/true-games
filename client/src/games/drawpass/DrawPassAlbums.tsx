@@ -21,19 +21,19 @@ function Step({ entry, step, name }: { entry: DrawPassEntry; step: number; name:
     <figure className="dp-step">
       <figcaption>
         {entry.author === null
-          ? t`Frase da disegnare`
+          ? t`Sentence to draw`
           : step === 0
-            ? t`${ph({ author })} ha scritto`
+            ? t`${ph({ author })} wrote`
             : entry.kind === 'text'
-              ? t`${ph({ author })} ha capito`
-              : t`${ph({ author })} ha disegnato`}
+              ? t`${ph({ author })} understood`
+              : t`${ph({ author })} drew`}
       </figcaption>
       {missing ? (
-        <p className="dp-missing">{t`Tempo scaduto: qui non c'è niente.`}</p>
+        <p className="dp-missing">{t`Time ran out: there's nothing here.`}</p>
       ) : entry.kind === 'text' ? (
         <p className="dp-sentence">{entry.text}</p>
       ) : (
-        <Drawing strokes={entry.strokes!} label={t`Disegno di ${ph({ author })}`} />
+        <Drawing strokes={entry.strokes!} label={t`Drawing by ${ph({ author })}`} />
       )}
     </figure>
   );
@@ -60,7 +60,7 @@ export function DrawPassReveal({
   return (
     <div className="card stack dp-reveal">
       <div className="dp-head">
-        <h2>{t`L'album di ${ph({ owner })}`}</h2>
+        <h2>{t`${ph({ owner })}'s album`}</h2>
         <span className="dp-count">
           {now}/{total}
         </span>
@@ -69,22 +69,22 @@ export function DrawPassReveal({
       {view.me === view.host ? (
         <div className="dp-nav">
           <Button className="btn" disabled={page === 0} onClick={() => sendMove({ nav: 'prev' })}>
-            <ChevronLeft size={18} /> {t`Precedente`}
+            <ChevronLeft size={18} /> {t`Previous`}
           </Button>
           <Button className="btn primary" onClick={() => sendMove({ nav: 'next' })}>
             {last ? (
               <>
-                {t`Fine`} <PartyPopper size={18} />
+                {t`Finish`} <PartyPopper size={18} />
               </>
             ) : (
               <>
-                {t`Successivo`} <ChevronRight size={18} />
+                {t({ message: 'Next', context: 'album' })} <ChevronRight size={18} />
               </>
             )}
           </Button>
         </div>
       ) : (
-        <p className="hint center">{t`${ph({ host })} sfoglia gli album per tutti.`}</p>
+        <p className="hint center">{t`${ph({ host })} turns the pages for everyone.`}</p>
       )}
     </div>
   );
@@ -112,8 +112,8 @@ export function DrawPassSummary({ view, name }: { view: DrawPassView; name: Name
   }, [watching, open, albums, view.turns]);
   return (
     <div className="card stack dp-summary">
-      <h2>{t`Tutti gli album`}</h2>
-      <div className="dp-tabs" role="group" aria-label={t`Tutti gli album`}>
+      <h2>{t`All the albums`}</h2>
+      <div className="dp-tabs" role="group" aria-label={t`All the albums`}>
         {view.players.map((id, i) => (
           <Button key={id} aria-pressed={i === open} onClick={() => setOpen(i)}>
             {name(i)}

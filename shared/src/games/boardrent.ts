@@ -65,8 +65,8 @@ export const BOARD_RENT_OPTIONS: readonly GameOption[] = [
     ? [
         {
           id: 'theme',
-          label: msg('Scegli tema'),
-          description: msg('Cambia solo nomi e aspetto: le regole restano le stesse.'),
+          label: msg('Choose a theme'),
+          description: msg('Only names and look change: the rules stay the same.'),
           default: 'classic',
           choices: Object.entries(BOARD_RENT_THEMES).map(([value, { label }]) => ({ value, label })),
         },
@@ -74,42 +74,42 @@ export const BOARD_RENT_OPTIONS: readonly GameOption[] = [
     : []),
   {
     id: 'timer',
-    label: msg('Tempo'),
+    label: msg('Time'),
     default: 'none',
     choices: [
-      { value: 'none', label: msg('Senza limiti') },
-      { value: '60', label: msg('A tempo: 60 secondi per mossa') },
-      { value: '30', label: msg('A tempo: 30 secondi per mossa') },
+      { value: 'none', label: msg('No limits') },
+      { value: '60', label: msg('Timed: 60 seconds per move') },
+      { value: '30', label: msg('Timed: 30 seconds per move') },
     ],
   },
   {
     id: 'bankruptcy',
-    label: msg('Chi fallisce per un altro giocatore'),
+    label: msg('Going bankrupt because of another player'),
     default: 'creditor',
     choices: [
-      { value: 'creditor', label: msg('Lascia tutto a chi doveva pagare') },
-      { value: 'bank', label: msg('Le sue proprietà tornano libere') },
+      { value: 'creditor', label: msg('Leaves everything to whoever was owed') },
+      { value: 'bank', label: msg('Their properties are free again') },
     ],
   },
   {
     id: 'building',
-    label: msg('Dove si costruisce'),
+    label: msg('Where you can build'),
     default: 'anywhere',
     choices: [
-      { value: 'anywhere', label: msg('Su tutte le proprie proprietà') },
-      { value: 'landing', label: msg('Solo dove ci si ferma') },
+      { value: 'anywhere', label: msg('On all your properties') },
+      { value: 'landing', label: msg('Only where you stop') },
     ],
   },
   {
     id: 'dealHalf',
-    label: msg('Assegna casualmente metà delle proprietà'),
-    description: msg('Alla partenza metà delle proprietà va gratis ai giocatori, in parti uguali e a caso.'),
+    label: msg('Deal half the properties at random'),
+    description: msg('At the start, half the properties go to the players for free, evenly and at random.'),
     default: false,
   },
   {
     id: 'progressive',
-    label: msg('Affitti progressivi (1,5× / 2×)'),
-    description: msg('Gli affitti salgono a 1,5× quando tutti hanno fatto 1 giro, e a 2× dopo 5 giri.'),
+    label: msg('Progressive rents (1.5× / 2×)'),
+    description: msg('Rents go up to 1.5× once everyone has completed 1 lap, and to 2× after 5 laps.'),
     default: false,
   },
 ];
@@ -405,33 +405,33 @@ export function boardRentEstateError(
   type: BoardRentEstate,
   at: number,
 ): string | null {
-  if (boardRentActor(s) !== player || s.trade) return msg('Non è il tuo turno');
+  if (boardRentActor(s) !== player || s.trade) return msg("It's not your turn");
   const spending = type === 'build' || type === 'redeem';
-  if (spending && s.phase !== 'roll' && s.phase !== 'end') return msg('Non puoi farlo adesso');
-  if (s.owner[at] !== player) return msg('Non è una tua proprietà');
+  if (spending && s.phase !== 'roll' && s.phase !== 'end') return msg("You can't do that now");
+  if (s.owner[at] !== player) return msg("It's not your property");
   const sq = boardRentProperty(at);
   if (type === 'mortgage') {
-    if (s.mortgaged[at]) return msg('È già ipotecata');
-    return boardRentGroupBuilt(s, at) ? msg('Prima vendi le case del gruppo') : null;
+    if (s.mortgaged[at]) return msg("It's already mortgaged");
+    return boardRentGroupBuilt(s, at) ? msg('Sell the houses of the group first') : null;
   }
   if (type === 'redeem') {
-    if (!s.mortgaged[at]) return msg('Non è ipotecata');
-    return s.cash[player] < boardRentRedeemCost(at) ? msg('Non hai abbastanza soldi') : null;
+    if (!s.mortgaged[at]) return msg("It's not mortgaged");
+    return s.cash[player] < boardRentRedeemCost(at) ? msg("You don't have enough money") : null;
   }
-  if (sq.kind !== 'street') return msg('Qui non si può costruire');
+  if (sq.kind !== 'street') return msg("You can't build here");
   const levels = boardRentSiblings(at).map((i) => s.level[i]);
   if (type === 'sell') {
-    if (s.level[at] === 0) return msg('Non ci sono case da vendere');
-    return s.level[at] < Math.max(...levels) ? msg('Vendi in modo uniforme nel gruppo') : null;
+    if (s.level[at] === 0) return msg('There are no houses to sell');
+    return s.level[at] < Math.max(...levels) ? msg('Sell evenly across the group') : null;
   }
-  if (!boardRentHasGroup(s, player, at)) return msg('Ti serve il gruppo completo');
-  if (boardRentSiblings(at).some((i) => s.mortgaged[i])) return msg('Una proprietà del gruppo è ipotecata');
-  if (s.level[at] === BOARD_RENT_HOTEL) return msg("C'è già un albergo");
+  if (!boardRentHasGroup(s, player, at)) return msg('You need the whole group');
+  if (boardRentSiblings(at).some((i) => s.mortgaged[i])) return msg('A property of the group is mortgaged');
+  if (s.level[at] === BOARD_RENT_HOTEL) return msg("There's already a hotel");
   if (s.landing) {
     // Stopped there in this turn: at the start of the next one, the last move is somebody else's.
-    if (s.pos[player] !== at || s.move?.player !== player) return msg('Puoi costruire solo dove ti sei appena fermato');
-  } else if (s.level[at] > Math.min(...levels)) return msg('Costruisci in modo uniforme nel gruppo');
-  return s.cash[player] < sq.build ? msg('Non hai abbastanza soldi') : null;
+    if (s.pos[player] !== at || s.move?.player !== player) return msg('You can only build where you have just stopped');
+  } else if (s.level[at] > Math.min(...levels)) return msg('Build evenly across the group');
+  return s.cash[player] < sq.build ? msg("You don't have enough money") : null;
 }
 
 /**
@@ -443,7 +443,7 @@ export function boardRentSell(
   player: number,
   { houses, mortgages }: BoardRentSale,
 ): { error: string } | { error: null; amount: number; level: number[]; mortgaged: boolean[] } {
-  if (!houses.length && !mortgages.length) return { error: msg('Scegli cosa vendere o ipotecare') };
+  if (!houses.length && !mortgages.length) return { error: msg('Choose what to sell or mortgage') };
   const after = { ...s, level: s.level.slice(), mortgaged: s.mortgaged.slice() };
   let amount = 0;
   const left = houses.flatMap(({ at, count }) => Array<number>(count).fill(at));
@@ -472,13 +472,13 @@ export const boardRentLook = (s: BoardRentTableState, player: number): BoardRent
 
 /** Why `player` can't take this pawn and colour, or null. */
 export function boardRentLookError(s: BoardRentTableState, player: number, look: BoardRentLook): string | null {
-  if (s.phase !== 'pick') return msg('Non puoi farlo adesso');
-  if (s.ready?.[player]) return msg('Hai già scelto');
+  if (s.phase !== 'pick') return msg("You can't do that now");
+  if (s.ready?.[player]) return msg("You've already chosen");
   // Taken as soon as somebody picks it, even before confirming.
   const taken = s.players.map((_, i) => i).filter((i) => i !== player);
-  if (taken.some((i) => boardRentLook(s, i).pawn === look.pawn)) return msg('Pedina già scelta da un altro giocatore');
+  if (taken.some((i) => boardRentLook(s, i).pawn === look.pawn)) return msg('Pawn already chosen by another player');
   if (taken.some((i) => boardRentLook(s, i).color === look.color))
-    return msg('Colore già scelto da un altro giocatore');
+    return msg('Colour already chosen by another player');
   return null;
 }
 
@@ -488,38 +488,38 @@ export function boardRentRedeemAll(
   player: number,
   at: readonly number[],
 ): { error: string } | { error: null; amount: number } {
-  if (!at.length) return { error: msg('Scegli le ipoteche da togliere') };
-  if (new Set(at).size !== at.length) return { error: msg('Mossa non valida') };
+  if (!at.length) return { error: msg('Choose the mortgages to lift') };
+  if (new Set(at).size !== at.length) return { error: msg('Invalid move') };
   for (const i of at) {
     const error = boardRentEstateError(s, player, 'redeem', i);
     // The money is checked on the total, below.
-    if (error && error !== msg('Non hai abbastanza soldi')) return { error };
+    if (error && error !== msg("You don't have enough money")) return { error };
   }
   const amount = at.reduce((sum, i) => sum + boardRentRedeemCost(i), 0);
-  return amount > s.cash[player] ? { error: msg('Non hai abbastanza soldi') } : { error: null, amount };
+  return amount > s.cash[player] ? { error: msg("You don't have enough money") } : { error: null, amount };
 }
 
 /** Why `player` can't offer a draw now, or null. */
 export function boardRentDrawError(s: BoardRentTableState, player: number): string | null {
-  if (s.phase !== 'roll' && s.phase !== 'end') return msg('Non puoi farlo adesso');
-  if (s.trade || s.draw || s.debts.length) return msg('Non puoi farlo adesso');
-  if (!s.alive[player]) return msg('Sei fuori dalla partita');
+  if (s.phase !== 'roll' && s.phase !== 'end') return msg("You can't do that now");
+  if (s.trade || s.draw || s.debts.length) return msg("You can't do that now");
+  if (!s.alive[player]) return msg("You're out of the game");
   const from = s.drawFrom?.[player] ?? 0;
-  return (s.turns ?? 0) < from ? msg('Hai proposto la patta da poco: aspetta qualche turno') : null;
+  return (s.turns ?? 0) < from ? msg('You offered a draw recently: wait a few turns') : null;
 }
 
 /** Why a trade can't be made, or null. */
 export function boardRentTradeError(s: BoardRentTableState, t: Omit<BoardRentTrade, 'id' | 'counters'>): string | null {
-  if (t.to === t.from || !s.alive[t.to]) return msg('Scegli un altro giocatore');
+  if (t.to === t.from || !s.alive[t.to]) return msg('Choose another player');
   for (const [player, goods] of [
     [t.from, t.give],
     [t.to, t.get],
   ] as const) {
-    if (goods.cash > s.cash[player]) return msg('Non ci sono abbastanza soldi per lo scambio');
-    if (goods.freeCards > s.freeCards[player].length) return msg('Scambio non valido');
-    if (goods.properties.some((i) => s.owner[i] !== player)) return msg('Scambio non valido');
-    if (goods.properties.some((i) => boardRentGroupBuilt(s, i))) return msg('Prima vendi le case del gruppo');
-    if (!goods.cash && !goods.freeCards && !goods.properties.length) return msg('Ognuno deve dare qualcosa');
+    if (goods.cash > s.cash[player]) return msg("There isn't enough money for the trade");
+    if (goods.freeCards > s.freeCards[player].length) return msg('Invalid trade');
+    if (goods.properties.some((i) => s.owner[i] !== player)) return msg('Invalid trade');
+    if (goods.properties.some((i) => boardRentGroupBuilt(s, i))) return msg('Sell the houses of the group first');
+    if (!goods.cash && !goods.freeCards && !goods.properties.length) return msg('Each side must give something');
   }
   return null;
 }
@@ -1054,29 +1054,30 @@ export const boardrent: TurnBasedGame<BoardRentState, BoardRentMove> = {
   },
 
   checkMove(s, move, player) {
-    if (s.phase === 'over') return fail(msg('La partita è finita'));
+    if (s.phase === 'over') return fail(msg('The game is over'));
     const me = s.players.indexOf(player);
-    if (me < 0) return fail(msg('Non partecipi a questa partita'));
-    if (!s.alive[me]) return fail(msg('Sei fuori dalla partita'));
-    if (typeof move !== 'object' || move === null) return fail(msg('Mossa non valida'));
+    if (me < 0) return fail(msg("You're not playing in this game"));
+    if (!s.alive[me]) return fail(msg("You're out of the game"));
+    if (typeof move !== 'object' || move === null) return fail(msg('Invalid move'));
     const m = move as Record<string, unknown>;
 
     if (s.phase === 'pick') {
-      if (m.type === 'ready') return s.ready?.[me] ? fail(msg('Hai già scelto')) : ok({ type: 'ready' });
-      if (m.type !== 'look') return fail(msg('Scegli prima pedina e colore'));
+      if (m.type === 'ready') return s.ready?.[me] ? fail(msg("You've already chosen")) : ok({ type: 'ready' });
+      if (m.type !== 'look') return fail(msg('Choose pawn and colour first'));
       const look = { pawn: m.pawn, color: m.color };
       const inRange = (v: unknown, n: number): v is number =>
         Number.isInteger(v) && (v as number) >= 0 && (v as number) < n;
       if (!inRange(look.pawn, boardRentPawns(s)) || !inRange(look.color, BOARD_RENT_COLORS))
-        return fail(msg('Mossa non valida'));
+        return fail(msg('Invalid move'));
       const chosen = { pawn: look.pawn, color: look.color };
       const error = boardRentLookError(s, me, chosen);
       return error ? fail(error) : ok({ type: 'look', ...chosen });
     }
 
     if (s.draw) {
-      if (me === s.draw.from || s.draw.accepted[me] !== null) return fail(msg('Aspetta le risposte alla patta'));
-      if (m.type !== 'answerDraw' || typeof m.accept !== 'boolean') return fail(msg('Rispondi prima alla patta'));
+      if (me === s.draw.from || s.draw.accepted[me] !== null)
+        return fail(msg('Wait for the answers to the draw offer'));
+      if (m.type !== 'answerDraw' || typeof m.accept !== 'boolean') return fail(msg('Answer the draw offer first'));
       return ok({ type: 'answerDraw', accept: m.accept });
     }
 
@@ -1087,64 +1088,64 @@ export const boardrent: TurnBasedGame<BoardRentState, BoardRentMove> = {
 
     if (s.trade) {
       if (m.type === 'cancelTrade' && me === s.trade.from) return ok({ type: 'cancelTrade' });
-      if (me !== s.trade.to) return fail(msg('Aspetta la risposta allo scambio'));
+      if (me !== s.trade.to) return fail(msg('Wait for the answer to the trade'));
       if ((m.type === 'counter' || m.type === 'answer') && m.id !== s.trade.id)
-        return fail(msg("La proposta non c'è più"));
+        return fail(msg('The offer is no longer there'));
       if (m.type === 'counter') {
         if (s.trade.counters >= BOARD_RENT_MAX_COUNTERS)
-          return fail(msg('Troppi rilanci: puoi solo accettare o rifiutare'));
+          return fail(msg('Too many counter-offers: you can only accept or refuse'));
         const give = cleanGoods(m.give);
         const get = cleanGoods(m.get);
-        if (!give || !get) return fail(msg('Scambio non valido'));
+        if (!give || !get) return fail(msg('Invalid trade'));
         const error = boardRentTradeError(s, { from: me, to: s.trade.from, give, get });
         return error ? fail(error) : ok({ type: 'counter', id: s.trade.id, give, get });
       }
-      if (m.type !== 'answer' || typeof m.accept !== 'boolean') return fail(msg('Rispondi prima allo scambio'));
+      if (m.type !== 'answer' || typeof m.accept !== 'boolean') return fail(msg('Answer the trade first'));
       return ok({ type: 'answer', id: s.trade.id, accept: m.accept });
     }
 
     if (s.phase === 'auction') {
       const a = s.auction!;
-      if (!a.active[me]) return fail(msg("Sei fuori dall'asta"));
-      if (me === a.bidder) return fail(msg("L'offerta più alta è già la tua"));
+      if (!a.active[me]) return fail(msg("You're out of the auction"));
+      if (me === a.bidder) return fail(msg('The highest bid is already yours'));
       const holder = a.holder ?? null;
-      if (m.type === 'release') return holder === me ? ok({ type: 'release' }) : fail(msg('Mossa non valida'));
+      if (m.type === 'release') return holder === me ? ok({ type: 'release' }) : fail(msg('Invalid move'));
       if (m.type === 'hold') {
-        if (holder !== null) return fail(msg('Un altro giocatore sta già rilanciando'));
-        if (a.held?.[me]) return fail(msg('Hai già fermato il tempo per questa offerta'));
+        if (holder !== null) return fail(msg('Another player is already raising'));
+        if (a.held?.[me]) return fail(msg('You have already stopped the time for this bid'));
         return ok({ type: 'hold' });
       }
       if (m.type === 'pass') return ok({ type: 'pass' });
       // The time is stopped for who is raising: the others wait for their bid.
-      if (holder !== null && holder !== me) return fail(msg('Un altro giocatore sta già rilanciando'));
-      if (m.type !== 'bid' || !Number.isSafeInteger(m.amount)) return fail(msg('Mossa non valida'));
+      if (holder !== null && holder !== me) return fail(msg('Another player is already raising'));
+      if (m.type !== 'bid' || !Number.isSafeInteger(m.amount)) return fail(msg('Invalid move'));
       const amount = m.amount as number;
-      if (amount < boardRentNextBid(a)) return fail(msg('Offerta troppo bassa'));
-      if (amount > s.cash[me]) return fail(msg('Non hai abbastanza soldi'));
+      if (amount < boardRentNextBid(a)) return fail(msg('Bid too low'));
+      if (amount > s.cash[me]) return fail(msg("You don't have enough money"));
       return ok({ type: 'bid', amount });
     }
 
-    if (boardRentActor(s) !== me) return fail(msg('Non è il tuo turno'));
-    const notNow = fail(msg('Non puoi farlo adesso'));
+    if (boardRentActor(s) !== me) return fail(msg("It's not your turn"));
+    const notNow = fail(msg("You can't do that now"));
     switch (m.type) {
       case 'build':
       case 'sell':
       case 'mortgage':
       case 'redeem': {
-        if (!isBoardRentProperty(m.at)) return fail(msg('Mossa non valida'));
+        if (!isBoardRentProperty(m.at)) return fail(msg('Invalid move'));
         const error = boardRentEstateError(s, me, m.type, m.at);
         return error ? fail(error) : ok({ type: m.type, at: m.at });
       }
       case 'redeemAll': {
         if (!Array.isArray(m.at) || m.at.length > PROPERTIES.length || !m.at.every(isBoardRentProperty))
-          return fail(msg('Mossa non valida'));
+          return fail(msg('Invalid move'));
         const at = m.at.slice();
         const { error } = boardRentRedeemAll(s, me, at);
         return error === null ? ok({ type: 'redeemAll', at }) : fail(error);
       }
       case 'raise': {
         const sale = cleanSale(m);
-        if (!sale) return fail(msg('Mossa non valida'));
+        if (!sale) return fail(msg('Invalid move'));
         const { error } = boardRentSell(s, me, sale);
         return error === null ? ok({ type: 'raise', ...sale }) : fail(error);
       }
@@ -1152,13 +1153,13 @@ export const boardrent: TurnBasedGame<BoardRentState, BoardRentMove> = {
         return s.phase === 'roll' ? ok({ type: 'roll' }) : notNow;
       case 'payJail':
         if (s.phase !== 'roll' || !s.jail[me]) return notNow;
-        return s.cash[me] < BOARD_RENT_JAIL_FEE ? fail(msg('Non hai abbastanza soldi')) : ok({ type: 'payJail' });
+        return s.cash[me] < BOARD_RENT_JAIL_FEE ? fail(msg("You don't have enough money")) : ok({ type: 'payJail' });
       case 'useCard':
         return s.phase === 'roll' && s.jail[me] && s.freeCards[me].length ? ok({ type: 'useCard' }) : notNow;
       case 'buy':
         if (s.phase !== 'buy') return notNow;
         return s.cash[me] < boardRentProperty(s.pos[me]).price
-          ? fail(msg('Non hai abbastanza soldi'))
+          ? fail(msg("You don't have enough money"))
           : ok({ type: 'buy' });
       case 'auction':
         return s.phase === 'buy' ? ok({ type: 'auction' }) : notNow;
@@ -1166,16 +1167,16 @@ export const boardrent: TurnBasedGame<BoardRentState, BoardRentMove> = {
         return s.phase === 'end' ? ok({ type: 'end' }) : notNow;
       case 'trade': {
         if (s.phase !== 'roll' && s.phase !== 'end') return notNow;
-        if (s.trades >= BOARD_RENT_MAX_TRADES) return fail(msg('Hai già proposto troppi scambi in questo turno'));
+        if (s.trades >= BOARD_RENT_MAX_TRADES) return fail(msg("You've already proposed too many trades this turn"));
         const give = cleanGoods(m.give);
         const get = cleanGoods(m.get);
-        if (!give || !get || !Number.isInteger(m.to)) return fail(msg('Scambio non valido'));
+        if (!give || !get || !Number.isInteger(m.to)) return fail(msg('Invalid trade'));
         const to = m.to as number;
         const error = boardRentTradeError(s, { from: me, to, give, get });
         return error ? fail(error) : ok({ type: 'trade', to, give, get });
       }
       default:
-        return fail(msg('Mossa non valida'));
+        return fail(msg('Invalid move'));
     }
   },
 

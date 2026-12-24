@@ -31,29 +31,29 @@ export const CHECKERS_REPETITIONS = 3;
 export const CHECKERS_OPTIONS: readonly GameOption[] = [
   {
     id: 'capture',
-    label: msg('Presa'),
+    label: msg('Captures'),
     default: 'forced',
     choices: [
-      { value: 'forced', label: msg('Con presa obbligatoria (classica)') },
-      { value: 'free', label: msg('Senza presa obbligatoria (facoltativa)') },
+      { value: 'forced', label: msg('Forced captures (classic)') },
+      { value: 'free', label: msg('Optional captures') },
     ],
   },
   {
     id: 'menTakeKings',
-    label: msg('Le pedine possono prendere le dame'),
-    description: msg('Nella regola italiana classica la pedina non può mangiare la dama.'),
+    label: msg('Men can capture kings'),
+    description: msg("In the classic Italian rules a man can't capture a king."),
     default: false,
   },
   {
     id: 'timer',
-    label: msg('Tempo'),
+    label: msg('Time'),
     default: 'none',
     choices: [
-      { value: 'none', label: msg('Senza limiti') },
-      { value: 'turn30', label: msg('A tempo: 30 secondi per mossa') },
-      { value: 'turn60', label: msg('A tempo: 60 secondi per mossa') },
-      { value: 'clock5', label: msg('A tempo: 5 minuti a testa') },
-      { value: 'clock10', label: msg('A tempo: 10 minuti a testa') },
+      { value: 'none', label: msg('No limits') },
+      { value: 'turn30', label: msg('Timed: 30 seconds per move') },
+      { value: 'turn60', label: msg('Timed: 60 seconds per move') },
+      { value: 'clock5', label: msg('Timed: 5 minutes each') },
+      { value: 'clock10', label: msg('Timed: 10 minutes each') },
     ],
   },
 ];
@@ -346,26 +346,26 @@ export const checkers: TurnBasedGame<CheckersState, CheckersMove> = {
   currentPlayer: (s) => (s.winners ? null : s.players[s.turn]),
 
   checkMove(s, move, player) {
-    if (s.winners) return fail(msg('La partita è finita'));
+    if (s.winners) return fail(msg('The game is over'));
     const side = s.players.indexOf(player);
-    if (side < 0) return fail(msg('Non sei in questa partita'));
+    if (side < 0) return fail(msg("You're not in this game"));
     // The clock ran out but the server hasn't applied it yet (its timer can be a few ms late).
-    if (s.clocks && s.deadline !== null && Date.now() > s.deadline) return fail(msg('Tempo scaduto'));
+    if (s.clocks && s.deadline !== null && Date.now() > s.deadline) return fail(msg("Time's up"));
     const raw = typeof move === 'object' && move !== null ? (move as Record<string, unknown>) : {};
     if ('draw' in raw) {
       const draw = raw.draw;
       if (draw === 'offer') {
-        if (side !== s.turn) return fail(msg('Non è il tuo turno'));
-        if (s.drawOffer !== null || s.offeredAt[side] === s.moves) return fail(msg('Hai già proposto la patta'));
+        if (side !== s.turn) return fail(msg("It's not your turn"));
+        if (s.drawOffer !== null || s.offeredAt[side] === s.moves) return fail(msg('You already offered a draw'));
         return { ok: true, move: { draw } };
       }
       if (draw === 'accept' || draw === 'decline') {
-        if (s.drawOffer === null || s.drawOffer === side) return fail(msg('Nessuna proposta di patta'));
+        if (s.drawOffer === null || s.drawOffer === side) return fail(msg('No draw offer'));
         return { ok: true, move: { draw } };
       }
-      return fail(msg('Mossa non valida'));
+      return fail(msg('Invalid move'));
     }
-    if (side !== s.turn) return fail(msg('Non è il tuo turno'));
+    if (side !== s.turn) return fail(msg("It's not your turn"));
     const path = raw.path;
     if (
       !Array.isArray(path) ||
@@ -373,15 +373,15 @@ export const checkers: TurnBasedGame<CheckersState, CheckersMove> = {
       path.length > 13 ||
       !path.every((c) => Number.isInteger(c) && c >= 0 && c < 64)
     ) {
-      return fail(msg('Mossa non valida'));
+      return fail(msg('Invalid move'));
     }
     const legal = checkersMoves(s.board, s.turn, s);
     const found = legal.find((m) => samePath(m.path, path as number[]));
     if (found) return { ok: true, move: { path: found.path } };
     // A capture skipped, or a weaker one, when captures are forced.
     if (s.capture === 'forced' && legal[0]?.captured.length)
-      return fail(msg('Devi prendere secondo le regole di presa'));
-    return fail(msg('Mossa non valida'));
+      return fail(msg('You must capture, following the capture rules'));
+    return fail(msg('Invalid move'));
   },
 
   applyMove(s, move, player) {

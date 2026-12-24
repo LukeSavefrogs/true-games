@@ -52,13 +52,13 @@ export const tictactoe: TurnBasedGame<TicTacToeState, TicTacToeMove> = {
   currentPlayer: (s) => (tictactoe.result(s) ? null : s.players[s.turn]),
 
   checkMove(s, move, player) {
-    if (tictactoe.result(s)) return fail(msg('La partita è finita'));
-    if (s.players[s.turn] !== player) return fail(msg('Non è il tuo turno'));
+    if (tictactoe.result(s)) return fail(msg('The game is over'));
+    if (s.players[s.turn] !== player) return fail(msg("It's not your turn"));
     const cell = typeof move === 'object' && move !== null ? (move as { cell?: unknown }).cell : undefined;
     if (typeof cell !== 'number' || !Number.isInteger(cell) || cell < 0 || cell > 8) {
-      return fail(msg('Mossa non valida'));
+      return fail(msg('Invalid move'));
     }
-    if (s.board[cell] !== null) return fail(msg('Casella già occupata'));
+    if (s.board[cell] !== null) return fail(msg('Square already taken'));
     return { ok: true, move: { cell } };
   },
 

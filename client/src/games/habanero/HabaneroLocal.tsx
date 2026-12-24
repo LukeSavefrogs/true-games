@@ -30,9 +30,9 @@ import { Button } from '../../components/ui/Button';
 import './habanero.css';
 
 const LEVELS: Record<HabaneroLevel, MessageDescriptor> = {
-  easy: msg`Facile`,
-  medium: msg`Medio`,
-  hard: msg`Difficile`,
+  easy: msg`Easy`,
+  medium: msg`Medium`,
+  hard: msg`Hard`,
 };
 
 /** Training against 1–5 computer players: no points awarded. */
@@ -45,32 +45,32 @@ export function HabaneroLocal(_: { mode: LocalMode }) {
     return (
       <div className="game-area hb-area">
         <div className="card stack center">
-          <h2>{t`Allenamento contro il computer`}</h2>
+          <h2>{t`Practice against the computer`}</h2>
           <GameOptionsForm defs={HABANERO_OPTIONS} values={options} onChange={setOptions} />
-          <h3>{t`Difficoltà`}</h3>
+          <h3>{t`Difficulty`}</h3>
           <Choice
-            label={t`Difficoltà`}
+            label={t`Difficulty`}
             options={(Object.keys(LEVELS) as HabaneroLevel[]).map((l) => ({ value: l, label: tr(LEVELS[l]) }))}
             value={level}
             onChange={setLevel}
           />
-          <h3>{t`Quanti avversari?`}</h3>
+          <h3>{t`How many opponents?`}</h3>
           <div className="row">
             {[1, 2, 3, 4, 5].map((n) => (
               <Button key={n} className="btn" style={{ minWidth: 48 }} onClick={() => setCount(n)}>
-                {n === 1 ? t`1 contro 1` : n}
+                {n === 1 ? t`1 vs 1` : n}
               </Button>
             ))}
           </div>
           <p className="hint">
-            {t`Gioca le tue carte, poi pesca: chi pesca un Habanero senza un Bicchiere di Latte è fuori. Vince l’ultimo che resta in gioco.`}
+            {t`Play your cards, then draw: whoever draws a Habanero without a Glass of Milk is out. The last one left in the game wins.`}
           </p>
         </div>
       </div>
     );
   }
 
-  const ids = ['tu', ...Array.from({ length: count }, (_, i) => `cpu${i + 1}`)];
+  const ids = ['you', ...Array.from({ length: count }, (_, i) => `cpu${i + 1}`)];
   return (
     <SaveScope key={ids.join()} name="game">
       <HabaneroCpuGame ids={ids} level={level} options={options} />
@@ -91,12 +91,12 @@ function HabaneroCpuGame({ ids, level, options }: GameProps) {
   // Leaving the page now loses the game: LocalPage asks first.
   const [state, setState] = useSaved<HabaneroState>('state', () => habanero.setup(ids, options));
   const [score, setScore] = useSaved('score', { win: 0, loss: 0 });
-  const view = useMemo(() => habaneroView(state, 'tu'), [state]);
+  const view = useMemo(() => habaneroView(state, 'you'), [state]);
   const result = habanero.result(state);
   const current = habanero.currentPlayer(state);
 
   const name = (id: PlayerId) => {
-    if (id === 'tu') return t`Tu`;
+    if (id === 'you') return t`You`;
     return ids.length > 2 ? t`CPU ${ph({ n: id.slice(3) })}` : t`CPU`;
   };
 
@@ -109,7 +109,7 @@ function HabaneroCpuGame({ ids, level, options }: GameProps) {
 
   // Wins and losses, once per game.
   useCountOnce(!!result, () =>
-    setScore((s) => (result!.winners.includes('tu') ? { ...s, win: s.win + 1 } : { ...s, loss: s.loss + 1 })),
+    setScore((s) => (result!.winners.includes('you') ? { ...s, win: s.win + 1 } : { ...s, loss: s.loss + 1 })),
   );
 
   // The end screen waits for the last Habanero drawn to be shown.
@@ -197,16 +197,16 @@ function HabaneroCpuGame({ ids, level, options }: GameProps) {
     <div className="game-area hb-area">
       <div className="scoreline">
         <span>
-          {t`Vinte:`} <b>{score.win}</b>
+          {t`Won:`} <b>{score.win}</b>
         </span>
         <span>
-          {t`Perse:`} <b>{score.loss}</b>
+          {t`Lost:`} <b>{score.loss}</b>
         </span>
-        <span>{t`Difficoltà: ${ph({ level: tr(LEVELS[level]) })}`}</span>
+        <span>{t`Difficulty: ${ph({ level: tr(LEVELS[level]) })}`}</span>
       </div>
-      <HabaneroTable view={view} name={name} canAct autoPass you="tu" onMove={(m) => play(m, 'tu')} tick={state} />
-      {result && ended && <LocalEnd result={result} name={name} you="tu" onRematch={rematch} />}
-      <p className="hint">{t`Le partite contro il computer non assegnano punti in classifica.`}</p>
+      <HabaneroTable view={view} name={name} canAct autoPass you="you" onMove={(m) => play(m, 'you')} tick={state} />
+      {result && ended && <LocalEnd result={result} name={name} you="you" onRematch={rematch} />}
+      <p className="hint">{t`Games against the computer don't award leaderboard points.`}</p>
     </div>
   );
 }

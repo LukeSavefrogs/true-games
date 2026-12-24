@@ -17,25 +17,25 @@ export function HabaneroRules() {
   return (
     <RulesSections
       goal={
-        <p>{t`Restare l’ultimo in gioco, senza mai pescare un Habanero quando non hai più latte per spegnerlo.`}</p>
+        <p>{t`Be the last one left in the game, never drawing a Habanero when you have no milk left to put out the fire.`}</p>
       }
       play={
         <>
           <p>
             <Trans>
-              Si gioca da 2 a 6. Ognuno riceve {hand} carte e un <b>Bicchiere di Latte</b>; nel mazzo si mescolano un
-              altro Bicchiere di Latte e tanti<b> Habanero</b> quanti sono i giocatori meno uno.
+              For 2 to 6 players. Everyone gets {hand} cards and a <b>Glass of Milk</b>; the deck gets one more Glass of
+              Milk and as many<b> Habaneros</b> as there are players, minus one.
             </Trans>
           </p>
           <p>
             <Trans>
-              Al tuo turno puoi giocare <b>quante carte azione vuoi</b> (anche nessuna), poi chiudi il turno{' '}
-              <b>pescando</b> la carta in cima al mazzo.
+              On your turn you can play <b>as many action cards as you like</b> (even none), then end your turn by{' '}
+              <b>drawing</b> the top card of the deck.
             </Trans>
           </p>
           <RulesExample
             className="hb-area hb-rules-cards"
-            caption={t`Peschi un Habanero: il latte ti salva e lo rimetti nel mazzo dove vuoi, di nascosto.`}
+            caption={t`You draw a Habanero: the milk saves you and you secretly put it back anywhere in the deck.`}
           >
             <CardBack />
             <RulesArrow />
@@ -45,8 +45,8 @@ export function HabaneroRules() {
           </RulesExample>
           <p>
             <Trans>
-              Se peschi un Habanero e non hai un Bicchiere di Latte, sei <b>fuori</b>. Se ce l’hai, lo scarti e rimetti
-              l’Habanero nel mazzo nel punto che scegli (solo tu sai dove).
+              If you draw a Habanero and have no Glass of Milk, you're <b>out</b>. If you have one, you discard it and
+              put the Habanero back in the deck where you choose (only you know where).
             </Trans>
           </p>
           <ul className="hb-rules-list hb-area">
@@ -57,17 +57,18 @@ export function HabaneroRules() {
                 </span>
                 <span>
                   <b>{tr(CARDS[kind].name)}</b>: {tr(CARDS[kind].text)}
-                  {kind === 'peek' && ` ${t`Le vedi solo tu, nello stesso ordine (${peek} carte).`}`}
-                  {kind === 'taste' && ` ${t`Se l’avevi subito, i turni si sommano: chi segue ne gioca 2 in più.`}`}
+                  {kind === 'peek' && ` ${t`Only you see them, in the same order (${peek} cards).`}`}
+                  {kind === 'taste' &&
+                    ` ${t`If it was played on you, the turns add up: the next player plays 2 more.`}`}
                   {kind === 'spit' &&
-                    ` ${t`Si gioca anche fuori dal tuo turno, nei 3 secondi dopo la carta: se tutti gli altri la lasciano passare, fa effetto subito. Uno Sputa annulla anche un altro Sputa e fa ripartire i 3 secondi. Non ferma Habanero e Latte.`}`}
+                    ` ${t`It's played outside your turn too, in the 3 seconds after the card: if all the others let it pass, it takes effect at once. A Spit also cancels another Spit and starts the 3 seconds again. It doesn't stop Habanero and Milk.`}`}
                 </span>
               </li>
             ))}
           </ul>
           <p>
             <Trans>
-              Da <b>{many} giocatori in su</b> il mazzo è più grande e ha anche tre carte nuove:
+              With <b>{many} players or more</b> the deck is bigger and also has three new cards:
             </Trans>
           </p>
           <ul className="hb-rules-list hb-area">
@@ -79,9 +80,9 @@ export function HabaneroRules() {
                 <span>
                   <b>{tr(CARDS[kind].name)}</b>: {tr(CARDS[kind].text)}
                   {kind === 'flame' &&
-                    ` ${t`Chi la riceve può pescare, annullarla con uno Sputa o rilanciare con un’altra Fiamma Alta: sceglie un altro giocatore, che deve pescare 2 carte in più. Se il rilancio viene annullato, la fiamma torna a chi ha rilanciato.`}`}
-                  {kind === 'hand' && ` ${t`Se non ce l’ha, non succede nulla.`}`}
-                  {kind === 'garlic' && ` ${t`Le carte scartate non hanno effetto.`}`}
+                    ` ${t`Whoever gets it can draw, cancel it with a Spit or raise with another High Flame: they choose another player, who has to draw 2 more cards. If the raise is cancelled, the flame goes back to whoever raised.`}`}
+                  {kind === 'hand' && ` ${t`If they don't have it, nothing happens.`}`}
+                  {kind === 'garlic' && ` ${t`The discarded cards have no effect.`}`}
                 </span>
               </li>
             ))}
@@ -90,7 +91,7 @@ export function HabaneroRules() {
       }
       win={
         <p>
-          {t`Ogni Habanero pescato senza latte elimina un giocatore: quando ne resta uno solo, ha vinto. Contare le carte giocate e sbirciare il mazzo al momento giusto fa la differenza!`}
+          {t`Every Habanero drawn without milk knocks a player out: when only one is left, they win. Counting the cards played and peeking at the deck at the right time makes the difference!`}
         </p>
       }
     />

@@ -7,7 +7,7 @@ export function RetryError({ error, onRetry }: { error: string; onRetry: () => v
     <p className="error retry-error" role="alert">
       {error}{' '}
       <Button className="link-btn" onClick={onRetry}>
-        {t`Riprova`}
+        {t`Try again`}
       </Button>
     </p>
   );

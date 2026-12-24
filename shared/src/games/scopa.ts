@@ -32,41 +32,41 @@ export type ScopaMode = (typeof SCOPA_MODES)[number];
 export const SCOPA_OPTIONS = [
   {
     id: 'mode',
-    label: msg('Durata'),
+    label: msg('Length'),
     default: 'target',
     choices: [
-      { value: 'target', label: msg('Chi arriva prima a 11 punti') },
-      { value: 'single', label: msg('Partita secca: una sola smazzata') },
-      { value: 'best3', label: msg('Al meglio di 3: vince chi vince 2 smazzate') },
+      { value: 'target', label: msg('First to 11 points') },
+      { value: 'single', label: msg('Single game: one hand only') },
+      { value: 'best3', label: msg('Best of 3: first to win 2 hands') },
     ],
   },
   {
     id: 'aceTakesAll',
-    label: msg('Asso piglia tutto'),
+    label: msg('Ace takes all'),
     description: msg(
-      "L'asso prende tutte le carte in tavola (se c'è già un asso, prende solo quello). Non conta come scopa.",
+      "The ace takes every card on the table (if there's already an ace there, it takes only that). It doesn't count as a sweep.",
     ),
     default: false,
   },
   {
     id: 'aceScopa',
-    label: msg("Scopa d'assi"),
-    description: msg("La presa dell'asso piglia tutto vale anche come scopa. Senza Asso piglia tutto non ha effetto."),
+    label: msg('Ace sweep'),
+    description: msg('The Ace takes all capture also counts as a sweep. Without Ace takes all it has no effect.'),
     default: false,
   },
   {
     id: 'napola',
     label: msg('Napola'),
     description: msg(
-      'Asso, 2 e 3 di denari valgono tanti punti quanti i denari in fila (3, 4, 5…). Con tutti e 10 si vince subito.',
+      'Ace, 2 and 3 of Coins score as many points as the Coins in a row (3, 4, 5…). With all 10 you win at once.',
     ),
     default: false,
   },
   {
     id: 'optionalCapture',
-    label: msg('Presa facoltativa'),
+    label: msg('Optional capture'),
     description: msg(
-      'Puoi calare una carta anche se potresti prendere. Se prendi, vale sempre la carta di pari valore.',
+      'You can lay a card down even if you could capture. If you capture, the card of equal value always takes precedence.',
     ),
     default: false,
   },
@@ -304,7 +304,7 @@ const sameSet = (a: ScopaCard[], b: ScopaCard[]) =>
   a.length === b.length && a.every((c) => b.some((d) => sameCard(c, d)));
 
 export const scopaPlayersError = (count: number) =>
-  count === 2 || count === 4 ? null : msg('Scopa si gioca in 2 o in 4 (a coppie)');
+  count === 2 || count === 4 ? null : msg('Scopa is played by 2 or 4 (in pairs)');
 
 export const scopa: TurnBasedGame<ScopaState, ScopaMove> = {
   id: 'scopa',
@@ -338,26 +338,26 @@ export const scopa: TurnBasedGame<ScopaState, ScopaMove> = {
   currentPlayer: (s) => (scopaOver(s) ? null : s.players[s.turn]),
 
   checkMove(s, move, player) {
-    if (scopaOver(s)) return fail(msg('La partita è finita'));
-    if (s.players[s.turn] !== player) return fail(msg('Non è il tuo turno'));
-    if (typeof move !== 'object' || move === null) return fail(msg('Mossa non valida'));
+    if (scopaOver(s)) return fail(msg('The game is over'));
+    if (s.players[s.turn] !== player) return fail(msg("It's not your turn"));
+    if (typeof move !== 'object' || move === null) return fail(msg('Invalid move'));
     const m = move as { card?: unknown; take?: unknown };
     const card = parseCard(m.card);
-    if (!card) return fail(msg('Carta non valida'));
-    if (!s.hands[s.turn].some((c) => sameCard(c, card))) return fail(msg('Non hai questa carta'));
-    if (!Array.isArray(m.take) || m.take.length > s.table.length) return fail(msg('Presa non valida'));
+    if (!card) return fail(msg('Invalid card'));
+    if (!s.hands[s.turn].some((c) => sameCard(c, card))) return fail(msg("You don't have this card"));
+    if (!Array.isArray(m.take) || m.take.length > s.table.length) return fail(msg('Invalid capture'));
     const take: ScopaCard[] = [];
     for (const t of m.take) {
       const c = parseCard(t);
-      if (!c || take.some((x) => sameCard(x, c))) return fail(msg('Presa non valida'));
+      if (!c || take.some((x) => sameCard(x, c))) return fail(msg('Invalid capture'));
       take.push(c);
     }
     const options = scopaCaptureOptions(s.table, card, s.options);
     if (take.length === 0) {
-      if (options.length && !s.options.optionalCapture) return fail(msg('Con questa carta devi prendere'));
+      if (options.length && !s.options.optionalCapture) return fail(msg('With this card you must capture'));
     } else if (!options.some((o) => sameSet(o, take))) {
       const same = s.table.some((c) => c.rank === card.rank);
-      return fail(same ? msg('Devi prendere la carta di pari valore') : msg('Presa non valida'));
+      return fail(same ? msg('You must take the card of equal value') : msg('Invalid capture'));
     }
     return { ok: true, move: { card, take } };
   },

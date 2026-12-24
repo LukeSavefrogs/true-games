@@ -41,32 +41,32 @@ const ICONS: Partial<Record<GooseKind, ComponentType<SVGProps<SVGSVGElement>>>> 
 /** Long name of a special square (tooltip and rules). */
 export function gooseSquareLabel(square: number): string {
   const sq = GOOSE_SQUARES[square];
-  if (square === 0) return t`Partenza`;
-  if (square === GOOSE_GOAL) return t`Arrivo`;
+  if (square === 0) return t({ message: 'Start', context: 'square' });
+  if (square === GOOSE_GOAL) return t({ message: 'Finish', context: 'square' });
   if (!sq) return String(square);
   switch (sq.kind) {
     case 'goose':
-      return t`Oca: raddoppia il lancio`;
+      return t`Goose: double your roll`;
     case 'bridge':
-      return t`Ponte: vai alla casella ${ph({ to: sq.to })}`;
+      return t`Bridge: go to square ${ph({ to: sq.to })}`;
     case 'ladder':
       return sq.to > square
-        ? t`Scala: sali alla casella ${ph({ to: sq.to })}`
-        : t`Scala: scendi alla casella ${ph({ to: sq.to })}`;
+        ? t`Ladder: climb to square ${ph({ to: sq.to })}`
+        : t`Ladder: slide down to square ${ph({ to: sq.to })}`;
     case 'forward':
-      return t`Avanti fino alla casella ${ph({ to: sq.to })}`;
+      return t`Forward to square ${ph({ to: sq.to })}`;
     case 'back':
-      return t`Indietro fino alla casella ${ph({ to: sq.to })}`;
+      return t`Back to square ${ph({ to: sq.to })}`;
     case 'maze':
-      return t`Labirinto: torna alla casella ${ph({ to: sq.to })}`;
+      return t`Maze: back to square ${ph({ to: sq.to })}`;
     case 'skeleton':
-      return t`Scheletro: torna alla casella ${ph({ to: sq.to })}`;
+      return t`Skeleton: back to square ${ph({ to: sq.to })}`;
     case 'inn':
-      return t`Locanda: fermo 1 turno`;
+      return t`Inn: miss 1 turn`;
     case 'prison':
-      return t`Prigione: fermo ${ph({ n: sq.turns })} turni`;
+      return t`Prison: miss ${ph({ n: sq.turns })} turns`;
     case 'well':
-      return t`Pozzo: fermo finché non arriva un altro giocatore`;
+      return t`Well: stuck until another player arrives`;
   }
 }
 
@@ -74,23 +74,23 @@ export function gooseSquareLabel(square: number): string {
 function gooseCaption(kind: Exclude<GooseKind, 'ladder'>): string {
   switch (kind) {
     case 'goose':
-      return t`Oca`;
+      return t`Goose`;
     case 'bridge':
-      return t`Ponte`;
+      return t`Bridge`;
     case 'forward':
-      return t`Avanti`;
+      return t`Next`;
     case 'back':
-      return t`Indietro`;
+      return t`Back`;
     case 'maze':
-      return t`Labirinto`;
+      return t`Maze`;
     case 'skeleton':
-      return t`Scheletro`;
+      return t`Skeleton`;
     case 'inn':
-      return t`Locanda`;
+      return t`Inn`;
     case 'prison':
-      return t`Prigione`;
+      return t`Prison`;
     case 'well':
-      return t`Pozzo`;
+      return t`Boneyard`;
   }
 }
 
@@ -217,7 +217,7 @@ export function GooseBoard({ state, shown, active, colorOf, labels }: Props) {
 
   return (
     <div className="goose-board">
-      <svg viewBox={`0 0 ${GOOSE_W} ${GOOSE_H}`} role="img" aria-label={t`Tabellone del Gioco dell'Oca`}>
+      <svg viewBox={`0 0 ${GOOSE_W} ${GOOSE_H}`} role="img" aria-label={t`Game of the Goose board`}>
         {/* Soft watercolor patches in the corners. */}
         <defs>
           {[1, 2, 3].map((w) => (
@@ -251,7 +251,7 @@ export function GooseBoard({ state, shown, active, colorOf, labels }: Props) {
               <title>{gooseSquareLabel(sq)}</title>
               <path d={d} />
               {sq === 0 ? (
-                <text x={x} y={y + 0.5} className="goose-start">{t`Via`}</text>
+                <text x={x} y={y + 0.5} className="goose-start">{t`Go`}</text>
               ) : Icon && special && special.kind !== 'ladder' ? (
                 <>
                   <Icon x={x - 8.5} y={y - 12.5} width="17" height="17" aria-hidden="true" />
@@ -301,7 +301,9 @@ export function GooseBoard({ state, shown, active, colorOf, labels }: Props) {
           <LaurelIcon x={ix - 29} y={island.y + island.h * 0.3 + 4} width="24" height="30" aria-hidden="true" />
           <LaurelIcon flip x={ix + 5} y={island.y + island.h * 0.3 + 4} width="24" height="30" aria-hidden="true" />
           <GooseIcon x={ix - 17} y={island.y + island.h * 0.3} width="34" height="34" aria-hidden="true" />
-          <text x={ix} y={island.y + island.h * 0.3 + 50} className="goose-goal">{t`Arrivo`}</text>
+          <text x={ix} y={island.y + island.h * 0.3 + 50} className="goose-goal">
+            {t({ message: 'Finish', context: 'square' })}
+          </text>
         </g>
         {shown.map((sq, i) => {
           const group = groups.get(sq)!;

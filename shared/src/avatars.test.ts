@@ -18,7 +18,7 @@ describe('catalogue', () => {
     expect(isAvatarId('cat')).toBe(true);
     expect(isAvatarId('unicorn')).toBe(false);
     expect(isAvatarId(null)).toBe(false);
-    expect(getAvatar('cat')?.name).toBe('Gatto');
+    expect(getAvatar('cat')?.name).toBe('Cat');
     expect(getAvatar(null)).toBeUndefined();
   });
 });

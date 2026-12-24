@@ -20,11 +20,11 @@ describe('tictactoe', () => {
   });
 
   it('rejects invalid moves', () => {
-    expect(tictactoe.checkMove(start, { cell: 0 }, 'b')).toEqual({ ok: false, error: 'Non è il tuo turno' });
+    expect(tictactoe.checkMove(start, { cell: 0 }, 'b')).toEqual({ ok: false, error: "It's not your turn" });
     for (const move of [{ cell: 9 }, { cell: -1 }, { cell: 1.5 }, { cell: '1' }, {}, null, 4]) {
-      expect(tictactoe.checkMove(start, move, 'a')).toEqual({ ok: false, error: 'Mossa non valida' });
+      expect(tictactoe.checkMove(start, move, 'a')).toEqual({ ok: false, error: 'Invalid move' });
     }
-    expect(tictactoe.checkMove(play(start, 4), { cell: 4 }, 'b')).toEqual({ ok: false, error: 'Casella già occupata' });
+    expect(tictactoe.checkMove(play(start, 4), { cell: 4 }, 'b')).toEqual({ ok: false, error: 'Square already taken' });
   });
 
   it('detects a win', () => {
@@ -32,7 +32,7 @@ describe('tictactoe', () => {
     expect(s.winLine).toEqual([0, 1, 2]);
     expect(tictactoe.result(s)).toEqual({ winners: ['a'] });
     expect(tictactoe.currentPlayer(s)).toBeNull();
-    expect(tictactoe.checkMove(s, { cell: 5 }, 'b')).toEqual({ ok: false, error: 'La partita è finita' });
+    expect(tictactoe.checkMove(s, { cell: 5 }, 'b')).toEqual({ ok: false, error: 'The game is over' });
   });
 
   it('detects a draw', () => {
