@@ -5,6 +5,7 @@ import { roomHasWinner } from '../registry';
 import {
   drawpass,
   DRAWPASS_MAX_POINTS,
+  DRAWPASS_MAX_STROKES,
   DRAWPASS_OPTIONS,
   SKETCH_CHOOSE_SECONDS,
   SKETCH_DRAW_MAX,
@@ -194,6 +195,26 @@ describe('sketch & guess', () => {
       expect(drawpass.stream!(state, after, move as never)).toBeNull();
     }
     expect(refused(s, 'p0', { turn: 5, guess: 'casa' })).toBe(true);
+  });
+
+  it('keeps the drawings for the end, lighter and without the turns with nothing drawn', () => {
+    let s = drawing();
+    const line = { c: 1, w: 0, p: Array.from({ length: 12_000 }, (_, i) => (i * 7) % 600) };
+    s = play(s, 'p0', { turn: 0, rev: s.rev, keep: 0, more: [], add: [line] });
+    s = expire(s, s.deadline);
+    expect(sketchView(s, 'p1').drawings).toBeNull();
+    while (s.phase !== 'over') s = expire(s, s.deadline);
+    const { drawings } = sketchView(s, 'p1');
+    expect(drawings).toMatchObject([{ author: 0, text: 'castello', strokes: [{ c: 1, w: 0 }] }]);
+    expect(drawings![0].strokes[0].p.length).toBeLessThanOrEqual(DRAWPASS_MAX_STROKES * 2 * 2);
+    expect(sketchView(s, null).drawings).toEqual(drawings);
+  });
+
+  it('goes on with a game started before the drawings were kept', () => {
+    const { drawings: _, ...old } = drawing();
+    let s = old as SketchState;
+    while (s.phase !== 'over') s = expire(s, s.deadline);
+    expect(sketchView(s, 'p0').drawings).toEqual([]);
   });
 
   it('ends with the ranking after every round, or in a draw if all have the same points', () => {

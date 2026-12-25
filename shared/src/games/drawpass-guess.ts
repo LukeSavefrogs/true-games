@@ -2,8 +2,15 @@ import leven from 'leven';
 import type { GameOption, GameOptions, GameResult, MoveCheck, PlayerId, TurnBasedGame } from '../game';
 import { DEFAULT_LANG, isLang, msg, type Lang } from '../i18n';
 import { shuffle } from '../random';
-import { DRAWPASS_MAX_POINTS, DRAWPASS_MAX_STROKES, readPoints, readStrokes, thin } from './drawpass-strokes';
-import type { DrawPassStroke } from './drawpass-strokes';
+import {
+  DRAWPASS_MAX_POINTS,
+  DRAWPASS_MAX_STROKES,
+  drawPassKeep,
+  readPoints,
+  readStrokes,
+  thin,
+} from './drawpass-strokes';
+import type { DrawPassPicture, DrawPassStroke } from './drawpass-strokes';
 import { SKETCH_LEVELS, sketchWords, type SketchLevel } from './drawpass-words';
 
 export type { SketchLevel };
@@ -118,6 +125,8 @@ export interface SketchState {
   phase: 'choose' | 'draw' | 'recap' | 'over';
   word: string | null;
   strokes: DrawPassStroke[];
+  /** The drawings of the turns already played. */
+  drawings: DrawPassPicture[];
   /** Counts the changes of the drawing, also from one turn to the next. */
   rev: number;
   /** Letters given so far, and those still to give, as positions in the word. */
@@ -285,6 +294,11 @@ function endTurn(s: SketchState, now: number): SketchState {
     phase: 'recap',
     gained,
     scores: s.scores.map((n, i) => n + (gained[i] ?? 0)),
+    drawings: [
+      // Missing in the games started on an older server.
+      ...(s.drawings ?? []),
+      ...(s.strokes.length > 0 ? [{ author: drawer, text: s.word, strokes: drawPassKeep(s.strokes) }] : []),
+    ],
     hints: [],
     deadline: now + SKETCH_RECAP_SECONDS * 1000,
   };
@@ -323,6 +337,7 @@ export const sketchGuess = {
       phase: 'choose',
       word: null,
       strokes: [],
+      drawings: [],
       rev: 0,
       shown: [],
       hints: [],
@@ -458,6 +473,8 @@ export interface SketchView {
   scores: number[];
   gained: (number | null)[];
   chat: SketchMessage[];
+  /** Every drawing, once the game is over. */
+  drawings: DrawPassPicture[] | null;
   /** Time left in this phase (ms): a new object each time the room is sent, and the same while only the drawing changes. */
   time: { left: number };
 }
@@ -486,6 +503,7 @@ export function sketchView(s: SketchState, viewer: PlayerId | null, now = Date.n
     scores: s.scores,
     gained: s.gained,
     chat: knows ? s.chat : s.chat.filter((m) => m.kind !== 'close' || m.player === me),
+    drawings: s.phase === 'over' ? (s.drawings ?? []) : null,
     time: { left: Math.max(0, s.deadline - now) },
   };
 }

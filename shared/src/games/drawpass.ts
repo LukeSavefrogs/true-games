@@ -2,7 +2,7 @@ import type { GameOption, GameOptions, GameResult, MoveCheck, PlayerId, TurnBase
 import { DEFAULT_LANG, isLang, msg } from '../i18n';
 import { shuffle } from '../random';
 import { DRAWPASS_PHRASES } from './drawpass-phrases';
-import { readStrokes, type DrawPassStroke } from './drawpass-strokes';
+import { readStrokes, type DrawPassPicture, type DrawPassStroke } from './drawpass-strokes';
 import {
   isSketch,
   SKETCH_OPTIONS,
@@ -357,6 +357,16 @@ export interface DrawPassView {
   /** Every album, once the game is over. */
   albums: DrawPassEntry[][] | null;
 }
+
+/** The drawings of the albums, each with the sentence before it. */
+export const drawPassPictures = (albums: readonly DrawPassEntry[][]): DrawPassPicture[] =>
+  albums.flatMap((steps) =>
+    steps.flatMap((entry, i) => {
+      if (entry.kind !== 'drawing' || !entry.strokes) return [];
+      const before = steps[i - 1];
+      return [{ author: entry.author, text: before?.kind === 'text' ? before.text : null, strokes: entry.strokes }];
+    }),
+  );
 
 /** What a player sees: only the step before theirs, until the albums are shown to everyone. */
 export function drawPassView(s: DrawPassState, viewer: PlayerId | null, now = Date.now()): DrawPassView {
