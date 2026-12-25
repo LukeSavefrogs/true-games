@@ -364,3 +364,29 @@ test('online room: leaving it on purpose still closes it', async ({ browser }) =
   await bruno.getByRole('button', { name: 'Entra nella stanza' }).click();
   await expect(bruno.getByText('Stanza non trovata')).toBeVisible();
 });
+
+for (const closed of [false, true]) {
+  test(`online room: another room from another tab takes the place of this one${closed ? ', closed meanwhile' : ''}`, async ({
+    browser,
+  }) => {
+    const anna = await (await browser.newContext()).newPage();
+    await open(anna, '/game/tictactoe');
+    await anna.getByLabel('Il tuo nome').fill('Anna');
+    await anna.getByRole('button', { name: 'Crea una stanza' }).click();
+    await expect(anna.locator('.players')).toContainText('Anna');
+    await anna.goBack();
+    const back = anna.getByRole('link', { name: 'Torna alla stanza' });
+    await expect(back).toBeVisible();
+    if (closed) await anna.goto('about:blank');
+
+    const tab = await anna.context().newPage();
+    await open(tab, '/game/tictactoe');
+    await tab.getByRole('button', { name: 'Crea una stanza' }).click();
+    await expect(tab.locator('.players')).toContainText('Anna');
+    if (closed) await open(anna, '/leaderboard');
+    await expect(back).toHaveCount(0);
+    // The new room is still there.
+    await tab.reload();
+    await expect(tab.locator('.players')).toContainText('Anna');
+  });
+}
