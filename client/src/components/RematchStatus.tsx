@@ -1,5 +1,5 @@
 import { t, plural, ph } from '@lingui/core/macro';
-import { hasWinner, type PlayerId, type RoomView } from '@veroplay/shared';
+import { roomHasWinner, type PlayerId, type RoomView } from '@veroplay/shared';
 import { Check, Hourglass, LogOut } from 'lucide-react';
 import { listNames } from '../i18n';
 import { Avatar } from './Avatar';
@@ -17,7 +17,7 @@ interface Props {
  * Without a winner there's nothing to win back, so it's called a new game.
  */
 export function RematchStatus({ room, me, blocked }: Props) {
-  const winnable = hasWinner(room.gameId);
+  const winnable = roomHasWinner(room.gameId, room.options);
   const asked = new Set(room.rematch);
   const others = room.players.filter((p) => p.id !== me && asked.has(p.id)).map((p) => p.name);
   let hint: string;

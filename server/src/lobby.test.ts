@@ -1322,3 +1322,66 @@ describe('tournaments', () => {
     expect(next.roomOf(back.match!.winner!)!.match!.round).toBe(1);
   });
 });
+
+describe('sketch & guess', () => {
+  const start = () => {
+    const hooks = { changed: vi.fn(), streamed: vi.fn(), finished: vi.fn(), closed: vi.fn(), reacted: vi.fn() };
+    const lobby = new Lobby(hooks);
+    const room = created(lobby, 'drawpass');
+    join(lobby, room, 'b');
+    lobby.setOptions('host', { mode: 'guess', rounds: '2', words: 'gnomo, zattera' });
+    return { hooks, lobby, room };
+  };
+
+  it("shows the host's words to the host only", () => {
+    const { room } = start();
+    expect(room.view('host').options.words).toBe('gnomo, zattera');
+    for (const viewer of ['b', null]) expect(room.view(viewer).options.words).toBe('2');
+  });
+
+  it("doesn't pass the host's words on to the next host", () => {
+    const { lobby, room } = start();
+    expect(lobby.setHost('host', 'b')).toBeNull();
+    expect(room.view('b').options).toMatchObject({ mode: 'guess', rounds: '2', words: '' });
+
+    lobby.setOptions('b', { ...room.options, words: 'sasso' });
+    lobby.leave('b');
+    expect(room.hostId).toBe('host');
+    expect(room.view('host').options).toMatchObject({ mode: 'guess', words: '' });
+  });
+
+  it('sends the drawing a change at a time, and the room for the rest', () => {
+    const { hooks, lobby, room } = start();
+    lobby.start('host');
+    expect(lobby.move('host', { turn: 0, pick: 0 })).toBeNull();
+    const { rev } = room.state as { rev: number };
+    hooks.changed.mockClear();
+    const change = { keep: 0, more: [], add: [{ c: 1, w: 0, p: [1, 1] }] };
+    expect(lobby.move('host', { turn: 0, rev, ...change })).toBeNull();
+    expect(hooks.streamed).toHaveBeenCalledExactlyOnceWith(room, { ...change, rev: rev + 1 });
+    // Late: nobody hears of it.
+    expect(lobby.move('host', { turn: 0, rev, ...change })).toBeNull();
+    expect(hooks.streamed).toHaveBeenCalledTimes(1);
+    expect(hooks.changed).not.toHaveBeenCalled();
+    expect(lobby.move('b', { turn: 0, guess: 'boh' })).toBeNull();
+    expect(hooks.changed).toHaveBeenCalledTimes(1);
+    expect(room.view('b').state).toMatchObject({ strokes: change.add, rev: rev + 1, word: null });
+  });
+
+  it('gives the points of a win to the first of the ranking', () => {
+    const { hooks, lobby, room } = start();
+    lobby.start('host');
+    for (let turn = 0; turn < 4; turn++) {
+      const drawer = turn % 2 ? 'b' : 'host';
+      lobby.move(drawer, { turn, pick: 0 });
+      // The host is slower.
+      vi.advanceTimersByTime(turn % 2 ? 30_000 : 1_000);
+      const { word } = room.state as { word: string };
+      expect(lobby.move(turn % 2 ? 'host' : 'b', { turn, guess: word })).toBeNull();
+      vi.advanceTimersByTime(7_000);
+    }
+    expect(room.result).toEqual({ winners: ['b'] });
+    const awards = hooks.finished.mock.calls[0][1] as { playerId: string; outcome: string }[];
+    expect(Object.fromEntries(awards.map((a) => [a.playerId, a.outcome]))).toEqual({ host: 'loss', b: 'win' });
+  });
+});

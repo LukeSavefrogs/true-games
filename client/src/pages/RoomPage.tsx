@@ -1,7 +1,7 @@
 import { Form } from '@base-ui/react/form';
 import { Trans } from '@lingui/react/macro';
 import { t, plural, ph } from '@lingui/core/macro';
-import { getGame, hasWinner } from '@veroplay/shared';
+import { getGame, roomHasWinner } from '@veroplay/shared';
 import { ArrowLeft, Check, Share2, Tv } from 'lucide-react';
 import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
@@ -256,7 +256,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
     // Once everyone asks for the rematch, the room goes back to the lobby (rules, then the host starts).
     const asked = room.rematch.includes(me);
     const goneNames = listNames(room.gone.map((p) => p.name));
-    const winnable = hasWinner(room.gameId);
+    const winnable = roomHasWinner(room.gameId, room.options);
     const blocked = invalidPlayers
       ? tr(invalidPlayers)
       : enough

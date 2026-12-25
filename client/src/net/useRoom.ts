@@ -4,6 +4,7 @@ import { tError } from '../i18n';
 import { moveSender } from './moves';
 import { connectOnce, request, socket } from './socket';
 import { getSeated, saveSeated } from './storage';
+import { followRoom } from './stream';
 import { useReactions } from './useReactions';
 
 /**
@@ -33,6 +34,9 @@ export function useRoom(code: string, name: string) {
   useEffect(() => {
     const onUpdate = (r: RoomView) => {
       if (r.code === code) setRoom(r);
+    };
+    const onStream = (p: { code: string; change: unknown }) => {
+      if (p.code === code) setRoom((r) => r && followRoom(r, p.change));
     };
     // Seated here before, maybe in another tab or before a reload.
     let joined = getSeated() === code.toUpperCase();
@@ -73,6 +77,7 @@ export function useRoom(code: string, name: string) {
     };
     const onRestarting = () => setUpdating(true);
     socket.on('room:update', onUpdate);
+    socket.on('game:stream', onStream);
     socket.on('connect', join);
     socket.on('disconnect', onDisconnect);
     socket.on('server:restarting', onRestarting);
@@ -82,6 +87,7 @@ export function useRoom(code: string, name: string) {
     return () => {
       clearTimeout(retry);
       socket.off('room:update', onUpdate);
+      socket.off('game:stream', onStream);
       socket.off('connect', join);
       socket.off('disconnect', onDisconnect);
       socket.off('server:restarting', onRestarting);

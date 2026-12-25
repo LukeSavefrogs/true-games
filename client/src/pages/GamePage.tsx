@@ -114,7 +114,9 @@ export function GamePage() {
             <p className="hint">
               {hasWinner(game.id)
                 ? t`Online games award points based on how long they last: a win from ${ph({ winMin: POINTS.win.min })} to ${ph({ winMax: POINTS.win.max })}, a draw from ${ph({ drawMin: POINTS.draw.min })} to ${ph({ drawMax: POINTS.draw.max })}, a loss up to ${ph({ lossMax: POINTS.loss.max })}.`
-                : t`There's no winner here: everyone gets ${ph({ drawMin: POINTS.draw.min })} to ${ph({ drawMax: POINTS.draw.max })} points, depending on how long the game lasts.`}
+                : getGame(game.id).hasWinner
+                  ? t`In the modes without a winner everyone gets from ${ph({ drawMin: POINTS.draw.min })} to ${ph({ drawMax: POINTS.draw.max })} points, depending on the length. In the others: a win from ${ph({ winMin: POINTS.win.min })} to ${ph({ winMax: POINTS.win.max })}, a loss up to ${ph({ lossMax: POINTS.loss.max })}.`
+                  : t`There's no winner here: everyone gets ${ph({ drawMin: POINTS.draw.min })} to ${ph({ drawMax: POINTS.draw.max })} points, depending on how long the game lasts.`}
             </p>
           </OnlinePlay>
         )}

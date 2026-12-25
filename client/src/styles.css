@@ -2121,6 +2121,80 @@ main:has(.reactions):not(:has(.game-bar)) {
   cursor: default;
 }
 
+.game-options textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg-2);
+  color: var(--text);
+  font: inherit;
+  resize: vertical;
+}
+.choice-cards {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.choice-cards legend {
+  margin-bottom: 6px;
+  padding: 0;
+}
+.choice-cards > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 10px;
+}
+.choice-card {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 12px;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  cursor: pointer;
+}
+.choice-card:has([data-readonly]) {
+  cursor: default;
+}
+.choice-card:has([data-checked]) {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, var(--card));
+}
+.choice-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.1em;
+}
+.choice-card em {
+  color: var(--accent);
+  font-weight: 600;
+}
+.choice-card ol {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.92em;
+}
+.choice-card li {
+  display: grid;
+  grid-template-columns: 1.7rem 1fr;
+  gap: 8px;
+  align-items: start;
+}
+.choice-card li svg {
+  width: 1.7rem;
+  height: 1.7rem;
+}
+.check.round {
+  border-radius: 50%;
+}
+
 /* Controls built on Base UI (components/ui) */
 .switch {
   flex: none;

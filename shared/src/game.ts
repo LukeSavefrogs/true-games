@@ -5,14 +5,23 @@ export interface GameResult {
   winners: PlayerId[];
 }
 
+/** A step of how to play, with its picture. */
+export interface OptionStep {
+  icon: 'write' | 'draw' | 'reveal' | 'guess' | 'win';
+  text: string;
+}
+
 export interface OptionChoice {
   value: string;
   label: string;
+  /** With `steps`, the choices are cards that explain themselves (e.g. two ways to play) instead of a list. */
+  tagline?: string;
+  steps?: readonly OptionStep[];
 }
 
 /**
- * Rule variant the host can choose before the game: yes/no, or one of
- * `choices` (then `default` is one of their values).
+ * Rule variant the host can choose before the game: yes/no, one of
+ * `choices` (then `default` is one of their values), or a free `text`.
  */
 export interface GameOption {
   id: string;
@@ -20,6 +29,8 @@ export interface GameOption {
   description?: string;
   default: boolean | string;
   choices?: readonly OptionChoice[];
+  /** Written by the host (`default` is `''`). It is not saved with the results. */
+  text?: OptionText;
   /**
    * Hides the variant when it doesn't apply to the other chosen values, or to
    * the number of players in the room (undefined outside online rooms).
@@ -27,10 +38,19 @@ export interface GameOption {
   shownIf?: (values: GameOptions, players?: number) => boolean;
 }
 
+export interface OptionText {
+  max: number;
+  /** The text as it is kept, from what the host wrote. */
+  clean(raw: string): string;
+  /** What the other players see in its place. */
+  redact(text: string): string;
+}
+
 /** Values of the chosen variants, by id. */
 export type GameOptions = Record<string, boolean | string>;
 
 function validValue(o: GameOption, v: unknown): boolean {
+  if (o.text) return typeof v === 'string';
   return o.choices ? o.choices.some((c) => c.value === v) : typeof v === 'boolean';
 }
 
@@ -43,8 +63,23 @@ export function defaultOptions(defs: readonly GameOption[] = []): GameOptions {
 export function cleanOptions(defs: readonly GameOption[] = [], raw: unknown): GameOptions {
   const src = raw && typeof raw === 'object' ? (raw as Record<string, unknown>) : {};
   return Object.fromEntries(
-    defs.map((o) => [o.id, validValue(o, src[o.id]) ? (src[o.id] as boolean | string) : o.default]),
+    defs.map((o) => {
+      const value = validValue(o, src[o.id]) ? (src[o.id] as boolean | string) : o.default;
+      return [o.id, o.text ? o.text.clean(String(value).slice(0, o.text.max)) : value];
+    }),
   );
+}
+
+/** The variants without what the host wrote: how the other players see them. */
+export function redactOptions(defs: readonly GameOption[] = [], values: GameOptions): GameOptions {
+  const texts = defs.filter((o) => o.text && o.id in values);
+  return { ...values, ...Object.fromEntries(texts.map((o) => [o.id, o.text!.redact(String(values[o.id]))])) };
+}
+
+/** The variants to save with the results: no free texts. */
+export function savedOptions(defs: readonly GameOption[] = [], values: GameOptions): GameOptions {
+  const texts = new Set(defs.filter((o) => o.text).map((o) => o.id));
+  return Object.fromEntries(Object.entries(values).filter(([id]) => !texts.has(id)));
 }
 
 export type MoveCheck<M> = { ok: true; move: M } | { ok: false; error: string };
@@ -77,6 +112,8 @@ export interface TurnBasedGame<S, M> {
   checkMove(state: S, move: unknown, player: PlayerId): MoveCheck<M>;
   applyMove(state: S, move: M, player: PlayerId): S;
   result(state: S): GameResult | null;
+  /** Games of NO_WINNER_GAMES with a mode that has one: whether these variants do. */
+  hasWinner?(options: GameOptions): boolean;
   /** Players taking part in the game (to award points). */
   participants(state: S): PlayerId[];
   /**
@@ -91,6 +128,14 @@ export interface TurnBasedGame<S, M> {
    * If missing, everyone sees everything. The server sends each one only their view.
    */
   playerView?(state: S, viewer: PlayerId | null): unknown;
+  /**
+   * Live changes too frequent to send the whole room each time (e.g. a drawing
+   * while it's made): what `move` changed, sent alone to everyone (so nothing
+   * secret in it), and `follow` applies it to the view each one has. Null if
+   * there is nothing to send, undefined to send the room as usual.
+   */
+  stream?(before: S, after: S, move: M): unknown;
+  follow?(view: unknown, change: unknown): unknown;
   /**
    * Time limit: when (ms since the epoch) the game moves on by itself,
    * null if nothing is pending. The server then calls `expire`.
