@@ -69,6 +69,11 @@ const SOLO_TEXTS: Record<
     best: (n) => plural(n, { one: 'score # point in one game', other: 'score # points in one game' }),
     levels: { 8: msg`8×8`, 9: msg`9×9`, 10: msg`10×10` },
   },
+  brickbreaker: {
+    total: (n) => plural(n, { one: 'score # point in total', other: 'score # points in total' }),
+    best: (n) => plural(n, { one: 'score # point in one game', other: 'score # points in one game' }),
+    levels: { easy: msg`Easy`, medium: msg`Medium`, hard: msg`Hard` },
+  },
   mole: {
     total: (n) => plural(n, { one: 'score # point in total', other: 'score # points in total' }),
     best: (n) => plural(n, { one: 'score # point in one game', other: 'score # points in one game' }),

@@ -87,6 +87,14 @@ describe('checkSoloResult', () => {
     expect(checkSoloResult({ ...puzzle, score: 900_000, seconds: 10 })).toBeNull();
   });
 
+  it('accepts a Brick Breaker game, but not impossible points', () => {
+    const bricks = { ...result, gameId: 'brickbreaker', level: 'hard', won: false, score: 8000, seconds: 300 };
+    expect(checkSoloResult(bricks)).toEqual(bricks);
+    expect(checkSoloResult({ ...bricks, level: null })).toBeNull();
+    expect(checkSoloResult({ ...bricks, won: true })).toBeNull();
+    expect(checkSoloResult({ ...bricks, seconds: 2 })).toBeNull();
+  });
+
   it('rejects impossible results', () => {
     // Snake can't be won, and can't eat a fruit faster than its quickest step.
     expect(checkSoloResult({ ...result, won: true })).toBeNull();
