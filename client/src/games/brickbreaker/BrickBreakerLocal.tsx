@@ -135,7 +135,7 @@ function BrickBreakerGame({ difficulty, record, onScore, onChange }: GameProps) 
     setSavedPlayed(Math.round(played.current));
   };
 
-  const report = ({ score }: BrickBreakerState) => {
+  const report = ({ score, level }: BrickBreakerState) => {
     const seconds = Math.round(playedNow() / 1000);
     reportSolo({
       gameId: 'brickbreaker',
@@ -143,6 +143,7 @@ function BrickBreakerGame({ difficulty, record, onScore, onChange }: GameProps) 
       won: false,
       score: Math.min(score, SOLO_MAX_SCORE),
       seconds,
+      cleared: level - 1,
     });
   };
 

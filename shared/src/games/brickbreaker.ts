@@ -184,6 +184,13 @@ export const bbTouch = (s: BrickBreakerState): BrickBreakerState => (s.streak ==
 
 export const bbLevelBonus = (level: number) => BB_LEVEL_POINTS * Math.min(level, BB_LEVELS.length);
 
+/** The bonuses of the first `cleared` levels: a game that cleared them has at least these points. */
+export function bbClearedBonus(cleared: number) {
+  let sum = 0;
+  for (let level = 1; level <= cleared; level++) sum += bbLevelBonus(level);
+  return sum;
+}
+
 /** The level is cleared: its bonus, then the next one. */
 export const bbNextLevel = (s: BrickBreakerState): BrickBreakerState => ({
   ...s,

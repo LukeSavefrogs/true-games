@@ -1,6 +1,6 @@
 import { G2048_GOAL, G2048_MAX_TILE } from './games/2048';
 import { BLOCK_PUZZLE_LEVELS, BLOCK_PUZZLE_MAX_POINTS_PER_SECOND } from './games/blockpuzzle';
-import { BB_DIFFICULTIES, BB_MAX_POINTS_PER_SECOND } from './games/brickbreaker';
+import { BB_DIFFICULTIES, BB_MAX_POINTS_PER_SECOND, bbClearedBonus } from './games/brickbreaker';
 import { BLOCKS_LEVELS, BLOCKS_MAX_POINTS_PER_SECOND } from './games/blocks';
 import { FIFTEEN_MIN_DISTANCE } from './games/fifteen';
 import { MOLE_GAME_MS, MOLE_LEVELS, MOLE_MAX_POINTS_PER_SECOND } from './games/mole';
@@ -31,6 +31,8 @@ export interface SoloResult {
   score: number;
   /** Active play time, without pauses. */
   seconds: number;
+  /** Levels cleared, in the games made of levels (SOLO_RULES' `minScore`). */
+  cleared?: number | null;
 }
 
 /** A single-player game, as saved by the server. */
@@ -66,6 +68,8 @@ export const SOLO_RULES: Record<
      */
     record: SoloRecordKind;
     plausible: (r: SoloResult) => boolean;
+    /** For games made of levels: the least points of a game that cleared so many. */
+    minScore?: (cleared: number) => number;
   }
 > = {
   snake: {
@@ -162,6 +166,7 @@ export const SOLO_RULES: Record<
     canWin: false,
     record: 'score',
     plausible: (r) => r.score <= (r.seconds + 1) * BB_MAX_POINTS_PER_SECOND,
+    minScore: bbClearedBonus,
   },
 };
 
@@ -173,6 +178,8 @@ export function meetsMinLevel(gameId: SoloResultGameId, level: string | null, mi
 }
 
 const isSoloResultGameId = (id: unknown): id is SoloResultGameId => SOLO_RESULT_GAMES.includes(id as SoloResultGameId);
+/** The most levels a solo result may say it cleared. */
+const SOLO_MAX_CLEARED = 1000;
 /** The highest score a solo result may carry. */
 export const SOLO_MAX_SCORE = 1_000_000;
 
@@ -190,6 +197,11 @@ export function checkSoloResult(raw: unknown): SoloResult | null {
   if (level === null && rules.levels.length > 0) return null;
   if (typeof r.won !== 'boolean' || (r.won && !rules.canWin)) return null;
   if (!isCount(r.score, SOLO_MAX_SCORE) || !isCount(r.seconds, 24 * 60 * 60)) return null;
+  const cleared = r.cleared ?? null;
+  if (cleared !== null) {
+    if (!rules.minScore || !isCount(cleared, SOLO_MAX_CLEARED)) return null;
+    if (r.score < Math.min(rules.minScore(cleared), SOLO_MAX_SCORE)) return null;
+  }
   const result: SoloResult = {
     id: r.id,
     gameId: r.gameId,
@@ -197,6 +209,7 @@ export function checkSoloResult(raw: unknown): SoloResult | null {
     won: r.won,
     score: r.score,
     seconds: Math.min(r.seconds, SOLO_MAX_SECONDS),
+    ...(cleared !== null && { cleared }),
   };
   return rules.plausible({ ...result, seconds: r.seconds }) ? result : null;
 }
