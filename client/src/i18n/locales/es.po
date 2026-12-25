@@ -6503,8 +6503,8 @@ msgid "Tap to rotate, drag to move, swipe down quickly to drop"
 msgstr "Toca para girar, arrastra para mover, desliza rápido hacia abajo para soltar"
 
 #: src/games/blocks/BlocksLocal.tsx
-msgid "Arrows to move and rotate, space bar to drop, P to pause"
-msgstr "Flechas para mover y girar, barra espaciadora para soltar, P para la pausa"
+msgid "Arrows to move and rotate, space bar to drop, C to hold the piece, P to pause"
+msgstr "Flechas para mover y girar, barra espaciadora para soltar, C para guardar la pieza, P para la pausa"
 
 #: src/games/blocks/BlocksLocal.tsx
 #: src/games/snake/SnakeLocal.tsx
@@ -6596,6 +6596,11 @@ msgstr "{0, plural, one {# línea} other {# líneas}}"
 msgid "Change difficulty"
 msgstr "Cambiar dificultad"
 
+#: src/games/blocks/BlocksLocal.tsx
+msgctxt "keep a piece aside"
+msgid "Hold"
+msgstr "Guardar"
+
 #: src/games/blocks/BlocksRules.tsx
 msgid "Fit the falling blocks together to fill whole lines: every full line disappears and scores points. Score as many points as you can before the stack reaches the top."
 msgstr "Encajar los bloques que caen para llenar líneas enteras: cada línea llena desaparece y da puntos. Haz todos los puntos que puedas antes de que la pila llegue arriba."
@@ -6607,6 +6612,10 @@ msgstr "El pozo mide {BLOCKS_COLS} casillas de ancho y {BLOCKS_ROWS} de alto. De
 #: src/games/blocks/BlocksRules.tsx
 msgid "While it falls you can move the piece left and right, rotate it, make it fall faster or drop it at once. The dashed outline below shows where it will stop. When it touches the bottom or another block you still have a moment to move it, then it stays there."
 msgstr "Mientras cae puedes mover la pieza a derecha e izquierda, girarla, hacerla bajar más rápido o soltarla de golpe. El contorno discontinuo de abajo muestra dónde se parará. Cuando toca el fondo u otro bloque aún tienes un momento para moverla, luego se queda ahí."
+
+#: src/games/blocks/BlocksRules.tsx
+msgid "<0>Hold</0> keeps the falling piece aside for later: tap the box under the well, or press C or Shift on a computer. The next piece comes in its place, or the one you kept before. You can do it once per piece."
+msgstr "<0>Guardar</0> aparta la pieza que cae para más adelante: toca el recuadro debajo del pozo, o pulsa C o Shift en el ordenador. En su lugar llega la siguiente pieza, o la que habías guardado antes. Puedes hacerlo una vez por pieza."
 
 #: src/games/blocks/BlocksRules.tsx
 msgid "<0>Swipe</0>: tap the well to rotate, drag your finger left or right to move the piece, drag it slowly down (or hold the arrow button) to make it fall, swipe down quickly to drop it."

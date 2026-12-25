@@ -49,6 +49,12 @@ export function BlocksRules() {
             ))}
           </p>
           <p>{t`While it falls you can move the piece left and right, rotate it, make it fall faster or drop it at once. The dashed outline below shows where it will stop. When it touches the bottom or another block you still have a moment to move it, then it stays there.`}</p>
+          <p>
+            <Trans>
+              <b>Hold</b> keeps the falling piece aside for later: tap the box under the well, or press C or Shift on a
+              computer. The next piece comes in its place, or the one you kept before. You can do it once per piece.
+            </Trans>
+          </p>
           <ul>
             <li>
               <Trans>
