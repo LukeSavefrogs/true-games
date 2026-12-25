@@ -213,8 +213,11 @@ class BrickScene extends Scene {
     return this.paddle.displayWidth / 2;
   }
 
+  /** The closest place to `x` where the whole paddle fits. */
+  private inField = (x: number) => PhaserMath.Clamp(x, this.halfPaddle, BB_W - this.halfPaddle);
+
   private movePaddle(x: number) {
-    this.paddle.x = PhaserMath.Clamp(x, this.halfPaddle, BB_W - this.halfPaddle);
+    this.paddle.x = this.inField(x);
     if (this.waiting) for (const b of this.liveBalls()) b.x = this.paddle.x;
   }
 
@@ -400,7 +403,10 @@ class BrickScene extends Scene {
     else this.movePaddle(x);
   }
 
-  paddleX = () => (this.ready ? this.paddle.x : BB_W / 2);
+  /** Moves the paddle by `dx`. Past a wall nothing adds up, so it turns back at once. */
+  nudge(dx: number) {
+    if (this.ready) this.aim(this.inField((this.aimed ?? this.paddle.x) + dx));
+  }
 
   /** Keeps the paddle moving left (-1) or right (1), until 0. */
   steer(dir: number) {
@@ -435,7 +441,7 @@ class BrickScene extends Scene {
   }
 }
 
-export type BrickField = Pick<BrickScene, 'aim' | 'paddleX' | 'steer' | 'launch' | 'setPaused' | 'restart'> & {
+export type BrickField = Pick<BrickScene, 'aim' | 'nudge' | 'steer' | 'launch' | 'setPaused' | 'restart'> & {
   destroy: () => void;
 };
 
@@ -462,7 +468,7 @@ export function createField(parent: HTMLElement, state: BrickBreakerState, event
   });
   return {
     aim: (x) => scene.aim(x),
-    paddleX: () => scene.paddleX(),
+    nudge: (dx) => scene.nudge(dx),
     steer: (dir) => scene.steer(dir),
     launch: () => scene.launch(),
     setPaused: (paused) => scene.setPaused(paused),

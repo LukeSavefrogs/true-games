@@ -32,6 +32,8 @@ const DIFFICULTY_NAMES: Record<BrickDifficulty, MessageDescriptor> = {
 
 /** Movement under which a touch is a tap. */
 const TAP_PX = 10;
+/** The paddle goes further than the finger, so a short swipe crosses the field. */
+const TOUCH_GAIN = 1.6;
 
 type Best = Record<BrickDifficulty, number>;
 
@@ -362,7 +364,7 @@ function BrickBreakerGame({ difficulty, record, onScore, onChange }: GameProps) 
  * launches the ball.
  */
 function useDrag(field: { current: BrickField | null }, holder: { current: HTMLElement | null }) {
-  const touch = useRef<{ id: number; x: number; y: number; paddle: number; moved: boolean } | null>(null);
+  const touch = useRef<{ id: number; x: number; y: number; lastX: number; moved: boolean } | null>(null);
   const units = (px: number) => (px / holder.current!.clientWidth) * BB_W;
   const follow = (e: ReactPointerEvent) =>
     field.current?.aim(units(e.clientX - holder.current!.getBoundingClientRect().left));
@@ -376,7 +378,7 @@ function useDrag(field: { current: BrickField | null }, holder: { current: HTMLE
         field.current.launch();
         return;
       }
-      touch.current = { id: e.pointerId, x: e.clientX, y: e.clientY, paddle: field.current.paddleX(), moved: false };
+      touch.current = { id: e.pointerId, x: e.clientX, y: e.clientY, lastX: e.clientX, moved: false };
     },
     onPointerMove: (e: ReactPointerEvent) => {
       if (e.pointerType === 'mouse') {
@@ -386,7 +388,8 @@ function useDrag(field: { current: BrickField | null }, holder: { current: HTMLE
       const s = touch.current;
       if (!s || s.id !== e.pointerId) return;
       if (Math.hypot(e.clientX - s.x, e.clientY - s.y) > TAP_PX) s.moved = true;
-      field.current?.aim(s.paddle + units(e.clientX - s.x));
+      field.current?.nudge(units(e.clientX - s.lastX) * TOUCH_GAIN);
+      s.lastX = e.clientX;
     },
     onPointerUp: (e: ReactPointerEvent) => {
       const s = touch.current;
