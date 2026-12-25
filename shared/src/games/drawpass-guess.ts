@@ -202,8 +202,8 @@ export function sketchCompare(guess: string, word: string): 'right' | 'close' | 
   const answer = plain(word);
   const tries = [guess, guess.trim().replace(ARTICLE, '')].map(plain);
   if (tries.includes(answer)) return 'right';
-  if (answer.length < 3) return 'wrong';
   if (` ${words(guess)} `.includes(` ${words(word)} `)) return 'close';
+  if (answer.length < 3) return 'wrong';
   const far = answer.length < 8 ? 1 : 2;
   return tries.some((g) => leven(g, answer, { maxDistance: far + 1 }) <= far) ? 'close' : 'wrong';
 }

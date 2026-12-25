@@ -297,6 +297,7 @@ describe('sketchCompare', () => {
     ['casa', 'castello', 'wrong'],
     ['?', 'sole', 'wrong'],
     ['re', 'te', 'wrong'],
+    ['è un DJ', 'DJ', 'close'],
   ])('%s for %s is %s', (text, word, expected) => {
     expect(sketchCompare(text, word)).toBe(expected);
   });
