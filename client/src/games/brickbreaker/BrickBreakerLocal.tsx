@@ -32,8 +32,6 @@ const DIFFICULTY_NAMES: Record<BrickDifficulty, MessageDescriptor> = {
 
 /** Movement under which a touch is a tap. */
 const TAP_PX = 10;
-/** The paddle goes further than the finger, so a short swipe crosses the field. */
-const TOUCH_GAIN = 1.6;
 
 type Best = Record<BrickDifficulty, number>;
 
@@ -359,15 +357,26 @@ function BrickBreakerGame({ difficulty, record, onScore, onChange }: GameProps) 
 }
 
 /**
- * The paddle goes where the mouse is; a finger instead drags it from
- * wherever it touches, so it never covers the ball. A click or a tap
- * launches the ball.
+ * The middle of the paddle is always where the mouse or the finger is, on
+ * any screen. A click or a tap launches the ball.
  */
 function useDrag(field: { current: BrickField | null }, holder: { current: HTMLElement | null }) {
-  const touch = useRef<{ id: number; x: number; y: number; lastX: number; moved: boolean } | null>(null);
-  const units = (px: number) => (px / holder.current!.clientWidth) * BB_W;
-  const follow = (e: ReactPointerEvent) =>
-    field.current?.aim(units(e.clientX - holder.current!.getBoundingClientRect().left));
+  const touch = useRef<{ id: number; x: number; y: number; moved: boolean } | null>(null);
+  const follow = (e: { clientX: number }) => {
+    if (!holder.current) return;
+    const { left, width } = holder.current.getBoundingClientRect();
+    field.current?.aim(((e.clientX - left) / width) * BB_W);
+  };
+  const followRef = useRef(follow);
+  followRef.current = follow;
+
+  // On the whole page: a fast mouse leaves the field before the paddle gets to the wall.
+  useEffect(() => {
+    const onMove = (e: PointerEvent) => e.pointerType === 'mouse' && followRef.current(e);
+    window.addEventListener('pointermove', onMove);
+    return () => window.removeEventListener('pointermove', onMove);
+  }, []);
+
   return {
     onPointerDown: (e: ReactPointerEvent) => {
       if (!e.isPrimary || !field.current) return;
@@ -378,18 +387,14 @@ function useDrag(field: { current: BrickField | null }, holder: { current: HTMLE
         field.current.launch();
         return;
       }
-      touch.current = { id: e.pointerId, x: e.clientX, y: e.clientY, lastX: e.clientX, moved: false };
+      follow(e);
+      touch.current = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false };
     },
     onPointerMove: (e: ReactPointerEvent) => {
-      if (e.pointerType === 'mouse') {
-        follow(e);
-        return;
-      }
       const s = touch.current;
       if (!s || s.id !== e.pointerId) return;
       if (Math.hypot(e.clientX - s.x, e.clientY - s.y) > TAP_PX) s.moved = true;
-      field.current?.nudge(units(e.clientX - s.lastX) * TOUCH_GAIN);
-      s.lastX = e.clientX;
+      follow(e);
     },
     onPointerUp: (e: ReactPointerEvent) => {
       const s = touch.current;
