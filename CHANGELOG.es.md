@@ -50,6 +50,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 - **Salas**: en el ordenador, la fila de los jugadores ahora está alineada con el resto de la página.
 - **Salas**: en los móviles pequeños el código de la sala ya no se sale de la pantalla.
 - **Lluvia de bloques**: el contorno que muestra dónde se detiene la pieza ahora tiene el color de la pieza.
+- **Salas**: una sala que espera a sus jugadores sigue abierta mientras miras el resto del sitio, así que los amigos que aceptan tu invitación ya no encuentran **Sala no encontrada**. **Volver a la sala**, arriba en cada página, te lleva de vuelta.
 
 ## [0.13.0] - 2026-12-21
 

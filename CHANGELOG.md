@@ -50,6 +50,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Rooms**: on a computer, the row with the players is now in line with the rest of the page.
 - **Rooms**: on small phones the code of the room no longer goes off the screen.
 - **Block Rain**: the outline that shows where the piece lands now has the color of the piece.
+- **Rooms**: a room waiting for its players stays open while you look at the rest of the site, so friends who accept your invite no longer find **Room not found**. **Back to the room**, at the top of every page, takes you back.
 
 ## [0.13.0] - 2026-12-21
 
