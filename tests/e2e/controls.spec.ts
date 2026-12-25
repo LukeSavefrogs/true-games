@@ -1,5 +1,5 @@
 import { expect, type Page, test } from '@playwright/test';
-import { open } from './helpers';
+import { open, ready } from './helpers';
 
 test('from the forgotten password, the login tab goes back to the login', async ({ page }) => {
   await open(page, '/account');
@@ -23,7 +23,7 @@ async function boardRent(page: Page, state: object) {
     sessionStorage.setItem(key, JSON.stringify({ ...now, ...start, ...changes }));
   }, state);
   await page.reload();
-  await expect(page.locator('.loading-screen')).toHaveCount(0, { timeout: 20_000 });
+  await ready(page);
 }
 
 test('Board Rent: a tap chooses the pawn and the colour', async ({ page }) => {

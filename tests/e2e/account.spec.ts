@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { open } from './helpers';
-import { lastMailTo, linkIn } from './mail';
+import { mailedLink } from './mail';
 import { play } from './room';
 
 /** A new user name each run, so repeated runs and retries don't clash. */
@@ -33,8 +33,7 @@ test('registration sends a welcome email whose link confirms the address', async
   await open(page, '/account');
   await expect(page.getByText('Email da confermare')).toBeVisible();
 
-  const mail = await lastMailTo(`${carla}@example.com`);
-  await page.goto(linkIn(mail, '/verify-email'));
+  await page.goto(await mailedLink(`${carla}@example.com`, '/verify-email'));
   await expect(page.getByText('Fatto! La tua email è confermata')).toBeVisible();
   await open(page, '/account');
   await expect(page.getByText('Email da confermare')).toHaveCount(0);
@@ -67,8 +66,7 @@ test('a forgotten password is reset through the emailed link', async ({ page, br
   await lost.getByRole('button', { name: 'Invia il link' }).click();
   await expect(lost.getByText('Controlla la tua email')).toBeVisible();
 
-  const mail = await lastMailTo(`${elena}@example.com`);
-  await lost.goto(linkIn(mail, '/reset-password'));
+  await lost.goto(await mailedLink(`${elena}@example.com`, '/reset-password'));
   await lost.locator('#reset-password').fill('nuova-password-elena');
   await lost.locator('#reset-repeat').fill('nuova-password-elena');
   await lost.getByRole('button', { name: 'Salva e accedi' }).click();
@@ -339,4 +337,68 @@ test('an invisible player is not in the records, but sees their own place', asyn
   await expect(await records(page)).toHaveCount(0);
   await expect(page.locator('.records-mine')).toContainText(/Il tuo record: \d+.* · #\d+/);
   await expect(note(page)).toBeVisible();
+});
+
+test('an unavailable player is left alone until they close the site', async ({ page, browser }) => {
+  test.setTimeout(120_000);
+  const rita = unique('rita');
+  const sara = unique('sara');
+  const teo = unique('teo');
+  const [friendContext, strangerContext] = [await browser.newContext(), await browser.newContext()];
+  const friend = await friendContext.newPage();
+  const stranger = await strangerContext.newPage();
+  await register(page, rita, `${rita}@example.com`, 'password-rita');
+  await register(friend, sara, `${sara}@example.com`, 'password-sara');
+  await register(stranger, teo, `${teo}@example.com`, 'password-teo');
+  await open(page, `/user/${sara}`);
+  await page.getByRole('button', { name: 'Aggiungi agli amici' }).click();
+  await expect(page.getByText('Richiesta inviata')).toBeVisible();
+  await open(friend, `/user/${rita}`);
+  await friend.getByRole('button', { name: 'Accetta richiesta' }).click();
+  const status = friend.locator('.profile-actions .presence');
+  await expect(status).toHaveText('Online');
+
+  await open(page, '/account');
+  const toggle = page.getByRole('switch', { name: 'Non disponibile' });
+  await toggle.click();
+  await expect(toggle).toBeChecked();
+  await expect(status).toHaveText('Non disponibile');
+
+  // Another tab shows it too, and a reload keeps it.
+  const other = await page.context().newPage();
+  await open(other, '/account');
+  await expect(other.getByRole('switch', { name: 'Non disponibile' })).toBeChecked();
+  await other.close();
+  await page.reload();
+  await expect(toggle).toBeChecked();
+
+  // Friends can't invite, strangers can't ask for friendship.
+  await open(friend, '/friends');
+  const row = friend.locator('.person').filter({ hasText: rita });
+  await expect(row.getByText('Non disponibile')).toBeVisible();
+  await expect(row.getByRole('button', { name: 'Invita / Sfida' })).toBeDisabled();
+  await open(stranger, `/user/${rita}`);
+  await stranger.getByRole('button', { name: 'Aggiungi agli amici' }).click();
+  await expect(stranger.getByRole('alert')).toHaveText('Questo giocatore non è disponibile: riprova più tardi');
+
+  // A game on the device works, and doesn't show.
+  await open(page, '/game/tictactoe/cpu');
+  await expect(row.getByText('Non disponibile')).toBeVisible();
+
+  // Losing the connection doesn't turn it off.
+  const context = page.context();
+  await context.setOffline(true);
+  await friend.waitForTimeout(3000);
+  await expect(row.getByText('Non disponibile')).toBeVisible();
+  await context.setOffline(false);
+  await open(page, '/account');
+  await expect(toggle).toBeChecked();
+
+  // Closing the site and coming back turns it off.
+  await page.close();
+  await expect(row.getByText('Offline')).toBeVisible({ timeout: 30_000 });
+  const back = await context.newPage();
+  await open(back, '/account');
+  await expect(back.getByRole('switch', { name: 'Non disponibile' })).not.toBeChecked();
+  await expect(row.getByText('Online')).toBeVisible();
 });

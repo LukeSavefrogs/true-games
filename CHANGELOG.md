@@ -15,12 +15,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Board Rent**: new theme, **Journey to Japan**, where you travel on the Bullet Train, pay in yen and build Ramen Stalls and Neon Skyscrapers. The host picks it with **Choose a theme** before the game, and the rules stay the same. The board has Mount Fuji at sunset, falling cherry petals, steaming stalls and lit skyscrapers, and the cards look like metro tickets and postcards.
 - **Board Rent**: new theme, **Kingdom of Sweets**, where you buy pastry shops, pay in Chocolate Drops and build Cupcakes and 3-tier Wedding Cakes. The host picks it with **Choose a theme** before the game, and the rules stay the same.
 - **Board Rent**: new theme, **Retro Arcade**, a dark board with neon lights where you buy the rooms of an arcade, pay in Tokens and build Cabinets and Arcades. The host picks it with **Choose a theme** before the game, and the rules stay the same.
+- **Board Rent**: new theme, **Enchanted Forest**, where you walk trails and bridges, pay in Golden Acorns and build Mushroom Cottages and Tree Houses. The host picks it with **Choose a theme** before the game, and the rules stay the same. In the middle of the board stands an old oak, with fireflies around it.
 - **Profile visibility**: choose who can find you, in the profile. **Private** hides you from the search and hides your page, **Invisible** also takes you out of every leaderboard, where only you see the place you would have. Profiles stay **Public** until you change it.
-- **Board Rent**: new theme, **Enchanted Forest**, where you walk trails and bridges, pay in Golden Acorns and build Mushroom Cottages and Tree Houses. The host picks it with **Choose a theme** before the game, and the rules stay the same.
+- **Unavailable**: a new switch in the profile, to play without being disturbed. Your friends see **Unavailable** in red instead of whether you're online or in a game, and nobody can send you invites or friend requests. It turns off when you close the site.
+- **Change host**: whoever hosts a room can pass the role to another player, who then chooses the rules and starts the game. While you wait for the game, tap the crown next to their name.
+- **Paper Secrets**: **Export as image** turns a story into a picture of its sheet, to download or share with your friends. The names are in it only if the host shows them.
+- **Block Rain**: **Hold** keeps the falling piece aside and swaps it later, once per piece. Tap its box under the board, or press C or Shift.
 
 ### Changed
 
-- **Rooms**: during a game, online or on your device, a slim bar takes the place of the row with the players, so the game has more space and the chat button never covers it. Tap the avatars, or the name of the game when you play alone, to see the names, the rules, the room code and the spectator screen. It also shows the points, cards or time of each player, once instead of twice. On a computer the bar is beside the game, with the names always in sight.
+- **Rooms**: during a game, online or on your device, a slim bar takes the place of the row with the players, so the game has more space and the chat button never covers it. Tap the avatars, or the name of the game when you play alone, to see the names, the rules, the room code and the spectator screen. It also shows the points, cards or time of each player, once instead of twice. On a computer the bar is beside the game, with the names always in sight. While you wait for an online game the bar is there too, with the room code to share. On phones, your profile is in the same list.
 - **Burraco**: the target is next to the points of each team, and the number of the hand is in the list of the players, so the table has more space.
 - **Game of the Goose**: the list of the players shows the square each one has reached. On a computer, or with the phone on its side, the dice are beside the board, always in sight.
 - **Ludo**: on a computer, or with the phone on its side, the die is beside the board, always in sight.
@@ -34,6 +38,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Game list**: the search and **Filters** stay in sight while you scroll the games.
 - **Missions**: every online game now has three milestones, and three timed challenges if it has a winner, instead of one. In the profile they are grouped by game, tap a game to open or close its missions.
 - **Board Rent**: each deck now has 16 cards instead of 12. Among the new ones, one takes you to the next utility, where you pay 10 times a new throw of the dice, and one takes you back to Vicolo Corto. The card to Corso Roma now takes you to Via Marconi.
+- **Block Rain**: a button above the board pauses the game, and from the pause you can change the controls, but no longer start a new game. The board is bigger, because the next piece is in the bar at the top and the buttons to go faster and to drop the piece at once are below the board. The points of each line show when you clear it, and with the phone on its side everything stays in sight. Holding an arrow key moves the piece faster, and moves made while a line disappears are no longer lost. If you leave halfway with a new record, it is saved.
 
 ### Fixed
 
@@ -41,6 +46,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **5 Dice**: the dice stay in sight on every screen, below the score sheet or beside it, and on a phone the sheet scrolls inside its own box, with your column bigger than the others. Tap the face over a column to see whose it is, with their points.
 - **Rooms**: on a computer, the row with the players is now in line with the rest of the page.
 - **Rooms**: on small phones the code of the room no longer goes off the screen.
+- **Block Rain**: the outline that shows where the piece lands now has the color of the piece.
 
 ## [0.13.0] - 2026-12-21
 

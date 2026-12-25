@@ -32,6 +32,10 @@ function Person({ user, children, extra }: { user: UserCard; children?: ReactNod
   );
 }
 
+/** Why a friend can't be invited now. */
+const whyNot = ({ status }: Friend) =>
+  status === 'playing' ? t`Already playing` : status === 'unavailable' ? t`Unavailable` : t`Not online`;
+
 export function FriendsPage() {
   const account = useAccount();
   const { view } = useFriends();
@@ -75,7 +79,7 @@ export function FriendsPage() {
 
   const run = async (action: Promise<string | null>) => setError(await action);
   const friends = [...(view?.friends ?? [])].sort(byPresence);
-  const online = friends.filter((f) => f.status !== 'offline').length;
+  const online = friends.filter((f) => f.status !== 'offline' && f.status !== 'unavailable').length;
 
   const hitAction = (u: UserHit) => {
     switch (u.relation) {
@@ -181,7 +185,7 @@ export function FriendsPage() {
               <Button
                 className="btn small primary"
                 disabled={!invitable(f)}
-                title={invitable(f) ? undefined : f.status === 'playing' ? t`Already playing` : t`Not online`}
+                title={invitable(f) ? undefined : whyNot(f)}
                 onClick={() => setChallenge(f)}
               >
                 <Swords size={16} /> {t`Invite / Challenge`}

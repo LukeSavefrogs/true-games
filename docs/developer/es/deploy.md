@@ -78,6 +78,7 @@ Sin él, el workflow solo borra los deployments. El token caduca: renuévalo cua
 | `PUSH_PUBLIC_KEY`, `PUSH_PRIVATE_KEY` | Claves de las notificaciones push. Créalas una vez con `npx web-push generate-vapid-keys` y no las cambies: claves nuevas apagan las notificaciones en todos los dispositivos. Sin ellas, en producción no se envía ninguna notificación; desarrollo y vistas previas usan claves temporales |
 | `PUSH_SUBJECT` | Contacto para los servicios push de los navegadores: `mailto:tu@example.com` o la dirección del sitio (predeterminado: `MAIL_APP_URL` si empieza por `https://`) |
 | `ENVIRONMENT` | `production` (por defecto) o `preview`; las vistas previas siempre son `preview` |
+| `UNAVAILABLE_HOLD_MINUTES` | Cuántos minutos sigue activo **No disponible** cuando un jugador pierde la conexión sin cerrar el sitio, de `0` (se apaga enseguida) a `1440` (por defecto: `30`) |
 | `VITE_DISCORD_URL` | Invitación al servidor de Discord (`https://discord.gg/...`): muestra un botón de Discord en la barra superior. Se lee al crear la imagen (`docker build --build-arg`; Render la pasa solo). Si falta: ningún botón |
 
 ## Actualizaciones de la app

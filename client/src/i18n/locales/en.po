@@ -257,6 +257,11 @@ msgstr "Request not sent, try again"
 
 #. js-lingui-explicit-id
 #: ../server/src/index.ts
+msgid "This player is unavailable: try again later"
+msgstr "This player is unavailable: try again later"
+
+#. js-lingui-explicit-id
+#: ../server/src/index.ts
 msgid "Answer not saved, try again"
 msgstr "Answer not saved, try again"
 
@@ -279,6 +284,11 @@ msgstr "Invite not sent, try again"
 #: ../server/src/index.ts
 msgid "You can only invite your friends"
 msgstr "You can only invite your friends"
+
+#. js-lingui-explicit-id
+#: ../server/src/index.ts
+msgid "Your friend is unavailable"
+msgstr "Your friend is unavailable"
 
 #. js-lingui-explicit-id
 #: ../server/src/index.ts
@@ -409,6 +419,26 @@ msgstr "In a marathon, the rules are chosen together with the game"
 #: ../server/src/lobby.ts
 msgid "The rules were chosen by whoever created the tournament"
 msgstr "The rules were chosen by whoever created the tournament"
+
+#. js-lingui-explicit-id
+#: ../server/src/lobby.ts
+msgid "Only the host can choose a new host"
+msgstr "Only the host can choose a new host"
+
+#. js-lingui-explicit-id
+#: ../server/src/lobby.ts
+msgid "This room has no host"
+msgstr "This room has no host"
+
+#. js-lingui-explicit-id
+#: ../server/src/lobby.ts
+msgid "This player is no longer in the room"
+msgstr "This player is no longer in the room"
+
+#. js-lingui-explicit-id
+#: ../server/src/lobby.ts
+msgid "This player is disconnected"
+msgstr "This player is disconnected"
 
 #. js-lingui-explicit-id
 #: ../server/src/lobby.ts
@@ -4555,6 +4585,10 @@ msgid "{requests, plural, one {Menu, # friend request} other {Menu, # friend req
 msgstr "{requests, plural, one {Menu, # friend request} other {Menu, # friend requests}}"
 
 #: src/components/AccountMenu.tsx
+msgid "Profile"
+msgstr "Profile"
+
+#: src/components/AccountMenu.tsx
 #: src/components/GameBar.tsx
 msgid "Menu"
 msgstr "Menu"
@@ -4912,6 +4946,7 @@ msgid "Install TRUESAVE to open it like an app, even in full screen."
 msgstr "Install TRUESAVE to open it like an app, even in full screen."
 
 #: src/components/InstallBanner.tsx
+#: src/games/papersecrets/StoryImageDialog.tsx
 #: src/pages/RoomPage.tsx
 msgid "Share"
 msgstr "Share"
@@ -5016,6 +5051,7 @@ msgstr "Progress towards level {next}"
 #: src/components/LoadingScreen.tsx
 #: src/components/Missions.tsx
 #: src/games/lazyGame.tsx
+#: src/games/papersecrets/StoryImageDialog.tsx
 #: src/pages/AccountPage.tsx
 #: src/pages/ChangelogPage.tsx
 #: src/pages/UserPage.tsx
@@ -5238,6 +5274,12 @@ msgid "In a game"
 msgstr "In a game"
 
 #: src/components/PresenceTag.tsx
+#: src/components/UnavailableSwitch.tsx
+#: src/pages/FriendsPage.tsx
+msgid "Unavailable"
+msgstr "Unavailable"
+
+#: src/components/PresenceTag.tsx
 msgid "Offline"
 msgstr "Offline"
 
@@ -5366,7 +5408,6 @@ msgstr "Once everyone asks for a new game, you go back to the room to choose the
 #: src/components/RematchStatus.tsx
 #: src/games/2048/Local2048.tsx
 #: src/games/blockpuzzle/BlockPuzzleLocal.tsx
-#: src/games/blocks/BlocksLocal.tsx
 #: src/games/fifteen/LocalFifteen.tsx
 #: src/games/solitaire/SolitaireSolo.tsx
 #: src/games/sudoku/SudokuLocal.tsx
@@ -5500,12 +5541,24 @@ msgid "you"
 msgstr "you"
 
 #: src/components/RoomPlayers.tsx
+msgid "Make host"
+msgstr "Make host"
+
+#: src/components/RoomPlayers.tsx
+msgid "Make {name} the host"
+msgstr "Make {name} the host"
+
+#: src/components/RoomPlayers.tsx
 msgid "Team {n}"
 msgstr "Team {n}"
 
 #: src/components/RoomPlayers.tsx
 msgid "Waiting…"
 msgstr "Waiting…"
+
+#: src/components/RoomPlayers.tsx
+msgid "Make {name} the host? They will choose the rules and start the game instead of you."
+msgstr "Make {name} the host? They will choose the rules and start the game instead of you."
 
 #: src/components/RoomPlayers.tsx
 msgid "{count, plural, one {# spectator screen} other {# spectator screens}}"
@@ -5620,6 +5673,10 @@ msgstr "{name}'s turn"
 #: src/games/boardrent/BoardRentNotice.tsx
 msgid "Tap to close"
 msgstr "Tap to close"
+
+#: src/components/UnavailableSwitch.tsx
+msgid "Friends don't see whether you're online or in a game, and nobody can send you invites or friend requests. It turns off when you close the site."
+msgstr "Friends don't see whether you're online or in a game, and nobody can send you invites or friend requests. It turns off when you close the site."
 
 #: src/components/VisibilitySettings.tsx
 msgid "Public"
@@ -6772,6 +6829,14 @@ msgid "Controls"
 msgstr "Controls"
 
 #: src/games/blocks/BlocksLocal.tsx
+msgid "Tap to rotate, drag to move, swipe down quickly to drop"
+msgstr "Tap to rotate, drag to move, swipe down quickly to drop"
+
+#: src/games/blocks/BlocksLocal.tsx
+msgid "Arrows to move and rotate, space bar to drop, C to hold the piece, P to pause"
+msgstr "Arrows to move and rotate, space bar to drop, C to hold the piece, P to pause"
+
+#: src/games/blocks/BlocksLocal.tsx
 #: src/games/snake/SnakeLocal.tsx
 msgid "Swipe"
 msgstr "Swipe"
@@ -6790,21 +6855,34 @@ msgid "Lines"
 msgstr "Lines"
 
 #: src/games/blocks/BlocksLocal.tsx
+msgctxt "next piece"
+msgid "Next"
+msgstr "Next"
+
+#: src/games/blocks/BlocksLocal.tsx
+msgid "Pause"
+msgstr "Pause"
+
+#. placeholder {0}: gain.level
+#: src/games/blocks/BlocksLocal.tsx
+msgid "Level {0}!"
+msgstr "Level {0}!"
+
+#: src/games/blocks/BlocksLocal.tsx
+msgid "Faster"
+msgstr "Faster"
+
+#: src/games/blocks/BlocksLocal.tsx
+msgid "Drop"
+msgstr "Drop"
+
+#: src/games/blocks/BlocksLocal.tsx
 msgid "Paused"
 msgstr "Paused"
 
 #: src/games/blocks/BlocksLocal.tsx
 msgid "Resume"
 msgstr "Resume"
-
-#: src/games/blocks/BlocksLocal.tsx
-msgctxt "next piece"
-msgid "Next"
-msgstr "Next"
-
-#: src/games/blocks/BlocksLocal.tsx
-msgid "Faster"
-msgstr "Faster"
 
 #: src/games/blocks/BlocksLocal.tsx
 #: src/games/snake/SnakeLocal.tsx
@@ -6824,18 +6902,6 @@ msgstr "Right"
 #: src/games/snake/SnakeLocal.tsx
 msgid "Down"
 msgstr "Down"
-
-#: src/games/blocks/BlocksLocal.tsx
-msgid "Drop"
-msgstr "Drop"
-
-#: src/games/blocks/BlocksLocal.tsx
-msgid "Tap to rotate, drag to move, swipe down quickly to drop"
-msgstr "Tap to rotate, drag to move, swipe down quickly to drop"
-
-#: src/games/blocks/BlocksLocal.tsx
-msgid "Arrows to move and rotate, space bar to drop, P to pause"
-msgstr "Arrows to move and rotate, space bar to drop, P to pause"
 
 #: src/games/blocks/BlocksLocal.tsx
 #: src/games/burraco/BurracoTable.tsx
@@ -6860,6 +6926,16 @@ msgstr "{0, plural, one {# line} other {# lines}}"
 msgid "Change difficulty"
 msgstr "Change difficulty"
 
+#: src/games/blocks/BlocksLocal.tsx
+msgctxt "with the piece kept aside"
+msgid "Swap"
+msgstr "Swap"
+
+#: src/games/blocks/BlocksLocal.tsx
+msgctxt "keep a piece aside"
+msgid "Hold"
+msgstr "Hold"
+
 #: src/games/blocks/BlocksRules.tsx
 msgid "Fit the falling blocks together to fill whole lines: every full line disappears and scores points. Score as many points as you can before the stack reaches the top."
 msgstr "Fit the falling blocks together to fill whole lines: every full line disappears and scores points. Score as many points as you can before the stack reaches the top."
@@ -6873,8 +6949,12 @@ msgid "While it falls you can move the piece left and right, rotate it, make it 
 msgstr "While it falls you can move the piece left and right, rotate it, make it fall faster or drop it at once. The dashed outline below shows where it will stop. When it touches the bottom or another block you still have a moment to move it, then it stays there."
 
 #: src/games/blocks/BlocksRules.tsx
-msgid "<0>Swipe</0>: tap the well to rotate, drag your finger left or right to move the piece, drag it slowly down (or hold the arrow button on the right) to make it fall, swipe down quickly to drop it."
-msgstr "<0>Swipe</0>: tap the well to rotate, drag your finger left or right to move the piece, drag it slowly down (or hold the arrow button on the right) to make it fall, swipe down quickly to drop it."
+msgid "<0>Hold</0> keeps the falling piece aside for later: tap the box under the well, or press C or Shift on a computer. The next piece comes in its place, or the one you kept before. You can do it once per piece."
+msgstr "<0>Hold</0> keeps the falling piece aside for later: tap the box under the well, or press C or Shift on a computer. The next piece comes in its place, or the one you kept before. You can do it once per piece."
+
+#: src/games/blocks/BlocksRules.tsx
+msgid "<0>Swipe</0>: tap the well to rotate, drag your finger left or right to move the piece, drag it slowly down (or hold the arrow button) to make it fall, swipe down quickly (or tap the double arrow) to drop it."
+msgstr "<0>Swipe</0>: tap the well to rotate, drag your finger left or right to move the piece, drag it slowly down (or hold the arrow button) to make it fall, swipe down quickly (or tap the double arrow) to drop it."
 
 #: src/games/blocks/BlocksRules.tsx
 msgid "<0>Buttons</0>: buttons to move, rotate, go down and drop appear under the well; holding an arrow keeps the piece moving."
@@ -6896,8 +6976,8 @@ msgid "Before starting, choose the difficulty: <0>Easy</0> starts from level {0}
 msgstr "Before starting, choose the difficulty: <0>Easy</0> starts from level {0}, <1>Medium</1> from {1}, <2>Hard</2> from {2}. Every {BLOCKS_LINES_PER_LEVEL} lines cleared you go up a level and pieces fall faster."
 
 #: src/games/blocks/BlocksRules.tsx
-msgid "Opening the rules, switching tab or pressing P on a computer pauses the game; from the pause you can also start over."
-msgstr "Opening the rules, switching tab or pressing P on a computer pauses the game; from the pause you can also start over."
+msgid "The pause button, or P on a computer, pauses the game; opening the rules or switching tab does it too. From the pause you can also change the controls."
+msgstr "The pause button, or P on a computer, pauses the game; opening the rules or switching tab does it too. From the pause you can also change the controls."
 
 #: src/games/blocks/BlocksRules.tsx
 msgid "The game ends when a new piece has no room left to enter the well."
@@ -12107,6 +12187,7 @@ msgid "2–10 players"
 msgstr "2–10 players"
 
 #: src/games/index.ts
+#: src/games/papersecrets/PaperSecretsStories.tsx
 msgid "Paper Secrets"
 msgstr "Paper Secrets"
 
@@ -13040,6 +13121,15 @@ msgid "answer of the game"
 msgstr "answer of the game"
 
 #: src/games/papersecrets/PaperSecretsStories.tsx
+msgid "“{text}”"
+msgstr "“{text}”"
+
+#: src/games/papersecrets/PaperSecretsStories.tsx
+#: src/games/papersecrets/StoryImageDialog.tsx
+msgid "Export as image"
+msgstr "Export as image"
+
+#: src/games/papersecrets/PaperSecretsStories.tsx
 msgid "{owner}'s sheet"
 msgstr "{owner}'s sheet"
 
@@ -13078,6 +13168,22 @@ msgstr "Rounds"
 #: src/games/papersecrets/PaperSecretsStories.tsx
 msgid "Round {n}"
 msgstr "Round {n}"
+
+#: src/games/papersecrets/StoryImageDialog.tsx
+msgid "Image not created, try again"
+msgstr "Image not created, try again"
+
+#: src/games/papersecrets/StoryImageDialog.tsx
+msgid "The sheet with the story"
+msgstr "The sheet with the story"
+
+#: src/games/papersecrets/StoryImageDialog.tsx
+msgid "Download"
+msgstr "Download"
+
+#: src/games/papersecrets/StoryImageDialog.tsx
+msgid "Image not shared: download it instead"
+msgstr "Image not shared: download it instead"
 
 #: src/games/papersecrets/paperSecretsTexts.ts
 msgid "Who? (him)"
@@ -15078,6 +15184,14 @@ msgid "Latest changes"
 msgstr "Latest changes"
 
 #: src/pages/FriendsPage.tsx
+msgid "Already playing"
+msgstr "Already playing"
+
+#: src/pages/FriendsPage.tsx
+msgid "Not online"
+msgstr "Not online"
+
+#: src/pages/FriendsPage.tsx
 msgid "With an account you can add friends, see when they're online and challenge them."
 msgstr "With an account you can add friends, see when they're online and challenge them."
 
@@ -15121,14 +15235,6 @@ msgstr "{online} of {total} online"
 #: src/pages/FriendsPage.tsx
 msgid "No friends yet: search them by nickname above."
 msgstr "No friends yet: search them by nickname above."
-
-#: src/pages/FriendsPage.tsx
-msgid "Already playing"
-msgstr "Already playing"
-
-#: src/pages/FriendsPage.tsx
-msgid "Not online"
-msgstr "Not online"
 
 #: src/pages/FriendsPage.tsx
 msgid "Invite / Challenge"

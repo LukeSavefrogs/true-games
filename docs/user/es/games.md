@@ -21,11 +21,13 @@ Solo puede quedar a medias una partida individual. Si empiezas otra partida, la 
 
 Durante una partida en línea, salir interrumpe la partida para todos, así que la app pide confirmación. Puedes abrir otras páginas: un aviso te lleva de vuelta a tu partida.
 
+El anfitrión, marcado con una corona, elige las reglas y empieza la partida. Para pasar el papel a otro jugador, toca la corona junto a su nombre antes de la partida y confirma con **Hacer anfitrión**. Si el anfitrión sale de la sala, el papel pasa solo a otro jugador.
+
 ## Fin de la partida
 
 El resultado aparece sobre la mesa. Toca la flecha para hacerlo pequeño y ver la mesa.
 
-**Revancha** vuelve a empezar con los mismos jugadores. En línea, todos tienen que pedirla; luego la sala vuelve al inicio, donde quien la creó puede cambiar las reglas.
+**Revancha** vuelve a empezar con los mismos jugadores. En línea, todos tienen que pedirla; luego la sala vuelve al inicio, donde el anfitrión puede cambiar las reglas.
 
 ## Maratón
 
@@ -41,7 +43,7 @@ En línea, quien gana recibe un bonus de 15 puntos (3 juegos) o 25 puntos (5 jue
 Una competición en línea por eliminación directa para 6 o 14 jugadores, todos con el mismo juego. Toca **Torneo**, junto a **Maratón**.
 
 1. Elige el juego y el número de jugadores, luego crea la sala y comparte el código.
-2. En la sala, quien la creó puede cambiar las reglas. Cuando está completa, toca **Empezar el torneo**.
+2. En la sala, el anfitrión puede cambiar las reglas. Cuando está completa, toca **Empezar el torneo**.
 3. El cuadro se sortea. Dos jugadores se saltan la primera ronda.
 4. Tus duelos se abren solos. Si ganas avanzas, si pierdes quedas fuera.
 5. Mientras esperas, o cuando estás fuera, toca una partida en curso en el cuadro para verla.

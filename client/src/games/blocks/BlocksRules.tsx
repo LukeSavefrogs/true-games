@@ -49,11 +49,18 @@ export function BlocksRules() {
             ))}
           </p>
           <p>{t`While it falls you can move the piece left and right, rotate it, make it fall faster or drop it at once. The dashed outline below shows where it will stop. When it touches the bottom or another block you still have a moment to move it, then it stays there.`}</p>
+          <p>
+            <Trans>
+              <b>Hold</b> keeps the falling piece aside for later: tap the box under the well, or press C or Shift on a
+              computer. The next piece comes in its place, or the one you kept before. You can do it once per piece.
+            </Trans>
+          </p>
           <ul>
             <li>
               <Trans>
                 <b>Swipe</b>: tap the well to rotate, drag your finger left or right to move the piece, drag it slowly
-                down (or hold the arrow button on the right) to make it fall, swipe down quickly to drop it.
+                down (or hold the arrow button) to make it fall, swipe down quickly (or tap the double arrow) to drop
+                it.
               </Trans>
             </li>
             <li>
@@ -81,7 +88,7 @@ export function BlocksRules() {
               {BLOCKS_LINES_PER_LEVEL} lines cleared you go up a level and pieces fall faster.
             </Trans>
           </p>
-          <p>{t`Opening the rules, switching tab or pressing P on a computer pauses the game; from the pause you can also start over.`}</p>
+          <p>{t`The pause button, or P on a computer, pauses the game; opening the rules or switching tab does it too. From the pause you can also change the controls.`}</p>
         </>
       }
       win={

@@ -31,24 +31,56 @@
   margin-inline: auto;
   gap: 0.6rem;
   /* Height left for the well: the screen without the header, bar and controls. */
-  --blocks-chrome: 15rem;
+  --blocks-chrome: calc(11.5rem + env(safe-area-inset-top, 0px));
 }
 .blocks-area.blocks-buttons {
-  --blocks-chrome: 19.5rem;
+  --blocks-chrome: calc(15.5rem + env(safe-area-inset-top, 0px));
 }
 
 .blocks-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.9rem;
+  gap: 0.5rem;
   width: 100%;
-  padding: 0.65rem 1rem;
+  margin: 0;
+  padding: 0.3rem 0.4rem 0.3rem 0.8rem;
   font-size: 0.95rem;
+  line-height: 1.2;
   font-variant-numeric: tabular-nums;
 }
-.blocks-bar .with-icon {
-  gap: 0.3rem;
+.blocks-bar > span {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+}
+.blocks-bar small {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+/* As wide as the longest piece, so the row doesn't move. */
+.blocks-bar > .blocks-next {
+  gap: 0.15rem;
+  min-width: 3.3rem;
+}
+.blocks-next > .blocks-piece {
+  --blocks-size: 0.75rem;
+}
+.blocks-stop {
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: 0;
+  padding: 0;
+}
+
+/* Small phones: long scores fit too. */
+@media (max-width: 350px) {
+  .blocks-bar {
+    gap: 0.2rem;
+    padding-left: 0.5rem;
+    font-size: 0.85rem;
+  }
 }
 
 .blocks-zone {
@@ -59,19 +91,20 @@
 }
 
 .blocks-table {
+  position: relative;
   /* Swipes here never scroll the page. */
   touch-action: none;
   display: flex;
+  flex-direction: column;
   gap: 0.6rem;
-  align-items: flex-start;
-  justify-content: center;
+  align-items: center;
   width: 100%;
 }
 
 .blocks-frame {
   position: relative;
   /* Half as wide as tall, as big as the screen lets it. */
-  width: min(100vw - 7.5rem, (100dvh - var(--blocks-chrome)) / 2, 340px);
+  width: min(100vw - 2rem, (100dvh - var(--blocks-chrome)) / 2, 400px);
   min-width: 150px;
   padding: clamp(4px, 1.4vw, 8px);
   border-radius: var(--radius);
@@ -139,9 +172,8 @@
 }
 /* Where the piece would land: just a dashed outline of its color. */
 .blk-ghost {
-  --c: var(--blk-I);
   border-radius: 3px;
-  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c) 80%, transparent);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c) 75%, light-dark(#5a4a6e, #fff));
   background: color-mix(in srgb, var(--c) 14%, transparent);
 }
 
@@ -170,43 +202,79 @@
   }
 }
 
-.blocks-side {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-  align-items: stretch;
-  align-self: stretch;
-  width: 5.6rem;
-  /* The next piece's box, and the faster button as big as it. */
-  --blocks-box: 4.85rem;
+/* The points of the lines just cleared (and the new level), over the well for a moment. */
+.blocks-gain {
+  position: absolute;
+  inset: 22% 0 auto;
+  display: grid;
+  justify-items: center;
+  font-size: 1.6rem;
+  line-height: 1.2;
+  text-shadow:
+    0 0 6px var(--card),
+    0 0 12px var(--card);
+  pointer-events: none;
+  animation: blocks-gain 1.2s ease-out forwards;
 }
-/* At the bottom, by the thumb: held down, the piece falls faster. */
-.blocks-fast {
-  margin-top: auto;
-  height: var(--blocks-box);
+.blocks-gain span {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--gold);
 }
-.blocks-next {
-  height: var(--blocks-box);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 0.4rem 0.7rem;
+@keyframes blocks-gain {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.8);
+  }
+  20%,
+  65% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
 }
-.blocks-next .hint {
+@media (prefers-reduced-motion: reduce) {
+  .blocks-gain {
+    animation-name: blocks-gain-still;
+  }
+}
+@keyframes blocks-gain-still {
+  0%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Under the well, by the thumb: held down, the piece falls faster; the other drops it. */
+.blocks-fast,
+.blocks-drop {
+  justify-content: center;
+  flex: 1;
+  height: 2.75rem;
   margin: 0;
-  font-size: 0.8rem;
+}
+.blocks-foot {
+  display: flex;
+  gap: 0.6rem;
+  width: min(100%, 400px);
+}
+.blocks-foot > .blocks-hold {
+  flex: 1;
+  height: 2.75rem;
 }
 .blocks-piece {
   display: grid;
-  grid-template-columns: repeat(var(--w), 1rem);
-  grid-template-rows: repeat(var(--h), 1rem);
+  grid-template-columns: repeat(var(--w), var(--blocks-size, 1rem));
+  grid-template-rows: repeat(var(--h), var(--blocks-size, 1rem));
   gap: 1px;
-  min-height: 2rem;
+  min-height: calc(2 * var(--blocks-size, 1rem));
   align-content: center;
-}
-.blocks-fast {
-  justify-content: center;
 }
 
 .blocks-pause {
@@ -215,12 +283,20 @@
   display: grid;
   place-items: center;
   padding: 0.6rem;
-  border-radius: inherit;
+  border-radius: var(--radius);
+  /* Taps and scrolls here are for the menu, not for the piece. */
+  touch-action: auto;
+  overflow: auto;
   background: color-mix(in srgb, var(--bg) 55%, transparent);
   backdrop-filter: blur(2px);
 }
 .blocks-pause .card {
   padding: 1rem 1.2rem;
+  gap: 0.6rem;
+}
+.blocks-pause .segmented {
+  justify-content: center;
+  margin: 0;
 }
 .blocks-pause h3 {
   margin: 0;
@@ -228,10 +304,10 @@
 
 .blocks-pad {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-template-areas:
     "left rotate right"
-    "down drop drop";
+    "hold down drop";
   gap: 0.45rem;
   width: min(100%, 340px);
   margin-inline: auto;
@@ -253,6 +329,37 @@
 .blocks-key:active {
   background: color-mix(in srgb, var(--accent) 14%, var(--card));
 }
+.blocks-key:disabled,
+.blocks-key[data-disabled] {
+  opacity: 0.5;
+  cursor: default;
+}
+/* The piece kept aside, like the next one. */
+.blocks-hold {
+  --blocks-size: 0.75rem;
+  grid-area: hold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0 0.3rem;
+}
+.blocks-hold small {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+/* As narrow as the buttons around it: the piece goes under the name. */
+.blocks-key.blocks-hold {
+  flex-direction: column;
+  gap: 0.25rem;
+  line-height: 1;
+}
+.blocks-key.blocks-hold .blocks-piece {
+  min-height: 0;
+}
+.blocks-key.blocks-hold small {
+  font-size: 0.72rem;
+}
 .blocks-key-left {
   grid-area: left;
 }
@@ -269,10 +376,6 @@
   grid-area: drop;
 }
 
-.blocks-hint {
-  margin: 0;
-  text-align: center;
-}
 /* With a mouse the keyboard is at hand: its keys instead of the touches. */
 .blocks-keys-hint {
   display: none;
@@ -283,6 +386,49 @@
   }
   .blocks-keys-hint {
     display: block;
+  }
+}
+
+/* Phone on its side: the bar at the left of the well and the controls at its right, all in sight. */
+@media (min-width: 560px) and (max-height: 500px) and (orientation: landscape) {
+  .blocks-area,
+  .blocks-area.blocks-buttons {
+    --blocks-chrome: 1.75rem;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: center;
+    width: 100%;
+  }
+  .blocks-area > .blocks-bar {
+    flex-direction: column;
+    gap: 0.4rem;
+    width: 5rem;
+    padding: 0.5rem;
+  }
+  .blocks-area > .blocks-zone,
+  .blocks-zone > .blocks-table {
+    flex-direction: row;
+    align-items: flex-end;
+    width: auto;
+    min-width: 0;
+  }
+  .blocks-foot {
+    flex-direction: column;
+    width: 6.4rem;
+  }
+  .blocks-foot > .blocks-hold,
+  .blocks-foot > .blocks-fast,
+  .blocks-foot > .blocks-drop {
+    flex: none;
+    height: 4.5rem;
+  }
+  .blocks-zone > .blocks-pad {
+    width: 13rem;
+    min-width: 0;
+  }
+  .blocks-pause .card {
+    padding: 0.6rem 0.8rem;
+    gap: 0.4rem;
   }
 }
 
