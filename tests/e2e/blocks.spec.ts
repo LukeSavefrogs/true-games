@@ -57,15 +57,16 @@ test('Block Rain: a slow drag can end with a quick swipe down, which drops the p
   await expect(page.locator('.blocks-well .blk:not(.live, .blk-ghost)')).toHaveCount(4);
 });
 
-test('Block Rain: a completed line shows its points', async ({ page }) => {
+/** One hard drop away from completing the bottom row, with 9 lines done. */
+async function almostLine(page: Page) {
   await start(page);
   await page.getByRole('button', { name: 'Pausa' }).click();
-  // The bottom row misses just the squares of a flat I piece, with 9 lines done.
   await page.evaluate(() => {
     const key = Object.keys(sessionStorage).find((k) => k.endsWith('game/state'))!;
     const s = JSON.parse(sessionStorage.getItem(key)!);
     s.board[s.board.length - 1] = [1, 1, 1, 0, 0, 0, 0, 1, 1, 1];
     s.piece = { kind: 'I', rot: 0, x: 3, y: 1 };
+    s.queue = ['T', ...s.queue];
     s.lines = 9;
     s.pieces = 5;
     sessionStorage.setItem(key, JSON.stringify(s));
@@ -73,9 +74,28 @@ test('Block Rain: a completed line shows its points', async ({ page }) => {
   await page.reload();
   await ready(page);
   await page.getByRole('button', { name: 'Riprendi' }).click();
+}
+
+test('Block Rain: a completed line shows its points', async ({ page }) => {
+  await almostLine(page);
   await page.keyboard.press(' ');
   await expect(page.locator('.blocks-gain')).toContainText('+100');
   await expect(page.locator('.blocks-gain')).toContainText('Livello 2!');
+});
+
+test('Block Rain: while a line disappears, presses are kept for the next piece but repeats are not', async ({
+  page,
+}) => {
+  await almostLine(page);
+  await page.keyboard.press(' ');
+  await expect(page.locator('.clearing').first()).toBeVisible();
+  // Held for most of the flash, then released: one column, not one for every repeat.
+  await page.keyboard.down('ArrowLeft');
+  await page.clock.runFor(240);
+  await page.keyboard.up('ArrowLeft');
+  await page.clock.runFor(60);
+  await expect(page.locator('.clearing')).toHaveCount(0);
+  await expect.poll(() => column(page)).toBe(2);
 });
 
 for (const [width, height] of [

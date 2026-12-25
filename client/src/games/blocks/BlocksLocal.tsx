@@ -48,7 +48,7 @@ const CLEAR_MS = 280;
 const REPEAT_DELAY_MS = 170;
 const REPEAT_MS = 50;
 /** Moves made while full rows flash, kept for the next piece, at most. */
-const MAX_WAITING = 4;
+const MAX_WAITING = 10;
 
 const LEVEL_NAMES: Record<BlocksLevel, MessageDescriptor> = {
   easy: msg`Easy`,
@@ -343,13 +343,14 @@ function BlocksGame({ level, record, controls, onControls, onFinish, onChange }:
     };
   }, []);
 
-  /** A move of the player; false if it couldn't be made. */
-  const act = useCallback((a: Action): boolean => {
+  /** A move of the player (`again`: repeated by a held key); false if it couldn't be made. */
+  const act = useCallback((a: Action, again = false): boolean => {
     const s = current.current;
     if (s.over || pausedRef.current) return false;
     if (clearingRef.current) {
       // Falling isn't kept: a drop meant for the last piece would waste the next.
-      if (a !== 'down' && a !== 'drop' && waiting.current.length < MAX_WAITING) waiting.current.push(a);
+      // Nor are repeats: a key still held goes on by itself with the next piece.
+      if (!again && a !== 'down' && a !== 'drop' && waiting.current.length < MAX_WAITING) waiting.current.push(a);
       return false;
     }
     if (a === 'drop') {
@@ -500,6 +501,8 @@ function BlocksGame({ level, record, controls, onControls, onFinish, onChange }:
           aria-label={t`Pause`}
           title={t`Pause`}
           disabled={paused || state.over}
+          // Keeps the focus, so P still resumes (Firefox sends no keys from a disabled button).
+          focusableWhenDisabled
           onClick={pause}
         >
           <Pause size={18} />
@@ -652,7 +655,7 @@ function useSwipe(act: (a: Action) => boolean, piece: () => number, on: boolean)
  * Moves that repeat while a key or a button is held: `start` makes the move
  * and keeps making it until `stop` (of that move, or of all of them).
  */
-function useRepeat(act: (a: Action) => boolean) {
+function useRepeat(act: (a: Action, again?: boolean) => boolean) {
   const [held] = useState(() => {
     const timers = new Map<Action, ReturnType<typeof setTimeout>>();
     const stop = (a?: Action) => {
@@ -671,7 +674,7 @@ function useRepeat(act: (a: Action) => boolean) {
         timers.set(
           a,
           setTimeout(() => {
-            act(a);
+            act(a, true);
             again(REPEAT_MS);
           }, wait),
         );
