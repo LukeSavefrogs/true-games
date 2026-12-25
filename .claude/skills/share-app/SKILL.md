@@ -16,7 +16,7 @@ The app runs a build made earlier: merged changes reach friends only after an up
 
 - Update only when the user says so. After a change to a game or a feature is merged, ask with AskUserQuestion: an update interrupts the games in progress.
 - Share `main`, unless the user asks for work not merged yet (see below).
-- Work not merged yet never goes online on the real database without the user's choice, and never at all if it changes the structure of the database.
+- Work not merged yet uses the real database only if the user chooses it, and never if it changes the structure of the database.
 - Never restart, recreate or stop `tunnel` for an update: friends would lose the link.
 - Never delete or replace anything in `data/`: it holds the accounts and scores of real players.
 
@@ -64,10 +64,13 @@ Only when the user asks for it.
 
 3. Choose the database:
 
-   - **Exit code 4**: both are allowed. Ask with AskUserQuestion, every time:
-     - **Real** (`--db real`): friends keep their accounts and scores, and what they do stays there.
-     - **Temporary** (`--db temp`): starts empty, so friends have no account there. It is lost at the next update, even of the same branch. The real one isn't touched, but whoever signs up there must log in again afterwards.
-   - **Exit code 3**: the version changes the structure of the database, so only the temporary one is allowed. Tell the user why and ask if it is fine. Never work around this, not even if the user asks: the change can't be undone and can break later updates. The way to use the real database is to merge the change.
+   - **Exit code 4**: all are allowed. Ask with AskUserQuestion, every time:
+     - **Copy of the real one** (`--db copy`), the one to recommend: friends find their accounts and scores, and the real database isn't touched.
+     - **Real** (`--db real`): what friends do stays there, and so does any damage from a bug.
+     - **Empty** (`--db empty`): friends have no account there.
+   - **Exit code 3**: the version changes the structure of the database, so only the copy and the empty one are allowed. Tell the user why and ask which of the two. Never work around this, not even if the user asks: the change can't be undone and can break later updates. The way to use the real database is to merge the change.
+
+   The copy and the empty one are lost at the next update, even of the same branch. Tell the user: what friends do there is not kept, and whoever signs up there must log in again afterwards.
 
 4. Run the command again with the chosen `--db`.
 5. If it says that commits of `main` are missing, tell the user: friends lose those changes until the next update.

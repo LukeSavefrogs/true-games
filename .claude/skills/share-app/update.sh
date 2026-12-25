@@ -5,7 +5,8 @@
 #   update.sh --folder <path>    a folder as it is now, uncommitted changes included
 # A branch or a folder also needs the database to use:
 #   --db real    the one with the accounts and scores; refused if that version changes its structure
-#   --db temp    a new empty one, gone at the next update
+#   --db copy    a copy of the real one, gone at the next update
+#   --db empty   a new empty one, gone at the next update
 set -euo pipefail
 
 branch=main folder='' db=''
@@ -19,9 +20,9 @@ while [ $# -gt 0 ]; do
 done
 
 case $db in
-  real | temp) ;;
+  real | copy | empty) ;;
   '') if [ "$branch" = main ] && [ -z "$folder" ]; then db=real; fi ;;
-  *) echo "Unknown database: $db (real or temp)" >&2 && exit 2 ;;
+  *) echo "Unknown database: $db (real, copy or empty)" >&2 && exit 2 ;;
 esac
 
 # Paths Docker understands, in Git Bash too.
@@ -62,12 +63,12 @@ if [ "$behind" -gt 0 ]; then echo "NOTE: $behind commits of main are missing fro
 # The server applies new migrations as it starts, and they can't be undone: never on the real database before they are on main.
 git -C "$src" add -A
 structure=$(git -C "$src" diff --cached --name-only "$(git merge-base "$commit" "$base")" -- server/drizzle server/src/schema)
-if [ -n "$structure" ] && [ "$db" != temp ]; then
-  printf 'STOPPED: this version changes the structure of the database, so it can only use --db temp:\n%s\n' "$structure" >&2
+if [ -n "$structure" ] && [[ $db != copy && $db != empty ]]; then
+  printf 'STOPPED: this version changes the structure of the database, so it can only use --db copy or --db empty:\n%s\n' "$structure" >&2
   exit 3
 fi
 if [ -z "$db" ]; then
-  echo "STOPPED: ask the user which database to use, then add --db real or --db temp" >&2
+  echo "STOPPED: ask the user which database to use, then add --db real, --db copy or --db empty" >&2
   exit 4
 fi
 
@@ -81,9 +82,24 @@ services:
       from: "$from"
       db: "$db"
 YML
-if [ "$db" = temp ]; then
+if [ "$db" != real ]; then
   # Inside the container: it goes away with it at the next update.
   printf '    environment:\n      DB_FILE: /tmp/veroplay-shared.db\n' >>"$tmp/share.yml"
+fi
+if [ "$db" = copy ]; then
+  # Copied at the first start, when the old app has saved its games and stopped. If it fails, the server doesn't start.
+  cat >>"$tmp/share.yml" <<'YML'
+    command:
+      - sh
+      - -c
+      - |
+        [ -e /tmp/veroplay-shared.db ] || node -e '
+          const { DatabaseSync } = require("node:sqlite");
+          const real = new DatabaseSync("/data/veroplay.db", { readOnly: true });
+          real.exec("VACUUM INTO \x27/tmp/copying.db\x27");
+          require("node:fs").renameSync("/tmp/copying.db", "/tmp/veroplay-shared.db");
+        ' && exec node server/dist/index.js
+YML
 fi
 echo "Database: $db"
 
