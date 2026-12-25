@@ -3275,6 +3275,11 @@ msgstr "Hai già indovinato"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/drawpass-guess.ts
+msgid "Wait a moment before answering again"
+msgstr "Aspetta un momento prima di rispondere di nuovo"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/drawpass-guess.ts
 #: ../shared/src/games/drawpass.ts
 #: ../shared/src/games/papersecrets.ts
 msgid "Write something before sending"

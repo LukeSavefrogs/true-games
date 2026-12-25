@@ -24,6 +24,10 @@ export const SKETCH_GUESS_MIN = 20;
 /** Points of whoever draws, if everyone guesses. */
 export const SKETCH_DRAW_MAX = 100;
 export const SKETCH_TEXT_MAX = 40;
+/** Between two answers of a player: each one sends the whole game to everyone. */
+export const SKETCH_GUESS_PAUSE_MS = 500;
+/** Leeway on the pause, for network delays (the client waits the full time). */
+const GUESS_SLACK_MS = 200;
 /** How much of the time has passed when each letter is given: one for short words, two for the others. */
 const HINTS_AT = { short: [0.6], long: [0.5, 0.75] };
 const SHORT_WORD = 4;
@@ -123,6 +127,8 @@ export interface SketchState {
   /** Points of this turn; null for who hasn't guessed. */
   gained: (number | null)[];
   chat: SketchMessage[];
+  /** When each player last answered in this turn. */
+  guessedAt: number[];
   /** Counts the messages of the game. */
   messages: number;
   /** End of the phase (ms since the epoch). */
@@ -246,6 +252,7 @@ function startTurn(s: SketchState, turn: number, now: number): SketchState {
     hints: [],
     gained: s.players.map(() => null),
     chat: [],
+    guessedAt: s.players.map(() => 0),
     deadline: now + SKETCH_CHOOSE_SECONDS * 1000,
   };
 }
@@ -322,6 +329,7 @@ export const sketchGuess = {
       scores: players.map(() => 0),
       gained: [],
       chat: [],
+      guessedAt: [],
       messages: 0,
       deadline: 0,
     };
@@ -351,6 +359,8 @@ export const sketchGuess = {
       if (drawing) return fail(msg("Whoever draws can't write in the chat"));
       if (s.phase !== 'draw') return fail(msg('Wait for the drawing to start'));
       if (s.gained[me] !== null) return fail(msg('You have already guessed it'));
+      if (Date.now() - s.guessedAt[me] < SKETCH_GUESS_PAUSE_MS - GUESS_SLACK_MS)
+        return fail(msg('Wait a moment before answering again'));
       const guess = typeof move.guess === 'string' ? cleanGuess(move.guess) : '';
       return guess ? { ok: true, move: { turn, guess } } : fail(msg('Write something before sending'));
     }
@@ -370,7 +380,12 @@ export const sketchGuess = {
     const kind = sketchCompare(move.guess, s.word!);
     const message: SketchMessage =
       kind === 'right' ? { id: s.messages, player: me, kind } : { id: s.messages, player: me, kind, text: move.guess };
-    const next = { ...s, chat: [...s.chat, message].slice(-CHAT_MAX), messages: s.messages + 1 };
+    const next = {
+      ...s,
+      chat: [...s.chat, message].slice(-CHAT_MAX),
+      guessedAt: s.guessedAt.map((at, i) => (i === me ? now : at)),
+      messages: s.messages + 1,
+    };
     if (kind !== 'right') return next;
     const left = Math.min(1, Math.max(0, (s.deadline - now) / (s.seconds * 1000)));
     const points = Math.round(SKETCH_GUESS_MIN + (SKETCH_GUESS_MAX - SKETCH_GUESS_MIN) * left);

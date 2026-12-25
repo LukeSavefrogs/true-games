@@ -2,6 +2,7 @@ import { Field } from '@base-ui/react/field';
 import { Form } from '@base-ui/react/form';
 import { ph, plural, t } from '@lingui/core/macro';
 import {
+  SKETCH_GUESS_PAUSE_MS,
   SKETCH_TEXT_MAX,
   sketchDiff,
   sketchPack,
@@ -284,9 +285,17 @@ function Watch({ view, name, sendMove }: PhaseProps) {
 
 function Guess({ turn, sendMove }: { turn: number; sendMove: (move: unknown) => void }) {
   const [text, setText] = useState('');
+  // The server refuses answers one right after the other.
+  const [waiting, setWaiting] = useState(false);
+  useEffect(() => {
+    if (!waiting) return;
+    const timer = setTimeout(() => setWaiting(false), SKETCH_GUESS_PAUSE_MS);
+    return () => clearTimeout(timer);
+  }, [waiting]);
   function submit(e: FormEvent) {
     e.preventDefault();
-    if (!text.trim()) return;
+    if (!text.trim() || waiting) return;
+    setWaiting(true);
     sendMove({ turn, guess: text });
     setText('');
   }
@@ -304,7 +313,7 @@ function Guess({ turn, sendMove }: { turn: number; sendMove: (move: unknown) => 
           onValueChange={setText}
         />
       </Field.Root>
-      <Button type="submit" className="btn primary" aria-label={t`Send`}>
+      <Button type="submit" className="btn primary" aria-label={t`Send`} disabled={waiting} focusableWhenDisabled>
         <Send size={18} />
       </Button>
     </Form>

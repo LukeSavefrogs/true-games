@@ -10,6 +10,7 @@ import {
   SKETCH_DRAW_MAX,
   SKETCH_GUESS_MAX,
   SKETCH_GUESS_MIN,
+  SKETCH_GUESS_PAUSE_MS,
   SKETCH_RECAP_SECONDS,
   SKETCH_WORD_MAX,
   SKETCH_WORDS_MAX,
@@ -107,6 +108,7 @@ describe('sketch & guess', () => {
   it('never tells the word to who can still guess it', () => {
     let s = drawing('castello');
     s = guess(s, 1, 'castella');
+    vi.advanceTimersByTime(SKETCH_GUESS_PAUSE_MS);
     s = guess(s, 1, 'casa');
     const secret = (viewer: string | null) => JSON.stringify(sketchView(s, viewer));
     expect(secret('p0')).toContain('castello');
@@ -115,6 +117,7 @@ describe('sketch & guess', () => {
     expect(secret('p1')).toContain('castella');
     for (const viewer of ['p2', null]) expect(secret(viewer)).not.toContain('castella');
     expect(secret('p2')).toContain('casa');
+    vi.advanceTimersByTime(SKETCH_GUESS_PAUSE_MS);
     s = guess(s, 1);
     expect(secret('p1')).toContain('castello');
     expect(secret('p2')).not.toContain('castello');
@@ -128,6 +131,14 @@ describe('sketch & guess', () => {
     expect(refused(s, 'p1', { turn: 0, guess: 'ciao' })).toBe(true);
     expect(refused(s, 'p2', { turn: 0, guess: '  ' })).toBe(true);
     expect(refused(s, 'x', { turn: 0, guess: 'casa' })).toBe(true);
+  });
+
+  it('makes a player wait between two answers, but not the others', () => {
+    const s = guess(drawing(), 1, 'casa');
+    expect(refused(s, 'p1', { turn: 0, guess: 'castello' })).toBe(true);
+    expect(refused(s, 'p2', { turn: 0, guess: 'castello' })).toBe(false);
+    vi.advanceTimersByTime(SKETCH_GUESS_PAUSE_MS);
+    expect(refused(s, 'p1', { turn: 0, guess: 'castello' })).toBe(false);
   });
 
   it('gives more points to who is faster, and to who draws for each right answer', () => {
