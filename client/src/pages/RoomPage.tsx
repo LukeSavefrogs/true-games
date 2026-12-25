@@ -2,13 +2,13 @@ import { Form } from '@base-ui/react/form';
 import { Trans } from '@lingui/react/macro';
 import { t, plural, ph } from '@lingui/core/macro';
 import { getGame, roomHasWinner } from '@veroplay/shared';
-import { ArrowLeft, Check, Share2, Trophy, Tv } from 'lucide-react';
+import { ArrowLeft, Check, Share2, Tv } from 'lucide-react';
 import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { ConnectionNotice } from '../components/ConnectionNotice';
 import { useBackGuard } from '../components/backGuard';
 import { WindowLock } from '../components/Dialog';
-import { GameBar } from '../components/GameBar';
+import { GameBar, LobbyPlayers } from '../components/GameBar';
 import { GameLength } from '../components/GameClock';
 import { GameOptionsForm } from '../components/GameOptionsForm';
 import { LeaveGameDialog } from '../components/LeaveGameDialog';
@@ -19,7 +19,6 @@ import { ErrorState } from '../components/ErrorState';
 import { RoomInvites } from '../components/RoomInvites';
 import { SeatsProvider } from '../components/Seats';
 import { ReactionPicker } from '../components/Reactions';
-import { RoomPlayers, RoomSpectators } from '../components/RoomPlayers';
 import { RulesButton } from '../components/RulesButton';
 import { SuspendedGuard } from '../components/SuspendedGuard';
 import { findOnlineGame } from '../games';
@@ -96,6 +95,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
     streamMove,
     setOptions,
     setGame,
+    setHost,
     react,
     pick,
   } = useRoom(code, name);
@@ -296,31 +296,42 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
     );
   }
 
-  // From the start of a game to the return to the lobby, one bar for every game.
   const inGame = room.status !== 'lobby' && !tournament && !!game;
+  const inLobby = room.status === 'lobby' && !started;
+  // One bar for every room; only the bracket of a tournament needs the whole width.
+  const hasBar = inGame || inLobby;
+  // Before a marathon's games there is no game yet, only the draft.
+  const drafting = !!marathon && inLobby;
+  const title = drafting ? t`Marathon` : game ? tr(game.name) : '';
+  // In marathons and tournament matches the host has nothing to decide.
+  const onHost = isHost && inLobby && !marathon && !match ? setHost : undefined;
   const askExit = () => (binding ? setConfirmLeave(true) : exit());
   const shownReactions = muted ? Object.fromEntries(Object.entries(reactions).filter(([id]) => id === me)) : reactions;
   const chat = room.players.length > 1 && <ReactionPicker onSend={react} muted={muted} onMute={setMuted} />;
-  const links = (
-    <>
-      <Link to={`/watch/${code}`} target="_blank" className="room-code" title={t`Open the spectator screen`}>
-        <Tv size={16} />
-      </Link>
-      <Button className="room-code" onClick={share} title={t`Share`}>
-        {code} {copied ? <Check size={16} /> : <Share2 size={16} />}
-      </Button>
-    </>
+  const watchLink = (
+    <Link to={`/watch/${code}`} target="_blank" className="room-code" title={t`Open the spectator screen`}>
+      <Tv size={16} />
+    </Link>
   );
+  const shareButton = (
+    <Button className="room-code" onClick={share} title={t`Share`}>
+      {code} {copied ? <Check size={16} /> : <Share2 size={16} />}
+    </Button>
+  );
+  const rules = game && !drafting && <RulesButton Rules={game.Rules} title={title} discreet />;
 
   const layout = (
     <div className={inGame ? 'room playing' : 'room'}>
-      {inGame ? (
+      {hasBar ? (
         <GameBar
-          title={tr(game.name)}
+          title={title}
           onExit={askExit}
           me={me}
-          links={links}
-          rules={<RulesButton Rules={game.Rules} title={tr(game.name)} discreet />}
+          lobby={inLobby}
+          onHost={onHost}
+          links={watchLink}
+          share={shareButton}
+          rules={rules}
         >
           {chat}
         </GameBar>
@@ -330,28 +341,19 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
             <ArrowLeft size={18} /> {t`Leave`}
           </Button>
           <span className="room-name muted with-icon">
-            {marathon && <Trophy size={16} />}
-            {marathon && room.status === 'lobby' && t`Marathon`}
-            {game && !(marathon && room.status === 'lobby') && (
-              <>
-                <game.icon size={16} /> <span>{tr(game.name)}</span>
-              </>
-            )}
+            {game && <game.icon size={16} />} <span>{title}</span>
           </span>
           <span className="row">
-            {game && !(marathon && room.status === 'lobby') && (
-              <RulesButton Rules={game.Rules} title={tr(game.name)} discreet={room.status !== 'lobby'} />
-            )}
-            {links}
+            {rules}
+            {watchLink}
+            {shareButton}
           </span>
         </div>
       )}
       <div className="room-main">
         <ConnectionNotice problem={updating ? 'updating' : !connected ? 'lost' : stalled ? 'stalled' : null} />
 
-        {!inGame && !started && <RoomPlayers room={room} me={me} reactions={shownReactions} />}
-        {/* A started tournament counts its own players among the spectators. */}
-        {!inGame && !started && <RoomSpectators count={room.spectators} />}
+        {inLobby && <LobbyPlayers me={me} onHost={onHost} />}
 
         {room.status === 'lobby' && marathon && (
           <MarathonLobby room={marathon} me={me} code={code} onPick={pick} onStart={start} />
@@ -422,8 +424,6 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
 
         {error && <p className="error">{error}</p>}
 
-        {!inGame && chat}
-
         <LeaveGameDialog
           open={confirmLeave && binding}
           onLeave={exit}
@@ -439,8 +439,9 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
       </div>
     </div>
   );
-  return inGame ? (
-    <SeatsProvider room={room} reactions={shownReactions}>
+  return hasBar ? (
+    // Its own key: the list opened in the lobby doesn't stay open over the game.
+    <SeatsProvider key={inGame ? 'game' : 'lobby'} room={room} reactions={shownReactions}>
       {layout}
     </SeatsProvider>
   ) : (

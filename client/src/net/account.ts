@@ -4,6 +4,7 @@ import { useSyncExternalStore } from 'react';
 import { getLang, setLang } from '../i18n';
 import { socket, socketAuth } from './socket';
 import { getToken, saveName, setToken } from './storage';
+import { rememberUnavailable } from './unavailable';
 
 /*
  * Optional account of this browser. Guests play as before; logging in swaps
@@ -60,6 +61,12 @@ function reconnect() {
   if (socket.connected) socket.disconnect().connect();
 }
 
+/** Reconnects as another player, who starts out available. */
+function switchPlayer() {
+  rememberUnavailable(false);
+  reconnect();
+}
+
 // Connected as a guest while the database was down: the server found the account again.
 socket.on('session:stale', reconnect);
 
@@ -69,6 +76,7 @@ socket.on('session:revoked', () => {
   // (the reset happened here): only drop the token this socket was using.
   const revoked = (socket.auth as { token?: string }).token;
   if (getToken() === revoked) setToken();
+  rememberUnavailable(false);
   socket.auth = socketAuth();
   // The server closes the old connection: open a new one with the current token.
   socket.disconnect().connect();
@@ -109,7 +117,7 @@ export async function login(loginName: string, password: string): Promise<Result
   if (!res.ok) return res;
   setToken(res.token);
   saveName(res.account.username);
-  reconnect();
+  switchPlayer();
   set({ status: 'ready', account: res.account });
   return { ok: true };
 }
@@ -153,7 +161,7 @@ export async function resetPassword(token: string, password: string): Promise<Re
   if (!res.ok) return res;
   setToken(res.token);
   saveName(res.account.username);
-  reconnect();
+  switchPlayer();
   set({ status: 'ready', account: res.account });
   return { ok: true };
 }
@@ -206,6 +214,6 @@ export async function setLanguage(lang: Lang): Promise<Result> {
 export async function logout() {
   await api('logout', {});
   setToken();
-  reconnect();
+  switchPlayer();
   set({ status: 'ready', account: null });
 }

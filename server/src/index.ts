@@ -29,6 +29,7 @@ import {
   lenient,
   payload,
   presencePayload,
+  unavailablePayload,
   profilePayload,
   pushKindPayload,
   recordsPayload,
@@ -41,7 +42,7 @@ import {
   userPayload,
 } from './schemas';
 import { authRouter, guestId, isValidToken, limiter, onSessionsRevoked, resolvePlayer, sha256 } from './auth';
-import { ENVIRONMENT } from './env';
+import { ENVIRONMENT, unavailableHoldMs } from './env';
 import {
   accountById,
   addPushSubscription,
@@ -129,6 +130,7 @@ const presence = new Presence(
       })
       .catch((e) => console.error('Sending presence failed', e));
   },
+  unavailableHoldMs(),
 );
 
 /** Players told that they have a game to go back to. */
@@ -297,6 +299,8 @@ const soloSends = limiter(20, 10 * 60 * 1000);
 const localSends = limiter(60, 10 * 60 * 1000);
 // Games on the device: each start tells the friends, so 60 starts per player every 10 minutes.
 const localStarts = limiter(60, 10 * 60 * 1000);
+// Turning "Unavailable" on tells the friends too: 60 times per player every 10 minutes.
+const unavailableStarts = limiter(60, 10 * 60 * 1000);
 // Friend notifications: one per kind, player and recipient every 6 hours.
 const friendPushes = limiter(1, 6 * 60 * 60 * 1000);
 // Game invites: the same friend to the same room once every REINVITE_MS, so a re-invite can't flood their phone.
@@ -378,7 +382,11 @@ io.on('connection', (socket) => {
   }
 
   socket.join(personal(playerId));
-  presence.connect(playerId, socket.id);
+  const wasUnavailable = socket.handshake.auth?.unavailable === true;
+  presence.connect(playerId, socket.id, wasUnavailable, tab ?? undefined);
+  // The player's other tabs and devices decide: tell this one if it remembers otherwise.
+  const unavailable = presence.isUnavailable(playerId);
+  if (unavailable !== wasUnavailable) socket.emit('presence:unavailable', { unavailable });
   const rejoined = lobby.connect(playerId, socket.id, tab);
   if (rejoined) enter(rejoined.code);
   // Their tabs already open know: tell this one too.
@@ -436,6 +444,11 @@ io.on('connection', (socket) => {
 
   socket.on('room:options', (p, ack) => {
     const error = lobby.setOptions(playerId, p?.options);
+    reply<object>(ack, error ? { ok: false, error } : { ok: true });
+  });
+
+  socket.on('room:host', (p, ack) => {
+    const error = lobby.setHost(playerId, p?.playerId);
     reply<object>(ack, error ? { ok: false, error } : { ok: true });
   });
 
@@ -649,6 +662,9 @@ io.on('connection', (socket) => {
     friendly<object>(ack, msg('Request not sent, try again'), async () => {
       const other = payload(userPayload, p)?.userId;
       if (!other) return { ok: false, error: msg('Player not found') };
+      // Accepting the request they sent is fine, a new one isn't.
+      if (presence.isUnavailable(other) && !(await friendLinks(playerId)).incoming.some((u) => u.id === other))
+        return { ok: false, error: msg('This player is unavailable: try again later') };
       const res = await requestFriend(playerId, other);
       if ('error' in res) return { ok: false, error: res.error };
       friendsChanged(other);
@@ -686,6 +702,7 @@ io.on('connection', (socket) => {
       if (!input || !other || !(await areFriends(playerId, other)))
         return { ok: false, error: msg('You can only invite your friends') };
       const status = presence.status(other);
+      if (status === 'unavailable') return { ok: false, error: msg('Your friend is unavailable') };
       // Offline friends can still be invited if a notification reaches them.
       if (status === 'offline' && (await pushTargets(other, 'invite')).targets.length === 0) {
         return { ok: false, error: msg("Your friend isn't online") };
@@ -716,6 +733,7 @@ io.on('connection', (socket) => {
 
   /** Notifies `to` of something this player did, with their username. */
   const notifyFrom = async (to: string, kind: 'friend-request' | 'friend-accepted') => {
+    if (presence.isUnavailable(to)) return;
     // Asking, withdrawing and asking again must not flood the other player's phone.
     const pair = `${kind}:${playerId}:${to}`;
     if (friendPushes.blocked(pair)) return;
@@ -784,6 +802,22 @@ io.on('connection', (socket) => {
     presence.setLocal(playerId, socket.id, playing);
   });
 
+  socket.on('presence:unavailable', (p, ack) =>
+    friendly<object>(ack, msg('Choice not saved, try again'), async () => {
+      const input = payload(unavailablePayload, p);
+      if (!input) return { ok: false, error: msg('Choice not saved, try again') };
+      const { unavailable } = input;
+      if (unavailable) {
+        if (unavailableStarts.blocked(playerId))
+          return { ok: false, error: msg('Too many attempts: try again in a few minutes') };
+        unavailableStarts.hit(playerId);
+      }
+      presence.setUnavailable(playerId, unavailable);
+      io.to(personal(playerId)).emit('presence:unavailable', { unavailable });
+      return { ok: true };
+    }),
+  );
+
   socket.on('friends:decline', (p) => {
     const inviter = lobby.decline(playerId, p?.code);
     if (!inviter) return;
@@ -792,10 +826,12 @@ io.on('connection', (socket) => {
       .catch((e) => console.error('Sending decline failed', e));
   });
 
-  socket.on('disconnect', () => {
+  socket.on('disconnect', (reason) => {
     lobby.unwatch(socket.id);
     lobby.disconnect(playerId, socket.id);
-    presence.disconnect(playerId, socket.id);
+    // A tab says goodbye when it closes (see socket.ts in the client): otherwise the connection was lost.
+    const closed = reason === 'client namespace disconnect' || reason === 'server namespace disconnect';
+    presence.disconnect(playerId, socket.id, !closed);
   });
 });
 

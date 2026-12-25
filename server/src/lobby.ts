@@ -687,6 +687,25 @@ export class Lobby {
   }
 
   /**
+   * The host hands the role over to `to` (untrusted), another player in the
+   * room. Not where it means nothing: marathons and tournament matches.
+   */
+  setHost(playerId: PlayerId, to: unknown): string | null {
+    if (this.frozen) return UPDATING;
+    const room = this.playerRoom.get(playerId);
+    if (!room) return msg("You're not in a room");
+    if (room.hostId !== playerId) return msg('Only the host can choose a new host');
+    if (room.status === 'playing') return msg('Game in progress');
+    if (room.marathon || room.match) return msg('This room has no host');
+    const heir = room.players.find((p) => p.id === to);
+    if (!heir) return msg('This player is no longer in the room');
+    if (!heir.socketId) return msg('This player is disconnected');
+    room.hostId = heir.id;
+    this.hooks.changed(room);
+    return null;
+  }
+
+  /**
    * In a marathon room, the drafting player adds `gameId` to the queue, with
    * its rules (`options`, untrusted): the standard ones where missing.
    */

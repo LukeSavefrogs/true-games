@@ -119,6 +119,9 @@ export function useRoom(code: string, name: string) {
 
   const setOptions = useCallback((options: unknown) => run((s) => s.emitWithAck('room:options', { options })), [run]);
 
+  /** The host hands the role over to another player. */
+  const setHost = useCallback((playerId: PlayerId) => run((s) => s.emitWithAck('room:host', { playerId })), [run]);
+
   // A refused reaction (e.g. too soon) is just dropped: no error under the game.
   const react = useCallback((reaction: Reaction) => {
     void request((s) => s.emitWithAck('room:react', { reaction }));
@@ -139,6 +142,7 @@ export function useRoom(code: string, name: string) {
     streamMove,
     setOptions,
     setGame,
+    setHost,
     react,
     pick,
   };

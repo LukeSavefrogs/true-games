@@ -29,7 +29,7 @@
   --bloom-rose: light-dark(rgb(245 179 211 / 0.4), rgb(245 179 211 / 0.1));
   --bloom-lavender: light-dark(rgb(211 179 244 / 0.35), rgb(211 179 244 / 0.1));
   --bloom-mint: light-dark(rgb(149 228 220 / 0.35), rgb(149 228 220 / 0.08));
-  --paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .35 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .35 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E");
   --blooms:
     radial-gradient(38rem 26rem at 0% 0%, var(--bloom-rose), transparent 70%),
     radial-gradient(30rem 24rem at 100% 8%, var(--bloom-lavender), transparent 70%),
@@ -1560,6 +1560,31 @@ h2,
 .players li.empty {
   border-style: dashed;
   color: var(--muted);
+}
+/* For the host, beside each other player: hands the role over. */
+.players .make-host {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-right: -0.3rem;
+  padding: 0;
+  border: 1px dashed var(--line);
+  border-radius: 50%;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+/* Easier to tap than it looks. */
+.players .make-host::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+}
+.players .make-host:hover {
+  color: var(--ink);
+  border-color: currentColor;
 }
 
 /* Quick reactions: a bubble over the player who sent it, and the chat button in the corner. */
@@ -3504,6 +3529,13 @@ main:has(.reactions):not(:has(.game-bar)) {
 }
 .presence-playing {
   color: var(--gold);
+}
+.presence-unavailable .presence-dot {
+  background: var(--bad);
+}
+.presence-unavailable,
+.unavailable-on {
+  color: var(--bad);
 }
 .challenge-modal {
   width: min(94vw, 520px);

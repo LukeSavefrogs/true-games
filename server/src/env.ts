@@ -17,5 +17,19 @@ function detect(): Environment {
   return value as Environment;
 }
 
+const DEFAULT_UNAVAILABLE_HOLD_MINUTES = 30;
+const MAX_UNAVAILABLE_HOLD_MINUTES = 24 * 60;
+
+/** How long an unavailable player stays so after losing the connection (UNAVAILABLE_HOLD_MINUTES), in ms. */
+export function unavailableHoldMs(value = process.env.UNAVAILABLE_HOLD_MINUTES): number {
+  const minutes = value?.trim() ? Number(value) : DEFAULT_UNAVAILABLE_HOLD_MINUTES;
+  if (!(minutes >= 0 && minutes <= MAX_UNAVAILABLE_HOLD_MINUTES)) {
+    throw new Error(
+      `Invalid UNAVAILABLE_HOLD_MINUTES: "${value}" (allowed values: 0 to ${MAX_UNAVAILABLE_HOLD_MINUTES})`,
+    );
+  }
+  return minutes * 60_000;
+}
+
 export const ENVIRONMENT = detect();
 export const isPreview = ENVIRONMENT === 'preview';

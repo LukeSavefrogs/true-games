@@ -21,11 +21,13 @@ Può restare a metà una sola partita in singolo. Se inizi un'altra partita, l'a
 
 Durante una partita online, uscire interrompe la partita per tutti, quindi l'app chiede conferma. Puoi comunque aprire altre pagine: un banner ti riporta alla partita.
 
+L'host, segnato da una corona, sceglie le regole e avvia la partita. Per passare il ruolo a un altro giocatore, tocca la corona accanto al suo nome prima della partita e conferma con **Rendi host**. Se l'host esce dalla stanza, il ruolo passa da solo a un altro giocatore.
+
 ## Fine della partita
 
 Il risultato appare sopra il tavolo. Tocca la freccia per rimpicciolirlo e guardare il tavolo.
 
-**Rivincita** ricomincia con gli stessi giocatori. Online devono chiederla tutti; poi la stanza torna all'inizio, dove chi l'ha creata può cambiare le regole.
+**Rivincita** ricomincia con gli stessi giocatori. Online devono chiederla tutti; poi la stanza torna all'inizio, dove l'host può cambiare le regole.
 
 ## Maratona
 
@@ -41,7 +43,7 @@ Online chi vince riceve un bonus di 15 punti (3 giochi) o 25 punti (5 giochi), s
 Una sfida online a eliminazione diretta per 6 o 14 giocatori, tutti sullo stesso gioco. Tocca **Torneo**, accanto a **Maratona**.
 
 1. Scegli il gioco e il numero di giocatori, poi crea la stanza e condividi il codice.
-2. Nella stanza, chi l'ha creata può cambiare le regole. Quando è al completo, tocca **Inizia il torneo**.
+2. Nella stanza, l'host può cambiare le regole. Quando è al completo, tocca **Inizia il torneo**.
 3. Il tabellone è a sorte. Due giocatori saltano il primo turno.
 4. Le tue sfide si aprono da sole. Se vinci vai avanti, se perdi esci.
 5. Mentre aspetti, o quando sei fuori, tocca una partita in corso nel tabellone per guardarla.

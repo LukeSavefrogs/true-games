@@ -4,22 +4,25 @@ import {
   BLOCKS_HIDDEN,
   BLOCKS_KINDS,
   BLOCKS_LEVELS,
+  BLOCKS_LINE_POINTS,
   BLOCKS_SOFT_POINTS,
   BLOCKS_START_LEVEL,
   SOLO_MAX_SCORE,
   blocksFall,
   blocksHardDrop,
+  blocksHold,
   blocksLock,
   blocksPieceCells,
   blocksRotate,
   blocksSetup,
   blocksShift,
   blocksStepMs,
+  type BlocksKind,
   type BlocksLevel,
   type BlocksLock,
   type BlocksState,
 } from '@veroplay/shared';
-import { ChevronDown, ChevronLeft, ChevronRight, ChevronsDown, Play, RotateCw, Trophy } from 'lucide-react';
+import { ChevronDown, ChevronLeft, ChevronRight, ChevronsDown, Pause, Play, RotateCw, Trophy } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { Choice } from '../../components/ui/Choice';
 import { playSound } from '../../audio';
@@ -46,6 +49,8 @@ const CLEAR_MS = 280;
 /** A held button repeats after this, then at this pace. */
 const REPEAT_DELAY_MS = 170;
 const REPEAT_MS = 50;
+/** Moves made while full rows flash, kept for the next piece, at most. */
+const MAX_WAITING = 10;
 
 const LEVEL_NAMES: Record<BlocksLevel, MessageDescriptor> = {
   easy: msg`Easy`,
@@ -65,9 +70,10 @@ const KEYS: Record<string, Action> = {
   d: 'right',
   s: 'down',
   w: 'rotate',
+  c: 'hold',
 };
 
-type Action = 'left' | 'right' | 'down' | 'rotate' | 'rotateBack' | 'drop';
+type Action = 'left' | 'right' | 'down' | 'rotate' | 'rotateBack' | 'drop' | 'hold';
 
 const readControls = (): Controls => (localStorage.getItem(CONTROLS_KEY) === 'buttons' ? 'buttons' : 'swipe');
 
@@ -98,14 +104,13 @@ export function BlocksLocal() {
     setControls(c);
   };
 
-  /** Saves a finished game's score; whether it's a new record. */
-  const finish = (lvl: BlocksLevel, score: number) => {
+  /** Saves a score if it's the best of its level. */
+  const saveBest = (lvl: BlocksLevel, score: number) => {
     const before = readBest();
-    if (score <= before[lvl]) return false;
+    if (score <= before[lvl]) return;
     const after = { ...before, [lvl]: score };
     localStorage.setItem(BEST_KEY, JSON.stringify(after));
     setBest(after);
-    return true;
   };
 
   if (!playing) {
@@ -128,6 +133,10 @@ export function BlocksLocal() {
           )}
           <p className="hint">{t`Controls`}</p>
           <ControlsSwitch value={controls} onChange={changeControls} />
+          {controls === 'swipe' && (
+            <p className="hint blocks-touch-hint">{t`Tap to rotate, drag to move, swipe down quickly to drop`}</p>
+          )}
+          <p className="hint blocks-keys-hint">{t`Arrows to move and rotate, space bar to drop, C to hold the piece, P to pause`}</p>
           <Button className="btn primary" onClick={() => setPlaying(true)}>
             {t`Start`}
           </Button>
@@ -141,7 +150,8 @@ export function BlocksLocal() {
         level={level}
         record={best[level]}
         controls={controls}
-        onFinish={finish}
+        onControls={changeControls}
+        onScore={saveBest}
         onChange={() => setPlaying(false)}
       />
     </SaveScope>
@@ -152,6 +162,7 @@ function ControlsSwitch({ value, onChange }: { value: Controls; onChange: (c: Co
   const names: Record<Controls, string> = { swipe: t`Swipe`, buttons: t`Buttons` };
   return (
     <Choice
+      inGame
       label={t`Controls`}
       options={(['swipe', 'buttons'] as const).map((c) => ({ value: c, label: names[c] }))}
       value={value}
@@ -162,11 +173,12 @@ function ControlsSwitch({ value, onChange }: { value: Controls; onChange: (c: Co
 
 interface GameProps {
   level: BlocksLevel;
-  /** Best score at this level before this game. */
+  /** Best score at this level, this game included. */
   record: number;
   controls: Controls;
-  /** Saves a finished game; whether it's a new record. */
-  onFinish: (level: BlocksLevel, score: number) => boolean;
+  onControls: (c: Controls) => void;
+  /** Saves a score if it's the best of its level. */
+  onScore: (level: BlocksLevel, score: number) => void;
   onChange: () => void;
 }
 
@@ -178,17 +190,23 @@ function withPiece(s: BlocksState): BlocksState {
   return { ...s, board };
 }
 
-function BlocksGame({ level, record, controls, onFinish, onChange }: GameProps) {
+function BlocksGame({ level, record, controls, onControls, onScore, onChange }: GameProps) {
   const [state, setState] = useSaved<BlocksState>('state', () => blocksSetup(level, newSeed()));
   const current = useRef(state);
   /** Full rows flashing, over the board as it was when the piece locked. */
   const [clearing, setClearing] = useState<{ shown: BlocksState; rows: number[] } | null>(null);
   const clearingRef = useRef(false);
+  /** What the last lines gave, shown for a moment over the well (`id` restarts it). */
+  const [gain, setGain] = useState<{ id: number; points: number; level: number | null } | null>(null);
+  /** Moves made meanwhile, for the next piece. */
+  const waiting = useRef<Action[]>([]);
   // A game brought back by a reload (pieces already played) waits paused, for the player to be ready.
   const [paused, setPaused] = useState(() => state.pieces > 0 && !state.over);
   const pausedRef = useRef(paused);
   pausedRef.current = paused;
   const [newRecord, setNewRecord] = useSaved('newRecord', false);
+  /** The record to beat: the best score before this game. */
+  const [toBeat, setToBeat] = useSaved('toBeat', record);
 
   /** When the piece first rested on something, and how many moves restarted that wait. */
   const resting = useRef<{ since: number; resets: number } | null>(null);
@@ -205,6 +223,8 @@ function BlocksGame({ level, record, controls, onFinish, onChange }: GameProps) 
     current.current = next;
     setState(next);
     setSavedPlayed(Math.round(playedNow()));
+    // Saved as it grows, so leaving halfway or closing the tab keeps the record.
+    onScore(level, next.score);
   };
 
   const stopTime = () => {
@@ -213,12 +233,16 @@ function BlocksGame({ level, record, controls, onFinish, onChange }: GameProps) 
     setSavedPlayed(Math.round(played.current));
   };
 
+  const report = ({ score }: BlocksState) => {
+    const seconds = Math.round(playedNow() / 1000);
+    reportSolo({ gameId: 'blocks', level, won: false, score: Math.min(score, SOLO_MAX_SCORE), seconds });
+  };
+
   const end = (final: BlocksState) => {
     stopTime();
     clearTimeout(clock.current);
-    const seconds = Math.round(played.current / 1000);
-    reportSolo({ gameId: 'blocks', level, won: false, score: Math.min(final.score, SOLO_MAX_SCORE), seconds });
-    setNewRecord(onFinish(level, final.score));
+    report(final);
+    setNewRecord(final.score > toBeat);
     // Then the end screen plays its jingle (a fanfare for a new record).
     playSound('crash');
   };
@@ -235,6 +259,12 @@ function BlocksGame({ level, record, controls, onFinish, onChange }: GameProps) 
     }
     playSound('match', 0, cleared.length === 4 ? 1 : 0.75);
     clearingRef.current = true;
+    waiting.current = [];
+    setGain({
+      id: next.pieces,
+      points: BLOCKS_LINE_POINTS[cleared.length] * before.level,
+      level: next.level > before.level ? next.level : null,
+    });
     current.current = next;
     setClearing({ shown: withPiece(before), rows: cleared });
     clearTimeout(clock.current);
@@ -242,8 +272,12 @@ function BlocksGame({ level, record, controls, onFinish, onChange }: GameProps) 
       clearingRef.current = false;
       setClearing(null);
       show(next);
+      const moves = waiting.current.splice(0);
       if (next.over) end(next);
-      else schedule();
+      else {
+        schedule();
+        for (const a of moves) actRef.current(a);
+      }
     }, CLEAR_MS);
   };
   const landedRef = useRef(landed);
@@ -293,6 +327,7 @@ function BlocksGame({ level, record, controls, onFinish, onChange }: GameProps) 
     // Full rows still flashing finish clearing; the next beat then waits.
     if (!clearingRef.current) clearTimeout(clock.current);
     stopTime();
+    held.stop();
     pausedRef.current = true;
     setPaused(true);
   };
@@ -318,13 +353,46 @@ function BlocksGame({ level, record, controls, onFinish, onChange }: GameProps) 
     };
   }, []);
 
-  /** A move of the player; false if it couldn't be made. */
-  const act = useCallback((a: Action): boolean => {
+  // Leaving halfway with a new record sends it to the leaderboard too.
+  const leaveRef = useRef(() => {});
+  leaveRef.current = () => {
     const s = current.current;
-    if (s.over || pausedRef.current || clearingRef.current) return false;
+    if (!s.over && s.score > toBeat) report(s);
+  };
+  const here = useRef(false);
+  useEffect(() => {
+    here.current = true;
+    return () => {
+      here.current = false;
+      // Not if it comes back at once, as React does in development.
+      setTimeout(() => {
+        if (!here.current) leaveRef.current();
+      });
+    };
+  }, []);
+
+  /** A move of the player (`again`: repeated by a held key); false if it couldn't be made. */
+  const act = useCallback((a: Action, again = false): boolean => {
+    const s = current.current;
+    if (s.over || pausedRef.current) return false;
+    if (clearingRef.current) {
+      // Falling isn't kept: a drop meant for the last piece would waste the next.
+      // Nor are repeats: a key still held goes on by itself with the next piece.
+      if (!again && a !== 'down' && a !== 'drop' && waiting.current.length < MAX_WAITING) waiting.current.push(a);
+      return false;
+    }
     if (a === 'drop') {
       const r = blocksHardDrop(s);
       landedRef.current(r, { ...s, piece: { ...s.piece, y: s.piece.y + r.rows } });
+      return true;
+    }
+    if (a === 'hold') {
+      const swapped = blocksHold(s);
+      if (!swapped) return false;
+      resting.current = null;
+      show(swapped);
+      playSound('place', 0, 0.3);
+      scheduleRef.current();
       return true;
     }
     const next =
@@ -340,8 +408,9 @@ function BlocksGame({ level, record, controls, onFinish, onChange }: GameProps) 
     if (!next) return false;
     show(next);
     if (a === 'down') {
-      // A row down by hand: the next one comes a whole beat later.
-      resting.current = null;
+      // A row down by hand: the next one comes a whole beat later, or the
+      // wait to lock starts at once if it landed.
+      resting.current = blocksFall(next) ? null : { since: performance.now(), resets: 0 };
       scheduleRef.current();
     } else if (resting.current) {
       // Moving a resting piece gives it a little more time, a few times.
@@ -358,12 +427,21 @@ function BlocksGame({ level, record, controls, onFinish, onChange }: GameProps) 
     }
     return true;
   }, []);
+  const actRef = useRef(act);
+  actRef.current = act;
+
+  const held = useRepeat(act);
+  /** Shift is down, with no key of a shortcut (e.g. Shift+Tab) after it. */
+  const shift = useRef(false);
 
   // Keyboard, with both controls (e.g. on a computer).
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.ctrlKey || e.metaKey || e.altKey || dialogOpen()) return;
       const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+      const plain = !(e.ctrlKey || e.metaKey || e.altKey || dialogOpen());
+      if (key === 'Shift') shift.current = plain && (shift.current || !e.repeat);
+      else if (!plain || !KEYS[key]) shift.current = false;
+      if (!plain) return;
       if (key === 'p' || key === 'Escape') {
         if (pausedRef.current) resume();
         else pauseRef.current();
@@ -371,17 +449,42 @@ function BlocksGame({ level, record, controls, onFinish, onChange }: GameProps) 
         return;
       }
       const a = KEYS[key];
-      if (!a) return;
+      // While paused the keys go to the buttons on screen.
+      if (!a || pausedRef.current) return;
       e.preventDefault();
-      // A held key repeats only for moving and falling.
-      if (e.repeat && (a === 'rotate' || a === 'rotateBack' || a === 'drop')) return;
-      act(a);
+      // A held key repeats at the pace of the game, not of the computer, and only to move and fall.
+      if (e.repeat) return;
+      if (a === 'left' || a === 'right' || a === 'down') held.start(a);
+      else act(a);
+    };
+    const onKeyUp = (e: KeyboardEvent) => {
+      // On release, when it's sure that Shift was pressed for itself.
+      if (e.key === 'Shift') {
+        if (shift.current && !dialogOpen()) act('hold');
+        shift.current = false;
+      }
+      const a = KEYS[e.key.length === 1 ? e.key.toLowerCase() : e.key];
+      if (a) held.stop(a);
+    };
+    const onBlur = () => {
+      shift.current = false;
+      held.stop();
     };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    window.addEventListener('keyup', onKeyUp);
+    window.addEventListener('blur', onBlur);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('keyup', onKeyUp);
+      window.removeEventListener('blur', onBlur);
+    };
   });
 
-  const swipe = useSwipe(act, controls === 'swipe');
+  const swipe = useSwipe(
+    act,
+    () => current.current.pieces * 2 + (current.current.swapped ? 1 : 0),
+    controls === 'swipe',
+  );
 
   /** The band of the screen with the well and its controls. */
   const zone = useRef<HTMLDivElement>(null);
@@ -412,94 +515,99 @@ function BlocksGame({ level, record, controls, onFinish, onChange }: GameProps) 
     clearTimeout(clock.current);
     resting.current = null;
     clearingRef.current = false;
+    waiting.current = [];
     setClearing(null);
+    setGain(null);
     played.current = 0;
     setSavedPlayed(0);
     runningSince.current = performance.now();
     pausedRef.current = false;
     setPaused(false);
     setNewRecord(false);
+    setToBeat(record);
     show(blocksSetup(level, newSeed()));
     scheduleRef.current();
   }
 
-  /** "New game" from the pause: the game so far counts as finished. */
-  function giveUp() {
-    const s = current.current;
-    if (s.pieces > 0) {
-      const seconds = Math.round(playedNow() / 1000);
-      reportSolo({ gameId: 'blocks', level, won: false, score: Math.min(s.score, SOLO_MAX_SCORE), seconds });
-      onFinish(level, s.score);
-    }
-    restart();
-  }
-
   const shown = clearing?.shown ?? state;
   const best = Math.max(record, state.score);
+  // While a line disappears a tap is kept for the next piece, which can always be swapped.
+  const cantHold = (state.swapped && !clearing) || paused || state.over;
+  const hold = <HoldButton kind={state.hold} disabled={cantHold} onAct={act} />;
   return (
     <div className={`game-area blocks-area blocks-${controls}`}>
+      {/* All in one row, to leave the height to the well. */}
       <div className="card blocks-bar">
         <span>
-          {t`Points`} <b>{state.score}</b>
+          <small>{t`Points`}</small> <b>{state.score}</b>
         </span>
         <span>
-          {t`Level`} <b>{state.level}</b>
+          <small>{t`Level`}</small> <b>{state.level}</b>
         </span>
         <span>
-          {t`Lines`} <b>{state.lines}</b>
+          <small>{t`Lines`}</small> <b>{state.lines}</b>
         </span>
-        <span className="with-icon">
-          <Trophy size={16} className="blocks-trophy" aria-hidden /> <b>{best}</b>
+        <span>
+          <Trophy size={16} className="blocks-trophy" role="img" aria-label={t`Record`} /> <b>{best}</b>
         </span>
+        <span className="blocks-next">
+          <small>{t({ message: 'Next', context: 'next piece' })}</small>
+          <BlocksPieceView kind={state.queue[0]} />
+        </span>
+        <Button
+          className="btn blocks-stop"
+          aria-label={t`Pause`}
+          title={t`Pause`}
+          disabled={paused || state.over}
+          // Keeps the focus, so P still resumes (Firefox sends no keys from a disabled button).
+          focusableWhenDisabled
+          onClick={pause}
+        >
+          <Pause size={18} />
+        </Button>
       </div>
 
       <div ref={zone} className="blocks-zone">
         <div className="blocks-table">
           <div className="blocks-frame" {...swipe}>
             <BlocksBoard state={shown} clearing={clearing?.rows} />
-            {paused && !state.over && (
-              <div className="blocks-pause">
-                <div className="card stack center">
-                  <h3>{t`Paused`}</h3>
-                  <Button className="btn primary with-icon" onClick={resume}>
-                    <Play size={18} aria-hidden /> {t`Resume`}
-                  </Button>
-                  <Button className="btn" onClick={giveUp}>
-                    {t`New game`}
-                  </Button>
-                </div>
+            {gain && (
+              <div key={gain.id} className="blocks-gain" aria-hidden onAnimationEnd={() => setGain(null)}>
+                <b>+{gain.points}</b>
+                {gain.level !== null && <span>{t`Level ${gain.level}!`}</span>}
               </div>
             )}
           </div>
-          <div className="blocks-side">
-            <div className="card blocks-next">
-              <span className="hint">{t({ message: 'Next', context: 'next piece' })}</span>
-              <BlocksPieceView kind={state.queue[0]} />
-            </div>
-            {/* With swipes, held down it makes the piece fall faster. */}
-            {controls === 'swipe' && (
+          {/* With swipes only what a gesture can't do, or not as handily. */}
+          {controls === 'swipe' && (
+            <div className="blocks-foot">
+              {hold}
               <PadButton action="down" label={t`Faster`} onAct={act} repeat className="btn blocks-fast" />
-            )}
-          </div>
+              <PadButton action="drop" label={t`Drop`} onAct={act} className="btn blocks-drop" />
+            </div>
+          )}
+          {paused && !state.over && (
+            <div className="blocks-pause">
+              <div className="card stack center">
+                <h3>{t`Paused`}</h3>
+                <Button className="btn primary with-icon" onClick={resume}>
+                  <Play size={18} aria-hidden /> {t`Resume`}
+                </Button>
+                <ControlsSwitch value={controls} onChange={onControls} />
+              </div>
+            </div>
+          )}
         </div>
 
-        {controls === 'buttons' ? (
+        {controls === 'buttons' && (
           <div className="blocks-pad" role="group" aria-label={t`Controls`}>
             <PadButton action="left" label={t`Left`} onAct={act} repeat />
             <PadButton action="rotate" label={t`Rotate`} onAct={act} />
             <PadButton action="right" label={t`Right`} onAct={act} repeat />
+            {hold}
             <PadButton action="down" label={t`Down`} onAct={act} repeat />
             <PadButton action="drop" label={t`Drop`} onAct={act} />
           </div>
-        ) : (
-          <>
-            <p className="hint blocks-hint blocks-touch-hint">
-              {t`Tap to rotate, drag to move, swipe down quickly to drop`}
-            </p>
-            <p className="hint blocks-hint blocks-keys-hint">
-              {t`Arrows to move and rotate, space bar to drop, P to pause`}
-            </p>
-          </>
         )}
       </div>
       {state.over && (
@@ -518,9 +626,11 @@ function BlocksGame({ level, record, controls, onFinish, onChange }: GameProps) 
   );
 }
 
-/** Pixels a quick swipe down must travel, and its speed (px/ms), to drop the piece. */
+/** Pixels a quick swipe down must travel, and its speed (px/ms) as the finger lifts, to drop the piece. */
 const FLICK_PX = 50;
 const FLICK_SPEED = 0.7;
+/** The end of a touch its speed is measured on, so a slow drag can end with a flick. */
+const FLICK_MS = 100;
 /** Movement under which a touch is a tap. */
 const TAP_PX = 10;
 const TAP_MS = 300;
@@ -528,23 +638,36 @@ const TAP_MS = 300;
 /**
  * Touch controls on the well: dragging moves the piece a column for every
  * column's width (a row down for every row's height), a tap turns it, a
- * quick swipe down drops it.
+ * quick swipe down drops it. A touch pushes down only the piece it started
+ * on (`piece` tells which one is falling), never the one after.
  */
-function useSwipe(act: (a: Action) => boolean, on: boolean) {
-  const start = useRef<{ x: number; y: number; t: number; dx: number; dy: number; moved: boolean; id: number } | null>(
-    null,
-  );
+function useSwipe(act: (a: Action) => boolean, piece: () => number, on: boolean) {
+  const start = useRef<{
+    x: number;
+    y: number;
+    t: number;
+    dx: number;
+    dy: number;
+    moved: boolean;
+    id: number;
+    piece: number;
+    /** Where the finger was lately. */
+    trail: { x: number; y: number; t: number }[];
+  } | null>(null);
   if (!on) return {};
   const cell = (e: ReactPointerEvent) => (e.currentTarget as HTMLElement).getBoundingClientRect().width / 10;
   return {
     onPointerDown: (e: ReactPointerEvent) => {
-      if (!e.isPrimary || (e.target as HTMLElement).closest('button, .blocks-pause')) return;
-      start.current = { x: e.clientX, y: e.clientY, t: performance.now(), dx: 0, dy: 0, moved: false, id: e.pointerId };
+      if (!e.isPrimary || (e.target as HTMLElement).closest('button')) return;
+      const at = { x: e.clientX, y: e.clientY, t: performance.now() };
+      start.current = { ...at, dx: 0, dy: 0, moved: false, id: e.pointerId, piece: piece(), trail: [at] };
       (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
     },
     onPointerMove: (e: ReactPointerEvent) => {
       const s = start.current;
       if (!s || e.pointerId !== s.id) return;
+      const now = performance.now();
+      s.trail = [...s.trail.filter((p) => now - p.t <= FLICK_MS), { x: e.clientX, y: e.clientY, t: now }];
       const size = cell(e);
       const dx = e.clientX - s.x;
       const dy = e.clientY - s.y;
@@ -560,7 +683,7 @@ function useSwipe(act: (a: Action) => boolean, on: boolean) {
         act('left');
       }
       // Down, slowly: a row for each row's height (only when mostly vertical).
-      if (Math.abs(dy) > Math.abs(dx - s.dx) * 1.5) {
+      if (s.piece === piece() && Math.abs(dy) > Math.abs(dx - s.dx) * 1.5) {
         while (dy - s.dy >= size * 1.2) {
           s.dy += size * 1.2;
           s.moved = true;
@@ -574,14 +697,90 @@ function useSwipe(act: (a: Action) => boolean, on: boolean) {
       if (!s || e.pointerId !== s.id) return;
       const dx = e.clientX - s.x;
       const dy = e.clientY - s.y;
-      const ms = performance.now() - s.t;
-      if (!s.moved && Math.hypot(dx, dy) < TAP_PX && ms < TAP_MS) act('rotate');
-      else if (dy > FLICK_PX && dy / ms > FLICK_SPEED && Math.abs(dy) > Math.abs(dx) * 2) act('drop');
+      const now = performance.now();
+      if (!s.moved && Math.hypot(dx, dy) < TAP_PX && now - s.t < TAP_MS) {
+        act('rotate');
+        return;
+      }
+      const from = s.trail.find((p) => now - p.t <= FLICK_MS);
+      if (!from || s.piece !== piece() || dy < FLICK_PX) return;
+      const down = e.clientY - from.y;
+      const fast = down / Math.max(now - from.t, 1) > FLICK_SPEED;
+      if (fast && down > TAP_PX && down > Math.abs(e.clientX - from.x) * 2) act('drop');
     },
     onPointerCancel: () => {
       start.current = null;
     },
   };
+}
+
+/**
+ * Moves that repeat while a key or a button is held: `start` makes the move
+ * and keeps making it until `stop` (of that move, or of all of them).
+ */
+function useRepeat(act: (a: Action, again?: boolean) => boolean) {
+  const [held] = useState(() => {
+    const timers = new Map<Action, ReturnType<typeof setTimeout>>();
+    const stop = (a?: Action) => {
+      for (const key of a ? [a] : [...timers.keys()]) {
+        clearTimeout(timers.get(key));
+        timers.delete(key);
+      }
+    };
+    const start = (a: Action) => {
+      // Left and right don't fight: the last one pressed wins.
+      if (a === 'left') stop('right');
+      if (a === 'right') stop('left');
+      stop(a);
+      act(a);
+      const again = (wait: number) => {
+        timers.set(
+          a,
+          setTimeout(() => {
+            act(a, true);
+            again(REPEAT_MS);
+          }, wait),
+        );
+      };
+      again(REPEAT_DELAY_MS);
+    };
+    return { start, stop };
+  });
+  useEffect(() => () => held.stop(), [held]);
+  return held;
+}
+
+/** The piece kept aside: a tap swaps it with the falling one. */
+function HoldButton({
+  kind,
+  disabled,
+  onAct,
+}: {
+  kind: BlocksKind | null;
+  disabled: boolean;
+  onAct: (a: Action) => boolean;
+}) {
+  return (
+    <Button
+      className="blocks-key blocks-hold"
+      disabled={disabled}
+      // Keeps the focus, like the pause button.
+      focusableWhenDisabled
+      onPointerDown={(e) => {
+        e.preventDefault();
+        onAct('hold');
+      }}
+      // Keyboard (Enter or Space on the button).
+      onClick={(e) => e.detail === 0 && onAct('hold')}
+    >
+      <small>
+        {kind
+          ? t({ message: 'Swap', context: 'with the piece kept aside' })
+          : t({ message: 'Hold', context: 'keep a piece aside' })}
+      </small>
+      {kind && <BlocksPieceView kind={kind} />}
+    </Button>
+  );
 }
 
 const PAD_ICONS = { left: ChevronLeft, right: ChevronRight, down: ChevronDown, rotate: RotateCw, drop: ChevronsDown };
@@ -599,9 +798,8 @@ function PadButton({
   repeat?: boolean;
   className?: string;
 }) {
-  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const stop = () => clearTimeout(timer.current);
-  useEffect(() => stop, []);
+  const held = useRepeat(onAct);
+  const stop = () => held.stop();
   const Icon = PAD_ICONS[action];
   return (
     <Button
@@ -611,15 +809,8 @@ function PadButton({
       // On press, not on release: moves must be quick.
       onPointerDown={(e) => {
         e.preventDefault();
-        onAct(action);
-        if (!repeat) return;
-        const again = (wait: number) => {
-          timer.current = setTimeout(() => {
-            onAct(action);
-            again(REPEAT_MS);
-          }, wait);
-        };
-        again(REPEAT_DELAY_MS);
+        if (repeat) held.start(action);
+        else onAct(action);
       }}
       onPointerUp={stop}
       onPointerLeave={stop}

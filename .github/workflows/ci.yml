@@ -5,7 +5,17 @@ name: CI
 on:
   push:
     branches: [main]
+    # Not for docs and Claude's skills alone. The last match wins: Biome
+    # checks Claude's scripts, and the app shows the changelogs (with a test).
+    paths: &paths
+      - "**"
+      - "!.claude/**"
+      - .claude/**/*.json
+      - .claude/**/*.mjs
+      - "!**/*.md"
+      - CHANGELOG*.md
   pull_request:
+    paths: *paths
   workflow_dispatch:
   # Run by deploy.yml before a release goes to production.
   workflow_call:
