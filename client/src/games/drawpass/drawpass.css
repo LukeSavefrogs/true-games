@@ -353,6 +353,65 @@
 .dp-tabs + * > .dp-page {
   z-index: 2;
 }
+/* On a phone, one row that scrolls: it fades on the side where there is more. */
+@media (max-width: 40rem), (max-height: 30rem) {
+  .dp-tabs {
+    position: relative;
+    flex-wrap: nowrap;
+    padding-top: 0.85rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .dp-tabs button {
+    flex: none;
+    margin-top: 0;
+    white-space: nowrap;
+  }
+  @supports (animation-timeline: scroll()) {
+    .dp-tabs {
+      mask-image: linear-gradient(
+        90deg,
+        transparent,
+        #000 var(--fade-left) calc(100% - var(--fade-right)),
+        transparent
+      );
+      animation: dp-tabs-fade linear;
+      animation-timeline: scroll(self inline);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .dp-tabs {
+      scroll-behavior: smooth;
+    }
+  }
+}
+/* Lengths, so that they can change little by little; with nothing to scroll there is no fade. */
+@property --fade-left {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --fade-right {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@keyframes dp-tabs-fade {
+  0% {
+    --fade-left: 0px;
+    --fade-right: 2rem;
+  }
+  15%,
+  85% {
+    --fade-left: 2rem;
+    --fade-right: 2rem;
+  }
+  100% {
+    --fade-left: 2rem;
+    --fade-right: 0px;
+  }
+}
 
 /*
  * The albums are of rough paper, light in the dark theme too, with the sheets

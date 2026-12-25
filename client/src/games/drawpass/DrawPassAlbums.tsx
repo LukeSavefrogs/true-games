@@ -1,7 +1,7 @@
 import { ph, t } from '@lingui/core/macro';
 import { drawPassPictures, type DrawPassEntry, type DrawPassView } from '@veroplay/shared';
 import { ChevronLeft, ChevronRight, Images, PartyPopper } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { playSound } from '../../audio';
 import { Button } from '../../components/ui/Button';
 import { SwitchTabs } from '../../components/ui/SwitchTabs';
@@ -105,6 +105,19 @@ export function DrawPassSummary({ view, name }: { view: DrawPassView; name: Name
   const watching = view.me < 0;
   const album = open === 'gallery' ? 0 : open;
   useAutoTurn(watching, album, Math.max(ALBUM_MS, view.turns * STEP_MS), () => setOpen((album + 1) % albums.length));
+  // On a phone the dividers are in one row that scrolls: the open one stays in the middle.
+  const card = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const row = card.current?.querySelector('.dp-tabs');
+    const tab = row?.children[open === 'gallery' ? 0 : row.children.length - view.players.length + open];
+    if (!row || !(tab instanceof HTMLElement)) return;
+    // Again when the sizes change: the font is loaded, or the phone is turned.
+    const sizes = new ResizeObserver(() =>
+      row.scrollTo({ left: tab.offsetLeft - (row.clientWidth - tab.offsetWidth) / 2 }),
+    );
+    for (const e of [row, ...row.children]) sizes.observe(e);
+    return () => sizes.disconnect();
+  }, [open, view.players.length]);
   const owner = name(album);
   const gallery = {
     value: 'gallery' as const,
@@ -115,7 +128,7 @@ export function DrawPassSummary({ view, name }: { view: DrawPassView; name: Name
     ),
   };
   return (
-    <div className="card stack dp-summary">
+    <div className="card stack dp-summary" ref={card}>
       <h2>{open === 'gallery' ? t`All the drawings` : t`${ph({ owner })}'s album`}</h2>
       <SwitchTabs<number | 'gallery'>
         label={t`All the albums`}
