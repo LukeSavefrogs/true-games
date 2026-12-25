@@ -13305,6 +13305,10 @@ msgstr "¡Hoja doblada! Esperando a los demás… ({ready}/{total} listos)"
 msgid "Everyone is writing…"
 msgstr "Todos están escribiendo…"
 
+#: src/games/papersecrets/PaperSecretsOnline.tsx
+msgid "Edit answer"
+msgstr "Editar respuesta"
+
 #: src/games/papersecrets/PaperSecretsRules.tsx
 msgid "Write absurd stories together, without knowing what the others wrote."
 msgstr "Escribir juntos historias absurdas, sin saber qué han escrito los demás."
@@ -13324,6 +13328,10 @@ msgstr "Nunca ves las respuestas ya escritas: quedan dobladas."
 #: src/games/papersecrets/PaperSecretsRules.tsx
 msgid "Press “End your turn” to fold the sheet. As soon as everyone is done, the next question starts."
 msgstr "Pulsa «Termina el turno» para doblar la hoja. En cuanto todos terminan, se pasa a la siguiente pregunta."
+
+#: src/games/papersecrets/PaperSecretsRules.tsx
+msgid "Until then you can change what you wrote, with “Edit answer”."
+msgstr "Hasta entonces puedes cambiar lo que escribiste, con «Editar respuesta»."
 
 #: src/games/papersecrets/PaperSecretsRules.tsx
 msgid "If time runs out before you write anything, the game answers for you."

@@ -31,6 +31,7 @@ export function PaperSecretsRules() {
           <ul>
             <li>{t`You never see the answers already written: they are folded away.`}</li>
             <li>{t`Press “End your turn” to fold the sheet. As soon as everyone is done, the next question starts.`}</li>
+            <li>{t`Until then you can change what you wrote, with “Edit answer”.`}</li>
             <li>{t`If time runs out before you write anything, the game answers for you.`}</li>
             <li>{t`The stories are read in random order, without knowing who wrote what: only the host can reveal it to everyone, with «Show names».`}</li>
             <li>{t`The host chooses how many rounds to play: each round, everyone starts a new sheet.`}</li>
