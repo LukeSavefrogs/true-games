@@ -33,7 +33,7 @@ const BASE_SPEED: Record<BrickDifficulty, number> = { easy: 280, medium: 330, ha
 const LEVEL_SPEED = 12;
 export const BB_MAX_SPEED = 540;
 
-export type BrickPower = 'wide' | 'multi' | 'slow' | 'life';
+export type BrickPower = 'wide' | 'multi' | 'slow' | 'fire' | 'life';
 /** What to avoid: a shorter paddle, faster balls, a paddle that can't move. */
 export type BrickMalus = 'narrow' | 'fast' | 'freeze';
 export type BrickDrop = BrickPower | BrickMalus;
@@ -41,7 +41,14 @@ export const BB_MALUSES: readonly BrickMalus[] = ['narrow', 'fast', 'freeze'];
 export const bbIsMalus = (d: BrickDrop): d is BrickMalus => (BB_MALUSES as readonly BrickDrop[]).includes(d);
 
 /** How long a drop lasts, for those that end. */
-export const BB_DROP_MS = { wide: 12_000, slow: 8_000, narrow: 10_000, fast: 8_000, freeze: 1_000 } as const;
+export const BB_DROP_MS = {
+  wide: 12_000,
+  slow: 8_000,
+  fire: 6_000,
+  narrow: 10_000,
+  fast: 8_000,
+  freeze: 1_000,
+} as const;
 export type PaddleSize = 'normal' | 'wide' | 'narrow';
 const PADDLE_SCALE: Record<PaddleSize, number> = { normal: 1, wide: 1.5, narrow: 0.65 };
 export type BallPace = 'normal' | 'slow' | 'fast';
@@ -60,6 +67,8 @@ const POWER_BAG: readonly BrickPower[] = [
   'slow',
   'slow',
   'slow',
+  'fire',
+  'fire',
   'life',
 ];
 const MALUS_BAG: readonly BrickMalus[] = ['narrow', 'narrow', 'fast', 'fast', 'freeze'];
@@ -143,13 +152,13 @@ export interface BrickHit {
   broken: boolean;
 }
 
-/** A ball hits a brick. */
-export function bbHit(s: BrickBreakerState, index: number): BrickHit {
+/** A ball hits a brick. A ball on fire breaks it at once, unless it's steel. */
+export function bbHit(s: BrickBreakerState, index: number, fire = false): BrickHit {
   const left = s.bricks[index];
   if (!left || left === BB_STEEL) return { state: s, points: 0, broken: false };
   const bricks = s.bricks.slice();
-  bricks[index] = left - 1;
-  if (left > 1) return { state: { ...s, bricks }, points: 0, broken: false };
+  bricks[index] = fire ? 0 : left - 1;
+  if (bricks[index] > 0) return { state: { ...s, bricks }, points: 0, broken: false };
   const streak = Math.min(BB_MAX_STREAK, s.streak + 1);
   const points = BB_BRICK_POINTS * bbBricks(s.level)[index] * streak;
   return { state: { ...s, bricks, streak, score: s.score + points }, points, broken: true };

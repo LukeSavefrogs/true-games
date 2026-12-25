@@ -92,10 +92,18 @@ describe('bbHit', () => {
     expect(bbHit(first.state, at)).toMatchObject({ broken: true, points: 20 });
   });
 
+  it('breaks a hard brick at once with a ball on fire, for the same points', () => {
+    const s = { ...bbSetup('easy'), level: 5, bricks: bbBricks(5) };
+    const hit = bbHit(s, s.bricks.indexOf(3), true);
+    expect(hit).toMatchObject({ broken: true, points: 30 });
+    expect(hit.state.bricks[s.bricks.indexOf(3)]).toBe(0);
+  });
+
   it('never breaks steel, nor what is already gone', () => {
     const s = { ...bbSetup('easy'), level: 5, bricks: bbBricks(5) };
     for (const at of [s.bricks.indexOf(BB_STEEL), s.bricks.indexOf(0)]) {
       expect(bbHit(s, at)).toEqual({ state: s, broken: false, points: 0 });
+      expect(bbHit(s, at, true)).toEqual({ state: s, broken: false, points: 0 });
     }
   });
 });
@@ -144,7 +152,7 @@ describe('a game', () => {
     for (const m of BB_MALUSES) expect(count[m]).toBeGreaterThan(0);
     expect(maluses).toBeLessThan((5000 - count.none) / 2);
     expect(count.life).toBeGreaterThan(0);
-    for (const p of ['wide', 'multi', 'slow']) expect(count[p]).toBeGreaterThan(count.life);
+    for (const p of ['wide', 'multi', 'slow', 'fire']) expect(count[p]).toBeGreaterThan(count.life);
   });
 });
 

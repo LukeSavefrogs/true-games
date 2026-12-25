@@ -17,6 +17,7 @@ export const DROP_COLORS: Record<BrickDrop, string> = {
   wide: '#7fb4e6',
   multi: '#f2b48a',
   slow: '#9ccb82',
+  fire: '#f6d052',
   life: '#ec7f9f',
   narrow: '#b8434f',
   fast: '#b8434f',
@@ -69,6 +70,20 @@ export const drawPaddle = (ctx: Ctx, w: number, h: number) => wash(ctx, w, h, h 
 
 export function drawBall(ctx: Ctx, size: number) {
   wash(ctx, size, size, size / 2, '#f7cf6b');
+}
+
+/** A ball on fire: a hot rim around a bright heart. */
+export function drawFireBall(ctx: Ctx, size: number) {
+  const c = size / 2;
+  wash(ctx, size, size, c, '#e8502e');
+  const heart = ctx.createRadialGradient(c, c, 0, c, c, c * 0.8);
+  heart.addColorStop(0, '#fff3b0');
+  heart.addColorStop(0.5, '#ffb13d');
+  heart.addColorStop(1, 'rgba(255, 140, 50, 0)');
+  ctx.fillStyle = heart;
+  ctx.beginPath();
+  ctx.arc(c, c, c * 0.8, 0, Math.PI * 2);
+  ctx.fill();
 }
 
 /** What a brick drops, with its sign: a power-up is a colored pill, a malus a red box with a light sign. */
@@ -126,6 +141,15 @@ export function drawDrop(ctx: Ctx, w: number, h: number, drop: BrickDrop) {
       ctx.moveTo(x + dx + 2.2, y);
       ctx.arc(x + dx, y, 2.2, 0, Math.PI * 2);
     }
+    ctx.fill();
+  } else if (drop === 'fire') {
+    // A flame.
+    ctx.moveTo(x + 0.5, y - 6.5);
+    ctx.bezierCurveTo(x + 1, y - 3, x + 5, y - 1.5, x + 4.5, y + 2);
+    ctx.bezierCurveTo(x + 4, y + 6.5, x - 4, y + 6.5, x - 4.5, y + 2);
+    ctx.bezierCurveTo(x - 4.7, y, x - 3.5, y - 1.5, x - 2.5, y - 2.5);
+    ctx.bezierCurveTo(x - 2, y - 1.5, x - 1.5, y - 1, x - 1, y - 1);
+    ctx.bezierCurveTo(x - 1, y - 3, x - 0.8, y - 5, x + 0.5, y - 6.5);
     ctx.fill();
   } else if (drop === 'slow') {
     // A clock.

@@ -8294,6 +8294,10 @@ msgid "slower balls for {slow} seconds"
 msgstr "palline più lente per {slow} secondi"
 
 #: src/games/brickbreaker/BrickBreakerRules.tsx
+msgid "fire ball: for {fire} seconds the balls go through the bricks and break them at once, except steel ones"
+msgstr "palla di fuoco: per {fire} secondi le palline attraversano i mattoni e li rompono al primo colpo, tranne quelli d'acciaio"
+
+#: src/games/brickbreaker/BrickBreakerRules.tsx
 msgid "one more life, up to {BB_MAX_LIVES}"
 msgstr "una vita in più, fino a {BB_MAX_LIVES}"
 
