@@ -139,7 +139,6 @@
 }
 /* Where the piece would land: just a dashed outline of its color. */
 .blk-ghost {
-  --c: var(--blk-I);
   border-radius: 3px;
   box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c) 80%, transparent);
   background: color-mix(in srgb, var(--c) 14%, transparent);
