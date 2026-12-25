@@ -4008,6 +4008,11 @@ msgstr "The game answers for whoever runs out of time."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/papersecrets.ts
+msgid "Too late to change your answer"
+msgstr "Too late to change your answer"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/papersecrets.ts
 msgid "Only the host can show the names"
 msgstr "Only the host can show the names"
 
@@ -13305,6 +13310,10 @@ msgstr "Sheet folded! Waiting for the others… ({ready}/{total} ready)"
 msgid "Everyone is writing…"
 msgstr "Everyone is writing…"
 
+#: src/games/papersecrets/PaperSecretsOnline.tsx
+msgid "Edit answer"
+msgstr "Edit answer"
+
 #: src/games/papersecrets/PaperSecretsRules.tsx
 msgid "Write absurd stories together, without knowing what the others wrote."
 msgstr "Write absurd stories together, without knowing what the others wrote."
@@ -13324,6 +13333,10 @@ msgstr "You never see the answers already written: they are folded away."
 #: src/games/papersecrets/PaperSecretsRules.tsx
 msgid "Press “End your turn” to fold the sheet. As soon as everyone is done, the next question starts."
 msgstr "Press “End your turn” to fold the sheet. As soon as everyone is done, the next question starts."
+
+#: src/games/papersecrets/PaperSecretsRules.tsx
+msgid "Until then you can change what you wrote, with “Edit answer”. If time runs out first, the answer you sent stays."
+msgstr "Until then you can change what you wrote, with “Edit answer”. If time runs out first, the answer you sent stays."
 
 #: src/games/papersecrets/PaperSecretsRules.tsx
 msgid "If time runs out before you write anything, the game answers for you."

@@ -4007,6 +4007,11 @@ msgstr "Il gioco risponde da solo per chi finisce il tempo."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/papersecrets.ts
+msgid "Too late to change your answer"
+msgstr "Troppo tardi per modificare la risposta"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/papersecrets.ts
 msgid "Only the host can show the names"
 msgstr "Solo l'host può mostrare i nomi"
 
@@ -13304,6 +13309,10 @@ msgstr "Foglio piegato! In attesa degli altri partecipanti… ({ready}/{total} p
 msgid "Everyone is writing…"
 msgstr "Tutti stanno scrivendo…"
 
+#: src/games/papersecrets/PaperSecretsOnline.tsx
+msgid "Edit answer"
+msgstr "Modifica risposta"
+
 #: src/games/papersecrets/PaperSecretsRules.tsx
 msgid "Write absurd stories together, without knowing what the others wrote."
 msgstr "Scrivere insieme storie assurde, senza sapere cosa hanno scritto gli altri."
@@ -13323,6 +13332,10 @@ msgstr "Non vedi mai le risposte già scritte: sono piegate via."
 #: src/games/papersecrets/PaperSecretsRules.tsx
 msgid "Press “End your turn” to fold the sheet. As soon as everyone is done, the next question starts."
 msgstr "Premi «Finisci il turno» per piegare il foglio. Appena tutti hanno finito, si passa alla domanda dopo."
+
+#: src/games/papersecrets/PaperSecretsRules.tsx
+msgid "Until then you can change what you wrote, with “Edit answer”. If time runs out first, the answer you sent stays."
+msgstr "Fino ad allora puoi cambiare quello che hai scritto, con «Modifica risposta». Se prima scade il tempo, resta la risposta già inviata."
 
 #: src/games/papersecrets/PaperSecretsRules.tsx
 msgid "If time runs out before you write anything, the game answers for you."
