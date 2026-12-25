@@ -71,7 +71,6 @@ const KEYS: Record<string, Action> = {
   s: 'down',
   w: 'rotate',
   c: 'hold',
-  Shift: 'hold',
 };
 
 type Action = 'left' | 'right' | 'down' | 'rotate' | 'rotateBack' | 'drop' | 'hold';
@@ -432,12 +431,17 @@ function BlocksGame({ level, record, controls, onControls, onScore, onChange }: 
   actRef.current = act;
 
   const held = useRepeat(act);
+  /** Shift is down, with no key of a shortcut (e.g. Shift+Tab) after it. */
+  const shift = useRef(false);
 
   // Keyboard, with both controls (e.g. on a computer).
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.ctrlKey || e.metaKey || e.altKey || dialogOpen()) return;
       const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+      const plain = !(e.ctrlKey || e.metaKey || e.altKey || dialogOpen());
+      if (key === 'Shift') shift.current = plain && (shift.current || !e.repeat);
+      else if (!plain || !KEYS[key]) shift.current = false;
+      if (!plain) return;
       if (key === 'p' || key === 'Escape') {
         if (pausedRef.current) resume();
         else pauseRef.current();
@@ -454,10 +458,18 @@ function BlocksGame({ level, record, controls, onControls, onScore, onChange }: 
       else act(a);
     };
     const onKeyUp = (e: KeyboardEvent) => {
+      // On release, when it's sure that Shift was pressed for itself.
+      if (e.key === 'Shift') {
+        if (shift.current && !dialogOpen()) act('hold');
+        shift.current = false;
+      }
       const a = KEYS[e.key.length === 1 ? e.key.toLowerCase() : e.key];
       if (a) held.stop(a);
     };
-    const onBlur = () => held.stop();
+    const onBlur = () => {
+      shift.current = false;
+      held.stop();
+    };
     window.addEventListener('keydown', onKey);
     window.addEventListener('keyup', onKeyUp);
     window.addEventListener('blur', onBlur);
@@ -519,7 +531,9 @@ function BlocksGame({ level, record, controls, onControls, onScore, onChange }: 
 
   const shown = clearing?.shown ?? state;
   const best = Math.max(record, state.score);
-  const hold = <HoldButton kind={state.hold} disabled={state.swapped || paused || state.over} onAct={act} />;
+  // While a line disappears a tap is kept for the next piece, which can always be swapped.
+  const cantHold = (state.swapped && !clearing) || paused || state.over;
+  const hold = <HoldButton kind={state.hold} disabled={cantHold} onAct={act} />;
   return (
     <div className={`game-area blocks-area blocks-${controls}`}>
       {/* All in one row, to leave the height to the well. */}
@@ -750,6 +764,8 @@ function HoldButton({
     <Button
       className="blocks-key blocks-hold"
       disabled={disabled}
+      // Keeps the focus, like the pause button.
+      focusableWhenDisabled
       onPointerDown={(e) => {
         e.preventDefault();
         onAct('hold');
