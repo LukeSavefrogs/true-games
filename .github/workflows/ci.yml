@@ -5,7 +5,14 @@ name: CI
 on:
   push:
     branches: [main]
+    # Not for Claude's files alone (skills), except those Biome checks.
+    paths: &paths
+      - "**"
+      - "!.claude/**"
+      - .claude/**/*.json
+      - .claude/**/*.mjs
   pull_request:
+    paths: *paths
   workflow_dispatch:
   # Run by deploy.yml before a release goes to production.
   workflow_call:

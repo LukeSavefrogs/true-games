@@ -6,7 +6,11 @@ name: Docker
 on:
   push:
     branches: [main]
+    # Claude's files never reach the image.
+    paths-ignore: &ignored
+      - .claude/**
   pull_request:
+    paths-ignore: *ignored
   workflow_dispatch:
   # Run by deploy.yml before a release goes to production.
   workflow_call:

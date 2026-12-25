@@ -46,7 +46,7 @@ npx playwright install chromium   # once
 npm run e2e                       # builds, starts a server on an empty database, runs the tests
 ```
 
-On GitHub, CI runs the typecheck, the lint, the tests, the builds and the end-to-end tests on every pull request. The sound check and the workflow check run only when those files change.
+On GitHub, CI runs the typecheck, the lint, the tests, the builds and the end-to-end tests on every pull request, except those that change only Claude's skills (`.claude/skills/`). The sound check and the workflow check run only when those files change.
 
 ## Playing with bots
 
