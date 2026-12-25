@@ -46,7 +46,7 @@ npx playwright install chromium   # una volta
 npm run e2e                       # compila, avvia un server su un database vuoto, esegue i test
 ```
 
-Su GitHub la CI esegue typecheck, lint, test, build e test end-to-end a ogni pull request, tranne quelle che cambiano solo le skill di Claude (`.claude/skills/`). Il controllo dei suoni e quello dei workflow girano solo quando cambiano quei file.
+Su GitHub la CI esegue typecheck, lint, test, build e test end-to-end a ogni pull request, tranne quelle che cambiano solo la documentazione (file `.md`, ma non i changelog) o le skill di Claude (`.claude/skills/`). Il controllo dei suoni e quello dei workflow girano solo quando cambiano quei file.
 
 ## Giocare con i bot
 

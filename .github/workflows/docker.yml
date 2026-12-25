@@ -6,9 +6,10 @@ name: Docker
 on:
   push:
     branches: [main]
-    # Claude's files never reach the image.
+    # Neither can break the image (CI builds the client with the changelogs).
     paths-ignore: &ignored
       - .claude/**
+      - "**/*.md"
   pull_request:
     paths-ignore: *ignored
   workflow_dispatch:
