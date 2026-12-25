@@ -273,6 +273,8 @@ export interface BoardRentState {
   move: { player: number; from: number; hops: BoardRentHop[]; cash: number[] } | null;
   auction: BoardRentAuction | null;
   trade: BoardRentTrade | null;
+  /** Who is preparing a trade, a counter-offer or a raise, so the others know why they wait. */
+  writing?: number[];
   /** Offers made in the whole game, counter-offers included. */
   offers: number;
   /** Trades proposed this turn. */
@@ -310,6 +312,8 @@ export type BoardRentMove =
   /** Confirms the pawn and colour taken. */
   | { type: 'ready' }
   | { type: 'hold' | 'release' | 'offerDraw' }
+  /** Starts or stops preparing an offer: only shown to the others. */
+  | { type: 'writing'; on: boolean }
   | { type: 'answerDraw'; accept: boolean }
   | { type: 'redeemAll'; at: number[] };
 
@@ -396,6 +400,14 @@ export function boardRentActor(s: BoardRentTableState): number | null {
   if (s.trade) return s.trade.to;
   if (s.phase === 'auction') return null;
   return s.phase === 'debt' ? s.debts[0].player : s.turn;
+}
+
+/** Can `player` prepare an offer now: a raise, a counter-offer or a new trade? */
+export function boardRentCanWrite(s: BoardRentTableState, player: number): boolean {
+  if (!s.alive[player] || s.draw) return false;
+  if (s.trade) return s.trade.to === player && s.trade.counters < BOARD_RENT_MAX_COUNTERS;
+  if (s.phase === 'auction') return s.auction!.active[player] && s.auction!.bidder !== player;
+  return (s.phase === 'roll' || s.phase === 'end') && s.turn === player && s.trades < BOARD_RENT_MAX_TRADES;
 }
 
 /** Why `player` can't do this to the property `at` now, or null. */
@@ -1061,6 +1073,9 @@ export const boardrent: TurnBasedGame<BoardRentState, BoardRentMove> = {
     if (typeof move !== 'object' || move === null) return fail(msg('Invalid move'));
     const m = move as Record<string, unknown>;
 
+    // Never refused: it may cross with a move that has just closed the offer.
+    if (m.type === 'writing') return ok({ type: 'writing', on: m.on === true && boardRentCanWrite(s, me) });
+
     if (s.phase === 'pick') {
       if (m.type === 'ready') return s.ready?.[me] ? fail(msg("You've already chosen")) : ok({ type: 'ready' });
       if (m.type !== 'look') return fail(msg('Choose pawn and colour first'));
@@ -1184,6 +1199,13 @@ export const boardrent: TurnBasedGame<BoardRentState, BoardRentMove> = {
     const s = clone(prev);
     const me = s.players.indexOf(player);
     const now = Date.now();
+    if (move.type === 'writing') {
+      const others = (s.writing ?? []).filter((i) => i !== me);
+      s.writing = move.on ? [...others, me] : others;
+      return s;
+    }
+    // Who is still preparing an offer says so again.
+    s.writing = [];
     if (me === s.turn) s.acted = true;
     switch (move.type) {
       case 'roll':
@@ -1322,6 +1344,7 @@ export const boardrent: TurnBasedGame<BoardRentState, BoardRentMove> = {
   expire(prev, now) {
     if (prev.deadline === null || prev.deadline > now) return prev;
     const s = clone(prev);
+    s.writing = [];
     if (s.phase === 'pick') {
       startPlaying(s, now);
       return s;
