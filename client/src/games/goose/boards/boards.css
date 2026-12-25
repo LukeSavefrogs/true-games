@@ -1,0 +1,171 @@
+/* The themed boards. Bonuses and penalties keep light squares in the dark
+   theme too, as the ink of their drawings is dark. */
+.goose-themed {
+  --gb-ink: #20384a;
+  --gb-plain: light-dark(#fffdf6, #34475a);
+  --gb-num: light-dark(#20384a, #f1f5f8);
+  --gb-edge: light-dark(#3d5668, #14202b);
+  --gb-bonus: light-dark(#c3ecd2, #a3d3b5);
+  --gb-malus: light-dark(#ffd0bf, #e9ae9a);
+  --gb-start: light-dark(#ffe08a, #e6c263);
+  --gb-goal: light-dark(#20384a, #f1f5f8);
+  color: var(--gb-ink);
+}
+.goose-themed > svg {
+  border-radius: 14px;
+}
+.goose-themed.b-migration {
+  --gm-sky: light-dark(#d5ecf7, #1b2c42);
+  --gm-peak: light-dark(#7fa8c2, #4a6a86);
+  --gm-far: light-dark(#9dbfd4, #3a566f);
+  --gm-snow: light-dark(#f2f9fc, #8fa6b8);
+  --gm-autumn: light-dark(#f3c57e, #7b5530);
+  --gm-fields: light-dark(#b5d67d, #45623a);
+  --gm-coast: light-dark(#6fc2d0, #2b6476);
+  --gm-sea: light-dark(#4fb0c4, #1f5064);
+  --gm-whale: light-dark(#2d6f8a, #123442);
+  --gm-foam: light-dark(#e4fafa, #7fb7c2);
+  --gm-sand: light-dark(#f7dc98, #8a7043);
+  --gm-shore: light-dark(#fff3cf, #b39a66);
+  --gm-lagoon: light-dark(#58c0b8, #236a68);
+  --gm-shallow: light-dark(#8adcd0, #328884);
+}
+.goose-themed.b-pirates {
+  --gb-ink: #33241a;
+  --gb-plain: light-dark(#fff4d6, #4a3b2c);
+  --gb-num: light-dark(#33241a, #f8ecd0);
+  --gb-edge: light-dark(#4a3222, #1d140d);
+  --gb-bonus: light-dark(#a9e3cf, #8ccbb5);
+  --gb-malus: light-dark(#ffb7a3, #e69c88);
+  --gb-goal: #33241a;
+  --gp-sea: light-dark(#4aa3b5, #1c4a58);
+  --gp-ray: light-dark(#7fc6d2, #2c6070);
+  --gp-foam: light-dark(#a9e2e6, #4d8896);
+  --gp-paper: light-dark(#e8cc8c, #7a6238);
+  --gp-shore: light-dark(#fff4d6, #cdb98a);
+  --gp-sand: light-dark(#f0cb74, #c9a354);
+}
+/* Night in both themes. */
+.goose-themed.b-space {
+  --gb-ink: #1a1440;
+  --gb-plain: #e9e5ff;
+  --gb-num: #1a1440;
+  --gb-edge: #1a1440;
+  --gb-bonus: #a4f0cb;
+  --gb-malus: #ffb3a6;
+  --gb-start: #ffe08a;
+  --gb-goal: #ffe9a8;
+}
+.goose-themed.b-castle {
+  --gb-ink: #1c1529;
+  --gb-plain: #dccff0;
+  --gb-num: #1c1529;
+  --gb-edge: #1c1529;
+  --gb-bonus: #b9ecb4;
+  --gb-malus: #ffb0a8;
+  --gb-start: #ffe08a;
+  --gb-goal: #1c1529;
+}
+
+.gb-cell > path {
+  fill: var(--gb-plain);
+  stroke: var(--gb-edge);
+  stroke-linejoin: round;
+}
+.gb-cell.bonus > path {
+  fill: var(--gb-bonus);
+}
+.gb-cell.malus > path {
+  fill: var(--gb-malus);
+}
+.gb-cell.start > path {
+  fill: var(--gb-start);
+}
+.gb-trail {
+  fill: none;
+  stroke: var(--gb-plain);
+  stroke-width: 2.5;
+  stroke-dasharray: 4 4;
+}
+.gb-num {
+  font-size: 9.5px;
+  font-weight: 800;
+  fill: var(--gb-num);
+  text-anchor: middle;
+}
+.gb-cell:is(.bonus, .malus, .start) .gb-num {
+  font-size: 6.6px;
+  fill: var(--gb-ink);
+}
+.gb-to rect {
+  fill: #fff;
+  stroke: var(--gb-edge);
+  stroke-width: 0.8;
+}
+.gb-to text {
+  font-size: 5.8px;
+  font-weight: 800;
+  fill: var(--gb-ink);
+  text-anchor: middle;
+}
+.gb-goal {
+  font-size: 14px;
+  font-weight: 900;
+  fill: var(--gb-goal);
+  text-anchor: middle;
+}
+.goose-ghost {
+  color: #1c1529;
+  transition: transform 0.75s ease-in-out;
+}
+
+/* What a player carries, next to their square. */
+.goose-status {
+  display: inline-flex;
+  vertical-align: -0.2em;
+  margin-left: 0.2em;
+  color: #2d2843;
+}
+
+/* The board shown while choosing it. */
+.goose-preview {
+  width: min(60vw, 230px, 42dvh);
+}
+.goose-preview .goose-board {
+  width: 100%;
+  min-width: 0;
+}
+
+.goose-boards-rules {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.8rem;
+}
+.goose-boards-rules summary {
+  cursor: pointer;
+  font-weight: 700;
+  padding: 0.6rem 0;
+}
+.goose-boards-rules .rules-tiles svg {
+  color: #2d2843;
+  border-radius: 8px;
+  padding: 3px;
+}
+.goose-boards-rules .bonus svg {
+  background: #c3ecd2;
+}
+.goose-boards-rules .malus svg {
+  background: #ffd0bf;
+}
+.goose-boards-rules .special {
+  grid-column: 1 / -1;
+}
+.goose-boards-rules .special svg {
+  background: #ffe08a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-ghost {
+    transition: none;
+  }
+}
