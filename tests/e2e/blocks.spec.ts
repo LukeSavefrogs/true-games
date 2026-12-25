@@ -129,6 +129,12 @@ async function almostLine(page: Page) {
   await resume.click();
 }
 
+test('Block Rain: with swipes, a button drops the piece at once', async ({ page }) => {
+  await start(page);
+  await page.getByRole('button', { name: 'Fai cadere' }).click();
+  await expect(page.locator('.blocks-well .blk:not(.live, .blk-ghost)')).toHaveCount(4);
+});
+
 test('Block Rain: a completed line shows its points', async ({ page }) => {
   await almostLine(page);
   await page.keyboard.press(' ');
@@ -162,10 +168,10 @@ for (const [width, height] of [
     for (const part of ['.blocks-frame', '.blocks-pad', '.blocks-stop', '.blocks-hold', '.blocks-bar'])
       await expect(page.locator(part)).toBeInViewport({ ratio: 1 });
   });
-  test(`Block Rain: the well and the button to go faster fit in ${width}x${height}`, async ({ page }) => {
+  test(`Block Rain: the well and the buttons for swipes fit in ${width}x${height}`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await start(page);
-    for (const part of ['.blocks-frame', '.blocks-fast', '.blocks-stop', '.blocks-hold', '.blocks-bar'])
+    for (const part of ['.blocks-frame', '.blocks-fast', '.blocks-drop', '.blocks-stop', '.blocks-hold', '.blocks-bar'])
       await expect(page.locator(part)).toBeInViewport({ ratio: 1 });
   });
 }
