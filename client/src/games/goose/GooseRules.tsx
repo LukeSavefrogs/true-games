@@ -1,6 +1,13 @@
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
-import { GOOSE_GOAL, GOOSE_SQUARES, GOOSE_WELL_TURNS, type GooseKind } from '@veroplay/shared';
+import {
+  GOOSE_BOARDS,
+  GOOSE_GOAL,
+  GOOSE_SQUARES,
+  GOOSE_WELL_TURNS,
+  isGoosePenalty,
+  type GooseKind,
+} from '@veroplay/shared';
 import { Dices, Undo2 } from 'lucide-react';
 import type { ComponentType, ReactNode, SVGProps } from 'react';
 import {
@@ -14,6 +21,11 @@ import {
   SkullIcon,
   WellIcon,
 } from './GooseIcons';
+import { tr } from '../../i18n';
+import { DRAWINGS } from './boards/art';
+import { LAYOUTS, type ThemedBoardId } from './boards/layouts';
+import { gooseKindText, gooseSpecialText, type ThemedKind } from './names';
+import './boards/boards.css';
 import { RulesSections } from '../../components/RulesLayout';
 
 const BackIcon = (props: SVGProps<SVGSVGElement>) => <ArrowIcon back {...props} />;
@@ -31,6 +43,44 @@ function Tile({ icon: Icon, children }: { icon: ComponentType<SVGProps<SVGSVGEle
       <Icon width={26} height={26} aria-hidden="true" />
       <span>{children}</span>
     </li>
+  );
+}
+
+/** The squares of a themed board, bonuses first, and its special rule. */
+function BoardRules({ board }: { board: ThemedBoardId }) {
+  const { label, special, squares } = GOOSE_BOARDS[board];
+  const kinds = new Map<ThemedKind, string[]>();
+  for (const [n, { kind }] of Object.entries(squares)) {
+    const k = kind as ThemedKind;
+    kinds.set(k, [...(kinds.get(k) ?? []), n]);
+  }
+  const sorted = [...kinds].sort(([a], [b]) => Number(isGoosePenalty(a)) - Number(isGoosePenalty(b)));
+  const rule = gooseSpecialText(special!);
+  const Special = DRAWINGS[special!]!;
+  return (
+    <details>
+      <summary>{tr(label)}</summary>
+      <ul className="rules-tiles">
+        <li className="special">
+          <Special width={36} height={36} />
+          <span>
+            <b>{rule.name}</b>: {rule.rule}
+          </span>
+        </li>
+        {sorted.map(([kind, at]) => {
+          const Icon = DRAWINGS[kind]!;
+          const text = gooseKindText(kind);
+          return (
+            <li key={kind} className={isGoosePenalty(kind) ? 'malus' : 'bonus'}>
+              <Icon width={34} height={34} />
+              <span>
+                <b>{text.name}</b> ({at.join(', ')}): {text.rule}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+    </details>
   );
 }
 
@@ -115,6 +165,14 @@ export function GooseRules() {
             </li>
           </ul>
           <p>{t`Effects also apply when you land there with a goose or by bouncing.`}</p>
+          <p>
+            {t`These are the squares of the classic board. With “Choose a board” you can play on another one, with its own bonuses (green) and penalties (red):`}
+          </p>
+          <div className="goose-boards-rules">
+            {(Object.keys(LAYOUTS) as ThemedBoardId[]).map((board) => (
+              <BoardRules key={board} board={board} />
+            ))}
+          </div>
         </>
       }
       win={<p>{t`The first to land exactly on square ${goal} wins. There are no points: only finishing counts.`}</p>}

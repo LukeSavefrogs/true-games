@@ -1,12 +1,14 @@
 import { t, ph } from '@lingui/core/macro';
-import type { GooseEffect, GooseMove, GooseState, PlayerId } from '@veroplay/shared';
+import type { GooseMove, GooseState, GooseStatus, PlayerId } from '@veroplay/shared';
 import { Bird, Hourglass, PartyPopper } from 'lucide-react';
 import { useEffect, type ReactNode } from 'react';
 import { playSound } from '../../audio';
 import { Seats } from '../../components/Seats';
 import { TurnBanner } from '../../components/TurnBanner';
 import { DieFace, useTumble } from '../../components/dice';
-import { GooseBoard, gooseSquareLabel, useGooseAnimation } from './GooseBoard';
+import { DRAWINGS } from './boards/art';
+import { GooseBoard, useGooseAnimation } from './GooseBoard';
+import { gooseEffectText, gooseKindText, type ThemedKind } from './names';
 import { Button } from '../../components/ui/Button';
 
 interface Props {
@@ -21,22 +23,32 @@ interface Props {
   onBusy?: (busy: boolean) => void;
 }
 
-/** One step of the last move, told in a few words. */
-function effectText(e: GooseEffect, name: (i: number) => string): string {
-  if (e.kind === 'bounce') return t`Too far: bounces back off the finish`;
-  if (e.kind === 'finish') return t`Finish!`;
-  if (e.kind === 'well' && e.freed !== undefined) {
-    return t`${ph({ square: gooseSquareLabel(e.square) })}: ${ph({ name: name(e.freed) })} is free`;
-  }
-  return gooseSquareLabel(e.square);
+/** What a player carries: protection, map, next roll, or what holds them. */
+function Status({ status }: { status: GooseStatus | undefined }) {
+  if (!status) return null;
+  const kinds: ThemedKind[] = [];
+  if (status.shield) kinds.push('shield');
+  if (status.map) kinds.push('map');
+  if (status.next) kinds.push(status.next);
+  if (status.trap) kinds.push(status.trap.kind);
+  return kinds.map((kind) => {
+    const Icon = DRAWINGS[kind]!;
+    const { name, rule } = gooseKindText(kind);
+    const label = kind === 'shield' ? t`Protected from the next penalty` : `${name}: ${rule}`;
+    return (
+      <span key={kind} className="goose-status" role="img" aria-label={label} title={label}>
+        <Icon width="16" height="16" />
+      </span>
+    );
+  });
 }
 
 /** Board, dice and messages: shared by local and online games. */
 export function GooseTable({ state, name, controls, you, onMove, onBusy }: Props) {
-  const { rolling, walking, shown } = useGooseAnimation(state);
+  const { rolling, walking, shown, ghost } = useGooseAnimation(state);
   const busy = rolling || walking;
   useEffect(() => onBusy?.(busy), [busy, onBusy]);
-  const tumble = useTumble(rolling, 2);
+  const tumble = useTumble(rolling, state.last?.dice.length ?? 2);
   useEffect(() => {
     if (rolling) playSound('dice');
   }, [rolling]);
@@ -58,13 +70,15 @@ export function GooseTable({ state, name, controls, you, onMove, onBusy }: Props
   } else if (rolling) {
     status = t`The dice are rolling…`;
   } else if (walking && last) {
-    const total = last.dice[0] + last.dice[1];
+    const total = last.total ?? last.dice.reduce((a, b) => a + b, 0);
     status = isYou(last.player)
       ? t`You rolled ${ph({ total })}`
       : t`${ph({ name: nameOf(last.player) })} rolled ${ph({ total })}`;
   } else {
     status = isYou(state.turn)
-      ? t`Your turn: roll the dice`
+      ? state.again
+        ? t`Roll again!`
+        : t`Your turn: roll the dice`
       : mine
         ? t`${ph({ name: nameOf(state.turn) })}: roll the dice`
         : t`${ph({ name: nameOf(state.turn) })}'s turn…`;
@@ -73,13 +87,14 @@ export function GooseTable({ state, name, controls, you, onMove, onBusy }: Props
   // What the last move did, once the pawn has arrived.
   const notes: string[] = [];
   if (last && !busy) {
-    const total = last.dice[0] + last.dice[1];
+    const total = last.total ?? last.dice.reduce((a, b) => a + b, 0);
     notes.push(
       isYou(last.player)
         ? t`You rolled ${ph({ total })}`
         : t`${ph({ name: nameOf(last.player) })} rolled ${ph({ total })}`,
     );
-    for (const e of last.effects) notes.push(effectText(e, nameOf));
+    for (const e of last.effects) notes.push(gooseEffectText(e, state.board ?? 'classic', nameOf));
+    for (const i of last.scared ?? []) notes.push(t`${ph({ name: nameOf(i) })} meets the ghost`);
     for (const i of last.skipped) notes.push(t`${ph({ name: nameOf(i) })} misses a turn`);
   }
 
@@ -104,6 +119,7 @@ export function GooseTable({ state, name, controls, you, onMove, onBusy }: Props
                   <Hourglass size={12} aria-label={t`Turns to miss`} /> {state.wait[i]}
                 </>
               )}
+              <Status status={state.status?.[i]} />
             </>
           ),
           valueLabel: t`Square`,
@@ -119,6 +135,7 @@ export function GooseTable({ state, name, controls, you, onMove, onBusy }: Props
           <GooseBoard
             state={state}
             shown={shown}
+            ghost={ghost}
             active={active}
             colorOf={(i) => i}
             labels={state.players.map((_, i) => (isYou(i) ? t`You` : nameOf(i).slice(0, 8)))}
@@ -136,10 +153,11 @@ export function GooseTable({ state, name, controls, you, onMove, onBusy }: Props
                 className={`goose-dice dice-roll tilted c${canRoll ? state.turn : (last?.player ?? state.turn)} ${canRoll ? 'ready' : busy ? '' : 'waiting'} ${last ? '' : 'idle'}`}
                 disabled={!canRoll}
                 onClick={() => onMove({ type: 'roll' })}
-                aria-label={canRoll ? t`Roll the dice` : t`Dice: ${ph({ a: dice[0] })} and ${ph({ b: dice[1] })}`}
+                aria-label={canRoll ? t`Roll the dice` : t`Dice: ${ph({ dice: dice.join(', ') })}`}
               >
-                <DieFace value={dice[0]} rolling={rolling} tinted />
-                <DieFace value={dice[1]} rolling={rolling} tinted />
+                {dice.map((value, i) => (
+                  <DieFace key={i} value={value} rolling={rolling} tinted />
+                ))}
               </Button>
               <span className={`dice-hint ${canRoll ? '' : 'off'}`}>{t`Tap the dice to roll them`}</span>
             </div>

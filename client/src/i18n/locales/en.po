@@ -1234,6 +1234,7 @@ msgstr "Go back to Vicolo Corto, without passing Go!"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
+#: ../shared/src/games/goose-boards.ts
 msgid "Classic"
 msgstr "Classic"
 
@@ -3502,6 +3503,36 @@ msgstr "Throw the dice first"
 #: ../shared/src/games/fivedice.ts
 msgid "This box is already filled"
 msgstr "This box is already filled"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/goose-boards.ts
+msgid "The Great Migration"
+msgstr "The Great Migration"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/goose-boards.ts
+msgid "Treasure Island"
+msgstr "Treasure Island"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/goose-boards.ts
+msgid "Goose in Space"
+msgstr "Goose in Space"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/goose-boards.ts
+msgid "The Haunted Castle"
+msgstr "The Haunted Castle"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/goose-boards.ts
+msgid "Choose a board"
+msgstr "Choose a board"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/goose-boards.ts
+msgid "Each one has its own path, bonuses and penalties."
+msgstr "Each one has its own path, bonuses and penalties."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/habanero.ts
@@ -6366,6 +6397,7 @@ msgid "You've got it! If you don't like a move, Undo move takes it back (only th
 msgstr "You've got it! If you don't like a move, Undo move takes it back (only the last one). The game ends when the grid is full and nothing can merge anymore."
 
 #: src/games/2048/Tutorial2048.tsx
+#: src/games/goose/GooseLocal.tsx
 #: src/pages/GamePage.tsx
 msgid "Play"
 msgstr "Play"
@@ -6379,6 +6411,7 @@ msgstr "Play"
 #: src/games/domino/DominoLocal.tsx
 #: src/games/farkle/FarkleLocal.tsx
 #: src/games/fivedice/FiveDiceLocal.tsx
+#: src/games/goose/GooseLocal.tsx
 #: src/games/habanero/HabaneroLocal.tsx
 #: src/games/hangman/HangmanLocal.tsx
 #: src/games/kaboo/KabooLocal.tsx
@@ -6459,6 +6492,7 @@ msgstr "Lost:"
 #: src/games/chess/ChessLocal.tsx
 #: src/games/farkle/FarkleLocal.tsx
 #: src/games/fivedice/FiveDiceLocal.tsx
+#: src/games/goose/GooseLocal.tsx
 #: src/games/hangman/HangmanLocal.tsx
 #: src/games/kaboo/KabooLocal.tsx
 #: src/games/line4/Line4Local.tsx
@@ -7990,6 +8024,7 @@ msgid "Turtle"
 msgstr "Turtle"
 
 #: src/games/boardrent/skins.tsx
+#: src/games/goose/names.ts
 msgid "Rocket"
 msgstr "Rocket"
 
@@ -8639,6 +8674,7 @@ msgid "Owl"
 msgstr "Owl"
 
 #: src/games/boardrent/skins.tsx
+#: src/games/goose/names.ts
 msgid "Fox"
 msgstr "Fox"
 
@@ -8872,7 +8908,6 @@ msgid "Change number of opponents"
 msgstr "Change number of opponents"
 
 #: src/games/briscola/BriscolaLocal.tsx
-#: src/games/goose/GooseLocal.tsx
 #: src/games/ludo/LudoLocal.tsx
 #: src/games/scartino/ScartinoLocal.tsx
 msgid "Change number of players"
@@ -11143,60 +11178,6 @@ msgid "Chance"
 msgstr "Chance"
 
 #: src/games/goose/GooseBoard.tsx
-msgctxt "square"
-msgid "Start"
-msgstr "Start"
-
-#: src/games/goose/GooseBoard.tsx
-msgctxt "square"
-msgid "Finish"
-msgstr "Finish"
-
-#: src/games/goose/GooseBoard.tsx
-msgid "Goose: double your roll"
-msgstr "Goose: double your roll"
-
-#: src/games/goose/GooseBoard.tsx
-msgid "Bridge: go to square {to}"
-msgstr "Bridge: go to square {to}"
-
-#: src/games/goose/GooseBoard.tsx
-msgid "Ladder: climb to square {to}"
-msgstr "Ladder: climb to square {to}"
-
-#: src/games/goose/GooseBoard.tsx
-msgid "Ladder: slide down to square {to}"
-msgstr "Ladder: slide down to square {to}"
-
-#: src/games/goose/GooseBoard.tsx
-msgid "Forward to square {to}"
-msgstr "Forward to square {to}"
-
-#: src/games/goose/GooseBoard.tsx
-msgid "Back to square {to}"
-msgstr "Back to square {to}"
-
-#: src/games/goose/GooseBoard.tsx
-msgid "Maze: back to square {to}"
-msgstr "Maze: back to square {to}"
-
-#: src/games/goose/GooseBoard.tsx
-msgid "Skeleton: back to square {to}"
-msgstr "Skeleton: back to square {to}"
-
-#: src/games/goose/GooseBoard.tsx
-msgid "Inn: miss 1 turn"
-msgstr "Inn: miss 1 turn"
-
-#: src/games/goose/GooseBoard.tsx
-msgid "Prison: miss {n} turns"
-msgstr "Prison: miss {n} turns"
-
-#: src/games/goose/GooseBoard.tsx
-msgid "Well: stuck until another player arrives"
-msgstr "Well: stuck until another player arrives"
-
-#: src/games/goose/GooseBoard.tsx
 msgid "Goose"
 msgstr "Goose"
 
@@ -11225,12 +11206,19 @@ msgid "Prison"
 msgstr "Prison"
 
 #: src/games/goose/GooseBoard.tsx
-msgid "Game of the Goose board"
-msgstr "Game of the Goose board"
-
-#: src/games/goose/GooseBoard.tsx
+#: src/games/goose/boards/ThemedBoard.tsx
 msgid "Go"
 msgstr "Go"
+
+#: src/games/goose/GooseBoard.tsx
+#: src/games/goose/names.ts
+msgctxt "square"
+msgid "Finish"
+msgstr "Finish"
+
+#: src/games/goose/GooseBoard.tsx
+msgid "Game of the Goose board"
+msgstr "Game of the Goose board"
 
 #: src/games/goose/GooseLocal.tsx
 msgid "Roll the two dice and be the first to reach square 63, with the exact number."
@@ -11297,20 +11285,16 @@ msgid "Effects also apply when you land there with a goose or by bouncing."
 msgstr "Effects also apply when you land there with a goose or by bouncing."
 
 #: src/games/goose/GooseRules.tsx
+msgid "These are the squares of the classic board. With “Choose a board” you can play on another one, with its own bonuses (green) and penalties (red):"
+msgstr "These are the squares of the classic board. With “Choose a board” you can play on another one, with its own bonuses (green) and penalties (red):"
+
+#: src/games/goose/GooseRules.tsx
 msgid "The first to land exactly on square {goal} wins. There are no points: only finishing counts."
 msgstr "The first to land exactly on square {goal} wins. There are no points: only finishing counts."
 
 #: src/games/goose/GooseTable.tsx
-msgid "Too far: bounces back off the finish"
-msgstr "Too far: bounces back off the finish"
-
-#: src/games/goose/GooseTable.tsx
-msgid "Finish!"
-msgstr "Finish!"
-
-#: src/games/goose/GooseTable.tsx
-msgid "{square}: {name} is free"
-msgstr "{square}: {name} is free"
+msgid "Protected from the next penalty"
+msgstr "Protected from the next penalty"
 
 #: src/games/goose/GooseTable.tsx
 msgid "You rolled {total}"
@@ -11321,12 +11305,20 @@ msgid "{name} rolled {total}"
 msgstr "{name} rolled {total}"
 
 #: src/games/goose/GooseTable.tsx
+msgid "Roll again!"
+msgstr "Roll again!"
+
+#: src/games/goose/GooseTable.tsx
 msgid "Your turn: roll the dice"
 msgstr "Your turn: roll the dice"
 
 #: src/games/goose/GooseTable.tsx
 msgid "{name}: roll the dice"
 msgstr "{name}: roll the dice"
+
+#: src/games/goose/GooseTable.tsx
+msgid "{name} meets the ghost"
+msgstr "{name} meets the ghost"
 
 #: src/games/goose/GooseTable.tsx
 #: src/games/scartino/ScartinoTable.tsx
@@ -11342,8 +11334,423 @@ msgid "Square"
 msgstr "Square"
 
 #: src/games/goose/GooseTable.tsx
-msgid "Dice: {a} and {b}"
-msgstr "Dice: {a} and {b}"
+msgid "Dice: {dice}"
+msgstr "Dice: {dice}"
+
+#: src/games/goose/names.ts
+msgid "Move again by the same number."
+msgstr "Move again by the same number."
+
+#: src/games/goose/names.ts
+msgid "It protects you from the next penalty."
+msgstr "It protects you from the next penalty."
+
+#: src/games/goose/names.ts
+msgid "You miss a turn."
+msgstr "You miss a turn."
+
+#: src/games/goose/names.ts
+msgid "Flock"
+msgstr "Flock"
+
+#: src/games/goose/names.ts
+msgid "Tailwind"
+msgstr "Tailwind"
+
+#: src/games/goose/names.ts
+msgid "You fly to the square shown."
+msgstr "You fly to the square shown."
+
+#: src/games/goose/names.ts
+msgid "Slipstream"
+msgstr "Slipstream"
+
+#: src/games/goose/names.ts
+msgid "You catch up with the nearest player ahead of you."
+msgstr "You catch up with the nearest player ahead of you."
+
+#: src/games/goose/names.ts
+msgid "Nest"
+msgstr "Nest"
+
+#: src/games/goose/names.ts
+msgid "Ice"
+msgstr "Ice"
+
+#: src/games/goose/names.ts
+msgid "You're stuck until you roll an even total, {n} turns at most."
+msgstr "You're stuck until you roll an even total, {n} turns at most."
+
+#: src/games/goose/names.ts
+msgid "Fog"
+msgstr "Fog"
+
+#: src/games/goose/names.ts
+msgid "On your next turn you roll a single die."
+msgstr "On your next turn you roll a single die."
+
+#: src/games/goose/names.ts
+msgid "Storm"
+msgstr "Storm"
+
+#: src/games/goose/names.ts
+msgid "The wind blows you back to the square shown."
+msgstr "The wind blows you back to the square shown."
+
+#: src/games/goose/names.ts
+msgid "Broken compass"
+msgstr "Broken compass"
+
+#: src/games/goose/names.ts
+msgid "You lose your way and go back to the square shown."
+msgstr "You lose your way and go back to the square shown."
+
+#: src/games/goose/names.ts
+msgid "Parrot"
+msgstr "Parrot"
+
+#: src/games/goose/names.ts
+msgid "You roll again."
+msgstr "You roll again."
+
+#: src/games/goose/names.ts
+msgid "Full sail"
+msgstr "Full sail"
+
+#: src/games/goose/names.ts
+msgid "Boarding"
+msgstr "Boarding"
+
+#: src/games/goose/names.ts
+msgid "You swap places with the nearest player ahead of you."
+msgstr "You swap places with the nearest player ahead of you."
+
+#: src/games/goose/names.ts
+msgid "Cannon"
+msgstr "Cannon"
+
+#: src/games/goose/names.ts
+msgid "The opponent furthest ahead goes back 5 squares."
+msgstr "The opponent furthest ahead goes back 5 squares."
+
+#: src/games/goose/names.ts
+msgid "Map"
+msgstr "Map"
+
+#: src/games/goose/names.ts
+msgid "You keep it until the end of the game."
+msgstr "You keep it until the end of the game."
+
+#: src/games/goose/names.ts
+msgid "Kraken"
+msgstr "Kraken"
+
+#: src/games/goose/names.ts
+msgid "You and whoever is within 3 squares go back 4."
+msgstr "You and whoever is within 3 squares go back 4."
+
+#: src/games/goose/names.ts
+msgid "Whirlpool"
+msgstr "Whirlpool"
+
+#: src/games/goose/names.ts
+msgid "It drags you back to the square shown."
+msgstr "It drags you back to the square shown."
+
+#: src/games/goose/names.ts
+msgid "Desert island"
+msgstr "Desert island"
+
+#: src/games/goose/names.ts
+msgid "You're stuck for {n} turns, or until someone else arrives."
+msgstr "You're stuck for {n} turns, or until someone else arrives."
+
+#: src/games/goose/names.ts
+msgid "Mutiny"
+msgstr "Mutiny"
+
+#: src/games/goose/names.ts
+msgid "Your next roll takes you backwards."
+msgstr "Your next roll takes you backwards."
+
+#: src/games/goose/names.ts
+msgid "Mermaid"
+msgstr "Mermaid"
+
+#: src/games/goose/names.ts
+msgid "Black flag"
+msgstr "Black flag"
+
+#: src/games/goose/names.ts
+msgid "You flee to the square shown."
+msgstr "You flee to the square shown."
+
+#: src/games/goose/names.ts
+msgid "Booster"
+msgstr "Booster"
+
+#: src/games/goose/names.ts
+msgid "On your next turn you roll 3 dice."
+msgstr "On your next turn you roll 3 dice."
+
+#: src/games/goose/names.ts
+msgid "Shooting star"
+msgstr "Shooting star"
+
+#: src/games/goose/names.ts
+msgid "On your next turn you roll twice and keep the best roll."
+msgstr "On your next turn you roll twice and keep the best roll."
+
+#: src/games/goose/names.ts
+msgctxt "goose"
+msgid "Shield"
+msgstr "Shield"
+
+#: src/games/goose/names.ts
+msgid "Wormhole"
+msgstr "Wormhole"
+
+#: src/games/goose/names.ts
+msgid "You come out at the other end, forwards or backwards."
+msgstr "You come out at the other end, forwards or backwards."
+
+#: src/games/goose/names.ts
+msgid "Black hole"
+msgstr "Black hole"
+
+#: src/games/goose/names.ts
+msgid "It pulls you back to the player in last place."
+msgstr "It pulls you back to the player in last place."
+
+#: src/games/goose/names.ts
+msgid "Asteroids"
+msgstr "Asteroids"
+
+#: src/games/goose/names.ts
+msgid "You roll a die and go back that many squares."
+msgstr "You roll a die and go back that many squares."
+
+#: src/games/goose/names.ts
+msgid "Zero gravity"
+msgstr "Zero gravity"
+
+#: src/games/goose/names.ts
+msgid "On your next turn you move by the difference between the dice, at least 1."
+msgstr "On your next turn you move by the difference between the dice, at least 1."
+
+#: src/games/goose/names.ts
+msgid "Oxygen"
+msgstr "Oxygen"
+
+#: src/games/goose/names.ts
+msgid "Alien beam"
+msgstr "Alien beam"
+
+#: src/games/goose/names.ts
+msgid "You go back to where you started the move."
+msgstr "You go back to where you started the move."
+
+#: src/games/goose/names.ts
+msgid "Secret passage"
+msgstr "Secret passage"
+
+#: src/games/goose/names.ts
+msgid "You climb to the room above."
+msgstr "You climb to the room above."
+
+#: src/games/goose/names.ts
+msgid "Black cat"
+msgstr "Black cat"
+
+#: src/games/goose/names.ts
+msgid "Here it brings good luck and you roll again."
+msgstr "Here it brings good luck and you roll again."
+
+#: src/games/goose/names.ts
+msgid "Candle"
+msgstr "Candle"
+
+#: src/games/goose/names.ts
+msgid "It protects you from the next penalty, or from the ghost."
+msgstr "It protects you from the next penalty, or from the ghost."
+
+#: src/games/goose/names.ts
+msgid "Potion"
+msgstr "Potion"
+
+#: src/games/goose/names.ts
+msgid "Your next roll counts double."
+msgstr "Your next roll counts double."
+
+#: src/games/goose/names.ts
+msgid "Trapdoor"
+msgstr "Trapdoor"
+
+#: src/games/goose/names.ts
+msgid "You fall into the room below."
+msgstr "You fall into the room below."
+
+#: src/games/goose/names.ts
+msgid "Cobweb"
+msgstr "Cobweb"
+
+#: src/games/goose/names.ts
+msgid "You're stuck until you roll a double, {n} turns at most."
+msgstr "You're stuck until you roll a double, {n} turns at most."
+
+#: src/games/goose/names.ts
+msgid "Mirror"
+msgstr "Mirror"
+
+#: src/games/goose/names.ts
+msgid "You swap places with the nearest player."
+msgstr "You swap places with the nearest player."
+
+#: src/games/goose/names.ts
+msgid "Suit of armor"
+msgstr "Suit of armor"
+
+#: src/games/goose/names.ts
+msgid "In formation"
+msgstr "In formation"
+
+#: src/games/goose/names.ts
+msgid "If you stop where another player is, you fly on together by 2 squares."
+msgstr "If you stop where another player is, you fly on together by 2 squares."
+
+#: src/games/goose/names.ts
+msgid "The treasure map"
+msgstr "The treasure map"
+
+#: src/games/goose/names.ts
+msgid "Whoever has the map reaches the finish even with too high a roll. The others need the exact number."
+msgstr "Whoever has the map reaches the finish even with too high a roll. The others need the exact number."
+
+#: src/games/goose/names.ts
+msgid "Hyperspace"
+msgstr "Hyperspace"
+
+#: src/games/goose/names.ts
+msgid "With a double you roll again, once per turn."
+msgstr "With a double you roll again, once per turn."
+
+#: src/games/goose/names.ts
+msgid "The ghost"
+msgstr "The ghost"
+
+#: src/games/goose/names.ts
+msgid "At the end of each round it goes down 3 rooms from the tower. Whoever it meets, or lands on it, misses a turn. Once at the bottom, it starts again."
+msgstr "At the end of each round it goes down 3 rooms from the tower. Whoever it meets, or lands on it, misses a turn. Once at the bottom, it starts again."
+
+#: src/games/goose/names.ts
+msgctxt "square"
+msgid "Start"
+msgstr "Start"
+
+#: src/games/goose/names.ts
+msgid "Goose: double your roll"
+msgstr "Goose: double your roll"
+
+#: src/games/goose/names.ts
+msgid "Bridge: go to square {to}"
+msgstr "Bridge: go to square {to}"
+
+#: src/games/goose/names.ts
+msgid "Ladder: climb to square {to}"
+msgstr "Ladder: climb to square {to}"
+
+#: src/games/goose/names.ts
+msgid "Ladder: slide down to square {to}"
+msgstr "Ladder: slide down to square {to}"
+
+#: src/games/goose/names.ts
+msgid "Forward to square {to}"
+msgstr "Forward to square {to}"
+
+#: src/games/goose/names.ts
+msgid "Back to square {to}"
+msgstr "Back to square {to}"
+
+#: src/games/goose/names.ts
+msgid "Maze: back to square {to}"
+msgstr "Maze: back to square {to}"
+
+#: src/games/goose/names.ts
+msgid "Skeleton: back to square {to}"
+msgstr "Skeleton: back to square {to}"
+
+#: src/games/goose/names.ts
+msgid "Inn: miss 1 turn"
+msgstr "Inn: miss 1 turn"
+
+#: src/games/goose/names.ts
+msgid "Prison: miss {n} turns"
+msgstr "Prison: miss {n} turns"
+
+#: src/games/goose/names.ts
+msgid "Well: stuck until another player arrives"
+msgstr "Well: stuck until another player arrives"
+
+#: src/games/goose/names.ts
+msgid "{name}: go to square {to}"
+msgstr "{name}: go to square {to}"
+
+#: src/games/goose/names.ts
+msgid "Too far: bounces back off the finish"
+msgstr "Too far: bounces back off the finish"
+
+#: src/games/goose/names.ts
+msgid "Finish!"
+msgstr "Finish!"
+
+#: src/games/goose/names.ts
+msgid "In formation: 2 squares further on, together"
+msgstr "In formation: 2 squares further on, together"
+
+#: src/games/goose/names.ts
+msgid "Hyperspace: roll again"
+msgstr "Hyperspace: roll again"
+
+#: src/games/goose/names.ts
+msgid "The ghost: miss a turn"
+msgstr "The ghost: miss a turn"
+
+#: src/games/goose/names.ts
+msgid "{square}: {name} is free"
+msgstr "{square}: {name} is free"
+
+#: src/games/goose/names.ts
+msgid "{square}: protected, nothing happens"
+msgstr "{square}: protected, nothing happens"
+
+#: src/games/goose/names.ts
+msgid "{square}: free at last"
+msgstr "{square}: free at last"
+
+#: src/games/goose/names.ts
+msgid "{square}: still stuck"
+msgstr "{square}: still stuck"
+
+#. placeholder {0}: e.steps
+#: src/games/goose/names.ts
+msgid "{0, plural, one {{square}: back # square} other {{square}: back # squares}}"
+msgstr "{0, plural, one {{square}: back # square} other {{square}: back # squares}}"
+
+#: src/games/goose/names.ts
+msgid "{square}: nobody ahead"
+msgstr "{square}: nobody ahead"
+
+#: src/games/goose/names.ts
+msgid "{square}: places swapped with {name}"
+msgstr "{square}: places swapped with {name}"
+
+#: src/games/goose/names.ts
+msgid "{square}: up to {name}"
+msgstr "{square}: up to {name}"
+
+#: src/games/goose/names.ts
+msgid "{square}: {name} goes back"
+msgstr "{square}: {name} goes back"
 
 #: src/games/habanero/HabaneroCard.tsx
 #: src/games/index.ts
