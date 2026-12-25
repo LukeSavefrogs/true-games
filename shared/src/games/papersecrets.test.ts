@@ -74,6 +74,34 @@ describe('papersecrets', () => {
     expect(papersecrets.checkMove(after, { round: 0, step: 0, text: 'y' }, 'a').ok).toBe(false);
   });
 
+  it('lets a player change their answer until everyone has sent theirs', () => {
+    const edit = { round: 0, step: 0, edit: true };
+    let s = papersecrets.setup(PLAYERS);
+    expect(papersecrets.checkMove(s, edit, 'a').ok).toBe(false);
+    s = play(s, { round: 0, step: 0, text: 'first' }, 'a');
+    s = play(s, { round: 0, step: 0, text: 'b0' }, 'b');
+    s = play(s, edit, 'a');
+    expect(paperSecretsView(s, 'a')).toMatchObject({ mine: 'first', ready: [false, true, false] });
+    expect(paperSecretsView(s, 'b').mine).toBe('b0');
+    expect(paperSecretsView(s, null).mine).toBeNull();
+    // The question waits for whoever is changing their answer.
+    s = play(s, { round: 0, step: 0, text: 'c0' }, 'c');
+    expect(s.step).toBe(0);
+    s = play(s, { round: 0, step: 0, text: 'second' }, 'a');
+    expect(s.step).toBe(1);
+    expect(s.sheets[0][0][0]).toEqual({ author: 0, text: 'second' });
+    expect(papersecrets.checkMove(s, edit, 'a').ok).toBe(false);
+  });
+
+  it('keeps the answer sent if the time ends while its author changes it', () => {
+    let s = papersecrets.setup(PLAYERS);
+    s = play(s, { round: 0, step: 0, text: 'first' }, 'a');
+    s = play(s, { round: 0, step: 0, edit: true }, 'a');
+    s = papersecrets.expire!(s, papersecrets.deadline!(s)!);
+    expect(s.step).toBe(1);
+    expect(s.sheets[0][0][0]).toEqual({ author: 0, text: 'first' });
+  });
+
   it('cleans the answers', () => {
     expect(paperSecretsCleanText('  un \n gatto\t ')).toBe('un gatto');
     expect(paperSecretsCleanText('x'.repeat(200))).toHaveLength(PAPERSECRETS_TEXT_MAX);
