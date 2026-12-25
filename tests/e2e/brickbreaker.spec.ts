@@ -1,0 +1,65 @@
+import { expect, type Page, test } from '@playwright/test';
+import { open, ready } from './helpers';
+
+async function start(page: Page) {
+  await open(page, '/game/brickbreaker/solo');
+  await page.getByRole('button', { name: 'Inizia' }).click();
+  await expect(page.locator('.bb-field canvas')).toHaveCount(1);
+  await expect(page.locator('.bb-launch')).toBeVisible();
+}
+
+const points = async (page: Page) => Number(await page.locator('.bb-bar b').first().textContent());
+
+test('Brick Breaker: the ball breaks bricks, and a reload keeps the points', async ({ page }) => {
+  await start(page);
+  await page.keyboard.press('Space');
+  await expect(page.locator('.bb-launch')).toHaveCount(0);
+  await expect.poll(() => points(page)).toBeGreaterThan(0);
+  await page.getByRole('button', { name: 'Pausa' }).click();
+  const before = await points(page);
+  await page.reload();
+  await ready(page);
+  await expect(page.locator('.bb-launch')).toBeVisible();
+  expect(await points(page)).toBe(before);
+});
+
+test('Brick Breaker: the pause stops the ball until the game goes on', async ({ page }) => {
+  await start(page);
+  await page.keyboard.press('Space');
+  await page.keyboard.press('p');
+  await expect(page.getByRole('heading', { name: 'In pausa' })).toBeVisible();
+  // Longer than the ball takes to reach the bricks.
+  await page.waitForTimeout(2500);
+  expect(await points(page)).toBe(0);
+  await page.getByRole('button', { name: 'Riprendi' }).click();
+  await expect.poll(() => points(page)).toBeGreaterThan(0);
+});
+
+test('Brick Breaker: the game ends with the last life and starts again', async ({ page }) => {
+  test.setTimeout(90_000);
+  await start(page);
+  // In a corner, the paddle misses the ball sooner or later.
+  await page.keyboard.down('ArrowLeft');
+  const again = page.getByRole('button', { name: 'Rivincita' });
+  await expect(async () => {
+    await page.keyboard.press('ArrowUp');
+    await expect(again).toBeVisible({ timeout: 300 });
+  }).toPass({ timeout: 80_000 });
+  await page.keyboard.up('ArrowLeft');
+  await again.click();
+  await expect(page.getByRole('img', { name: '3 vite' })).toBeVisible();
+  expect(await points(page)).toBe(0);
+});
+
+for (const [width, height] of [
+  [360, 640],
+  [740, 360],
+  [568, 320],
+]) {
+  test(`Brick Breaker: the field fits in ${width}x${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await start(page);
+    for (const part of ['.bb-frame', '.bb-bar', '.bb-stop'])
+      await expect(page.locator(part)).toBeInViewport({ ratio: 1 });
+  });
+}
