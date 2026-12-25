@@ -5078,7 +5078,6 @@ msgstr "Cuando todos piden una nueva partida, se vuelve a la sala para elegir la
 #: src/components/RematchStatus.tsx
 #: src/games/2048/Local2048.tsx
 #: src/games/blockpuzzle/BlockPuzzleLocal.tsx
-#: src/games/blocks/BlocksLocal.tsx
 #: src/games/fifteen/LocalFifteen.tsx
 #: src/games/solitaire/SolitaireSolo.tsx
 #: src/games/sudoku/SudokuLocal.tsx
@@ -6552,12 +6551,6 @@ msgid "Resume"
 msgstr "Continuar"
 
 #: src/games/blocks/BlocksLocal.tsx
-#: src/games/mole/LocalDuel.tsx
-#: src/games/sudoku/SudokuLocal.tsx
-msgid "Change difficulty"
-msgstr "Cambiar dificultad"
-
-#: src/games/blocks/BlocksLocal.tsx
 #: src/games/snake/SnakeLocal.tsx
 msgid "Left"
 msgstr "Izquierda"
@@ -6597,6 +6590,12 @@ msgstr "Partida terminada"
 msgid "{0, plural, one {# line} other {# lines}}"
 msgstr "{0, plural, one {# línea} other {# líneas}}"
 
+#: src/games/blocks/BlocksLocal.tsx
+#: src/games/mole/LocalDuel.tsx
+#: src/games/sudoku/SudokuLocal.tsx
+msgid "Change difficulty"
+msgstr "Cambiar dificultad"
+
 #: src/games/blocks/BlocksRules.tsx
 msgid "Fit the falling blocks together to fill whole lines: every full line disappears and scores points. Score as many points as you can before the stack reaches the top."
 msgstr "Encajar los bloques que caen para llenar líneas enteras: cada línea llena desaparece y da puntos. Haz todos los puntos que puedas antes de que la pila llegue arriba."
@@ -6633,8 +6632,8 @@ msgid "Before starting, choose the difficulty: <0>Easy</0> starts from level {0}
 msgstr "Antes de empezar eliges la dificultad: <0>Fácil</0> empieza en el nivel {0}, <1>Medio</1> en el {1}, <2>Difícil</2> en el {2}. Cada {BLOCKS_LINES_PER_LEVEL} líneas eliminadas subes un nivel y las piezas caen más rápido."
 
 #: src/games/blocks/BlocksRules.tsx
-msgid "The pause button, or P on a computer, pauses the game; opening the rules or switching tab does it too. From the pause you can also change the controls or the difficulty, or start over."
-msgstr "El botón de pausa, o P en el ordenador, pone el juego en pausa; también ocurre al abrir las reglas o cambiar de pestaña. Desde la pausa también puedes cambiar los controles o la dificultad, o empezar de nuevo."
+msgid "The pause button, or P on a computer, pauses the game; opening the rules or switching tab does it too. From the pause you can also change the controls."
+msgstr "El botón de pausa, o P en el ordenador, pone el juego en pausa; también ocurre al abrir las reglas o cambiar de pestaña. Desde la pausa también puedes cambiar los controles."
 
 #: src/games/blocks/BlocksRules.tsx
 msgid "The game ends when a new piece has no room left to enter the well."

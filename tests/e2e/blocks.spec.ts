@@ -6,12 +6,9 @@ async function start(page: Page, controls: 'Swipe' | 'Tasti' = 'Swipe') {
   await page.clock.install();
   await open(page, '/game/blocks/solo');
   await page.getByRole('button', { name: controls }).click();
+  await page.clock.pauseAt(Date.now() + 60_000);
   await page.getByRole('button', { name: 'Inizia' }).click();
   await expect(page.locator('.blocks-well')).toBeVisible();
-  await page.clock.pauseAt(Date.now() + 60_000);
-  // The jump of the clock may have moved the piece: start again from the pause.
-  await page.getByRole('button', { name: 'Pausa' }).click();
-  await page.getByRole('button', { name: 'Nuova partita' }).click();
 }
 
 /** Column of the leftmost square of the falling piece. */
@@ -30,9 +27,6 @@ test('Block Rain: the pause button stops the game and its menu changes the contr
   await page.getByRole('button', { name: 'Riprendi' }).click();
   await expect(page.getByRole('group', { name: 'Comandi' })).toBeVisible();
   await expect(pause).toBeEnabled();
-  await pause.click();
-  await page.getByRole('button', { name: 'Cambia difficoltà' }).click();
-  await expect(page.getByRole('button', { name: 'Inizia' })).toBeVisible();
 });
 
 test('Block Rain: a held arrow takes the piece to the wall and stops when released', async ({ page }) => {

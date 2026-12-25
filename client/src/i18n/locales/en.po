@@ -5078,7 +5078,6 @@ msgstr "Once everyone asks for a new game, you go back to the room to choose the
 #: src/components/RematchStatus.tsx
 #: src/games/2048/Local2048.tsx
 #: src/games/blockpuzzle/BlockPuzzleLocal.tsx
-#: src/games/blocks/BlocksLocal.tsx
 #: src/games/fifteen/LocalFifteen.tsx
 #: src/games/solitaire/SolitaireSolo.tsx
 #: src/games/sudoku/SudokuLocal.tsx
@@ -6552,12 +6551,6 @@ msgid "Resume"
 msgstr "Resume"
 
 #: src/games/blocks/BlocksLocal.tsx
-#: src/games/mole/LocalDuel.tsx
-#: src/games/sudoku/SudokuLocal.tsx
-msgid "Change difficulty"
-msgstr "Change difficulty"
-
-#: src/games/blocks/BlocksLocal.tsx
 #: src/games/snake/SnakeLocal.tsx
 msgid "Left"
 msgstr "Left"
@@ -6597,6 +6590,12 @@ msgstr "Game over"
 msgid "{0, plural, one {# line} other {# lines}}"
 msgstr "{0, plural, one {# line} other {# lines}}"
 
+#: src/games/blocks/BlocksLocal.tsx
+#: src/games/mole/LocalDuel.tsx
+#: src/games/sudoku/SudokuLocal.tsx
+msgid "Change difficulty"
+msgstr "Change difficulty"
+
 #: src/games/blocks/BlocksRules.tsx
 msgid "Fit the falling blocks together to fill whole lines: every full line disappears and scores points. Score as many points as you can before the stack reaches the top."
 msgstr "Fit the falling blocks together to fill whole lines: every full line disappears and scores points. Score as many points as you can before the stack reaches the top."
@@ -6633,8 +6632,8 @@ msgid "Before starting, choose the difficulty: <0>Easy</0> starts from level {0}
 msgstr "Before starting, choose the difficulty: <0>Easy</0> starts from level {0}, <1>Medium</1> from {1}, <2>Hard</2> from {2}. Every {BLOCKS_LINES_PER_LEVEL} lines cleared you go up a level and pieces fall faster."
 
 #: src/games/blocks/BlocksRules.tsx
-msgid "The pause button, or P on a computer, pauses the game; opening the rules or switching tab does it too. From the pause you can also change the controls or the difficulty, or start over."
-msgstr "The pause button, or P on a computer, pauses the game; opening the rules or switching tab does it too. From the pause you can also change the controls or the difficulty, or start over."
+msgid "The pause button, or P on a computer, pauses the game; opening the rules or switching tab does it too. From the pause you can also change the controls."
+msgstr "The pause button, or P on a computer, pauses the game; opening the rules or switching tab does it too. From the pause you can also change the controls."
 
 #: src/games/blocks/BlocksRules.tsx
 msgid "The game ends when a new piece has no room left to enter the well."

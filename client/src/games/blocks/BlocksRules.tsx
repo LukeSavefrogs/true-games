@@ -81,7 +81,7 @@ export function BlocksRules() {
               {BLOCKS_LINES_PER_LEVEL} lines cleared you go up a level and pieces fall faster.
             </Trans>
           </p>
-          <p>{t`The pause button, or P on a computer, pauses the game; opening the rules or switching tab does it too. From the pause you can also change the controls or the difficulty, or start over.`}</p>
+          <p>{t`The pause button, or P on a computer, pauses the game; opening the rules or switching tab does it too. From the pause you can also change the controls.`}</p>
         </>
       }
       win={

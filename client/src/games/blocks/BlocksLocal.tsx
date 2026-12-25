@@ -473,16 +473,6 @@ function BlocksGame({ level, record, controls, onControls, onFinish, onChange }:
     scheduleRef.current();
   }
 
-  /** Leaving a game from the pause: the game so far counts as finished. */
-  function giveUp() {
-    const s = current.current;
-    if (s.pieces > 0) {
-      const seconds = Math.round(playedNow() / 1000);
-      reportSolo({ gameId: 'blocks', level, won: false, score: Math.min(s.score, SOLO_MAX_SCORE), seconds });
-      onFinish(level, s.score);
-    }
-  }
-
   const shown = clearing?.shown ?? state;
   const best = Math.max(record, state.score);
   return (
@@ -539,24 +529,6 @@ function BlocksGame({ level, record, controls, onControls, onFinish, onChange }:
                   <Play size={18} aria-hidden /> {t`Resume`}
                 </Button>
                 <ControlsSwitch value={controls} onChange={onControls} />
-                <Button
-                  className="btn"
-                  onClick={() => {
-                    giveUp();
-                    restart();
-                  }}
-                >
-                  {t`New game`}
-                </Button>
-                <Button
-                  className="btn"
-                  onClick={() => {
-                    giveUp();
-                    onChange();
-                  }}
-                >
-                  {t`Change difficulty`}
-                </Button>
               </div>
             </div>
           )}
