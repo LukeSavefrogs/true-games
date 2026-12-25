@@ -1,6 +1,6 @@
 ---
 name: share-app
-description: Use when working with the shared app, the public copy of the site that friends open through the Cloudflare tunnel, e.g. "update the shared app", "aggiorna l'app condivisa", "give me the public link", "is the shared app up to date?", "stop sharing".
+description: Use when working with the shared app, the public copy of the site that friends open through the Cloudflare tunnel, e.g. "update the shared app", "aggiorna l'app condivisa", "share what we are working on", "condividi questo branch", "give me the public link", "is the shared app up to date?", "stop sharing".
 ---
 
 # The shared app
@@ -15,7 +15,8 @@ The app runs a build made earlier: merged changes reach friends only after an up
 ## Rules
 
 - Update only when the user says so. After a change to a game or a feature is merged, ask with AskUserQuestion: an update interrupts the games in progress.
-- Update only from `main`. To show work not merged yet, use a local preview instead.
+- Share `main`, unless the user asks for work not merged yet (see below).
+- Work not merged yet uses the real accounts and scores too, and stays online until the next update. Say so when you share it.
 - Never restart, recreate or stop `tunnel` for an update: friends would lose the link.
 - Never delete or replace anything in `data/`: it holds the accounts and scores of real players.
 
@@ -26,12 +27,14 @@ docker ps --filter label=com.docker.compose.project=veroplay --format '{{.Names}
 curl -s http://localhost:8080/health
 # The public address
 docker logs veroplay-tunnel-1 2>&1 | grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' | tail -1
+# What is online: main, a branch or a folder
+docker inspect veroplay-app-1 --format '{{index .Config.Labels "from"}} {{index .Config.Labels "commit"}}'
 # What is merged but not online yet
 git fetch -q origin main
 git log --oneline "$(docker inspect veroplay-app-1 --format '{{index .Config.Labels "commit"}}')"..origin/main
 ```
 
-If the `commit` label is missing, the app was not updated with the script below: compare the date of the image with the commits.
+If the labels are missing, the app was not updated with the script below: compare the date of the image with the commits.
 
 ## Update it
 
@@ -41,13 +44,31 @@ From any worktree, in Git Bash:
 bash .claude/skills/share-app/update.sh
 ```
 
-It builds a fresh clone of `main` (so no work in progress goes online), replaces only `app`, and checks it locally and from the public address. It can take a few minutes: allow 10. If the build fails, the old app stays online.
+It builds a clean copy of `main` (so no work in progress goes online), replaces only `app`, and checks it locally and from the public address. It can take a few minutes: allow 10. If the build fails, the old app stays online.
 
 Then tell the user what is new and give the public link. If a check fails, read `docker logs veroplay-app-1` and tell the user at once: friends can't play.
+
+## Share work not merged yet
+
+Only when the user asks for it.
+
+1. Find out what to share. "This" is clear if the session works on one branch or folder. If it could be more than one thing, look at `git worktree list` and `git status --short`, then ask with AskUserQuestion: which branch or folder, and with or without the changes not committed yet. Never guess.
+2. Run one of these:
+
+   ```bash
+   # The commits of a branch, pushed or not
+   bash .claude/skills/share-app/update.sh --branch feature/xxx
+   # A folder as it is now, with the changes not committed yet
+   bash .claude/skills/share-app/update.sh --folder <path>
+   ```
+
+3. If it says that commits of `main` are missing, tell the user: friends lose those changes until the next update.
+4. If it stops because the version changes the database (exit code 3), ask the user. The change stays even after going back to `main`, and can clash with later ones. Only after a yes, run it again with `--with-migrations`: it first saves a backup in `data/backups/`.
+5. Offer to go back to `main` when they are done: run the script with no options.
 
 ## Start or stop sharing
 
 Do it only when the user asks for it. Run it in the main folder, the first of `git worktree list`:
 
-- **Start**: `docker compose --profile share up -d --build app tunnel`. It builds the main folder as it is, so check first that it is on an up-to-date `main`. Give the user the new address.
+- **Start**: `docker compose --profile share up -d --build app tunnel`. It builds the main folder as it is: once it is up, run the script to put the right version online. Give the user the new address.
 - **Stop**: `docker compose --profile share stop tunnel app`. Warn first that the address will change.
