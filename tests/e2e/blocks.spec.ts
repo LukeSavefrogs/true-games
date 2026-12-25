@@ -31,6 +31,8 @@ test('Block Rain: the pause button stops the game and its menu changes the contr
 
 test('Block Rain: a held arrow takes the piece to the wall and stops when released', async ({ page }) => {
   await start(page);
+  // A row down first: just entered, only the bottom row of the piece shows.
+  await page.keyboard.press('ArrowDown');
   await page.keyboard.down('ArrowLeft');
   await page.clock.runFor(500);
   await expect.poll(() => column(page)).toBe(0);
@@ -74,10 +76,15 @@ test('Block Rain: leaving halfway keeps a new record and sends it once', async (
     dispatchEvent(new PopStateEvent('popstate'));
   });
   await expect(page.locator('.blocks-well')).toHaveCount(0);
-  await page.clock.runFor(1000);
+  // Sending waits for the connection, which has its own timers.
+  await expect
+    .poll(async () => {
+      await page.clock.runFor(500);
+      return sent.size;
+    })
+    .toBe(1);
   const best = await page.evaluate(() => JSON.parse(localStorage.getItem('veroplay:blocks-best')!).easy);
   expect(best).toBeGreaterThan(0);
-  await expect.poll(() => sent.size).toBe(1);
 });
 
 /** One hard drop away from completing the bottom row, with 9 lines done. */
@@ -96,7 +103,13 @@ async function almostLine(page: Page) {
   });
   await page.reload();
   await ready(page);
-  await page.getByRole('button', { name: 'Riprendi' }).click();
+  // The stopped clock also stops the timers that bring the game on screen: it goes on until then (the game is paused).
+  const resume = page.getByRole('button', { name: 'Riprendi' });
+  await expect(async () => {
+    await page.clock.runFor(500);
+    await expect(resume).toBeVisible({ timeout: 500 });
+  }).toPass();
+  await resume.click();
 }
 
 test('Block Rain: a completed line shows its points', async ({ page }) => {
