@@ -6517,6 +6517,19 @@ msgid "Lines"
 msgstr "Righe"
 
 #: src/games/blocks/BlocksLocal.tsx
+msgctxt "next piece"
+msgid "Next"
+msgstr "Prossimo"
+
+#: src/games/blocks/BlocksLocal.tsx
+msgid "Pause"
+msgstr "Pausa"
+
+#: src/games/blocks/BlocksLocal.tsx
+msgid "Faster"
+msgstr "Più veloce"
+
+#: src/games/blocks/BlocksLocal.tsx
 msgid "Paused"
 msgstr "In pausa"
 
@@ -6525,13 +6538,10 @@ msgid "Resume"
 msgstr "Riprendi"
 
 #: src/games/blocks/BlocksLocal.tsx
-msgctxt "next piece"
-msgid "Next"
-msgstr "Prossimo"
-
-#: src/games/blocks/BlocksLocal.tsx
-msgid "Faster"
-msgstr "Più veloce"
+#: src/games/mole/LocalDuel.tsx
+#: src/games/sudoku/SudokuLocal.tsx
+msgid "Change difficulty"
+msgstr "Cambia difficoltà"
 
 #: src/games/blocks/BlocksLocal.tsx
 #: src/games/snake/SnakeLocal.tsx
@@ -6581,12 +6591,6 @@ msgstr "Partita finita"
 msgid "{0, plural, one {# line} other {# lines}}"
 msgstr "{0, plural, one {# riga} other {# righe}}"
 
-#: src/games/blocks/BlocksLocal.tsx
-#: src/games/mole/LocalDuel.tsx
-#: src/games/sudoku/SudokuLocal.tsx
-msgid "Change difficulty"
-msgstr "Cambia difficoltà"
-
 #: src/games/blocks/BlocksRules.tsx
 msgid "Fit the falling blocks together to fill whole lines: every full line disappears and scores points. Score as many points as you can before the stack reaches the top."
 msgstr "Incastrare i blocchi che cadono dall'alto per riempire righe intere: ogni riga piena sparisce e dà punti. Fai più punti che puoi prima che la pila arrivi in cima."
@@ -6623,8 +6627,8 @@ msgid "Before starting, choose the difficulty: <0>Easy</0> starts from level {0}
 msgstr "Prima di iniziare scegli la difficoltà: <0>Facile</0> parte dal livello {0}, <1>Medio</1> dal {1}, <2>Difficile</2> dal {2}. Ogni {BLOCKS_LINES_PER_LEVEL} righe eliminate sali di un livello e i pezzi cadono più veloci."
 
 #: src/games/blocks/BlocksRules.tsx
-msgid "Opening the rules, switching tab or pressing P on a computer pauses the game; from the pause you can also start over."
-msgstr "Aprendo le regole, cambiando scheda o premendo P sul computer il gioco va in pausa; dalla pausa puoi anche ricominciare da capo."
+msgid "The button under the next piece, or P on a computer, pauses the game; opening the rules or switching tab does it too. From the pause you can also change the controls or the difficulty, or start over."
+msgstr "Il tasto sotto il prossimo pezzo, o P sul computer, mette in pausa il gioco; succede anche aprendo le regole o cambiando scheda. Dalla pausa puoi anche cambiare i comandi o la difficoltà, o ricominciare da capo."
 
 #: src/games/blocks/BlocksRules.tsx
 msgid "The game ends when a new piece has no room left to enter the well."

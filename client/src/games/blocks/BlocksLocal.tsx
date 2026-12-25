@@ -19,7 +19,7 @@ import {
   type BlocksLock,
   type BlocksState,
 } from '@veroplay/shared';
-import { ChevronDown, ChevronLeft, ChevronRight, ChevronsDown, Play, RotateCw, Trophy } from 'lucide-react';
+import { ChevronDown, ChevronLeft, ChevronRight, ChevronsDown, Pause, Play, RotateCw, Trophy } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { Choice } from '../../components/ui/Choice';
 import { playSound } from '../../audio';
@@ -143,6 +143,7 @@ export function BlocksLocal() {
         level={level}
         record={best[level]}
         controls={controls}
+        onControls={changeControls}
         onFinish={finish}
         onChange={() => setPlaying(false)}
       />
@@ -154,6 +155,7 @@ function ControlsSwitch({ value, onChange }: { value: Controls; onChange: (c: Co
   const names: Record<Controls, string> = { swipe: t`Swipe`, buttons: t`Buttons` };
   return (
     <Choice
+      inGame
       label={t`Controls`}
       options={(['swipe', 'buttons'] as const).map((c) => ({ value: c, label: names[c] }))}
       value={value}
@@ -167,6 +169,7 @@ interface GameProps {
   /** Best score at this level before this game. */
   record: number;
   controls: Controls;
+  onControls: (c: Controls) => void;
   /** Saves a finished game; whether it's a new record. */
   onFinish: (level: BlocksLevel, score: number) => boolean;
   onChange: () => void;
@@ -180,7 +183,7 @@ function withPiece(s: BlocksState): BlocksState {
   return { ...s, board };
 }
 
-function BlocksGame({ level, record, controls, onFinish, onChange }: GameProps) {
+function BlocksGame({ level, record, controls, onControls, onFinish, onChange }: GameProps) {
   const [state, setState] = useSaved<BlocksState>('state', () => blocksSetup(level, newSeed()));
   const current = useRef(state);
   /** Full rows flashing, over the board as it was when the piece locked. */
@@ -457,7 +460,7 @@ function BlocksGame({ level, record, controls, onFinish, onChange }: GameProps) 
     scheduleRef.current();
   }
 
-  /** "New game" from the pause: the game so far counts as finished. */
+  /** Leaving a game from the pause: the game so far counts as finished. */
   function giveUp() {
     const s = current.current;
     if (s.pieces > 0) {
@@ -465,7 +468,6 @@ function BlocksGame({ level, record, controls, onFinish, onChange }: GameProps) 
       reportSolo({ gameId: 'blocks', level, won: false, score: Math.min(s.score, SOLO_MAX_SCORE), seconds });
       onFinish(level, s.score);
     }
-    restart();
   }
 
   const shown = clearing?.shown ?? state;
@@ -491,30 +493,55 @@ function BlocksGame({ level, record, controls, onFinish, onChange }: GameProps) 
         <div className="blocks-table">
           <div className="blocks-frame" {...swipe}>
             <BlocksBoard state={shown} clearing={clearing?.rows} />
-            {paused && !state.over && (
-              <div className="blocks-pause">
-                <div className="card stack center">
-                  <h3>{t`Paused`}</h3>
-                  <Button className="btn primary with-icon" onClick={resume}>
-                    <Play size={18} aria-hidden /> {t`Resume`}
-                  </Button>
-                  <Button className="btn" onClick={giveUp}>
-                    {t`New game`}
-                  </Button>
-                </div>
-              </div>
-            )}
           </div>
           <div className="blocks-side">
             <div className="card blocks-next">
               <span className="hint">{t({ message: 'Next', context: 'next piece' })}</span>
               <BlocksPieceView kind={state.queue[0]} />
             </div>
+            <Button
+              className="btn blocks-stop"
+              aria-label={t`Pause`}
+              title={t`Pause`}
+              disabled={paused || state.over}
+              onClick={pause}
+            >
+              <Pause size={18} />
+            </Button>
             {/* With swipes, held down it makes the piece fall faster. */}
             {controls === 'swipe' && (
               <PadButton action="down" label={t`Faster`} onAct={act} repeat className="btn blocks-fast" />
             )}
           </div>
+          {paused && !state.over && (
+            <div className="blocks-pause">
+              <div className="card stack center">
+                <h3>{t`Paused`}</h3>
+                <Button className="btn primary with-icon" onClick={resume}>
+                  <Play size={18} aria-hidden /> {t`Resume`}
+                </Button>
+                <ControlsSwitch value={controls} onChange={onControls} />
+                <Button
+                  className="btn"
+                  onClick={() => {
+                    giveUp();
+                    restart();
+                  }}
+                >
+                  {t`New game`}
+                </Button>
+                <Button
+                  className="btn"
+                  onClick={() => {
+                    giveUp();
+                    onChange();
+                  }}
+                >
+                  {t`Change difficulty`}
+                </Button>
+              </div>
+            </div>
+          )}
         </div>
 
         {controls === 'buttons' ? (
@@ -584,7 +611,7 @@ function useSwipe(act: (a: Action) => boolean, piece: () => number, on: boolean)
   const cell = (e: ReactPointerEvent) => (e.currentTarget as HTMLElement).getBoundingClientRect().width / 10;
   return {
     onPointerDown: (e: ReactPointerEvent) => {
-      if (!e.isPrimary || (e.target as HTMLElement).closest('button, .blocks-pause')) return;
+      if (!e.isPrimary || (e.target as HTMLElement).closest('button')) return;
       const at = { x: e.clientX, y: e.clientY, t: performance.now() };
       start.current = { ...at, dx: 0, dy: 0, moved: false, id: e.pointerId, piece: piece(), trail: [at] };
       (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
