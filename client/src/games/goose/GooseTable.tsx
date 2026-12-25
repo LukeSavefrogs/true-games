@@ -9,6 +9,7 @@ import { DieFace, useTumble } from '../../components/dice';
 import { DRAWINGS } from './boards/art';
 import { GooseBoard, useGooseAnimation } from './GooseBoard';
 import { gooseEffectText, gooseKindText, type ThemedKind } from './names';
+import { useShownBoard } from './shownBoard';
 import { Button } from '../../components/ui/Button';
 
 interface Props {
@@ -47,6 +48,7 @@ function Status({ status }: { status: GooseStatus | undefined }) {
 export function GooseTable({ state, name, controls, you, onMove, onBusy }: Props) {
   const { rolling, walking, shown, ghost } = useGooseAnimation(state);
   const busy = rolling || walking;
+  useShownBoard(state.board ?? 'classic');
   useEffect(() => onBusy?.(busy), [busy, onBusy]);
   const tumble = useTumble(rolling, state.last?.dice.length ?? 2);
   useEffect(() => {

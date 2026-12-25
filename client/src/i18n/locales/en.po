@@ -11225,16 +11225,12 @@ msgid "Roll the two dice and be the first to reach square 63, with the exact num
 msgstr "Roll the two dice and be the first to reach square 63, with the exact number."
 
 #: src/games/goose/GooseRules.tsx
-msgid "Be the first to reach square {goal}, at the end of the spiral path."
-msgstr "Be the first to reach square {goal}, at the end of the spiral path."
-
-#: src/games/goose/GooseRules.tsx
-msgid "2 to 4 players, each with a pawn. In turn you roll the two dice and move forward as many squares as their sum. Some squares have an effect:"
-msgstr "2 to 4 players, each with a pawn. In turn you roll the two dice and move forward as many squares as their sum. Some squares have an effect:"
-
-#: src/games/goose/GooseRules.tsx
 msgid "To finish you need the <0>exact</0> number: extra steps are walked backwards, bouncing off the finish."
 msgstr "To finish you need the <0>exact</0> number: extra steps are walked backwards, bouncing off the finish."
+
+#: src/games/goose/GooseRules.tsx
+msgid "Whoever must stay still misses their turn: the dice pass to the next player."
+msgstr "Whoever must stay still misses their turn: the dice pass to the next player."
 
 #: src/games/goose/GooseRules.tsx
 msgid "<0>Goose</0> ({geese}): move again by the same number, doubling your roll."
@@ -11277,16 +11273,28 @@ msgid "<0>Well</0>: you're stuck until another player falls in and frees you, {w
 msgstr "<0>Well</0>: you're stuck until another player falls in and frees you, {well} turns at most."
 
 #: src/games/goose/GooseRules.tsx
-msgid "Whoever must stay still misses their turn: the dice pass to the next player."
-msgstr "Whoever must stay still misses their turn: the dice pass to the next player."
+msgid "You can roll 3 times per turn at most."
+msgstr "You can roll 3 times per turn at most."
+
+#: src/games/goose/GooseRules.tsx
+msgid "Be the first to reach square {goal}, at the end of the spiral path."
+msgstr "Be the first to reach square {goal}, at the end of the spiral path."
+
+#: src/games/goose/GooseRules.tsx
+msgid "Be the first to reach square {goal}, at the end of the path."
+msgstr "Be the first to reach square {goal}, at the end of the path."
+
+#: src/games/goose/GooseRules.tsx
+msgid "2 to 4 players, each with a pawn. In turn you roll the two dice and move forward as many squares as their sum. Some squares have an effect:"
+msgstr "2 to 4 players, each with a pawn. In turn you roll the two dice and move forward as many squares as their sum. Some squares have an effect:"
 
 #: src/games/goose/GooseRules.tsx
 msgid "Effects also apply when you land there with a goose or by bouncing."
 msgstr "Effects also apply when you land there with a goose or by bouncing."
 
 #: src/games/goose/GooseRules.tsx
-msgid "These are the squares of the classic board. With “Choose a board” you can play on another one, with its own bonuses (green) and penalties (red):"
-msgstr "These are the squares of the classic board. With “Choose a board” you can play on another one, with its own bonuses (green) and penalties (red):"
+msgid "Effects also apply when you land there by moving again or bouncing, but not when another square sends you there."
+msgstr "Effects also apply when you land there by moving again or bouncing, but not when another square sends you there."
 
 #: src/games/goose/GooseRules.tsx
 msgid "The first to land exactly on square {goal} wins. There are no points: only finishing counts."

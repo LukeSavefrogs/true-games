@@ -20,6 +20,7 @@ import { useMarathon } from '../../marathon/context';
 import { SetupButton } from '../../marathon/SetupButton';
 import { COLOR_NAMES } from '../ludo/geometry';
 import { GooseBoard } from './GooseBoard';
+import { useShownBoard } from './shownBoard';
 import { GooseTable } from './GooseTable';
 import { Button } from '../../components/ui/Button';
 
@@ -37,9 +38,7 @@ export function GooseLocal({ mode }: { mode: LocalMode }) {
         <div className="card stack center">
           {vsCpu && <h2>{t`Practice against the computer`}</h2>}
           <GameOptionsForm defs={GOOSE_OPTIONS} values={options} onChange={setOptions} />
-          <div className="goose-preview">
-            <GooseBoard state={goose.setup([], options)} shown={[]} active={null} colorOf={(i) => i} />
-          </div>
+          <Preview options={options} />
           {!vsCpu && <h2>{t`How many players?`}</h2>}
           <div className="row">
             {vsCpu && <Button className="btn primary" onClick={() => setCount(2)}>{t`Play`}</Button>}
@@ -66,6 +65,17 @@ export function GooseLocal({ mode }: { mode: LocalMode }) {
         onChange={marathon ? undefined : () => setCount(null)}
       />
     </SaveScope>
+  );
+}
+
+/** The board being chosen. */
+function Preview({ options }: { options: GameOptions }) {
+  const state = goose.setup([], options);
+  useShownBoard(state.board ?? 'classic');
+  return (
+    <div className="goose-preview">
+      <GooseBoard state={state} shown={[]} active={null} colorOf={(i) => i} />
+    </div>
   );
 }
 

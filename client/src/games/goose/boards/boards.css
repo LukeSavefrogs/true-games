@@ -129,6 +129,7 @@
 
 /* The board shown while choosing it. */
 .goose-preview {
+  margin-inline: auto;
   width: min(60vw, 230px, 42dvh);
 }
 .goose-preview .goose-board {
@@ -136,31 +137,22 @@
   min-width: 0;
 }
 
-.goose-boards-rules {
-  display: grid;
-  gap: 0.5rem;
-  margin-top: 0.8rem;
-}
-.goose-boards-rules summary {
-  cursor: pointer;
-  font-weight: 700;
-  padding: 0.6rem 0;
-}
-.goose-boards-rules .rules-tiles svg {
+.goose-board-rules > :is(.bonus, .malus, .special) > svg {
   color: #2d2843;
   border-radius: 8px;
   padding: 3px;
 }
-.goose-boards-rules .bonus svg {
+.goose-board-rules > .bonus > svg {
   background: #c3ecd2;
 }
-.goose-boards-rules .malus svg {
+.goose-board-rules > .malus > svg {
   background: #ffd0bf;
 }
-.goose-boards-rules .special {
+/* What holds for the whole board takes a whole row. */
+.goose-board-rules > li:not(.bonus, .malus) {
   grid-column: 1 / -1;
 }
-.goose-boards-rules .special svg {
+.goose-board-rules > .special > svg {
   background: #ffe08a;
 }
 
