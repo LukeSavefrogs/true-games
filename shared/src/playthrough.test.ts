@@ -249,6 +249,7 @@ const cases = [
       { building: 'landing', bankruptcy: 'bank', theme: 'sweets' },
       { theme: 'arcade' },
       { theme: 'japan' },
+      { theme: 'forest' },
     ],
     cpu: (s: BoardRentState, p: PlayerId) => boardRentCpuMove(s, p),
     // Auctions: the next one who can still bid.

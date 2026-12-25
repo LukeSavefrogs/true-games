@@ -7,7 +7,7 @@ import { BOARD_RENT_CARDS, BOARD_RENT_SQUARES, type BoardRentDeck } from './boar
  * theme (icons, colours, the other words) is in the client.
  */
 
-export type BoardRentThemeId = 'classic' | 'sweets' | 'arcade' | 'japan';
+export type BoardRentThemeId = 'classic' | 'sweets' | 'arcade' | 'japan' | 'forest';
 
 export interface BoardRentTheme {
   label: string;
@@ -322,7 +322,112 @@ const japan: BoardRentTheme = {
   pawns: 8,
 };
 
-export const BOARD_RENT_THEMES: Readonly<Record<BoardRentThemeId, BoardRentTheme>> = { classic, sweets, arcade, japan };
+const forest: BoardRentTheme = {
+  label: msg('Enchanted Forest'),
+  squares: [
+    msg('Forest Spring'),
+    msg('Bramble Bush'),
+    msg('Potions and Secrets'),
+    msg("Badger's Den"),
+    msg('Offering to the Forest Spirits'),
+    msg('Wooden Bridge'),
+    msg('Silver Brook'),
+    msg('Forest Surprises'),
+    msg('Dandelion Meadow'),
+    msg('Birch Grove'),
+    msg('Passing By / In the Cobweb'),
+    msg('Fairy Garden'),
+    msg('Water Mill'),
+    msg('Mushroom Corner'),
+    msg('Water Lily Pond'),
+    msg('Firefly Trail'),
+    msg('Withered Oak'),
+    msg('Potions and Secrets'),
+    msg('Firefly Falls'),
+    msg('Moss Cave'),
+    msg('Mossy Clearing'),
+    msg("Druids' Circle"),
+    msg('Forest Surprises'),
+    msg('Hanging Bridge'),
+    msg('Deer Glade'),
+    msg('Stream Ford'),
+    msg('Owl Tower'),
+    msg('Wild Greenhouse'),
+    msg('Great Beehive'),
+    msg('Moon Tree'),
+    msg('A Spell! Into the Cobweb'),
+    msg('Elven Citadel'),
+    msg('Amber Wood'),
+    msg('Potions and Secrets'),
+    msg('Wind Sanctuary'),
+    msg('Ivy Arch'),
+    msg('Forest Surprises'),
+    msg('Thousand-Year Oak'),
+    msg("Guardian's Tithe"),
+    msg('Heart of the Forest'),
+  ],
+  cards: {
+    chance: [
+      msg('Go to the Forest Spring! (Collect 200 Golden Acorns).'),
+      msg(
+        'A spell! Go straight into the Cobweb without passing the Forest Spring and without collecting the 200 Golden Acorns.',
+      ),
+      msg('Silver scissors (Leave the Cobweb for free): keep this card until you need it (you can also sell it).'),
+      msg('Fairy dance: go to the Fairy Garden. (If you pass the Forest Spring, collect 200 Golden Acorns).'),
+      msg('Run to the Heart of the Forest! (If you pass the Forest Spring, collect 200 Golden Acorns).'),
+      msg(
+        'Fair wind: move on to the nearest Trail (or Bridge). If it is free you can buy it; if it has an owner, pay double the normal rent.',
+      ),
+      msg('Misty trail: go back 3 squares.'),
+      msg('Fine for too many muddy footprints: pay 15 Golden Acorns.'),
+      msg('Plentiful harvest: the forest gives you a dividend of 50 Golden Acorns.'),
+      msg(
+        'Repairs after the storm: pay 25 Acorns for each Mushroom Cottage and 100 Acorns for each Tree House you own.',
+      ),
+      msg('You have been named Keeper of the Forest: pay 50 Golden Acorns to each other player.'),
+      msg('Your lantern guides the forest: collect 150 Golden Acorns.'),
+      msg('Call of the glade: go to the Deer Glade. (If you pass the Forest Spring, collect 200 Golden Acorns).'),
+      msg(
+        'Breeze in the branches: move on to the nearest Trail (or Bridge). If it is free you can buy it; if it has an owner, pay double the normal rent.',
+      ),
+      msg(
+        'Water or honey supplies: move on to the Water Mill or the Great Beehive (the nearest one). If it is free you can buy it; if it has an owner, throw the dice and pay 10 times the result in Golden Acorns.',
+      ),
+      msg('Sunset walk: go to the Wooden Bridge. (If you pass the Forest Spring, collect 200 Golden Acorns).'),
+    ],
+    chest: [
+      msg('Go to the Forest Spring! (Collect 200 Golden Acorns).'),
+      msg(
+        'A spell! Go straight into the Cobweb without passing the Forest Spring and without collecting the 200 Golden Acorns.',
+      ),
+      msg('Silver scissors (Leave the Cobweb for free): keep this card until you need it (you can also sell it).'),
+      msg('You find a treasure among the roots: collect 200 Golden Acorns.'),
+      msg('Antidote to the brambles: pay 50 Golden Acorns.'),
+      msg('Sale of rare berries: collect 50 Golden Acorns.'),
+      msg('Solstice feast: collect 10 Golden Acorns from each other player.'),
+      msg('Honey refund from the Great Beehive: collect 20 Golden Acorns.'),
+      msg('Herbalism lesson: pay 50 Golden Acorns.'),
+      msg('Inheritance from the ancient druid: collect 100 Golden Acorns.'),
+      msg('Second place in the firefly race: collect 10 Golden Acorns.'),
+      msg(
+        'Care of roots and leaves: pay 40 Acorns for each Mushroom Cottage and 115 Acorns for each Tree House you own.',
+      ),
+      msg('Your potion of light is famous: collect 100 Golden Acorns.'),
+      msg('Purchase of ancient seeds: pay 100 Golden Acorns.'),
+      msg('Advice on a custom-made spell: collect 25 Golden Acorns.'),
+      msg('Go back to the Bramble Bush (without collecting the 200 Golden Acorns of the Forest Spring).'),
+    ],
+  },
+  pawns: 8,
+};
+
+export const BOARD_RENT_THEMES: Readonly<Record<BoardRentThemeId, BoardRentTheme>> = {
+  classic,
+  sweets,
+  arcade,
+  japan,
+  forest,
+};
 
 export const isBoardRentTheme = (id: unknown): id is BoardRentThemeId =>
   typeof id === 'string' && Object.hasOwn(BOARD_RENT_THEMES, id);
