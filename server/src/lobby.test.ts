@@ -440,6 +440,22 @@ describe('games', () => {
     expect([room.status, room.state, room.gone]).toEqual(['lobby', null, []]);
   });
 
+  it("doesn't count telling the others about an offer as a move", () => {
+    const { lobby, hooks } = setup();
+    const room = created(lobby, 'boardrent');
+    join(lobby, room, 'b');
+    lobby.start('host');
+    for (const id of ['host', 'b']) lobby.move(id, { type: 'ready' });
+    const { turnAt, movedAt } = room;
+    const seconds = room.clock.seconds;
+    vi.advanceTimersByTime(60_000);
+    hooks.changed.mockClear();
+    const turn = room.game.currentPlayer(room.state)!;
+    expect(lobby.move(turn, { type: 'writing', on: true })).toBeNull();
+    expect(hooks.changed).toHaveBeenCalled();
+    expect([room.turnAt, room.movedAt, room.clock.seconds]).toEqual([turnAt, movedAt, seconds]);
+  });
+
   it('pauses the game clock while nobody moves (anti-AFK)', () => {
     const { lobby, hooks } = setup();
     const room = created(lobby);

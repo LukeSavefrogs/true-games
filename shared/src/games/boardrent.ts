@@ -1195,6 +1195,8 @@ export const boardrent: TurnBasedGame<BoardRentState, BoardRentMove> = {
     }
   },
 
+  isStatus: (move) => move.type === 'writing',
+
   applyMove(prev, move, player) {
     const s = clone(prev);
     const me = s.players.indexOf(player);
