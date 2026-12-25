@@ -38,6 +38,16 @@ describe('single-player missions', () => {
     expect(res.added).toBe(0);
   });
 
+  it('keeps the levels cleared, for the missions that ask for them', async () => {
+    const bricks = { id: 'game-0008', gameId: 'brickbreaker', level: 'hard', won: false, score: 9000, seconds: 900 };
+    await db.recordSolo('guest-4', 'Dora', [{ ...bricks, gameId: 'brickbreaker', cleared: 7 }]);
+    const { missions } = await db.syncMissions('guest-4');
+    const of = (id: string) => missions.find((m) => m.id === `solo-brickbreaker-${id}`);
+    expect(of('level-5')).toMatchObject({ current: 5, done: true });
+    expect(of('level-10')).toMatchObject({ current: 7, done: false });
+    expect(of('hard-level-10')).toMatchObject({ current: 7, done: false });
+  });
+
   it('refuses more play time than the real time since the previous games', async () => {
     await db.recordSolo('guest-2', 'Bruno', [game('game-0003', 10, 60)]);
     const res = await db.recordSolo('guest-2', 'Bruno', [game('game-0004', 10, 30), game('game-0005', 10, 600)]);

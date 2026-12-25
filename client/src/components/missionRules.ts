@@ -137,6 +137,8 @@ export function missionText(goal: Goal): string {
       return `${gameName(goal.gameId)}: ${SOLO_TEXTS[goal.gameId].total(goal.count)}`;
     case 'soloBest':
       return `${gameName(goal.gameId)}: ${SOLO_TEXTS[goal.gameId].best(goal.count)}${levelSuffix(goal.gameId, goal)}`;
+    case 'soloCleared':
+      return t`${ph({ game: gameName(goal.gameId) })}: clear level ${ph({ number: goal.count })}${ph({ level: levelSuffix(goal.gameId, goal) })}`;
     case 'soloFast':
       return t`${ph({ game: gameName(goal.gameId) })}: win a game within ${ph({ time: formatSeconds(goal.seconds) })}${ph({ level: levelSuffix(goal.gameId, goal) })}`;
     case 'soloFewest':

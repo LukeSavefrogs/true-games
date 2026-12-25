@@ -6064,6 +6064,10 @@ msgid "{game}: play for {time}"
 msgstr "{game}: play for {time}"
 
 #: src/components/missionRules.ts
+msgid "{game}: clear level {number}{level}"
+msgstr "{game}: clear level {number}{level}"
+
+#: src/components/missionRules.ts
 msgid "{game}: win a game within {time}{level}"
 msgstr "{game}: win a game within {time}{level}"
 

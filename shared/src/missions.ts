@@ -60,6 +60,8 @@ export type Goal =
   | { kind: 'soloScore'; gameId: SoloResultGameId; count: number }
   /** Single-player: score `count` in one game (at `level` or `minLevel`, as for soloGames). */
   | { kind: 'soloBest'; gameId: SoloResultGameId; count: number; level?: string; minLevel?: string }
+  /** Single-player: clear the level number `count` (at `level` or `minLevel`, as for soloGames), in games made of levels. */
+  | { kind: 'soloCleared'; gameId: SoloResultGameId; count: number; level?: string; minLevel?: string }
   /** Single-player: win a game (at `level` or `minLevel`, as for soloGames) within `seconds`. */
   | { kind: 'soloFast'; gameId: SoloResultGameId; seconds: number; level?: string; minLevel?: string }
   /** Single-player: win a game (at `level` or `minLevel`, as for soloGames) with a score of `count` or less (e.g. moves). */
@@ -253,19 +255,27 @@ export const SOLO_MISSIONS: Record<SoloResultGameId, readonly { id: string; goal
     { id: 'time-120', goal: { kind: 'soloPlaytime', gameId: 'brickbreaker', minutes: 120 }, reward: 80 },
     { id: 'best-1000', goal: { kind: 'soloBest', gameId: 'brickbreaker', count: 1000 }, reward: 10 },
     { id: 'best-5000', goal: { kind: 'soloBest', gameId: 'brickbreaker', count: 5000 }, reward: 30 },
-    { id: 'best-12000', goal: { kind: 'soloBest', gameId: 'brickbreaker', count: 12000 }, reward: 80 },
-    { id: 'best-25000', goal: { kind: 'soloBest', gameId: 'brickbreaker', count: 25000 }, reward: 150 },
-    { id: 'points-50000', goal: { kind: 'soloScore', gameId: 'brickbreaker', count: 50000 }, reward: 50 },
-    { id: 'points-250000', goal: { kind: 'soloScore', gameId: 'brickbreaker', count: 250000 }, reward: 150 },
+    { id: 'best-15000', goal: { kind: 'soloBest', gameId: 'brickbreaker', count: 15000 }, reward: 80 },
+    { id: 'best-35000', goal: { kind: 'soloBest', gameId: 'brickbreaker', count: 35000 }, reward: 150 },
+    { id: 'points-75000', goal: { kind: 'soloScore', gameId: 'brickbreaker', count: 75000 }, reward: 50 },
+    { id: 'points-350000', goal: { kind: 'soloScore', gameId: 'brickbreaker', count: 350000 }, reward: 150 },
+    { id: 'level-5', goal: { kind: 'soloCleared', gameId: 'brickbreaker', count: 5 }, reward: 20 },
+    { id: 'level-10', goal: { kind: 'soloCleared', gameId: 'brickbreaker', count: 10 }, reward: 50 },
+    { id: 'level-15', goal: { kind: 'soloCleared', gameId: 'brickbreaker', count: 15 }, reward: 120 },
     {
       id: 'medium-games-20',
       goal: { kind: 'soloGames', gameId: 'brickbreaker', count: 20, minLevel: 'medium' },
       reward: 30,
     },
     {
-      id: 'hard-best-12000',
-      goal: { kind: 'soloBest', gameId: 'brickbreaker', count: 12000, level: 'hard' },
+      id: 'hard-best-15000',
+      goal: { kind: 'soloBest', gameId: 'brickbreaker', count: 15000, level: 'hard' },
       reward: 150,
+    },
+    {
+      id: 'hard-level-10',
+      goal: { kind: 'soloCleared', gameId: 'brickbreaker', count: 10, level: 'hard' },
+      reward: 100,
     },
   ],
   // The score is the points of a game; the level is the board, all of them count.
@@ -492,6 +502,8 @@ function measure(
       return soloOf(goal.gameId).reduce((s, r) => s + r.score, 0);
     case 'soloBest':
       return soloOf(goal.gameId, goal).reduce((best, r) => Math.max(best, r.score), 0);
+    case 'soloCleared':
+      return soloOf(goal.gameId, goal).reduce((best, r) => Math.max(best, r.cleared ?? 0), 0);
     case 'soloFast':
       return soloOf(goal.gameId, goal).some((r) => r.won && r.seconds > 0 && r.seconds <= goal.seconds) ? 1 : 0;
     case 'soloFewest':
