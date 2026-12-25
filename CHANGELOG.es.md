@@ -19,6 +19,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 - **No disponible**: un nuevo interruptor en el perfil, para jugar sin que te molesten. Tus amigos ven **No disponible** en rojo en lugar de saber si estás en línea o en partida, y nadie puede enviarte invitaciones ni solicitudes de amistad. Se desactiva cuando cierras el sitio.
 - **Cambio de anfitrión**: el anfitrión de una sala puede pasar el papel a otro jugador, que desde ese momento elige las reglas y empieza la partida. Mientras esperas la partida, toca la corona junto a su nombre.
 - **Secretos de papel**: **Exportar como imagen** convierte una historia en una foto de su papel, para descargarla o compartirla con tus amigos. Los nombres aparecen solo si los muestra el anfitrión.
+- **Lluvia de bloques**: **Guardar** aparta la pieza que cae y la cambia más adelante, una vez por pieza. Toca su recuadro debajo del tablero, o pulsa C o Shift.
 
 ### Cambiado
 
@@ -36,7 +37,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 - **Lista de juegos**: la búsqueda y **Filtros** quedan a la vista mientras te desplazas por los juegos.
 - **Misiones**: cada juego en línea tiene ahora tres logros, y tres desafíos contrarreloj si tiene ganador, en lugar de uno. En el perfil están agrupadas por juego, toca un juego para abrir o cerrar sus misiones.
 - **Board Rent**: cada mazo tiene ahora 16 cartas en lugar de 12. Entre las nuevas, una te lleva a la próxima compañía, donde pagas 10 veces una nueva tirada de dados, y otra te devuelve a Vicolo Corto. La carta de Corso Roma ahora te lleva a Via Marconi.
-- **Lluvia de bloques**: un botón encima del tablero pone el juego en pausa, y desde la pausa puedes cambiar los controles, pero ya no empezar una partida nueva. El tablero es más grande, porque la siguiente pieza está en la barra de arriba y el botón para ir más rápido está debajo del tablero. Los puntos de cada línea aparecen al completarla y con el móvil en horizontal todo queda a la vista. Al mantener pulsada una flecha la pieza se mueve más rápido, y los movimientos hechos mientras una línea desaparece ya no se pierden. Si sales a mitad de la partida con un nuevo récord, se guarda.
+- **Lluvia de bloques**: un botón encima del tablero pone el juego en pausa, y desde la pausa puedes cambiar los controles, pero ya no empezar una partida nueva. El tablero es más grande, porque la siguiente pieza está en la barra de arriba y los botones para ir más rápido y para soltar la pieza de golpe están debajo del tablero. Los puntos de cada línea aparecen al completarla y con el móvil en horizontal todo queda a la vista. Al mantener pulsada una flecha la pieza se mueve más rápido, y los movimientos hechos mientras una línea desaparece ya no se pierden. Si sales a mitad de la partida con un nuevo récord, se guarda.
 
 ### Corregido
 

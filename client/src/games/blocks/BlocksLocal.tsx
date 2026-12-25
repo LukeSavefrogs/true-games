@@ -10,12 +10,14 @@ import {
   SOLO_MAX_SCORE,
   blocksFall,
   blocksHardDrop,
+  blocksHold,
   blocksLock,
   blocksPieceCells,
   blocksRotate,
   blocksSetup,
   blocksShift,
   blocksStepMs,
+  type BlocksKind,
   type BlocksLevel,
   type BlocksLock,
   type BlocksState,
@@ -68,9 +70,10 @@ const KEYS: Record<string, Action> = {
   d: 'right',
   s: 'down',
   w: 'rotate',
+  c: 'hold',
 };
 
-type Action = 'left' | 'right' | 'down' | 'rotate' | 'rotateBack' | 'drop';
+type Action = 'left' | 'right' | 'down' | 'rotate' | 'rotateBack' | 'drop' | 'hold';
 
 const readControls = (): Controls => (localStorage.getItem(CONTROLS_KEY) === 'buttons' ? 'buttons' : 'swipe');
 
@@ -133,7 +136,7 @@ export function BlocksLocal() {
           {controls === 'swipe' && (
             <p className="hint blocks-touch-hint">{t`Tap to rotate, drag to move, swipe down quickly to drop`}</p>
           )}
-          <p className="hint blocks-keys-hint">{t`Arrows to move and rotate, space bar to drop, P to pause`}</p>
+          <p className="hint blocks-keys-hint">{t`Arrows to move and rotate, space bar to drop, C to hold the piece, P to pause`}</p>
           <Button className="btn primary" onClick={() => setPlaying(true)}>
             {t`Start`}
           </Button>
@@ -383,6 +386,15 @@ function BlocksGame({ level, record, controls, onControls, onScore, onChange }: 
       landedRef.current(r, { ...s, piece: { ...s.piece, y: s.piece.y + r.rows } });
       return true;
     }
+    if (a === 'hold') {
+      const swapped = blocksHold(s);
+      if (!swapped) return false;
+      resting.current = null;
+      show(swapped);
+      playSound('place', 0, 0.3);
+      scheduleRef.current();
+      return true;
+    }
     const next =
       a === 'left'
         ? blocksShift(s, -1)
@@ -419,12 +431,17 @@ function BlocksGame({ level, record, controls, onControls, onScore, onChange }: 
   actRef.current = act;
 
   const held = useRepeat(act);
+  /** Shift is down, with no key of a shortcut (e.g. Shift+Tab) after it. */
+  const shift = useRef(false);
 
   // Keyboard, with both controls (e.g. on a computer).
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.ctrlKey || e.metaKey || e.altKey || dialogOpen()) return;
       const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+      const plain = !(e.ctrlKey || e.metaKey || e.altKey || dialogOpen());
+      if (key === 'Shift') shift.current = plain && (shift.current || !e.repeat);
+      else if (!plain || !KEYS[key]) shift.current = false;
+      if (!plain) return;
       if (key === 'p' || key === 'Escape') {
         if (pausedRef.current) resume();
         else pauseRef.current();
@@ -441,10 +458,18 @@ function BlocksGame({ level, record, controls, onControls, onScore, onChange }: 
       else act(a);
     };
     const onKeyUp = (e: KeyboardEvent) => {
+      // On release, when it's sure that Shift was pressed for itself.
+      if (e.key === 'Shift') {
+        if (shift.current && !dialogOpen()) act('hold');
+        shift.current = false;
+      }
       const a = KEYS[e.key.length === 1 ? e.key.toLowerCase() : e.key];
       if (a) held.stop(a);
     };
-    const onBlur = () => held.stop();
+    const onBlur = () => {
+      shift.current = false;
+      held.stop();
+    };
     window.addEventListener('keydown', onKey);
     window.addEventListener('keyup', onKeyUp);
     window.addEventListener('blur', onBlur);
@@ -455,7 +480,11 @@ function BlocksGame({ level, record, controls, onControls, onScore, onChange }: 
     };
   });
 
-  const swipe = useSwipe(act, () => current.current.pieces, controls === 'swipe');
+  const swipe = useSwipe(
+    act,
+    () => current.current.pieces * 2 + (current.current.swapped ? 1 : 0),
+    controls === 'swipe',
+  );
 
   /** The band of the screen with the well and its controls. */
   const zone = useRef<HTMLDivElement>(null);
@@ -502,6 +531,9 @@ function BlocksGame({ level, record, controls, onControls, onScore, onChange }: 
 
   const shown = clearing?.shown ?? state;
   const best = Math.max(record, state.score);
+  // While a line disappears a tap is kept for the next piece, which can always be swapped.
+  const cantHold = (state.swapped && !clearing) || paused || state.over;
+  const hold = <HoldButton kind={state.hold} disabled={cantHold} onAct={act} />;
   return (
     <div className={`game-area blocks-area blocks-${controls}`}>
       {/* All in one row, to leave the height to the well. */}
@@ -546,9 +578,13 @@ function BlocksGame({ level, record, controls, onControls, onScore, onChange }: 
               </div>
             )}
           </div>
-          {/* With swipes, held down it makes the piece fall faster. */}
+          {/* With swipes only what a gesture can't do, or not as handily. */}
           {controls === 'swipe' && (
-            <PadButton action="down" label={t`Faster`} onAct={act} repeat className="btn blocks-fast" />
+            <div className="blocks-foot">
+              {hold}
+              <PadButton action="down" label={t`Faster`} onAct={act} repeat className="btn blocks-fast" />
+              <PadButton action="drop" label={t`Drop`} onAct={act} className="btn blocks-drop" />
+            </div>
           )}
           {paused && !state.over && (
             <div className="blocks-pause">
@@ -568,6 +604,7 @@ function BlocksGame({ level, record, controls, onControls, onScore, onChange }: 
             <PadButton action="left" label={t`Left`} onAct={act} repeat />
             <PadButton action="rotate" label={t`Rotate`} onAct={act} />
             <PadButton action="right" label={t`Right`} onAct={act} repeat />
+            {hold}
             <PadButton action="down" label={t`Down`} onAct={act} repeat />
             <PadButton action="drop" label={t`Drop`} onAct={act} />
           </div>
@@ -711,6 +748,39 @@ function useRepeat(act: (a: Action, again?: boolean) => boolean) {
   });
   useEffect(() => () => held.stop(), [held]);
   return held;
+}
+
+/** The piece kept aside: a tap swaps it with the falling one. */
+function HoldButton({
+  kind,
+  disabled,
+  onAct,
+}: {
+  kind: BlocksKind | null;
+  disabled: boolean;
+  onAct: (a: Action) => boolean;
+}) {
+  return (
+    <Button
+      className="blocks-key blocks-hold"
+      disabled={disabled}
+      // Keeps the focus, like the pause button.
+      focusableWhenDisabled
+      onPointerDown={(e) => {
+        e.preventDefault();
+        onAct('hold');
+      }}
+      // Keyboard (Enter or Space on the button).
+      onClick={(e) => e.detail === 0 && onAct('hold')}
+    >
+      <small>
+        {kind
+          ? t({ message: 'Swap', context: 'with the piece kept aside' })
+          : t({ message: 'Hold', context: 'keep a piece aside' })}
+      </small>
+      {kind && <BlocksPieceView kind={kind} />}
+    </Button>
+  );
 }
 
 const PAD_ICONS = { left: ChevronLeft, right: ChevronRight, down: ChevronDown, rotate: RotateCw, drop: ChevronsDown };

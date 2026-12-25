@@ -251,12 +251,22 @@
   }
 }
 
-/* Under the well, by the thumb: held down, the piece falls faster. */
-.blocks-fast {
+/* Under the well, by the thumb: held down, the piece falls faster; the other drops it. */
+.blocks-fast,
+.blocks-drop {
   justify-content: center;
-  width: min(100%, 400px);
+  flex: 1;
   height: 2.75rem;
   margin: 0;
+}
+.blocks-foot {
+  display: flex;
+  gap: 0.6rem;
+  width: min(100%, 400px);
+}
+.blocks-foot > .blocks-hold {
+  flex: 1;
+  height: 2.75rem;
 }
 .blocks-piece {
   display: grid;
@@ -294,10 +304,10 @@
 
 .blocks-pad {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-template-areas:
     "left rotate right"
-    "down drop drop";
+    "hold down drop";
   gap: 0.45rem;
   width: min(100%, 340px);
   margin-inline: auto;
@@ -318,6 +328,37 @@
 }
 .blocks-key:active {
   background: color-mix(in srgb, var(--accent) 14%, var(--card));
+}
+.blocks-key:disabled,
+.blocks-key[data-disabled] {
+  opacity: 0.5;
+  cursor: default;
+}
+/* The piece kept aside, like the next one. */
+.blocks-hold {
+  --blocks-size: 0.75rem;
+  grid-area: hold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0 0.3rem;
+}
+.blocks-hold small {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+/* As narrow as the buttons around it: the piece goes under the name. */
+.blocks-key.blocks-hold {
+  flex-direction: column;
+  gap: 0.25rem;
+  line-height: 1;
+}
+.blocks-key.blocks-hold .blocks-piece {
+  min-height: 0;
+}
+.blocks-key.blocks-hold small {
+  font-size: 0.72rem;
 }
 .blocks-key-left {
   grid-area: left;
@@ -371,9 +412,15 @@
     width: auto;
     min-width: 0;
   }
-  .blocks-table > .blocks-fast {
-    width: 5.6rem;
-    height: 4.85rem;
+  .blocks-foot {
+    flex-direction: column;
+    width: 6.4rem;
+  }
+  .blocks-foot > .blocks-hold,
+  .blocks-foot > .blocks-fast,
+  .blocks-foot > .blocks-drop {
+    flex: none;
+    height: 4.5rem;
   }
   .blocks-zone > .blocks-pad {
     width: 13rem;

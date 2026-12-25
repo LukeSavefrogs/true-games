@@ -19,6 +19,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 - **Non disponibile**: un nuovo interruttore nel profilo, per giocare senza essere disturbato. I tuoi amici vedono **Non disponibile** in rosso invece di sapere se sei online o in partita, e nessuno può mandarti inviti o richieste di amicizia. Si disattiva quando chiudi il sito.
 - **Cambio dell'host**: chi è l'host di una stanza può passare il ruolo a un altro giocatore, che da quel momento sceglie le regole e avvia la partita. Mentre aspetti la partita, tocca la corona accanto al suo nome.
 - **Segreti di carta**: **Esporta come immagine** trasforma una storia in una foto del suo foglietto, da scaricare o condividere con gli amici. I nomi ci sono solo se l'host li mostra.
+- **Pioggia di blocchi**: **Tieni** mette da parte il pezzo che cade e lo scambia più avanti, una volta per pezzo. Tocca il riquadro sotto il campo, o premi C o Shift.
 
 ### Modificato
 
@@ -36,7 +37,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 - **Elenco dei giochi**: la ricerca e **Filtri** restano in vista mentre scorri i giochi.
 - **Missioni**: ogni gioco online ora ha tre traguardi, e tre sfide a tempo se ha un vincitore, invece di uno. Nel profilo sono divise per gioco, tocca un gioco per aprire o chiudere le sue missioni.
 - **Board Rent**: ogni mazzo ha ora 16 carte invece di 12. Tra le nuove, una ti porta alla prossima società, dove paghi 10 volte un nuovo lancio dei dadi, e una ti riporta a Vicolo Corto. La carta per Corso Roma ora ti manda in Via Marconi.
-- **Pioggia di blocchi**: un tasto sopra il campo mette in pausa il gioco, e dalla pausa puoi cambiare i comandi, ma non più iniziare una nuova partita. Il campo è più grande, perché il prossimo pezzo sta nella barra in alto e il tasto per andare più veloce è sotto il campo. I punti di ogni riga compaiono quando la completi e con il telefono in orizzontale tutto resta in vista. Tenendo premuta una freccia il pezzo si sposta più in fretta, e le mosse fatte mentre una riga sparisce non vanno più perse. Se esci a metà partita con un nuovo record, viene salvato.
+- **Pioggia di blocchi**: un tasto sopra il campo mette in pausa il gioco, e dalla pausa puoi cambiare i comandi, ma non più iniziare una nuova partita. Il campo è più grande, perché il prossimo pezzo sta nella barra in alto e i tasti per andare più veloce e per far cadere subito il pezzo sono sotto il campo. I punti di ogni riga compaiono quando la completi e con il telefono in orizzontale tutto resta in vista. Tenendo premuta una freccia il pezzo si sposta più in fretta, e le mosse fatte mentre una riga sparisce non vanno più perse. Se esci a metà partita con un nuovo record, viene salvato.
 
 ### Corretto
 

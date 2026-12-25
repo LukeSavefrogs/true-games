@@ -19,6 +19,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Unavailable**: a new switch in the profile, to play without being disturbed. Your friends see **Unavailable** in red instead of whether you're online or in a game, and nobody can send you invites or friend requests. It turns off when you close the site.
 - **Change host**: whoever hosts a room can pass the role to another player, who then chooses the rules and starts the game. While you wait for the game, tap the crown next to their name.
 - **Paper Secrets**: **Export as image** turns a story into a picture of its sheet, to download or share with your friends. The names are in it only if the host shows them.
+- **Block Rain**: **Hold** keeps the falling piece aside and swaps it later, once per piece. Tap its box under the board, or press C or Shift.
 
 ### Changed
 
@@ -36,7 +37,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Game list**: the search and **Filters** stay in sight while you scroll the games.
 - **Missions**: every online game now has three milestones, and three timed challenges if it has a winner, instead of one. In the profile they are grouped by game, tap a game to open or close its missions.
 - **Board Rent**: each deck now has 16 cards instead of 12. Among the new ones, one takes you to the next utility, where you pay 10 times a new throw of the dice, and one takes you back to Vicolo Corto. The card to Corso Roma now takes you to Via Marconi.
-- **Block Rain**: a button above the board pauses the game, and from the pause you can change the controls, but no longer start a new game. The board is bigger, because the next piece is in the bar at the top and the button to go faster is below the board. The points of each line show when you clear it, and with the phone on its side everything stays in sight. Holding an arrow key moves the piece faster, and moves made while a line disappears are no longer lost. If you leave halfway with a new record, it is saved.
+- **Block Rain**: a button above the board pauses the game, and from the pause you can change the controls, but no longer start a new game. The board is bigger, because the next piece is in the bar at the top and the buttons to go faster and to drop the piece at once are below the board. The points of each line show when you clear it, and with the phone on its side everything stays in sight. Holding an arrow key moves the piece faster, and moves made while a line disappears are no longer lost. If you leave halfway with a new record, it is saved.
 
 ### Fixed
 

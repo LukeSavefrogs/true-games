@@ -6503,8 +6503,8 @@ msgid "Tap to rotate, drag to move, swipe down quickly to drop"
 msgstr "Tap to rotate, drag to move, swipe down quickly to drop"
 
 #: src/games/blocks/BlocksLocal.tsx
-msgid "Arrows to move and rotate, space bar to drop, P to pause"
-msgstr "Arrows to move and rotate, space bar to drop, P to pause"
+msgid "Arrows to move and rotate, space bar to drop, C to hold the piece, P to pause"
+msgstr "Arrows to move and rotate, space bar to drop, C to hold the piece, P to pause"
 
 #: src/games/blocks/BlocksLocal.tsx
 #: src/games/snake/SnakeLocal.tsx
@@ -6543,6 +6543,10 @@ msgid "Faster"
 msgstr "Faster"
 
 #: src/games/blocks/BlocksLocal.tsx
+msgid "Drop"
+msgstr "Drop"
+
+#: src/games/blocks/BlocksLocal.tsx
 msgid "Paused"
 msgstr "Paused"
 
@@ -6570,10 +6574,6 @@ msgid "Down"
 msgstr "Down"
 
 #: src/games/blocks/BlocksLocal.tsx
-msgid "Drop"
-msgstr "Drop"
-
-#: src/games/blocks/BlocksLocal.tsx
 #: src/games/burraco/BurracoTable.tsx
 #: src/games/fivedice/FiveDiceTable.tsx
 #: src/games/mole/LocalMole.tsx
@@ -6596,6 +6596,16 @@ msgstr "{0, plural, one {# line} other {# lines}}"
 msgid "Change difficulty"
 msgstr "Change difficulty"
 
+#: src/games/blocks/BlocksLocal.tsx
+msgctxt "with the piece kept aside"
+msgid "Swap"
+msgstr "Swap"
+
+#: src/games/blocks/BlocksLocal.tsx
+msgctxt "keep a piece aside"
+msgid "Hold"
+msgstr "Hold"
+
 #: src/games/blocks/BlocksRules.tsx
 msgid "Fit the falling blocks together to fill whole lines: every full line disappears and scores points. Score as many points as you can before the stack reaches the top."
 msgstr "Fit the falling blocks together to fill whole lines: every full line disappears and scores points. Score as many points as you can before the stack reaches the top."
@@ -6609,8 +6619,12 @@ msgid "While it falls you can move the piece left and right, rotate it, make it 
 msgstr "While it falls you can move the piece left and right, rotate it, make it fall faster or drop it at once. The dashed outline below shows where it will stop. When it touches the bottom or another block you still have a moment to move it, then it stays there."
 
 #: src/games/blocks/BlocksRules.tsx
-msgid "<0>Swipe</0>: tap the well to rotate, drag your finger left or right to move the piece, drag it slowly down (or hold the arrow button) to make it fall, swipe down quickly to drop it."
-msgstr "<0>Swipe</0>: tap the well to rotate, drag your finger left or right to move the piece, drag it slowly down (or hold the arrow button) to make it fall, swipe down quickly to drop it."
+msgid "<0>Hold</0> keeps the falling piece aside for later: tap the box under the well, or press C or Shift on a computer. The next piece comes in its place, or the one you kept before. You can do it once per piece."
+msgstr "<0>Hold</0> keeps the falling piece aside for later: tap the box under the well, or press C or Shift on a computer. The next piece comes in its place, or the one you kept before. You can do it once per piece."
+
+#: src/games/blocks/BlocksRules.tsx
+msgid "<0>Swipe</0>: tap the well to rotate, drag your finger left or right to move the piece, drag it slowly down (or hold the arrow button) to make it fall, swipe down quickly (or tap the double arrow) to drop it."
+msgstr "<0>Swipe</0>: tap the well to rotate, drag your finger left or right to move the piece, drag it slowly down (or hold the arrow button) to make it fall, swipe down quickly (or tap the double arrow) to drop it."
 
 #: src/games/blocks/BlocksRules.tsx
 msgid "<0>Buttons</0>: buttons to move, rotate, go down and drop appear under the well; holding an arrow keeps the piece moving."
