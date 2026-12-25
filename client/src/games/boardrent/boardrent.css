@@ -2127,7 +2127,7 @@ button.br-dice:focus-visible {
   --gold: var(--amber);
   --br-paper: light-dark(#f4f0e4, #1c2a23);
   --br-line: light-dark(#5f8060, #6f9170);
-  --br-house: light-dark(#a63f2f, #f0a08f);
+  --br-house: light-dark(#35683f, #a9d39b);
   --br-hotel: light-dark(#7a4f12, #efc175);
   /* The decks: carved wood and the page of a herbarium. */
   --br-chance: light-dark(#d8b588, #5c432e);
@@ -2241,7 +2241,7 @@ button.br-dice:focus-visible {
     background-image: var(--paper);
   }
   & :is(.br-deck, .br-big-card).chance {
-    --br-house: light-dark(#8a2d20, #ffb9aa);
+    --br-house: light-dark(#1f4a2b, #c4e6b4);
     --br-hotel: light-dark(#64400c, #f6cd88);
     border-color: light-dark(#6b4a2f, #a88560);
     border-radius: 2.2rem 0.7rem 1.8rem 0.6rem / 0.7rem 1.6rem 0.6rem 1.9rem;
@@ -2374,6 +2374,10 @@ button.br-dice:focus-visible {
   }
   & :is(.br-icon, .br-deck svg, .br-big-icon).lucide {
     fill: color-mix(in srgb, var(--amber) 35%, transparent);
+  }
+  /* Red caps: the green of the houses is also that of the money received. */
+  & .br-buildings:not(.hotel) {
+    color: light-dark(#a63f2f, #f0a08f);
   }
   & .br-strip .br-buildings {
     color: #a63f2f;
