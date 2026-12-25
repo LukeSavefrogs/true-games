@@ -125,7 +125,9 @@ function Sheet({ view, sendMove }: { view: PaperSecretsView; sendMove: (move: un
 
   // Once folded, or when the time ends, what is written is sent (the game answers for an empty
   // sheet), again and again until it arrives: then this sheet leaves the screen.
-  const sending = folded || (timeUp && !folding);
+  // A change not finished in time is not sent: the answer sent before stays.
+  const editing = view.mine !== null;
+  const sending = folded || (timeUp && !folding && !editing);
   const sentAt = useRef(0);
   useEffect(() => {
     if (!sending || !paperSecretsCleanText(latest.current.text)) return;
@@ -147,7 +149,6 @@ function Sheet({ view, sendMove }: { view: PaperSecretsView; sendMove: (move: un
 
   // Back on the sheet to change the answer: ready to type.
   const input = useRef<HTMLInputElement>(null);
-  const editing = view.mine !== null;
   useEffect(() => {
     if (editing) input.current?.focus();
   }, [editing]);

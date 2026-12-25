@@ -162,6 +162,20 @@ test('an answer can be changed until everyone has sent theirs', async ({ browser
   await expect(anna.getByText('Domanda 2 di 8')).toBeVisible();
 });
 
+test('a change not finished in time leaves the answer already sent', async ({ browser }) => {
+  test.setTimeout(120_000);
+  const sent: string[] = [];
+  const { anna } = await startGame(browser, async (page) => {
+    page.on('websocket', (ws) => ws.on('framesent', ({ payload }) => sent.push(String(payload))));
+  });
+  await answer(anna, QUESTIONS[0], 'Un gatto blu');
+  await anna.getByRole('button', { name: 'Modifica risposta' }).click();
+  await anna.getByLabel(QUESTIONS[0]).fill('Un ga');
+  await expect(anna.getByText('Domanda 2 di 8')).toBeVisible({ timeout: 75_000 });
+  expect(sent.some((frame) => frame.includes('"Un gatto blu"'))).toBe(true);
+  expect(sent.some((frame) => frame.includes('"Un ga"'))).toBe(false);
+});
+
 test('an answer is not sent before its time', async ({ browser }) => {
   test.setTimeout(120_000);
   const { anna, bruno } = await startGame(browser);

@@ -13334,8 +13334,8 @@ msgid "Press “End your turn” to fold the sheet. As soon as everyone is done,
 msgstr "Premi «Finisci il turno» per piegare il foglio. Appena tutti hanno finito, si passa alla domanda dopo."
 
 #: src/games/papersecrets/PaperSecretsRules.tsx
-msgid "Until then you can change what you wrote, with “Edit answer”."
-msgstr "Fino ad allora puoi cambiare quello che hai scritto, con «Modifica risposta»."
+msgid "Until then you can change what you wrote, with “Edit answer”. If time runs out first, the answer you sent stays."
+msgstr "Fino ad allora puoi cambiare quello che hai scritto, con «Modifica risposta». Se prima scade il tempo, resta la risposta già inviata."
 
 #: src/games/papersecrets/PaperSecretsRules.tsx
 msgid "If time runs out before you write anything, the game answers for you."
