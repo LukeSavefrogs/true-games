@@ -170,6 +170,55 @@
   }
 }
 
+/* The points of the lines just cleared (and the new level), over the well for a moment. */
+.blocks-gain {
+  position: absolute;
+  inset: 22% 0 auto;
+  display: grid;
+  justify-items: center;
+  font-size: 1.6rem;
+  line-height: 1.2;
+  text-shadow:
+    0 0 6px var(--card),
+    0 0 12px var(--card);
+  pointer-events: none;
+  animation: blocks-gain 1.2s ease-out forwards;
+}
+.blocks-gain span {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+@keyframes blocks-gain {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.8);
+  }
+  20%,
+  65% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blocks-gain {
+    animation-name: blocks-gain-still;
+  }
+}
+@keyframes blocks-gain-still {
+  0%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
 .blocks-side {
   display: flex;
   flex-direction: column;

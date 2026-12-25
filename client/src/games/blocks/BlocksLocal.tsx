@@ -4,6 +4,7 @@ import {
   BLOCKS_HIDDEN,
   BLOCKS_KINDS,
   BLOCKS_LEVELS,
+  BLOCKS_LINE_POINTS,
   BLOCKS_SOFT_POINTS,
   BLOCKS_START_LEVEL,
   SOLO_MAX_SCORE,
@@ -189,6 +190,8 @@ function BlocksGame({ level, record, controls, onControls, onFinish, onChange }:
   /** Full rows flashing, over the board as it was when the piece locked. */
   const [clearing, setClearing] = useState<{ shown: BlocksState; rows: number[] } | null>(null);
   const clearingRef = useRef(false);
+  /** What the last lines gave, shown for a moment over the well (`id` restarts it). */
+  const [gain, setGain] = useState<{ id: number; points: number; level: number | null } | null>(null);
   /** Moves made meanwhile, for the next piece. */
   const waiting = useRef<Action[]>([]);
   // A game brought back by a reload (pieces already played) waits paused, for the player to be ready.
@@ -243,6 +246,11 @@ function BlocksGame({ level, record, controls, onControls, onFinish, onChange }:
     playSound('match', 0, cleared.length === 4 ? 1 : 0.75);
     clearingRef.current = true;
     waiting.current = [];
+    setGain({
+      id: next.pieces,
+      points: BLOCKS_LINE_POINTS[cleared.length] * before.level,
+      level: next.level > before.level ? next.level : null,
+    });
     current.current = next;
     setClearing({ shown: withPiece(before), rows: cleared });
     clearTimeout(clock.current);
@@ -450,6 +458,7 @@ function BlocksGame({ level, record, controls, onControls, onFinish, onChange }:
     clearingRef.current = false;
     waiting.current = [];
     setClearing(null);
+    setGain(null);
     played.current = 0;
     setSavedPlayed(0);
     runningSince.current = performance.now();
@@ -493,6 +502,12 @@ function BlocksGame({ level, record, controls, onControls, onFinish, onChange }:
         <div className="blocks-table">
           <div className="blocks-frame" {...swipe}>
             <BlocksBoard state={shown} clearing={clearing?.rows} />
+            {gain && (
+              <div key={gain.id} className="blocks-gain" aria-hidden onAnimationEnd={() => setGain(null)}>
+                <b>+{gain.points}</b>
+                {gain.level !== null && <span>{t`Level ${gain.level}!`}</span>}
+              </div>
+            )}
           </div>
           <div className="blocks-side">
             <div className="card blocks-next">

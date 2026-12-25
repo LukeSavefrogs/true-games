@@ -6517,6 +6517,11 @@ msgstr "Nivel"
 msgid "Lines"
 msgstr "Líneas"
 
+#. placeholder {0}: gain.level
+#: src/games/blocks/BlocksLocal.tsx
+msgid "Level {0}!"
+msgstr "¡Nivel {0}!"
+
 #: src/games/blocks/BlocksLocal.tsx
 msgctxt "next piece"
 msgid "Next"
