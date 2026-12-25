@@ -1,5 +1,13 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { GOOSE_GOAL, GOOSE_SQUARES, GOOSE_WELL_TURNS, goose, gooseRoll, type GooseState } from './goose';
+import {
+  GOOSE_BOARDS,
+  GOOSE_FLOOR,
+  GOOSE_GOAL,
+  GOOSE_SQUARES,
+  GOOSE_WELL_TURNS,
+  type GooseBoardId,
+} from './goose-boards';
+import { goose, gooseDiceCount, gooseRoll, type GooseState, type GooseStatus } from './goose';
 
 const state = (over: Partial<GooseState> = {}): GooseState => ({ ...goose.setup(['a', 'b']), ...over });
 
@@ -115,5 +123,159 @@ describe('goose moves', () => {
       .mockReturnValueOnce(0)
       .mockReturnValueOnce(1 / 6);
     expect(goose.applyMove(s, { type: 'roll' }, 'a').pos[0]).toBe(3);
+  });
+});
+
+/** A game on `board`, with some players' status changed. */
+const on = (board: GooseBoardId, pos: number[], status: Partial<GooseStatus>[] = []): GooseState => {
+  const s = goose.setup(
+    pos.map((_, i) => `p${i}`),
+    { board },
+  );
+  return { ...s, pos, status: s.status!.map((x, i) => ({ ...x, ...status[i] })) };
+};
+
+describe('the other goose boards', () => {
+  it('keeps playing the games saved before there were boards', () => {
+    const { board: _, ...old } = state();
+    expect(gooseRoll(old, [2, 3]).pos[0]).toBe(10);
+  });
+
+  it('falls back to the classic board', () => {
+    expect(goose.setup(['a', 'b'], { board: 'nope' }).board).toBe('classic');
+    expect(goose.setup(['a', 'b']).status).toBeUndefined();
+  });
+
+  it('sends every jump to a plain square, wormholes to their other end', () => {
+    for (const { squares } of Object.values(GOOSE_BOARDS)) {
+      for (const [at, sq] of Object.entries(squares)) {
+        if (!('to' in sq) || sq.kind === 'ladder') continue;
+        if (sq.kind === 'wormhole') expect(squares[sq.to]).toEqual({ kind: 'wormhole', to: Number(at) });
+        else expect(squares[sq.to]).toBeUndefined();
+      }
+    }
+  });
+
+  it('links each room of the castle to the one right above or below', () => {
+    const room = (n: number) => {
+      const floor = Math.floor(n / GOOSE_FLOOR);
+      const i = n % GOOSE_FLOOR;
+      return { floor, col: floor % 2 ? GOOSE_FLOOR - 1 - i : i };
+    };
+    for (const [at, sq] of Object.entries(GOOSE_BOARDS.castle.squares)) {
+      if (!('to' in sq)) continue;
+      const [a, b] = [room(Number(at)), room(sq.to)];
+      expect(b.col).toBe(a.col);
+      expect(b.floor - a.floor).toBe(sq.kind === 'passage' ? 1 : -1);
+    }
+  });
+
+  it('migration: ice holds until an even total, three rolls at most', () => {
+    let s = gooseRoll(on('migration', [0, 30]), [1, 2]);
+    expect(s.status![0].trap).toEqual({ kind: 'ice', tries: 0 });
+    s = { ...s, turn: 0 };
+    const even = gooseRoll(s, [3, 1]);
+    expect(even.pos[0]).toBe(7);
+    expect(even.status![0].trap).toBeNull();
+    for (let i = 0; i < 2; i++) {
+      s = gooseRoll(s, [1, 2]);
+      expect(s.pos[0]).toBe(3);
+      expect(s.last!.path).toEqual([]);
+      s = { ...s, turn: 0 };
+    }
+    expect(gooseRoll(s, [1, 2]).pos[0]).toBe(6);
+  });
+
+  it('migration: fog leaves one die, the nest protects, the slipstream catches up', () => {
+    const fog = gooseRoll(on('migration', [14, 0]), [1, 2]);
+    expect(fog.status![0].next).toBe('fog');
+    expect(gooseDiceCount({ ...fog, turn: 0 })).toBe(1);
+    expect(gooseRoll({ ...fog, turn: 0 }, [2]).pos[0]).toBe(19);
+
+    const safe = gooseRoll(on('migration', [14, 0], [{ shield: true }]), [1, 2]);
+    expect(safe.status![0]).toMatchObject({ next: null, shield: false });
+    expect(safe.last!.effects[0]).toMatchObject({ kind: 'fog', blocked: true });
+
+    // It reaches the other goose, then they fly on together.
+    const s = gooseRoll(on('migration', [15, 33]), [1, 2]);
+    expect(s.pos).toEqual([35, 35]);
+    expect(s.last!.before).toEqual([15, 33]);
+    expect(s.last!.effects.map((e) => e.kind)).toEqual(['slipstream', 'formation']);
+  });
+
+  it('pirates: boarding, cannon and kraken move the others', () => {
+    expect(gooseRoll(on('pirates', [12, 20]), [1, 2]).pos).toEqual([20, 15]);
+    // Nobody ahead: nothing happens.
+    expect(gooseRoll(on('pirates', [12, 3]), [1, 2]).pos).toEqual([15, 3]);
+    expect(gooseRoll(on('pirates', [20, 3, 40]), [1, 3]).pos).toEqual([24, 3, 35]);
+    expect(gooseRoll(on('pirates', [33, 38, 41]), [1, 2]).pos).toEqual([32, 34, 41]);
+  });
+
+  it('pirates: the map opens the goal, mutiny walks back to the start at most', () => {
+    expect(gooseRoll(on('pirates', [61, 0], [{ map: true }]), [3, 4]).winner).toBe(0);
+    expect(gooseRoll(on('pirates', [61, 0]), [1, 2]).winner).toBeNull();
+    expect(gooseRoll(on('pirates', [25, 0], [{ next: 'mutiny' }]), [1, 1]).pos[0]).toBe(23);
+    expect(gooseRoll(on('pirates', [3, 0], [{ next: 'mutiny' }]), [3, 4]).pos[0]).toBe(0);
+  });
+
+  it('pirates: who is dragged off the desert island is free', () => {
+    let s = gooseRoll(on('pirates', [28, 30]), [1, 2]);
+    expect(s.wait[0]).toBe(2);
+    s = { ...on('pirates', [31, 12]), wait: [2, 0], well: [true, false], turn: 1 };
+    s = gooseRoll(s, [1, 2]);
+    expect(s.pos).toEqual([15, 31]);
+    expect(s.wait[0]).toBe(0);
+    expect(s.turn).toBe(0);
+  });
+
+  it('pirates: the parrot rolls again, three rolls at most', () => {
+    let s = gooseRoll(on('pirates', [3, 0]), [1, 2]);
+    expect(s).toMatchObject({ turn: 0, again: 1 });
+    s = gooseRoll({ ...s, pos: [18, 0], again: 2 }, [1, 2]);
+    expect(s).toMatchObject({ turn: 1, again: 0 });
+  });
+
+  it('space: the next roll changes', () => {
+    expect(gooseDiceCount(on('space', [0, 0], [{ next: 'booster' }]))).toBe(3);
+    expect(gooseRoll(on('space', [0, 0], [{ next: 'booster' }]), [1, 2, 4]).pos[0]).toBe(7);
+    const star = gooseRoll(on('space', [0, 0], [{ next: 'star' }]), [1, 2, 3, 4]);
+    expect(star.pos[0]).toBe(7);
+    expect(star.last!.dice).toEqual([3, 4]);
+    const drift = gooseRoll(on('space', [0, 0], [{ next: 'gravity' }]), [6, 1]);
+    expect(drift.pos[0]).toBe(5);
+    expect(drift.last!.total).toBe(5);
+  });
+
+  it('space: a double rolls again once, black hole, asteroids and alien send back', () => {
+    const s = gooseRoll(on('space', [0, 0]), [1, 1]);
+    expect(s).toMatchObject({ turn: 0, again: 1 });
+    expect(gooseRoll(s, [2, 2]).turn).toBe(1);
+    expect(gooseRoll(on('space', [55, 20, 7]), [1, 2]).pos[0]).toBe(7);
+    expect(gooseRoll(on('space', [16, 0]), [1, 2], () => 4).pos[0]).toBe(15);
+    expect(gooseRoll(on('space', [33, 0]), [1, 2]).pos[0]).toBe(33);
+  });
+
+  it('castle: the web wants a double, the potion doubles, the mirror swaps', () => {
+    const s = on('castle', [27, 0], [{ trap: { kind: 'web', tries: 0 } }]);
+    expect(gooseRoll(s, [1, 3]).pos[0]).toBe(27);
+    expect(gooseRoll(s, [2, 2]).pos[0]).toBe(31);
+    expect(gooseRoll(on('castle', [20, 0], [{ next: 'potion' }]), [1, 2]).pos[0]).toBe(26);
+    expect(gooseRoll(on('castle', [32, 38, 5]), [1, 2]).pos).toEqual([38, 35, 5]);
+  });
+
+  it('castle: the ghost goes down each round and scares who it meets', () => {
+    let s: GooseState = { ...on('castle', [2, 28]), ghost: 30, turn: 1 };
+    s = gooseRoll(s, [1, 1]);
+    // From 30 to 27: nobody there, as the second player moved up to 30.
+    expect(s.ghost).toBe(27);
+    // It was on 30: scared on arrival.
+    expect(s.wait[1]).toBe(1);
+    s = gooseRoll({ ...on('castle', [2, 24]), ghost: 30, turn: 1 }, [1, 3]);
+    expect(s.last!.scared).toEqual([1]);
+    s = gooseRoll({ ...on('castle', [2, 24], [{}, { shield: true }]), ghost: 30, turn: 1 }, [1, 3]);
+    expect(s.last!.scared).toBeUndefined();
+    expect(s.status![1].shield).toBe(false);
+    // At the bottom, it starts again from the tower.
+    expect(gooseRoll({ ...on('castle', [2, 24]), ghost: 0, turn: 1 }, [1, 1]).ghost).toBe(62);
   });
 });
