@@ -37,6 +37,7 @@ export function BrickBreakerRules() {
   const wide = BB_DROP_MS.wide / 1000;
   const slow = BB_DROP_MS.slow / 1000;
   const fire = BB_DROP_MS.fire / 1000;
+  const aim = BB_DROP_MS.aim / 1000;
   const narrow = BB_DROP_MS.narrow / 1000;
   const fast = BB_DROP_MS.fast / 1000;
   const topPoints = BB_BRICK_POINTS * BB_MAX_STREAK;
@@ -81,6 +82,10 @@ export function BrickBreakerRules() {
             <li>
               <Picture drop="fire" />{' '}
               {t`fire ball: for ${fire} seconds the balls go through the bricks and break them at once, except steel ones`}
+            </li>
+            <li>
+              <Picture drop="aim" />{' '}
+              {t`assisted aim: for ${aim} seconds you see where the ball will land and, with the paddle there, where it will bounce`}
             </li>
             <li>
               <Picture drop="life" /> {t`one more life, up to ${BB_MAX_LIVES}`}

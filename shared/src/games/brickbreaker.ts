@@ -13,6 +13,8 @@ export const BB_COLS = 9;
 /** Room taken by a brick, with the gap around it. */
 export const BB_CELL_W = BB_W / BB_COLS;
 export const BB_CELL_H = 20;
+export const BB_BRICK_W = BB_CELL_W - 3;
+export const BB_BRICK_H = BB_CELL_H - 3;
 /** Where the first row of bricks starts. */
 export const BB_TOP = 44;
 export const BB_BALL_R = 7;
@@ -33,7 +35,7 @@ const BASE_SPEED: Record<BrickDifficulty, number> = { easy: 280, medium: 330, ha
 const LEVEL_SPEED = 12;
 export const BB_MAX_SPEED = 540;
 
-export type BrickPower = 'wide' | 'multi' | 'slow' | 'fire' | 'life';
+export type BrickPower = 'wide' | 'multi' | 'slow' | 'fire' | 'aim' | 'life';
 /** What to avoid: a shorter paddle, faster balls, a paddle that can't move. */
 export type BrickMalus = 'narrow' | 'fast' | 'freeze';
 export type BrickDrop = BrickPower | BrickMalus;
@@ -45,6 +47,7 @@ export const BB_DROP_MS = {
   wide: 12_000,
   slow: 8_000,
   fire: 6_000,
+  aim: 12_000,
   narrow: 10_000,
   fast: 8_000,
   freeze: 1_000,
@@ -69,6 +72,8 @@ const POWER_BAG: readonly BrickPower[] = [
   'slow',
   'fire',
   'fire',
+  'aim',
+  'aim',
   'life',
 ];
 const MALUS_BAG: readonly BrickMalus[] = ['narrow', 'narrow', 'fast', 'fast', 'freeze'];
@@ -221,6 +226,62 @@ export function bbSteady(vx: number, vy: number, speed: number) {
     x = Math.sign(x) * Math.sqrt(1 - MIN_VERTICAL ** 2);
   }
   return { x: x * speed, y: y * speed };
+}
+
+/** Whether a ball at (x, y) touches a brick that stops it: all of them, or only steel with the ball on fire. */
+function touchesBrick(bricks: readonly number[], x: number, y: number, fire: boolean) {
+  const col = Math.floor(x / BB_CELL_W);
+  const row = Math.floor((y - BB_TOP) / BB_CELL_H);
+  for (let r = Math.max(0, row - 1); r <= row + 1; r++) {
+    for (let c = Math.max(0, col - 1); c <= Math.min(BB_COLS - 1, col + 1); c++) {
+      const brick = bricks[r * BB_COLS + c];
+      if (!brick || (fire && brick !== BB_STEEL)) continue;
+      const centre = bbBrickCentre(r * BB_COLS + c);
+      const dx = Math.max(0, Math.abs(x - centre.x) - BB_BRICK_W / 2);
+      const dy = Math.max(0, Math.abs(y - centre.y) - BB_BRICK_H / 2);
+      if (Math.hypot(dx, dy) < BB_BALL_R) return true;
+    }
+  }
+  return false;
+}
+
+export interface BallPath {
+  /** The centre of the ball at every unit of the way. */
+  points: { x: number; y: number }[];
+  /** What it meets: a brick, or the height of the paddle. */
+  end: 'brick' | 'paddle';
+}
+
+/** The way of a ball from (x, y) towards (dx, dy), off the walls, up to the first brick or the paddle. */
+export function bbPath(
+  bricks: readonly number[],
+  from: { x: number; y: number },
+  dir: { x: number; y: number },
+  fire = false,
+): BallPath {
+  const length = Math.hypot(dir.x, dir.y) || 1;
+  let { x, y } = from;
+  let dx = dir.x / length;
+  let dy = dir.y / length;
+  const points = [{ x, y }];
+  const floor = BB_PADDLE_Y - BB_BALL_R;
+  // Never endless: a ball is never flat (see bbSteady), so it comes back well before this.
+  for (let i = 0; i < 6000; i++) {
+    x += dx;
+    y += dy;
+    if (x < BB_BALL_R || x > BB_W - BB_BALL_R) {
+      x = 2 * (x < BB_BALL_R ? BB_BALL_R : BB_W - BB_BALL_R) - x;
+      dx = -dx;
+    }
+    if (y < BB_BALL_R) {
+      y = 2 * BB_BALL_R - y;
+      dy = -dy;
+    }
+    if (touchesBrick(bricks, x, y, fire)) return { points, end: 'brick' };
+    points.push({ x, y });
+    if (dy > 0 && y >= floor) break;
+  }
+  return { points, end: 'paddle' };
 }
 
 /** More points than this per second of play can't be true, even with every ball in play. */

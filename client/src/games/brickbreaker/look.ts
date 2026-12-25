@@ -18,6 +18,7 @@ export const DROP_COLORS: Record<BrickDrop, string> = {
   multi: '#f2b48a',
   slow: '#9ccb82',
   fire: '#f6d052',
+  aim: '#cdb0f0',
   life: '#ec7f9f',
   narrow: '#b8434f',
   fast: '#b8434f',
@@ -151,6 +152,19 @@ export function drawDrop(ctx: Ctx, w: number, h: number, drop: BrickDrop) {
     ctx.bezierCurveTo(x - 2, y - 1.5, x - 1.5, y - 1, x - 1, y - 1);
     ctx.bezierCurveTo(x - 1, y - 3, x - 0.8, y - 5, x + 0.5, y - 6.5);
     ctx.fill();
+  } else if (drop === 'aim') {
+    // A crosshair.
+    ctx.arc(x, y, 3.8, 0, Math.PI * 2);
+    for (const [dx, dy] of [
+      [1, 0],
+      [-1, 0],
+      [0, 1],
+      [0, -1],
+    ]) {
+      ctx.moveTo(x + dx * 2, y + dy * 2);
+      ctx.lineTo(x + dx * 6.2, y + dy * 6.2);
+    }
+    ctx.stroke();
   } else if (drop === 'slow') {
     // A clock.
     ctx.arc(x, y, 5.2, 0, Math.PI * 2);

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { seededRng } from '../random';
 import {
+  BB_BALL_R,
   BB_COLS,
   BB_DIFFICULTIES,
   BB_LEVELS,
@@ -11,6 +12,7 @@ import {
   BB_MAX_STREAK,
   BB_PADDLE_Y,
   BB_STEEL,
+  BB_W,
   bbBounce,
   bbBrickCentre,
   bbBricks,
@@ -22,6 +24,7 @@ import {
   bbIsMalus,
   bbNextLevel,
   bbPaddleWidth,
+  bbPath,
   bbSetup,
   bbSpeed,
   bbSteady,
@@ -152,7 +155,37 @@ describe('a game', () => {
     for (const m of BB_MALUSES) expect(count[m]).toBeGreaterThan(0);
     expect(maluses).toBeLessThan((5000 - count.none) / 2);
     expect(count.life).toBeGreaterThan(0);
-    for (const p of ['wide', 'multi', 'slow', 'fire']) expect(count[p]).toBeGreaterThan(count.life);
+    for (const p of ['wide', 'multi', 'slow', 'fire', 'aim']) expect(count[p]).toBeGreaterThan(count.life);
+  });
+});
+
+describe('bbPath', () => {
+  const none = bbBricks(1).map(() => 0);
+
+  it('comes down to the paddle, off the walls', () => {
+    const { points, end } = bbPath(none, { x: 300, y: 200 }, { x: 1, y: 1 });
+    expect(end).toBe('paddle');
+    const last = points[points.length - 1];
+    expect(last.y).toBeCloseTo(BB_PADDLE_Y - BB_BALL_R, -0.5);
+    // 271 down, so 271 across: 53 to the wall and the rest back.
+    expect(Math.abs(last.x - (BB_W - BB_BALL_R - 218))).toBeLessThan(1.5);
+    for (const p of points) {
+      expect(p.x).toBeGreaterThanOrEqual(BB_BALL_R);
+      expect(p.x).toBeLessThanOrEqual(BB_W - BB_BALL_R);
+    }
+  });
+
+  it('stops at the first brick, or goes on to the steel on fire', () => {
+    const up = { x: 0, y: -1 };
+    const from = { x: 180, y: 400 };
+    const wall = bbBricks(1);
+    expect(bbPath(wall, from, up).end).toBe('brick');
+    expect(bbPath(wall, from, up, true).end).toBe('paddle');
+    const steel = wall.slice();
+    steel[4] = BB_STEEL;
+    const onFire = bbPath(steel, from, up, true);
+    expect(onFire.end).toBe('brick');
+    expect(onFire.points.length).toBeGreaterThan(bbPath(steel, from, up).points.length);
   });
 });
 

@@ -1,7 +1,7 @@
 import {
   BB_BALL_R,
-  BB_CELL_H,
-  BB_CELL_W,
+  BB_BRICK_H,
+  BB_BRICK_W,
   BB_COLS,
   BB_DROP_MS,
   BB_H,
@@ -21,6 +21,7 @@ import {
   bbMiss,
   bbNextLevel,
   bbPaddleWidth,
+  bbPath,
   bbSpeed,
   bbSteady,
   bbTouch,
@@ -33,8 +34,6 @@ import { AUTO, Game, type GameObjects, Math as PhaserMath, Physics, Scale, Scene
 import { playSound } from '../../audio';
 import { drawBall, drawBrick, drawDrop, drawFireBall, drawPaddle } from './look';
 
-const BRICK_W = BB_CELL_W - 3;
-const BRICK_H = BB_CELL_H - 3;
 const DROP_W = 30;
 const DROP_H = 16;
 /** How fast drops fall, and the paddle moves with the keys (units per second). */
@@ -46,10 +45,13 @@ const NEXT_LEVEL_MS = 900;
 const RESIZE_MS = 280;
 /** Between two sparks behind a ball on fire. */
 const SPARK_MS = 35;
+/** The dots of the assisted aim. */
+const AIM_COLOR = 0x8f6fd0;
+const AIM_GAP = 11;
 /** Balls going round without touching a brick or the paddle for this long are turned a little. */
 const STUCK_MS = 6000;
 
-const DROPS: readonly BrickDrop[] = ['wide', 'multi', 'slow', 'fire', 'life', 'narrow', 'fast', 'freeze'];
+const DROPS: readonly BrickDrop[] = ['wide', 'multi', 'slow', 'fire', 'aim', 'life', 'narrow', 'fast', 'freeze'];
 const SIZES: readonly PaddleSize[] = ['normal', 'wide', 'narrow'];
 
 type Sprite = Physics.Arcade.Image;
@@ -88,6 +90,8 @@ class BrickScene extends Scene {
   /** Until then the balls go through every brick but steel. */
   private fireUntil = 0;
   private nextSpark = 0;
+  private aimUntil = 0;
+  private aimDots!: GameObjects.Graphics;
   /** Where the paddle was sent while frozen: it goes there as soon as it can. */
   private aimed: number | null = null;
   /** Time played in this field (ms), stopped by the pause: the drops are timed on it. */
@@ -112,7 +116,7 @@ class BrickScene extends Scene {
     this.draw('ball', BB_BALL_R * 2, BB_BALL_R * 2, drawBall);
     this.draw('ball-fire', BB_BALL_R * 2, BB_BALL_R * 2, drawFireBall);
     for (const left of [1, 2, 3, BB_STEEL]) {
-      this.draw(`brick-${left}`, BRICK_W, BRICK_H, (ctx, w, h) => drawBrick(ctx, w, h, left));
+      this.draw(`brick-${left}`, BB_BRICK_W, BB_BRICK_H, (ctx, w, h) => drawBrick(ctx, w, h, left));
     }
     for (const d of DROPS) this.draw(`drop-${d}`, DROP_W, DROP_H, (ctx, w, h) => drawDrop(ctx, w, h, d));
 
@@ -122,6 +126,7 @@ class BrickScene extends Scene {
     this.balls = this.physics.add.group();
     this.drops = this.physics.add.group();
     this.paddle = this.add.image(BB_W / 2, BB_PADDLE_Y + BB_PADDLE_H / 2, 'paddle-normal').setScale(1 / this.ratio);
+    this.aimDots = this.add.graphics();
     this.physics.add.collider(
       this.balls,
       this.bricks,
@@ -192,6 +197,7 @@ class BrickScene extends Scene {
     this.setSize('normal');
     this.setFrozen(false);
     this.setFire(false);
+    this.aimUntil = 0;
   }
 
   private setFire(fire: boolean) {
@@ -329,6 +335,36 @@ class BrickScene extends Scene {
     });
   }
 
+  update() {
+    this.aimDots.clear();
+    if (this.aimUntil > this.clock && !this.waiting && !this.changing && !this.state.over) this.drawAim();
+  }
+
+  /** Where the next ball to come down lands and, if the paddle is there, where it would bounce. */
+  private drawAim() {
+    const left = (b: Sprite) => (BB_PADDLE_Y - b.y) / bodyOf(b).velocity.y;
+    const falling = this.liveBalls().filter((b) => bodyOf(b).velocity.y > 0 && b.y < BB_PADDLE_Y - BB_BALL_R);
+    if (!falling.length) return;
+    const ball = falling.reduce((a, b) => (left(b) < left(a) ? b : a));
+    const fire = this.fireUntil > 0;
+    const down = bbPath(this.state.bricks, ball, bodyOf(ball).velocity, fire);
+    if (down.end === 'brick') return;
+    const land = down.points[down.points.length - 1];
+    // Counted from the paddle, so the dots stay still while the ball comes.
+    this.dots(down.points.reverse(), 1.5, 0.45);
+    const offset = land.x - this.paddle.x;
+    if (Math.abs(offset) > this.halfPaddle + BB_BALL_R * 0.8) return;
+    const up = bbPath(this.state.bricks, land, bbBounce(offset / this.halfPaddle), fire);
+    this.dots(up.points, 2.2, 0.9);
+    const end = up.points[up.points.length - 1];
+    this.aimDots.lineStyle(1.6, AIM_COLOR, 0.9).strokeCircle(end.x, end.y, BB_BALL_R);
+  }
+
+  private dots(points: { x: number; y: number }[], radius: number, alpha: number) {
+    this.aimDots.fillStyle(AIM_COLOR, alpha);
+    for (let i = AIM_GAP; i < points.length; i += AIM_GAP) this.aimDots.fillCircle(points[i].x, points[i].y, radius);
+  }
+
   /** A trail behind the balls on fire. */
   private spark() {
     if (this.calm || this.clock < this.nextSpark) return;
@@ -372,6 +408,7 @@ class BrickScene extends Scene {
       this.setSize(kind);
     } else if (kind === 'freeze') this.setFrozen(true);
     else if (kind === 'fire') this.setFire(true);
+    else if (kind === 'aim') this.aimUntil = this.clock + BB_DROP_MS.aim;
     else {
       for (const b of this.liveBalls().slice()) {
         const v = bodyOf(b).velocity.clone();

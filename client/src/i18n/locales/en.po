@@ -8805,6 +8805,10 @@ msgid "fire ball: for {fire} seconds the balls go through the bricks and break t
 msgstr "fire ball: for {fire} seconds the balls go through the bricks and break them at once, except steel ones"
 
 #: src/games/brickbreaker/BrickBreakerRules.tsx
+msgid "assisted aim: for {aim} seconds you see where the ball will land and, with the paddle there, where it will bounce"
+msgstr "assisted aim: for {aim} seconds you see where the ball will land and, with the paddle there, where it will bounce"
+
+#: src/games/brickbreaker/BrickBreakerRules.tsx
 msgid "one more life, up to {BB_MAX_LIVES}"
 msgstr "one more life, up to {BB_MAX_LIVES}"
 
