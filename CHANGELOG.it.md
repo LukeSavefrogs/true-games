@@ -22,6 +22,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 - **Non disponibile**: un nuovo interruttore nel profilo, per giocare senza essere disturbato. I tuoi amici vedono **Non disponibile** in rosso invece di sapere se sei online o in partita, e nessuno può mandarti inviti o richieste di amicizia. Si disattiva quando chiudi il sito.
 - **Cambio dell'host**: chi è l'host di una stanza può passare il ruolo a un altro giocatore, che da quel momento sceglie le regole e avvia la partita. Mentre aspetti la partita, tocca la corona accanto al suo nome.
 - **Segreti di carta**: **Esporta come immagine** trasforma una storia in una foto del suo foglietto, da scaricare o condividere con gli amici. I nomi ci sono solo se l'host li mostra.
+- **Gioco dell'Oca**: quattro nuovi tabelloni, **La Grande Migrazione**, **L'Isola del Tesoro**, **Oca nello Spazio** e **Il Castello Stregato**, ognuno con il suo percorso, i suoi bonus e i suoi malus. Ne scegli uno con **Scegli tabellone** prima della partita. Le regole del gioco spiegano ogni casella.
 - **Pioggia di blocchi**: **Tieni** mette da parte il pezzo che cade e lo scambia più avanti, una volta per pezzo. Tocca il riquadro sotto il campo, o premi C o Shift.
 
 ### Modificato
