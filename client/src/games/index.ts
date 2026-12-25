@@ -50,8 +50,7 @@ import g2048Art from '../assets/games/2048.webp';
 import fifteenArt from '../assets/games/fifteen.webp';
 import blocksArt from '../assets/games/blocks.webp';
 import blockPuzzleArt from '../assets/games/blockpuzzle.webp';
-// TODO: its own cover, before merging.
-import brickBreakerArt from '../assets/games/blocks.webp';
+import brickBreakerArt from '../assets/games/brickbreaker.webp';
 import airhockeyArt from '../assets/games/airhockey.webp';
 import battleshipArt from '../assets/games/battleship.webp';
 import boardrentArt from '../assets/games/boardrent.webp';
