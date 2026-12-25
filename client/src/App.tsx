@@ -108,7 +108,7 @@ export function App() {
  * outside a room's page (and the spectator screen) leave it again, so a
  * room left by this tab doesn't keep you seated (accounts stay connected everywhere).
  * The server ignores it if you were seated from another tab or device.
- * A game in progress in this tab is kept, to go back to it.
+ * The room this tab is in, even if its game hasn't started, is kept to go back to it.
  */
 function useLeaveOutsideRooms() {
   const { pathname } = useLocation();
