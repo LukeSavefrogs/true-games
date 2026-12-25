@@ -756,7 +756,11 @@ function HoldButton({
       // Keyboard (Enter or Space on the button).
       onClick={(e) => e.detail === 0 && onAct('hold')}
     >
-      <small>{t({ message: 'Hold', context: 'keep a piece aside' })}</small>
+      <small>
+        {kind
+          ? t({ message: 'Swap', context: 'with the piece kept aside' })
+          : t({ message: 'Hold', context: 'keep a piece aside' })}
+      </small>
       {kind && <BlocksPieceView kind={kind} />}
     </Button>
   );

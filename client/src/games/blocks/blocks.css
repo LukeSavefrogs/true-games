@@ -353,6 +353,9 @@
   gap: 0.25rem;
   line-height: 1;
 }
+.blocks-pad > .blocks-hold .blocks-piece {
+  min-height: 0;
+}
 .blocks-pad > .blocks-hold small {
   font-size: 0.72rem;
 }
@@ -411,6 +414,9 @@
   .blocks-foot {
     flex-direction: column;
     width: 6.4rem;
+  }
+  .blocks-foot > .blocks-hold {
+    flex-direction: column;
   }
   .blocks-foot > .blocks-hold,
   .blocks-foot > .blocks-fast {

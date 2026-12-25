@@ -90,10 +90,12 @@ test('Block Rain: leaving halfway keeps a new record and sends it once', async (
 for (const controls of ['Swipe', 'Tasti'] as const) {
   test(`Block Rain: a piece is kept aside once per piece (${controls})`, async ({ page }) => {
     await start(page, controls);
-    const hold = page.getByRole('button', { name: 'Tieni' });
+    const hold = page.locator('.blocks-hold');
+    await expect(hold).toHaveText('Tieni');
     await expect(hold.locator('.blk')).toHaveCount(0);
     await hold.click();
     await expect(hold.locator('.blk')).toHaveCount(4);
+    await expect(hold).toHaveText('Scambia');
     await expect(hold).toBeDisabled();
     await page.keyboard.press(' ');
     await expect(hold).toBeEnabled();

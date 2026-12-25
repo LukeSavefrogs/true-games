@@ -6597,6 +6597,11 @@ msgid "Change difficulty"
 msgstr "Cambiar dificultad"
 
 #: src/games/blocks/BlocksLocal.tsx
+msgctxt "with the piece kept aside"
+msgid "Swap"
+msgstr "Cambiar"
+
+#: src/games/blocks/BlocksLocal.tsx
 msgctxt "keep a piece aside"
 msgid "Hold"
 msgstr "Guardar"
