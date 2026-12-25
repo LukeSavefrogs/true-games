@@ -69,6 +69,11 @@ const SOLO_TEXTS: Record<
     best: (n) => plural(n, { one: 'score # point in one game', other: 'score # points in one game' }),
     levels: { 8: msg`8×8`, 9: msg`9×9`, 10: msg`10×10` },
   },
+  brickbreaker: {
+    total: (n) => plural(n, { one: 'score # point in total', other: 'score # points in total' }),
+    best: (n) => plural(n, { one: 'score # point in one game', other: 'score # points in one game' }),
+    levels: { easy: msg`Easy`, medium: msg`Medium`, hard: msg`Hard` },
+  },
   mole: {
     total: (n) => plural(n, { one: 'score # point in total', other: 'score # points in total' }),
     best: (n) => plural(n, { one: 'score # point in one game', other: 'score # points in one game' }),
@@ -132,6 +137,8 @@ export function missionText(goal: Goal): string {
       return `${gameName(goal.gameId)}: ${SOLO_TEXTS[goal.gameId].total(goal.count)}`;
     case 'soloBest':
       return `${gameName(goal.gameId)}: ${SOLO_TEXTS[goal.gameId].best(goal.count)}${levelSuffix(goal.gameId, goal)}`;
+    case 'soloCleared':
+      return t`${ph({ game: gameName(goal.gameId) })}: clear level ${ph({ number: goal.count })}${ph({ level: levelSuffix(goal.gameId, goal) })}`;
     case 'soloFast':
       return t`${ph({ game: gameName(goal.gameId) })}: win a game within ${ph({ time: formatSeconds(goal.seconds) })}${ph({ level: levelSuffix(goal.gameId, goal) })}`;
     case 'soloFewest':

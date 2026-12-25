@@ -23,6 +23,7 @@
     "keep-a-changelog": "^3.3.0",
     "lucide-react": "^1.91.0",
     "modern-screenshot": "^4.7.0",
+    "phaser": "^4.3.0",
     "qrcode": "^1.5.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

@@ -5841,6 +5841,7 @@ msgstr "Clásica"
 #: src/games/airhockey/AirHockeyLocal.tsx
 #: src/games/battleship/BattleshipLocal.tsx
 #: src/games/blocks/BlocksLocal.tsx
+#: src/games/brickbreaker/BrickBreakerLocal.tsx
 #: src/games/checkers/CheckersLocal.tsx
 #: src/games/chess/ChessLocal.tsx
 #: src/games/farkle/FarkleLocal.tsx
@@ -5863,6 +5864,7 @@ msgstr "Fácil"
 #: src/components/missionRules.ts
 #: src/games/airhockey/AirHockeyLocal.tsx
 #: src/games/blocks/BlocksLocal.tsx
+#: src/games/brickbreaker/BrickBreakerLocal.tsx
 #: src/games/habanero/HabaneroLocal.tsx
 #: src/games/kaboo/KabooLocal.tsx
 #: src/games/mole/LocalDuel.tsx
@@ -5879,6 +5881,7 @@ msgstr "Medio"
 #: src/games/airhockey/AirHockeyLocal.tsx
 #: src/games/battleship/BattleshipLocal.tsx
 #: src/games/blocks/BlocksLocal.tsx
+#: src/games/brickbreaker/BrickBreakerLocal.tsx
 #: src/games/checkers/CheckersLocal.tsx
 #: src/games/chess/ChessLocal.tsx
 #: src/games/farkle/FarkleLocal.tsx
@@ -6061,6 +6064,10 @@ msgid "{game}: play for {time}"
 msgstr "{game}: juega durante {time}"
 
 #: src/components/missionRules.ts
+msgid "{game}: clear level {number}{level}"
+msgstr "{game}: completa el nivel {number}{level}"
+
+#: src/components/missionRules.ts
 msgid "{game}: win a game within {time}{level}"
 msgstr "{game}: gana una partida en {time} o menos{level}"
 
@@ -6109,6 +6116,7 @@ msgstr "Puntuación"
 #: src/games/2048/Local2048.tsx
 #: src/games/blockpuzzle/BlockPuzzleLocal.tsx
 #: src/games/blocks/BlocksLocal.tsx
+#: src/games/brickbreaker/BrickBreakerLocal.tsx
 #: src/games/mole/LocalMole.tsx
 #: src/games/snake/SnakeLocal.tsx
 #: src/games/solitaire/SolitaireSolo.tsx
@@ -6129,6 +6137,7 @@ msgstr "Has creado la ficha {G2048_GOAL}: ¡has ganado! Puedes seguir jugando pa
 #: src/games/2048/Local2048.tsx
 #: src/games/blockpuzzle/BlockPuzzleLocal.tsx
 #: src/games/blocks/BlocksLocal.tsx
+#: src/games/brickbreaker/BrickBreakerLocal.tsx
 #: src/games/fifteen/LocalFifteen.tsx
 #: src/games/mole/LocalMole.tsx
 #: src/games/snake/SnakeLocal.tsx
@@ -6286,6 +6295,7 @@ msgstr "Entrenamiento contra el ordenador"
 #: src/games/airhockey/AirHockeyLocal.tsx
 #: src/games/battleship/BattleshipLocal.tsx
 #: src/games/blocks/BlocksLocal.tsx
+#: src/games/brickbreaker/BrickBreakerLocal.tsx
 #: src/games/checkers/CheckersLocal.tsx
 #: src/games/chess/ChessLocal.tsx
 #: src/games/farkle/FarkleLocal.tsx
@@ -6306,6 +6316,7 @@ msgstr "Dificultad"
 #: src/games/battleship/BattleshipLocal.tsx
 #: src/games/blockpuzzle/BlockPuzzleLocal.tsx
 #: src/games/blocks/BlocksLocal.tsx
+#: src/games/brickbreaker/BrickBreakerLocal.tsx
 #: src/games/burraco/BurracoLocal.tsx
 #: src/games/checkers/CheckersLocal.tsx
 #: src/games/chess/ChessLocal.tsx
@@ -6670,6 +6681,7 @@ msgstr "Barcos restantes: {n}"
 
 #: src/games/blockpuzzle/BlockPuzzleLocal.tsx
 #: src/games/blocks/BlocksLocal.tsx
+#: src/games/brickbreaker/BrickBreakerLocal.tsx
 #: src/games/mole/LocalMole.tsx
 #: src/games/snake/SnakeLocal.tsx
 #: src/games/sudoku/SudokuLocal.tsx
@@ -6691,6 +6703,7 @@ msgstr "Se eliminan las filas y las columnas llenas."
 
 #: src/games/blockpuzzle/BlockPuzzleLocal.tsx
 #: src/games/blocks/BlocksLocal.tsx
+#: src/games/brickbreaker/BrickBreakerLocal.tsx
 #: src/games/domino/DominoTable.tsx
 #: src/games/farkle/FarkleTable.tsx
 #: src/games/kaboo/KabooTable.tsx
@@ -6743,6 +6756,7 @@ msgstr "No queda espacio"
 #. placeholder {0}: state.score
 #: src/games/blockpuzzle/BlockPuzzleLocal.tsx
 #: src/games/blocks/BlocksLocal.tsx
+#: src/games/brickbreaker/BrickBreakerLocal.tsx
 #: src/games/burraco/BurracoTable.tsx
 #: src/games/solitaire/SolitaireTable.tsx
 msgid "{0, plural, one {# point} other {# points}}"
@@ -6847,6 +6861,7 @@ msgid "Buttons"
 msgstr "Botones"
 
 #: src/games/blocks/BlocksLocal.tsx
+#: src/games/brickbreaker/BrickBreakerLocal.tsx
 msgid "Level"
 msgstr "Nivel"
 
@@ -6860,6 +6875,7 @@ msgid "Next"
 msgstr "Siguiente"
 
 #: src/games/blocks/BlocksLocal.tsx
+#: src/games/brickbreaker/BrickBreakerLocal.tsx
 msgid "Pause"
 msgstr "Pausa"
 
@@ -6877,10 +6893,12 @@ msgid "Drop"
 msgstr "Soltar"
 
 #: src/games/blocks/BlocksLocal.tsx
+#: src/games/brickbreaker/BrickBreakerLocal.tsx
 msgid "Paused"
 msgstr "En pausa"
 
 #: src/games/blocks/BlocksLocal.tsx
+#: src/games/brickbreaker/BrickBreakerLocal.tsx
 msgid "Resume"
 msgstr "Continuar"
 
@@ -6904,6 +6922,7 @@ msgid "Down"
 msgstr "Abajo"
 
 #: src/games/blocks/BlocksLocal.tsx
+#: src/games/brickbreaker/BrickBreakerLocal.tsx
 #: src/games/burraco/BurracoTable.tsx
 #: src/games/fivedice/FiveDiceTable.tsx
 #: src/games/mole/LocalMole.tsx
@@ -6921,6 +6940,7 @@ msgid "{0, plural, one {# line} other {# lines}}"
 msgstr "{0, plural, one {# línea} other {# líneas}}"
 
 #: src/games/blocks/BlocksLocal.tsx
+#: src/games/brickbreaker/BrickBreakerLocal.tsx
 #: src/games/mole/LocalDuel.tsx
 #: src/games/sudoku/SudokuLocal.tsx
 msgid "Change difficulty"
@@ -7008,6 +7028,7 @@ msgid "Moving the piece down by hand gives 1 point per row, dropping it at once 
 msgstr "Bajar la pieza a mano da 1 punto por fila, soltarla de golpe 2 puntos por fila."
 
 #: src/games/blocks/BlocksRules.tsx
+#: src/games/brickbreaker/BrickBreakerRules.tsx
 msgid "Your highest score is saved as your <0>record</0>, one for each difficulty. On the Leaderboard page, under Record, you can compare it with other players'. Games give no leaderboard points, but they advance the single-player missions of your profile, which give bonus points."
 msgstr "La puntuación más alta queda guardada como <0>récord</0>, uno por cada dificultad. En la página Clasificación, en Récords, puedes compararla con la de los demás jugadores. Las partidas no dan puntos de clasificación, pero hacen avanzar las misiones individuales del perfil, que dan puntos extra."
 
@@ -8696,6 +8717,141 @@ msgstr "No tienes suficientes Bellotas"
 #: src/games/boardrent/skins.tsx
 msgid "There aren't enough Acorns for the trade"
 msgstr "No hay suficientes Bellotas para el intercambio"
+
+#: src/games/brickbreaker/BrickBreakerLocal.tsx
+msgid "The harder it is, the faster the ball and the shorter the paddle."
+msgstr "Cuanto más difícil, más rápida es la pelota y más corta la pala."
+
+#: src/games/brickbreaker/BrickBreakerLocal.tsx
+msgid "Drag to move the paddle, tap to launch the ball"
+msgstr "Arrastra para mover la pala, toca para lanzar la pelota"
+
+#: src/games/brickbreaker/BrickBreakerLocal.tsx
+msgid "Mouse or arrows to move the paddle, click or space bar to launch the ball, P to pause"
+msgstr "Ratón o flechas para mover la pala, clic o barra espaciadora para lanzar la pelota, P para pausar"
+
+#. placeholder {0}: state.lives
+#: src/games/brickbreaker/BrickBreakerLocal.tsx
+msgid "{0, plural, one {# life} other {# lives}}"
+msgstr "{0, plural, one {# vida} other {# vidas}}"
+
+#: src/games/brickbreaker/BrickBreakerLocal.tsx
+msgid "Game field"
+msgstr "Campo de juego"
+
+#. placeholder {0}: state.level
+#: src/games/brickbreaker/BrickBreakerLocal.tsx
+msgid "Level {0}"
+msgstr "Nivel {0}"
+
+#: src/games/brickbreaker/BrickBreakerLocal.tsx
+msgid "Tap to launch"
+msgstr "Toca para lanzar"
+
+#: src/games/brickbreaker/BrickBreakerLocal.tsx
+msgid "Click or press the space bar to launch"
+msgstr "Haz clic o pulsa la barra espaciadora para lanzar"
+
+#: src/games/brickbreaker/BrickBreakerRules.tsx
+msgid "Bounce the ball on the paddle to break all the bricks, level after level, and score as many points as you can before you run out of lives."
+msgstr "Haz rebotar la pelota en la pala para romper todos los ladrillos, nivel tras nivel, y consigue todos los puntos que puedas antes de quedarte sin vidas."
+
+#: src/games/brickbreaker/BrickBreakerRules.tsx
+msgid "Where the ball lands on the paddle decides where it goes: in the middle it goes straight up, near an end it leaves to that side."
+msgstr "El punto de la pala que toca la pelota decide adónde va: en el centro sube recta, cerca de un extremo sale hacia ese lado."
+
+#: src/games/brickbreaker/BrickBreakerRules.tsx
+msgid "On a phone: drag anywhere on the field to move the paddle, tap to launch the ball."
+msgstr "En el móvil: arrastra el dedo por cualquier punto del campo para mover la pala, toca para lanzar la pelota."
+
+#: src/games/brickbreaker/BrickBreakerRules.tsx
+msgid "On a computer: move the paddle with the mouse or the left and right arrows, launch the ball with a click or the space bar, pause with P."
+msgstr "En el ordenador: mueve la pala con el ratón o con las flechas izquierda y derecha, lanza la pelota con un clic o con la barra espaciadora, pausa con P."
+
+#: src/games/brickbreaker/BrickBreakerRules.tsx
+msgid "The dots on a brick tell how many hits it takes:"
+msgstr "Los puntos de un ladrillo indican cuántos golpes necesita:"
+
+#: src/games/brickbreaker/BrickBreakerRules.tsx
+msgid "one hit"
+msgstr "un golpe"
+
+#: src/games/brickbreaker/BrickBreakerRules.tsx
+msgid "two hits"
+msgstr "dos golpes"
+
+#: src/games/brickbreaker/BrickBreakerRules.tsx
+msgid "three hits"
+msgstr "tres golpes"
+
+#: src/games/brickbreaker/BrickBreakerRules.tsx
+msgid "steel: it never breaks, and you don't need it to clear the level"
+msgstr "acero: nunca se rompe, y no hace falta para completar el nivel"
+
+#: src/games/brickbreaker/BrickBreakerRules.tsx
+msgid "Now and then a broken brick drops a power-up. Catch it with the paddle:"
+msgstr "De vez en cuando un ladrillo roto suelta un potenciador. Atrápalo con la pala:"
+
+#: src/games/brickbreaker/BrickBreakerRules.tsx
+msgid "longer paddle for {wide} seconds"
+msgstr "pala más larga durante {wide} segundos"
+
+#: src/games/brickbreaker/BrickBreakerRules.tsx
+msgid "every ball splits into three"
+msgstr "cada pelota se divide en tres"
+
+#: src/games/brickbreaker/BrickBreakerRules.tsx
+msgid "slower balls for {slow} seconds"
+msgstr "pelotas más lentas durante {slow} segundos"
+
+#: src/games/brickbreaker/BrickBreakerRules.tsx
+msgid "fire ball: for {fire} seconds the balls go through the bricks and break them at once, except steel ones"
+msgstr "bola de fuego: durante {fire} segundos las pelotas atraviesan los ladrillos y los rompen al primer golpe, salvo los de acero"
+
+#: src/games/brickbreaker/BrickBreakerRules.tsx
+msgid "assisted aim: for {aim} seconds you see where the ball will land and, with the paddle there, where it will bounce"
+msgstr "puntería asistida: durante {aim} segundos ves dónde caerá la pelota y, con la pala en ese punto, hacia dónde rebotará"
+
+#: src/games/brickbreaker/BrickBreakerRules.tsx
+msgid "one more life, up to {BB_MAX_LIVES}"
+msgstr "una vida más, hasta {BB_MAX_LIVES}"
+
+#: src/games/brickbreaker/BrickBreakerRules.tsx
+msgid "The red boxes are traps: let them fall. They end when you lose a life or clear the level."
+msgstr "Los recuadros rojos son trampas: déjalos caer. El efecto termina cuando pierdes una vida o completas el nivel."
+
+#: src/games/brickbreaker/BrickBreakerRules.tsx
+msgid "shorter paddle for {narrow} seconds"
+msgstr "pala más corta durante {narrow} segundos"
+
+#: src/games/brickbreaker/BrickBreakerRules.tsx
+msgid "faster balls for {fast} seconds"
+msgstr "pelotas más rápidas durante {fast} segundos"
+
+#: src/games/brickbreaker/BrickBreakerRules.tsx
+msgid "the paddle can't move for a second"
+msgstr "la pala no se mueve durante un segundo"
+
+#. placeholder {0}: BB_LEVELS.length
+#: src/games/brickbreaker/BrickBreakerRules.tsx
+msgid "There are {0} different levels, and the ball gets a little faster at each one. After the last they start again, faster still."
+msgstr "Hay {0} niveles distintos, y en cada uno la pelota va un poco más rápido. Tras el último vuelven a empezar, aún más rápidos."
+
+#: src/games/brickbreaker/BrickBreakerRules.tsx
+msgid "Before starting, choose the difficulty: the harder it is, the faster the ball and the shorter the paddle."
+msgstr "Antes de empezar, elige la dificultad: cuanto más difícil, más rápida es la pelota y más corta la pala."
+
+#: src/games/brickbreaker/BrickBreakerRules.tsx
+msgid "You have {BB_LIVES} lives. You lose one when the last ball in play falls below the paddle, and the game ends when you have none left."
+msgstr "Tienes {BB_LIVES} vidas. Pierdes una cuando la última pelota en juego cae por debajo de la pala, y la partida termina cuando no te queda ninguna."
+
+#: src/games/brickbreaker/BrickBreakerRules.tsx
+msgid "A brick gives {BB_BRICK_POINTS} points for each hit it takes. Every brick you break before the ball touches the paddle again is worth more, up to {topPoints} points for each hit."
+msgstr "Un ladrillo da {BB_BRICK_POINTS} puntos por cada golpe que necesita. Cada ladrillo que rompes antes de que la pelota vuelva a tocar la pala vale más, hasta {topPoints} puntos por golpe."
+
+#: src/games/brickbreaker/BrickBreakerRules.tsx
+msgid "Clearing a level gives {BB_LEVEL_POINTS} points times the number of the level, up to level {lastLevel}."
+msgstr "Completar un nivel da {BB_LEVEL_POINTS} puntos por el número del nivel, hasta el nivel {lastLevel}."
 
 #: src/games/briscola/BriscolaLocal.tsx
 #: src/games/goose/GooseLocal.tsx
@@ -12157,6 +12313,14 @@ msgstr "Puzle de bloques"
 #: src/games/index.ts
 msgid "Place the wooden blocks, fill rows and columns and beat your record."
 msgstr "Coloca los bloques de madera, completa filas y columnas y bate tu récord."
+
+#: src/games/index.ts
+msgid "Brick Breaker"
+msgstr "Rompeladrillos"
+
+#: src/games/index.ts
+msgid "Bounce the ball, break every brick and catch the power-ups."
+msgstr "Haz rebotar la pelota, rompe todos los ladrillos y atrapa los potenciadores."
 
 #: src/games/index.ts
 msgid "Catch the Mole"

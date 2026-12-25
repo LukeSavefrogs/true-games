@@ -33,6 +33,7 @@ export const GAME_NAMES: Record<GameId | SoloGameId, string> = {
   '2048': '2048',
   fifteen: '15 Puzzle',
   blocks: 'Block Rain',
+  brickbreaker: 'Brick Breaker',
   blockpuzzle: 'Block Puzzle',
   habanero: 'Habanero',
   drawpass: 'DrawPass',

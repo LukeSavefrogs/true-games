@@ -156,6 +156,8 @@ export const soloResults = pgTable(
     score: integer('score').notNull(),
     /** Active play time. */
     seconds: integer('seconds').notNull(),
+    /** Levels cleared, in the games made of levels. */
+    cleared: integer('cleared'),
     playedAt: text('played_at').notNull(),
   },
   (t) => [primaryKey({ columns: [t.playerId, t.id] })],

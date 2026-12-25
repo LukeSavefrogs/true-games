@@ -1,0 +1,1 @@
+ALTER TABLE "solo_results" ADD COLUMN "cleared" integer;

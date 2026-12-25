@@ -115,6 +115,7 @@ export const SEARCH_ALIASES: Record<CatalogGameId, readonly string[]> = {
     'Puzle del 15',
   ],
   blocks: ['Tetris', 'Tetramini', 'Tetromino', 'Falling Blocks', 'Block Rain'],
+  brickbreaker: ['Breakout', 'Arkanoid', 'Bricks', 'Mattoncini', 'Rompiladrillos'],
   blockpuzzle: ['Block Blast', 'Blast', 'Woodoku', 'Blockudoku', '1010', 'Wood Puzzle', 'Puzzle di legno'],
 };
 
