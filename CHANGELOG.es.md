@@ -36,6 +36,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 - **Lista de juegos**: la búsqueda y **Filtros** quedan a la vista mientras te desplazas por los juegos.
 - **Misiones**: cada juego en línea tiene ahora tres logros, y tres desafíos contrarreloj si tiene ganador, en lugar de uno. En el perfil están agrupadas por juego, toca un juego para abrir o cerrar sus misiones.
 - **Board Rent**: cada mazo tiene ahora 16 cartas en lugar de 12. Entre las nuevas, una te lleva a la próxima compañía, donde pagas 10 veces una nueva tirada de dados, y otra te devuelve a Vicolo Corto. La carta de Corso Roma ahora te lleva a Via Marconi.
+- **Lluvia de bloques**: un botón encima del tablero pone el juego en pausa, y desde la pausa puedes cambiar los controles, pero ya no empezar una partida nueva. El tablero es más grande, porque la siguiente pieza está en la barra de arriba y el botón para ir más rápido está debajo del tablero. Los puntos de cada línea aparecen al completarla y con el móvil en horizontal todo queda a la vista. Al mantener pulsada una flecha la pieza se mueve más rápido, y los movimientos hechos mientras una línea desaparece ya no se pierden. Si sales a mitad de la partida con un nuevo récord, se guarda.
 
 ### Corregido
 
@@ -43,6 +44,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 - **5 Dice**: los dados quedan a la vista en cualquier pantalla, debajo de la hoja de puntos o al lado, y en el móvil la hoja se desplaza dentro de su recuadro, con tu columna más grande que las demás. Toca la cara encima de una columna para ver de quién es, con sus puntos.
 - **Salas**: en el ordenador, la fila de los jugadores ahora está alineada con el resto de la página.
 - **Salas**: en los móviles pequeños el código de la sala ya no se sale de la pantalla.
+- **Lluvia de bloques**: el contorno que muestra dónde se detiene la pieza ahora tiene el color de la pieza.
 
 ## [0.13.0] - 2026-12-21
 

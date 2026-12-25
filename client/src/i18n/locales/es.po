@@ -5078,7 +5078,6 @@ msgstr "Cuando todos piden una nueva partida, se vuelve a la sala para elegir la
 #: src/components/RematchStatus.tsx
 #: src/games/2048/Local2048.tsx
 #: src/games/blockpuzzle/BlockPuzzleLocal.tsx
-#: src/games/blocks/BlocksLocal.tsx
 #: src/games/fifteen/LocalFifteen.tsx
 #: src/games/solitaire/SolitaireSolo.tsx
 #: src/games/sudoku/SudokuLocal.tsx
@@ -6500,6 +6499,14 @@ msgid "Controls"
 msgstr "Controles"
 
 #: src/games/blocks/BlocksLocal.tsx
+msgid "Tap to rotate, drag to move, swipe down quickly to drop"
+msgstr "Toca para girar, arrastra para mover, desliza rápido hacia abajo para soltar"
+
+#: src/games/blocks/BlocksLocal.tsx
+msgid "Arrows to move and rotate, space bar to drop, P to pause"
+msgstr "Flechas para mover y girar, barra espaciadora para soltar, P para la pausa"
+
+#: src/games/blocks/BlocksLocal.tsx
 #: src/games/snake/SnakeLocal.tsx
 msgid "Swipe"
 msgstr "Deslizar"
@@ -6518,21 +6525,30 @@ msgid "Lines"
 msgstr "Líneas"
 
 #: src/games/blocks/BlocksLocal.tsx
+msgctxt "next piece"
+msgid "Next"
+msgstr "Siguiente"
+
+#: src/games/blocks/BlocksLocal.tsx
+msgid "Pause"
+msgstr "Pausa"
+
+#. placeholder {0}: gain.level
+#: src/games/blocks/BlocksLocal.tsx
+msgid "Level {0}!"
+msgstr "¡Nivel {0}!"
+
+#: src/games/blocks/BlocksLocal.tsx
+msgid "Faster"
+msgstr "Más rápido"
+
+#: src/games/blocks/BlocksLocal.tsx
 msgid "Paused"
 msgstr "En pausa"
 
 #: src/games/blocks/BlocksLocal.tsx
 msgid "Resume"
 msgstr "Continuar"
-
-#: src/games/blocks/BlocksLocal.tsx
-msgctxt "next piece"
-msgid "Next"
-msgstr "Siguiente"
-
-#: src/games/blocks/BlocksLocal.tsx
-msgid "Faster"
-msgstr "Más rápido"
 
 #: src/games/blocks/BlocksLocal.tsx
 #: src/games/snake/SnakeLocal.tsx
@@ -6556,14 +6572,6 @@ msgstr "Abajo"
 #: src/games/blocks/BlocksLocal.tsx
 msgid "Drop"
 msgstr "Soltar"
-
-#: src/games/blocks/BlocksLocal.tsx
-msgid "Tap to rotate, drag to move, swipe down quickly to drop"
-msgstr "Toca para girar, arrastra para mover, desliza rápido hacia abajo para soltar"
-
-#: src/games/blocks/BlocksLocal.tsx
-msgid "Arrows to move and rotate, space bar to drop, P to pause"
-msgstr "Flechas para mover y girar, barra espaciadora para soltar, P para la pausa"
 
 #: src/games/blocks/BlocksLocal.tsx
 #: src/games/burraco/BurracoTable.tsx
@@ -6601,8 +6609,8 @@ msgid "While it falls you can move the piece left and right, rotate it, make it 
 msgstr "Mientras cae puedes mover la pieza a derecha e izquierda, girarla, hacerla bajar más rápido o soltarla de golpe. El contorno discontinuo de abajo muestra dónde se parará. Cuando toca el fondo u otro bloque aún tienes un momento para moverla, luego se queda ahí."
 
 #: src/games/blocks/BlocksRules.tsx
-msgid "<0>Swipe</0>: tap the well to rotate, drag your finger left or right to move the piece, drag it slowly down (or hold the arrow button on the right) to make it fall, swipe down quickly to drop it."
-msgstr "<0>Deslizar</0>: toca el pozo para girar, arrastra el dedo a derecha o izquierda para mover la pieza, arrástralo despacio hacia abajo (o mantén pulsado el botón de la flecha a la derecha) para bajarla, desliza rápido hacia abajo para soltarla."
+msgid "<0>Swipe</0>: tap the well to rotate, drag your finger left or right to move the piece, drag it slowly down (or hold the arrow button) to make it fall, swipe down quickly to drop it."
+msgstr "<0>Deslizar</0>: toca el pozo para girar, arrastra el dedo a derecha o izquierda para mover la pieza, arrástralo despacio hacia abajo (o mantén pulsado el botón de la flecha) para bajarla, desliza rápido hacia abajo para soltarla."
 
 #: src/games/blocks/BlocksRules.tsx
 msgid "<0>Buttons</0>: buttons to move, rotate, go down and drop appear under the well; holding an arrow keeps the piece moving."
@@ -6624,8 +6632,8 @@ msgid "Before starting, choose the difficulty: <0>Easy</0> starts from level {0}
 msgstr "Antes de empezar eliges la dificultad: <0>Fácil</0> empieza en el nivel {0}, <1>Medio</1> en el {1}, <2>Difícil</2> en el {2}. Cada {BLOCKS_LINES_PER_LEVEL} líneas eliminadas subes un nivel y las piezas caen más rápido."
 
 #: src/games/blocks/BlocksRules.tsx
-msgid "Opening the rules, switching tab or pressing P on a computer pauses the game; from the pause you can also start over."
-msgstr "Al abrir las reglas, cambiar de pestaña o pulsar P en el ordenador el juego se pone en pausa; desde la pausa también puedes empezar de nuevo."
+msgid "The pause button, or P on a computer, pauses the game; opening the rules or switching tab does it too. From the pause you can also change the controls."
+msgstr "El botón de pausa, o P en el ordenador, pone el juego en pausa; también ocurre al abrir las reglas o cambiar de pestaña. Desde la pausa también puedes cambiar los controles."
 
 #: src/games/blocks/BlocksRules.tsx
 msgid "The game ends when a new piece has no room left to enter the well."
