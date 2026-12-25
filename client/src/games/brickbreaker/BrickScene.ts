@@ -351,7 +351,7 @@ class BrickScene extends Scene {
     if (down.end === 'brick') return;
     const land = down.points[down.points.length - 1];
     // Counted from the paddle, so the dots stay still while the ball comes.
-    this.dots(down.points.reverse(), 1.5, 0.45);
+    this.dots(down.points.reverse(), 1.6, 0.7);
     const offset = land.x - this.paddle.x;
     if (Math.abs(offset) > this.halfPaddle + BB_BALL_R * 0.8) return;
     const up = bbPath(this.state.bricks, land, bbBounce(offset / this.halfPaddle), fire);

@@ -284,5 +284,5 @@ export function bbPath(
   return { points, end: 'paddle' };
 }
 
-/** More points than this per second of play can't be true, even with every ball in play. */
-export const BB_MAX_POINTS_PER_SECOND = 400;
+/** More points than this per second, over a whole game, can't be true: only a ball on fire does better, and not for long. */
+export const BB_MAX_POINTS_PER_SECOND = 600;
