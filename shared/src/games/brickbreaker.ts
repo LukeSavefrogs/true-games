@@ -56,7 +56,7 @@ export type PaddleSize = 'normal' | 'wide' | 'narrow';
 const PADDLE_SCALE: Record<PaddleSize, number> = { normal: 1, wide: 1.5, narrow: 0.65 };
 export type BallPace = 'normal' | 'slow' | 'fast';
 export const BB_PACE: Record<BallPace, number> = { normal: 1, slow: 0.65, fast: 1.3 };
-const POWER_CHANCE = 0.2;
+const POWER_CHANCE = 0.25;
 const MALUS_CHANCE = 0.08;
 /** The rarer ones are listed fewer times. */
 const POWER_BAG: readonly BrickPower[] = [

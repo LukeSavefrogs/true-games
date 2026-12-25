@@ -151,7 +151,7 @@ describe('a game', () => {
       const p = drop ?? 'none';
       count[p] = (count[p] ?? 0) + 1;
     }
-    expect(count.none).toBeGreaterThan(3400);
+    expect(count.none).toBeGreaterThan(3200);
     for (const m of BB_MALUSES) expect(count[m]).toBeGreaterThan(0);
     expect(maluses).toBeLessThan((5000 - count.none) / 2);
     expect(count.life).toBeGreaterThan(0);
