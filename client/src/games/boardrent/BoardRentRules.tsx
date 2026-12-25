@@ -112,6 +112,9 @@ export function BoardRentRules() {
           <p>
             {t`In the Journey to Japan you pay in yen, houses are Ramen Stalls, hotels are Neon Skyscrapers, stations are Bullet Train Lines and the prison is Lost in the Metro.`}
           </p>
+          <p>
+            {t`In the Enchanted Forest you pay in Golden Acorns, houses are Mushroom Cottages, hotels are Tree Houses, stations are trails and bridges and the prison is the Cobweb.`}
+          </p>
           <h4>{t`Quick game`}</h4>
           <p>
             {t`Two options make the game shorter, also with two players. With “Deal half the properties at random” half the properties go to the players for free from the start, the same number each. With “Progressive rents” rents become 1.5 times as much once everyone has completed a lap, and double after 5 laps.`}

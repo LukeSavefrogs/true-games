@@ -2224,6 +2224,336 @@ msgid "Go back to Lantern Alley (without collecting the 200 yen of Central Stati
 msgstr "Ritorna al Vicolo delle Lanterne (senza incassare i 200 yen della Stazione Centrale)."
 
 #. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Enchanted Forest"
+msgstr "Bosco Incantato"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Forest Spring"
+msgstr "Sorgente del Bosco"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Bramble Bush"
+msgstr "Cespo di More"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Potions and Secrets"
+msgstr "Pozioni e Segreti"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Badger's Den"
+msgstr "Tana del Tasso"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Offering to the Forest Spirits"
+msgstr "Offerta agli Spiriti del Bosco"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Wooden Bridge"
+msgstr "Ponte di Legno"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Silver Brook"
+msgstr "Ruscello Argentato"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Forest Surprises"
+msgstr "Sorprese del Bosco"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Dandelion Meadow"
+msgstr "Prato dei Soffioni"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Birch Grove"
+msgstr "Boschetto di Betulle"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Passing By / In the Cobweb"
+msgstr "Passaggio / Nella Ragnatela"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Fairy Garden"
+msgstr "Giardino delle Fate"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Water Mill"
+msgstr "Mulino ad Acqua"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Mushroom Corner"
+msgstr "Angolo dei Funghi"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Water Lily Pond"
+msgstr "Laghetto delle Ninfee"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Firefly Trail"
+msgstr "Sentiero delle Lucciole"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Withered Oak"
+msgstr "Quercia Secca"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Firefly Falls"
+msgstr "Cascata delle Lucciole"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Moss Cave"
+msgstr "Grotta del Muschio"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Mossy Clearing"
+msgstr "Radura di Muschio"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Druids' Circle"
+msgstr "Cerchio dei Druidi"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Hanging Bridge"
+msgstr "Ponte Sospeso"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Deer Glade"
+msgstr "Radura dei Cervi"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Stream Ford"
+msgstr "Guado del Torrente"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Owl Tower"
+msgstr "Torre del Gufo"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Wild Greenhouse"
+msgstr "Serra Selvatica"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Great Beehive"
+msgstr "Grande Alveare"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Moon Tree"
+msgstr "Albero della Luna"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "A Spell! Into the Cobweb"
+msgstr "Incantesimo! Finisci nella Ragnatela"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Elven Citadel"
+msgstr "Cittadella degli Elfi"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Amber Wood"
+msgstr "Bosco d'Ambra"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Wind Sanctuary"
+msgstr "Santuario del Vento"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Ivy Arch"
+msgstr "Arco d'Edera"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Thousand-Year Oak"
+msgstr "Quercia Millenaria"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Guardian's Tithe"
+msgstr "Decima del Guardiano"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Heart of the Forest"
+msgstr "Cuore della Foresta"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Go to the Forest Spring! (Collect 200 Golden Acorns)."
+msgstr "Vai alla Sorgente del Bosco! (Incassi 200 Ghiande d'oro)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "A spell! Go straight into the Cobweb without passing the Forest Spring and without collecting the 200 Golden Acorns."
+msgstr "Incantesimo! Finisci direttamente nella Ragnatela senza passare dalla Sorgente del Bosco e senza incassare le 200 Ghiande d'oro."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Silver scissors (Leave the Cobweb for free): keep this card until you need it (you can also sell it)."
+msgstr "Forbici d'argento (Esci gratis dalla Ragnatela): conserva questa carta finché non ti serve (puoi anche venderla)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Fairy dance: go to the Fairy Garden. (If you pass the Forest Spring, collect 200 Golden Acorns)."
+msgstr "Danza fatata: vai al Giardino delle Fate. (Se passi dalla Sorgente del Bosco, incassa 200 Ghiande d'oro)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Run to the Heart of the Forest! (If you pass the Forest Spring, collect 200 Golden Acorns)."
+msgstr "Corri al Cuore della Foresta! (Se passi dalla Sorgente del Bosco, incassa 200 Ghiande d'oro)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Fair wind: move on to the nearest Trail (or Bridge). If it is free you can buy it; if it has an owner, pay double the normal rent."
+msgstr "Vento favorevole: avanza fino al Sentiero (o Ponte) più vicino. Se è libero puoi comprarlo; se ha già un proprietario, paga il doppio del normale affitto."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Misty trail: go back 3 squares."
+msgstr "Sentiero nebbioso: torna indietro di 3 caselle."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Fine for too many muddy footprints: pay 15 Golden Acorns."
+msgstr "Multa per troppe impronte di fango: paga 15 Ghiande d'oro."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Plentiful harvest: the forest gives you a dividend of 50 Golden Acorns."
+msgstr "Raccolto abbondante: il bosco ti dona un dividendo di 50 Ghiande d'oro."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Repairs after the storm: pay 25 Acorns for each Mushroom Cottage and 100 Acorns for each Tree House you own."
+msgstr "Riparazione dopo la tempesta: paga 25 Ghiande per ogni Fungo Casetta e 100 Ghiande per ogni Casa sull'Albero che possiedi."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "You have been named Keeper of the Forest: pay 50 Golden Acorns to each other player."
+msgstr "Sei stato nominato Custode del Bosco: paga 50 Ghiande d'oro a ciascun altro giocatore."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Your lantern guides the forest: collect 150 Golden Acorns."
+msgstr "La tua lanterna guida la foresta: incassa 150 Ghiande d'oro."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Call of the glade: go to the Deer Glade. (If you pass the Forest Spring, collect 200 Golden Acorns)."
+msgstr "Richiamo della radura: vai alla Radura dei Cervi. (Se passi dalla Sorgente del Bosco, incassa 200 Ghiande d'oro)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Breeze in the branches: move on to the nearest Trail (or Bridge). If it is free you can buy it; if it has an owner, pay double the normal rent."
+msgstr "Soffio tra i rami: avanza fino al Sentiero (o Ponte) più vicino. Se è libero puoi comprarlo; se ha già un proprietario, paga il doppio del normale affitto."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Water or honey supplies: move on to the Water Mill or the Great Beehive (the nearest one). If it is free you can buy it; if it has an owner, throw the dice and pay 10 times the result in Golden Acorns."
+msgstr "Scorte d'acqua o miele: avanza fino al Mulino ad Acqua o al Grande Alveare (il più vicino). Se è libero puoi comprarlo; se ha già un proprietario, tira i dadi e paga 10 volte il risultato in Ghiande d'oro."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Sunset walk: go to the Wooden Bridge. (If you pass the Forest Spring, collect 200 Golden Acorns)."
+msgstr "Passeggiata al tramonto: vai al Ponte di Legno. (Se passi dalla Sorgente del Bosco, incassa 200 Ghiande d'oro)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "You find a treasure among the roots: collect 200 Golden Acorns."
+msgstr "Scoperta di un tesoro tra le radici: incassa 200 Ghiande d'oro."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Antidote to the brambles: pay 50 Golden Acorns."
+msgstr "Antidoto contro i rovi: paga 50 Ghiande d'oro."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Sale of rare berries: collect 50 Golden Acorns."
+msgstr "Vendita di bacche rare: incassa 50 Ghiande d'oro."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Solstice feast: collect 10 Golden Acorns from each other player."
+msgstr "Festa del solstizio: ricevi 10 Ghiande d'oro da ogni altro giocatore."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Honey refund from the Great Beehive: collect 20 Golden Acorns."
+msgstr "Rimborso di miele dal Grande Alveare: incassa 20 Ghiande d'oro."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Herbalism lesson: pay 50 Golden Acorns."
+msgstr "Lezione di erboristeria: paga 50 Ghiande d'oro."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Inheritance from the ancient druid: collect 100 Golden Acorns."
+msgstr "Eredità dell'antico druido: incassa 100 Ghiande d'oro."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Second place in the firefly race: collect 10 Golden Acorns."
+msgstr "Secondo posto alla gara delle lucciole: incassa 10 Ghiande d'oro."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Care of roots and leaves: pay 40 Acorns for each Mushroom Cottage and 115 Acorns for each Tree House you own."
+msgstr "Cura di radici e fronde: paga 40 Ghiande per ogni Fungo Casetta e 115 Ghiande per ogni Casa sull'Albero che possiedi."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Your potion of light is famous: collect 100 Golden Acorns."
+msgstr "La tua pozione di luce è celebre: incassa 100 Ghiande d'oro."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Purchase of ancient seeds: pay 100 Golden Acorns."
+msgstr "Acquisto di semi antichi: paga 100 Ghiande d'oro."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Advice on a custom-made spell: collect 25 Golden Acorns."
+msgstr "Consulenza per un incantesimo su misura: incassa 25 Ghiande d'oro."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Go back to the Bramble Bush (without collecting the 200 Golden Acorns of the Forest Spring)."
+msgstr "Ritorna al Cespo di More (senza incassare le 200 Ghiande d'oro della Sorgente del Bosco)."
+
+#. js-lingui-explicit-id
 #: ../shared/src/games/boardrent.ts
 msgid "Choose a theme"
 msgstr "Scegli tema"
@@ -7136,6 +7466,10 @@ msgid "In the Journey to Japan you pay in yen, houses are Ramen Stalls, hotels a
 msgstr "Nel Viaggio in Giappone si paga in yen, le case sono Chioschi di Ramen, gli alberghi Grattacieli Neon, le stazioni Linee del Treno Proiettile e la prigione è Smarrito nella Metro."
 
 #: src/games/boardrent/BoardRentRules.tsx
+msgid "In the Enchanted Forest you pay in Golden Acorns, houses are Mushroom Cottages, hotels are Tree Houses, stations are trails and bridges and the prison is the Cobweb."
+msgstr "Nel Bosco Incantato si paga in Ghiande d'oro, le case sono Funghi Casette, gli alberghi Case sull'Albero, le stazioni sentieri e ponti e la prigione è la Ragnatela."
+
+#: src/games/boardrent/BoardRentRules.tsx
 msgid "Quick game"
 msgstr "Partita veloce"
 
@@ -8206,6 +8540,178 @@ msgstr "Non hai abbastanza yen"
 #: src/games/boardrent/skins.tsx
 msgid "There aren't enough yen for the trade"
 msgstr "Non ci sono abbastanza yen per lo scambio"
+
+#: src/games/boardrent/skins.tsx
+msgid "Owl"
+msgstr "Gufo"
+
+#: src/games/boardrent/skins.tsx
+msgid "Fox"
+msgstr "Volpe"
+
+#: src/games/boardrent/skins.tsx
+msgid "Acorn"
+msgstr "Ghianda"
+
+#: src/games/boardrent/skins.tsx
+msgid "Red mushroom"
+msgstr "Fungo rosso"
+
+#: src/games/boardrent/skins.tsx
+msgid "Lantern"
+msgstr "Lanterna"
+
+#: src/games/boardrent/skins.tsx
+msgid "Maple leaf"
+msgstr "Foglia d'acero"
+
+#: src/games/boardrent/skins.tsx
+msgid "Wooden wand"
+msgstr "Bacchetta di legno"
+
+#: src/games/boardrent/skins.tsx
+msgid "Hedgehog"
+msgstr "Riccio"
+
+#: src/games/boardrent/skins.tsx
+msgid "{amount, plural, one {# Acorn} other {# Acorns}}"
+msgstr "{amount, plural, one {# Ghianda} other {# Ghiande}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Tree House"
+msgstr "Casa sull'Albero"
+
+#: src/games/boardrent/skins.tsx
+msgid "{level, plural, =0 {no Mushroom Cottages} one {# Mushroom Cottage} other {# Mushroom Cottages}}"
+msgstr "{level, plural, =0 {nessun Fungo Casetta} one {# Fungo Casetta} other {# Funghi Casette}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Mushroom Cottages: {n}"
+msgstr "Funghi Casette: {n}"
+
+#: src/games/boardrent/skins.tsx
+msgid "{n, plural, one {With # Mushroom Cottage} other {With # Mushroom Cottages}}"
+msgstr "{n, plural, one {Con # Fungo Casetta} other {Con # Funghi Casette}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "With Tree House"
+msgstr "Con Casa sull'Albero"
+
+#: src/games/boardrent/skins.tsx
+msgid "{n, plural, one {With # trail or bridge} other {With # trails or bridges}}"
+msgstr "{n, plural, one {Con # sentiero o ponte} other {Con # sentieri o ponti}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Cost of a Mushroom Cottage / Tree House: {amount} each"
+msgstr "Costo Fungo Casetta / Casa sull'Albero: {amount} ciascuno"
+
+#: src/games/boardrent/skins.tsx
+msgid "Each Mushroom Cottage or Tree House: {amount}"
+msgstr "Ogni Fungo Casetta o Casa sull'Albero: {amount}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Build evenly: first one Mushroom Cottage on every property of the group, then the second. After 4 Mushroom Cottages comes the Tree House. Selling gives back half of the cost."
+msgstr "Costruisci in modo uniforme: prima un Fungo Casetta su ogni proprietà del gruppo, poi il secondo. Dopo 4 Funghi Casette viene la Casa sull'Albero. Vendendo riprendi metà del costo."
+
+#: src/games/boardrent/skins.tsx
+msgid "You can build only on the property where you have just stopped, if you own the whole group. After 4 Mushroom Cottages comes the Tree House. Selling gives back half of the cost."
+msgstr "Puoi costruire solo sulla proprietà dove ti sei appena fermato, se hai tutto il gruppo. Dopo 4 Funghi Casette viene la Casa sull'Albero. Vendendo riprendi metà del costo."
+
+#: src/games/boardrent/skins.tsx
+msgid "Choose the Mushroom Cottages to sell and the properties to mortgage: it all happens together. To mortgage a group, first sell all of its Mushroom Cottages."
+msgstr "Scegli i Funghi Casette da vendere e le proprietà da ipotecare: si fa tutto insieme. Per ipotecare un gruppo, prima vendi tutti i suoi Funghi Casette."
+
+#: src/games/boardrent/skins.tsx
+msgid "Keep the Mushroom Cottage on {name}"
+msgstr "Tieni il Fungo Casetta su {name}"
+
+#: src/games/boardrent/skins.tsx
+msgid "{n, plural, one {# Mushroom Cottage sold} other {# Mushroom Cottages sold}}"
+msgstr "{n, plural, one {# Fungo Casetta venduto} other {# Funghi Casette venduti}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "You are {missing} short: sell Mushroom Cottages or mortgage. You can raise {worth} in all."
+msgstr "Ti mancano {missing}: vendi Funghi Casette o ipoteca. Puoi ricavare in tutto {worth}."
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: passing the Forest Spring, +{amount}"
+msgstr "{name}: passaggio dalla Sorgente del Bosco, +{amount}"
+
+#: src/games/boardrent/skins.tsx
+msgid "In the Cobweb"
+msgstr "Nella Ragnatela"
+
+#: src/games/boardrent/skins.tsx
+msgid "You are in the Cobweb"
+msgstr "Sei nella Ragnatela"
+
+#: src/games/boardrent/skins.tsx
+msgid "owner in the Cobweb: no rent"
+msgstr "proprietario nella Ragnatela: niente affitto"
+
+#: src/games/boardrent/skins.tsx
+msgid "in the Cobweb, no rent to pay"
+msgstr "nella Ragnatela, non si paga affitto"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: no rent for {square}, {owner} in the Cobweb"
+msgstr "{name}: niente affitto per {square}, {owner} nella Ragnatela"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: in the Cobweb"
+msgstr "{name}: nella Ragnatela"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: dice {a}+{b}, still in the Cobweb"
+msgstr "{name}: dadi {a}+{b}, ancora nella Ragnatela"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: out of the Cobweb with a double"
+msgstr "{name}: fuori dalla Ragnatela con un doppio"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: out of the Cobweb by paying"
+msgstr "{name}: fuori dalla Ragnatela a pagamento"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: out of the Cobweb with the card"
+msgstr "{name}: fuori dalla Ragnatela con la carta"
+
+#: src/games/boardrent/skins.tsx
+msgid "Leaving the Cobweb"
+msgstr "Uscita dalla Ragnatela"
+
+#: src/games/boardrent/skins.tsx
+msgid "Silver scissors"
+msgstr "Forbici d'argento"
+
+#: src/games/boardrent/skins.tsx
+msgid "Silver scissors: {cards}"
+msgstr "Forbici d'argento: {cards}"
+
+#: src/games/boardrent/skins.tsx
+msgid "{title}: Silver scissors"
+msgstr "{title}: Forbici d'argento"
+
+#: src/games/boardrent/skins.tsx
+msgid "First sell the Mushroom Cottages of the group"
+msgstr "Prima vendi i Funghi Casette del gruppo"
+
+#: src/games/boardrent/skins.tsx
+msgid "There are no Mushroom Cottages to sell"
+msgstr "Non ci sono Funghi Casette da vendere"
+
+#: src/games/boardrent/skins.tsx
+msgid "There is already a Tree House"
+msgstr "C'è già una Casa sull'Albero"
+
+#: src/games/boardrent/skins.tsx
+msgid "You don't have enough Acorns"
+msgstr "Non hai abbastanza Ghiande"
+
+#: src/games/boardrent/skins.tsx
+msgid "There aren't enough Acorns for the trade"
+msgstr "Non ci sono abbastanza Ghiande per lo scambio"
 
 #: src/games/brickbreaker/BrickBreakerLocal.tsx
 msgid "The harder it is, the faster the ball and the shorter the paddle."

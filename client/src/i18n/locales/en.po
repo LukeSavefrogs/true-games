@@ -2225,6 +2225,336 @@ msgid "Go back to Lantern Alley (without collecting the 200 yen of Central Stati
 msgstr "Go back to Lantern Alley (without collecting the 200 yen of Central Station)."
 
 #. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Enchanted Forest"
+msgstr "Enchanted Forest"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Forest Spring"
+msgstr "Forest Spring"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Bramble Bush"
+msgstr "Bramble Bush"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Potions and Secrets"
+msgstr "Potions and Secrets"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Badger's Den"
+msgstr "Badger's Den"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Offering to the Forest Spirits"
+msgstr "Offering to the Forest Spirits"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Wooden Bridge"
+msgstr "Wooden Bridge"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Silver Brook"
+msgstr "Silver Brook"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Forest Surprises"
+msgstr "Forest Surprises"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Dandelion Meadow"
+msgstr "Dandelion Meadow"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Birch Grove"
+msgstr "Birch Grove"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Passing By / In the Cobweb"
+msgstr "Passing By / In the Cobweb"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Fairy Garden"
+msgstr "Fairy Garden"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Water Mill"
+msgstr "Water Mill"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Mushroom Corner"
+msgstr "Mushroom Corner"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Water Lily Pond"
+msgstr "Water Lily Pond"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Firefly Trail"
+msgstr "Firefly Trail"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Withered Oak"
+msgstr "Withered Oak"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Firefly Falls"
+msgstr "Firefly Falls"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Moss Cave"
+msgstr "Moss Cave"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Mossy Clearing"
+msgstr "Mossy Clearing"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Druids' Circle"
+msgstr "Druids' Circle"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Hanging Bridge"
+msgstr "Hanging Bridge"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Deer Glade"
+msgstr "Deer Glade"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Stream Ford"
+msgstr "Stream Ford"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Owl Tower"
+msgstr "Owl Tower"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Wild Greenhouse"
+msgstr "Wild Greenhouse"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Great Beehive"
+msgstr "Great Beehive"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Moon Tree"
+msgstr "Moon Tree"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "A Spell! Into the Cobweb"
+msgstr "A Spell! Into the Cobweb"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Elven Citadel"
+msgstr "Elven Citadel"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Amber Wood"
+msgstr "Amber Wood"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Wind Sanctuary"
+msgstr "Wind Sanctuary"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Ivy Arch"
+msgstr "Ivy Arch"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Thousand-Year Oak"
+msgstr "Thousand-Year Oak"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Guardian's Tithe"
+msgstr "Guardian's Tithe"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Heart of the Forest"
+msgstr "Heart of the Forest"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Go to the Forest Spring! (Collect 200 Golden Acorns)."
+msgstr "Go to the Forest Spring! (Collect 200 Golden Acorns)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "A spell! Go straight into the Cobweb without passing the Forest Spring and without collecting the 200 Golden Acorns."
+msgstr "A spell! Go straight into the Cobweb without passing the Forest Spring and without collecting the 200 Golden Acorns."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Silver scissors (Leave the Cobweb for free): keep this card until you need it (you can also sell it)."
+msgstr "Silver scissors (Leave the Cobweb for free): keep this card until you need it (you can also sell it)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Fairy dance: go to the Fairy Garden. (If you pass the Forest Spring, collect 200 Golden Acorns)."
+msgstr "Fairy dance: go to the Fairy Garden. (If you pass the Forest Spring, collect 200 Golden Acorns)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Run to the Heart of the Forest! (If you pass the Forest Spring, collect 200 Golden Acorns)."
+msgstr "Run to the Heart of the Forest! (If you pass the Forest Spring, collect 200 Golden Acorns)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Fair wind: move on to the nearest Trail (or Bridge). If it is free you can buy it; if it has an owner, pay double the normal rent."
+msgstr "Fair wind: move on to the nearest Trail (or Bridge). If it is free you can buy it; if it has an owner, pay double the normal rent."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Misty trail: go back 3 squares."
+msgstr "Misty trail: go back 3 squares."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Fine for too many muddy footprints: pay 15 Golden Acorns."
+msgstr "Fine for too many muddy footprints: pay 15 Golden Acorns."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Plentiful harvest: the forest gives you a dividend of 50 Golden Acorns."
+msgstr "Plentiful harvest: the forest gives you a dividend of 50 Golden Acorns."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Repairs after the storm: pay 25 Acorns for each Mushroom Cottage and 100 Acorns for each Tree House you own."
+msgstr "Repairs after the storm: pay 25 Acorns for each Mushroom Cottage and 100 Acorns for each Tree House you own."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "You have been named Keeper of the Forest: pay 50 Golden Acorns to each other player."
+msgstr "You have been named Keeper of the Forest: pay 50 Golden Acorns to each other player."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Your lantern guides the forest: collect 150 Golden Acorns."
+msgstr "Your lantern guides the forest: collect 150 Golden Acorns."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Call of the glade: go to the Deer Glade. (If you pass the Forest Spring, collect 200 Golden Acorns)."
+msgstr "Call of the glade: go to the Deer Glade. (If you pass the Forest Spring, collect 200 Golden Acorns)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Breeze in the branches: move on to the nearest Trail (or Bridge). If it is free you can buy it; if it has an owner, pay double the normal rent."
+msgstr "Breeze in the branches: move on to the nearest Trail (or Bridge). If it is free you can buy it; if it has an owner, pay double the normal rent."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Water or honey supplies: move on to the Water Mill or the Great Beehive (the nearest one). If it is free you can buy it; if it has an owner, throw the dice and pay 10 times the result in Golden Acorns."
+msgstr "Water or honey supplies: move on to the Water Mill or the Great Beehive (the nearest one). If it is free you can buy it; if it has an owner, throw the dice and pay 10 times the result in Golden Acorns."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Sunset walk: go to the Wooden Bridge. (If you pass the Forest Spring, collect 200 Golden Acorns)."
+msgstr "Sunset walk: go to the Wooden Bridge. (If you pass the Forest Spring, collect 200 Golden Acorns)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "You find a treasure among the roots: collect 200 Golden Acorns."
+msgstr "You find a treasure among the roots: collect 200 Golden Acorns."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Antidote to the brambles: pay 50 Golden Acorns."
+msgstr "Antidote to the brambles: pay 50 Golden Acorns."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Sale of rare berries: collect 50 Golden Acorns."
+msgstr "Sale of rare berries: collect 50 Golden Acorns."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Solstice feast: collect 10 Golden Acorns from each other player."
+msgstr "Solstice feast: collect 10 Golden Acorns from each other player."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Honey refund from the Great Beehive: collect 20 Golden Acorns."
+msgstr "Honey refund from the Great Beehive: collect 20 Golden Acorns."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Herbalism lesson: pay 50 Golden Acorns."
+msgstr "Herbalism lesson: pay 50 Golden Acorns."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Inheritance from the ancient druid: collect 100 Golden Acorns."
+msgstr "Inheritance from the ancient druid: collect 100 Golden Acorns."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Second place in the firefly race: collect 10 Golden Acorns."
+msgstr "Second place in the firefly race: collect 10 Golden Acorns."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Care of roots and leaves: pay 40 Acorns for each Mushroom Cottage and 115 Acorns for each Tree House you own."
+msgstr "Care of roots and leaves: pay 40 Acorns for each Mushroom Cottage and 115 Acorns for each Tree House you own."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Your potion of light is famous: collect 100 Golden Acorns."
+msgstr "Your potion of light is famous: collect 100 Golden Acorns."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Purchase of ancient seeds: pay 100 Golden Acorns."
+msgstr "Purchase of ancient seeds: pay 100 Golden Acorns."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Advice on a custom-made spell: collect 25 Golden Acorns."
+msgstr "Advice on a custom-made spell: collect 25 Golden Acorns."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Go back to the Bramble Bush (without collecting the 200 Golden Acorns of the Forest Spring)."
+msgstr "Go back to the Bramble Bush (without collecting the 200 Golden Acorns of the Forest Spring)."
+
+#. js-lingui-explicit-id
 #: ../shared/src/games/boardrent.ts
 msgid "Choose a theme"
 msgstr "Choose a theme"
@@ -7137,6 +7467,10 @@ msgid "In the Journey to Japan you pay in yen, houses are Ramen Stalls, hotels a
 msgstr "In the Journey to Japan you pay in yen, houses are Ramen Stalls, hotels are Neon Skyscrapers, stations are Bullet Train Lines and the prison is Lost in the Metro."
 
 #: src/games/boardrent/BoardRentRules.tsx
+msgid "In the Enchanted Forest you pay in Golden Acorns, houses are Mushroom Cottages, hotels are Tree Houses, stations are trails and bridges and the prison is the Cobweb."
+msgstr "In the Enchanted Forest you pay in Golden Acorns, houses are Mushroom Cottages, hotels are Tree Houses, stations are trails and bridges and the prison is the Cobweb."
+
+#: src/games/boardrent/BoardRentRules.tsx
 msgid "Quick game"
 msgstr "Quick game"
 
@@ -8207,6 +8541,178 @@ msgstr "You don't have enough yen"
 #: src/games/boardrent/skins.tsx
 msgid "There aren't enough yen for the trade"
 msgstr "There aren't enough yen for the trade"
+
+#: src/games/boardrent/skins.tsx
+msgid "Owl"
+msgstr "Owl"
+
+#: src/games/boardrent/skins.tsx
+msgid "Fox"
+msgstr "Fox"
+
+#: src/games/boardrent/skins.tsx
+msgid "Acorn"
+msgstr "Acorn"
+
+#: src/games/boardrent/skins.tsx
+msgid "Red mushroom"
+msgstr "Red mushroom"
+
+#: src/games/boardrent/skins.tsx
+msgid "Lantern"
+msgstr "Lantern"
+
+#: src/games/boardrent/skins.tsx
+msgid "Maple leaf"
+msgstr "Maple leaf"
+
+#: src/games/boardrent/skins.tsx
+msgid "Wooden wand"
+msgstr "Wooden wand"
+
+#: src/games/boardrent/skins.tsx
+msgid "Hedgehog"
+msgstr "Hedgehog"
+
+#: src/games/boardrent/skins.tsx
+msgid "{amount, plural, one {# Acorn} other {# Acorns}}"
+msgstr "{amount, plural, one {# Acorn} other {# Acorns}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Tree House"
+msgstr "Tree House"
+
+#: src/games/boardrent/skins.tsx
+msgid "{level, plural, =0 {no Mushroom Cottages} one {# Mushroom Cottage} other {# Mushroom Cottages}}"
+msgstr "{level, plural, =0 {no Mushroom Cottages} one {# Mushroom Cottage} other {# Mushroom Cottages}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Mushroom Cottages: {n}"
+msgstr "Mushroom Cottages: {n}"
+
+#: src/games/boardrent/skins.tsx
+msgid "{n, plural, one {With # Mushroom Cottage} other {With # Mushroom Cottages}}"
+msgstr "{n, plural, one {With # Mushroom Cottage} other {With # Mushroom Cottages}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "With Tree House"
+msgstr "With Tree House"
+
+#: src/games/boardrent/skins.tsx
+msgid "{n, plural, one {With # trail or bridge} other {With # trails or bridges}}"
+msgstr "{n, plural, one {With # trail or bridge} other {With # trails or bridges}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Cost of a Mushroom Cottage / Tree House: {amount} each"
+msgstr "Cost of a Mushroom Cottage / Tree House: {amount} each"
+
+#: src/games/boardrent/skins.tsx
+msgid "Each Mushroom Cottage or Tree House: {amount}"
+msgstr "Each Mushroom Cottage or Tree House: {amount}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Build evenly: first one Mushroom Cottage on every property of the group, then the second. After 4 Mushroom Cottages comes the Tree House. Selling gives back half of the cost."
+msgstr "Build evenly: first one Mushroom Cottage on every property of the group, then the second. After 4 Mushroom Cottages comes the Tree House. Selling gives back half of the cost."
+
+#: src/games/boardrent/skins.tsx
+msgid "You can build only on the property where you have just stopped, if you own the whole group. After 4 Mushroom Cottages comes the Tree House. Selling gives back half of the cost."
+msgstr "You can build only on the property where you have just stopped, if you own the whole group. After 4 Mushroom Cottages comes the Tree House. Selling gives back half of the cost."
+
+#: src/games/boardrent/skins.tsx
+msgid "Choose the Mushroom Cottages to sell and the properties to mortgage: it all happens together. To mortgage a group, first sell all of its Mushroom Cottages."
+msgstr "Choose the Mushroom Cottages to sell and the properties to mortgage: it all happens together. To mortgage a group, first sell all of its Mushroom Cottages."
+
+#: src/games/boardrent/skins.tsx
+msgid "Keep the Mushroom Cottage on {name}"
+msgstr "Keep the Mushroom Cottage on {name}"
+
+#: src/games/boardrent/skins.tsx
+msgid "{n, plural, one {# Mushroom Cottage sold} other {# Mushroom Cottages sold}}"
+msgstr "{n, plural, one {# Mushroom Cottage sold} other {# Mushroom Cottages sold}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "You are {missing} short: sell Mushroom Cottages or mortgage. You can raise {worth} in all."
+msgstr "You are {missing} short: sell Mushroom Cottages or mortgage. You can raise {worth} in all."
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: passing the Forest Spring, +{amount}"
+msgstr "{name}: passing the Forest Spring, +{amount}"
+
+#: src/games/boardrent/skins.tsx
+msgid "In the Cobweb"
+msgstr "In the Cobweb"
+
+#: src/games/boardrent/skins.tsx
+msgid "You are in the Cobweb"
+msgstr "You are in the Cobweb"
+
+#: src/games/boardrent/skins.tsx
+msgid "owner in the Cobweb: no rent"
+msgstr "owner in the Cobweb: no rent"
+
+#: src/games/boardrent/skins.tsx
+msgid "in the Cobweb, no rent to pay"
+msgstr "in the Cobweb, no rent to pay"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: no rent for {square}, {owner} in the Cobweb"
+msgstr "{name}: no rent for {square}, {owner} in the Cobweb"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: in the Cobweb"
+msgstr "{name}: in the Cobweb"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: dice {a}+{b}, still in the Cobweb"
+msgstr "{name}: dice {a}+{b}, still in the Cobweb"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: out of the Cobweb with a double"
+msgstr "{name}: out of the Cobweb with a double"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: out of the Cobweb by paying"
+msgstr "{name}: out of the Cobweb by paying"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: out of the Cobweb with the card"
+msgstr "{name}: out of the Cobweb with the card"
+
+#: src/games/boardrent/skins.tsx
+msgid "Leaving the Cobweb"
+msgstr "Leaving the Cobweb"
+
+#: src/games/boardrent/skins.tsx
+msgid "Silver scissors"
+msgstr "Silver scissors"
+
+#: src/games/boardrent/skins.tsx
+msgid "Silver scissors: {cards}"
+msgstr "Silver scissors: {cards}"
+
+#: src/games/boardrent/skins.tsx
+msgid "{title}: Silver scissors"
+msgstr "{title}: Silver scissors"
+
+#: src/games/boardrent/skins.tsx
+msgid "First sell the Mushroom Cottages of the group"
+msgstr "First sell the Mushroom Cottages of the group"
+
+#: src/games/boardrent/skins.tsx
+msgid "There are no Mushroom Cottages to sell"
+msgstr "There are no Mushroom Cottages to sell"
+
+#: src/games/boardrent/skins.tsx
+msgid "There is already a Tree House"
+msgstr "There is already a Tree House"
+
+#: src/games/boardrent/skins.tsx
+msgid "You don't have enough Acorns"
+msgstr "You don't have enough Acorns"
+
+#: src/games/boardrent/skins.tsx
+msgid "There aren't enough Acorns for the trade"
+msgstr "There aren't enough Acorns for the trade"
 
 #: src/games/brickbreaker/BrickBreakerLocal.tsx
 msgid "The harder it is, the faster the ball and the shorter the paddle."

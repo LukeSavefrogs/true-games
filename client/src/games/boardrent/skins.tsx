@@ -26,6 +26,7 @@ import {
   Fish,
   Flag,
   Flame,
+  FlaskConical,
   Gem,
   Ghost,
   Gift,
@@ -48,7 +49,9 @@ import {
   Save,
   ScrollText,
   Server,
+  Shield,
   ShoppingCart,
+  Signpost,
   Siren,
   Skull,
   Squirrel,
@@ -64,6 +67,26 @@ import {
 import { createContext, useContext, type ReactNode } from 'react';
 import { tr } from '../../i18n';
 import { ArcadeCabinet, ArcadeHall, Handheld, PixelMushroom, Token } from './ArcadeIcons';
+import { AcornCoin, BrambleWeb, ForestScene, Glade, LanternArch, SpellWand } from './ForestArt';
+import {
+  Acorn,
+  Beehive,
+  Cobweb,
+  Firefly,
+  Ford,
+  Fox,
+  Hedgehog,
+  IvyArch,
+  Lantern as ForestLantern,
+  MapleLeaf,
+  Mushroom,
+  MushroomHouse,
+  Owl,
+  TreeHouse,
+  Wand,
+  WaterWheel,
+  WoodenBridge,
+} from './ForestIcons';
 import { CakeCastle, CandyArch, ChocolateCoin, CocoaCup, GlassCase } from './SweetArt';
 import { CreamPuff, Cupcake, Macaron, RollingPin, Teaspoon, WeddingCake, Whisk } from './SweetIcons';
 import {
@@ -510,7 +533,98 @@ const japan = skin('japan', {
   },
 });
 
-const SKINS: Readonly<Record<BoardRentThemeId, BoardRentSkin>> = { classic, sweets, arcade, japan };
+const FOREST_SQUARES: Partial<Record<number, GameIcon>> = {
+  0: LanternArch,
+  4: Ghost,
+  5: WoodenBridge,
+  10: BrambleWeb,
+  12: WaterWheel,
+  15: Firefly,
+  20: Glade,
+  25: Ford,
+  28: Beehive,
+  30: SpellWand,
+  35: IvyArch,
+  38: Shield,
+};
+
+const forest = skin('forest', {
+  className: 'forest',
+  pawns: [
+    { icon: Owl, name: () => t`Owl` },
+    { icon: Fox, name: () => t`Fox` },
+    { icon: Acorn, name: () => t`Acorn` },
+    { icon: Mushroom, name: () => t`Red mushroom` },
+    { icon: ForestLantern, name: () => t`Lantern` },
+    { icon: MapleLeaf, name: () => t`Maple leaf` },
+    { icon: Wand, name: () => t`Wooden wand` },
+    { icon: Hedgehog, name: () => t`Hedgehog` },
+  ],
+  house: MushroomHouse,
+  hotel: TreeHouse,
+  decks: { chance: Signpost, chest: FlaskConical },
+  square: (at) => FOREST_SQUARES[at] ?? null,
+  jail: Cobweb,
+  scene: <ForestScene />,
+  money: (amount) => plural(amount, { one: '# Acorn', other: '# Acorns' }),
+  price: (amount) => (
+    <span className="br-drops">
+      {amount}
+      <AcornCoin />
+    </span>
+  ),
+  coin: <AcornCoin size={18} />,
+  words: {
+    level: (level) =>
+      level === BOARD_RENT_HOTEL
+        ? t`Tree House`
+        : plural(level, { 0: 'no Mushroom Cottages', one: '# Mushroom Cottage', other: '# Mushroom Cottages' }),
+    hotel: () => t`Tree House`,
+    houses: (n) => t`Mushroom Cottages: ${n}`,
+    withHouses: (n) => plural(n, { one: 'With # Mushroom Cottage', other: 'With # Mushroom Cottages' }),
+    withHotel: () => t`With Tree House`,
+    withStations: (n) => plural(n, { one: 'With # trail or bridge', other: 'With # trails or bridges' }),
+    buildCost: (amount) => t`Cost of a Mushroom Cottage / Tree House: ${amount} each`,
+    eachBuilding: (amount) => t`Each Mushroom Cottage or Tree House: ${amount}`,
+    buildEvenly: () =>
+      t`Build evenly: first one Mushroom Cottage on every property of the group, then the second. After 4 Mushroom Cottages comes the Tree House. Selling gives back half of the cost.`,
+    buildWhereStopped: () =>
+      t`You can build only on the property where you have just stopped, if you own the whole group. After 4 Mushroom Cottages comes the Tree House. Selling gives back half of the cost.`,
+    raiseHint: () =>
+      t`Choose the Mushroom Cottages to sell and the properties to mortgage: it all happens together. To mortgage a group, first sell all of its Mushroom Cottages.`,
+    keepHouse: (name) => t`Keep the Mushroom Cottage on ${name}`,
+    housesSold: (n) => plural(n, { one: '# Mushroom Cottage sold', other: '# Mushroom Cottages sold' }),
+    debtHint: (missing, worth) =>
+      t`You are ${missing} short: sell Mushroom Cottages or mortgage. You can raise ${worth} in all.`,
+    salary: (name, amount) => t`${name}: passing the Forest Spring, +${amount}`,
+    inJail: () => t`In the Cobweb`,
+    youInJail: () => t`You are in the Cobweb`,
+    ownerInJail: () => t`owner in the Cobweb: no rent`,
+    noRent: () => t`in the Cobweb, no rent to pay`,
+    spared: (name, square, owner) => t`${name}: no rent for ${square}, ${owner} in the Cobweb`,
+    jailed: (name) => t`${name}: in the Cobweb`,
+    stuck: (name, [a, b]) => t`${name}: dice ${a}+${b}, still in the Cobweb`,
+    freed: (name, how) =>
+      how === 'double'
+        ? t`${name}: out of the Cobweb with a double`
+        : how === 'fee'
+          ? t`${name}: out of the Cobweb by paying`
+          : t`${name}: out of the Cobweb with the card`,
+    jailFee: () => t`Leaving the Cobweb`,
+    freeCards: () => t`Silver scissors`,
+    freeCardsCount: (cards) => t`Silver scissors: ${cards}`,
+    freeCardsOf: (title) => t`${title}: Silver scissors`,
+  },
+  errors: {
+    'Sell the houses of the group first': () => t`First sell the Mushroom Cottages of the group`,
+    'There are no houses to sell': () => t`There are no Mushroom Cottages to sell`,
+    "There's already a hotel": () => t`There is already a Tree House`,
+    "You don't have enough money": () => t`You don't have enough Acorns`,
+    "There isn't enough money for the trade": () => t`There aren't enough Acorns for the trade`,
+  },
+});
+
+const SKINS: Readonly<Record<BoardRentThemeId, BoardRentSkin>> = { classic, sweets, arcade, japan, forest };
 
 /** Games started before the themes have none. */
 export const skinOf = (theme: BoardRentThemeId | undefined) => SKINS[theme ?? 'classic'];
