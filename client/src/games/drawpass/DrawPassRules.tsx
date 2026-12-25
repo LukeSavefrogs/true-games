@@ -97,6 +97,7 @@ export function DrawPassRules() {
         <>
           <p>{t`Classic: nobody wins. At the end the host turns the pages of the albums for everyone, one step at a time. Online everyone gets the same points, as in a draw.`}</p>
           <p>{t`Sketch & Guess: whoever has the most points at the end of the rounds wins.`}</p>
+          <p>{t`In both modes, at the end you can look at all the drawings again.`}</p>
         </>
       }
     />

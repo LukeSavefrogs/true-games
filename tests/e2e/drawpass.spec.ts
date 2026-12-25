@@ -203,6 +203,16 @@ test('online room: two players play DrawPass to the final albums', async ({ brow
     await expect(page.getByText('Partita finita!')).toBeVisible();
     await expect(page.locator('.dp-summary .dp-step')).toHaveCount(6);
   }
+  // All the drawings together: a tap opens one, with the sentence it was made from.
+  await anna.getByRole('button', { name: 'Riduci per vedere il tavolo' }).click();
+  await anna.getByRole('button', { name: 'Tutti i disegni' }).click();
+  await expect(anna.locator('.dp-gallery li')).toHaveCount(4);
+  await anna.locator('.dp-gallery button', { hasText: given }).click();
+  const picture = anna.getByRole('dialog', { name: 'Disegno di Anna' });
+  await expect(picture.getByText(given)).toBeVisible();
+  await expect(picture.locator('.dp-paper path')).toHaveCount(2);
+  await picture.getByRole('button', { name: 'Chiudi' }).click();
+  await anna.getByRole('button', { name: 'Mostra il risultato' }).click();
   // On the spectator screen sentences are as big as drawings, even the longest ones.
   const boxes = tv.locator('.dp-summary .dp-step > :not(figcaption)');
   await expect(boxes).toHaveCount(6);
@@ -319,6 +329,7 @@ test('Sketch & Guess: guess the drawing while it is made', async ({ browser }) =
   await open(tv, `/watch/${anna.url().split('/').pop()}`);
   await anna.getByRole('button', { name: 'Inizia la partita' }).click();
 
+  const words: string[] = [];
   for (let turn = 0; turn < 6; turn++) {
     const drawer = pages[turn % 3];
     const [first, second] = pages.filter((p) => p !== drawer);
@@ -330,6 +341,8 @@ test('Sketch & Guess: guess the drawing while it is made', async ({ browser }) =
     await expect(first.getByText(word, { exact: true })).toHaveCount(0);
     await expect(first.getByRole('img', { name: /^Parola di \d+ letter/ })).toBeVisible();
 
+    if (turn > 0 && turn < 3) await drawLine(drawer, 0.2, 0.8);
+    words.push(word);
     if (turn === 0) {
       await expect(drawer.getByText(`Tocca a te! Disegna "${word}"`)).toBeVisible();
       await expect(first.getByText('Guarda il disegno e scrivi la parola in chat')).toBeVisible();
@@ -382,4 +395,13 @@ test('Sketch & Guess: guess the drawing while it is made', async ({ browser }) =
     await expect(page.getByText('Classifica finale')).toBeVisible({ timeout: 15_000 });
     await expect(page.locator('.sk-podium li')).toHaveCount(3);
   }
+  // Under the ranking, the drawings of the turns where something was drawn.
+  for (const page of pages) await expect(page.locator('.dp-gallery li')).toHaveCount(3);
+  await bruno.getByRole('button', { name: 'Riduci per vedere il tavolo' }).click();
+  await bruno.locator('.dp-gallery button').first().click();
+  await expect(bruno.getByRole('dialog', { name: 'Disegno di Anna' }).getByText(words[0])).toBeVisible();
+  await bruno.getByRole('button', { name: 'Successivo' }).click();
+  await expect(bruno.getByRole('dialog', { name: 'Disegno di Bruno' }).getByText(words[1])).toBeVisible();
+  // The spectator screen shows them after the ranking, by itself.
+  await expect(tv.locator('.dp-gallery li')).toHaveCount(3, { timeout: 15_000 });
 });

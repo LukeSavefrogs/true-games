@@ -10195,6 +10195,7 @@ msgid "Time ran out: there's nothing here."
 msgstr "Tempo scaduto: qui non c'è niente."
 
 #: src/games/drawpass/DrawPassAlbums.tsx
+#: src/games/drawpass/DrawPassGallery.tsx
 #: src/games/drawpass/SketchGuess.tsx
 msgid "Drawing by {author}"
 msgstr "Disegno di {author}"
@@ -10204,6 +10205,7 @@ msgid "{owner}'s album"
 msgstr "L'album di {owner}"
 
 #: src/games/drawpass/DrawPassAlbums.tsx
+#: src/games/drawpass/DrawPassGallery.tsx
 #: src/games/papersecrets/PaperSecretsStories.tsx
 msgid "Previous"
 msgstr "Precedente"
@@ -10214,6 +10216,7 @@ msgid "Finish"
 msgstr "Fine"
 
 #: src/games/drawpass/DrawPassAlbums.tsx
+#: src/games/drawpass/DrawPassGallery.tsx
 msgctxt "album"
 msgid "Next"
 msgstr "Successivo"
@@ -10225,6 +10228,11 @@ msgstr "{host} sfoglia gli album per tutti."
 #: src/games/drawpass/DrawPassAlbums.tsx
 msgid "All the albums"
 msgstr "Tutti gli album"
+
+#: src/games/drawpass/DrawPassAlbums.tsx
+#: src/games/drawpass/SketchGuess.tsx
+msgid "All the drawings"
+msgstr "Tutti i disegni"
 
 #: src/games/drawpass/DrawPassOnline.tsx
 msgid "Turn {turn} of {turns}"
@@ -10343,6 +10351,10 @@ msgstr "Classica: non vince nessuno. Alla fine l'host sfoglia gli album per tutt
 #: src/games/drawpass/DrawPassRules.tsx
 msgid "Sketch & Guess: whoever has the most points at the end of the rounds wins."
 msgstr "Sketch & Guess: vince chi ha più punti alla fine dei giri."
+
+#: src/games/drawpass/DrawPassRules.tsx
+msgid "In both modes, at the end you can look at all the drawings again."
+msgstr "In entrambe le modalità, alla fine potete riguardare tutti i disegni."
 
 #: src/games/drawpass/DrawPassSheet.tsx
 msgid "Drawing sheet"

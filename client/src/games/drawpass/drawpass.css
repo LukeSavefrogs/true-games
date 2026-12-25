@@ -307,6 +307,9 @@
   gap: 0.4rem;
 }
 .dp-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
   padding: 0.4rem 0.9rem;
   border: 1px solid var(--line);
   border-radius: 999px;
@@ -316,6 +319,84 @@
   background: var(--lavender);
   color: var(--ink);
   font-weight: 700;
+}
+
+/* All the drawings of a game, small. */
+.dp-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dp-gallery li,
+.dp-gallery button {
+  display: grid;
+  align-content: start;
+  gap: 0.3rem;
+  min-width: 0;
+}
+.dp-gallery button {
+  width: 100%;
+  padding: 0.3rem;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  color: inherit;
+  text-align: center;
+}
+.dp-gallery li {
+  text-align: center;
+}
+.dp-gallery b {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
+}
+.dp-gallery small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted);
+}
+.dp-picture .window-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.8rem;
+}
+.dp-picture .dp-paper {
+  max-width: max(200px, min(100%, 100dvh - 19rem));
+  margin-inline: auto;
+}
+.dp-picture .dp-nav {
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.3rem;
+}
+.dp-picture .dp-nav .btn {
+  padding-inline: 0.3rem;
+}
+/* A phone on its side: the words and the buttons beside the drawing. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .dp-picture {
+    width: min(92vw, 640px);
+  }
+  .dp-picture .window-body {
+    grid-template: auto 1fr / max(180px, 100dvh - 9rem) minmax(0, 1fr);
+  }
+  .dp-picture .dp-paper {
+    grid-area: 1 / 1 / -1 / 2;
+    max-width: none;
+  }
+  .dp-picture :is(.dp-sentence, .dp-nav) {
+    grid-column: 2;
+  }
+  .dp-picture .dp-nav {
+    align-self: end;
+  }
 }
 
 .dp-example .dp-paper {
@@ -381,6 +462,21 @@
     width: min(92vw, 58vh);
   }
   .watch .dp-area:has(.dp-summary) {
+    width: 92vw;
+  }
+}
+/* Six drawings at a time, all in sight. */
+.watch .dp-area:has(.dp-gallery) {
+  width: min(62vw, 76vh);
+}
+.watch .dp-gallery {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.watch .dp-gallery b {
+  -webkit-line-clamp: 1;
+}
+@media (max-aspect-ratio: 1 / 1) {
+  .watch .dp-area:has(.dp-gallery) {
     width: 92vw;
   }
 }
