@@ -131,6 +131,10 @@ export function BlocksLocal() {
           )}
           <p className="hint">{t`Controls`}</p>
           <ControlsSwitch value={controls} onChange={changeControls} />
+          {controls === 'swipe' && (
+            <p className="hint blocks-touch-hint">{t`Tap to rotate, drag to move, swipe down quickly to drop`}</p>
+          )}
+          <p className="hint blocks-keys-hint">{t`Arrows to move and rotate, space bar to drop, P to pause`}</p>
           <Button className="btn primary" onClick={() => setPlaying(true)}>
             {t`Start`}
           </Button>
@@ -483,19 +487,33 @@ function BlocksGame({ level, record, controls, onControls, onFinish, onChange }:
   const best = Math.max(record, state.score);
   return (
     <div className={`game-area blocks-area blocks-${controls}`}>
+      {/* All in one row, to leave the height to the well. */}
       <div className="card blocks-bar">
         <span>
-          {t`Points`} <b>{state.score}</b>
+          <small>{t`Points`}</small> <b>{state.score}</b>
         </span>
         <span>
-          {t`Level`} <b>{state.level}</b>
+          <small>{t`Level`}</small> <b>{state.level}</b>
         </span>
         <span>
-          {t`Lines`} <b>{state.lines}</b>
+          <small>{t`Lines`}</small> <b>{state.lines}</b>
         </span>
-        <span className="with-icon">
-          <Trophy size={16} className="blocks-trophy" aria-hidden /> <b>{best}</b>
+        <span>
+          <Trophy size={16} className="blocks-trophy" role="img" aria-label={t`Record`} /> <b>{best}</b>
         </span>
+        <span className="blocks-next">
+          <small>{t({ message: 'Next', context: 'next piece' })}</small>
+          <BlocksPieceView kind={state.queue[0]} />
+        </span>
+        <Button
+          className="btn blocks-stop"
+          aria-label={t`Pause`}
+          title={t`Pause`}
+          disabled={paused || state.over}
+          onClick={pause}
+        >
+          <Pause size={18} />
+        </Button>
       </div>
 
       <div ref={zone} className="blocks-zone">
@@ -509,25 +527,10 @@ function BlocksGame({ level, record, controls, onControls, onFinish, onChange }:
               </div>
             )}
           </div>
-          <div className="blocks-side">
-            <div className="card blocks-next">
-              <span className="hint">{t({ message: 'Next', context: 'next piece' })}</span>
-              <BlocksPieceView kind={state.queue[0]} />
-            </div>
-            <Button
-              className="btn blocks-stop"
-              aria-label={t`Pause`}
-              title={t`Pause`}
-              disabled={paused || state.over}
-              onClick={pause}
-            >
-              <Pause size={18} />
-            </Button>
-            {/* With swipes, held down it makes the piece fall faster. */}
-            {controls === 'swipe' && (
-              <PadButton action="down" label={t`Faster`} onAct={act} repeat className="btn blocks-fast" />
-            )}
-          </div>
+          {/* With swipes, held down it makes the piece fall faster. */}
+          {controls === 'swipe' && (
+            <PadButton action="down" label={t`Faster`} onAct={act} repeat className="btn blocks-fast" />
+          )}
           {paused && !state.over && (
             <div className="blocks-pause">
               <div className="card stack center">
@@ -559,7 +562,7 @@ function BlocksGame({ level, record, controls, onControls, onFinish, onChange }:
           )}
         </div>
 
-        {controls === 'buttons' ? (
+        {controls === 'buttons' && (
           <div className="blocks-pad" role="group" aria-label={t`Controls`}>
             <PadButton action="left" label={t`Left`} onAct={act} repeat />
             <PadButton action="rotate" label={t`Rotate`} onAct={act} />
@@ -567,15 +570,6 @@ function BlocksGame({ level, record, controls, onControls, onFinish, onChange }:
             <PadButton action="down" label={t`Down`} onAct={act} repeat />
             <PadButton action="drop" label={t`Drop`} onAct={act} />
           </div>
-        ) : (
-          <>
-            <p className="hint blocks-hint blocks-touch-hint">
-              {t`Tap to rotate, drag to move, swipe down quickly to drop`}
-            </p>
-            <p className="hint blocks-hint blocks-keys-hint">
-              {t`Arrows to move and rotate, space bar to drop, P to pause`}
-            </p>
-          </>
         )}
       </div>
       {state.over && (

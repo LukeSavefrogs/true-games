@@ -6500,6 +6500,14 @@ msgid "Controls"
 msgstr "Controls"
 
 #: src/games/blocks/BlocksLocal.tsx
+msgid "Tap to rotate, drag to move, swipe down quickly to drop"
+msgstr "Tap to rotate, drag to move, swipe down quickly to drop"
+
+#: src/games/blocks/BlocksLocal.tsx
+msgid "Arrows to move and rotate, space bar to drop, P to pause"
+msgstr "Arrows to move and rotate, space bar to drop, P to pause"
+
+#: src/games/blocks/BlocksLocal.tsx
 #: src/games/snake/SnakeLocal.tsx
 msgid "Swipe"
 msgstr "Swipe"
@@ -6517,11 +6525,6 @@ msgstr "Level"
 msgid "Lines"
 msgstr "Lines"
 
-#. placeholder {0}: gain.level
-#: src/games/blocks/BlocksLocal.tsx
-msgid "Level {0}!"
-msgstr "Level {0}!"
-
 #: src/games/blocks/BlocksLocal.tsx
 msgctxt "next piece"
 msgid "Next"
@@ -6530,6 +6533,11 @@ msgstr "Next"
 #: src/games/blocks/BlocksLocal.tsx
 msgid "Pause"
 msgstr "Pause"
+
+#. placeholder {0}: gain.level
+#: src/games/blocks/BlocksLocal.tsx
+msgid "Level {0}!"
+msgstr "Level {0}!"
 
 #: src/games/blocks/BlocksLocal.tsx
 msgid "Faster"
@@ -6573,14 +6581,6 @@ msgid "Drop"
 msgstr "Drop"
 
 #: src/games/blocks/BlocksLocal.tsx
-msgid "Tap to rotate, drag to move, swipe down quickly to drop"
-msgstr "Tap to rotate, drag to move, swipe down quickly to drop"
-
-#: src/games/blocks/BlocksLocal.tsx
-msgid "Arrows to move and rotate, space bar to drop, P to pause"
-msgstr "Arrows to move and rotate, space bar to drop, P to pause"
-
-#: src/games/blocks/BlocksLocal.tsx
 #: src/games/burraco/BurracoTable.tsx
 #: src/games/fivedice/FiveDiceTable.tsx
 #: src/games/mole/LocalMole.tsx
@@ -6610,8 +6610,8 @@ msgid "While it falls you can move the piece left and right, rotate it, make it 
 msgstr "While it falls you can move the piece left and right, rotate it, make it fall faster or drop it at once. The dashed outline below shows where it will stop. When it touches the bottom or another block you still have a moment to move it, then it stays there."
 
 #: src/games/blocks/BlocksRules.tsx
-msgid "<0>Swipe</0>: tap the well to rotate, drag your finger left or right to move the piece, drag it slowly down (or hold the arrow button on the right) to make it fall, swipe down quickly to drop it."
-msgstr "<0>Swipe</0>: tap the well to rotate, drag your finger left or right to move the piece, drag it slowly down (or hold the arrow button on the right) to make it fall, swipe down quickly to drop it."
+msgid "<0>Swipe</0>: tap the well to rotate, drag your finger left or right to move the piece, drag it slowly down (or hold the arrow button) to make it fall, swipe down quickly to drop it."
+msgstr "<0>Swipe</0>: tap the well to rotate, drag your finger left or right to move the piece, drag it slowly down (or hold the arrow button) to make it fall, swipe down quickly to drop it."
 
 #: src/games/blocks/BlocksRules.tsx
 msgid "<0>Buttons</0>: buttons to move, rotate, go down and drop appear under the well; holding an arrow keeps the piece moving."
@@ -6633,8 +6633,8 @@ msgid "Before starting, choose the difficulty: <0>Easy</0> starts from level {0}
 msgstr "Before starting, choose the difficulty: <0>Easy</0> starts from level {0}, <1>Medium</1> from {1}, <2>Hard</2> from {2}. Every {BLOCKS_LINES_PER_LEVEL} lines cleared you go up a level and pieces fall faster."
 
 #: src/games/blocks/BlocksRules.tsx
-msgid "The button under the next piece, or P on a computer, pauses the game; opening the rules or switching tab does it too. From the pause you can also change the controls or the difficulty, or start over."
-msgstr "The button under the next piece, or P on a computer, pauses the game; opening the rules or switching tab does it too. From the pause you can also change the controls or the difficulty, or start over."
+msgid "The pause button, or P on a computer, pauses the game; opening the rules or switching tab does it too. From the pause you can also change the controls or the difficulty, or start over."
+msgstr "The pause button, or P on a computer, pauses the game; opening the rules or switching tab does it too. From the pause you can also change the controls or the difficulty, or start over."
 
 #: src/games/blocks/BlocksRules.tsx
 msgid "The game ends when a new piece has no room left to enter the well."

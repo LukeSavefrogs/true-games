@@ -92,7 +92,13 @@ for (const [width, height] of [
   test(`Block Rain: the well and the buttons fit in ${width}x${height}`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await start(page, 'Tasti');
-    for (const part of ['.blocks-frame', '.blocks-pad', '.blocks-side', '.blocks-bar'])
+    for (const part of ['.blocks-frame', '.blocks-pad', '.blocks-stop', '.blocks-bar'])
+      await expect(page.locator(part)).toBeInViewport({ ratio: 1 });
+  });
+  test(`Block Rain: the well and the button to go faster fit in ${width}x${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await start(page);
+    for (const part of ['.blocks-frame', '.blocks-fast', '.blocks-stop', '.blocks-bar'])
       await expect(page.locator(part)).toBeInViewport({ ratio: 1 });
   });
 }
