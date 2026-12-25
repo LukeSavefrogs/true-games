@@ -5,6 +5,7 @@ import {
   BB_DIFFICULTIES,
   BB_LEVELS,
   BB_LIVES,
+  BB_MALUSES,
   BB_MAX_LIVES,
   BB_MAX_SPEED,
   BB_MAX_STREAK,
@@ -18,7 +19,9 @@ import {
   bbExtraLife,
   bbHit,
   bbMiss,
+  bbIsMalus,
   bbNextLevel,
+  bbPaddleWidth,
   bbSetup,
   bbSpeed,
   bbSteady,
@@ -120,14 +123,26 @@ describe('a game', () => {
     expect(s.lives).toBe(BB_MAX_LIVES);
   });
 
-  it('drops every power-up now and then, the extra life the least', () => {
+  it('makes the paddle longer or shorter', () => {
+    for (const d of BB_DIFFICULTIES) {
+      expect(bbPaddleWidth(d, 'wide')).toBeGreaterThan(bbPaddleWidth(d));
+      expect(bbPaddleWidth(d, 'narrow')).toBeLessThan(bbPaddleWidth(d));
+    }
+  });
+
+  it('drops everything now and then, power-ups more often than maluses', () => {
     const rng = seededRng(7);
     const count: Record<string, number> = {};
+    let maluses = 0;
     for (let i = 0; i < 5000; i++) {
-      const p = bbDrop(rng) ?? 'none';
+      const drop = bbDrop(rng);
+      if (drop && bbIsMalus(drop)) maluses++;
+      const p = drop ?? 'none';
       count[p] = (count[p] ?? 0) + 1;
     }
-    expect(count.none).toBeGreaterThan(3800);
+    expect(count.none).toBeGreaterThan(3400);
+    for (const m of BB_MALUSES) expect(count[m]).toBeGreaterThan(0);
+    expect(maluses).toBeLessThan((5000 - count.none) / 2);
     expect(count.life).toBeGreaterThan(0);
     for (const p of ['wide', 'multi', 'slow']) expect(count[p]).toBeGreaterThan(count.life);
   });

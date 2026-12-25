@@ -1,4 +1,4 @@
-import { BB_STEEL, type BrickPower } from '@veroplay/shared';
+import { BB_STEEL, type BrickDrop, bbIsMalus } from '@veroplay/shared';
 
 /*
  * How the pieces look: soft watercolor washes with a darker rim, drawn on
@@ -13,14 +13,18 @@ export const BRICK_COLORS: Record<number, string> = {
   [BB_STEEL]: '#9aa0ae',
 };
 
-export const POWER_COLORS: Record<BrickPower, string> = {
+export const DROP_COLORS: Record<BrickDrop, string> = {
   wide: '#7fb4e6',
   multi: '#f2b48a',
   slow: '#9ccb82',
   life: '#ec7f9f',
+  narrow: '#b8434f',
+  fast: '#b8434f',
+  freeze: '#b8434f',
 };
 
 const INK = '#4b4164';
+const PAPER = '#fffaf3';
 
 type Ctx = CanvasRenderingContext2D;
 
@@ -67,18 +71,19 @@ export function drawBall(ctx: Ctx, size: number) {
   wash(ctx, size, size, size / 2, '#f7cf6b');
 }
 
-/** A power-up: a colored pill with its sign. */
-export function drawPower(ctx: Ctx, w: number, h: number, power: BrickPower) {
-  wash(ctx, w, h, h / 2, POWER_COLORS[power]);
+/** What a brick drops, with its sign: a power-up is a colored pill, a malus a red box with a light sign. */
+export function drawDrop(ctx: Ctx, w: number, h: number, drop: BrickDrop) {
+  const malus = bbIsMalus(drop);
+  wash(ctx, w, h, malus ? 3 : h / 2, DROP_COLORS[drop]);
   const x = w / 2;
   const y = h / 2;
-  ctx.strokeStyle = INK;
-  ctx.fillStyle = INK;
+  ctx.strokeStyle = malus ? PAPER : INK;
+  ctx.fillStyle = malus ? PAPER : INK;
   ctx.lineWidth = 1.6;
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
   ctx.beginPath();
-  if (power === 'wide') {
+  if (drop === 'wide') {
     // An arrow with two heads.
     ctx.moveTo(x - 7, y);
     ctx.lineTo(x + 7, y);
@@ -89,13 +94,40 @@ export function drawPower(ctx: Ctx, w: number, h: number, power: BrickPower) {
     ctx.lineTo(x + 7, y);
     ctx.lineTo(x + 4, y + 3);
     ctx.stroke();
-  } else if (power === 'multi') {
+  } else if (drop === 'narrow') {
+    // Two arrows, one against the other.
+    for (const side of [-1, 1]) {
+      ctx.moveTo(x + side * 9, y);
+      ctx.lineTo(x + side * 2.5, y);
+      ctx.moveTo(x + side * 5.5, y - 3);
+      ctx.lineTo(x + side * 2.5, y);
+      ctx.lineTo(x + side * 5.5, y + 3);
+    }
+    ctx.stroke();
+  } else if (drop === 'fast') {
+    // Fast forward.
+    for (const dx of [-5, 1]) {
+      ctx.moveTo(x + dx, y - 4);
+      ctx.lineTo(x + dx + 4.5, y);
+      ctx.lineTo(x + dx, y + 4);
+    }
+    ctx.stroke();
+  } else if (drop === 'freeze') {
+    // A snowflake.
+    for (const turn of [0, 1, 2]) {
+      const dx = Math.sin((turn * Math.PI) / 3) * 5.5;
+      const dy = Math.cos((turn * Math.PI) / 3) * 5.5;
+      ctx.moveTo(x - dx, y - dy);
+      ctx.lineTo(x + dx, y + dy);
+    }
+    ctx.stroke();
+  } else if (drop === 'multi') {
     for (const dx of [-6, 0, 6]) {
       ctx.moveTo(x + dx + 2.2, y);
       ctx.arc(x + dx, y, 2.2, 0, Math.PI * 2);
     }
     ctx.fill();
-  } else if (power === 'slow') {
+  } else if (drop === 'slow') {
     // A clock.
     ctx.arc(x, y, 5.2, 0, Math.PI * 2);
     ctx.moveTo(x, y - 3);

@@ -34,11 +34,20 @@ const LEVEL_SPEED = 12;
 export const BB_MAX_SPEED = 540;
 
 export type BrickPower = 'wide' | 'multi' | 'slow' | 'life';
-/** How long a power-up lasts, for those that end. */
-export const BB_POWER_MS = { wide: 12_000, slow: 8_000 } as const;
-export const BB_WIDE = 1.5;
-export const BB_SLOW = 0.65;
+/** What to avoid: a shorter paddle, faster balls, a paddle that can't move. */
+export type BrickMalus = 'narrow' | 'fast' | 'freeze';
+export type BrickDrop = BrickPower | BrickMalus;
+export const BB_MALUSES: readonly BrickMalus[] = ['narrow', 'fast', 'freeze'];
+export const bbIsMalus = (d: BrickDrop): d is BrickMalus => (BB_MALUSES as readonly BrickDrop[]).includes(d);
+
+/** How long a drop lasts, for those that end. */
+export const BB_DROP_MS = { wide: 12_000, slow: 8_000, narrow: 10_000, fast: 8_000, freeze: 1_000 } as const;
+export type PaddleSize = 'normal' | 'wide' | 'narrow';
+const PADDLE_SCALE: Record<PaddleSize, number> = { normal: 1, wide: 1.5, narrow: 0.65 };
+export type BallPace = 'normal' | 'slow' | 'fast';
+export const BB_PACE: Record<BallPace, number> = { normal: 1, slow: 0.65, fast: 1.3 };
 const POWER_CHANCE = 0.2;
+const MALUS_CHANCE = 0.08;
 /** The rarer ones are listed fewer times. */
 const POWER_BAG: readonly BrickPower[] = [
   'wide',
@@ -53,6 +62,7 @@ const POWER_BAG: readonly BrickPower[] = [
   'slow',
   'life',
 ];
+const MALUS_BAG: readonly BrickMalus[] = ['narrow', 'narrow', 'fast', 'fast', 'freeze'];
 
 /** Points of a brick, times the hits it takes, for each brick broken since the paddle, up to BB_MAX_STREAK. */
 export const BB_BRICK_POINTS = 10;
@@ -114,7 +124,8 @@ export function bbSetup(difficulty: BrickDifficulty): BrickBreakerState {
 export const bbSpeed = (difficulty: BrickDifficulty, level: number) =>
   Math.min(BB_MAX_SPEED, BASE_SPEED[difficulty] + (level - 1) * LEVEL_SPEED);
 
-export const bbPaddleWidth = (difficulty: BrickDifficulty, wide = false) => PADDLE_W[difficulty] * (wide ? BB_WIDE : 1);
+export const bbPaddleWidth = (difficulty: BrickDifficulty, size: PaddleSize = 'normal') =>
+  PADDLE_W[difficulty] * PADDLE_SCALE[size];
 
 /** Centre of the brick at `index`. */
 export const bbBrickCentre = (index: number) => ({
@@ -171,9 +182,12 @@ export const bbExtraLife = (s: BrickBreakerState): BrickBreakerState => ({
   lives: Math.min(BB_MAX_LIVES, s.lives + 1),
 });
 
-/** The power-up a broken brick drops, if any. */
-export const bbDrop = (rng: Rng = Math.random): BrickPower | null =>
-  rng() < POWER_CHANCE ? randomItem(POWER_BAG, rng) : null;
+/** The power-up or the malus a broken brick drops, if any. */
+export function bbDrop(rng: Rng = Math.random): BrickDrop | null {
+  const roll = rng();
+  if (roll < POWER_CHANCE) return randomItem(POWER_BAG, rng);
+  return roll < POWER_CHANCE + MALUS_CHANCE ? randomItem(MALUS_BAG, rng) : null;
+}
 
 /** Steepest bounce on the paddle's ends, from the vertical. */
 const MAX_BOUNCE = (60 * Math.PI) / 180;

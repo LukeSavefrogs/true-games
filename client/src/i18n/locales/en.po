@@ -8298,6 +8298,22 @@ msgstr "slower balls for {slow} seconds"
 msgid "one more life, up to {BB_MAX_LIVES}"
 msgstr "one more life, up to {BB_MAX_LIVES}"
 
+#: src/games/brickbreaker/BrickBreakerRules.tsx
+msgid "The red boxes are traps: let them fall. They end when you lose a life or clear the level."
+msgstr "The red boxes are traps: let them fall. They end when you lose a life or clear the level."
+
+#: src/games/brickbreaker/BrickBreakerRules.tsx
+msgid "shorter paddle for {narrow} seconds"
+msgstr "shorter paddle for {narrow} seconds"
+
+#: src/games/brickbreaker/BrickBreakerRules.tsx
+msgid "faster balls for {fast} seconds"
+msgstr "faster balls for {fast} seconds"
+
+#: src/games/brickbreaker/BrickBreakerRules.tsx
+msgid "the paddle can't move for a second"
+msgstr "the paddle can't move for a second"
+
 #. placeholder {0}: BB_LEVELS.length
 #: src/games/brickbreaker/BrickBreakerRules.tsx
 msgid "There are {0} different levels, and the ball gets a little faster at each one. After the last they start again, faster still."

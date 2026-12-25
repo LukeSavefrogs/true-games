@@ -2,24 +2,24 @@ import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import {
   BB_BRICK_POINTS,
+  BB_DROP_MS,
   BB_LEVELS,
   BB_LEVEL_POINTS,
   BB_LIVES,
   BB_MAX_LIVES,
   BB_MAX_STREAK,
-  BB_POWER_MS,
   BB_STEEL,
-  type BrickPower,
+  type BrickDrop,
 } from '@veroplay/shared';
 import { useEffect, useRef } from 'react';
 import { RulesSections } from '../../components/RulesLayout';
-import { drawBrick, drawPower } from './look';
+import { drawBrick, drawDrop } from './look';
 import './brickbreaker.css';
 
-/** A brick or a power-up, drawn as in the game. */
-function Picture({ brick, power }: { brick?: number; power?: BrickPower }) {
+/** A brick or what it drops, drawn as in the game. */
+function Picture({ brick, drop }: { brick?: number; drop?: BrickDrop }) {
   const canvas = useRef<HTMLCanvasElement>(null);
-  const [w, h] = power ? [30, 16] : [37, 17];
+  const [w, h] = drop ? [30, 16] : [37, 17];
   useEffect(() => {
     const el = canvas.current!;
     const ratio = Math.ceil(window.devicePixelRatio || 1);
@@ -27,15 +27,17 @@ function Picture({ brick, power }: { brick?: number; power?: BrickPower }) {
     el.height = h * ratio;
     const ctx = el.getContext('2d')!;
     ctx.scale(ratio, ratio);
-    if (power) drawPower(ctx, w, h, power);
+    if (drop) drawDrop(ctx, w, h, drop);
     else drawBrick(ctx, w, h, brick!);
-  }, [brick, power, w, h]);
+  }, [brick, drop, w, h]);
   return <canvas ref={canvas} className="rules-bb" style={{ width: w, height: h }} aria-hidden />;
 }
 
 export function BrickBreakerRules() {
-  const wide = BB_POWER_MS.wide / 1000;
-  const slow = BB_POWER_MS.slow / 1000;
+  const wide = BB_DROP_MS.wide / 1000;
+  const slow = BB_DROP_MS.slow / 1000;
+  const narrow = BB_DROP_MS.narrow / 1000;
+  const fast = BB_DROP_MS.fast / 1000;
   const topPoints = BB_BRICK_POINTS * BB_MAX_STREAK;
   return (
     <RulesSections
@@ -67,16 +69,28 @@ export function BrickBreakerRules() {
           <p>{t`Now and then a broken brick drops a power-up. Catch it with the paddle:`}</p>
           <ul className="rules-bb-list">
             <li>
-              <Picture power="wide" /> {t`longer paddle for ${wide} seconds`}
+              <Picture drop="wide" /> {t`longer paddle for ${wide} seconds`}
             </li>
             <li>
-              <Picture power="multi" /> {t`every ball splits into three`}
+              <Picture drop="multi" /> {t`every ball splits into three`}
             </li>
             <li>
-              <Picture power="slow" /> {t`slower balls for ${slow} seconds`}
+              <Picture drop="slow" /> {t`slower balls for ${slow} seconds`}
             </li>
             <li>
-              <Picture power="life" /> {t`one more life, up to ${BB_MAX_LIVES}`}
+              <Picture drop="life" /> {t`one more life, up to ${BB_MAX_LIVES}`}
+            </li>
+          </ul>
+          <p>{t`The red boxes are traps: let them fall. They end when you lose a life or clear the level.`}</p>
+          <ul className="rules-bb-list">
+            <li>
+              <Picture drop="narrow" /> {t`shorter paddle for ${narrow} seconds`}
+            </li>
+            <li>
+              <Picture drop="fast" /> {t`faster balls for ${fast} seconds`}
+            </li>
+            <li>
+              <Picture drop="freeze" /> {t`the paddle can't move for a second`}
             </li>
           </ul>
           <p>{t`There are ${BB_LEVELS.length} different levels, and the ball gets a little faster at each one. After the last they start again, faster still.`}</p>

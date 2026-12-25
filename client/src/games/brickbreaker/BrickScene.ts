@@ -3,12 +3,12 @@ import {
   BB_CELL_H,
   BB_CELL_W,
   BB_COLS,
+  BB_DROP_MS,
   BB_H,
   BB_MAX_BALLS,
   BB_PADDLE_H,
+  BB_PACE,
   BB_PADDLE_Y,
-  BB_POWER_MS,
-  BB_SLOW,
   BB_STEEL,
   BB_W,
   bbBounce,
@@ -17,24 +17,27 @@ import {
   bbDrop,
   bbExtraLife,
   bbHit,
+  bbIsMalus,
   bbMiss,
   bbNextLevel,
   bbPaddleWidth,
   bbSpeed,
   bbSteady,
   bbTouch,
+  type BallPace,
   type BrickBreakerState,
-  type BrickPower,
+  type BrickDrop,
+  type PaddleSize,
 } from '@veroplay/shared';
 import { AUTO, Game, type GameObjects, Math as PhaserMath, Physics, Scale, Scene } from 'phaser';
 import { playSound } from '../../audio';
-import { drawBall, drawBrick, drawPaddle, drawPower } from './look';
+import { drawBall, drawBrick, drawDrop, drawPaddle } from './look';
 
 const BRICK_W = BB_CELL_W - 3;
 const BRICK_H = BB_CELL_H - 3;
-const POWER_W = 30;
-const POWER_H = 16;
-/** How fast power-ups fall, and the paddle moves with the keys (units per second). */
+const DROP_W = 30;
+const DROP_H = 16;
+/** How fast drops fall, and the paddle moves with the keys (units per second). */
 const FALL_SPEED = 120;
 const KEY_SPEED = 460;
 /** Pause between a cleared level and the next. */
@@ -42,7 +45,8 @@ const NEXT_LEVEL_MS = 900;
 /** Balls going round without touching a brick or the paddle for this long are turned a little. */
 const STUCK_MS = 6000;
 
-const POWERS: readonly BrickPower[] = ['wide', 'multi', 'slow', 'life'];
+const DROPS: readonly BrickDrop[] = ['wide', 'multi', 'slow', 'life', 'narrow', 'fast', 'freeze'];
+const SIZES: readonly PaddleSize[] = ['normal', 'wide', 'narrow'];
 
 type Sprite = Physics.Arcade.Image;
 const bodyOf = (s: Sprite) => s.body as Physics.Arcade.Body;
@@ -66,15 +70,20 @@ class BrickScene extends Scene {
   private paddle!: GameObjects.Image;
   private balls!: Physics.Arcade.Group;
   private bricks!: Physics.Arcade.StaticGroup;
-  private powers!: Physics.Arcade.Group;
+  private drops!: Physics.Arcade.Group;
   private byIndex: (Sprite | undefined)[] = [];
   private waiting = false;
   /** Between a level and the next, nothing moves. */
   private changing = false;
   private steering = 0;
-  private wideUntil = 0;
-  private slowUntil = 0;
-  /** Time played in this field (ms), stopped by the pause: power-ups are timed on it. */
+  private size: PaddleSize = 'normal';
+  private sizeUntil = 0;
+  private pace: BallPace = 'normal';
+  private paceUntil = 0;
+  private frozenUntil = 0;
+  /** Where the paddle was sent while frozen: it goes there as soon as it can. */
+  private aimed: number | null = null;
+  /** Time played in this field (ms), stopped by the pause: the drops are timed on it. */
   private clock = 0;
   private lastTouch = 0;
 
@@ -90,20 +99,21 @@ class BrickScene extends Scene {
 
   create() {
     this.cameras.main.setOrigin(0, 0).setZoom(this.ratio);
-    this.draw('paddle', bbPaddleWidth(this.state.difficulty), BB_PADDLE_H, drawPaddle);
-    this.draw('paddle-wide', bbPaddleWidth(this.state.difficulty, true), BB_PADDLE_H, drawPaddle);
+    for (const s of SIZES) {
+      this.draw(`paddle-${s}`, bbPaddleWidth(this.state.difficulty, s), BB_PADDLE_H, drawPaddle);
+    }
     this.draw('ball', BB_BALL_R * 2, BB_BALL_R * 2, drawBall);
     for (const left of [1, 2, 3, BB_STEEL]) {
       this.draw(`brick-${left}`, BRICK_W, BRICK_H, (ctx, w, h) => drawBrick(ctx, w, h, left));
     }
-    for (const p of POWERS) this.draw(`power-${p}`, POWER_W, POWER_H, (ctx, w, h) => drawPower(ctx, w, h, p));
+    for (const d of DROPS) this.draw(`drop-${d}`, DROP_W, DROP_H, (ctx, w, h) => drawDrop(ctx, w, h, d));
 
     // Open at the bottom, where the balls are lost.
     this.physics.world.setBounds(0, 0, BB_W, BB_H, true, true, true, false);
     this.bricks = this.physics.add.staticGroup();
     this.balls = this.physics.add.group();
-    this.powers = this.physics.add.group();
-    this.paddle = this.add.image(BB_W / 2, BB_PADDLE_Y + BB_PADDLE_H / 2, 'paddle').setScale(1 / this.ratio);
+    this.drops = this.physics.add.group();
+    this.paddle = this.add.image(BB_W / 2, BB_PADDLE_Y + BB_PADDLE_H / 2, 'paddle-normal').setScale(1 / this.ratio);
     this.physics.add.collider(this.balls, this.bricks, (_ball, brick) => this.hitBrick(brick as Sprite));
     this.physics.world.on(Physics.Arcade.Events.WORLD_STEP, this.step, this);
 
@@ -129,7 +139,7 @@ class BrickScene extends Scene {
   private build() {
     this.tweens.killAll();
     this.balls.clear(true, true);
-    this.powers.clear(true, true);
+    this.drops.clear(true, true);
     this.bricks.clear(true, true);
     this.byIndex = [];
     this.state.bricks.forEach((left, i) => {
@@ -144,7 +154,7 @@ class BrickScene extends Scene {
     });
     this.byIndex.forEach((_, i) => this.openSides(i));
     this.changing = false;
-    this.endPowers();
+    this.endEffects();
     if (!this.state.over) this.serve();
   }
 
@@ -163,19 +173,27 @@ class BrickScene extends Scene {
     sides.down = !this.byIndex[i + BB_COLS];
   }
 
-  private endPowers() {
-    this.wideUntil = 0;
-    this.slowUntil = 0;
-    this.setWide(false);
+  private endEffects() {
+    this.pace = 'normal';
+    this.setSize('normal');
+    this.setFrozen(false);
   }
 
-  private setWide(wide: boolean) {
-    this.paddle.setTexture(wide ? 'paddle-wide' : 'paddle');
+  private setSize(size: PaddleSize) {
+    this.size = size;
+    this.paddle.setTexture(`paddle-${size}`);
     this.movePaddle(this.paddle.x);
   }
 
+  private setFrozen(frozen: boolean) {
+    this.frozenUntil = frozen ? this.clock + BB_DROP_MS.freeze : 0;
+    this.paddle.setAlpha(frozen ? 0.5 : 1);
+    if (!frozen && this.aimed !== null) this.movePaddle(this.aimed);
+    this.aimed = null;
+  }
+
   private get halfPaddle() {
-    return bbPaddleWidth(this.state.difficulty, this.wideUntil > this.clock) / 2;
+    return bbPaddleWidth(this.state.difficulty, this.size) / 2;
   }
 
   private movePaddle(x: number) {
@@ -204,7 +222,7 @@ class BrickScene extends Scene {
 
   private get speed() {
     const { difficulty, level } = this.state;
-    return bbSpeed(difficulty, level) * (this.slowUntil > this.clock ? BB_SLOW : 1);
+    return bbSpeed(difficulty, level) * BB_PACE[this.pace];
   }
 
   private set(next: BrickBreakerState) {
@@ -238,12 +256,12 @@ class BrickScene extends Scene {
       return;
     }
     this.set(hit.state);
-    const power = bbDrop();
-    if (power) {
-      const drop = this.powers.create(brick.x, brick.y, `power-${power}`) as Sprite;
+    const kind = bbDrop();
+    if (kind) {
+      const drop = this.drops.create(brick.x, brick.y, `drop-${kind}`) as Sprite;
       drop
         .setScale(1 / this.ratio)
-        .setData('power', power)
+        .setData('kind', kind)
         .setVelocityY(FALL_SPEED);
     }
   }
@@ -268,20 +286,24 @@ class BrickScene extends Scene {
     playSound('match');
     this.changing = true;
     for (const b of this.liveBalls()) b.setVelocity(0, 0);
-    this.powers.clear(true, true);
+    this.drops.clear(true, true);
     // Saved now, so a reload meanwhile starts from the next level.
     this.set(bbNextLevel(s));
     this.time.delayedCall(NEXT_LEVEL_MS, () => this.build());
   }
 
-  private take(power: BrickPower) {
-    playSound('right', 0, 0.8);
-    if (power === 'life') this.set(bbExtraLife(this.state));
-    else if (power === 'slow') this.slowUntil = this.clock + BB_POWER_MS.slow;
-    else if (power === 'wide') {
-      this.wideUntil = this.clock + BB_POWER_MS.wide;
-      this.setWide(true);
-    } else {
+  private take(kind: BrickDrop) {
+    if (bbIsMalus(kind)) playSound('whack');
+    else playSound('right', 0, 0.8);
+    if (kind === 'life') this.set(bbExtraLife(this.state));
+    else if (kind === 'slow' || kind === 'fast') {
+      this.pace = kind;
+      this.paceUntil = this.clock + BB_DROP_MS[kind];
+    } else if (kind === 'wide' || kind === 'narrow') {
+      this.sizeUntil = this.clock + BB_DROP_MS[kind];
+      this.setSize(kind);
+    } else if (kind === 'freeze') this.setFrozen(true);
+    else {
       for (const b of this.liveBalls().slice()) {
         const v = bodyOf(b).velocity.clone();
         for (const turn of [-0.35, 0.35]) {
@@ -297,23 +319,22 @@ class BrickScene extends Scene {
   private step(delta: number) {
     if (this.changing || this.state.over) return;
     this.clock += delta * 1000;
-    if (this.steering) this.movePaddle(this.paddle.x + this.steering * KEY_SPEED * delta);
-    if (this.wideUntil && this.wideUntil <= this.clock) {
-      this.wideUntil = 0;
-      this.setWide(false);
-    }
+    if (this.size !== 'normal' && this.sizeUntil <= this.clock) this.setSize('normal');
+    if (this.paceUntil <= this.clock) this.pace = 'normal';
+    if (this.frozenUntil && this.frozenUntil <= this.clock) this.setFrozen(false);
+    if (this.steering && !this.frozenUntil) this.movePaddle(this.paddle.x + this.steering * KEY_SPEED * delta);
 
-    for (const p of (this.powers.getChildren() as Sprite[]).slice()) {
+    for (const p of (this.drops.getChildren() as Sprite[]).slice()) {
       const { x, y } = bodyOf(p).center;
       const caught =
-        Math.abs(y - this.paddle.y) < (POWER_H + BB_PADDLE_H) / 2 &&
-        Math.abs(x - this.paddle.x) < this.halfPaddle + POWER_W / 2;
+        Math.abs(y - this.paddle.y) < (DROP_H + BB_PADDLE_H) / 2 &&
+        Math.abs(x - this.paddle.x) < this.halfPaddle + DROP_W / 2;
       if (caught) {
-        const power = p.getData('power') as BrickPower;
+        const kind = p.getData('kind') as BrickDrop;
         p.destroy();
         // With the ball still on the paddle there's nothing to split.
-        if (!(power === 'multi' && this.waiting)) this.take(power);
-      } else if (y > BB_H + POWER_H) p.destroy();
+        if (!(kind === 'multi' && this.waiting)) this.take(kind);
+      } else if (y > BB_H + DROP_H) p.destroy();
     }
 
     if (this.waiting) return;
@@ -345,8 +366,8 @@ class BrickScene extends Scene {
   }
 
   private lose() {
-    this.powers.clear(true, true);
-    this.endPowers();
+    this.drops.clear(true, true);
+    this.endEffects();
     const next = bbMiss(this.state);
     if (!next.over) playSound('wrong');
     this.set(next);
@@ -357,7 +378,9 @@ class BrickScene extends Scene {
 
   /** Moves the paddle's centre to `x`. */
   aim(x: number) {
-    if (this.ready && !this.paused && !this.state.over) this.movePaddle(x);
+    if (!this.ready || this.paused || this.state.over) return;
+    if (this.frozenUntil) this.aimed = x;
+    else this.movePaddle(x);
   }
 
   paddleX = () => (this.ready ? this.paddle.x : BB_W / 2);
