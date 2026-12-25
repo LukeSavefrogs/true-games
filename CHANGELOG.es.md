@@ -19,6 +19,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 - **No disponible**: un nuevo interruptor en el perfil, para jugar sin que te molesten. Tus amigos ven **No disponible** en rojo en lugar de saber si estás en línea o en partida, y nadie puede enviarte invitaciones ni solicitudes de amistad. Se desactiva cuando cierras el sitio.
 - **Cambio de anfitrión**: el anfitrión de una sala puede pasar el papel a otro jugador, que desde ese momento elige las reglas y empieza la partida. Mientras esperas la partida, toca la corona junto a su nombre.
 - **Secretos de papel**: **Exportar como imagen** convierte una historia en una foto de su papel, para descargarla o compartirla con tus amigos. Los nombres aparecen solo si los muestra el anfitrión.
+- **Lluvia de bloques**: **Guardar** aparta la pieza que cae y la cambia más adelante, una vez por pieza. Toca su recuadro debajo del tablero, o pulsa C o Shift.
 
 ### Cambiado
 
