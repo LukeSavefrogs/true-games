@@ -22,6 +22,7 @@ import {
   bbHit,
   bbMiss,
   bbIsMalus,
+  bbLevelBonus,
   bbNextLevel,
   bbPaddleWidth,
   bbPath,
@@ -117,6 +118,12 @@ describe('a game', () => {
     expect(bbCleared([0, 1])).toBe(false);
     const next = bbNextLevel({ ...bbSetup('hard'), score: 500, streak: 3 });
     expect(next).toMatchObject({ level: 2, score: 600, streak: 0, bricks: bbBricks(2) });
+  });
+
+  it('pays more for each level cleared, up to the last one', () => {
+    expect(bbLevelBonus(1)).toBe(100);
+    expect(bbLevelBonus(15)).toBe(1500);
+    expect(bbLevelBonus(16)).toBe(1500);
   });
 
   it('ends with the last life', () => {

@@ -8846,8 +8846,8 @@ msgid "A brick gives {BB_BRICK_POINTS} points for each hit it takes. Every brick
 msgstr "A brick gives {BB_BRICK_POINTS} points for each hit it takes. Every brick you break before the ball touches the paddle again is worth more, up to {topPoints} points for each hit."
 
 #: src/games/brickbreaker/BrickBreakerRules.tsx
-msgid "Clearing a level gives {BB_LEVEL_POINTS} points times the number of the level, up to level 10."
-msgstr "Clearing a level gives {BB_LEVEL_POINTS} points times the number of the level, up to level 10."
+msgid "Clearing a level gives {BB_LEVEL_POINTS} points times the number of the level, up to level {lastLevel}."
+msgstr "Clearing a level gives {BB_LEVEL_POINTS} points times the number of the level, up to level {lastLevel}."
 
 #: src/games/briscola/BriscolaLocal.tsx
 #: src/games/goose/GooseLocal.tsx

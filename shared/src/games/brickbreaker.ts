@@ -81,7 +81,7 @@ const MALUS_BAG: readonly BrickMalus[] = ['narrow', 'narrow', 'fast', 'fast', 'f
 /** Points of a brick, times the hits it takes, for each brick broken since the paddle, up to BB_MAX_STREAK. */
 export const BB_BRICK_POINTS = 10;
 export const BB_MAX_STREAK = 5;
-/** Points for clearing a level, times its number up to 10. */
+/** Points for clearing a level, times its number up to the last of BB_LEVELS. */
 export const BB_LEVEL_POINTS = 100;
 
 /** A brick that never breaks. */
@@ -182,7 +182,7 @@ export function bbHit(s: BrickBreakerState, index: number, fire = false): BrickH
 /** A ball touches the paddle: the streak starts again. */
 export const bbTouch = (s: BrickBreakerState): BrickBreakerState => (s.streak === 0 ? s : { ...s, streak: 0 });
 
-export const bbLevelBonus = (level: number) => BB_LEVEL_POINTS * Math.min(level, 10);
+export const bbLevelBonus = (level: number) => BB_LEVEL_POINTS * Math.min(level, BB_LEVELS.length);
 
 /** The level is cleared: its bonus, then the next one. */
 export const bbNextLevel = (s: BrickBreakerState): BrickBreakerState => ({

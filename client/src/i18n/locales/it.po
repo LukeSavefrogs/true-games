@@ -8845,8 +8845,8 @@ msgid "A brick gives {BB_BRICK_POINTS} points for each hit it takes. Every brick
 msgstr "Un mattone dà {BB_BRICK_POINTS} punti per ogni colpo che richiede. Ogni mattone che rompi prima che la pallina tocchi di nuovo la racchetta vale di più, fino a {topPoints} punti per colpo."
 
 #: src/games/brickbreaker/BrickBreakerRules.tsx
-msgid "Clearing a level gives {BB_LEVEL_POINTS} points times the number of the level, up to level 10."
-msgstr "Finire un livello dà {BB_LEVEL_POINTS} punti per il numero del livello, fino al livello 10."
+msgid "Clearing a level gives {BB_LEVEL_POINTS} points times the number of the level, up to level {lastLevel}."
+msgstr "Finire un livello dà {BB_LEVEL_POINTS} punti per il numero del livello, fino al livello {lastLevel}."
 
 #: src/games/briscola/BriscolaLocal.tsx
 #: src/games/goose/GooseLocal.tsx

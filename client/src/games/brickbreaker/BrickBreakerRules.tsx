@@ -40,6 +40,7 @@ export function BrickBreakerRules() {
   const aim = BB_DROP_MS.aim / 1000;
   const narrow = BB_DROP_MS.narrow / 1000;
   const fast = BB_DROP_MS.fast / 1000;
+  const lastLevel = BB_LEVELS.length;
   const topPoints = BB_BRICK_POINTS * BB_MAX_STREAK;
   return (
     <RulesSections
@@ -114,7 +115,7 @@ export function BrickBreakerRules() {
             <li>
               {t`A brick gives ${BB_BRICK_POINTS} points for each hit it takes. Every brick you break before the ball touches the paddle again is worth more, up to ${topPoints} points for each hit.`}
             </li>
-            <li>{t`Clearing a level gives ${BB_LEVEL_POINTS} points times the number of the level, up to level 10.`}</li>
+            <li>{t`Clearing a level gives ${BB_LEVEL_POINTS} points times the number of the level, up to level ${lastLevel}.`}</li>
           </ul>
           <p>
             <Trans>
