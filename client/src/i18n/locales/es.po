@@ -6543,6 +6543,10 @@ msgid "Faster"
 msgstr "Más rápido"
 
 #: src/games/blocks/BlocksLocal.tsx
+msgid "Drop"
+msgstr "Soltar"
+
+#: src/games/blocks/BlocksLocal.tsx
 msgid "Paused"
 msgstr "En pausa"
 
@@ -6568,10 +6572,6 @@ msgstr "Derecha"
 #: src/games/snake/SnakeLocal.tsx
 msgid "Down"
 msgstr "Abajo"
-
-#: src/games/blocks/BlocksLocal.tsx
-msgid "Drop"
-msgstr "Soltar"
 
 #: src/games/blocks/BlocksLocal.tsx
 #: src/games/burraco/BurracoTable.tsx
@@ -6623,8 +6623,8 @@ msgid "<0>Hold</0> keeps the falling piece aside for later: tap the box under th
 msgstr "<0>Guardar</0> aparta la pieza que cae para más adelante: toca el recuadro debajo del pozo, o pulsa C o Shift en el ordenador. En su lugar llega la siguiente pieza, o la que habías guardado antes. Puedes hacerlo una vez por pieza."
 
 #: src/games/blocks/BlocksRules.tsx
-msgid "<0>Swipe</0>: tap the well to rotate, drag your finger left or right to move the piece, drag it slowly down (or hold the arrow button) to make it fall, swipe down quickly to drop it."
-msgstr "<0>Deslizar</0>: toca el pozo para girar, arrastra el dedo a derecha o izquierda para mover la pieza, arrástralo despacio hacia abajo (o mantén pulsado el botón de la flecha) para bajarla, desliza rápido hacia abajo para soltarla."
+msgid "<0>Swipe</0>: tap the well to rotate, drag your finger left or right to move the piece, drag it slowly down (or hold the arrow button) to make it fall, swipe down quickly (or tap the double arrow) to drop it."
+msgstr "<0>Deslizar</0>: toca el pozo para girar, arrastra el dedo a derecha o izquierda para mover la pieza, arrástralo despacio hacia abajo (o mantén pulsado el botón de la flecha) para bajarla, desliza rápido hacia abajo (o toca la flecha doble) para soltarla."
 
 #: src/games/blocks/BlocksRules.tsx
 msgid "<0>Buttons</0>: buttons to move, rotate, go down and drop appear under the well; holding an arrow keeps the piece moving."

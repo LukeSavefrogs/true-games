@@ -59,7 +59,8 @@ export function BlocksRules() {
             <li>
               <Trans>
                 <b>Swipe</b>: tap the well to rotate, drag your finger left or right to move the piece, drag it slowly
-                down (or hold the arrow button) to make it fall, swipe down quickly to drop it.
+                down (or hold the arrow button) to make it fall, swipe down quickly (or tap the double arrow) to drop
+                it.
               </Trans>
             </li>
             <li>

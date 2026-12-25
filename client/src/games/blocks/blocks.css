@@ -251,8 +251,9 @@
   }
 }
 
-/* Under the well, by the thumb: held down, the piece falls faster. */
-.blocks-fast {
+/* Under the well, by the thumb: held down, the piece falls faster; the other drops it. */
+.blocks-fast,
+.blocks-drop {
   justify-content: center;
   flex: 1;
   height: 2.75rem;
@@ -347,16 +348,16 @@
   color: var(--muted);
   font-size: 0.8rem;
 }
-/* Among the buttons it's as narrow as the others: the piece goes under the name. */
-.blocks-pad > .blocks-hold {
+/* As narrow as the buttons around it: the piece goes under the name. */
+.blocks-key.blocks-hold {
   flex-direction: column;
   gap: 0.25rem;
   line-height: 1;
 }
-.blocks-pad > .blocks-hold .blocks-piece {
+.blocks-key.blocks-hold .blocks-piece {
   min-height: 0;
 }
-.blocks-pad > .blocks-hold small {
+.blocks-key.blocks-hold small {
   font-size: 0.72rem;
 }
 .blocks-key-left {
@@ -415,11 +416,9 @@
     flex-direction: column;
     width: 6.4rem;
   }
-  .blocks-foot > .blocks-hold {
-    flex-direction: column;
-  }
   .blocks-foot > .blocks-hold,
-  .blocks-foot > .blocks-fast {
+  .blocks-foot > .blocks-fast,
+  .blocks-foot > .blocks-drop {
     flex: none;
     height: 4.5rem;
   }

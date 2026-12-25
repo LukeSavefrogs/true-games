@@ -564,11 +564,12 @@ function BlocksGame({ level, record, controls, onControls, onScore, onChange }: 
               </div>
             )}
           </div>
-          {/* With swipes, held down it makes the piece fall faster. */}
+          {/* With swipes only what a gesture can't do, or not as handily. */}
           {controls === 'swipe' && (
             <div className="blocks-foot">
               {hold}
               <PadButton action="down" label={t`Faster`} onAct={act} repeat className="btn blocks-fast" />
+              <PadButton action="drop" label={t`Drop`} onAct={act} className="btn blocks-drop" />
             </div>
           )}
           {paused && !state.over && (

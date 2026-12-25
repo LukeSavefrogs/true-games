@@ -6542,6 +6542,10 @@ msgid "Faster"
 msgstr "Più veloce"
 
 #: src/games/blocks/BlocksLocal.tsx
+msgid "Drop"
+msgstr "Fai cadere"
+
+#: src/games/blocks/BlocksLocal.tsx
 msgid "Paused"
 msgstr "In pausa"
 
@@ -6567,10 +6571,6 @@ msgstr "Destra"
 #: src/games/snake/SnakeLocal.tsx
 msgid "Down"
 msgstr "Giù"
-
-#: src/games/blocks/BlocksLocal.tsx
-msgid "Drop"
-msgstr "Fai cadere"
 
 #: src/games/blocks/BlocksLocal.tsx
 #: src/games/burraco/BurracoTable.tsx
@@ -6622,8 +6622,8 @@ msgid "<0>Hold</0> keeps the falling piece aside for later: tap the box under th
 msgstr "<0>Tieni</0> mette da parte il pezzo che cade per usarlo più avanti: tocca il riquadro sotto il pozzo, o premi C o Shift sul computer. Al suo posto arriva il pezzo successivo, o quello che avevi messo da parte prima. Puoi farlo una volta per pezzo."
 
 #: src/games/blocks/BlocksRules.tsx
-msgid "<0>Swipe</0>: tap the well to rotate, drag your finger left or right to move the piece, drag it slowly down (or hold the arrow button) to make it fall, swipe down quickly to drop it."
-msgstr "<0>Swipe</0>: tocca il pozzo per ruotare, trascina il dito a destra o a sinistra per spostare il pezzo, trascinalo piano in giù (o tieni premuto il pulsante con la freccia) per farlo scendere, scorri in giù di colpo per farlo cadere."
+msgid "<0>Swipe</0>: tap the well to rotate, drag your finger left or right to move the piece, drag it slowly down (or hold the arrow button) to make it fall, swipe down quickly (or tap the double arrow) to drop it."
+msgstr "<0>Swipe</0>: tocca il pozzo per ruotare, trascina il dito a destra o a sinistra per spostare il pezzo, trascinalo piano in giù (o tieni premuto il pulsante con la freccia) per farlo scendere, scorri in giù di colpo (o tocca la doppia freccia) per farlo cadere."
 
 #: src/games/blocks/BlocksRules.tsx
 msgid "<0>Buttons</0>: buttons to move, rotate, go down and drop appear under the well; holding an arrow keeps the piece moving."
