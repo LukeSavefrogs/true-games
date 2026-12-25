@@ -1339,6 +1339,17 @@ describe('sketch & guess', () => {
     for (const viewer of ['b', null]) expect(room.view(viewer).options.words).toBe('2');
   });
 
+  it("doesn't pass the host's words on to the next host", () => {
+    const { lobby, room } = start();
+    expect(lobby.setHost('host', 'b')).toBeNull();
+    expect(room.view('b').options).toMatchObject({ mode: 'guess', rounds: '2', words: '' });
+
+    lobby.setOptions('b', { ...room.options, words: 'sasso' });
+    lobby.leave('b');
+    expect(room.hostId).toBe('host');
+    expect(room.view('host').options).toMatchObject({ mode: 'guess', words: '' });
+  });
+
   it('sends the drawing a change at a time, and the room for the rest', () => {
     const { hooks, lobby, room } = start();
     lobby.start('host');

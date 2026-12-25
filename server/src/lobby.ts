@@ -277,6 +277,12 @@ export class Room {
     this.options = cleanOptions(this.game.options, options);
   }
 
+  /** Another player becomes the host. What the old one wrote in the rules (e.g. secret words) is not for them. */
+  passHost(id: PlayerId) {
+    this.hostId = id;
+    this.options = { ...this.options, ...defaultOptions(this.game.options?.filter((o) => o.text)) };
+  }
+
   /** Back to an empty draft, e.g. when a player leaves or to play another marathon. */
   resetMarathon() {
     if (!this.marathon) return;
@@ -700,7 +706,7 @@ export class Lobby {
     const heir = room.players.find((p) => p.id === to);
     if (!heir) return msg('This player is no longer in the room');
     if (!heir.socketId) return msg('This player is disconnected');
-    room.hostId = heir.id;
+    room.passHost(heir.id);
     this.hooks.changed(room);
     return null;
   }
@@ -1267,7 +1273,7 @@ export class Lobby {
       this.hooks.closed(room);
       return;
     }
-    if (room.hostId === id) room.hostId = room.players[0].id;
+    if (room.hostId === id) room.passHost(room.players[0].id);
     if (room.status === 'playing' && !out) this.interrupt(room);
     if (room.match && !room.match.winner) {
       // Who leaves a tournament match before it's decided loses it.
