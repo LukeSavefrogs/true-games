@@ -42,6 +42,8 @@ const FALL_SPEED = 120;
 const KEY_SPEED = 460;
 /** Pause between a cleared level and the next. */
 const NEXT_LEVEL_MS = 900;
+/** How long the paddle takes to stretch or shrink. */
+const RESIZE_MS = 280;
 /** Balls going round without touching a brick or the paddle for this long are turned a little. */
 const STUCK_MS = 6000;
 
@@ -180,8 +182,22 @@ class BrickScene extends Scene {
   }
 
   private setSize(size: PaddleSize) {
+    const before = this.paddle.displayWidth;
     this.size = size;
-    this.paddle.setTexture(`paddle-${size}`);
+    this.tweens.killTweensOf(this.paddle);
+    this.paddle.setTexture(`paddle-${size}`).setScale(1 / this.ratio);
+    const from = before / this.paddle.displayWidth;
+    if (!this.calm && Math.abs(from - 1) > 0.01) {
+      this.paddle.scaleX = from / this.ratio;
+      this.tweens.add({
+        targets: this.paddle,
+        scaleX: 1 / this.ratio,
+        duration: RESIZE_MS,
+        ease: 'Back.easeOut',
+        // Near a wall, it makes room for itself as it grows.
+        onUpdate: () => this.movePaddle(this.paddle.x),
+      });
+    }
     this.movePaddle(this.paddle.x);
   }
 
@@ -192,8 +208,9 @@ class BrickScene extends Scene {
     this.aimed = null;
   }
 
+  /** As wide as it looks, while it changes size too. */
   private get halfPaddle() {
-    return bbPaddleWidth(this.state.difficulty, this.size) / 2;
+    return this.paddle.displayWidth / 2;
   }
 
   private movePaddle(x: number) {
