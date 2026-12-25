@@ -10227,13 +10227,13 @@ msgid "{host} turns the pages for everyone."
 msgstr "{host} pasa las páginas para todos."
 
 #: src/games/drawpass/DrawPassAlbums.tsx
-msgid "All the albums"
-msgstr "Todos los álbumes"
-
-#: src/games/drawpass/DrawPassAlbums.tsx
 #: src/games/drawpass/SketchGuess.tsx
 msgid "All the drawings"
 msgstr "Todos los dibujos"
+
+#: src/games/drawpass/DrawPassAlbums.tsx
+msgid "All the albums"
+msgstr "Todos los álbumes"
 
 #: src/games/drawpass/DrawPassOnline.tsx
 msgid "Turn {turn} of {turns}"

@@ -205,7 +205,7 @@ test('online room: two players play DrawPass to the final albums', async ({ brow
   }
   // All the drawings together: a tap opens one, with the sentence it was made from.
   await anna.getByRole('button', { name: 'Riduci per vedere il tavolo' }).click();
-  await anna.getByRole('button', { name: 'Tutti i disegni' }).click();
+  await anna.getByRole('tab', { name: 'Tutti i disegni' }).click();
   await expect(anna.locator('.dp-gallery li')).toHaveCount(4);
   await anna.locator('.dp-gallery button', { hasText: given }).click();
   const picture = anna.getByRole('dialog', { name: 'Disegno di Anna' });
@@ -225,7 +225,7 @@ test('online room: two players play DrawPass to the final albums', async ({ brow
     )
     .toBeLessThan(5);
   // It turns to the next album by itself.
-  await expect(tv.locator('.dp-tabs [aria-pressed="true"]')).toHaveText('Bruno', { timeout: 20_000 });
+  await expect(tv.locator('.dp-tabs [aria-selected="true"]')).toHaveText('Bruno', { timeout: 20_000 });
   for (const page of [anna, bruno]) {
     await page.getByRole('button', { name: 'Nuova partita' }).click();
   }

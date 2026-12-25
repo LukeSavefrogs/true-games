@@ -4,6 +4,7 @@ import { ChevronLeft, ChevronRight, Images, PartyPopper } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { playSound } from '../../audio';
 import { Button } from '../../components/ui/Button';
+import { SwitchTabs } from '../../components/ui/SwitchTabs';
 import { DrawPassGallery, useAutoTurn } from './DrawPassGallery';
 import { Drawing } from './DrawPassPaper';
 import { Stuck } from './Stuck';
@@ -104,30 +105,38 @@ export function DrawPassSummary({ view, name }: { view: DrawPassView; name: Name
   const watching = view.me < 0;
   const album = open === 'gallery' ? 0 : open;
   useAutoTurn(watching, album, Math.max(ALBUM_MS, view.turns * STEP_MS), () => setOpen((album + 1) % albums.length));
+  const owner = name(album);
+  const gallery = {
+    value: 'gallery' as const,
+    label: (
+      <>
+        <Images size={16} aria-hidden /> {t`All the drawings`}
+      </>
+    ),
+  };
   return (
     <div className="card stack dp-summary">
-      <h2>{t`All the albums`}</h2>
-      <div className="dp-tabs" role="group" aria-label={t`All the albums`}>
-        {!watching && pictures.length > 0 && (
-          <Button aria-pressed={open === 'gallery'} onClick={() => setOpen('gallery')}>
-            <Images size={16} /> {t`All the drawings`}
-          </Button>
+      <h2>{open === 'gallery' ? t`All the drawings` : t`${ph({ owner })}'s album`}</h2>
+      <SwitchTabs<number | 'gallery'>
+        label={t`All the albums`}
+        className="dp-tabs"
+        tabs={[
+          ...(!watching && pictures.length > 0 ? [gallery] : []),
+          ...view.players.map((_, i) => ({ value: i, label: name(i) })),
+        ]}
+        value={open}
+        onChange={setOpen}
+      >
+        {open === 'gallery' ? (
+          <DrawPassGallery pictures={pictures} name={name} />
+        ) : (
+          <div className="dp-page dp-album">
+            {albums[open].map((entry, step) => (
+              <Step key={`${open}/${step}`} entry={entry} album={open} step={step} name={name} />
+            ))}
+          </div>
         )}
-        {view.players.map((id, i) => (
-          <Button key={id} aria-pressed={i === open} onClick={() => setOpen(i)}>
-            {name(i)}
-          </Button>
-        ))}
-      </div>
-      {open === 'gallery' ? (
-        <DrawPassGallery pictures={pictures} name={name} />
-      ) : (
-        <div className="dp-page dp-album">
-          {albums[open].map((entry, step) => (
-            <Step key={`${open}/${step}`} entry={entry} album={open} step={step} name={name} />
-          ))}
-        </div>
-      )}
+      </SwitchTabs>
     </div>
   );
 }
