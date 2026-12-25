@@ -4007,6 +4007,11 @@ msgstr "Il gioco risponde da solo per chi finisce il tempo."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/papersecrets.ts
+msgid "Too late to change your answer"
+msgstr "Troppo tardi per modificare la risposta"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/papersecrets.ts
 msgid "Only the host can show the names"
 msgstr "Solo l'host può mostrare i nomi"
 

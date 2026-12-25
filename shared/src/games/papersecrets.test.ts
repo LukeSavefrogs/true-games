@@ -81,6 +81,8 @@ describe('papersecrets', () => {
     s = play(s, { round: 0, step: 0, text: 'first' }, 'a');
     s = play(s, { round: 0, step: 0, text: 'b0' }, 'b');
     s = play(s, edit, 'a');
+    // A double tap changes nothing.
+    expect(play(s, edit, 'a')).toEqual(s);
     expect(paperSecretsView(s, 'a')).toMatchObject({ mine: 'first', ready: [false, true, false] });
     expect(paperSecretsView(s, 'b').mine).toBe('b0');
     expect(paperSecretsView(s, null).mine).toBeNull();
@@ -90,7 +92,10 @@ describe('papersecrets', () => {
     s = play(s, { round: 0, step: 0, text: 'second' }, 'a');
     expect(s.step).toBe(1);
     expect(s.sheets[0][0][0]).toEqual({ author: 0, text: 'second' });
-    expect(papersecrets.checkMove(s, edit, 'a').ok).toBe(false);
+    const late = { ok: false, error: 'Too late to change your answer' };
+    expect(papersecrets.checkMove(s, edit, 'a')).toEqual(late);
+    const last = { round: 0, step: PAPERSECRETS_STEPS.length - 1, edit: true };
+    expect(papersecrets.checkMove(toReveal(papersecrets.setup(PLAYERS)), last, 'a')).toEqual(late);
   });
 
   it('keeps the answer sent if the time ends while its author changes it', () => {

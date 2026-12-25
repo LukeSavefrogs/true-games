@@ -186,6 +186,15 @@ export const papersecrets: TurnBasedGame<PaperSecretsState, PaperSecretsMove> = 
     if (me < 0) return fail(msg("You're not in this game"));
     if (s.phase === 'over') return fail(msg('The game is over'));
     const move = (typeof raw === 'object' && raw !== null ? raw : {}) as Record<string, unknown>;
+    if (move.edit === true) {
+      // The last answer can arrive just before the tap.
+      if (s.phase !== 'play' || move.round !== s.round || move.step !== s.step)
+        return fail(msg('Too late to change your answer'));
+      // A double tap is fine: the answer is already back.
+      return currentLine(s, me)
+        ? { ok: true, move: { round: s.round, step: s.step, edit: true } }
+        : fail(msg('Invalid move'));
+    }
     if (s.phase === 'reveal') {
       if (typeof move.names === 'boolean')
         return me === s.host
@@ -199,10 +208,6 @@ export const papersecrets: TurnBasedGame<PaperSecretsState, PaperSecretsMove> = 
       return { ok: true, move: { nav: move.nav, round: s.round, shown: s.shown } };
     }
     if (move.round !== s.round || move.step !== s.step) return fail(msg("Time's up for this question"));
-    if (move.edit === true)
-      return isReady(s, me)
-        ? { ok: true, move: { round: s.round, step: s.step, edit: true } }
-        : fail(msg('Invalid move'));
     if (isReady(s, me)) return fail(msg("You've already sent it"));
     const text = typeof move.text === 'string' ? paperSecretsCleanText(move.text) : '';
     return text
