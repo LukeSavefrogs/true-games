@@ -933,6 +933,40 @@ describe('stopping an auction to raise', () => {
   });
 });
 
+describe('preparing an offer', () => {
+  it('is shown to the others for a trade, without counting as a move', () => {
+    const s = play(start(3), 0, { type: 'writing', on: true });
+    expect(s.writing).toEqual([0]);
+    expect(s.acted).toBe(false);
+    expect(boardRentView(s, null).writing).toEqual([0]);
+    expect(play(s, 0, { type: 'writing', on: false }).writing).toEqual([]);
+  });
+
+  it('is only for who can make an offer now', () => {
+    let s = play(start(3), 1, { type: 'writing', on: true });
+    expect(s.writing).toEqual([]);
+    s = play(s, 0, { type: 'trade', to: 1, give: goods({ cash: 10 }), get: goods({ cash: 20 }) });
+    expect(play(s, 0, { type: 'writing', on: true }).writing).toEqual([]);
+    expect(play(s, 1, { type: 'writing', on: true }).writing).toEqual([1]);
+  });
+
+  it('works for several players in an auction, until somebody bids', () => {
+    let s = having(start(3), (x) => {
+      x.pos[0] = 1;
+      x.phase = 'buy';
+    });
+    s = play(s, 0, { type: 'auction' });
+    s = play(play(s, 1, { type: 'writing', on: true }), 2, { type: 'writing', on: true });
+    expect(s.writing).toEqual([1, 2]);
+    expect(play(s, 1, { type: 'bid', amount: 20 }).writing).toEqual([]);
+  });
+
+  it('ends when the time runs out', () => {
+    const s = play(start(3, { timer: '60' }), 0, { type: 'writing', on: true });
+    expect(boardrent.expire!(s, s.deadline!).writing).toEqual([]);
+  });
+});
+
 describe('draw offers', () => {
   it('ends the game with no winner when everyone accepts', () => {
     let s = play(start(3), 1, { type: 'offerDraw' });

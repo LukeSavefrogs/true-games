@@ -137,6 +137,11 @@ export interface TurnBasedGame<S, M> {
   stream?(before: S, after: S, move: M): unknown;
   follow?(view: unknown, change: unknown): unknown;
   /**
+   * Moves that only tell the others something (e.g. "preparing an offer"):
+   * they don't count as playing, for the clock and for who lets the time pass.
+   */
+  isStatus?(move: M): boolean;
+  /**
    * Time limit: when (ms since the epoch) the game moves on by itself,
    * null if nothing is pending. The server then calls `expire`.
    */

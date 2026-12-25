@@ -842,10 +842,12 @@ export class Lobby {
     if (!check.ok) return check.error;
     const before = room.state;
     room.state = room.game.applyMove(before, check.move, playerId);
-    room.clock.tick();
-    room.movedAt = Date.now();
-    room.turnAt = room.movedAt;
-    room.lastMoves.set(playerId, room.movedAt);
+    if (!room.game.isStatus?.(check.move)) {
+      room.clock.tick();
+      room.movedAt = Date.now();
+      room.turnAt = room.movedAt;
+      room.lastMoves.set(playerId, room.movedAt);
+    }
     // Live changes go alone, not with the whole room.
     const change = room.game.stream?.(before, room.state, check.move);
     if (change !== undefined) {

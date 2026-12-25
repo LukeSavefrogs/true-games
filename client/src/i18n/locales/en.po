@@ -7594,6 +7594,10 @@ msgid "Out"
 msgstr "Out"
 
 #: src/games/boardrent/BoardRentTable.tsx
+msgid "Preparing an offer"
+msgstr "Preparing an offer"
+
+#: src/games/boardrent/BoardRentTable.tsx
 #: src/games/farkle/FarkleTable.tsx
 #: src/games/fivedice/FiveDiceTable.tsx
 #: src/games/goose/GooseTable.tsx
@@ -7715,6 +7719,10 @@ msgid "{name}'s turn…"
 msgstr "{name}'s turn…"
 
 #: src/games/boardrent/BoardRentTable.tsx
+msgid "{name} is preparing a trade…"
+msgstr "{name} is preparing a trade…"
+
+#: src/games/boardrent/BoardRentTable.tsx
 msgid "Build, trade or end your turn"
 msgstr "Build, trade or end your turn"
 
@@ -7825,6 +7833,10 @@ msgstr "Waiting for {name} to answer…"
 #: src/games/boardrent/BoardRentTable.tsx
 msgid "{from} proposes a trade to {to}"
 msgstr "{from} proposes a trade to {to}"
+
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "{name} is preparing a counter-offer…"
+msgstr "{name} is preparing a counter-offer…"
 
 #: src/games/boardrent/BoardRentTable.tsx
 msgid "{name} gives"
