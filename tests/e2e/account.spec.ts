@@ -402,3 +402,57 @@ test('an unavailable player is left alone until they close the site', async ({ p
   await expect(back.getByRole('switch', { name: 'Non disponibile' })).not.toBeChecked();
   await expect(row.getByText('Online')).toBeVisible();
 });
+
+test('a friend accepts the invite while the host is on another page', async ({ page, browser }) => {
+  const olga = unique('olga');
+  const piero = unique('piero');
+  const friend = await (await browser.newContext()).newPage();
+  await register(page, olga, `${olga}@example.com`, 'password-olga');
+  await register(friend, piero, `${piero}@example.com`, 'password-piero');
+  await open(page, `/user/${piero}`);
+  await page.getByRole('button', { name: 'Aggiungi agli amici' }).click();
+  await expect(page.getByText('Richiesta inviata')).toBeVisible();
+  await open(friend, `/user/${olga}`);
+  await friend.getByRole('button', { name: 'Accetta richiesta' }).click();
+  await expect(friend.locator('.profile-actions').getByText('Amici', { exact: true })).toBeVisible();
+
+  await open(page, '/game/tictactoe');
+  await page.getByRole('button', { name: 'Crea una stanza' }).click();
+  await expect(page).toHaveURL(/\/room\/\w{4}$/);
+  const url = page.url();
+  await page.getByRole('button', { name: 'Invita amici' }).click();
+  await page.getByRole('button', { name: `Invita ${piero}` }).click();
+  await expect(friend.getByText(`${olga} ti sfida a Tris`)).toBeVisible();
+  await page.keyboard.press('Escape');
+
+  // Through the home page, up to the profile: the room is still there.
+  await page.goBack();
+  await page.locator('.back, .brand').first().click();
+  await expect(page).toHaveURL(/\/games$/);
+  await open(page, '/account');
+  await friend.getByRole('button', { name: 'Accetta', exact: true }).click();
+  await expect(friend).toHaveURL(url);
+  await expect(friend.locator('.players')).toContainText(olga);
+  await page.getByRole('link', { name: 'Torna alla stanza' }).click();
+  await expect(page.locator('.players')).toContainText(piero);
+});
+
+test('signing in leaves the room of the guest', async ({ page, browser }) => {
+  const rita = unique('rita');
+  await register(page, rita, `${rita}@example.com`, 'password-rita');
+  const host = await (await browser.newContext()).newPage();
+  await open(host, '/game/tictactoe');
+  await host.getByLabel('Il tuo nome').fill('Anna');
+  await host.getByRole('button', { name: 'Crea una stanza' }).click();
+  await expect(host.locator('.players')).toContainText('Anna');
+
+  const guest = await (await browser.newContext()).newPage();
+  await open(guest, host.url());
+  await guest.getByRole('textbox').fill('Bruno');
+  await guest.getByRole('button', { name: 'Entra nella stanza' }).click();
+  await expect(host.locator('.players')).toContainText('Bruno');
+  await login(guest, rita, 'password-rita');
+  await expect(guest.getByRole('link', { name: 'Torna alla stanza' })).toHaveCount(0);
+  // The seat is free at once.
+  await expect(host.locator('.players')).not.toContainText('Bruno');
+});

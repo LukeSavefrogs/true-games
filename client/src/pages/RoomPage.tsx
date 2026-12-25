@@ -27,7 +27,15 @@ import { listNames, tr } from '../i18n';
 import { MarathonBanner, MarathonEnd, MarathonLobby } from '../marathon/MarathonRoom';
 import { useAccount } from '../net/account';
 import { socket } from '../net/socket';
-import { currentActiveGame, currentAwayGame, leaveGame, leaveIdleRoom, setActiveGame } from '../net/activeGame';
+import {
+  activeIn,
+  currentActiveGame,
+  currentAwayGame,
+  forgetLostSeat,
+  leaveGame,
+  leaveIdleRoom,
+  setActiveGame,
+} from '../net/activeGame';
 import { shareRoom } from '../net/share';
 import { getName } from '../net/storage';
 import { useRoom } from '../net/useRoom';
@@ -50,10 +58,12 @@ export function RoomPage() {
   const navigate = useNavigate();
   // Decided on arrival only: switching the wrapper later (e.g. once the game
   // starts and becomes the active one) would remount the room mid-game.
-  const rejoining = useMemo(
-    () => [currentActiveGame()?.code, currentAwayGame()?.code].includes(code.toUpperCase()),
-    [code],
-  );
+  const rejoining = useMemo(() => {
+    const active = currentActiveGame();
+    // No game is on in a waiting room: single-player ones may have been left halfway since.
+    const games = [active?.waiting ? undefined : active?.code, currentAwayGame()?.code];
+    return games.includes(code.toUpperCase());
+  }, [code]);
   if (account === undefined) return null;
   // With an account the server always uses the username.
   const name = account ? account.username : guestName;
@@ -104,13 +114,18 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   // Leaving a tournament match before it's decided loses it, also between its games.
   const binding = playing || (!!me && !!room?.match && !room.match.winner);
   // Kept while you look at other pages, to come back here; dropped once you
-  // see the game over (or can't get back in).
+  // are no longer in the room (or can't get back in).
   const gameId = room?.gameId;
+  const active = room && me ? activeIn(room, me, true) : null;
+  const seated = !!active;
+  const activeGameId = active?.gameId ?? null;
+  const waiting = active?.waiting;
   const settled = !!error || (!!room && !!me);
   useEffect(() => {
-    if (binding && gameId && me) setActiveGame({ code, gameId, me });
+    if (seated && me) setActiveGame({ code, gameId: activeGameId, me, waiting });
     else if (settled && currentActiveGame()?.code === code) setActiveGame(null);
-  }, [binding, settled, code, gameId, me]);
+  }, [seated, settled, code, activeGameId, me, waiting]);
+  useEffect(() => () => forgetLostSeat(code), [code]);
   // Fetch the game's screens while the room waits in the lobby.
   useEffect(() => {
     const game = findOnlineGame(gameId);

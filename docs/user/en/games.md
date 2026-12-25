@@ -19,7 +19,7 @@ Every game has its **Rules**, before the game and during it.
 
 Only one single-player game can stay unfinished. If you start another game, the app asks first, then closes the unfinished one as lost.
 
-During an online game, leaving stops the game for everyone, so the app asks you to confirm. You can still open other pages: a banner takes you back to your game.
+During an online game, leaving stops the game for everyone, so the app asks you to confirm. You can still open other pages: a banner takes you back to your game. The same goes for a room that is still waiting for its players: it stays open, and your friends can join it.
 
 The host, marked with a crown, chooses the rules and starts the game. To pass the role to another player, tap the crown next to their name before the game and confirm with **Make host**. If the host leaves the room, the role passes to another player by itself.
 

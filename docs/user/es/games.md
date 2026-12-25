@@ -19,7 +19,7 @@ Cada juego tiene sus **Reglas**, antes de la partida y durante ella.
 
 Solo puede quedar a medias una partida individual. Si empiezas otra partida, la app pregunta antes y luego cierra la que estaba a medias como perdida.
 
-Durante una partida en línea, salir interrumpe la partida para todos, así que la app pide confirmación. Puedes abrir otras páginas: un aviso te lleva de vuelta a tu partida.
+Durante una partida en línea, salir interrumpe la partida para todos, así que la app pide confirmación. Puedes abrir otras páginas: un aviso te lleva de vuelta a tu partida. Lo mismo vale para una sala que aún espera a sus jugadores: sigue abierta y tus amigos pueden entrar.
 
 El anfitrión, marcado con una corona, elige las reglas y empieza la partida. Para pasar el papel a otro jugador, toca la corona junto a su nombre antes de la partida y confirma con **Hacer anfitrión**. Si el anfitrión sale de la sala, el papel pasa solo a otro jugador.
 

@@ -391,6 +391,8 @@ export interface ServerToClient {
   'game:stream': (p: { code: string; change: unknown }) => void;
   /** The room no longer exists (all players have left). */
   'room:closed': (code: string) => void;
+  /** The room player `id` (you) has a seat in, from any tab (null for none): on connecting and whenever it changes. */
+  'room:seat': (seat: { id: PlayerId; code: string | null }) => void;
   /** The player has a game to go back to, or no longer has one (null). */
   'game:away': (game: AwayGame | null) => void;
   /** Friends or requests changed: reload the list. */

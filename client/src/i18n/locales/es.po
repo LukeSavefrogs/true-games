@@ -4729,6 +4729,14 @@ msgid "Theme"
 msgstr "Tema"
 
 #: src/components/ActiveGameBanner.tsx
+msgid "You have an open room for {game}."
+msgstr "Tienes una sala abierta de {game}."
+
+#: src/components/ActiveGameBanner.tsx
+msgid "You have an open room."
+msgstr "Tienes una sala abierta."
+
+#: src/components/ActiveGameBanner.tsx
 msgid "Your game of {game} is over."
 msgstr "Tu partida de {game} ha terminado."
 
@@ -4743,6 +4751,10 @@ msgstr "Tienes una partida de {game} en curso."
 #: src/components/ActiveGameBanner.tsx
 msgid "You have a game in progress."
 msgstr "Tienes una partida en curso."
+
+#: src/components/ActiveGameBanner.tsx
+msgid "Back to the room"
+msgstr "Volver a la sala"
 
 #: src/components/ActiveGameBanner.tsx
 msgid "See the result"

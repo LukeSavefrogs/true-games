@@ -61,8 +61,13 @@ function reconnect() {
   if (socket.connected) socket.disconnect().connect();
 }
 
+const switching = new Set<() => void>();
+/** Calls `listener` before signing in or out, while still connected as the player you were. */
+export const beforeSwitchingPlayer = (listener: () => void) => void switching.add(listener);
+
 /** Reconnects as another player, who starts out available. */
 function switchPlayer() {
+  for (const l of switching) l();
   rememberUnavailable(false);
   reconnect();
 }

@@ -1,21 +1,26 @@
 import type { AwayGame, GameId, PlayerId, RoomView } from '@veroplay/shared';
 import { useSyncExternalStore } from 'react';
+import { beforeSwitchingPlayer } from './account';
 import { setPlaying } from './friends';
-import { leaveRoom, socket } from './socket';
+import { connectOnce, leaveRoom, socket } from './socket';
 
 /*
- * The online game you are playing, kept while you look at other pages (e.g.
- * the leaderboard) so you can go back to it: only leaving it on purpose
- * interrupts it. Kept per tab, so reloading the page doesn't lose it.
+ * The online room you are in, kept while you look at other pages (e.g. the
+ * leaderboard) so you can go back to it and friends can join it: only leaving
+ * on purpose, or entering another one, takes you out. Kept per tab, so
+ * reloading the page doesn't lose it.
  */
 
 export interface ActiveGame {
   code: string;
-  gameId: GameId;
+  /** null while a marathon has no game yet. */
+  gameId: GameId | null;
   /** You, in that room. */
   me: PlayerId;
   /** The game ended while you were elsewhere: its result is waiting. */
   over?: boolean;
+  /** No game is on: it is still to start, or you have already seen its result. */
+  waiting?: boolean;
 }
 
 const KEY = 'veroplay:active-game';
@@ -28,10 +33,14 @@ function load(): ActiveGame | null {
   }
 }
 
+const isPlaying = (a: ActiveGame | null) => !!a && !a.over && !a.waiting;
+
 let state = load();
 const listeners = new Set<() => void>();
 // Invites wait while you play, on every page.
-setPlaying(!!state && !state.over);
+setPlaying(isPlaying(state));
+// After a reload, on any page: the seat is held only for a while without a connection.
+if (state) connectOnce();
 
 function subscribe(listener: () => void) {
   listeners.add(listener);
@@ -46,19 +55,52 @@ export function setActiveGame(next: ActiveGame | null) {
   state = next;
   if (next) sessionStorage.setItem(KEY, JSON.stringify(next));
   else sessionStorage.removeItem(KEY);
-  setPlaying(!!next && !next.over);
+  setPlaying(isPlaying(next));
   for (const l of listeners) l();
+}
+
+/** What to go back to in `room`, if anything; `seen` is whether you have seen its result, if the game is over. */
+export function activeIn(room: RoomView, me: PlayerId, seen: boolean): ActiveGame | null {
+  if (!room.players.some((p) => p.id === me)) return null;
+  const { code, status, match } = room;
+  // Before a marathon's games there is only the draft.
+  const active: ActiveGame = { code, gameId: room.marathon && status === 'lobby' ? null : room.gameId, me };
+  // A tournament match still to be decided starts, or starts again, by itself.
+  if (status === 'playing' || (match && !match.winner)) return active;
+  if (status === 'finished' && !seen) return { ...active, over: true };
+  // Once decided, a match has nothing more to wait for.
+  return match ? null : { ...active, waiting: true };
 }
 
 // The room keeps sending updates while you are on other pages.
 socket.on('room:update', (room: RoomView) => {
-  if (!state || room.code !== state.code) return;
-  // Interrupted (someone left) or you are no longer in it: nothing to go back to.
-  // A tournament match still to be decided stays: it starts, or starts again, by itself.
-  const waiting = !!room.match && !room.match.winner;
-  if ((room.status === 'lobby' && !waiting) || !room.players.some((p) => p.id === state?.me)) setActiveGame(null);
-  else setActiveGame({ ...state, over: room.status === 'finished' && !waiting });
+  if (state && room.code === state.code) setActiveGame(activeIn(room, state.me, !!state.waiting));
 });
+
+/** While the server is being updated, the new one may not have the room yet. */
+const UPDATE_MS = 2 * 60_000;
+let updatedAt = -UPDATE_MS;
+socket.on('server:restarting', () => void (updatedAt = Date.now()));
+
+/** The room of the page you are on, if you lost your seat in it: the page may still join it again. */
+let lost: string | null = null;
+
+// You can lose your seat while elsewhere: away for too long, or in another room from another tab.
+socket.on('room:seat', ({ id, code }) => {
+  // Of another player: you signed in or out during a game, and may go back to it.
+  if (!state || id !== state.me) return;
+  if (state.code === code) lost = null;
+  else if (Date.now() - updatedAt < UPDATE_MS) return;
+  else if (location.pathname.toUpperCase() === `/ROOM/${state.code}`) lost = state.code;
+  else setActiveGame(null);
+});
+
+/** Leaving the page of room `code`: forgets it if the seat was lost meanwhile. */
+export function forgetLostSeat(code: string) {
+  if (lost !== code) return;
+  lost = null;
+  if (state?.code === code) setActiveGame(null);
+}
 
 /** Your game with no tab open on it (e.g. you closed it), as told by the server. */
 let away: AwayGame | null = null;
@@ -80,7 +122,12 @@ export function leaveGame(code: string) {
   leaveRoom(code);
 }
 
-/** Leaves your room when you go elsewhere, unless you are playing a game in it. */
+/** Drops what this tab holds in a room it isn't in anymore (e.g. as a spectator); your own room is kept. */
 export function leaveIdleRoom() {
   if (!state) leaveRoom();
 }
+
+// As another player you'd leave your seat taken in a waiting room. A game goes on: you may sign in again.
+beforeSwitchingPlayer(() => {
+  if (state && !isPlaying(state)) leaveGame(state.code);
+});
