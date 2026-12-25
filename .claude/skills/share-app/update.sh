@@ -4,7 +4,7 @@
 #   update.sh --branch <name>    the commits of a branch
 #   update.sh --folder <path>    a folder as it is now, uncommitted changes included
 # A branch or a folder also needs the database to use:
-#   --db real    the one with the accounts and scores; refused if that version changes its structure
+#   --db real    the one with the accounts and scores; refused if that version has another structure than main
 #   --db copy    a copy of the real one, gone at the next update
 #   --db empty   a new empty one, gone at the next update
 set -euo pipefail
@@ -13,7 +13,10 @@ branch=main folder='' db=''
 while [ $# -gt 0 ]; do
   case $1 in
     --branch) branch=${2:?} && shift 2 ;;
-    --folder) folder=$(git -C "${2:?}" rev-parse --show-toplevel) && shift 2 ;;
+    --folder)
+      folder=$(git -C "${2:?}" rev-parse --show-toplevel)
+      shift 2
+      ;;
     --db) db=${2:?} && shift 2 ;;
     *) echo "Unknown option: $1" >&2 && exit 2 ;;
   esac
@@ -40,8 +43,17 @@ if [ -n "$folder" ]; then
 elif [ "$branch" = main ]; then
   commit=$base from=main
 else
-  # The local branch may have commits not pushed yet.
-  commit=$(git rev-parse -q --verify "refs/heads/$branch" || git rev-parse --verify "refs/remotes/origin/$branch")
+  # The newer of the local branch (it may have commits not pushed yet) and the one on GitHub.
+  here=$(git rev-parse -q --verify "refs/heads/$branch" || true)
+  there=$(git rev-parse -q --verify "refs/remotes/origin/$branch" || true)
+  if [ -z "$here$there" ]; then echo "No branch $branch" >&2 && exit 2; fi
+  if [ -z "$there" ] || { [ -n "$here" ] && git merge-base --is-ancestor "$there" "$here"; }; then
+    commit=$here
+  elif [ -z "$here" ] || git merge-base --is-ancestor "$here" "$there"; then
+    commit=$there
+  else
+    echo "STOPPED: $branch has different commits here and on GitHub, bring them together first" >&2 && exit 5
+  fi
   from="branch $branch"
 fi
 
@@ -60,11 +72,12 @@ git -C "$src" log -1 --format="Sharing $from: %h %s"
 behind=$(git rev-list --count "$commit..$base")
 if [ "$behind" -gt 0 ]; then echo "NOTE: $behind commits of main are missing from this version"; fi
 
-# The server applies new migrations as it starts, and they can't be undone: never on the real database before they are on main.
+# The real database has the structure of main. A version with new migrations would apply them for good as it starts;
+# one that lacks some of main's would write data in the old form.
 git -C "$src" add -A
-structure=$(git -C "$src" diff --cached --name-only "$(git merge-base "$commit" "$base")" -- server/drizzle server/src/schema)
+structure=$(git -C "$src" diff --cached --name-only "$base" -- server/drizzle server/src/schema)
 if [ -n "$structure" ] && [[ $db != copy && $db != empty ]]; then
-  printf 'STOPPED: this version changes the structure of the database, so it can only use --db copy or --db empty:\n%s\n' "$structure" >&2
+  printf 'STOPPED: the database of this version differs from main, so it can only use --db copy or --db empty:\n%s\n' "$structure" >&2
   exit 3
 fi
 if [ -z "$db" ]; then

@@ -16,7 +16,7 @@ The app runs a build made earlier: merged changes reach friends only after an up
 
 - Update only when the user says so. After a change to a game or a feature is merged, ask with AskUserQuestion: an update interrupts the games in progress.
 - Share `main`, unless the user asks for work not merged yet (see below).
-- Work not merged yet uses the real database only if the user chooses it, and never if it changes the structure of the database.
+- Work not merged yet uses the real database only if the user chooses it, and never if its database differs from the one of `main`.
 - Never restart, recreate or stop `tunnel` for an update: friends would lose the link.
 - Never delete or replace anything in `data/`: it holds the accounts and scores of real players.
 
@@ -68,7 +68,7 @@ Only when the user asks for it.
      - **Copy of the real one** (`--db copy`), the one to recommend: friends find their accounts and scores, and the real database isn't touched.
      - **Real** (`--db real`): what friends do stays there, and so does any damage from a bug.
      - **Empty** (`--db empty`): friends have no account there.
-   - **Exit code 3**: the version changes the structure of the database, so only the copy and the empty one are allowed. Tell the user why and ask which of the two. Never work around this, not even if the user asks: the change can't be undone and can break later updates. The way to use the real database is to merge the change.
+   - **Exit code 3**: the version changes the structure of the database, or lacks changes that `main` has, so only the copy and the empty one are allowed. Tell the user why and ask which of the two. Never work around this, not even if the user asks: the damage to the real data can't be undone. The way to use the real database is to merge the change into `main`, or `main` into the branch if it is only behind.
 
    The copy and the empty one are lost at the next update, even of the same branch. Tell the user: what friends do there is not kept, and whoever signs up there must log in again afterwards.
 
@@ -78,7 +78,7 @@ Only when the user asks for it.
 
 ## Start or stop sharing
 
-Do it only when the user asks for it. Run it in the main folder, the first of `git worktree list`:
+Do it only when the user asks for it. The main folder is the first of `git worktree list`.
 
-- **Start**: `docker compose --profile share up -d --build app tunnel`. It builds the main folder as it is: once it is up, run the script to put the right version online. Give the user the new address.
-- **Stop**: `docker compose --profile share stop tunnel app`. Warn first that the address will change.
+- **Start**: run `update.sh` first, then `docker compose --profile share up -d --no-deps tunnel` in the main folder. Give the user the new address. Never start `app` from the main folder with `docker compose` or with `docker compose up --build tunnel`: whatever is in that folder would run on the real database.
+- **Stop**: `docker compose --profile share stop tunnel app` in the main folder. Warn first that the address will change.
