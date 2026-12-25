@@ -8,7 +8,7 @@ import {
   type PaperSecretsView,
 } from '@veroplay/shared';
 import { Check, CornerRightUp, Hourglass, Pencil } from 'lucide-react';
-import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import useSessionStorageState from 'use-session-storage-state';
 import type { OnlineGameProps } from '..';
 import { playSound } from '../../audio';
@@ -138,8 +138,7 @@ function Sheet({ view, sendMove }: { view: PaperSecretsView; sendMove: (move: un
     return () => clearInterval(id);
   }, [sending, sendMove]);
 
-  function submit(e: FormEvent) {
-    e.preventDefault();
+  function fold() {
     if (!ready || folding) return;
     setFolding(true);
     playSound('flip');
@@ -153,7 +152,7 @@ function Sheet({ view, sendMove }: { view: PaperSecretsView; sendMove: (move: un
     if (editing) input.current?.focus();
   }, [editing]);
 
-  // Enter only closes the phone's keyboard: the sheet is folded with the button, never by mistake.
+  // Enter only closes the phone's keyboard: the sheet is folded with the button (not a submit one), never by mistake.
   function keepSheet(e: KeyboardEvent<HTMLInputElement>) {
     if (e.key !== 'Enter' || e.nativeEvent.isComposing) return;
     e.preventDefault();
@@ -162,7 +161,7 @@ function Sheet({ view, sendMove }: { view: PaperSecretsView; sendMove: (move: un
 
   const left = PAPERSECRETS_TEXT_MAX - text.length;
   return (
-    <Form className={`ps-sheet${folding ? ' folding' : ''}`} onSubmit={submit}>
+    <Form className={`ps-sheet${folding ? ' folding' : ''}`} onSubmit={(e) => e.preventDefault()}>
       {/* The answers already written, folded away: only the creases show. */}
       <div className="ps-folds" aria-hidden>
         {Array.from({ length: view.step }, (_, i) => (
@@ -189,7 +188,7 @@ function Sheet({ view, sendMove }: { view: PaperSecretsView; sendMove: (move: un
         <p className="hint ps-left">{t`Characters left: ${left}`}</p>
       </Field.Root>
       <div className="ps-actions">
-        <Button type="submit" className="btn primary" disabled={!ready || folding}>
+        <Button className="btn primary" disabled={!ready || folding} onClick={fold}>
           {t`End your turn`} <CornerRightUp size={18} />
         </Button>
       </div>
