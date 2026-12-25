@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { open } from './helpers';
-import { lastMailTo, linkIn } from './mail';
+import { mailedLink } from './mail';
 import { play } from './room';
 
 /** A new user name each run, so repeated runs and retries don't clash. */
@@ -33,8 +33,7 @@ test('registration sends a welcome email whose link confirms the address', async
   await open(page, '/account');
   await expect(page.getByText('Email da confermare')).toBeVisible();
 
-  const mail = await lastMailTo(`${carla}@example.com`);
-  await page.goto(linkIn(mail, '/verify-email'));
+  await page.goto(await mailedLink(`${carla}@example.com`, '/verify-email'));
   await expect(page.getByText('Fatto! La tua email è confermata')).toBeVisible();
   await open(page, '/account');
   await expect(page.getByText('Email da confermare')).toHaveCount(0);
@@ -67,8 +66,7 @@ test('a forgotten password is reset through the emailed link', async ({ page, br
   await lost.getByRole('button', { name: 'Invia il link' }).click();
   await expect(lost.getByText('Controlla la tua email')).toBeVisible();
 
-  const mail = await lastMailTo(`${elena}@example.com`);
-  await lost.goto(linkIn(mail, '/reset-password'));
+  await lost.goto(await mailedLink(`${elena}@example.com`, '/reset-password'));
   await lost.locator('#reset-password').fill('nuova-password-elena');
   await lost.locator('#reset-repeat').fill('nuova-password-elena');
   await lost.getByRole('button', { name: 'Salva e accedi' }).click();
