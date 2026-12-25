@@ -105,10 +105,10 @@ for (const controls of ['Swipe', 'Tasti'] as const) {
 }
 
 /** One hard drop away from completing the bottom row, with 9 lines done. */
-async function almostLine(page: Page) {
+async function almostLine(page: Page, more: object = {}) {
   await start(page);
   await page.getByRole('button', { name: 'Pausa' }).click();
-  await page.evaluate(() => {
+  await page.evaluate((more) => {
     const key = Object.keys(sessionStorage).find((k) => k.endsWith('game/state'))!;
     const s = JSON.parse(sessionStorage.getItem(key)!);
     s.board[s.board.length - 1] = [1, 1, 1, 0, 0, 0, 0, 1, 1, 1];
@@ -116,8 +116,8 @@ async function almostLine(page: Page) {
     s.queue = ['T', ...s.queue];
     s.lines = 9;
     s.pieces = 5;
-    sessionStorage.setItem(key, JSON.stringify(s));
-  });
+    sessionStorage.setItem(key, JSON.stringify({ ...s, ...more }));
+  }, more);
   await page.reload();
   await ready(page);
   // The stopped clock also stops the timers that bring the game on screen: it goes on until then (the game is paused).
@@ -128,6 +128,31 @@ async function almostLine(page: Page) {
   }).toPass();
   await resume.click();
 }
+
+test('Block Rain: a tap on Hold while a line disappears swaps the next piece, even after a swap', async ({ page }) => {
+  await almostLine(page, { hold: 'Z', swapped: true });
+  await page.keyboard.press(' ');
+  await expect(page.locator('.clearing').first()).toBeVisible();
+  const hold = page.locator('.blocks-hold');
+  await hold.dispatchEvent('pointerdown');
+  await page.clock.runFor(300);
+  await expect(page.locator('.clearing')).toHaveCount(0);
+  await expect(hold.locator('.blk-T')).toHaveCount(4);
+});
+
+test('Block Rain: Shift holds the piece but Shift+Tab does not, and the box keeps the focus', async ({ page }) => {
+  await start(page);
+  const hold = page.locator('.blocks-hold');
+  await page.keyboard.down('Shift');
+  await page.keyboard.press('Tab');
+  await page.keyboard.up('Shift');
+  await expect(hold).toHaveText('Tieni');
+  await hold.focus();
+  await page.keyboard.press('Shift');
+  await expect(hold).toHaveText('Scambia');
+  await expect(hold).toBeDisabled();
+  await expect(hold).toBeFocused();
+});
 
 test('Block Rain: with swipes, a button drops the piece at once', async ({ page }) => {
   await start(page);
