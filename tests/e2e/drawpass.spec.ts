@@ -219,7 +219,7 @@ test('online room: two players play DrawPass to the final albums', async ({ brow
   await expect
     .poll(() =>
       boxes.evaluateAll((all) => {
-        const sizes = all.flatMap((e) => [e.getBoundingClientRect().width, e.getBoundingClientRect().height]);
+        const sizes = all.flatMap((e) => [(e as HTMLElement).offsetWidth, (e as HTMLElement).offsetHeight]);
         return Math.max(...sizes) - Math.min(...sizes);
       }),
     )

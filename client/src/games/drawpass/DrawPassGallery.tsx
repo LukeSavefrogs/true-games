@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Dialog } from '../../components/Dialog';
 import { Button } from '../../components/ui/Button';
 import { Drawing } from './DrawPassPaper';
+import { Stuck } from './Stuck';
 
 type Name = (player: number) => string;
 
@@ -46,13 +47,15 @@ export function DrawPassGallery({
   const [open, setOpen] = useState<number | null>(null);
   return (
     <>
-      <ul className="dp-gallery">
+      <ul className="dp-page dp-gallery">
         {pictures.map((picture, i) => {
           const author = name(picture.author);
           const label = t`Drawing by ${ph({ author })}`;
           const content = (
             <>
-              <Drawing strokes={picture.strokes} label={label} />
+              <Stuck seed={i + picture.strokes[0].p[0]}>
+                <Drawing strokes={picture.strokes} label={label} />
+              </Stuck>
               {picture.text && <b>{picture.text}</b>}
               <small>{author}</small>
             </>

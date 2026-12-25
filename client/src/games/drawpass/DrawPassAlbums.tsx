@@ -6,6 +6,7 @@ import { playSound } from '../../audio';
 import { Button } from '../../components/ui/Button';
 import { DrawPassGallery, useAutoTurn } from './DrawPassGallery';
 import { Drawing } from './DrawPassPaper';
+import { Stuck } from './Stuck';
 
 type Name = (player: number) => string;
 
@@ -14,7 +15,7 @@ const STEP_MS = 2_000;
 const ALBUM_MS = 10_000;
 
 /** A step of an album: who did it, and their sentence or drawing. */
-function Step({ entry, step, name }: { entry: DrawPassEntry; step: number; name: Name }) {
+function Step({ entry, album, step, name }: { entry: DrawPassEntry; album: number; step: number; name: Name }) {
   const author = entry.author === null ? '' : name(entry.author);
   const missing = entry.kind === 'text' ? entry.text === null : entry.strokes === null;
   return (
@@ -30,10 +31,14 @@ function Step({ entry, step, name }: { entry: DrawPassEntry; step: number; name:
       </figcaption>
       {missing ? (
         <p className="dp-missing">{t`Time ran out: there's nothing here.`}</p>
-      ) : entry.kind === 'text' ? (
-        <p className="dp-sentence">{entry.text}</p>
       ) : (
-        <Drawing strokes={entry.strokes!} label={t`Drawing by ${ph({ author })}`} />
+        <Stuck seed={album * 10 + step}>
+          {entry.kind === 'text' ? (
+            <span className="dp-sentence">{entry.text}</span>
+          ) : (
+            <Drawing strokes={entry.strokes!} label={t`Drawing by ${ph({ author })}`} />
+          )}
+        </Stuck>
       )}
     </figure>
   );
@@ -65,7 +70,7 @@ export function DrawPassReveal({
           {now}/{total}
         </span>
       </div>
-      <Step key={page} entry={entry} step={step} name={name} />
+      <Step key={page} entry={entry} album={album} step={step} name={name} />
       {view.me === view.host ? (
         <div className="dp-nav">
           <Button className="btn" disabled={page === 0} onClick={() => sendMove({ nav: 'prev' })}>
@@ -117,7 +122,11 @@ export function DrawPassSummary({ view, name }: { view: DrawPassView; name: Name
       {open === 'gallery' ? (
         <DrawPassGallery pictures={pictures} name={name} />
       ) : (
-        albums[open].map((entry, step) => <Step key={`${open}/${step}`} entry={entry} step={step} name={name} />)
+        <div className="dp-page dp-album">
+          {albums[open].map((entry, step) => (
+            <Step key={`${open}/${step}`} entry={entry} album={open} step={step} name={name} />
+          ))}
+        </div>
       )}
     </div>
   );
