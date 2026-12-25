@@ -76,6 +76,18 @@ socket.on('room:update', (room: RoomView) => {
   if (state && room.code === state.code) setActiveGame(activeIn(room, state.me, !!state.waiting));
 });
 
+/** While the server is being updated, the new one may not have the room yet. */
+const UPDATE_MS = 2 * 60_000;
+let updatedAt = -UPDATE_MS;
+socket.on('server:restarting', () => void (updatedAt = Date.now()));
+
+// You lost your seat while elsewhere: away for too long, or in another room from another tab.
+socket.on('room:seat', (code) => {
+  if (!state || state.code === code || Date.now() - updatedAt < UPDATE_MS) return;
+  // The room's page joins it again by itself.
+  if (location.pathname.toUpperCase() !== `/ROOM/${state.code}`) setActiveGame(null);
+});
+
 /** Your game with no tab open on it (e.g. you closed it), as told by the server. */
 let away: AwayGame | null = null;
 export const currentAwayGame = () => away;

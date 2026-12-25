@@ -21,6 +21,8 @@ vi.stubGlobal('sessionStorage', {
   removeItem: (key: string) => delete fake.stored[key],
 });
 
+vi.stubGlobal('location', { pathname: '/leaderboard' });
+
 const load = () => import('./activeGame');
 let game: Awaited<ReturnType<typeof load>>;
 
@@ -91,4 +93,31 @@ it('connects again after a reload, to keep the seat', async () => {
   game = await load();
   expect(game.currentActiveGame()).toEqual(waiting);
   expect(fake.connects).toBe(1);
+});
+
+it('forgets the room once the seat is lost', () => {
+  game.setActiveGame(waiting);
+  fake.handlers['room:seat']('ABCD');
+  expect(game.currentActiveGame()).toEqual(waiting);
+  fake.handlers['room:seat'](null);
+  expect(game.currentActiveGame()).toBeNull();
+  // In another room, from another tab.
+  game.setActiveGame(waiting);
+  fake.handlers['room:seat']('WXYZ');
+  expect(game.currentActiveGame()).toBeNull();
+});
+
+it('remembers the room while the server is being updated, and on its own page', () => {
+  game.setActiveGame(waiting);
+  fake.handlers['server:restarting'](undefined);
+  fake.handlers['room:seat'](null);
+  expect(game.currentActiveGame()).toEqual(waiting);
+  vi.useFakeTimers({ now: Date.now() + 3 * 60_000 });
+  location.pathname = '/room/abcd';
+  fake.handlers['room:seat'](null);
+  expect(game.currentActiveGame()).toEqual(waiting);
+  location.pathname = '/leaderboard';
+  fake.handlers['room:seat'](null);
+  expect(game.currentActiveGame()).toBeNull();
+  vi.useRealTimers();
 });

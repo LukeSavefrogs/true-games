@@ -159,6 +159,7 @@ const lobby = new Lobby({
     if (sockets.length > 0) io.to(sockets).emit('game:stream', { code: room.code, change });
   },
   left: (id) => {
+    io.to(personal(id)).emit('room:seat', lobby.roomOf(id)?.code ?? null);
     presence.refresh(id);
     refreshAway(id);
   },
@@ -389,6 +390,8 @@ io.on('connection', (socket) => {
   if (unavailable !== wasUnavailable) socket.emit('presence:unavailable', { unavailable });
   const rejoined = lobby.connect(playerId, socket.id, tab);
   if (rejoined) enter(rejoined.code);
+  // A tab may remember a room it was removed from meanwhile. A fallback guest isn't the player who had the seat.
+  if (!socket.data.fallback) socket.emit('room:seat', lobby.roomOf(playerId)?.code ?? null);
   // Their tabs already open know: tell this one too.
   const awayGame = lobby.awayGame(playerId);
   if (awayGame) {
