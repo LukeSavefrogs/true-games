@@ -87,6 +87,21 @@ test('Block Rain: leaving halfway keeps a new record and sends it once', async (
   expect(best).toBeGreaterThan(0);
 });
 
+for (const controls of ['Swipe', 'Tasti'] as const) {
+  test(`Block Rain: a piece is kept aside once per piece (${controls})`, async ({ page }) => {
+    await start(page, controls);
+    const hold = page.getByRole('button', { name: 'Tieni' });
+    await expect(hold.locator('.blk')).toHaveCount(0);
+    await hold.click();
+    await expect(hold.locator('.blk')).toHaveCount(4);
+    await expect(hold).toBeDisabled();
+    await page.keyboard.press(' ');
+    await expect(hold).toBeEnabled();
+    await page.keyboard.press('c');
+    await expect(hold).toBeDisabled();
+  });
+}
+
 /** One hard drop away from completing the bottom row, with 9 lines done. */
 async function almostLine(page: Page) {
   await start(page);
@@ -142,13 +157,13 @@ for (const [width, height] of [
   test(`Block Rain: the well and the buttons fit in ${width}x${height}`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await start(page, 'Tasti');
-    for (const part of ['.blocks-frame', '.blocks-pad', '.blocks-stop', '.blocks-bar'])
+    for (const part of ['.blocks-frame', '.blocks-pad', '.blocks-stop', '.blocks-hold', '.blocks-bar'])
       await expect(page.locator(part)).toBeInViewport({ ratio: 1 });
   });
   test(`Block Rain: the well and the button to go faster fit in ${width}x${height}`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await start(page);
-    for (const part of ['.blocks-frame', '.blocks-fast', '.blocks-stop', '.blocks-bar'])
+    for (const part of ['.blocks-frame', '.blocks-fast', '.blocks-stop', '.blocks-hold', '.blocks-bar'])
       await expect(page.locator(part)).toBeInViewport({ ratio: 1 });
   });
 }
