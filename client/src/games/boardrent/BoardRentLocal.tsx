@@ -146,8 +146,7 @@ function BoardRentGame({ ids, options, onChange }: { ids: PlayerId[]; options: G
         view={view}
         name={name}
         you="you"
-        // The CPUs don't need to know you are preparing an offer.
-        onMove={(m) => !busy && !over && m.type !== 'writing' && play(m, 'you')}
+        onMove={(m) => !busy && !over && play(m, 'you')}
         tick={state}
         onBusy={setBusy}
         ended={over}

@@ -72,6 +72,8 @@ interface Props {
   /** The player on this device, null for spectators. */
   you: PlayerId | null;
   onMove: (move: BoardRentMove) => void;
+  /** Tells the other players that you are preparing an offer, or no longer; missing against the CPU. */
+  onWriting?: (on: boolean) => void;
   /** Changes at every update, to start the countdown again. */
   tick: unknown;
   /** Called with true while a roll is being shown. */
@@ -173,19 +175,26 @@ function usePaid({ log, seq, me }: BoardRentView) {
   return shown?.event ?? null;
 }
 
+/** Wait before telling the others again, if the first message got lost (e.g. offline for a moment). */
+const WRITING_RETRY_MS = 3000;
+
 /**
  * Tells the others that you are preparing an offer, for as long as `on` is true.
  * Every move clears it on the server: it is sent again if you are still at it.
  */
-function useWriting(view: BoardRentView, on: boolean, onMove: Props['onMove']) {
+function useWriting(view: BoardRentView, on: boolean, onWriting: Props['onWriting']) {
   const wanted = on && boardRentCanWrite(view, view.me);
   const told = view.writing?.includes(view.me) ?? false;
-  const send = useRef(onMove);
+  const send = useRef(onWriting);
   useEffect(() => {
-    send.current = onMove;
+    send.current = onWriting;
   });
   useEffect(() => {
-    if (wanted !== told) send.current({ type: 'writing', on: wanted });
+    if (wanted === told) return;
+    const tell = () => send.current?.(wanted);
+    tell();
+    const id = setInterval(tell, WRITING_RETRY_MS);
+    return () => clearInterval(id);
   }, [wanted, told]);
 }
 
@@ -199,7 +208,16 @@ function drawnCard(view: BoardRentView) {
 }
 
 /** Board, players, actions and log: shared by games online and against the CPU. */
-export function BoardRentTable({ view, name, you, onMove, tick, onBusy, ended = view.phase === 'over' }: Props) {
+export function BoardRentTable({
+  view,
+  name,
+  you,
+  onMove,
+  onWriting,
+  tick,
+  onBusy,
+  ended = view.phase === 'over',
+}: Props) {
   const skin = skinOf(view.theme);
   const { money, price, squareName, deckName, cardText, decks, words, sounds, jail: Jail } = skin;
   const { rolling, busy, settled, pos, notice, dismiss } = useMoveAnimation(view, sounds);
@@ -225,8 +243,9 @@ export function BoardRentTable({ view, name, you, onMove, tick, onBusy, ended = 
 
   // Looking at the trades out of your turn, or with an offer that is gone, isn't preparing one.
   const trading = open?.kind === 'trade' && open.counter?.id === view.trade?.id;
-  const [raising, setRaising] = useState(false);
-  useWriting(view, view.phase === 'auction' && !view.trade ? raising : trading, onMove);
+  /** The bid you are writing a raise for: a new one closes the raise. */
+  const [raising, setRaising] = useState<number | null>(null);
+  useWriting(view, view.auction ? raising === view.auction.bid : trading, onWriting);
 
   const nameOf = (i: number) => name(view.players[i]);
   const { me } = settled;
@@ -500,7 +519,7 @@ interface PanelProps {
 }
 
 /** What is going on, and the moves you can make now. */
-function Panel({ view, nameOf, onMove, onOpen, onRaising }: PanelProps & { onRaising: (raising: boolean) => void }) {
+function Panel({ view, nameOf, onMove, onOpen, onRaising }: PanelProps & { onRaising: (bid: number | null) => void }) {
   const { money, words } = useSkin();
   const { me, phase, turn } = view;
   if (phase === 'over') {
@@ -666,7 +685,7 @@ function Auction({
   nameOf,
   onMove,
   onRaising,
-}: Omit<PanelProps, 'onOpen'> & { onRaising: (raising: boolean) => void }) {
+}: Omit<PanelProps, 'onOpen'> & { onRaising: (bid: number | null) => void }) {
   const { money } = useSkin();
   const a = view.auction!;
   const { me } = view;
@@ -681,10 +700,10 @@ function Auction({
     setBid(a.bid);
     setRaise(null);
   }
-  const raising = raise !== null;
+  const raising = raise === null ? null : a.bid;
   useEffect(() => {
     onRaising(raising);
-    return () => onRaising(false);
+    return () => onRaising(null);
   }, [raising, onRaising]);
   /** Writes a raise: the time stops for the others, if nobody else has stopped it. */
   const startRaise = () => {
