@@ -3,18 +3,26 @@
 #   update.sh                    the latest main
 #   update.sh --branch <name>    the commits of a branch
 #   update.sh --folder <path>    a folder as it is now, uncommitted changes included
-# --with-migrations: go on even if that version changes the database (a backup is made first).
+# A branch or a folder also needs the database to use:
+#   --db real    the one with the accounts and scores; refused if that version changes its structure
+#   --db temp    a new empty one, gone at the next update
 set -euo pipefail
 
-branch=main folder='' migrations=no
+branch=main folder='' db=''
 while [ $# -gt 0 ]; do
   case $1 in
     --branch) branch=${2:?} && shift 2 ;;
     --folder) folder=$(git -C "${2:?}" rev-parse --show-toplevel) && shift 2 ;;
-    --with-migrations) migrations=yes && shift ;;
+    --db) db=${2:?} && shift 2 ;;
     *) echo "Unknown option: $1" >&2 && exit 2 ;;
   esac
 done
+
+case $db in
+  real | temp) ;;
+  '') if [ "$branch" = main ] && [ -z "$folder" ]; then db=real; fi ;;
+  *) echo "Unknown database: $db (real or temp)" >&2 && exit 2 ;;
+esac
 
 # Paths Docker understands, in Git Bash too.
 native() { if command -v cygpath >/dev/null; then cygpath -m "$1"; else echo "$1"; fi; }
@@ -51,11 +59,16 @@ git -C "$src" log -1 --format="Sharing $from: %h %s"
 behind=$(git rev-list --count "$commit..$base")
 if [ "$behind" -gt 0 ]; then echo "NOTE: $behind commits of main are missing from this version"; fi
 
-# The server applies new migrations to the real database as it starts, and they can't be undone.
-new=$(git -C "$src" add -A && git -C "$src" diff --cached --name-only "$(git merge-base "$commit" "$base")" -- server/drizzle)
-if [ -n "$new" ] && [ "$migrations" = no ]; then
-  printf 'STOPPED: this version changes the database of the shared app:\n%s\nAsk the user, then use --with-migrations.\n' "$new" >&2
+# The server applies new migrations as it starts, and they can't be undone: never on the real database before they are on main.
+git -C "$src" add -A
+structure=$(git -C "$src" diff --cached --name-only "$(git merge-base "$commit" "$base")" -- server/drizzle server/src/schema)
+if [ -n "$structure" ] && [ "$db" != temp ]; then
+  printf 'STOPPED: this version changes the structure of the database, so it can only use --db temp:\n%s\n' "$structure" >&2
   exit 3
+fi
+if [ -z "$db" ]; then
+  echo "STOPPED: ask the user which database to use, then add --db real or --db temp" >&2
+  exit 4
 fi
 
 cat >"$tmp/share.yml" <<YML
@@ -66,21 +79,18 @@ services:
     labels:
       commit: "$commit"
       from: "$from"
+      db: "$db"
 YML
+if [ "$db" = temp ]; then
+  # Inside the container: it goes away with it at the next update.
+  printf '    environment:\n      DB_FILE: /tmp/veroplay-shared.db\n' >>"$tmp/share.yml"
+fi
+echo "Database: $db"
 
 compose() {
   docker compose -p veroplay --project-directory "$main" -f "$src/docker-compose.yml" -f "$tmp/share.yml" --profile share "$@"
 }
 compose build --quiet app
-if [ -n "$new" ]; then
-  compose exec -T app node -e '
-    const { mkdirSync } = require("node:fs");
-    const { DatabaseSync } = require("node:sqlite");
-    const file = `/data/backups/veroplay-${new Date().toISOString().replace(/\D/g, "").slice(0, 14)}.db`;
-    mkdirSync("/data/backups", { recursive: true });
-    new DatabaseSync("/data/veroplay.db").exec(`VACUUM INTO \x27${file}\x27`);
-    console.log("Backup of the database:", file);'
-fi
 compose up -d --no-deps --no-build app
 
 healthy() { curl -sf -m 10 "$1/health" >/dev/null; }

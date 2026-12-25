@@ -16,7 +16,7 @@ The app runs a build made earlier: merged changes reach friends only after an up
 
 - Update only when the user says so. After a change to a game or a feature is merged, ask with AskUserQuestion: an update interrupts the games in progress.
 - Share `main`, unless the user asks for work not merged yet (see below).
-- Work not merged yet uses the real accounts and scores too, and stays online until the next update. Say so when you share it.
+- Work not merged yet never goes online on the real database without the user's choice, and never at all if it changes the structure of the database.
 - Never restart, recreate or stop `tunnel` for an update: friends would lose the link.
 - Never delete or replace anything in `data/`: it holds the accounts and scores of real players.
 
@@ -28,7 +28,7 @@ curl -s http://localhost:8080/health
 # The public address
 docker logs veroplay-tunnel-1 2>&1 | grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' | tail -1
 # What is online: main, a branch or a folder
-docker inspect veroplay-app-1 --format '{{index .Config.Labels "from"}} {{index .Config.Labels "commit"}}'
+docker inspect veroplay-app-1 --format '{{index .Config.Labels "from"}} {{index .Config.Labels "commit"}} database: {{index .Config.Labels "db"}}'
 # What is merged but not online yet
 git fetch -q origin main
 git log --oneline "$(docker inspect veroplay-app-1 --format '{{index .Config.Labels "commit"}}')"..origin/main
@@ -53,7 +53,7 @@ Then tell the user what is new and give the public link. If a check fails, read 
 Only when the user asks for it.
 
 1. Find out what to share. "This" is clear if the session works on one branch or folder. If it could be more than one thing, look at `git worktree list` and `git status --short`, then ask with AskUserQuestion: which branch or folder, and with or without the changes not committed yet. Never guess.
-2. Run one of these:
+2. Run one of these, without `--db`. Nothing goes online yet: it stops and says which databases are allowed.
 
    ```bash
    # The commits of a branch, pushed or not
@@ -62,9 +62,16 @@ Only when the user asks for it.
    bash .claude/skills/share-app/update.sh --folder <path>
    ```
 
-3. If it says that commits of `main` are missing, tell the user: friends lose those changes until the next update.
-4. If it stops because the version changes the database (exit code 3), ask the user. The change stays even after going back to `main`, and can clash with later ones. Only after a yes, run it again with `--with-migrations`: it first saves a backup in `data/backups/`.
-5. Offer to go back to `main` when they are done: run the script with no options.
+3. Choose the database:
+
+   - **Exit code 4**: both are allowed. Ask with AskUserQuestion, every time:
+     - **Real** (`--db real`): friends keep their accounts and scores, and what they do stays there.
+     - **Temporary** (`--db temp`): starts empty, so friends have no account there. It is lost at the next update, even of the same branch. The real one isn't touched, but whoever signs up there must log in again afterwards.
+   - **Exit code 3**: the version changes the structure of the database, so only the temporary one is allowed. Tell the user why and ask if it is fine. Never work around this, not even if the user asks: the change can't be undone and can break later updates. The way to use the real database is to merge the change.
+
+4. Run the command again with the chosen `--db`.
+5. If it says that commits of `main` are missing, tell the user: friends lose those changes until the next update.
+6. Offer to go back to `main` when they are done: run the script with no options.
 
 ## Start or stop sharing
 
