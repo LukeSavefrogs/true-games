@@ -53,7 +53,7 @@ export function DrawPassGallery({
           const label = t`Drawing by ${ph({ author })}`;
           const content = (
             <>
-              <Stuck seed={i + picture.strokes[0].p[0]}>
+              <Stuck seed={i + (picture.strokes[0]?.p[0] ?? 0)}>
                 <Drawing strokes={picture.strokes} label={label} />
               </Stuck>
               {picture.text && <b>{picture.text}</b>}
