@@ -141,6 +141,10 @@ export interface BlocksState {
   piece: BlocksPiece;
   /** Pieces coming next, in order (the first is shown). */
   queue: BlocksKind[];
+  /** The piece kept aside, or null for none yet. */
+  hold: BlocksKind | null;
+  /** The falling piece already came from a swap: no other one until it locks. */
+  swapped: boolean;
   /** Seed of the random source (see seededStep), so a game can be replayed. */
   seed: number;
   start: BlocksLevel;
@@ -200,6 +204,8 @@ export function blocksSetup(start: BlocksLevel, seed: number): BlocksState {
     board: Array.from({ length: TOTAL_ROWS }, emptyRow),
     piece: spawn(kind),
     queue,
+    hold: null,
+    swapped: false,
     seed: next,
     start,
     score: 0,
@@ -237,6 +243,18 @@ export function blocksRotate(s: BlocksState, dir: -1 | 1): BlocksState | null {
 export function blocksFall(s: BlocksState, points = 0): BlocksState | null {
   const next = moved(s, { ...s.piece, y: s.piece.y + 1 });
   return next && { ...next, score: next.score + points };
+}
+
+/**
+ * Keeps the falling piece aside and brings back the one kept (or the next
+ * one) from the top; null if it was already done with this piece, or if the
+ * other one has no room to enter.
+ */
+export function blocksHold(s: BlocksState): BlocksState | null {
+  if (s.over || s.swapped) return null;
+  const { kind, queue, seed } = s.hold ? { kind: s.hold, queue: s.queue, seed: s.seed } : draw(s.queue, s.seed);
+  const next = moved(s, spawn(kind));
+  return next && { ...next, queue, seed, hold: s.piece.kind, swapped: true };
 }
 
 /** Lowest row the piece can fall to, where it would rest (the ghost on screen). */
@@ -279,6 +297,7 @@ export function blocksLock(s: BlocksState): BlocksLock {
     board: nextBoard,
     piece,
     queue,
+    swapped: false,
     seed,
     // Lines are paid at the level they were cleared at.
     score: s.score + BLOCKS_LINE_POINTS[cleared.length] * s.level,

@@ -7,6 +7,7 @@ import {
   blocksFall,
   blocksFits,
   blocksHardDrop,
+  blocksHold,
   blocksLanding,
   blocksLock,
   blocksPieceCells,
@@ -144,6 +145,42 @@ describe('Blocks', () => {
     for (let i = 0; i < 200 && !s.over; i++) s = blocksHardDrop(s).state;
     expect(s.over).toBe(true);
     expect(s.pieces).toBeLessThan(200);
+  });
+
+  it('keeps a piece aside, then swaps it, once per piece', () => {
+    const s = blocksSetup('easy', 5);
+    const [second, third] = s.queue;
+    const held = blocksHold(blocksFall(s)!)!;
+    expect(held.hold).toBe(s.piece.kind);
+    expect(held.piece).toEqual({ kind: second, rot: 0, x: 3, y: BLOCKS_HIDDEN - 1 });
+    expect(held.queue[0]).toBe(third);
+    expect(blocksHold(held)).toBeNull();
+    const after = blocksHardDrop(held).state;
+    expect(after.piece.kind).toBe(third);
+    const back = blocksHold(after)!;
+    expect(back.piece.kind).toBe(s.piece.kind);
+    expect(back.hold).toBe(third);
+    // A swap takes nothing from the queue.
+    expect(back.queue).toEqual(after.queue);
+  });
+
+  it('never loses or repeats a piece by holding', () => {
+    let s = blocksSetup('easy', 11);
+    const seen: string[] = [];
+    for (let i = 0; i < 14; i++) {
+      s = blocksHold(s) ?? s;
+      seen.push(s.piece.kind);
+      s = { ...blocksHardDrop(s).state, board: blocksSetup('easy', 1).board, over: false };
+    }
+    // 14 pieces played, one kept and one falling: two whole bags and two of the third.
+    const all = [...seen, s.hold!, s.piece.kind];
+    for (const k of BLOCKS_KINDS) expect(all.filter((x) => x === k).length).toBeGreaterThanOrEqual(2);
+  });
+
+  it('does not hold when the other piece has no room', () => {
+    const s = blocksSetup('easy', 5);
+    const board = s.board.map((r, y) => (y === BLOCKS_HIDDEN ? r.map((_, x) => (x < 9 ? 1 : 0)) : r));
+    expect(blocksHold({ ...s, board, piece: { ...s.piece, y: 0 } })).toBeNull();
   });
 
   it('falls faster at higher levels, down to a floor', () => {
