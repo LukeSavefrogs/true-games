@@ -2,7 +2,7 @@ import { t } from '@lingui/core/macro';
 import type { Account, Lang, MsgParams, Visibility } from '@veroplay/shared';
 import { useSyncExternalStore } from 'react';
 import { getLang, setLang } from '../i18n';
-import { leaveRoom, socket, socketAuth } from './socket';
+import { socket, socketAuth } from './socket';
 import { getToken, saveName, setToken } from './storage';
 import { rememberUnavailable } from './unavailable';
 
@@ -61,10 +61,13 @@ function reconnect() {
   if (socket.connected) socket.disconnect().connect();
 }
 
+const switching = new Set<() => void>();
+/** Calls `listener` before signing in or out, while still connected as the player you were. */
+export const beforeSwitchingPlayer = (listener: () => void) => void switching.add(listener);
+
 /** Reconnects as another player, who starts out available. */
 function switchPlayer() {
-  // The seat belongs to the player you were: nobody would come back to it.
-  leaveRoom();
+  for (const l of switching) l();
   rememberUnavailable(false);
   reconnect();
 }

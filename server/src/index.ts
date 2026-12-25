@@ -143,6 +143,10 @@ const refreshAway = (id: string) => {
   io.to(personal(id)).emit('game:away', game);
 };
 
+/** Tells every tab of the player which room they are in. */
+const tellSeat = (id: string) =>
+  void io.to(personal(id)).emit('room:seat', { id, code: lobby.roomOf(id)?.code ?? null });
+
 const lobby = new Lobby({
   // Everyone gets their own view: players don't see others' secrets.
   changed: (room) => {
@@ -159,7 +163,7 @@ const lobby = new Lobby({
     if (sockets.length > 0) io.to(sockets).emit('game:stream', { code: room.code, change });
   },
   left: (id) => {
-    io.to(personal(id)).emit('room:seat', lobby.roomOf(id)?.code ?? null);
+    tellSeat(id);
     presence.refresh(id);
     refreshAway(id);
   },
@@ -390,8 +394,8 @@ io.on('connection', (socket) => {
   if (unavailable !== wasUnavailable) socket.emit('presence:unavailable', { unavailable });
   const rejoined = lobby.connect(playerId, socket.id, tab);
   if (rejoined) enter(rejoined.code);
-  // A tab may remember a room it was removed from meanwhile. A fallback guest isn't the player who had the seat.
-  if (!socket.data.fallback) socket.emit('room:seat', lobby.roomOf(playerId)?.code ?? null);
+  // A tab may remember a room it was removed from meanwhile.
+  tellSeat(playerId);
   // Their tabs already open know: tell this one too.
   const awayGame = lobby.awayGame(playerId);
   if (awayGame) {
@@ -409,6 +413,7 @@ io.on('connection', (socket) => {
     lobby.unwatch(socket.id);
     void upsertPlayer(playerId, named.name).catch((e) => console.error('Saving player failed', e));
     enter(res.value.code);
+    tellSeat(playerId);
     socket.emit('room:update', res.value.view(playerId));
     reply(ack, { ok: true, code: res.value.code });
   });
@@ -424,6 +429,7 @@ io.on('connection', (socket) => {
     if (!res.ok) return reply(ack, res);
     void upsertPlayer(playerId, named.name).catch((e) => console.error('Saving player failed', e));
     enter(res.value.code);
+    tellSeat(playerId);
     socket.emit('room:update', res.value.view(playerId));
     reply(ack, { ok: true, code: res.value.code, you: playerId });
   });

@@ -1,5 +1,6 @@
 import type { AwayGame, GameId, PlayerId, RoomView } from '@veroplay/shared';
 import { useSyncExternalStore } from 'react';
+import { beforeSwitchingPlayer } from './account';
 import { setPlaying } from './friends';
 import { connectOnce, leaveRoom, socket } from './socket';
 
@@ -81,12 +82,25 @@ const UPDATE_MS = 2 * 60_000;
 let updatedAt = -UPDATE_MS;
 socket.on('server:restarting', () => void (updatedAt = Date.now()));
 
-// You lost your seat while elsewhere: away for too long, or in another room from another tab.
-socket.on('room:seat', (code) => {
-  if (!state || state.code === code || Date.now() - updatedAt < UPDATE_MS) return;
-  // The room's page joins it again by itself.
-  if (location.pathname.toUpperCase() !== `/ROOM/${state.code}`) setActiveGame(null);
+/** The room of the page you are on, if you lost your seat in it: the page may still join it again. */
+let lost: string | null = null;
+
+// You can lose your seat while elsewhere: away for too long, or in another room from another tab.
+socket.on('room:seat', ({ id, code }) => {
+  // Of another player: you signed in or out during a game, and may go back to it.
+  if (!state || id !== state.me) return;
+  if (state.code === code) lost = null;
+  else if (Date.now() - updatedAt < UPDATE_MS) return;
+  else if (location.pathname.toUpperCase() === `/ROOM/${state.code}`) lost = state.code;
+  else setActiveGame(null);
 });
+
+/** Leaving the page of room `code`: forgets it if the seat was lost meanwhile. */
+export function forgetLostSeat(code: string) {
+  if (lost !== code) return;
+  lost = null;
+  if (state?.code === code) setActiveGame(null);
+}
 
 /** Your game with no tab open on it (e.g. you closed it), as told by the server. */
 let away: AwayGame | null = null;
@@ -112,3 +126,8 @@ export function leaveGame(code: string) {
 export function leaveIdleRoom() {
   if (!state) leaveRoom();
 }
+
+// As another player you'd leave your seat taken in a waiting room. A game goes on: you may sign in again.
+beforeSwitchingPlayer(() => {
+  if (state && !isPlaying(state)) leaveGame(state.code);
+});

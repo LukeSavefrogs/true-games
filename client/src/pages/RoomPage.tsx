@@ -31,6 +31,7 @@ import {
   activeIn,
   currentActiveGame,
   currentAwayGame,
+  forgetLostSeat,
   leaveGame,
   leaveIdleRoom,
   setActiveGame,
@@ -124,6 +125,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
     if (seated && me) setActiveGame({ code, gameId: activeGameId, me, waiting });
     else if (settled && currentActiveGame()?.code === code) setActiveGame(null);
   }, [seated, settled, code, activeGameId, me, waiting]);
+  useEffect(() => () => forgetLostSeat(code), [code]);
   // Fetch the game's screens while the room waits in the lobby.
   useEffect(() => {
     const game = findOnlineGame(gameId);
