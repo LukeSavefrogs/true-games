@@ -57,6 +57,29 @@ test('Block Rain: a slow drag can end with a quick swipe down, which drops the p
   await expect(page.locator('.blocks-well .blk:not(.live, .blk-ghost)')).toHaveCount(4);
 });
 
+test('Block Rain: leaving halfway keeps a new record and sends it once', async ({ page }) => {
+  const sent = new Set<string>();
+  const read = (data: string) => {
+    if (data.includes('"solo:finished"')) for (const [, id] of data.matchAll(/"id":"([^"]+)"/g)) sent.add(id);
+  };
+  page.on('websocket', (ws) => ws.on('framesent', ({ payload }) => read(String(payload))));
+  page.on('request', (r) => {
+    if (r.url().includes('/socket.io/')) read(r.postData() ?? '');
+  });
+  await start(page);
+  await page.keyboard.press(' ');
+  await page.getByRole('button', { name: 'Pausa' }).click();
+  await page.evaluate(() => {
+    history.pushState(null, '', '/game/chess/cpu');
+    dispatchEvent(new PopStateEvent('popstate'));
+  });
+  await expect(page.locator('.blocks-well')).toHaveCount(0);
+  await page.clock.runFor(1000);
+  const best = await page.evaluate(() => JSON.parse(localStorage.getItem('veroplay:blocks-best')!).easy);
+  expect(best).toBeGreaterThan(0);
+  await expect.poll(() => sent.size).toBe(1);
+});
+
 /** One hard drop away from completing the bottom row, with 9 lines done. */
 async function almostLine(page: Page) {
   await start(page);

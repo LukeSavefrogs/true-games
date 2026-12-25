@@ -101,14 +101,13 @@ export function BlocksLocal() {
     setControls(c);
   };
 
-  /** Saves a finished game's score; whether it's a new record. */
-  const finish = (lvl: BlocksLevel, score: number) => {
+  /** Saves a score if it's the best of its level. */
+  const saveBest = (lvl: BlocksLevel, score: number) => {
     const before = readBest();
-    if (score <= before[lvl]) return false;
+    if (score <= before[lvl]) return;
     const after = { ...before, [lvl]: score };
     localStorage.setItem(BEST_KEY, JSON.stringify(after));
     setBest(after);
-    return true;
   };
 
   if (!playing) {
@@ -149,7 +148,7 @@ export function BlocksLocal() {
         record={best[level]}
         controls={controls}
         onControls={changeControls}
-        onFinish={finish}
+        onScore={saveBest}
         onChange={() => setPlaying(false)}
       />
     </SaveScope>
@@ -171,12 +170,12 @@ function ControlsSwitch({ value, onChange }: { value: Controls; onChange: (c: Co
 
 interface GameProps {
   level: BlocksLevel;
-  /** Best score at this level before this game. */
+  /** Best score at this level, this game included. */
   record: number;
   controls: Controls;
   onControls: (c: Controls) => void;
-  /** Saves a finished game; whether it's a new record. */
-  onFinish: (level: BlocksLevel, score: number) => boolean;
+  /** Saves a score if it's the best of its level. */
+  onScore: (level: BlocksLevel, score: number) => void;
   onChange: () => void;
 }
 
@@ -188,7 +187,7 @@ function withPiece(s: BlocksState): BlocksState {
   return { ...s, board };
 }
 
-function BlocksGame({ level, record, controls, onControls, onFinish, onChange }: GameProps) {
+function BlocksGame({ level, record, controls, onControls, onScore, onChange }: GameProps) {
   const [state, setState] = useSaved<BlocksState>('state', () => blocksSetup(level, newSeed()));
   const current = useRef(state);
   /** Full rows flashing, over the board as it was when the piece locked. */
@@ -203,6 +202,8 @@ function BlocksGame({ level, record, controls, onControls, onFinish, onChange }:
   const pausedRef = useRef(paused);
   pausedRef.current = paused;
   const [newRecord, setNewRecord] = useSaved('newRecord', false);
+  /** The record to beat: the best score before this game. */
+  const [toBeat, setToBeat] = useSaved('toBeat', record);
 
   /** When the piece first rested on something, and how many moves restarted that wait. */
   const resting = useRef<{ since: number; resets: number } | null>(null);
@@ -219,6 +220,8 @@ function BlocksGame({ level, record, controls, onControls, onFinish, onChange }:
     current.current = next;
     setState(next);
     setSavedPlayed(Math.round(playedNow()));
+    // Saved as it grows, so leaving halfway or closing the tab keeps the record.
+    onScore(level, next.score);
   };
 
   const stopTime = () => {
@@ -227,12 +230,16 @@ function BlocksGame({ level, record, controls, onControls, onFinish, onChange }:
     setSavedPlayed(Math.round(played.current));
   };
 
+  const report = ({ score }: BlocksState) => {
+    const seconds = Math.round(playedNow() / 1000);
+    reportSolo({ gameId: 'blocks', level, won: false, score: Math.min(score, SOLO_MAX_SCORE), seconds });
+  };
+
   const end = (final: BlocksState) => {
     stopTime();
     clearTimeout(clock.current);
-    const seconds = Math.round(played.current / 1000);
-    reportSolo({ gameId: 'blocks', level, won: false, score: Math.min(final.score, SOLO_MAX_SCORE), seconds });
-    setNewRecord(onFinish(level, final.score));
+    report(final);
+    setNewRecord(final.score > toBeat);
     // Then the end screen plays its jingle (a fanfare for a new record).
     playSound('crash');
   };
@@ -340,6 +347,24 @@ function BlocksGame({ level, record, controls, onControls, onFinish, onChange }:
     return () => {
       clearTimeout(clock.current);
       document.removeEventListener('visibilitychange', onHide);
+    };
+  }, []);
+
+  // Leaving halfway with a new record sends it to the leaderboard too.
+  const leaveRef = useRef(() => {});
+  leaveRef.current = () => {
+    const s = current.current;
+    if (!s.over && s.score > toBeat) report(s);
+  };
+  const here = useRef(false);
+  useEffect(() => {
+    here.current = true;
+    return () => {
+      here.current = false;
+      // Not if it comes back at once, as React does in development.
+      setTimeout(() => {
+        if (!here.current) leaveRef.current();
+      });
     };
   }, []);
 
@@ -470,6 +495,7 @@ function BlocksGame({ level, record, controls, onControls, onFinish, onChange }:
     pausedRef.current = false;
     setPaused(false);
     setNewRecord(false);
+    setToBeat(record);
     show(blocksSetup(level, newSeed()));
     scheduleRef.current();
   }
