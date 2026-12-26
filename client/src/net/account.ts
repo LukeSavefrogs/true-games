@@ -58,7 +58,8 @@ async function api<T>(
 /** Reconnects the socket with the current token, so the server sees the new identity. */
 function reconnect() {
   socket.auth = socketAuth();
-  if (socket.connected) socket.disconnect().connect();
+  // Also while still connecting: it may have sent the old token already.
+  if (socket.active) socket.disconnect().connect();
 }
 
 const switching = new Set<() => void>();
