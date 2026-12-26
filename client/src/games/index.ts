@@ -13,6 +13,7 @@ import {
 import {
   Bird,
   Blocks,
+  BrickWall,
   Brain,
   Brush,
   ScrollText,
@@ -49,6 +50,7 @@ import g2048Art from '../assets/games/2048.webp';
 import fifteenArt from '../assets/games/fifteen.webp';
 import blocksArt from '../assets/games/blocks.webp';
 import blockPuzzleArt from '../assets/games/blockpuzzle.webp';
+import brickBreakerArt from '../assets/games/brickbreaker.webp';
 import airhockeyArt from '../assets/games/airhockey.webp';
 import battleshipArt from '../assets/games/battleship.webp';
 import boardrentArt from '../assets/games/boardrent.webp';
@@ -89,6 +91,8 @@ const LocalFifteen = lazyGame(() => import('./fifteen/LocalFifteen').then((m) =>
 const RulesFifteen = lazyGame(() => import('./fifteen/RulesFifteen').then((m) => m.RulesFifteen));
 const BlocksLocal = lazyGame(() => import('./blocks/BlocksLocal').then((m) => m.BlocksLocal));
 const BlocksRules = lazyGame(() => import('./blocks/BlocksRules').then((m) => m.BlocksRules));
+const BrickBreakerLocal = lazyGame(() => import('./brickbreaker/BrickBreakerLocal').then((m) => m.BrickBreakerLocal));
+const BrickBreakerRules = lazyGame(() => import('./brickbreaker/BrickBreakerRules').then((m) => m.BrickBreakerRules));
 const BlockPuzzleLocal = lazyGame(() => import('./blockpuzzle/BlockPuzzleLocal').then((m) => m.BlockPuzzleLocal));
 const BlockPuzzleRules = lazyGame(() => import('./blockpuzzle/BlockPuzzleRules').then((m) => m.BlockPuzzleRules));
 const LocalMole = lazyGame(() => import('./mole/LocalMole').then((m) => m.LocalMole));
@@ -578,6 +582,18 @@ const games: Entry<GameUi>[] = [
     localModes: ['solo'],
     Local: BlockPuzzleLocal,
     Rules: BlockPuzzleRules,
+  },
+  {
+    id: 'brickbreaker',
+    solo: true,
+    name: msg`Brick Breaker`,
+    icon: BrickWall,
+    art: brickBreakerArt,
+    tagline: msg`Bounce the ball, break every brick and catch the power-ups.`,
+    players: msg`1 player`,
+    localModes: ['solo'],
+    Local: BrickBreakerLocal,
+    Rules: BrickBreakerRules,
   },
   {
     id: 'mole',
