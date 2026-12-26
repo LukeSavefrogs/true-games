@@ -481,6 +481,10 @@
   overflow: clip;
   overflow-clip-margin: 0.9rem;
 }
+/* As tall without the button to skip, on the last page. */
+.dp-reveal .dp-head {
+  min-height: 2.2rem;
+}
 .dp-reveal .dp-step {
   animation: none;
 }
@@ -602,6 +606,37 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+.dp-save {
+  align-self: center;
+  display: flex;
+  margin: 1rem auto 0;
+}
+/* Out of sight, only to make the image. */
+.dp-export {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+.dp-export > div {
+  width: calc(var(--columns) * 11.5rem + 5rem);
+  padding: 1rem 1.2rem 1.4rem;
+  background: #f7efe0;
+}
+.dp-export h2 {
+  margin: 0 0 0.7rem;
+  color: #54442b;
+}
+.dp-export .dp-gallery {
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+}
+.dp-export :is(b, small) {
+  display: block;
+  overflow: visible;
+  white-space: normal;
 }
 .dp-picture .window-body {
   display: grid;

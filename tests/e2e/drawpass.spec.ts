@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { expect, test, type Browser, type Page } from '@playwright/test';
 import { open } from './helpers';
 
@@ -424,6 +425,19 @@ test('Sketch & Guess: guess the drawing while it is made', async ({ browser }) =
   await expect(bruno.getByRole('dialog', { name: 'Disegno di Anna' }).getByText(words[0])).toBeVisible();
   await bruno.getByRole('button', { name: 'Successivo' }).click();
   await expect(bruno.getByRole('dialog', { name: 'Disegno di Bruno' }).getByText(words[1])).toBeVisible();
+  await bruno.getByRole('button', { name: 'Chiudi' }).click();
+  // Everyone can keep them as an image; the spectator screen can't.
+  await bruno.evaluate(() => Object.assign(navigator, { canShare: () => false }));
+  await bruno.getByRole('button', { name: 'Esporta come immagine' }).click();
+  const image = bruno.getByRole('dialog', { name: 'Esporta come immagine' });
+  await expect(image.getByRole('img')).toBeVisible({ timeout: 15_000 });
+  await expect(carla.getByRole('button', { name: 'Esporta come immagine' })).toHaveCount(1);
+  await expect(tv.getByRole('button', { name: 'Esporta come immagine' })).toHaveCount(0);
   // The spectator screen shows them after the ranking, by itself.
   await expect(tv.locator('.dp-gallery li')).toHaveCount(3, { timeout: 15_000 });
+  const download = bruno.waitForEvent('download');
+  await image.getByRole('link', { name: 'Scarica' }).click();
+  expect((await download).suggestedFilename()).toBe('DrawPass - Tutti i disegni.jpg');
+  const jpeg = await readFile(await (await download).path());
+  expect(jpeg.subarray(0, 3).toString('hex')).toBe('ffd8ff');
 });

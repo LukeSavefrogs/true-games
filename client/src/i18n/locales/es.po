@@ -5043,15 +5043,43 @@ msgstr "Duración de la partida: {time}"
 msgid "Rules"
 msgstr "Reglas"
 
-#: src/components/InstallBanner.tsx
-msgid "Install TRUESAVE to open it like an app, even in full screen."
-msgstr "Instala TRUESAVE para abrirlo como una app, incluso a pantalla completa."
+#: src/components/ImageDialog.tsx
+msgid "Image not created, try again"
+msgstr "Imagen no creada, inténtalo de nuevo"
 
+#: src/components/ImageDialog.tsx
+#: src/games/drawpass/DrawPassGallery.tsx
+#: src/games/papersecrets/PaperSecretsStories.tsx
+msgid "Export as image"
+msgstr "Exportar como imagen"
+
+#: src/components/ImageDialog.tsx
+msgid "Download"
+msgstr "Descargar"
+
+#: src/components/ImageDialog.tsx
+msgid "Image not shared: download it instead"
+msgstr "Imagen no compartida: descárgala"
+
+#: src/components/ImageDialog.tsx
 #: src/components/InstallBanner.tsx
-#: src/games/papersecrets/StoryImageDialog.tsx
 #: src/pages/RoomPage.tsx
 msgid "Share"
 msgstr "Compartir"
+
+#: src/components/ImageDialog.tsx
+#: src/components/LoadingScreen.tsx
+#: src/components/Missions.tsx
+#: src/games/lazyGame.tsx
+#: src/pages/AccountPage.tsx
+#: src/pages/ChangelogPage.tsx
+#: src/pages/UserPage.tsx
+msgid "Loading…"
+msgstr "Cargando…"
+
+#: src/components/InstallBanner.tsx
+msgid "Install TRUESAVE to open it like an app, even in full screen."
+msgstr "Instala TRUESAVE para abrirlo como una app, incluso a pantalla completa."
 
 #: src/components/InstallBanner.tsx
 msgid "Install TRUESAVE: tap"
@@ -5149,16 +5177,6 @@ msgstr "{current}/{needed} puntos para el nivel {next}"
 #: src/components/Level.tsx
 msgid "Progress towards level {next}"
 msgstr "Progreso hacia el nivel {next}"
-
-#: src/components/LoadingScreen.tsx
-#: src/components/Missions.tsx
-#: src/games/lazyGame.tsx
-#: src/games/papersecrets/StoryImageDialog.tsx
-#: src/pages/AccountPage.tsx
-#: src/pages/ChangelogPage.tsx
-#: src/pages/UserPage.tsx
-msgid "Loading…"
-msgstr "Cargando…"
 
 #: src/components/LoadingScreen.tsx
 msgid "You're offline: you can play on this device."
@@ -10245,6 +10263,7 @@ msgid "Ranking"
 msgstr "Clasificación"
 
 #: src/games/drawpass/DrawPassAlbums.tsx
+#: src/games/drawpass/DrawPassGallery.tsx
 #: src/games/drawpass/SketchGuess.tsx
 msgid "All the drawings"
 msgstr "Todos los dibujos"
@@ -13388,9 +13407,8 @@ msgid "“{text}”"
 msgstr "«{text}»"
 
 #: src/games/papersecrets/PaperSecretsStories.tsx
-#: src/games/papersecrets/StoryImageDialog.tsx
-msgid "Export as image"
-msgstr "Exportar como imagen"
+msgid "The sheet with the story"
+msgstr "El papel con la historia"
 
 #: src/games/papersecrets/PaperSecretsStories.tsx
 msgid "{owner}'s sheet"
@@ -13431,22 +13449,6 @@ msgstr "Rondas"
 #: src/games/papersecrets/PaperSecretsStories.tsx
 msgid "Round {n}"
 msgstr "Ronda {n}"
-
-#: src/games/papersecrets/StoryImageDialog.tsx
-msgid "Image not created, try again"
-msgstr "Imagen no creada, inténtalo de nuevo"
-
-#: src/games/papersecrets/StoryImageDialog.tsx
-msgid "The sheet with the story"
-msgstr "El papel con la historia"
-
-#: src/games/papersecrets/StoryImageDialog.tsx
-msgid "Download"
-msgstr "Descargar"
-
-#: src/games/papersecrets/StoryImageDialog.tsx
-msgid "Image not shared: download it instead"
-msgstr "Imagen no compartida: descárgala"
 
 #: src/games/papersecrets/paperSecretsTexts.ts
 msgid "Who? (him)"

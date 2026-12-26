@@ -1,8 +1,10 @@
 import { ph, t } from '@lingui/core/macro';
 import type { DrawPassPicture } from '@veroplay/shared';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { ChevronLeft, ChevronRight, ImageDown } from 'lucide-react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Dialog } from '../../components/Dialog';
+import { elementImage } from '../../components/elementImage';
+import { ImageDialog } from '../../components/ImageDialog';
 import { Button } from '../../components/ui/Button';
 import { Drawing } from './DrawPassPaper';
 import { Stuck } from './Stuck';
@@ -34,6 +36,62 @@ export function useAutoTurn(active: boolean, page: number, ms: number, next: () 
   }, [active, page, ms]);
 }
 
+/** A drawing stuck on the page, with its word or sentence and who drew it. */
+function Picture({ picture, at, name }: { picture: DrawPassPicture; at: number; name: Name }) {
+  const author = name(picture.author);
+  return (
+    <>
+      <Stuck seed={at + (picture.strokes[0]?.p[0] ?? 0)}>
+        <Drawing strokes={picture.strokes} label={t`Drawing by ${ph({ author })}`} />
+      </Stuck>
+      {picture.text && <b>{picture.text}</b>}
+      <small>{author}</small>
+    </>
+  );
+}
+
+/**
+ * The gallery as an image. It's drawn again out of sight, always with the same measures
+ * and the whole sentences, so the image is the same from a phone and from a computer.
+ */
+function GalleryImage({
+  pictures,
+  name,
+  onClose,
+}: {
+  pictures: readonly DrawPassPicture[];
+  name: Name;
+  onClose: () => void;
+}) {
+  const sheet = useRef<HTMLDivElement>(null);
+  const [image, setImage] = useState<Promise<File> | null>(null);
+  const title = t`All the drawings`;
+  // Once, when it opens: the room may be sent again meanwhile.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: see above.
+  useEffect(() => {
+    setImage(document.fonts.ready.then(() => elementImage(sheet.current!, `DrawPass - ${title}`)));
+  }, []);
+  // About as wide as tall, but readable on a phone.
+  const columns = Math.min(5, Math.max(2, Math.ceil(Math.sqrt(pictures.length))));
+  return (
+    <>
+      <div className="dp-export" aria-hidden>
+        <div ref={sheet} style={{ '--columns': columns } as CSSProperties}>
+          <h2>DrawPass</h2>
+          <ul className="dp-page dp-gallery">
+            {pictures.map((picture, i) => (
+              <li key={i}>
+                <Picture picture={picture} at={i} name={name} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      {image && <ImageDialog image={image} alt={title} onClose={onClose} />}
+    </>
+  );
+}
+
 /** The drawings of the game, small: a tap opens one, unless the screen is only to `watch`. */
 export function DrawPassGallery({
   pictures,
@@ -45,24 +103,21 @@ export function DrawPassGallery({
   watch?: boolean;
 }) {
   const [open, setOpen] = useState<number | null>(null);
+  const [exporting, setExporting] = useState(false);
   return (
     <>
       <ul className="dp-page dp-gallery">
         {pictures.map((picture, i) => {
-          const author = name(picture.author);
-          const label = t`Drawing by ${ph({ author })}`;
-          const content = (
-            <>
-              <Stuck seed={i + (picture.strokes[0]?.p[0] ?? 0)}>
-                <Drawing strokes={picture.strokes} label={label} />
-              </Stuck>
-              {picture.text && <b>{picture.text}</b>}
-              <small>{author}</small>
-            </>
-          );
+          const content = <Picture picture={picture} at={i} name={name} />;
           return <li key={i}>{watch ? content : <Button onClick={() => setOpen(i)}>{content}</Button>}</li>;
         })}
       </ul>
+      {!watch && (
+        <Button className="btn dp-save" onClick={() => setExporting(true)}>
+          <ImageDown size={18} /> {t`Export as image`}
+        </Button>
+      )}
+      {exporting && <GalleryImage pictures={pictures} name={name} onClose={() => setExporting(false)} />}
       {open !== null && (
         <PictureDialog pictures={pictures} at={open} name={name} onTurn={setOpen} onClose={() => setOpen(null)} />
       )}
