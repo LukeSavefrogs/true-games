@@ -42,6 +42,7 @@ export * from './games/fifteen';
 export * from './games/mole';
 export * from './games/blocks';
 export * from './games/blockpuzzle';
+export * from './games/goose-boards';
 export * from './games/goose';
 export * from './games/boardrent-board';
 export * from './games/boardrent-themes';

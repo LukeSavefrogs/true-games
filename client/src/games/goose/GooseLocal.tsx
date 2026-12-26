@@ -1,34 +1,53 @@
 import { t } from '@lingui/core/macro';
-import { goose, gooseCpuMove, type GooseMove, type GooseState, type PlayerId } from '@veroplay/shared';
+import {
+  defaultOptions,
+  goose,
+  GOOSE_OPTIONS,
+  gooseCpuMove,
+  type GameOptions,
+  type GooseMove,
+  type GooseState,
+  type PlayerId,
+} from '@veroplay/shared';
 import { useEffect, useState } from 'react';
 import type { LocalMode } from '..';
 import { CPU_ROLL_MS, varyCpuPause } from '../cpuTiming';
 import { SaveScope, useSaved } from '../saveLocal';
+import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { LocalEnd } from '../../components/EndScreen';
 import { tr } from '../../i18n';
 import { useMarathon } from '../../marathon/context';
 import { SetupButton } from '../../marathon/SetupButton';
 import { COLOR_NAMES } from '../ludo/geometry';
+import { GooseBoard } from './GooseBoard';
+import { useShownBoard } from './shownBoard';
 import { GooseTable } from './GooseTable';
 import { Button } from '../../components/ui/Button';
 
 export function GooseLocal({ mode }: { mode: LocalMode }) {
   const vsCpu = mode === 'cpu';
-  // In a marathon, or against the computer (one opponent): straight to the game.
+  // In a marathon: straight to the game, on the classic board.
   const marathon = useMarathon();
-  const [count, setCount] = useSaved<number | null>('count', marathon || vsCpu ? 2 : null);
+  const [count, setCount] = useSaved<number | null>('count', marathon ? 2 : null);
+
+  const [options, setOptions] = useSaved<GameOptions>('options', () => defaultOptions(GOOSE_OPTIONS));
 
   if (count === null) {
     return (
       <div className="game-area goose-area">
         <div className="card stack center">
-          <h2>{t`How many players?`}</h2>
+          {vsCpu && <h2>{t`Practice against the computer`}</h2>}
+          <GameOptionsForm defs={GOOSE_OPTIONS} values={options} onChange={setOptions} />
+          <Preview options={options} />
+          {!vsCpu && <h2>{t`How many players?`}</h2>}
           <div className="row">
-            {[2, 3, 4].map((n) => (
-              <Button key={n} className="btn" style={{ minWidth: 64 }} onClick={() => setCount(n)}>
-                {n}
-              </Button>
-            ))}
+            {vsCpu && <Button className="btn primary" onClick={() => setCount(2)}>{t`Play`}</Button>}
+            {!vsCpu &&
+              [2, 3, 4].map((n) => (
+                <Button key={n} className="btn" style={{ minWidth: 64 }} onClick={() => setCount(n)}>
+                  {n}
+                </Button>
+              ))}
           </div>
           <p className="hint">{t`Roll the two dice and be the first to reach square 63, with the exact number.`}</p>
         </div>
@@ -39,13 +58,39 @@ export function GooseLocal({ mode }: { mode: LocalMode }) {
   const ids = vsCpu ? ['you', 'cpu1'] : (marathon?.seats ?? Array.from({ length: count }, (_, i) => `p${i + 1}`));
   return (
     <SaveScope key={ids.join()} name="game">
-      <GooseLocalGame ids={ids} vsCpu={vsCpu} onChange={vsCpu ? undefined : () => setCount(null)} />
+      <GooseLocalGame
+        ids={ids}
+        vsCpu={vsCpu}
+        options={options}
+        onChange={marathon ? undefined : () => setCount(null)}
+      />
     </SaveScope>
   );
 }
 
-function GooseLocalGame({ ids, vsCpu, onChange }: { ids: PlayerId[]; vsCpu: boolean; onChange?: () => void }) {
-  const [state, setState] = useSaved<GooseState>('state', () => goose.setup(ids));
+/** The board being chosen. */
+function Preview({ options }: { options: GameOptions }) {
+  const state = goose.setup([], options);
+  useShownBoard(state.board ?? 'classic');
+  return (
+    <div className="goose-preview">
+      <GooseBoard state={state} shown={[]} active={null} colorOf={(i) => i} />
+    </div>
+  );
+}
+
+function GooseLocalGame({
+  ids,
+  vsCpu,
+  options,
+  onChange,
+}: {
+  ids: PlayerId[];
+  vsCpu: boolean;
+  options: GameOptions;
+  onChange?: () => void;
+}) {
+  const [state, setState] = useSaved<GooseState>('state', () => goose.setup(ids, options));
   const [busy, setBusy] = useState(false);
   const [score, setScore] = useSaved<Record<string, number>>('score', {});
 
@@ -97,10 +142,10 @@ function GooseLocalGame({ ids, vsCpu, onChange }: { ids: PlayerId[]; vsCpu: bool
           result={goose.result(state)!}
           name={name}
           you={vsCpu ? 'you' : undefined}
-          onRematch={() => setState(goose.setup(ids))}
+          onRematch={() => setState(goose.setup(ids, options))}
         />
       )}
-      {onChange && <SetupButton onClick={onChange}>{t`Change number of players`}</SetupButton>}
+      {onChange && <SetupButton onClick={onChange}>{t`Change options`}</SetupButton>}
       {vsCpu && <p className="hint">{t`Games against the CPU do not count towards the leaderboard.`}</p>}
     </div>
   );

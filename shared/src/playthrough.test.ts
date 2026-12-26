@@ -262,6 +262,7 @@ const cases = [
   {
     game: goose,
     players: [2, 3, 4],
+    options: [{}, { board: 'migration' }, { board: 'pirates' }, { board: 'space' }, { board: 'castle' }],
     cpu: () => gooseCpuMove(),
   } satisfies Case<GooseState>,
   {

@@ -1,4 +1,5 @@
 .goose-area,
+.goose-preview,
 .game-bar {
   /* Watercolor red, green, yellow and blue pawns, as in Ludo. */
   --goose-0: light-dark(#e0646a, #ff9a9e);
