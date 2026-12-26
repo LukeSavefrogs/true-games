@@ -1049,6 +1049,13 @@ describe('themes', () => {
       hotel: 'Tree House',
       start: 'Forest Spring',
     },
+    {
+      theme: 'italy',
+      coins: /Lire/,
+      house: 'Trattoria',
+      hotel: 'Historic Palace',
+      start: 'Piazza Grande',
+    },
   ] as const)('says on each $theme card the amounts and the square of its effect', (words) => {
     const { squares, cards } = BOARD_RENT_THEMES[words.theme];
     for (const deck of ['chance', 'chest'] as const)

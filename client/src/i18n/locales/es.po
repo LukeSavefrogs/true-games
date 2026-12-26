@@ -2558,6 +2558,336 @@ msgid "Go back to the Bramble Bush (without collecting the 200 Golden Acorns of 
 msgstr "Vuelve al Zarzal de Moras (sin cobrar las 200 Bellotas de oro del Manantial del Bosque)."
 
 #. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Italy"
+msgstr "Italia"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Piazza Grande"
+msgstr "Piazza Grande"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Village Lane"
+msgstr "Callejón del Pueblo"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Wonders of Italy"
+msgstr "Maravillas de Italia"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Fountain Square"
+msgstr "Plazoleta de la Fuente"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Tourist Tax"
+msgstr "Tasa Turística"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Northern Arrow"
+msgstr "Flecha del Norte"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Sassi of Matera"
+msgstr "Sassi de Matera"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Travel Surprises"
+msgstr "Imprevistos de Viaje"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Trulli of Alberobello"
+msgstr "Trulli de Alberobello"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Civita Village"
+msgstr "Pueblo de Civita"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Waiting / Stuck in Traffic"
+msgstr "En Espera / Atrapado en el Tráfico"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Bari Seafront"
+msgstr "Paseo Marítimo de Bari"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Ancient Aqueduct"
+msgstr "Acueducto Antiguo"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Tower of Pisa"
+msgstr "Torre de Pisa"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Verona Arena"
+msgstr "Arena de Verona"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Little Dolomites Train"
+msgstr "Trenecito de los Dolomitas"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Porticoes of Bologna"
+msgstr "Pórticos de Bolonia"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Piazza Castello (Turin)"
+msgstr "Piazza Castello (Turín)"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Royal Palace of Caserta"
+msgstr "Palacio Real de Caserta"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Aperitivo Break"
+msgstr "Pausa Aperitivo"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Milan Cathedral"
+msgstr "Catedral de Milán"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Spaccanapoli"
+msgstr "Spaccanapoli"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Teatro Massimo (Palermo)"
+msgstr "Teatro Massimo (Palermo)"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Tyrrhenian Express"
+msgstr "Expreso del Tirreno"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Cinque Terre"
+msgstr "Cinque Terre"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Amalfi Coast"
+msgstr "Costa Amalfitana"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Historic Oil Mill"
+msgstr "Almazara Histórica"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Costa Smeralda"
+msgstr "Costa Esmeralda"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Traffic jam! Stuck in Traffic"
+msgstr "¡Atasco! Atrapado en el Tráfico"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Piazza del Campo (Siena)"
+msgstr "Piazza del Campo (Siena)"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Ponte Vecchio (Florence)"
+msgstr "Ponte Vecchio (Florencia)"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Grand Canal (Venice)"
+msgstr "Gran Canal (Venecia)"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Ferry to the Islands"
+msgstr "Ferri a las Islas"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Trevi Fountain"
+msgstr "Fontana de Trevi"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Motorway Tollgate"
+msgstr "Peaje de Autopista"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Colosseum"
+msgstr "Coliseo"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Go to Piazza Grande! (Collect 200 Lire)."
+msgstr "¡Ve a Piazza Grande! (Cobras 200 Liras)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Traffic jam! Go straight to Stuck in Traffic without passing Piazza Grande and without collecting the 200 Lire."
+msgstr "¡Atasco! Vas directamente a Atrapado en el Tráfico sin pasar por Piazza Grande y sin cobrar las 200 Liras."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "City Centre Pass (Leave Stuck in Traffic for free): keep this card until you need it (you can also sell it)."
+msgstr "Pase del Centro (Sal gratis de Atrapado en el Tráfico): conserva esta carta hasta que la necesites (también puedes venderla)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Walk by the sea: go to the Bari Seafront. (If you pass Piazza Grande, collect 200 Lire)."
+msgstr "Paseo junto al mar: ve al Paseo Marítimo de Bari. (Si pasas por Piazza Grande, cobra 200 Liras)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Run to the Colosseum! (If you pass Piazza Grande, collect 200 Lire)."
+msgstr "¡Corre al Coliseo! (Si pasas por Piazza Grande, cobra 200 Liras)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Quick connection: move forward to the nearest Transport (Northern Arrow, Little Dolomites Train, Tyrrhenian Express or Ferry to the Islands). If it is free you can buy it; if it already has an owner, pay twice the normal rent."
+msgstr "Transbordo relámpago: avanza hasta el Transporte más cercano (Flecha del Norte, Trenecito de los Dolomitas, Expreso del Tirreno o Ferri a las Islas). Si está libre puedes comprarlo; si ya tiene propietario, paga el doble del alquiler normal."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Road diversion: go back 3 squares."
+msgstr "Desvío en la carretera: retrocede 3 casillas."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Parking fine: pay 15 Lire."
+msgstr "Multa por aparcar mal: paga 15 Liras."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Record tourist season: the bank pays you a dividend of 50 Lire."
+msgstr "Temporada turística de récord: la banca te paga un dividendo de 50 Liras."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Restoring façades and roofs: pay 25 Lire for each Trattoria and 100 Lire for each Historic Palace you own."
+msgstr "Restauración de fachadas y tejados: paga 25 Liras por cada Trattoria y 100 Liras por cada Palacio de Época que tengas."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "You have been elected President of the local tourist board: pay 50 Lire to each other player."
+msgstr "Te han elegido para presidir la asociación turística local: paga 50 Liras a cada uno de los demás jugadores."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Your farm stay has won a prize: collect 150 Lire."
+msgstr "Tu agroturismo ha ganado un premio: cobra 150 Liras."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Night at the opera: go to Teatro Massimo (Palermo). (If you pass Piazza Grande, collect 200 Lire)."
+msgstr "Noche de ópera: ve al Teatro Massimo (Palermo). (Si pasas por Piazza Grande, cobra 200 Liras)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Change of route: move forward to the nearest Transport. If it is free you can buy it; if it already has an owner, pay twice the normal rent."
+msgstr "Cambio de itinerario: avanza hasta el Transporte más cercano. Si está libre puedes comprarlo; si ya tiene propietario, paga el doble del alquiler normal."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Stop in the country: move forward to the Ancient Aqueduct or the Historic Oil Mill (the nearest). If it is free you can buy it; if it already has an owner, throw the dice and pay 10 times the result in Lire."
+msgstr "Parada en el campo: avanza hasta el Acueducto Antiguo o la Almazara Histórica (lo más cercano). Si está libre puedes comprarlo; si ya tiene propietario, tira los dados y paga 10 veces el resultado en Liras."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Heading North: go to the Northern Arrow. (If you pass Piazza Grande, collect 200 Lire)."
+msgstr "Salida hacia el Norte: ve a la Flecha del Norte. (Si pasas por Piazza Grande, cobra 200 Liras)."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Bank error: collect 200 Lire."
+msgstr "Error de caja en el banco: cobra 200 Liras."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Cost of a medical visit: pay 50 Lire."
+msgstr "Gastos de una visita médica: paga 50 Liras."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Sale of a vintage bottle: collect 50 Lire."
+msgstr "Venta de una botella añeja: cobra 50 Liras."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Birthday in the square: receive 10 Lire from each other player."
+msgstr "Cumpleaños en la plaza: recibe 10 Liras de cada uno de los demás jugadores."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Refund on your train ticket: collect 20 Lire."
+msgstr "Reembolso del billete de tren: cobra 20 Liras."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Regional cooking class: pay 50 Lire."
+msgstr "Curso de cocina regional: paga 50 Liras."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Inheritance of an old family home: collect 100 Lire."
+msgstr "Herencia de una antigua casa familiar: cobra 100 Liras."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Second place at the village fair: collect 10 Lire."
+msgstr "Segundo puesto en la fiesta del pueblo: cobra 10 Liras."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Major maintenance work: pay 40 Lire for each Trattoria and 115 Lire for each Historic Palace you own."
+msgstr "Obras de mantenimiento extraordinario: paga 40 Liras por cada Trattoria y 115 Liras por cada Palacio de Época que tengas."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Your sunset photo goes viral: collect 100 Lire."
+msgstr "Tu foto del atardecer es viral: cobra 100 Liras."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Cost of new period windows: pay 100 Lire."
+msgstr "Gastos para renovar las ventanas históricas: paga 100 Liras."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Advice for an event in the square: collect 25 Lire."
+msgstr "Asesoría para un evento en la plaza: cobra 25 Liras."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
+msgid "Go back to Village Lane (without collecting the 200 Lire of Piazza Grande)."
+msgstr "Vuelve al Callejón del Pueblo (sin cobrar las 200 Liras de Piazza Grande)."
+
+#. js-lingui-explicit-id
 #: ../shared/src/games/boardrent.ts
 msgid "Choose a theme"
 msgstr "Elige el tema"
@@ -7634,6 +7964,10 @@ msgid "In the Enchanted Forest you pay in Golden Acorns, houses are Mushroom Cot
 msgstr "En el Bosque Encantado se paga con Bellotas de oro, las casas son Setas Casita, los hoteles Casas del Árbol, las estaciones senderos y puentes y la cárcel es la Telaraña."
 
 #: src/games/boardrent/BoardRentRules.tsx
+msgid "In the Italy theme you pay in Lire, houses are Trattorias, hotels are Historic Palaces, stations are Transports and the prison is Stuck in Traffic."
+msgstr "En el tema Italia se paga con Liras, las casas son Trattorias, los hoteles Palacios de Época, las estaciones Transportes y la cárcel es Atrapado en el Tráfico."
+
+#: src/games/boardrent/BoardRentRules.tsx
 msgid "Quick game"
 msgstr "Partida rápida"
 
@@ -8897,6 +9231,182 @@ msgstr "No tienes suficientes Bellotas"
 #: src/games/boardrent/skins.tsx
 msgid "There aren't enough Acorns for the trade"
 msgstr "No hay suficientes Bellotas para el intercambio"
+
+#: src/games/boardrent/skins.tsx
+msgid "Moka pot"
+msgstr "Cafetera moka"
+
+#: src/games/boardrent/skins.tsx
+msgid "Vintage scooter"
+msgstr "Scooter de época"
+
+#: src/games/boardrent/skins.tsx
+msgid "Gondola"
+msgstr "Góndola"
+
+#: src/games/boardrent/skins.tsx
+msgid "Espresso cup"
+msgstr "Taza de espresso"
+
+#: src/games/boardrent/skins.tsx
+msgid "Slice of pizza"
+msgstr "Porción de pizza"
+
+#: src/games/boardrent/skins.tsx
+msgid "Roman arch"
+msgstr "Arco romano"
+
+#: src/games/boardrent/skins.tsx
+msgid "Lemon"
+msgstr "Limón"
+
+#: src/games/boardrent/skins.tsx
+msgid "Mandolin"
+msgstr "Mandolina"
+
+#: src/games/boardrent/skins.tsx
+msgid "Ice cream cone"
+msgstr "Cucurucho de helado"
+
+#: src/games/boardrent/skins.tsx
+msgid "{amount, plural, one {# Lira} other {# Lire}}"
+msgstr "{amount, plural, one {# Lira} other {# Liras}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Historic Palace"
+msgstr "Palacio de Época"
+
+#: src/games/boardrent/skins.tsx
+msgid "{level, plural, =0 {no Trattorias} one {# Trattoria} other {# Trattorias}}"
+msgstr "{level, plural, =0 {ninguna Trattoria} one {# Trattoria} other {# Trattorias}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Trattorias: {n}"
+msgstr "Trattorias: {n}"
+
+#: src/games/boardrent/skins.tsx
+msgid "{n, plural, one {With # Trattoria} other {With # Trattorias}}"
+msgstr "{n, plural, one {Con # Trattoria} other {Con # Trattorias}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "With Historic Palace"
+msgstr "Con Palacio de Época"
+
+#: src/games/boardrent/skins.tsx
+msgid "{n, plural, one {With # Transport} other {With # Transports}}"
+msgstr "{n, plural, one {Con # Transporte} other {Con # Transportes}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Cost of a Trattoria / Historic Palace: {amount} each"
+msgstr "Coste de una Trattoria / Palacio de Época: {amount} cada uno"
+
+#: src/games/boardrent/skins.tsx
+msgid "Each Trattoria or Historic Palace: {amount}"
+msgstr "Cada Trattoria o Palacio de Época: {amount}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Build evenly: first one Trattoria on every property of the group, then the second. After 4 Trattorias comes the Historic Palace. Selling gives back half of the cost."
+msgstr "Construye de manera uniforme: primero una Trattoria en cada propiedad del grupo, luego la segunda. Después de 4 Trattorias viene el Palacio de Época. Al vender recuperas la mitad del coste."
+
+#: src/games/boardrent/skins.tsx
+msgid "You can build only on the property where you have just stopped, if you own the whole group. After 4 Trattorias comes the Historic Palace. Selling gives back half of the cost."
+msgstr "Solo puedes construir en la propiedad donde acabas de parar, si tienes todo el grupo. Después de 4 Trattorias viene el Palacio de Época. Al vender recuperas la mitad del coste."
+
+#: src/games/boardrent/skins.tsx
+msgid "Choose the Trattorias to sell and the properties to mortgage: it all happens together. To mortgage a group, first sell all of its Trattorias."
+msgstr "Elige las Trattorias que vender y las propiedades que hipotecar: se hace todo junto. Para hipotecar un grupo, vende antes todas sus Trattorias."
+
+#: src/games/boardrent/skins.tsx
+msgid "Keep the Trattoria on {name}"
+msgstr "Conserva la Trattoria en {name}"
+
+#: src/games/boardrent/skins.tsx
+msgid "{n, plural, one {# Trattoria sold} other {# Trattorias sold}}"
+msgstr "{n, plural, one {# Trattoria vendida} other {# Trattorias vendidas}}"
+
+#: src/games/boardrent/skins.tsx
+msgid "You are {missing} short: sell Trattorias or mortgage. You can raise {worth} in all."
+msgstr "Te faltan {missing}: vende Trattorias o hipoteca. Puedes obtener {worth} en total."
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: passing Piazza Grande, +{amount}"
+msgstr "{name}: paso por Piazza Grande, +{amount}"
+
+#: src/games/boardrent/skins.tsx
+msgid "Stuck in Traffic"
+msgstr "En Atrapado en el Tráfico"
+
+#: src/games/boardrent/skins.tsx
+msgid "You are Stuck in Traffic"
+msgstr "Estás en Atrapado en el Tráfico"
+
+#: src/games/boardrent/skins.tsx
+msgid "owner Stuck in Traffic: no rent"
+msgstr "propietario en Atrapado en el Tráfico: sin alquiler"
+
+#: src/games/boardrent/skins.tsx
+msgid "Stuck in Traffic, no rent to pay"
+msgstr "en Atrapado en el Tráfico, no se paga alquiler"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: no rent for {square}, {owner} Stuck in Traffic"
+msgstr "{name}: sin alquiler por {square}, {owner} en Atrapado en el Tráfico"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: Stuck in Traffic"
+msgstr "{name}: en Atrapado en el Tráfico"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: dice {a}+{b}, still Stuck in Traffic"
+msgstr "{name}: dados {a}+{b}, todavía en Atrapado en el Tráfico"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: out of the Traffic with a double"
+msgstr "{name}: fuera del Tráfico con un doble"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: out of the Traffic by paying"
+msgstr "{name}: fuera del Tráfico pagando"
+
+#: src/games/boardrent/skins.tsx
+msgid "{name}: out of the Traffic with the card"
+msgstr "{name}: fuera del Tráfico con la carta"
+
+#: src/games/boardrent/skins.tsx
+msgid "Leaving the Traffic"
+msgstr "Salida del Tráfico"
+
+#: src/games/boardrent/skins.tsx
+msgid "City Centre Passes"
+msgstr "Pases del Centro"
+
+#: src/games/boardrent/skins.tsx
+msgid "City Centre Passes: {cards}"
+msgstr "Pases del Centro: {cards}"
+
+#: src/games/boardrent/skins.tsx
+msgid "{title}: City Centre Passes"
+msgstr "{title}: Pases del Centro"
+
+#: src/games/boardrent/skins.tsx
+msgid "First sell the Trattorias of the group"
+msgstr "Vende antes las Trattorias del grupo"
+
+#: src/games/boardrent/skins.tsx
+msgid "There are no Trattorias to sell"
+msgstr "No hay Trattorias que vender"
+
+#: src/games/boardrent/skins.tsx
+msgid "There is already a Historic Palace"
+msgstr "Ya hay un Palacio de Época"
+
+#: src/games/boardrent/skins.tsx
+msgid "You don't have enough Lire"
+msgstr "No tienes suficientes Liras"
+
+#: src/games/boardrent/skins.tsx
+msgid "There aren't enough Lire for the trade"
+msgstr "No hay suficientes Liras para el intercambio"
 
 #: src/games/brickbreaker/BrickBreakerLocal.tsx
 msgid "The harder it is, the faster the ball and the shorter the paddle."
