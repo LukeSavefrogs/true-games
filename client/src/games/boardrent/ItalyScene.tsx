@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import { useId, type CSSProperties } from 'react';
 import type { GameIcon } from './themeIcon';
 
 /*
@@ -162,3 +162,24 @@ export const TrafficScene: GameIcon = ({ className = '' }) => (
     </g>
   </svg>
 );
+
+/** The round stamp of the town hall on a contract, with the city if the name says it: "Piazza Castello (Turin)". */
+export function TownStamp({ name }: { name: string }) {
+  const id = useId();
+  const city = /\((.+)\)/.exec(name)?.[1] ?? name;
+  // A short name goes around twice.
+  const text = `${city} ✦ `.repeat(city.length < 13 ? 2 : 1);
+  return (
+    <svg className="it-stamp" viewBox="0 0 100 100" aria-hidden>
+      <path id={id} d="M50 86a36 36 0 1 1 .1 0" fill="none" />
+      <circle cx="50" cy="50" r="48" />
+      <circle cx="50" cy="50" r="30" />
+      <text>
+        <textPath href={`#${id}`} textLength="222">
+          {text}
+        </textPath>
+      </text>
+      <path d="M34 62h32M37 62V46M45 62V46M55 62V46M63 62V46M33 45h34L50 34z" />
+    </svg>
+  );
+}

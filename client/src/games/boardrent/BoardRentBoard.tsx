@@ -110,7 +110,7 @@ export function BoardRentBoard({ view, pos, name, focus, built, onOpen, children
         const content = (
           <>
             {sq.kind === 'street' && (
-              <span className={`br-strip g-${sq.group}`}>
+              <span className={`br-strip g-${sq.group} ${skin.motif?.(at) ?? ''}`}>
                 <Buildings level={view.level[at]} />
               </span>
             )}

@@ -111,7 +111,7 @@ import {
   TrafficLight,
   Trattoria,
 } from './ItalyIcons';
-import { AperitivoScene, FountainScene, HillsScene, TrafficScene } from './ItalyScene';
+import { AperitivoScene, FountainScene, HillsScene, TownStamp, TrafficScene } from './ItalyScene';
 import { CakeCastle, CandyArch, ChocolateCoin, CocoaCup, GlassCase } from './SweetArt';
 import { CreamPuff, Cupcake, Macaron, RollingPin, Teaspoon, WeddingCake, Whisk } from './SweetIcons';
 import {
@@ -186,6 +186,10 @@ interface Look {
   jail?: GameIcon;
   /** Behind the decks and the dice, in the middle of the board. */
   scene?: ReactNode;
+  /** Class of the drawing on the coloured strip of a street. */
+  motif?: (at: number) => string | undefined;
+  /** Stamp on the contract of a property. */
+  stamp?: (name: string) => ReactNode;
   /** An amount of money, in a text. */
   money: (amount: number) => string;
   /** The same where there is little room: the squares and the list of the players. */
@@ -664,6 +668,17 @@ const ITALY_SQUARES: Partial<Record<number, GameIcon>> = {
   38: TollGate,
 };
 
+/** Where each street is: by the sea, on the hills, in a city of art or in the north. */
+const ITALY_PLACES = {
+  sea: [11, 26, 27, 29, 34],
+  hills: [1, 6, 8, 9, 31],
+  art: [3, 13, 14, 16, 19, 23, 24, 32, 37, 39],
+  alps: [18, 21],
+};
+const ITALY_MOTIFS = new Map(
+  Object.entries(ITALY_PLACES).flatMap(([place, squares]) => squares.map((at) => [at, `it-${place}`] as const)),
+);
+
 const italy = skin('italy', {
   className: 'italy',
   pawns: [
@@ -682,6 +697,8 @@ const italy = skin('italy', {
   square: (at) => ITALY_SQUARES[at] ?? null,
   scene: <HillsScene />,
   jail: TrafficLight,
+  motif: (at) => ITALY_MOTIFS.get(at),
+  stamp: (name) => <TownStamp name={name} />,
   money: (amount) => plural(amount, { one: '# Florin', other: '# Florins' }),
   price: (amount) => (
     <span className="br-drops">

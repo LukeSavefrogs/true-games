@@ -76,7 +76,7 @@ function Rent({ label, level, value, now }: { label: string; level?: number; val
 
 /** The contract of a property: rents, costs and what its owner can do. */
 export function DeedDialog({ view, name, busy, onMove, onClose, at }: TableProps & { at: number }) {
-  const { money, squareName, words, errorText } = useSkin();
+  const { money, squareName, words, errorText, motif, stamp } = useSkin();
   const sq = boardRentProperty(at);
   const owner = view.owner[at];
   const level = view.level[at];
@@ -101,7 +101,7 @@ export function DeedDialog({ view, name, busy, onMove, onClose, at }: TableProps
   return (
     <Dialog title={t`Contract`} className="br-deed-dialog" onClose={onClose}>
       <article className="br-deed">
-        <header className={sq.kind === 'street' ? `g-${sq.group}` : `k-${sq.kind}`}>
+        <header className={sq.kind === 'street' ? `g-${sq.group} ${motif?.(at) ?? ''}` : `k-${sq.kind}`}>
           <h3>{squareName(at)}</h3>
           <span>{t`Price: ${ph({ price: money(sq.price) })}`}</span>
         </header>
@@ -156,6 +156,7 @@ export function DeedDialog({ view, name, busy, onMove, onClose, at }: TableProps
           {times !== 1 && <p>{t`Rents at ${ph({ times: timesText(times) })}: already counted above`}</p>}
           {sq.kind === 'street' && <p>{words.buildCost(money(sq.build))}</p>}
           <p>{t`Mortgage value: ${ph({ amount: money(boardRentMortgage(at)) })}`}</p>
+          {stamp?.(squareName(at))}
         </footer>
       </article>
       <p className="br-deed-owner">

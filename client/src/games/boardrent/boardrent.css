@@ -2532,6 +2532,19 @@ button.br-dice:focus-visible {
   --twigs: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cg opacity='.2'%3E%3Cpath d='M4 40Q20 30 38 6' fill='none' stroke='%235b7b58' stroke-width='1.2'/%3E%3Cpath d='M12 35q-8-1-9-8 8 0 9 8zM20 28q-8-2-8-10 8 2 8 10zM28 20q-7-3-6-11 7 3 6 11zM15 33q6 5 13 1-6-6-13-1zM23 26q7 4 13-1-7-5-13 1zM31 16q6 3 11-2-6-4-11 2z' fill='%235b7b58'/%3E%3C/g%3E%3C/svg%3E");
   --postmark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Ccircle cx='20' cy='20' r='18'/%3E%3Ccircle cx='20' cy='20' r='13.5' stroke-width='.9'/%3E%3Cpath d='M12 27v-9h16v9M11 18l9-6 9 6zM16 27v-6M20 27v-6M24 27v-6M10.5 27h19'/%3E%3C/svg%3E");
   color: var(--text);
+  /* What the places have around: the sea, the hills, the arches of the cities of art, the Alps. */
+  & .it-sea {
+    --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M0 9q6-8 12 0t12 0M0 20q6-8 12 0t12 0' fill='none' stroke='%23000' stroke-opacity='.3' stroke-width='2'/%3E%3C/svg%3E");
+  }
+  & .it-hills {
+    --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M0 24v-4q12-6 24 0v4zM7 20q-4-7 0-17q4 10 0 17zM17 20q-3.500-6 0-13q3.500 7 0 13z' fill-opacity='.3'/%3E%3C/svg%3E");
+  }
+  & .it-art {
+    --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M0 4h24v3H0zM0 8.500h24V24h-3v-8a3.500 3.500 0 0 0-7 0v8h-4v-8a3.500 3.500 0 0 0-7 0v8H0z' fill-opacity='.28'/%3E%3C/svg%3E");
+  }
+  & .it-alps {
+    --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M0 24 7 10l3.500 6L16 5l8 19zM16 5l-3 6 2.500-1 1.500 1.500 1.800-.5z' fill-opacity='.26'/%3E%3C/svg%3E");
+  }
 
   & .g-brown {
     --g: #7a5138;
@@ -2684,6 +2697,33 @@ button.br-dice:focus-visible {
     height: 100%;
   }
   & .it-halo {
+  & .br-deed footer {
+    position: relative;
+    display: grid;
+    align-content: center;
+    min-height: 6rem;
+    padding-right: 6.6rem;
+    text-align: start;
+  }
+  & .it-stamp {
+    position: absolute;
+    right: 0.6rem;
+    bottom: 0.4rem;
+    width: 5.6rem;
+    fill: none;
+    stroke: #a8472c;
+    stroke-width: 1.6;
+    opacity: 0.6;
+    rotate: -12deg;
+
+    & text {
+      fill: #a8472c;
+      stroke: none;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+  }
     fill: var(--it-halo);
     opacity: 0.6;
   }
@@ -3018,6 +3058,21 @@ button.br-dice:focus-visible {
   z-index: auto;
   width: 5cqw;
   height: 5cqw;
+/* A card slides up from its deck, then turns over. */
+.italy .br-big-card:not(.payment) {
+  animation: it-draw 0.6s ease-out;
+}
+@keyframes it-draw {
+  from {
+    opacity: 0;
+    transform: perspective(700px) translateY(-45%) rotateY(82deg) scale(0.45);
+  }
+  45% {
+    opacity: 1;
+    transform: perspective(700px) translateY(-12%) rotateY(70deg) scale(0.75);
+  }
+}
+
   margin: -2.5cqw 0 0 -2.5cqw;
   background: radial-gradient(circle, #ffe3a3 20%, rgb(255 206 120 / 0.55) 40%, transparent 68%);
   opacity: 0.55;
