@@ -46,6 +46,8 @@ export interface SolBoard {
   moves: number;
   /** Draws and recycles since the last move of a card (to notice a stall). */
   idleDraws: number;
+  /** Cards put on the foundations by auto-complete, once used (to show them going there). */
+  autoPlayed?: number;
 }
 
 /**
@@ -289,7 +291,44 @@ export function solFinish(board: SolBoard): SolBoard {
   addScore(b, left * SOL_POINTS.toFoundation);
   b.moves++;
   b.idleDraws = 0;
+  b.autoPlayed = left;
   return b;
+}
+
+/** A card auto-complete puts on its foundation, and the board right after. */
+export interface SolFinishStep {
+  card: SolCard;
+  from: SolPile | 's';
+  board: SolBoard;
+}
+
+/**
+ * Auto-complete one card at a time, the lowest ranks first: each card is then
+ * free when its turn comes. Works on a player's view too: a card that isn't
+ * in sight is in the stock (`s`).
+ */
+export function solFinishSteps(board: SolBoard): SolFinishStep[] {
+  const steps: SolFinishStep[] = [];
+  let b = board;
+  for (let rank = 1; rank <= 13; rank++) {
+    for (let suit = 0; suit < 4; suit++) {
+      if (b.foundations[suit] >= rank) continue;
+      b = cloneBoard(b);
+      const card = suit * 13 + rank - 1;
+      const col = b.tableau.findIndex((c) => c.up.includes(card));
+      let from: SolFinishStep['from'] = 's';
+      if (col >= 0) {
+        from = `t${col}`;
+        b.tableau[col].up.pop();
+      } else if (b.waste.includes(card)) {
+        from = 'w';
+        b.waste = b.waste.filter((c) => c !== card);
+      } else b.stock.pop();
+      b.foundations[suit]++;
+      steps.push({ card, from, board: b });
+    }
+  }
+  return steps;
 }
 
 /** Where a double tap sends the cards from `from`: their foundation, else the first column they fit, else null. */
