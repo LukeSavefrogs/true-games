@@ -9,12 +9,26 @@ import { ChallengeDialog } from '../components/ChallengeDialog';
 import { LevelBadge } from '../components/Level';
 import { byPresence, invitable, PresenceTag } from '../components/PresenceTag';
 import { PushBanner } from '../components/PushBanner';
-import { tError } from '../i18n';
+import { findGame } from '../games';
+import { tError, tr } from '../i18n';
 import { useAccount } from '../net/account';
 import { answerFriend, askFriend, removeFriend, searchUsers, useFriends } from '../net/friends';
 import { profilePath } from '../net/profile';
 import { TextField } from '../components/ui/TextField';
 import { Button } from '../components/ui/Button';
+
+/** The game a friend is playing, below their status. */
+function FriendGame({ gameId }: { gameId: Friend['gameId'] }) {
+  // Not found for a game newer than this copy of the site.
+  const game = gameId && findGame(gameId);
+  if (!game) return null;
+  const name = tr(game.name);
+  return (
+    <span className="person-game" title={name}>
+      {name}
+    </span>
+  );
+}
 
 /** A player in a list: avatar, name, and actions on the right. */
 function Person({ user, children, extra }: { user: UserCard; children?: ReactNode; extra?: ReactNode }) {
@@ -177,9 +191,12 @@ export function FriendsPage() {
               key={f.id}
               user={f}
               extra={
-                <span className="person-meta">
-                  <PresenceTag status={f.status} /> <LevelBadge level={f.level} />
-                </span>
+                <>
+                  <span className="person-meta">
+                    <PresenceTag status={f.status} /> <LevelBadge level={f.level} />
+                  </span>
+                  <FriendGame gameId={f.gameId} />
+                </>
               }
             >
               <Button
