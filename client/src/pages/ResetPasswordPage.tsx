@@ -4,6 +4,7 @@ import { KeyRound } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import { PasswordInput } from '../components/PasswordInput';
+import { useSignInConfirm } from '../components/SignInConfirm';
 import { tError } from '../i18n';
 import { checkResetToken, resetPassword } from '../net/account';
 import { TextField } from '../components/ui/TextField';
@@ -33,11 +34,16 @@ export function ResetPasswordPage() {
   const [repeat, setRepeat] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const { ask, dialog } = useSignInConfirm();
 
-  async function submit(e: FormEvent) {
+  function submit(e: FormEvent) {
     e.preventDefault();
     if (!token) return;
     if (password !== repeat) return setError(t`The two passwords don't match`);
+    void ask(() => void save(token));
+  }
+
+  async function save(token: string) {
     setBusy(true);
     setError(null);
     const res = await resetPassword(token, password);
@@ -90,6 +96,7 @@ export function ResetPasswordPage() {
             {t`Save and log in`}
           </Button>
           <p className="muted">{t`Other devices logged in to the account will be logged out.`}</p>
+          {dialog}
         </Form>
       )}
     </div>

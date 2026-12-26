@@ -33,6 +33,7 @@ import {
   type RoomStatus,
   type RoomView,
   randomInt,
+  redactOptions,
   shuffle,
   champion,
   decide,
@@ -146,6 +147,8 @@ interface RoomTournament {
   /** Games played and their active time, by player: the bonus needs enough of it. */
   played: Record<PlayerId, { games: number; seconds: number }>;
   outcome: { winner: PlayerId; bonus: number } | null;
+  /** Entrants who can't come back: they lose their next match without playing it. */
+  quit?: PlayerId[];
 }
 
 /** The room of a tournament's match: where it is in the bracket. */
@@ -276,6 +279,12 @@ export class Room {
     this.options = cleanOptions(this.game.options, options);
   }
 
+  /** Another player becomes the host. What the old one wrote in the rules (e.g. secret words) is not for them. */
+  passHost(id: PlayerId) {
+    this.hostId = id;
+    this.options = { ...this.options, ...defaultOptions(this.game.options?.filter((o) => o.text)) };
+  }
+
   /** Back to an empty draft, e.g. when a player leaves or to play another marathon. */
   resetMarathon() {
     if (!this.marathon) return;
@@ -317,7 +326,7 @@ export class Room {
 
   /** Room view for a player (null = spectator). */
   view(viewer: PlayerId | null): RoomView {
-    const { playerView } = this.game;
+    const { playerView, options } = this.game;
     return {
       code: this.code,
       gameId: this.gameId,
@@ -334,7 +343,8 @@ export class Room {
       maxPlayers: this.maxPlayers,
       spectators: this.spectators.size,
       status: this.status,
-      options: this.options,
+      // What the host writes in the rules (e.g. their own words) is not for the others.
+      options: viewer === this.hostId ? this.options : redactOptions(options, this.options),
       state: this.state !== null && playerView ? playerView(this.state, viewer) : this.state,
       result: this.result,
       awarded: this.awarded,
@@ -392,6 +402,8 @@ export function cleanName(name: unknown, fallback = 'Player') {
 interface LobbyHooks {
   /** The room state changed. */
   changed(room: Room): void;
+  /** A live change of the game, too frequent to send the room (see `stream` in TurnBasedGame). */
+  streamed?(room: Room, change: unknown): void;
   /** A game ended after `seconds` of active play. */
   finished(room: Room, awards: Award[], seconds: number): void;
   /** A marathon ended with a winner, who earns `bonus` points. */
@@ -507,13 +519,32 @@ export class Lobby {
       : null;
   }
 
-  /** Refuses another game to who is still in a tournament: their next match would pull them out of it. */
-  private competing(playerId: PlayerId): string | null {
+  /** The tournament under way that the player is still in. */
+  private tournamentOf(playerId: PlayerId): RoomTournament | null {
     for (const { tournament: t } of this.rooms.values()) {
       if (!t?.bracket || t.outcome || !t.entrants.some((p) => p.id === playerId)) continue;
-      if (!eliminated(t.bracket).includes(playerId)) return msg("You're still in a tournament");
+      if (!eliminated(t.bracket).includes(playerId)) return t;
     }
     return null;
+  }
+
+  /** Refuses another game to who is still in a tournament: their next match would pull them out of it. */
+  private competing(playerId: PlayerId): string | null {
+    return this.tournamentOf(playerId) ? msg("You're still in a tournament") : null;
+  }
+
+  /** Whether `giveUp` would lose the player something. */
+  atStake(playerId: PlayerId): boolean {
+    const room = this.playerRoom.get(playerId);
+    const t = this.tournamentOf(playerId);
+    return (!!room && this.underWay(room)) || (!!t && !t.quit?.includes(playerId));
+  }
+
+  /** The player can't come back (e.g. a guest who logged in): frees their seat, and forfeits their tournament. */
+  giveUp(playerId: PlayerId) {
+    this.leave(playerId);
+    const t = this.tournamentOf(playerId);
+    if (t) t.quit = [...(t.quit ?? []), playerId];
   }
 
   /**
@@ -696,7 +727,7 @@ export class Lobby {
     const heir = room.players.find((p) => p.id === to);
     if (!heir) return msg('This player is no longer in the room');
     if (!heir.socketId) return msg('This player is disconnected');
-    room.hostId = heir.id;
+    room.passHost(heir.id);
     this.hooks.changed(room);
     return null;
   }
@@ -830,11 +861,20 @@ export class Lobby {
     if (!room || room.status !== 'playing') return msg('No game in progress');
     const check = room.game.checkMove(room.state, move, playerId);
     if (!check.ok) return check.error;
-    room.state = room.game.applyMove(room.state, check.move, playerId);
-    room.clock.tick();
-    room.movedAt = Date.now();
-    room.turnAt = room.movedAt;
-    room.lastMoves.set(playerId, room.movedAt);
+    const before = room.state;
+    room.state = room.game.applyMove(before, check.move, playerId);
+    if (!room.game.isStatus?.(check.move)) {
+      room.clock.tick();
+      room.movedAt = Date.now();
+      room.turnAt = room.movedAt;
+      room.lastMoves.set(playerId, room.movedAt);
+    }
+    // Live changes go alone, not with the whole room.
+    const change = room.game.stream?.(before, room.state, check.move);
+    if (change !== undefined) {
+      if (change !== null) this.hooks.streamed?.(room, change);
+      return null;
+    }
     // Real time: the next tick sends the move along with the rest.
     if (room.game.realtime && !room.game.result(room.state)) return null;
     this.settle(room);
@@ -940,6 +980,9 @@ export class Lobby {
     for (const { round, index, match } of readyMatches(t.bracket)) {
       if (match.code !== null && this.rooms.get(match.code)?.match?.tournament === hub.code) continue;
       const pair = [match.a!, match.b!];
+      // Who quit loses without a room; the other matches follow right after.
+      const quitter = pair.find((id) => t.quit?.includes(id));
+      if (quitter) return this.advance(hub, round, index, pair.find((id) => id !== quitter)!, true);
       const room = new Room(this.newCode(), hub.gameId, pair[0]);
       room.options = { ...hub.options };
       room.match = {
@@ -1008,9 +1051,14 @@ export class Lobby {
     clearTimeout(room.timer);
     room.timer = undefined;
     const hub = this.rooms.get(m.tournament);
-    const t = hub?.tournament;
-    if (!hub || !t?.bracket) return;
-    t.bracket = decide(t.bracket, m.round, m.index, winner, forfeit);
+    if (hub) this.advance(hub, m.round, m.index, winner, forfeit);
+  }
+
+  /** Moves the bracket on, with match `index` of `round` won by `winner`. */
+  private advance(hub: Room, round: number, index: number, winner: PlayerId, forfeit: boolean) {
+    const t = hub.tournament;
+    if (!t?.bracket) return;
+    t.bracket = decide(t.bracket, round, index, winner, forfeit);
     const w = champion(t.bracket);
     if (w) {
       const played = t.played[w] ?? { games: 0, seconds: 0 };
@@ -1256,7 +1304,7 @@ export class Lobby {
       this.hooks.closed(room);
       return;
     }
-    if (room.hostId === id) room.hostId = room.players[0].id;
+    if (room.hostId === id) room.passHost(room.players[0].id);
     if (room.status === 'playing' && !out) this.interrupt(room);
     if (room.match && !room.match.winner) {
       // Who leaves a tournament match before it's decided loses it.

@@ -19,7 +19,7 @@ Every game has its **Rules**, before the game and during it.
 
 Only one single-player game can stay unfinished. If you start another game, the app asks first, then closes the unfinished one as lost.
 
-During an online game, leaving stops the game for everyone, so the app asks you to confirm. You can still open other pages: a banner takes you back to your game.
+During an online game, leaving stops the game for everyone, so the app asks you to confirm. You can still open other pages: a banner takes you back to your game. The same goes for a room that is still waiting for its players: it stays open, and your friends can join it.
 
 The host, marked with a crown, chooses the rules and starts the game. To pass the role to another player, tap the crown next to their name before the game and confirm with **Make host**. If the host leaves the room, the role passes to another player by itself.
 
@@ -33,7 +33,7 @@ The result shows over the table. Tap the arrow to make it smaller and look at th
 
 A challenge between two players over 3 or 5 different games. Tap **Marathon** next to the categories.
 
-1. Each player picks a game in turn. Games without a winner, such as Paper Secrets and DrawPass, are not in the list.
+1. Each player picks a game in turn. Paper Secrets and DrawPass are not in the list.
 2. You play them in order. Whoever wins the most games wins the marathon.
 
 Online, the winner gets a bonus of 15 points (3 games) or 25 points (5 games), if the games lasted at least a minute each on average.

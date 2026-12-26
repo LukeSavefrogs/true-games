@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { open } from './helpers';
+import { open, ready } from './helpers';
 import { play, startTicTacToe } from './room';
 
 test('online room: two players play Tris', async ({ browser }) => {
@@ -305,3 +305,90 @@ test('online room: taps made while the server is silent are not played later', a
   await expect(second.locator('.tictactoe-cell:not(.mark-none)')).toHaveCount(1);
   await expect(first.getByText('Il server non risponde')).toHaveCount(0);
 });
+
+for (const { name, path } of [
+  { name: 'the profile', path: '/account' },
+  { name: 'the leaderboard', path: '/leaderboard' },
+  { name: 'the home page', path: '/games' },
+  { name: 'a section of the catalog', path: '/games/all' },
+  { name: 'the page of a game', path: '/game/tictactoe' },
+  { name: 'the marathon', path: '/marathon' },
+  { name: 'the tournament', path: '/tournament' },
+]) {
+  test(`online room: friends can join while the host is on ${name}`, async ({ browser }) => {
+    const anna = await (await browser.newContext()).newPage();
+    await open(anna, '/game/tictactoe');
+    await anna.getByLabel('Il tuo nome').fill('Anna');
+    await anna.getByRole('button', { name: 'Crea una stanza' }).click();
+    await expect(anna).toHaveURL(/\/room\/\w{4}$/);
+    await expect(anna.locator('.players')).toContainText('Anna');
+    const link = anna.url();
+
+    // Within the app, then loading that page again: neither takes her out.
+    await anna.evaluate((to) => {
+      history.pushState(null, '', to);
+      dispatchEvent(new PopStateEvent('popstate'));
+    }, path);
+    await expect(anna.locator('.players')).toHaveCount(0);
+    await anna.reload();
+    await ready(anna);
+
+    const bruno = await (await browser.newContext()).newPage();
+    await open(bruno, link);
+    await bruno.getByRole('textbox').fill('Bruno');
+    await bruno.getByRole('button', { name: 'Entra nella stanza' }).click();
+    await expect(bruno.locator('.players')).toContainText('Anna');
+
+    await anna.getByRole('link', { name: 'Torna alla stanza' }).click();
+    await expect(anna).toHaveURL(link);
+    await expect(anna.locator('.players')).toContainText('Bruno');
+    await anna.getByRole('button', { name: 'Inizia la partita' }).click();
+    await expect(bruno.locator('.tictactoe-cell')).toHaveCount(9);
+  });
+}
+
+test('online room: leaving it on purpose still closes it', async ({ browser }) => {
+  const anna = await (await browser.newContext()).newPage();
+  await open(anna, '/game/tictactoe');
+  await anna.getByLabel('Il tuo nome').fill('Anna');
+  await anna.getByRole('button', { name: 'Crea una stanza' }).click();
+  await expect(anna).toHaveURL(/\/room\/\w{4}$/);
+  const link = anna.url();
+  await anna.locator('.game-bar').getByRole('button', { name: 'Esci' }).click();
+  await expect(anna).toHaveURL(/\/game\/tictactoe$/);
+  await expect(anna.getByRole('link', { name: 'Torna alla stanza' })).toHaveCount(0);
+
+  const bruno = await (await browser.newContext()).newPage();
+  await open(bruno, link);
+  await bruno.getByRole('textbox').fill('Bruno');
+  await bruno.getByRole('button', { name: 'Entra nella stanza' }).click();
+  await expect(bruno.getByText('Stanza non trovata')).toBeVisible();
+});
+
+for (const where of ['elsewhere', 'closed', 'on its page']) {
+  test(`online room: another room from another tab takes the place of this one (${where})`, async ({ browser }) => {
+    const anna = await (await browser.newContext()).newPage();
+    await open(anna, '/game/tictactoe');
+    await anna.getByLabel('Il tuo nome').fill('Anna');
+    await anna.getByRole('button', { name: 'Crea una stanza' }).click();
+    await expect(anna.locator('.players')).toContainText('Anna');
+    const back = anna.getByRole('link', { name: 'Torna alla stanza' });
+    if (where !== 'on its page') {
+      await anna.goBack();
+      await expect(back).toBeVisible();
+    }
+    if (where === 'closed') await anna.goto('about:blank');
+
+    const tab = await anna.context().newPage();
+    await open(tab, '/game/tictactoe');
+    await tab.getByRole('button', { name: 'Crea una stanza' }).click();
+    await expect(tab.locator('.players')).toContainText('Anna');
+    if (where === 'closed') await open(anna, '/leaderboard');
+    if (where === 'on its page') await anna.goBack();
+    await expect(anna.locator('.players')).toHaveCount(0);
+    await expect(back).toHaveCount(0);
+    // The new room is still there.
+    await tab.reload();
+    await expect(tab.locator('.players')).toContainText('Anna');
+  });
+}

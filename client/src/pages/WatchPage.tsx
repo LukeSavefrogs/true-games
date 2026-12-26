@@ -1,6 +1,6 @@
 import { Form } from '@base-ui/react/form';
 import { t, plural, ph } from '@lingui/core/macro';
-import { hasWinner } from '@veroplay/shared';
+import { roomHasWinner } from '@veroplay/shared';
 import { ArrowLeft, Crown, Eye, Maximize, Minimize, PartyPopper } from 'lucide-react';
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router';
@@ -116,7 +116,7 @@ export function WatchPage() {
             room.result && (
               <p className="watch-result with-icon">
                 {w.length === 0 ? (
-                  hasWinner(room.gameId) ? (
+                  roomHasWinner(room.gameId, room.options) ? (
                     t`It's a draw!`
                   ) : (
                     t`Game over!`

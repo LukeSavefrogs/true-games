@@ -10,6 +10,7 @@ import {
   BOARD_RENT_MIN_RAISE,
   BOARD_RENT_COLORS,
   boardRentActor,
+  boardRentCanWrite,
   boardRentDrawError,
   boardRentLook,
   boardRentNextBid,
@@ -32,13 +33,14 @@ import {
   Hammer,
   HandCoins,
   Handshake,
-  Pause,
   KeyRound,
+  MessageCircleMore,
   PartyPopper,
   ShoppingCart,
   TrendingUp,
 } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { ConfirmDialog } from '../../components/ConfirmDialog';
 import { Seats } from '../../components/Seats';
 import { DieFace, useTumble } from '../../components/dice';
 import { GameClock } from '../../components/GameClock';
@@ -71,6 +73,8 @@ interface Props {
   /** The player on this device, null for spectators. */
   you: PlayerId | null;
   onMove: (move: BoardRentMove) => void;
+  /** Tells the other players that you are preparing an offer, or no longer; missing against the CPU. */
+  onWriting?: (on: boolean) => void;
   /** Changes at every update, to start the countdown again. */
   tick: unknown;
   /** Called with true while a roll is being shown. */
@@ -86,6 +90,7 @@ type Open =
   | { kind: 'dealt' }
   | { kind: 'raise' }
   | { kind: 'redeem' }
+  | { kind: 'draw' }
   | { kind: 'trade'; counter?: BoardRentTrade };
 
 /** Plays the sound of the last new event. */
@@ -172,6 +177,29 @@ function usePaid({ log, seq, me }: BoardRentView) {
   return shown?.event ?? null;
 }
 
+/** Wait before telling the others again, if the first message got lost (e.g. offline for a moment). */
+const WRITING_RETRY_MS = 3000;
+
+/**
+ * Tells the others that you are preparing an offer, for as long as `on` is true.
+ * Every move clears it on the server: it is sent again if you are still at it.
+ */
+function useWriting(view: BoardRentView, on: boolean, onWriting: Props['onWriting']) {
+  const wanted = on && boardRentCanWrite(view, view.me);
+  const told = view.writing?.includes(view.me) ?? false;
+  const send = useRef(onWriting);
+  useEffect(() => {
+    send.current = onWriting;
+  });
+  useEffect(() => {
+    if (wanted === told) return;
+    const tell = () => send.current?.(wanted);
+    tell();
+    const id = setInterval(tell, WRITING_RETRY_MS);
+    return () => clearInterval(id);
+  }, [wanted, told]);
+}
+
 /** The card drawn with the last roll, if any. */
 function drawnCard(view: BoardRentView) {
   for (const { event } of view.log.toReversed()) {
@@ -182,7 +210,16 @@ function drawnCard(view: BoardRentView) {
 }
 
 /** Board, players, actions and log: shared by games online and against the CPU. */
-export function BoardRentTable({ view, name, you, onMove, tick, onBusy, ended = view.phase === 'over' }: Props) {
+export function BoardRentTable({
+  view,
+  name,
+  you,
+  onMove,
+  onWriting,
+  tick,
+  onBusy,
+  ended = view.phase === 'over',
+}: Props) {
   const skin = skinOf(view.theme);
   const { money, price, squareName, deckName, cardText, decks, words, sounds, jail: Jail } = skin;
   const { rolling, busy, settled, pos, notice, dismiss } = useMoveAnimation(view, sounds);
@@ -206,11 +243,20 @@ export function BoardRentTable({ view, name, you, onMove, tick, onBusy, ended = 
     setOpen({ kind: 'dealt' });
   }
 
+  // Looking at the trades out of your turn, or with an offer that is gone, isn't preparing one.
+  const trading = open?.kind === 'trade' && open.counter?.id === view.trade?.id;
+  /** The bid you are writing a raise for: a new one closes the raise. */
+  const [raising, setRaising] = useState<number | null>(null);
+  useWriting(view, view.auction ? raising === view.auction.bid : trading, onWriting);
+
   const nameOf = (i: number) => name(view.players[i]);
   const { me } = settled;
   const playing = me >= 0 && settled.alive[me];
   const actor = boardRentActor(settled);
   const over = settled.phase === 'over';
+  const canOfferDraw = playing && !busy && boardRentDrawError(settled, me) === null;
+  // Closed for good, not hidden: it must not come back by itself under a finger.
+  if (open?.kind === 'draw' && !canOfferDraw) setOpen(null);
   const dice = rolling ? tumble : view.dice;
   const card = drawnCard(settled);
   const focus = busy ? null : (settled.auction?.at ?? (settled.phase === 'buy' ? settled.pos[settled.turn] : null));
@@ -234,17 +280,30 @@ export function BoardRentTable({ view, name, you, onMove, tick, onBusy, ended = 
                 out: !settled.alive[i],
                 icon: <Pawn player={i} look={looks[i]} />,
                 value: settled.alive[i] ? price(settled.cash[i]) : t`Out`,
-                tag:
-                  settled.jail[i] > 0 ? (
-                    <span
-                      className={Jail ? 'with-icon' : 'br-jailed'}
-                      role="img"
-                      aria-label={words.inJail()}
-                      title={words.inJail()}
-                    >
-                      {Jail && <Jail size={16} />}
-                    </span>
-                  ) : undefined,
+                tag: (settled.jail[i] > 0 || isWriting(settled, i)) && (
+                  <>
+                    {isWriting(settled, i) && (
+                      <span
+                        className="with-icon br-writing"
+                        role="img"
+                        aria-label={t`Preparing an offer`}
+                        title={t`Preparing an offer`}
+                      >
+                        <MessageCircleMore size={16} />
+                      </span>
+                    )}
+                    {settled.jail[i] > 0 && (
+                      <span
+                        className={Jail ? 'with-icon' : 'br-jailed'}
+                        role="img"
+                        aria-label={words.inJail()}
+                        title={words.inJail()}
+                      >
+                        {Jail && <Jail size={16} />}
+                      </span>
+                    )}
+                  </>
+                ),
               }))}
               name={name}
               you={you}
@@ -371,7 +430,7 @@ export function BoardRentTable({ view, name, you, onMove, tick, onBusy, ended = 
                     : t`${ph({ name: nameOf(view.move?.player ?? view.turn) })} is moving…`}
               </p>
             ) : (
-              <Panel view={settled} nameOf={nameOf} onMove={onMove} onOpen={setOpen} />
+              <Panel view={settled} nameOf={nameOf} onMove={onMove} onOpen={setOpen} onRaising={setRaising} />
             )}
             {playing && !over && (
               <div className="br-tools">
@@ -387,9 +446,9 @@ export function BoardRentTable({ view, name, you, onMove, tick, onBusy, ended = 
                 {settled.phase !== 'pick' && (
                   <Button
                     className="btn small"
-                    disabled={busy || boardRentDrawError(settled, me) !== null}
+                    disabled={!canOfferDraw}
                     title={tr(boardRentDrawError(settled, me) ?? '')}
-                    onClick={() => onMove({ type: 'offerDraw' })}
+                    onClick={() => setOpen({ kind: 'draw' })}
                   >
                     <Handshake size={16} /> {t({ message: 'Offer a draw', context: 'boardrent' })}
                   </Button>
@@ -427,6 +486,17 @@ export function BoardRentTable({ view, name, you, onMove, tick, onBusy, ended = 
           {open?.kind === 'trade' && playing && !over && (
             <TradeDialog key="trade" {...dialogProps} counter={open.counter} />
           )}
+          {open?.kind === 'draw' && canOfferDraw && (
+            <ConfirmDialog
+              question={t`Offer a draw to the others? If everyone accepts, the game ends with no winner.`}
+              yes={t({ message: 'Offer a draw', context: 'boardrent' })}
+              onYes={() => {
+                close();
+                onMove({ type: 'offerDraw' });
+              }}
+              onNo={close}
+            />
+          )}
 
           <TurnBanner
             current={actor === null ? null : view.players[actor]}
@@ -444,6 +514,19 @@ export function BoardRentTable({ view, name, you, onMove, tick, onBusy, ended = 
   );
 }
 
+/** Is another player preparing an offer (or holding an auction to raise)? */
+const isWriting = (view: BoardRentView, player: number) =>
+  player !== view.me && (view.auction?.holder === player || !!view.writing?.includes(player));
+
+/** What another player is preparing, so nobody thinks they are away. */
+function Writing({ children }: { children: ReactNode }) {
+  return (
+    <p className="hint with-icon br-writing" role="status">
+      <MessageCircleMore size={16} aria-hidden /> {children}
+    </p>
+  );
+}
+
 interface PanelProps {
   view: BoardRentView;
   nameOf: (player: number) => string;
@@ -452,7 +535,7 @@ interface PanelProps {
 }
 
 /** What is going on, and the moves you can make now. */
-function Panel({ view, nameOf, onMove, onOpen }: PanelProps) {
+function Panel({ view, nameOf, onMove, onOpen, onRaising }: PanelProps & { onRaising: (bid: number | null) => void }) {
   const { money, words } = useSkin();
   const { me, phase, turn } = view;
   if (phase === 'over') {
@@ -470,7 +553,7 @@ function Panel({ view, nameOf, onMove, onOpen }: PanelProps) {
   if (phase === 'pick') return <Picker key={String(view.ready?.[me])} view={view} nameOf={nameOf} onMove={onMove} />;
   if (view.draw) return <DrawOffer view={view} nameOf={nameOf} onMove={onMove} />;
   if (view.trade) return <TradeOffer view={view} nameOf={nameOf} onMove={onMove} onOpen={onOpen} />;
-  if (phase === 'auction') return <Auction view={view} nameOf={nameOf} onMove={onMove} />;
+  if (phase === 'auction') return <Auction view={view} nameOf={nameOf} onMove={onMove} onRaising={onRaising} />;
 
   const actor = boardRentActor(view)!;
   if (phase === 'debt') {
@@ -493,7 +576,14 @@ function Panel({ view, nameOf, onMove, onOpen }: PanelProps) {
     );
   }
   if (phase === 'buy') return <ForSale view={view} nameOf={nameOf} onMove={onMove} onOpen={onOpen} />;
-  if (actor !== me) return <p className="status">{t`${ph({ name: nameOf(turn) })}'s turn…`}</p>;
+  if (actor !== me) {
+    return (
+      <>
+        <p className="status">{t`${ph({ name: nameOf(turn) })}'s turn…`}</p>
+        {isWriting(view, turn) && <Writing>{t`${ph({ name: nameOf(turn) })} is preparing a trade…`}</Writing>}
+      </>
+    );
+  }
 
   if (phase === 'end') {
     return (
@@ -606,7 +696,12 @@ function ForSale({ view, nameOf, onMove, onOpen }: PanelProps) {
 /** Raises offered by the buttons of an auction. */
 const RAISES = [BOARD_RENT_MIN_RAISE, 50, 100];
 
-function Auction({ view, nameOf, onMove }: Omit<PanelProps, 'onOpen'>) {
+function Auction({
+  view,
+  nameOf,
+  onMove,
+  onRaising,
+}: Omit<PanelProps, 'onOpen'> & { onRaising: (bid: number | null) => void }) {
   const { money } = useSkin();
   const a = view.auction!;
   const { me } = view;
@@ -621,6 +716,11 @@ function Auction({ view, nameOf, onMove }: Omit<PanelProps, 'onOpen'>) {
     setBid(a.bid);
     setRaise(null);
   }
+  const raising = raise === null ? null : a.bid;
+  useEffect(() => {
+    onRaising(raising);
+    return () => onRaising(null);
+  }, [raising, onRaising]);
   /** Writes a raise: the time stops for the others, if nobody else has stopped it. */
   const startRaise = () => {
     setRaise(Math.min(least, view.cash[me]));
@@ -641,10 +741,8 @@ function Auction({ view, nameOf, onMove }: Omit<PanelProps, 'onOpen'>) {
             ? t`Your bid: ${ph({ amount: money(a.bid) })}`
             : t`${ph({ name: nameOf(a.bidder) })} bids ${ph({ amount: money(a.bid) })}`}
       </p>
-      {holder !== null && holder !== me && (
-        <p className="hint with-icon">
-          <Pause size={16} /> {t`${ph({ name: nameOf(holder) })} is raising…`}
-        </p>
+      {view.players.map(
+        (id, i) => isWriting(view, i) && <Writing key={id}>{t`${ph({ name: nameOf(i) })} is raising…`}</Writing>,
       )}
       {bidding && raise !== null ? (
         <Form
@@ -741,6 +839,7 @@ function TradeOffer({ view, nameOf, onMove, onOpen }: PanelProps) {
             ? t`Waiting for ${ph({ name: nameOf(to) })} to answer…`
             : t`${ph({ from: nameOf(from) })} proposes a trade to ${ph({ to: nameOf(to) })}`}
       </p>
+      {isWriting(view, to) && <Writing>{t`${ph({ name: nameOf(to) })} is preparing a counter-offer…`}</Writing>}
       <div className="br-trade-sides">
         {to === me ? (
           <>
@@ -850,6 +949,7 @@ function Picker({ view, nameOf, onMove }: Omit<PanelProps, 'onOpen'>) {
 /** A draw offered to everyone. */
 function DrawOffer({ view, nameOf, onMove }: Omit<PanelProps, 'onOpen'>) {
   const { from, accepted } = view.draw!;
+  const [accepting, setAccepting] = useState(false);
   const { me } = view;
   const asked = me >= 0 && me !== from && view.alive[me] && accepted[me] === null;
   const waiting = accepted.flatMap((a, i) => (a === null && i !== from && view.alive[i] ? [nameOf(i)] : []));
@@ -861,7 +961,7 @@ function DrawOffer({ view, nameOf, onMove }: Omit<PanelProps, 'onOpen'>) {
       </p>
       {asked ? (
         <div className="br-buttons">
-          <Button className="btn primary" onClick={() => onMove({ type: 'answerDraw', accept: true })}>
+          <Button className="btn primary" onClick={() => setAccepting(true)}>
             {t`Accept`}
           </Button>
           <Button className="btn" onClick={() => onMove({ type: 'answerDraw', accept: false })}>
@@ -870,6 +970,17 @@ function DrawOffer({ view, nameOf, onMove }: Omit<PanelProps, 'onOpen'>) {
         </div>
       ) : (
         <p className="hint">{t`Waiting for ${ph({ names: waiting.join(', ') })} to answer…`}</p>
+      )}
+      {asked && accepting && (
+        <ConfirmDialog
+          question={t`Accept the draw? If everyone accepts, the game ends with no winner.`}
+          yes={t`Accept`}
+          onYes={() => {
+            setAccepting(false);
+            onMove({ type: 'answerDraw', accept: true });
+          }}
+          onNo={() => setAccepting(false)}
+        />
       )}
     </>
   );

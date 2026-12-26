@@ -1,9 +1,9 @@
 import { Form } from '@base-ui/react/form';
 import { Trans } from '@lingui/react/macro';
 import { t, plural, ph } from '@lingui/core/macro';
-import { getGame, hasWinner } from '@veroplay/shared';
+import { getGame, roomHasWinner } from '@veroplay/shared';
 import { ArrowLeft, Check, Share2, Tv } from 'lucide-react';
-import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { ConnectionNotice } from '../components/ConnectionNotice';
 import { useBackGuard } from '../components/backGuard';
@@ -25,9 +25,17 @@ import { findOnlineGame } from '../games';
 import { preloadGame } from '../games/lazyGame';
 import { listNames, tr } from '../i18n';
 import { MarathonBanner, MarathonEnd, MarathonLobby } from '../marathon/MarathonRoom';
-import { useAccount } from '../net/account';
+import { useAccount, beforeSwitchingPlayer } from '../net/account';
 import { socket } from '../net/socket';
-import { currentActiveGame, currentAwayGame, leaveGame, leaveIdleRoom, setActiveGame } from '../net/activeGame';
+import {
+  activeIn,
+  currentActiveGame,
+  currentAwayGame,
+  forgetLostSeat,
+  leaveGame,
+  leaveIdleRoom,
+  setActiveGame,
+} from '../net/activeGame';
 import { shareRoom } from '../net/share';
 import { getName } from '../net/storage';
 import { useRoom } from '../net/useRoom';
@@ -50,10 +58,12 @@ export function RoomPage() {
   const navigate = useNavigate();
   // Decided on arrival only: switching the wrapper later (e.g. once the game
   // starts and becomes the active one) would remount the room mid-game.
-  const rejoining = useMemo(
-    () => [currentActiveGame()?.code, currentAwayGame()?.code].includes(code.toUpperCase()),
-    [code],
-  );
+  const rejoining = useMemo(() => {
+    const active = currentActiveGame();
+    // No game is on in a waiting room: single-player ones may have been left halfway since.
+    const games = [active?.waiting ? undefined : active?.code, currentAwayGame()?.code];
+    return games.includes(code.toUpperCase());
+  }, [code]);
   if (account === undefined) return null;
   // With an account the server always uses the username.
   const name = account ? account.username : guestName;
@@ -104,13 +114,21 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   // Leaving a tournament match before it's decided loses it, also between its games.
   const binding = playing || (!!me && !!room?.match && !room.match.winner);
   // Kept while you look at other pages, to come back here; dropped once you
-  // see the game over (or can't get back in).
+  // are no longer in the room (or can't get back in).
   const gameId = room?.gameId;
+  const active = room && me ? activeIn(room, me, true) : null;
+  const seated = !!active;
+  const activeGameId = active?.gameId ?? null;
+  const waiting = active?.waiting;
+  const inMarathon = active?.marathon;
   const settled = !!error || (!!room && !!me);
   useEffect(() => {
-    if (binding && gameId && me) setActiveGame({ code, gameId, me });
+    if (seated && me) setActiveGame({ code, gameId: activeGameId, me, waiting, marathon: inMarathon });
     else if (settled && currentActiveGame()?.code === code) setActiveGame(null);
-  }, [binding, settled, code, gameId, me]);
+  }, [seated, settled, code, activeGameId, me, waiting, inMarathon]);
+  useEffect(() => () => forgetLostSeat(code), [code]);
+  // Logged in from another tab: out of the room, as the one who logs in is told.
+  useEffect(() => beforeSwitchingPlayer(() => void navigate('/games')), [navigate]);
   // Fetch the game's screens while the room waits in the lobby.
   useEffect(() => {
     const game = findOnlineGame(gameId);
@@ -256,7 +274,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
     // Once everyone asks for the rematch, the room goes back to the lobby (rules, then the host starts).
     const asked = room.rematch.includes(me);
     const goneNames = listNames(room.gone.map((p) => p.name));
-    const winnable = hasWinner(room.gameId);
+    const winnable = roomHasWinner(room.gameId, room.options);
     const blocked = invalidPlayers
       ? tr(invalidPlayers)
       : enough
@@ -353,6 +371,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
       <div className="room-main">
         <ConnectionNotice problem={updating ? 'updating' : !connected ? 'lost' : stalled ? 'stalled' : null} />
 
+        {inLobby && <GameFromTop />}
         {inLobby && <LobbyPlayers me={me} onHost={onHost} />}
 
         {room.status === 'lobby' && marathon && (
@@ -432,7 +451,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
             match
               ? t`If you leave, you lose the match and you're out of the tournament.`
               : out
-                ? t`You are out of the game: if you leave, the others keep playing.`
+                ? t`If you leave, the others go on without you.`
                 : undefined
           }
         />
@@ -447,6 +466,21 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   ) : (
     layout
   );
+}
+
+/**
+ * In the lobby: the game starts from the top of the page. Otherwise Chrome remembers how far down the
+ * lobby was, and jumps there as soon as the game's page is long enough, even at the end of the game.
+ */
+function GameFromTop() {
+  useLayoutEffect(() => {
+    const { pathname } = window.location;
+    // While the lobby is still there; not when leaving for another page, which has its own place.
+    return () => {
+      if (window.location.pathname === pathname) window.scrollTo({ top: 0, behavior: 'instant' });
+    };
+  }, []);
+  return null;
 }
 
 /** Joins another room, for when the code didn't match one. */

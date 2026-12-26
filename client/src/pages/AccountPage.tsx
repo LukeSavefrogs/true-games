@@ -13,6 +13,7 @@ import { LanguageChoice } from '../components/LanguagePicker';
 import { Missions } from '../components/Missions';
 import { FavoriteGame, ProfileCard } from '../components/ProfileCard';
 import { RewardPicker } from '../components/RewardPicker';
+import { useSignInConfirm } from '../components/SignInConfirm';
 import { UnavailableSwitch } from '../components/UnavailableSwitch';
 import { VisibilitySection } from '../components/VisibilitySettings';
 import { PasswordInput } from '../components/PasswordInput';
@@ -218,14 +219,21 @@ function RenameDialog({ current, onClose }: { current: string; onClose: () => vo
   );
 }
 
-function useSubmit(action: () => Promise<{ ok: true } | { ok: false; error: string; params?: MsgParams }>) {
+/** `ask` may hold the submission back until the player confirms it. */
+function useSubmit(
+  action: () => Promise<{ ok: true } | { ok: false; error: string; params?: MsgParams }>,
+  ask: (run: () => void) => void = (run) => run(),
+) {
   const navigate = useNavigate();
   // The page that asked to sign in (e.g. a player's profile), to go back to it.
   const from = (useLocation().state as { from?: string } | null)?.from;
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  async function submit(e: FormEvent) {
+  function submit(e: FormEvent) {
     e.preventDefault();
+    ask(() => void send());
+  }
+  async function send() {
     setBusy(true);
     setError(null);
     const res = await action();
@@ -239,7 +247,8 @@ function useSubmit(action: () => Promise<{ ok: true } | { ok: false; error: stri
 function LoginForm({ onForgot }: { onForgot: () => void }) {
   const [name, setName] = useState('');
   const [password, setPassword] = useState('');
-  const { busy, error, submit } = useSubmit(() => login(name, password));
+  const { ask, dialog } = useSignInConfirm();
+  const { busy, error, submit } = useSubmit(() => login(name, password), ask);
   const [guestGames, setGuestGames] = useState(0);
 
   useEffect(() => {
@@ -286,6 +295,7 @@ function LoginForm({ onForgot }: { onForgot: () => void }) {
       ) : (
         <p className="muted">{t`Points scored as a guest on this device stay with the guest.`}</p>
       )}
+      {dialog}
     </Form>
   );
 }

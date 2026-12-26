@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { expect, test, type Browser, type Page } from '@playwright/test';
 import { open } from './helpers';
 
@@ -14,11 +15,11 @@ const sentence = (page: Page) => page.locator('.dp-area .dp-sentence');
 // The strokes on the sheet (the canvas also draws its own background).
 const strokes = (page: Page) => page.locator('.dp-area .dp-paper path');
 
-/** Three players in a room, the host first. */
-async function roomOfThree(browser: Browser) {
+/** Players in a room, the host first. */
+async function roomOf(browser: Browser, ...names: string[]) {
   const pages: Page[] = [];
   let code = '';
-  for (const name of ['Anna', 'Bruno', 'Carla']) {
+  for (const name of names) {
     const page = await (await browser.newContext()).newPage();
     await open(page, '/game/drawpass');
     await page.getByLabel('Il tuo nome').fill(name);
@@ -203,19 +204,29 @@ test('online room: two players play DrawPass to the final albums', async ({ brow
     await expect(page.getByText('Partita finita!')).toBeVisible();
     await expect(page.locator('.dp-summary .dp-step')).toHaveCount(6);
   }
+  // All the drawings together: a tap opens one, with the sentence it was made from.
+  await anna.getByRole('button', { name: 'Riduci per vedere il tavolo' }).click();
+  await anna.getByRole('tab', { name: 'Tutti i disegni' }).click();
+  await expect(anna.locator('.dp-gallery li')).toHaveCount(4);
+  await anna.locator('.dp-gallery button', { hasText: given }).click();
+  const picture = anna.getByRole('dialog', { name: 'Disegno di Anna' });
+  await expect(picture.getByText(given)).toBeVisible();
+  await expect(picture.locator('.dp-paper path')).toHaveCount(2);
+  await picture.getByRole('button', { name: 'Chiudi' }).click();
+  await anna.getByRole('button', { name: 'Mostra il risultato' }).click();
   // On the spectator screen sentences are as big as drawings, even the longest ones.
   const boxes = tv.locator('.dp-summary .dp-step > :not(figcaption)');
   await expect(boxes).toHaveCount(6);
   await expect
     .poll(() =>
       boxes.evaluateAll((all) => {
-        const sizes = all.flatMap((e) => [e.getBoundingClientRect().width, e.getBoundingClientRect().height]);
+        const sizes = all.flatMap((e) => [(e as HTMLElement).offsetWidth, (e as HTMLElement).offsetHeight]);
         return Math.max(...sizes) - Math.min(...sizes);
       }),
     )
     .toBeLessThan(5);
   // It turns to the next album by itself.
-  await expect(tv.locator('.dp-tabs [aria-pressed="true"]')).toHaveText('Bruno', { timeout: 20_000 });
+  await expect(tv.locator('.dp-tabs [aria-selected="true"]')).toHaveText('Bruno', { timeout: 20_000 });
   for (const page of [anna, bruno]) {
     await page.getByRole('button', { name: 'Nuova partita' }).click();
   }
@@ -224,16 +235,16 @@ test('online room: two players play DrawPass to the final albums', async ({ brow
 
 test('DrawPass: what is on the sheet is sent when the time ends', async ({ browser }) => {
   test.setTimeout(240_000);
-  const pages = await roomOfThree(browser);
+  const pages = await roomOf(browser, 'Anna', 'Bruno', 'Carla');
   const [anna, bruno, carla] = pages;
   await expect(anna.getByText('Carla')).toBeVisible();
   // Three players: as many turns as players, nothing to choose.
   await expect(anna.getByText('Numero di turni')).toHaveCount(0);
   // The sentences can come from the game: then it starts from the drawing.
   await choosePhrases(anna, 'Generate dal gioco');
-  await expect(anna.getByRole('combobox', { name: /^Lingua delle frasi/ })).toHaveText('Italiano');
+  await expect(anna.getByRole('combobox', { name: /^Lingua/ })).toHaveText('Italiano');
   await choosePhrases(anna, 'Scritte dai giocatori');
-  await expect(anna.getByRole('combobox', { name: /^Lingua delle frasi/ })).toHaveCount(0);
+  await expect(anna.getByRole('combobox', { name: /^Lingua/ })).toHaveCount(0);
   await anna.getByRole('button', { name: 'Inizia la partita' }).click();
 
   // Anna and Bruno only type; Carla does nothing.
@@ -258,7 +269,7 @@ test('DrawPass: what is on the sheet is sent when the time ends', async ({ brows
 });
 
 test('DrawPass: three players draw the sentences of the game', async ({ browser }) => {
-  const pages = await roomOfThree(browser);
+  const pages = await roomOf(browser, 'Anna', 'Bruno', 'Carla');
   await expect(pages[0].getByText('Carla')).toBeVisible();
   await choosePhrases(pages[0], 'Generate dal gioco');
   await pages[0].getByRole('button', { name: 'Inizia la partita' }).click();
@@ -291,4 +302,149 @@ test('DrawPass: three players draw the sentences of the game', async ({ browser 
   await expect(tool('Ripeti la modifica annullata')).toBeDisabled();
   await tool("Annulla l'ultima modifica").click();
   await expect(strokes(page)).toHaveCount(1);
+});
+
+test('Sketch & Guess: guess the drawing while it is made', async ({ browser }) => {
+  test.setTimeout(120_000);
+  const pages = await roomOf(browser, 'Anna', 'Bruno', 'Carla');
+  const [anna, bruno, carla] = pages;
+  await expect(anna.getByText('Carla')).toBeVisible();
+
+  // The host picks the mode from its card: the others see it, but can't change it.
+  const mode = (page: Page, name: RegExp) => page.getByRole('radio', { name });
+  await expect(mode(anna, /^Classica/)).toBeChecked();
+  await anna.getByText('Sfida di velocità e indovinelli').click();
+  await expect(mode(bruno, /^Sketch & Guess/)).toBeChecked();
+  await expect(bruno.getByText('Più sei veloce a indovinare')).toBeVisible();
+  await bruno.getByText('Il disegno a catena').click();
+  await expect(mode(bruno, /^Sketch & Guess/)).toBeChecked();
+  await expect(anna.getByRole('combobox', { name: /^Frasi da disegnare/ })).toHaveCount(0);
+  await anna.getByRole('combobox', { name: /^Numero di giri/ }).click();
+  await anna.getByRole('option', { name: '2', exact: true }).click();
+  await expect(bruno.getByRole('combobox', { name: /^Numero di giri/ })).toHaveText('2');
+  // The others know how many words the host has written, not which ones.
+  await anna.getByLabel('Parole personalizzate').fill('Zanzariera, Portaombrelli');
+  await expect(bruno.getByText('Parole personalizzate: 2')).toBeVisible();
+  await expect(bruno.getByText('Zanzariera')).toHaveCount(0);
+  const tv = await (await browser.newContext({ viewport: { width: 1280, height: 720 } })).newPage();
+  await open(tv, `/watch/${anna.url().split('/').pop()}`);
+  await anna.getByRole('button', { name: 'Inizia la partita' }).click();
+
+  const words: string[] = [];
+  for (let turn = 0; turn < 6; turn++) {
+    const drawer = pages[turn % 3];
+    const [first, second] = pages.filter((p) => p !== drawer);
+    const drawerName = ['Anna', 'Bruno', 'Carla'][turn % 3];
+    await expect(first.getByText(`Turno di ${drawerName}: sta scegliendo la parola…`)).toBeVisible({ timeout: 15_000 });
+    await drawer.locator('.sk-choices button').first().click();
+    const word = await sentence(drawer).innerText();
+    await expect(drawer.getByLabel('La tua risposta')).toHaveCount(0);
+    await expect(first.getByText(word, { exact: true })).toHaveCount(0);
+    await expect(first.getByRole('img', { name: /^Parola di \d+ letter/ })).toBeVisible();
+
+    if (turn > 0 && turn < 3) await drawLine(drawer, 0.2, 0.8);
+    words.push(word);
+    if (turn === 0) {
+      await expect(drawer.getByText(`Tocca a te! Disegna "${word}"`)).toBeVisible();
+      await expect(first.getByText('Guarda il disegno e scrivi la parola in chat')).toBeVisible();
+      // The stroke is seen while the finger is still on the sheet, then undo and a reload.
+      const box = (await drawer.locator('.dp-area .dp-paper').boundingBox())!;
+      await drawer.mouse.move(box.x + 40, box.y + 40);
+      await drawer.mouse.down();
+      await drawer.mouse.move(box.x + 200, box.y + 200, { steps: 8 });
+      for (const page of [first, second, tv]) await expect(strokes(page)).toHaveCount(1);
+      await drawer.mouse.up();
+      await drawLine(drawer, 0.7, 0.3);
+      await expect(strokes(first)).toHaveCount(2);
+      await drawer.getByRole('button', { name: "Annulla l'ultima modifica" }).click();
+      await expect(strokes(first)).toHaveCount(1);
+      await drawer.reload();
+      await expect(strokes(drawer)).toHaveCount(1);
+      await drawLine(drawer, 0.2, 0.8);
+      await expect(strokes(first)).toHaveCount(2);
+      // Small phones, upright and on their side: what to look at and where to write, without scrolling.
+      const screen = first.viewportSize()!;
+      for (const size of [
+        { width: 360, height: 640 },
+        { width: 640, height: 360 },
+      ]) {
+        await first.setViewportSize(size);
+        await expect(first.locator('.dp-area .dp-paper')).toBeInViewport({ ratio: 1 });
+        await expect(first.getByLabel('La tua risposta')).toBeInViewport({ ratio: 1 });
+      }
+      await first.setViewportSize(screen);
+      // A wrong answer is for everyone, a near one only for its author (and the drawer).
+      await first.getByLabel('La tua risposta').fill('qwertyuiop');
+      await first.keyboard.press('Enter');
+      await expect(second.getByRole('log')).toContainText('qwertyuiop');
+      await first.getByLabel('La tua risposta').fill(`${word}x`);
+      await first.getByRole('button', { name: 'Invia' }).click();
+      await expect(first.getByText('Fuochino!')).toBeVisible();
+      await expect(second.getByText('Fuochino!')).toHaveCount(0);
+    }
+    await first.getByLabel('La tua risposta').fill(word.toUpperCase());
+    await first.getByRole('button', { name: 'Invia' }).click();
+    await expect(first.getByText('Hai indovinato!')).toBeVisible();
+    await expect(first.getByLabel('La tua risposta')).toHaveCount(0);
+    await expect(second.getByRole('log')).toContainText('ha indovinato!');
+    await expect(second.getByText(word, { exact: true })).toHaveCount(0);
+    await second.getByLabel('La tua risposta').fill(word);
+    await second.getByRole('button', { name: 'Invia' }).click();
+    for (const page of [...pages, tv]) await expect(page.getByText(`La parola era "${word}"`)).toBeVisible();
+  }
+  // The host shows the drawings to everyone, then the ranking comes.
+  for (const page of [...pages, tv]) {
+    await expect(page.locator('.dp-reveal').getByText(words[0])).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByText('Anna ha disegnato')).toBeVisible();
+    await expect(strokes(page)).toHaveCount(2);
+  }
+  await expect(bruno.getByText('Anna mostra i disegni a tutti.')).toBeVisible();
+  await expect(bruno.getByRole('button', { name: 'Successivo' })).toHaveCount(0);
+  for (const at of [2, 3]) {
+    await anna.getByRole('button', { name: 'Successivo' }).click();
+    for (const page of [...pages, tv]) await expect(page.getByText(`${at}/3`)).toBeVisible();
+  }
+  await expect(anna.locator('.dp-nav').getByRole('button', { name: 'Classifica' })).toBeVisible();
+  // From any page but the last, the host can skip to the ranking.
+  await expect(anna.getByRole('button', { name: 'Salta' })).toHaveCount(0);
+  await anna.getByRole('button', { name: 'Precedente' }).click();
+  await expect(bruno.getByText('2/3')).toBeVisible();
+  await expect(bruno.getByRole('button', { name: 'Salta' })).toHaveCount(0);
+  await anna.getByRole('button', { name: 'Salta' }).click();
+  for (const page of [...pages, tv]) {
+    await expect(page.getByText('Classifica finale')).toBeVisible({ timeout: 15_000 });
+    await expect(page.locator('.sk-podium li')).toHaveCount(3);
+  }
+  // The host had scrolled the lobby down to start the game: the ranking is still seen from the top.
+  await anna.waitForTimeout(500);
+  expect(await anna.evaluate(() => window.scrollY)).toBe(0);
+  // Under the ranking, the drawings of the turns where something was drawn.
+  for (const page of pages) await expect(page.locator('.dp-gallery li')).toHaveCount(3);
+  await bruno.getByRole('button', { name: 'Riduci per vedere il tavolo' }).click();
+  await bruno.locator('.dp-gallery button').first().click();
+  await expect(bruno.getByRole('dialog', { name: 'Disegno di Anna' }).getByText(words[0])).toBeVisible();
+  await bruno.getByRole('button', { name: 'Successivo' }).click();
+  await expect(bruno.getByRole('dialog', { name: 'Disegno di Bruno' }).getByText(words[1])).toBeVisible();
+  // One can be kept as an image, then the window is back to the drawings.
+  await bruno.evaluate(() => Object.assign(navigator, { canShare: () => false }));
+  const image = bruno.getByRole('dialog', { name: 'Esporta come immagine' });
+  await bruno.getByRole('dialog').getByRole('button', { name: 'Esporta come immagine' }).click();
+  await expect(image.getByRole('img', { name: 'Disegno di Bruno' })).toBeVisible({ timeout: 15_000 });
+  await expect(image.getByRole('link', { name: 'Scarica' })).toHaveAttribute('download', `DrawPass - ${words[1]}.jpg`);
+  await image.getByRole('button', { name: 'Chiudi' }).click();
+  await bruno.getByRole('button', { name: 'Precedente' }).click();
+  await expect(bruno.getByRole('dialog', { name: 'Disegno di Anna' })).toBeVisible();
+  await bruno.getByRole('button', { name: 'Chiudi' }).click();
+  // Everyone can keep them all together; the spectator screen can't.
+  await bruno.getByRole('button', { name: 'Esporta come immagine' }).click();
+  await expect(image.getByRole('img')).toBeVisible({ timeout: 15_000 });
+  await expect(carla.getByRole('button', { name: 'Esporta come immagine' })).toHaveCount(1);
+  await expect(tv.getByRole('button', { name: 'Esporta come immagine' })).toHaveCount(0);
+  // The spectator screen shows them after the ranking, by itself.
+  await expect(tv.locator('.dp-gallery li')).toHaveCount(3, { timeout: 15_000 });
+  const download = bruno.waitForEvent('download');
+  await image.getByRole('link', { name: 'Scarica' }).click();
+  expect((await download).suggestedFilename()).toBe('DrawPass - Tutti i disegni.jpg');
+  const jpeg = await readFile(await (await download).path());
+  expect(jpeg.subarray(0, 3).toString('hex')).toBe('ffd8ff');
 });

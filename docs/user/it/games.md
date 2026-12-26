@@ -19,7 +19,7 @@ Ogni gioco ha le sue **Regole**, prima della partita e durante.
 
 Può restare a metà una sola partita in singolo. Se inizi un'altra partita, l'app chiede prima conferma, poi chiude quella a metà come persa.
 
-Durante una partita online, uscire interrompe la partita per tutti, quindi l'app chiede conferma. Puoi comunque aprire altre pagine: un banner ti riporta alla partita.
+Durante una partita online, uscire interrompe la partita per tutti, quindi l'app chiede conferma. Puoi comunque aprire altre pagine: un banner ti riporta alla partita. Lo stesso vale per una stanza che aspetta ancora i giocatori: resta aperta e i tuoi amici possono entrare.
 
 L'host, segnato da una corona, sceglie le regole e avvia la partita. Per passare il ruolo a un altro giocatore, tocca la corona accanto al suo nome prima della partita e conferma con **Rendi host**. Se l'host esce dalla stanza, il ruolo passa da solo a un altro giocatore.
 
@@ -33,7 +33,7 @@ Il risultato appare sopra il tavolo. Tocca la freccia per rimpicciolirlo e guard
 
 Una sfida tra due giocatori su 3 o 5 giochi diversi. Tocca **Maratona** accanto alle categorie.
 
-1. A turno, ogni giocatore sceglie un gioco. I giochi senza un vincitore, come Segreti di carta e DrawPass, non sono nella lista.
+1. A turno, ogni giocatore sceglie un gioco. Segreti di carta e DrawPass non sono nella lista.
 2. Si giocano in ordine. Vince la maratona chi vince più partite.
 
 Online chi vince riceve un bonus di 15 punti (3 giochi) o 25 punti (5 giochi), se le partite sono durate in media almeno un minuto.

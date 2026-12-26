@@ -74,6 +74,19 @@ export async function resolvePlayer(token: string): Promise<string> {
   return (await accountById(id)) ? guestId(`guest:${token}`) : id;
 }
 
+/** The guest this browser plays as, whom logging in replaces for good; null with an account. */
+async function guestOf(req: Request): Promise<string | null> {
+  const token = bearer(req);
+  return !token || (await sessionUser(sha256(token))) ? null : resolvePlayer(token);
+}
+
+let guestReplaced: (guest: string) => void = () => {};
+
+/** Called when a guest logs in to an account: nobody can play as that guest any more. */
+export function onGuestReplaced(listener: (guest: string) => void) {
+  guestReplaced = listener;
+}
+
 // --- Passwords (scrypt, no extra dependencies) ---
 
 const SCRYPT = { N: 16384, r: 8, p: 1, keylen: 64 };
@@ -244,7 +257,9 @@ authRouter.post('/login', async (req, res) => {
   loginFailures.clear(key);
 
   const token = randomBytes(32).toString('hex');
+  const guest = await guestOf(req);
   await addSession(sha256(token), account.id);
+  if (guest) guestReplaced(guest);
   const { username, email, avatar, title, frame, lang, visibility, createdAt, emailVerified } = account;
   res.json({
     ok: true,
@@ -334,11 +349,13 @@ authRouter.post('/reset', async (req, res) => {
     return fail(res, 400, msg('Invalid or expired link: ask for a new one'));
   };
   if (!(await passwordResetUser(sha256(token)))) return invalid();
+  const guest = await guestOf(req);
   const session = randomBytes(32).toString('hex');
   const userId = await resetPassword(sha256(token), await hashPassword(password), sha256(session));
   const account = userId ? await accountById(userId) : null;
   if (!userId || !account) return invalid();
   sessionsRevoked(userId);
+  if (guest) guestReplaced(guest);
   res.json({ ok: true, token: session, account });
 });
 

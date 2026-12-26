@@ -10,7 +10,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
-- **DrawPass** _(new game)_: the telephone game with drawings, online for 2 to 10 players. Write a phrase (or let the game make one up), draw the one you get, guess what others drew, then look through the albums together to see how each phrase changed.
+- **DrawPass** _(new game)_: the telephone game with drawings, online for 2 to 10 players. Write a phrase (or let the game make one up), draw the one you get, guess what others drew, then look through the albums together to see how each phrase changed. In every mode, at the end the host shows the drawings to everyone as they draw themselves again, then a paper album keeps them all, and everyone can save it, or a single drawing, as an image.
+
+  In **Sketch & Guess** mode, one player draws a word while the others watch it live and race to guess it in the chat. The faster you are, the more points you get. The host can add their own words.
 - **Brick Breaker** _(new game)_: a single-player game where you bounce a ball on the paddle to break all the bricks. It has 30 levels, three difficulties and six power-ups, longer paddle, triple ball, slow ball, fire ball, assisted aim and extra life, plus three traps to avoid, shorter paddle, fast ball and frozen paddle.
 - **Tournament** _(new mode)_: an online knockout for 6 or 14 players, with any game for two. The winner earns 25 or 50 bonus points. While you wait, or once out, you can watch the other matches from the bracket. Tap **Tournament**, next to **Marathon**.
 - **Board Rent**: new theme, **Journey to Japan**, where you travel on the Bullet Train, pay in yen and build Ramen Stalls and Neon Skyscrapers. The host picks it with **Choose a theme** before the game, and the rules stay the same. The board has Mount Fuji at sunset, falling cherry petals, steaming stalls and lit skyscrapers, and the cards look like metro tickets and postcards.
@@ -39,7 +41,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Game list**: the search and **Filters** stay in sight while you scroll the games.
 - **Missions**: every online game now has three milestones, and three timed challenges if it has a winner, instead of one. In the profile they are grouped by game, tap a game to open or close its missions.
 - **Board Rent**: each deck now has 16 cards instead of 12. Among the new ones, one takes you to the next utility, where you pay 10 times a new throw of the dice, and one takes you back to Vicolo Corto. The card to Corso Roma now takes you to Via Marconi.
+- **Board Rent**: while a player prepares a trade, a counter-offer or a raise, the others see it.
 - **Block Rain**: a button above the board pauses the game, and from the pause you can change the controls, but no longer start a new game. The board is bigger, because the next piece is in the bar at the top and the buttons to go faster and to drop the piece at once are below the board. The points of each line show when you clear it, and with the phone on its side everything stays in sight. Holding an arrow key moves the piece faster, and moves made while a line disappears are no longer lost. If you leave halfway with a new record, it is saved.
+- **Paper Secrets**: **Edit answer** lets you change what you wrote until everyone has sent their answer. Enter no longer folds the sheet, only **End your turn** does.
+- **Board Rent**: offering or accepting a draw asks you to confirm, so a wrong tap no longer gives away a game you are winning.
+- **Solitaire**: the new, shorter name of Solitaire Challenge.
 
 ### Fixed
 
@@ -47,7 +53,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **5 Dice**: the dice stay in sight on every screen, below the score sheet or beside it, and on a phone the sheet scrolls inside its own box, with your column bigger than the others. Tap the face over a column to see whose it is, with their points.
 - **Rooms**: on a computer, the row with the players is now in line with the rest of the page.
 - **Rooms**: on small phones the code of the room no longer goes off the screen.
+- **Rooms**: after scrolling down the room to start, the page no longer jumps down by itself during the game or at the ranking.
 - **Block Rain**: the outline that shows where the piece lands now has the color of the piece.
+- **Rooms**: a room waiting for its players stays open while you look at the rest of the site, so friends who accept your invite no longer find **Room not found**. **Back to the room**, at the top of every page, takes you back.
+- **Account**: logging in during a game, marathon or tournament played as a guest, even from another tab, leaves it, after asking you first, so the notice of the game in progress no longer stays there, blocking the invites of your friends.
 
 ## [0.13.0] - 2026-12-21
 

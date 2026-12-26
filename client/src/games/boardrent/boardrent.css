@@ -642,6 +642,20 @@ button.br-dice:focus-visible {
 .br-wide {
   width: 100%;
 }
+/* Another player is preparing an offer: it moves, so it doesn't look stuck. */
+.br-writing .lucide {
+  animation: br-writing 1.2s ease-in-out infinite alternate;
+}
+@keyframes br-writing {
+  from {
+    opacity: 0.4;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .br-writing .lucide {
+    animation: none;
+  }
+}
 .br-buttons {
   display: flex;
   flex-wrap: wrap;

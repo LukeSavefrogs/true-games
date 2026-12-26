@@ -76,6 +76,11 @@ export const SEARCH_ALIASES: Record<CatalogGameId, readonly string[]> = {
     'Teléfono descompuesto',
     'Teléfono escacharrado',
     'Disegna e indovina',
+    'Sketch & Guess',
+    'Skribbl',
+    'Pictionary',
+    'Draw and guess',
+    'Dibuja y adivina',
   ],
   sudoku: ['Number Place'],
   mole: [

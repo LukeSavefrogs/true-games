@@ -12,7 +12,7 @@ The longer the game, the more points:
 | Draw | 1 | 25 |
 | Loss | 0 | 10 |
 
-In games without a winner, such as Paper Secrets and DrawPass, everyone gets the points of a draw.
+In games without a winner, such as Paper Secrets and DrawPass in Classic mode, everyone gets the points of a draw.
 
 If nobody moves for 2 minutes, the time stops counting until the next move.
 

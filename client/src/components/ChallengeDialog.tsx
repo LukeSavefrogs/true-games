@@ -6,8 +6,9 @@ import { useNavigate } from 'react-router';
 import { Choice } from './ui/Choice';
 import { onlineGameList } from '../games';
 import { getLang, tError, tr } from '../i18n';
+import { leaveGame } from '../net/activeGame';
 import { inviteFriend } from '../net/friends';
-import { leaveRoom, request } from '../net/socket';
+import { request } from '../net/socket';
 import { Dialog } from './Dialog';
 import { GameOptionsForm } from './GameOptionsForm';
 import { useSuspendedConfirm } from './SuspendedGuard';
@@ -60,7 +61,7 @@ export function ChallengeDialog({ friend, you, onClose }: { friend: UserCard; yo
     const invited = set.ok ? await inviteFriend(friend.id, team) : tError(set);
     setBusy(false);
     if (invited) {
-      leaveRoom();
+      leaveGame(created.code);
       return setError(invited);
     }
     navigate(`/room/${created.code}`);

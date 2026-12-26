@@ -1,4 +1,4 @@
-import type { TurnBasedGame } from './game';
+import type { GameOptions, TurnBasedGame } from './game';
 import { airhockey } from './games/airhockey';
 import { battleship } from './games/battleship';
 import { boardrent } from './games/boardrent';
@@ -85,6 +85,10 @@ export const NO_WINNER_GAMES = ['drawpass', 'papersecrets'] as const satisfies r
 export type WinnableGameId = Exclude<GameId, (typeof NO_WINNER_GAMES)[number]>;
 
 export const hasWinner = (id: GameId): id is WinnableGameId => !(NO_WINNER_GAMES as readonly GameId[]).includes(id);
+
+/** The same for a room, as some modes of those games have a winner (e.g. Sketch & Guess in DrawPass). */
+export const roomHasWinner = (id: GameId, options: GameOptions): boolean =>
+  getGame(id).hasWinner?.(options) ?? hasWinner(id);
 
 /** Games whose single-player results count for the missions. */
 export const SOLO_RESULT_GAMES = [...SOLO_GAMES, ...SOLO_MODE_GAMES] as const;
