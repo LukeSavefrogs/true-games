@@ -595,3 +595,19 @@ test('signing out from an old tab keeps the game of the guest', async ({ page, b
   await tab.reload();
   await expect(tab.locator('.tictactoe-cell')).toHaveCount(9);
 });
+
+test('signing out from an old tab works after signing in again elsewhere', async ({ page }) => {
+  const mia = unique('mia');
+  await register(page, mia, `${mia}@example.com`, 'password-mia');
+  await open(page, '/account');
+  const tab = await page.context().newPage();
+  await open(tab, '/account');
+  const logout = { name: "Esci dall'account" };
+  await tab.getByRole('button', logout).click();
+  await login(tab, mia, 'password-mia');
+
+  await page.getByRole('button', logout).click();
+  await expect(page.locator('#login')).toBeVisible();
+  await page.reload();
+  await expect(page.locator('#login')).toBeVisible();
+});
