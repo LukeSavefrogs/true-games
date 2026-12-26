@@ -392,6 +392,22 @@ test('Macaron: copy the drawings, then guess the word', async ({ browser }) => {
     await expect(page.getByText('+15 punti')).toBeVisible();
     await expect(page.locator('.dp-summary .dp-step')).toHaveCount(4);
   }
+
+  // The gallery has a row for each word: the original, then its copy.
+  await anna.getByRole('button', { name: 'Riduci per vedere il tavolo' }).click();
+  await anna.getByRole('tab', { name: 'Tutti i disegni' }).click();
+  const chains = anna.locator('.dp-chains section');
+  await expect(chains).toHaveCount(3);
+  expect((await chains.locator('h3').allInnerTexts()).sort()).toEqual([...words].sort());
+  for (const chain of await chains.all()) await expect(chain.locator('li b')).toHaveText(['Originale', 'Copia 1']);
+  await chains.first().getByRole('button').nth(1).click();
+  await expect(anna.getByRole('dialog', { name: /^Copia 1 di / })).toBeVisible();
+  await anna.getByRole('button', { name: 'Chiudi' }).click();
+  // On a small phone a row scrolls by itself, without making the page wider.
+  await anna.setViewportSize({ width: 320, height: 640 });
+  const row = chains.first().locator('ul');
+  await expect.poll(() => row.evaluate((e) => e.scrollWidth - e.clientWidth)).toBeGreaterThan(0);
+  expect(await anna.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 });
 
 test('Sketch & Guess: guess the drawing while it is made', async ({ browser }) => {
