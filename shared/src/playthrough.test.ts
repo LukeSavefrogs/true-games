@@ -5,6 +5,7 @@
 import * as fc from 'fast-check';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { PlayerId, TurnBasedGame } from './game';
+import { paddles, paddlesAdvance, paddlesCpuAim, paddlesCpuInit, type PaddlesLevel } from './games/paddles';
 import { airhockey, airHockeyCpuAim, airHockeyCpuInit, type AirHockeyLevel } from './games/airhockey';
 import {
   battleship,
@@ -334,5 +335,31 @@ describe('airhockey played to the end', () => {
       expect(airhockey.result(s)?.winners).toHaveLength(1);
       expect(Math.max(...s.score)).toBe(5);
     }
+  });
+});
+
+describe('paddles played to the end', () => {
+  it.each<[PaddlesLevel, PaddlesLevel]>([
+    ['medium', 'easy'],
+    ['hard', 'medium'],
+  ])('%s beats %s most of the time', (strong, weak) => {
+    const dt = 1 / 60;
+    const rounds = 30;
+    let won = 0;
+    for (let round = 0; round < rounds; round++) {
+      const rng = seededRng(round);
+      const extras = round % 2 === 0;
+      let s = paddles.setup(['p0', 'p1'], { points: '5', powers: extras, obstacles: extras });
+      // Each one plays from both ends.
+      const levels = round % 4 < 2 ? [strong, weak] : [weak, strong];
+      const cpus = [paddlesCpuInit(), paddlesCpuInit()];
+      for (let frame = 0; frame < 60 * 60 * 20 && !paddles.result(s); frame++) {
+        for (const seat of [0, 1]) s = paddlesCpuAim(s, seat, levels[seat], cpus[seat], dt, rng);
+        s = paddlesAdvance(s, s.at + dt * 1000, true, rng);
+      }
+      expect(Math.max(...s.score)).toBe(5);
+      if (levels[s.winner!] === strong) won++;
+    }
+    expect(won).toBeGreaterThan(rounds * 0.6);
   });
 });
