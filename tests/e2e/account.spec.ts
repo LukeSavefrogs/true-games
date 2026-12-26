@@ -461,7 +461,19 @@ test('a guest who signs in during a game gives it up', async ({ page, browser })
   const sara = unique('sara');
   await register(page, sara, `${sara}@example.com`, 'password-sara');
   const { anna, bruno } = await startTicTacToe(browser);
-  await login(anna, sara, 'password-sara');
+  // It asks first: staying keeps the game.
+  await open(anna, '/account');
+  await anna.locator('#login').fill(sara);
+  await anna.locator('#password').fill('password-sara');
+  const submit = anna.locator('form').getByRole('button', { name: 'Accedi', exact: true });
+  await submit.click();
+  const dialog = anna.getByRole('alertdialog');
+  await dialog.getByRole('button', { name: 'Continua a giocare' }).click();
+  await expect(dialog).toHaveCount(0);
+  await expect(anna.getByRole('link', { name: 'Torna alla partita' })).toBeVisible();
+  await expect(bruno.locator('.tictactoe-cell')).toHaveCount(9);
+  await submit.click();
+  await dialog.getByRole('button', { name: 'Accedi comunque' }).click();
   // The opponent doesn't wait for who can't come back.
   await expect(bruno.locator('.tictactoe-cell')).toHaveCount(0);
   await expect(anna.getByRole('link', { name: 'Torna alla partita' })).toHaveCount(0);
