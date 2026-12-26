@@ -4,6 +4,7 @@ import {
   DRAWPASS_DRAW_SECONDS,
   DRAWPASS_GUESS_SECONDS,
   DRAWPASS_WRITE_SECONDS,
+  MACARON_LOOK_SECONDS,
   MACARON_MIN_PLAYERS,
   SKETCH_CHOOSE_SECONDS,
   SKETCH_DRAW_MAX,
@@ -36,6 +37,7 @@ export function DrawPassRules() {
   const guessMax = SKETCH_GUESS_MAX;
   const guessMin = SKETCH_GUESS_MIN;
   const drawMax = SKETCH_DRAW_MAX;
+  const lookSeconds = MACARON_LOOK_SECONDS;
   const macaronMin = MACARON_MIN_PLAYERS;
   const turnPoints = TURN_POINTS;
   return (
@@ -44,7 +46,7 @@ export function DrawPassRules() {
         <>
           <p>{t`Classic: pass sentences and drawings along as in the telephone game, and laugh at how they change.`}</p>
           <p>{t`Sketch & Guess: be the first to guess what the others are drawing, while they draw it.`}</p>
-          <p>{t`Macaron: copy the drawings from player to player, and see whether the last one still guesses the word.`}</p>
+          <p>{t`Macaron: copy the drawings from memory, from player to player, and see whether the last one still guesses the word.`}</p>
         </>
       }
       play={
@@ -99,7 +101,7 @@ export function DrawPassRules() {
           <h4>Macaron</h4>
           <ol>
             <li>{t`Everyone gets a word from the game and draws it, in ${drawMinutes} minutes.`}</li>
-            <li>{t`Each turn the drawings move to the next player, who copies the one they receive as closely as possible, in ${drawMinutes} minutes. Tap it to see it big.`}</li>
+            <li>{t`Each turn the drawings move to the next player. You see the one you receive for ${lookSeconds} seconds: then it disappears, and you have ${drawMinutes} minutes to copy it from memory.`}</li>
             <li>{t`In the last turn, you have ${guessSeconds} seconds to guess the word from the last drawing of the chain.`}</li>
           </ol>
           <ul>

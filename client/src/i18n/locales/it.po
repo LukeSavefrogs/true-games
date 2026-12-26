@@ -3361,8 +3361,8 @@ msgstr "Tutti partono disegnando la parola che ricevono."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/drawpass.ts
-msgid "Each turn the drawings move on, and you copy the one you receive, without writing anything."
-msgstr "A ogni turno i disegni girano e ognuno copia quello che riceve, senza scrivere nulla."
+msgid "Each turn you look at the drawing you receive for 10 seconds, then copy it from memory."
+msgstr "A ogni turno guardi per 10 secondi il disegno che ricevi, poi lo copi a memoria."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/drawpass.ts
@@ -3445,6 +3445,11 @@ msgstr "Il tempo per questo turno è finito"
 #: ../shared/src/games/papersecrets.ts
 msgid "You've already sent it"
 msgstr "Hai già inviato"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/drawpass.ts
+msgid "Look at the drawing first"
+msgstr "Prima guarda il disegno"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/drawpass.ts
@@ -10376,6 +10381,10 @@ msgid "Everyone is guessing…"
 msgstr "Tutti indovinano…"
 
 #: src/games/drawpass/DrawPassOnline.tsx
+msgid "Everyone is memorizing a drawing…"
+msgstr "Tutti stanno memorizzando un disegno…"
+
+#: src/games/drawpass/DrawPassOnline.tsx
 msgid "Everyone is drawing…"
 msgstr "Tutti disegnano…"
 
@@ -10388,8 +10397,8 @@ msgid "Sketch & Guess: be the first to guess what the others are drawing, while 
 msgstr "Sketch & Guess: indovinare per primi il disegno degli altri, mentre lo fanno."
 
 #: src/games/drawpass/DrawPassRules.tsx
-msgid "Macaron: copy the drawings from player to player, and see whether the last one still guesses the word."
-msgstr "Macaron: copiate i disegni da un giocatore all'altro e scoprite se l'ultimo indovina ancora la parola."
+msgid "Macaron: copy the drawings from memory, from player to player, and see whether the last one still guesses the word."
+msgstr "Macaron: copiate i disegni a memoria, da un giocatore all'altro, e scoprite se l'ultimo indovina ancora la parola."
 
 #: src/games/drawpass/DrawPassRules.tsx
 msgid "The host picks the mode in the room, before starting."
@@ -10468,8 +10477,8 @@ msgid "Everyone gets a word from the game and draws it, in {drawMinutes} minutes
 msgstr "Ognuno riceve una parola dal gioco e la disegna, in {drawMinutes} minuti."
 
 #: src/games/drawpass/DrawPassRules.tsx
-msgid "Each turn the drawings move to the next player, who copies the one they receive as closely as possible, in {drawMinutes} minutes. Tap it to see it big."
-msgstr "A ogni turno i disegni passano al giocatore successivo, che copia quello che riceve nel modo più fedele possibile, in {drawMinutes} minuti. Toccalo per vederlo in grande."
+msgid "Each turn the drawings move to the next player. You see the one you receive for {lookSeconds} seconds: then it disappears, and you have {drawMinutes} minutes to copy it from memory."
+msgstr "A ogni turno i disegni passano al giocatore successivo. Vedi quello che ricevi per {lookSeconds} secondi: poi sparisce, e hai {drawMinutes} minuti per copiarlo a memoria."
 
 #: src/games/drawpass/DrawPassRules.tsx
 msgid "In the last turn, you have {guessSeconds} seconds to guess the word from the last drawing of the chain."
@@ -10632,8 +10641,8 @@ msgid "Send"
 msgstr "Invia"
 
 #: src/games/drawpass/DrawPassTurn.tsx
-msgid "Copy this drawing"
-msgstr "Copia questo disegno"
+msgid "Copy it from memory"
+msgstr "Copialo a memoria"
 
 #: src/games/drawpass/DrawPassTurn.tsx
 msgid "Draw whatever you like"
@@ -10653,12 +10662,20 @@ msgid "The player before you ran out of time to write: draw whatever you like."
 msgstr "Chi doveva scrivere non ha fatto in tempo: disegna quello che vuoi."
 
 #: src/games/drawpass/DrawPassTurn.tsx
+msgid "Memorize it!"
+msgstr "Memorizzalo!"
+
+#: src/games/drawpass/DrawPassTurn.tsx
 msgid "Drawing to copy"
 msgstr "Disegno da copiare"
 
 #: src/games/drawpass/DrawPassTurn.tsx
-msgid "Enlarge"
-msgstr "Ingrandisci"
+msgid "Nobody has drawn it yet: you will draw this word."
+msgstr "Nessuno l'ha ancora disegnata: disegnerai questa parola."
+
+#: src/games/drawpass/DrawPassTurn.tsx
+msgid "Soon the drawing disappears, and you copy it from memory."
+msgstr "Tra poco il disegno sparisce e lo copi a memoria."
 
 #: src/games/drawpass/SketchGuess.tsx
 msgid "Has guessed it"

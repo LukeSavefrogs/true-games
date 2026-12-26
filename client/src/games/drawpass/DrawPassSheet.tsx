@@ -10,14 +10,12 @@ interface Props {
   restored?: DrawPassStroke[];
   /** Called at every movement of the finger. */
   onChange: (paths: CanvasPath[]) => void;
-  /** What to copy: above the sheet, or beside it with the tools. */
-  model?: ReactNode;
   /** Below the tools, or beside the sheet with them. */
   children?: ReactNode;
 }
 
 /** The sheet to draw on, with its tools. */
-export function DrawPassSheet({ restored: saved, onChange, model, children }: Props) {
+export function DrawPassSheet({ restored: saved, onChange, children }: Props) {
   const [restored] = useState(saved);
   const canvas = useRef<ReactSketchCanvasRef>(null);
   const [empty, setEmpty] = useState(true);
@@ -80,7 +78,6 @@ export function DrawPassSheet({ restored: saved, onChange, model, children }: Pr
         />
       </Paper>
       <div className="dp-side">
-        {model}
         <DrawPassTools
           color={color}
           width={width}

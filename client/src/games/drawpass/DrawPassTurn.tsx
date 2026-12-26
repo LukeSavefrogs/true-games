@@ -9,12 +9,11 @@ import {
   type DrawPassStroke,
   type DrawPassView,
 } from '@veroplay/shared';
-import { Send, ZoomIn } from 'lucide-react';
+import { Send } from 'lucide-react';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import type { CanvasPath } from 'react-sketch-canvas';
 import useSessionStorageState from 'use-session-storage-state';
-import { Dialog } from '../../components/Dialog';
-import { TimerChip } from '../../components/TimerChip';
+import { TimerChip, useCountdown } from '../../components/TimerChip';
 import { Button } from '../../components/ui/Button';
 import { Drawing, fromPath } from './DrawPassPaper';
 import { DrawPassSheet } from './DrawPassSheet';
@@ -65,6 +64,7 @@ interface TurnProps {
 
 /** The player's own step of the turn. Give it a `key` for each turn: nothing carries over. */
 export function DrawPassTurn({ view, sendMove }: TurnProps) {
+  if (view.looking) return <Look view={view} />;
   return view.kind === 'text' ? (
     <TextTurn view={view} sendMove={sendMove} />
   ) : (
@@ -151,21 +151,22 @@ function DrawTurn({ view, sendMove }: TurnProps) {
   const seconds = useTurnEnd(view, send);
   const hurry = seconds <= DRAWPASS_WARNING_SECONDS;
   const text = view.task?.kind === 'text' ? view.task.text : null;
-  const model = view.task?.kind === 'drawing' ? view.task.strokes : null;
+  // Macaron: the drawing to copy has just disappeared.
+  const memory = view.task === null;
 
   return (
     <div className={`card stack dp-turn${hurry ? ' hurry' : ''}`}>
       <div className="dp-head">
-        <h2>{model ? t`Copy this drawing` : text === null ? t`Draw whatever you like` : t`Draw this`}</h2>
+        <h2>{memory ? t`Copy it from memory` : text === null ? t`Draw whatever you like` : t`Draw this`}</h2>
         {hurry && <strong className="dp-hurry" role="status">{t`Time is running out!`}</strong>}
         <TimerChip seconds={seconds} label={t`Time left`} />
       </div>
-      {model ? null : text === null ? (
+      {memory ? null : text === null ? (
         <p className="dp-missing">{t`The player before you ran out of time to write: draw whatever you like.`}</p>
       ) : (
         <p className="dp-sentence">{text}</p>
       )}
-      <DrawPassSheet restored={restored} onChange={onChange} model={model && <Model strokes={model} />}>
+      <DrawPassSheet restored={restored} onChange={onChange}>
         <Button className="btn primary" disabled={empty} onClick={send}>
           <Send size={18} /> {t`Send`}
         </Button>
@@ -174,23 +175,26 @@ function DrawTurn({ view, sendMove }: TurnProps) {
   );
 }
 
-/** The drawing to copy: small beside the sheet, a tap opens it big. */
-function Model({ strokes }: { strokes: DrawPassStroke[] }) {
-  const [open, setOpen] = useState(false);
-  const label = t`Drawing to copy`;
+/** Macaron: a few seconds to remember the drawing, before it disappears and can be copied. */
+function Look({ view }: { view: DrawPassView }) {
+  const seconds = useCountdown(view.timeLeft, view);
+  const { task } = view;
+  const over = seconds === 0;
   return (
-    <>
-      <Button className="dp-model" onClick={() => setOpen(true)}>
-        <Drawing strokes={strokes} label={label} />
-        <span className="with-icon">
-          <ZoomIn size={18} /> {t`Enlarge`}
-        </span>
-      </Button>
-      {open && (
-        <Dialog title={label} className="dp-picture" onClose={() => setOpen(false)}>
-          <Drawing strokes={strokes} label={label} />
-        </Dialog>
-      )}
-    </>
+    <div className="card stack dp-turn">
+      <div className="dp-head">
+        <h2>{t`Memorize it!`}</h2>
+        <TimerChip seconds={seconds} label={t`Time left`} />
+      </div>
+      {task?.kind === 'text' && <p className="dp-sentence">{task.text}</p>}
+      <div className="dp-work">
+        {task?.kind === 'drawing' && <Drawing strokes={over ? [] : task.strokes!} label={t`Drawing to copy`} />}
+        <p className="dp-side hint">
+          {task?.kind === 'text'
+            ? t`Nobody has drawn it yet: you will draw this word.`
+            : t`Soon the drawing disappears, and you copy it from memory.`}
+        </p>
+      </div>
+    </div>
   );
 }
