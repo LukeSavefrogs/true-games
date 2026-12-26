@@ -43,6 +43,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 - **Board Rent**: mentre un giocatore prepara uno scambio o un rilancio, anche all'asta, gli altri lo vedono.
 - **Pioggia di blocchi**: un tasto sopra il campo mette in pausa il gioco, e dalla pausa puoi cambiare i comandi, ma non più iniziare una nuova partita. Il campo è più grande, perché il prossimo pezzo sta nella barra in alto e i tasti per andare più veloce e per far cadere subito il pezzo sono sotto il campo. I punti di ogni riga compaiono quando la completi e con il telefono in orizzontale tutto resta in vista. Tenendo premuta una freccia il pezzo si sposta più in fretta, e le mosse fatte mentre una riga sparisce non vanno più perse. Se esci a metà partita con un nuovo record, viene salvato.
 - **Segreti di carta**: con **Modifica risposta** puoi cambiare quello che hai scritto finché tutti non hanno inviato la loro risposta. Invio non piega più il foglio, lo fa solo **Finisci il turno**.
+- **Solitario**: il nuovo nome, più corto, di Solitario Sfida.
 
 ### Corretto
 

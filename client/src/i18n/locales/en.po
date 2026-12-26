@@ -12382,8 +12382,9 @@ msgid "Play your cards, draw, and don't get left with the chili in your mouth."
 msgstr "Play your cards, draw, and don't get left with the chili in your mouth."
 
 #: src/games/index.ts
-msgid "Solitaire Challenge"
-msgstr "Solitaire Challenge"
+#: src/games/suspended.ts
+msgid "Solitaire"
+msgstr "Solitaire"
 
 #: src/games/index.ts
 msgid "Same deck, same time: who completes the 4 foundations first?"
@@ -15044,10 +15045,6 @@ msgstr "An interrupted game stays saved and can be continued later. Played alone
 #: src/games/sudoku/SudokuRules.tsx
 msgid "<0>1 vs 1 online challenge</0>: when the grid is complete, whoever found more cells wins (the same number is a draw), and whoever reaches mistake number {SUDOKU_DUEL_MAX_MISTAKES} loses at once. Like every online game, it awards points based on its length and counts for missions."
 msgstr "<0>1 vs 1 online challenge</0>: when the grid is complete, whoever found more cells wins (the same number is a draw), and whoever reaches mistake number {SUDOKU_DUEL_MAX_MISTAKES} loses at once. Like every online game, it awards points based on its length and counts for missions."
-
-#: src/games/suspended.ts
-msgid "Solitaire"
-msgstr "Solitaire"
 
 #: src/games/tictactoe/TicTacToeBoard.tsx
 msgid "cross"
