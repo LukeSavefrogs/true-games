@@ -1,5 +1,8 @@
 import { expect, type Page } from '@playwright/test';
 
+/** The server with shorter time limits (SHORT_TIMERS in server.mjs): use it as `baseURL`. */
+export const SHORT_TIMERS_URL = 'http://localhost:3103';
+
 /**
  * Waits for the app to be there, without its loading screen: before that it is `inert`,
  * and what gets the focus or a key ignores it.
