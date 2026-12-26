@@ -1,10 +1,11 @@
 import { ph, t } from '@lingui/core/macro';
 import { checkersMoves, type CheckersSide, type CheckersView, type PlayerId } from '@veroplay/shared';
 import { Handshake } from 'lucide-react';
-import { useEffect, useMemo, type ReactNode } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import { Seats } from '../../components/Seats';
 import { TimerChip, useCountdown } from '../../components/TimerChip';
 import { SLOW_IDLE, TurnBanner } from '../../components/TurnBanner';
+import { useReportBusy } from '../../components/useEndShown';
 import { CheckersBoard, PieceIcon, sideColor, useCheckersReplay } from './CheckersBoard';
 import { Button } from '../../components/ui/Button';
 import './checkers.css';
@@ -50,11 +51,7 @@ export function CheckersTable({
   extra,
 }: Props) {
   const busy = useCheckersReplay(view);
-  useEffect(() => {
-    onBusy?.(busy);
-    // Leaving halfway (e.g. for the next game): nothing is being shown any more.
-    return () => onBusy?.(false);
-  }, [busy, onBusy]);
+  useReportBusy(busy, onBusy);
   const over = view.winners !== null;
   const current = over ? null : view.players[view.turn];
   const turnLeft = useCountdown(view.turnLeft, tick);

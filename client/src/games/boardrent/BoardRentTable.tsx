@@ -46,6 +46,7 @@ import { DieFace, useTumble } from '../../components/dice';
 import { GameClock } from '../../components/GameClock';
 import { TimerChip, useCountdown } from '../../components/TimerChip';
 import { SLOW_IDLE, TurnBanner } from '../../components/TurnBanner';
+import { useReportBusy } from '../../components/useEndShown';
 import { tr } from '../../i18n';
 import { BoardRentBoard, Buildings, colorName, LooksContext, Pawn } from './BoardRentBoard';
 import {
@@ -223,11 +224,7 @@ export function BoardRentTable({
   const skin = skinOf(view.theme);
   const { money, price, squareName, deckName, cardText, decks, words, sounds, jail: Jail } = skin;
   const { rolling, busy, settled, pos, notice, dismiss } = useMoveAnimation(view, sounds);
-  useEffect(() => {
-    onBusy?.(busy);
-    // Leaving halfway (e.g. for the next game): nothing is being shown any more.
-    return () => onBusy?.(false);
-  }, [busy, onBusy]);
+  useReportBusy(busy, onBusy);
   useEventSounds(settled, sounds);
   const built = useBuilt(settled);
   const news = useNews(settled);
