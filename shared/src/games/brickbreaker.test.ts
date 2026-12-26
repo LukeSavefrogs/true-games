@@ -122,8 +122,8 @@ describe('a game', () => {
 
   it('pays more for each level cleared, up to the last one', () => {
     expect(bbLevelBonus(1)).toBe(100);
-    expect(bbLevelBonus(15)).toBe(1500);
-    expect(bbLevelBonus(16)).toBe(1500);
+    expect(bbLevelBonus(30)).toBe(3000);
+    expect(bbLevelBonus(31)).toBe(3000);
   });
 
   it('ends with the last life', () => {
