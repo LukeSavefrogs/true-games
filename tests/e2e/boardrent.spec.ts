@@ -72,3 +72,14 @@ test('offering and accepting a draw ask to confirm', async ({ browser }) => {
   await expect(offer).toBeHidden();
   await expect(accept).toBeHidden();
 });
+
+test('the question about a draw closes when the game goes on', async ({ browser }) => {
+  const { first, second } = await start(browser);
+  const offer = second.locator('.br-tools').getByRole('button', { name: 'Proponi patta' });
+  const dialog = second.getByRole('alertdialog');
+
+  await offer.click();
+  await expect(dialog).toBeVisible();
+  await first.locator('.br-panel').getByRole('button', { name: 'Lancia i dadi' }).click();
+  await expect(dialog).toBeHidden();
+});
