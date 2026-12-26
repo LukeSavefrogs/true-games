@@ -9,7 +9,6 @@ import {
   type RoomView,
   type SoloGameId,
   type BoardRentView,
-  type SolitaireView,
 } from '@veroplay/shared';
 import {
   Bird,
@@ -76,15 +75,13 @@ import rpsArt from '../assets/games/rps.webp';
 import rubamazzoArt from '../assets/games/rubamazzo.webp';
 import scartinoArt from '../assets/games/scartino.webp';
 import scopaArt from '../assets/games/scopa.webp';
-import { solFinishMs } from './solitaire/finish';
 import solitaireArt from '../assets/games/solitaire.webp';
 import snakeArt from '../assets/games/snake.webp';
 import sudokuArt from '../assets/games/sudoku.webp';
 import ticTacToeArt from '../assets/games/tictactoe.webp';
 import { lazyGame } from './lazyGame';
 import { HABANERO } from '../components/cards/timing';
-import { BOARD_RENT_MOVE_MS } from './boardrent/timing';
-import { GOOSE_MOVE_MS } from './goose/timing';
+import { GOOSE_STEP_MS } from './goose/timing';
 
 // Game screens are downloaded only when opened (see lazyGame).
 const Local2048 = lazyGame(() => import('./2048/Local2048').then((m) => m.Local2048));
@@ -191,6 +188,8 @@ export interface OnlineGameProps {
   sendMove: (move: unknown) => void;
   /** Sends moves of real-time games, many a second, without waiting for replies. */
   streamMove?: (move: unknown) => void;
+  /** Called with true while the last move is being shown: the end screen waits for it. */
+  onBusy?: (busy: boolean) => void;
 }
 
 /** `name`, `tagline` and `players` are English keys: show them with `t()`. */
@@ -221,10 +220,10 @@ export interface OnlineGameUi extends BaseGameUi {
   Online: ComponentType<OnlineGameProps>;
   /**
    * How long the online end screen waits after the last move, so the game can
-   * show it first (e.g. the reveal of the last round). A function reads it
-   * from the final state, as the player sees it.
+   * show it first (e.g. the reveal of the last round). For moves of different
+   * lengths call `onBusy` instead.
    */
-  endDelayMs?: number | ((state: unknown) => number);
+  endDelayMs?: number;
   /** How long the game lasted (ms), from its final state: shown on the end screen. */
   playedMs?: (state: unknown) => number | null;
 }
@@ -448,8 +447,6 @@ const games: Entry<GameUi>[] = [
     Local: SolitaireLocal,
     Online: SolitaireOnline,
     Rules: SolitaireRules,
-    // The cards of auto-complete reach the foundations before the end screen.
-    endDelayMs: (state) => solFinishMs((state as SolitaireView).board),
   },
   {
     id: 'checkers',
@@ -499,7 +496,8 @@ const games: Entry<GameUi>[] = [
     Online: GooseOnline,
     Rules: GooseRules,
     // The winning pawn walks to the goal before the end screen.
-    endDelayMs: GOOSE_MOVE_MS,
+    // The pawn glides onto the finish.
+    endDelayMs: GOOSE_STEP_MS,
   },
   {
     id: 'boardrent',
@@ -513,7 +511,6 @@ const games: Entry<GameUi>[] = [
     Online: BoardRentOnline,
     Rules: BoardRentRules,
     // The last roll is shown before the end screen.
-    endDelayMs: BOARD_RENT_MOVE_MS,
     playedMs: (state) => (state as BoardRentView).playedMs,
   },
   {

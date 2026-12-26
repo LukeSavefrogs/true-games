@@ -25,7 +25,6 @@ import {
 import { playSound, reducedMotion } from '../../audio';
 import { Seats } from '../../components/Seats';
 import { TimerChip, useCountdown } from '../../components/TimerChip';
-import { FINISH_FLIGHT_MS, finishStaggerMs } from './finish';
 import { CardBack, CardFace, SUITS } from './SolitaireCard';
 import { Button } from '../../components/ui/Button';
 import './solitaire.css';
@@ -44,6 +43,8 @@ interface Props {
   extra?: ReactNode;
   /** Extra buttons next to "Undo move" while playing (e.g. "Give up" alone). */
   actions?: ReactNode;
+  /** Called with true while auto-complete sends the cards to the foundations. */
+  onBusy?: (busy: boolean) => void;
 }
 
 /** Cards picked up: `count` cards from the top of `from`. */
@@ -72,6 +73,11 @@ const cardsOf = (b: SolBoard, { from, count }: Pick): SolCard[] => {
   const suit = Number(from[1]);
   return [suit * 13 + b.foundations[suit] - 1];
 };
+
+/** Auto-complete: how long a card takes to fly to its foundation. */
+const FINISH_FLIGHT_MS = 350;
+/** Auto-complete: the pause between two cards, shorter when they are many. */
+const finishStaggerMs = (cards: number) => Math.min(110, 3000 / cards);
 
 /** Auto-complete being shown, one card at a time. */
 interface Finish {
@@ -150,7 +156,7 @@ function pileAt(x: number, y: number): SolPile | null {
 }
 
 /** The race at the top, then your board (spectators see only the race: the boards would give the deal away). */
-export function SolitaireTable({ view, name, tagYou = false, disabled, onMove, tick, extra, actions }: Props) {
+export function SolitaireTable({ view, name, tagYou = false, disabled, onMove, tick, extra, actions, onBusy }: Props) {
   const timeLeft = useCountdown(view.timeLeft, tick);
   const me = Math.max(0, view.me);
   const other = 1 - me;
@@ -207,6 +213,7 @@ export function SolitaireTable({ view, name, tagYou = false, disabled, onMove, t
           disabled={disabled}
           onMove={onMove}
           actions={actions}
+          onBusy={onBusy}
         />
       ) : (
         <p className="sol-notice">{t`Players' cards stay hidden from spectators: follow the race with the bars.`}</p>
@@ -222,11 +229,18 @@ interface BoardProps {
   disabled: boolean;
   onMove: (move: SolMove) => void;
   actions?: ReactNode;
+  onBusy?: (busy: boolean) => void;
 }
 
 /** Your board (stock, waste, foundations, tableau) and the quick commands. */
-function SolitaireBoard({ view, board, name, disabled, onMove, actions }: BoardProps) {
+function SolitaireBoard({ view, board, name, disabled, onMove, actions, onBusy }: BoardProps) {
   const { table, finish, shown: b } = useFinish(board);
+  const busy = finish !== null;
+  useEffect(() => {
+    onBusy?.(busy);
+    // Leaving halfway (e.g. for the next game): nothing is being shown any more.
+    return () => onBusy?.(false);
+  }, [busy, onBusy]);
   const [picked, setPicked] = useState<Pick | null>(null);
   const [drag, setDrag] = useState<Drag | null>(null);
   const press = useRef<

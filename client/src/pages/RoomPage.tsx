@@ -14,6 +14,7 @@ import { GameOptionsForm } from '../components/GameOptionsForm';
 import { LeaveGameDialog } from '../components/LeaveGameDialog';
 import { NameForm } from '../components/NameForm';
 import { EndScreen } from '../components/EndScreen';
+import { useEndShown } from '../components/useEndShown';
 import { RematchStatus } from '../components/RematchStatus';
 import { ErrorState } from '../components/ErrorState';
 import { RoomInvites } from '../components/RoomInvites';
@@ -21,7 +22,6 @@ import { SeatsProvider } from '../components/Seats';
 import { ReactionPicker } from '../components/Reactions';
 import { RulesButton } from '../components/RulesButton';
 import { SuspendedGuard } from '../components/SuspendedGuard';
-import { useHeld } from '../components/useHeld';
 import { findOnlineGame } from '../games';
 import { preloadGame } from '../games/lazyGame';
 import { listNames, tr } from '../i18n';
@@ -162,9 +162,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   // Hides the others' reactions until turned back on (one's own still show).
   const [muted, setMuted] = useState(false);
   // Some games show the last move first (e.g. a reveal), then the end screen.
-  const endDelay = findOnlineGame(room?.gameId)?.endDelayMs ?? 0;
-  const endDelayMs = typeof endDelay === 'number' ? endDelay : room?.result ? endDelay(room.state) : 0;
-  const ended = useHeld(!!room?.result, endDelayMs);
+  const { shown: ended, onBusy } = useEndShown(!!room?.result, findOnlineGame(room?.gameId)?.endDelayMs);
 
   function exit() {
     setConfirmLeave(false);
@@ -437,6 +435,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
                 me={me}
                 sendMove={sendMove}
                 streamMove={streamMove}
+                onBusy={onBusy}
               />
             </div>
           </WindowLock>

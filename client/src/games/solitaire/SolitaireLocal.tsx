@@ -19,9 +19,8 @@ import type { LocalMode } from '..';
 import { SaveScope, useCountOnce, useSaved } from '../saveLocal';
 import { LocalEnd } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
-import { useHeld } from '../../components/useHeld';
+import { useEndShown } from '../../components/useEndShown';
 import { tr } from '../../i18n';
-import { solFinishMs } from './finish';
 import { SolitaireSolo } from './SolitaireSolo';
 import { SolitaireTable } from './SolitaireTable';
 import { Button } from '../../components/ui/Button';
@@ -81,7 +80,7 @@ function SolitaireCpuGame({ options, level, onChange }: GameProps) {
   const view = useMemo(() => solitaireView(state, 'you'), [state]);
   const result = solitaire.result(state);
   // The cards of your auto-complete reach the foundations first.
-  const showEnd = useHeld(result !== null, solFinishMs(state.boards[0].board));
+  const { shown: showEnd, onBusy } = useEndShown(result !== null);
   const names: Record<string, string> = { you: t`You`, cpu: 'CPU' };
 
   const [error, setError] = useState<string | null>(null);
@@ -139,6 +138,7 @@ function SolitaireCpuGame({ options, level, onChange }: GameProps) {
         disabled={result !== null}
         onMove={play}
         tick={state}
+        onBusy={onBusy}
         extra={
           <div className="scoreline">
             <span>

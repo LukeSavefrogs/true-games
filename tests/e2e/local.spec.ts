@@ -144,6 +144,40 @@ test('on a phone, four players fit in the bar and a tap shows their names', asyn
   await expect(bar.locator('.bar-list .seat-name').last()).toBeInViewport();
 });
 
+test('the result of Ludo waits for the last pawn to reach home', async ({ page }) => {
+  await open(page, '/game/ludo/local');
+  await page.getByRole('button', { name: '2', exact: true }).click();
+  await page.locator('.ludo-roll:enabled').click();
+  // Straight to the end: a 6 brings the last pawn home.
+  await page.evaluate(() => {
+    const key = Object.keys(sessionStorage).find((k) => sessionStorage.getItem(k)?.includes('"tokens"'))!;
+    const state = JSON.parse(sessionStorage.getItem(key)!);
+    const end = {
+      ...state,
+      turn: 0,
+      dice: 6,
+      sixes: 1,
+      tokens: [
+        [56, 56, 56, 50],
+        [-1, -1, -1, -1],
+      ],
+    };
+    sessionStorage.setItem(key, JSON.stringify(end));
+  });
+  await page.clock.install();
+  await page.reload();
+  const pawn = page.locator('.ludo-token.movable');
+  await expect(pawn).toBeVisible();
+  await page.clock.pauseAt(Date.now() + 60_000);
+  await pawn.dispatchEvent('click');
+  await expect(pawn).toHaveCount(0);
+  const end = page.locator('.end-screen');
+  await expect(end).toBeHidden();
+  // One step at a time: each is drawn before the next.
+  for (let i = 0; i < 10 && !(await end.isVisible()); i++) await page.clock.runFor(150);
+  await expect(end).toBeVisible();
+});
+
 test('Solitaire alone: auto-complete sends the cards one by one, then shows the result', async ({ page }) => {
   await page.addInitScript(() => {
     // Suits: 0 hearts, 1 diamonds, 2 spades, 3 clubs. Down to the 9s, which are still in the stock.
