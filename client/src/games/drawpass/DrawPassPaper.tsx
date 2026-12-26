@@ -103,17 +103,18 @@ export function ReplayDrawing(props: { strokes: DrawPassStroke[]; label: string 
   // Only once: the room may be sent again, with the same drawing, while it plays.
   useLayoutEffect(() => {
     if (reducedMotion()) return;
-    const lines = [...ref.current!.querySelectorAll<SVGPathElement>('.dp-paper path')].map((path) => {
-      const length = path.getTotalLength();
-      return { path, length, time: length + DOT_LENGTH };
+    // The canvas makes a circle of a stroke with one point.
+    const lines = [...ref.current!.querySelectorAll<SVGGeometryElement>('.dp-paper :is(path, circle)')].map((line) => {
+      const length = line.getTotalLength();
+      return { line, length, time: length + DOT_LENGTH };
     });
     const total = lines.reduce((n, l) => n + l.time, 0);
     const ms = Math.min(REPLAY_MAX_MS, Math.max(REPLAY_MIN_MS, total * REPLAY_UNIT_MS));
     let delay = REPLAY_WAIT_MS;
-    const running = lines.map(({ path, length, time }) => {
+    const running = lines.map(({ line, length, time }) => {
       const duration = (time / total) * ms;
       const dash = { strokeDasharray: `${length} ${length + 1}` };
-      const animation = path.animate(
+      const animation = line.animate(
         [
           { ...dash, strokeDashoffset: length, opacity: 0 },
           // Round ends would show as a dot before their turn.
