@@ -227,10 +227,11 @@ export async function setLanguage(lang: Lang): Promise<Result> {
 }
 
 export async function logout() {
-  // Already out from another tab: join the player this browser has now, who may be in a game.
+  // Another tab changed the player: if it is a guest, you are already out, and they may be in a game.
   if (getToken() !== (socket.auth as { token?: string }).token) {
     switchPlayer();
-    return loadAccount();
+    await loadAccount();
+    if (!failed && !currentAccount()) return;
   }
   await api('logout', {});
   setToken();
