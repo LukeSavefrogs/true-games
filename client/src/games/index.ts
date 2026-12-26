@@ -9,6 +9,7 @@ import {
   type RoomView,
   type SoloGameId,
   type BoardRentView,
+  type SolitaireView,
 } from '@veroplay/shared';
 import {
   Bird,
@@ -75,6 +76,7 @@ import rpsArt from '../assets/games/rps.webp';
 import rubamazzoArt from '../assets/games/rubamazzo.webp';
 import scartinoArt from '../assets/games/scartino.webp';
 import scopaArt from '../assets/games/scopa.webp';
+import { solFinishMs } from './solitaire/finish';
 import solitaireArt from '../assets/games/solitaire.webp';
 import snakeArt from '../assets/games/snake.webp';
 import sudokuArt from '../assets/games/sudoku.webp';
@@ -219,9 +221,10 @@ export interface OnlineGameUi extends BaseGameUi {
   Online: ComponentType<OnlineGameProps>;
   /**
    * How long the online end screen waits after the last move, so the game can
-   * show it first (e.g. the reveal of the last round).
+   * show it first (e.g. the reveal of the last round). A function reads it
+   * from the final state, as the player sees it.
    */
-  endDelayMs?: number;
+  endDelayMs?: number | ((state: unknown) => number);
   /** How long the game lasted (ms), from its final state: shown on the end screen. */
   playedMs?: (state: unknown) => number | null;
 }
@@ -445,6 +448,8 @@ const games: Entry<GameUi>[] = [
     Local: SolitaireLocal,
     Online: SolitaireOnline,
     Rules: SolitaireRules,
+    // The cards of auto-complete reach the foundations before the end screen.
+    endDelayMs: (state) => solFinishMs((state as SolitaireView).board),
   },
   {
     id: 'checkers',

@@ -19,7 +19,9 @@ import type { LocalMode } from '..';
 import { SaveScope, useCountOnce, useSaved } from '../saveLocal';
 import { LocalEnd } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
+import { useHeld } from '../../components/useHeld';
 import { tr } from '../../i18n';
+import { solFinishMs } from './finish';
 import { SolitaireSolo } from './SolitaireSolo';
 import { SolitaireTable } from './SolitaireTable';
 import { Button } from '../../components/ui/Button';
@@ -78,6 +80,8 @@ function SolitaireCpuGame({ options, level, onChange }: GameProps) {
   const [score, setScore] = useSaved('score', { win: 0, loss: 0, draw: 0 });
   const view = useMemo(() => solitaireView(state, 'you'), [state]);
   const result = solitaire.result(state);
+  // The cards of your auto-complete reach the foundations first.
+  const showEnd = useHeld(result !== null, solFinishMs(state.boards[0].board));
   const names: Record<string, string> = { you: t`You`, cpu: 'CPU' };
 
   const [error, setError] = useState<string | null>(null);
@@ -150,7 +154,7 @@ function SolitaireCpuGame({ options, level, onChange }: GameProps) {
         }
       />
       {error && !result && <p className="error">{tr(error)}</p>}
-      {result && <LocalEnd result={result} name={(id) => names[id]} you="you" onRematch={rematch} />}
+      {result && showEnd && <LocalEnd result={result} name={(id) => names[id]} you="you" onRematch={rematch} />}
       <Button className="btn" onClick={onChange}>
         {t`Change options`}
       </Button>

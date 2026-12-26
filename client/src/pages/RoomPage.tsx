@@ -21,6 +21,7 @@ import { SeatsProvider } from '../components/Seats';
 import { ReactionPicker } from '../components/Reactions';
 import { RulesButton } from '../components/RulesButton';
 import { SuspendedGuard } from '../components/SuspendedGuard';
+import { useHeld } from '../components/useHeld';
 import { findOnlineGame } from '../games';
 import { preloadGame } from '../games/lazyGame';
 import { listNames, tr } from '../i18n';
@@ -161,7 +162,9 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   // Hides the others' reactions until turned back on (one's own still show).
   const [muted, setMuted] = useState(false);
   // Some games show the last move first (e.g. a reveal), then the end screen.
-  const ended = useHeld(!!room?.result, findOnlineGame(room?.gameId)?.endDelayMs ?? 0);
+  const endDelay = findOnlineGame(room?.gameId)?.endDelayMs ?? 0;
+  const endDelayMs = typeof endDelay === 'number' ? endDelay : room?.result ? endDelay(room.state) : 0;
+  const ended = useHeld(!!room?.result, endDelayMs);
 
   function exit() {
     setConfirmLeave(false);
@@ -497,18 +500,4 @@ function OtherCode() {
       <Button type="submit" className="btn" disabled={code.trim().length < 4}>{t`Join`}</Button>
     </Form>
   );
-}
-
-/** `on`, turning true only `ms` after it does (false again at once). */
-function useHeld(on: boolean, ms: number) {
-  const [held, setHeld] = useState(on);
-  useEffect(() => {
-    if (!on || ms <= 0) {
-      setHeld(on);
-      return;
-    }
-    const timer = setTimeout(() => setHeld(true), ms);
-    return () => clearTimeout(timer);
-  }, [on, ms]);
-  return on && (held || ms <= 0);
 }
