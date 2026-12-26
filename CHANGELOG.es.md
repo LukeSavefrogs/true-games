@@ -49,6 +49,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 - **Board Rent**: proponer o aceptar tablas pide confirmación, así un toque equivocado ya no regala una partida que vas ganando.
 - **Solitario**: el nuevo nombre, más corto, de Solitario Desafío.
 - **Solitario**: con **Completar automáticamente** ahora las cartas vuelan una a una a las bases, antes de que aparezca el resultado.
+- **Air Hockey**: la mesa tiene más vida, con una estela detrás del disco del color de quien lo golpeó por última vez, chispas en cada golpe, bandas que se iluminan y una explosión en cada gol. Cada mesa tiene las suyas, de briznas de hierba a gotas de pintura. Si tu dispositivo está configurado para reducir el movimiento, no aparecen.
 
 ### Corregido
 
