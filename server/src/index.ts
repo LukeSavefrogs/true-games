@@ -41,7 +41,16 @@ import {
   subscribePayload,
   userPayload,
 } from './schemas';
-import { authRouter, guestId, isValidToken, limiter, onSessionsRevoked, resolvePlayer, sha256 } from './auth';
+import {
+  authRouter,
+  guestId,
+  isValidToken,
+  limiter,
+  onGuestReplaced,
+  onSessionsRevoked,
+  resolvePlayer,
+  sha256,
+} from './auth';
 import { ENVIRONMENT, unavailableHoldMs } from './env';
 import {
   accountById,
@@ -120,6 +129,9 @@ onSessionsRevoked((id) => {
   io.in(personal(id)).disconnectSockets(true);
 });
 
+// Also for the guest's other tabs, and if this one is offline: the others don't wait for who can't come back.
+onGuestReplaced((id) => lobby.giveUp(id));
+
 // Friends see each other's status in real time (and only friends).
 const presence = new Presence(
   (id) => lobby.roomOf(id)?.status === 'playing',
@@ -143,6 +155,10 @@ const refreshAway = (id: string) => {
   io.to(personal(id)).emit('game:away', game);
 };
 
+/** Tells every tab of the player which room they are in. */
+const tellSeat = (id: string) =>
+  void io.to(personal(id)).emit('room:seat', { id, code: lobby.roomOf(id)?.code ?? null });
+
 const lobby = new Lobby({
   // Everyone gets their own view: players don't see others' secrets.
   changed: (room) => {
@@ -159,6 +175,7 @@ const lobby = new Lobby({
     if (sockets.length > 0) io.to(sockets).emit('game:stream', { code: room.code, change });
   },
   left: (id) => {
+    tellSeat(id);
     presence.refresh(id);
     refreshAway(id);
   },
@@ -389,6 +406,8 @@ io.on('connection', (socket) => {
   if (unavailable !== wasUnavailable) socket.emit('presence:unavailable', { unavailable });
   const rejoined = lobby.connect(playerId, socket.id, tab);
   if (rejoined) enter(rejoined.code);
+  // A tab may remember a room it was removed from meanwhile.
+  tellSeat(playerId);
   // Their tabs already open know: tell this one too.
   const awayGame = lobby.awayGame(playerId);
   if (awayGame) {
@@ -406,6 +425,7 @@ io.on('connection', (socket) => {
     lobby.unwatch(socket.id);
     void upsertPlayer(playerId, named.name).catch((e) => console.error('Saving player failed', e));
     enter(res.value.code);
+    tellSeat(playerId);
     socket.emit('room:update', res.value.view(playerId));
     reply(ack, { ok: true, code: res.value.code });
   });
@@ -421,6 +441,7 @@ io.on('connection', (socket) => {
     if (!res.ok) return reply(ack, res);
     void upsertPlayer(playerId, named.name).catch((e) => console.error('Saving player failed', e));
     enter(res.value.code);
+    tellSeat(playerId);
     socket.emit('room:update', res.value.view(playerId));
     reply(ack, { ok: true, code: res.value.code, you: playerId });
   });
@@ -441,6 +462,8 @@ io.on('connection', (socket) => {
     lobby.leave(playerId, tab, p?.code);
     presence.refresh(playerId);
   });
+
+  socket.on('room:stake', (ack) => reply(ack, { ok: true, atStake: lobby.atStake(playerId) }));
 
   socket.on('room:options', (p, ack) => {
     const error = lobby.setOptions(playerId, p?.options);

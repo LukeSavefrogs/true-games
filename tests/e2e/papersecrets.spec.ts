@@ -139,6 +139,43 @@ test('online room: two players fold the sheets and read the stories', async ({ b
   await expect(anna.getByRole('button', { name: 'Nuova partita' })).toBeVisible();
 });
 
+test('an answer can be changed until everyone has sent theirs', async ({ browser }) => {
+  const { anna, bruno } = await startGame(browser);
+  const field = anna.getByLabel(QUESTIONS[0]);
+  await field.fill('Un gatto');
+  // Enter doesn't fold the sheet.
+  await field.press('Enter');
+  await anna.waitForTimeout(1_500);
+  await expect(field).toHaveValue('Un gatto');
+  await expect(bruno.getByText('Pronti: 0/2')).toBeVisible();
+  await anna.getByRole('button', { name: 'Finisci il turno' }).click();
+  await expect(bruno.getByText('Pronti: 1/2')).toBeVisible();
+
+  await anna.getByRole('button', { name: 'Modifica risposta' }).click();
+  await expect(field).toHaveValue('Un gatto');
+  await expect(field).toBeFocused();
+  await expect(bruno.getByText('Pronti: 0/2')).toBeVisible();
+  // The question waits for Anna.
+  await answer(bruno, QUESTIONS[0], 'Bruno 0');
+  await expect(anna.getByText('Pronti: 1/2')).toBeVisible();
+  await answer(anna, QUESTIONS[0], 'Un cane');
+  await expect(anna.getByText('Domanda 2 di 8')).toBeVisible();
+});
+
+test('a change not finished in time leaves the answer already sent', async ({ browser }) => {
+  test.setTimeout(120_000);
+  const sent: string[] = [];
+  const { anna } = await startGame(browser, async (page) => {
+    page.on('websocket', (ws) => ws.on('framesent', ({ payload }) => sent.push(String(payload))));
+  });
+  await answer(anna, QUESTIONS[0], 'Un gatto blu');
+  await anna.getByRole('button', { name: 'Modifica risposta' }).click();
+  await anna.getByLabel(QUESTIONS[0]).fill('Un ga');
+  await expect(anna.getByText('Domanda 2 di 8')).toBeVisible({ timeout: 75_000 });
+  expect(sent.some((frame) => frame.includes('"Un gatto blu"'))).toBe(true);
+  expect(sent.some((frame) => frame.includes('"Un ga"'))).toBe(false);
+});
+
 test('an answer is not sent before its time', async ({ browser }) => {
   test.setTimeout(120_000);
   const { anna, bruno } = await startGame(browser);

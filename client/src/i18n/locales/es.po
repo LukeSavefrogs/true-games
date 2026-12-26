@@ -4013,6 +4013,11 @@ msgstr "El juego responde por quien se queda sin tiempo."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/papersecrets.ts
+msgid "Too late to change your answer"
+msgstr "Demasiado tarde para cambiar la respuesta"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/papersecrets.ts
 msgid "Only the host can show the names"
 msgstr "Solo el anfitrión puede mostrar los nombres"
 
@@ -4729,6 +4734,14 @@ msgid "Theme"
 msgstr "Tema"
 
 #: src/components/ActiveGameBanner.tsx
+msgid "You have an open room for {game}."
+msgstr "Tienes una sala abierta de {game}."
+
+#: src/components/ActiveGameBanner.tsx
+msgid "You have an open room."
+msgstr "Tienes una sala abierta."
+
+#: src/components/ActiveGameBanner.tsx
 msgid "Your game of {game} is over."
 msgstr "Tu partida de {game} ha terminado."
 
@@ -4743,6 +4756,10 @@ msgstr "Tienes una partida de {game} en curso."
 #: src/components/ActiveGameBanner.tsx
 msgid "You have a game in progress."
 msgstr "Tienes una partida en curso."
+
+#: src/components/ActiveGameBanner.tsx
+msgid "Back to the room"
+msgstr "Volver a la sala"
 
 #: src/components/ActiveGameBanner.tsx
 msgid "See the result"
@@ -5707,6 +5724,22 @@ msgstr "El perfil de {name}"
 #: src/components/ShareProfile.tsx
 msgid "Share profile"
 msgstr "Compartir perfil"
+
+#: src/components/SignInConfirm.tsx
+msgid "Lose the game in progress?"
+msgstr "¿Perder la partida en curso?"
+
+#: src/components/SignInConfirm.tsx
+msgid "You're playing as a guest: if you log in now, you leave the game and can't come back to it."
+msgstr "Estás jugando como invitado: si inicias sesión ahora, sales de la partida y no puedes volver a ella."
+
+#: src/components/SignInConfirm.tsx
+msgid "To keep it, finish the game first and then log in."
+msgstr "Para no perderla, termina primero la partida y luego inicia sesión."
+
+#: src/components/SignInConfirm.tsx
+msgid "Log in anyway"
+msgstr "Iniciar sesión de todos modos"
 
 #: src/components/SortMenu.tsx
 msgid "Sort: {order}"
@@ -7600,6 +7633,10 @@ msgid "Out"
 msgstr "Fuera"
 
 #: src/games/boardrent/BoardRentTable.tsx
+msgid "Preparing an offer"
+msgstr "Está preparando una oferta"
+
+#: src/games/boardrent/BoardRentTable.tsx
 #: src/games/farkle/FarkleTable.tsx
 #: src/games/fivedice/FiveDiceTable.tsx
 #: src/games/goose/GooseTable.tsx
@@ -7721,6 +7758,10 @@ msgid "{name}'s turn…"
 msgstr "Le toca a {name}…"
 
 #: src/games/boardrent/BoardRentTable.tsx
+msgid "{name} is preparing a trade…"
+msgstr "{name} está preparando un intercambio…"
+
+#: src/games/boardrent/BoardRentTable.tsx
 msgid "Build, trade or end your turn"
 msgstr "Construye, intercambia o pasa el turno"
 
@@ -7831,6 +7872,10 @@ msgstr "Esperas la respuesta de {name}…"
 #: src/games/boardrent/BoardRentTable.tsx
 msgid "{from} proposes a trade to {to}"
 msgstr "{from} propone un intercambio a {to}"
+
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "{name} is preparing a counter-offer…"
+msgstr "{name} está preparando una contraoferta…"
 
 #: src/games/boardrent/BoardRentTable.tsx
 msgid "{name} gives"
@@ -13354,6 +13399,10 @@ msgstr "¡Hoja doblada! Esperando a los demás… ({ready}/{total} listos)"
 msgid "Everyone is writing…"
 msgstr "Todos están escribiendo…"
 
+#: src/games/papersecrets/PaperSecretsOnline.tsx
+msgid "Edit answer"
+msgstr "Editar respuesta"
+
 #: src/games/papersecrets/PaperSecretsRules.tsx
 msgid "Write absurd stories together, without knowing what the others wrote."
 msgstr "Escribir juntos historias absurdas, sin saber qué han escrito los demás."
@@ -13373,6 +13422,10 @@ msgstr "Nunca ves las respuestas ya escritas: quedan dobladas."
 #: src/games/papersecrets/PaperSecretsRules.tsx
 msgid "Press “End your turn” to fold the sheet. As soon as everyone is done, the next question starts."
 msgstr "Pulsa «Termina el turno» para doblar la hoja. En cuanto todos terminan, se pasa a la siguiente pregunta."
+
+#: src/games/papersecrets/PaperSecretsRules.tsx
+msgid "Until then you can change what you wrote, with “Edit answer”. If time runs out first, the answer you sent stays."
+msgstr "Hasta entonces puedes cambiar lo que escribiste, con «Editar respuesta». Si antes se acaba el tiempo, queda la respuesta ya enviada."
 
 #: src/games/papersecrets/PaperSecretsRules.tsx
 msgid "If time runs out before you write anything, the game answers for you."

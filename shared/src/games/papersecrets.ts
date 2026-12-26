@@ -55,6 +55,8 @@ export interface PaperSecretsLine {
   author: number;
   text: string;
   auto?: boolean;
+  /** Sent, but its author is changing it: it counts only if the time ends first. */
+  editing?: boolean;
 }
 
 export interface PaperSecretsState {
@@ -82,6 +84,8 @@ export interface PaperSecretsState {
 export type PaperSecretsMove =
   /** `round` and `step` (or `shown`) refuse what arrives once that question (or sheet) is over. */
   | { round: number; step: number; text: string }
+  /** Takes back the answer to change it, until everyone has sent theirs. */
+  | { round: number; step: number; edit: true }
   | { nav: 'next' | 'prev'; round: number; shown: number }
   /** The host shows or hides who wrote what, for everyone. */
   | { names: boolean };
@@ -97,8 +101,14 @@ export const paperSecretsCleanText = (raw: string) =>
     .slice(0, PAPERSECRETS_TEXT_MAX)
     .trim();
 
-const isReady = (s: PaperSecretsState, player: number) =>
-  s.sheets[s.round][paperSecretsSheet(player, s.step, s.players.length)][s.step] !== null;
+/** The answer of `player` to the current question, null until sent. */
+const currentLine = (s: PaperSecretsState, player: number) =>
+  s.sheets[s.round][paperSecretsSheet(player, s.step, s.players.length)][s.step];
+
+const isReady = (s: PaperSecretsState, player: number) => {
+  const line = currentLine(s, player);
+  return line !== null && !line.editing;
+};
 
 function withLine(s: PaperSecretsState, player: number, line: PaperSecretsLine): PaperSecretsState {
   const sheet = paperSecretsSheet(player, s.step, s.players.length);
@@ -176,6 +186,15 @@ export const papersecrets: TurnBasedGame<PaperSecretsState, PaperSecretsMove> = 
     if (me < 0) return fail(msg("You're not in this game"));
     if (s.phase === 'over') return fail(msg('The game is over'));
     const move = (typeof raw === 'object' && raw !== null ? raw : {}) as Record<string, unknown>;
+    if (move.edit === true) {
+      // The last answer can arrive just before the tap.
+      if (s.phase !== 'play' || move.round !== s.round || move.step !== s.step)
+        return fail(msg('Too late to change your answer'));
+      // A double tap is fine: the answer is already back.
+      return currentLine(s, me)
+        ? { ok: true, move: { round: s.round, step: s.step, edit: true } }
+        : fail(msg('Invalid move'));
+    }
     if (s.phase === 'reveal') {
       if (typeof move.names === 'boolean')
         return me === s.host
@@ -201,6 +220,7 @@ export const papersecrets: TurnBasedGame<PaperSecretsState, PaperSecretsMove> = 
     if ('names' in move) return { ...s, names: move.names, deadline: now + PAPERSECRETS_REVEAL_IDLE_MS };
     if ('nav' in move) return navigate(s, move.nav, now);
     const author = s.players.indexOf(player);
+    if ('edit' in move) return withLine(s, author, { ...currentLine(s, author)!, editing: true });
     const next = withLine(s, author, { author, text: move.text });
     return s.players.every((_, i) => isReady(next, i)) ? advance(next, now) : next;
   },
@@ -217,18 +237,24 @@ export const papersecrets: TurnBasedGame<PaperSecretsState, PaperSecretsMove> = 
     const at = papersecrets.deadline!(s);
     if (at === null || at > now) return s;
     if (s.phase === 'reveal') return navigate(s, 'next', now);
-    // Whoever sent nothing gets an answer of the game, so the story goes on.
+    // Whoever sent nothing gets an answer of the game, so the story goes on. Whoever was changing theirs keeps it.
     const fillers = PAPERSECRETS_FILLERS[isLang(s.lang) ? s.lang : DEFAULT_LANG][s.step];
     let next = s;
     s.players.forEach((_, author) => {
-      if (!isReady(s, author)) next = withLine(next, author, { author, text: randomItem(fillers), auto: true });
+      if (isReady(s, author)) return;
+      const sent = currentLine(s, author);
+      next = withLine(
+        next,
+        author,
+        sent ? { author, text: sent.text } : { author, text: randomItem(fillers), auto: true },
+      );
     });
     return advance(next, now);
   },
 };
 
 /** An answer as it is shown: without its author unless the host shows the names. */
-export type PaperSecretsViewLine = Omit<PaperSecretsLine, 'author'> & { author?: number };
+export type PaperSecretsViewLine = Omit<PaperSecretsLine, 'author' | 'editing'> & { author?: number };
 
 export interface PaperSecretsView {
   id: number;
@@ -242,6 +268,8 @@ export interface PaperSecretsView {
   phase: PaperSecretsState['phase'];
   /** Who has already answered this question. */
   ready: boolean[];
+  /** The viewer's own answer to this question, null until sent. */
+  mine: string | null;
   /** Time left for this question (ms), null outside it. */
   timeLeft: number | null;
   /** The sheet being unfolded for everyone, and its place in the reveal of the round. */
@@ -252,21 +280,23 @@ export interface PaperSecretsView {
   sheets: PaperSecretsViewLine[][][] | null;
 }
 
-/** What a player sees: no answer at all until the sheets are unfolded. */
+/** What a player sees: no answer but their own to the current question until the sheets are unfolded. */
 export function paperSecretsView(s: PaperSecretsState, viewer: PlayerId | null, now = Date.now()): PaperSecretsView {
   const playing = s.phase === 'play';
+  const me = viewer === null ? -1 : s.players.indexOf(viewer);
   const show = (lines: (PaperSecretsLine | null)[]): PaperSecretsViewLine[] =>
     (lines as PaperSecretsLine[]).map(({ author, ...line }) => (s.names ? { ...line, author } : line));
   return {
     id: s.id,
     players: s.players,
-    me: viewer === null ? -1 : s.players.indexOf(viewer),
+    me,
     host: s.host,
     rounds: s.rounds,
     round: s.round,
     step: s.step,
     phase: s.phase,
     ready: s.players.map((_, i) => playing && isReady(s, i)),
+    mine: playing && me >= 0 ? (currentLine(s, me)?.text ?? null) : null,
     timeLeft: playing ? Math.max(0, s.deadline - now) : null,
     shown: s.phase === 'reveal' ? { sheet: s.shown, lines: show(s.sheets[s.round][s.shown]) } : null,
     names: s.names,

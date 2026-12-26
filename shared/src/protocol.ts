@@ -294,6 +294,8 @@ export interface ClientToServer {
    * purpose: from any tab. Without, the player's seat in another tab is kept.
    */
   'room:leave': (p?: { code: string }) => void;
+  /** Whether the player would lose something by giving up their seats: a game, a marathon or a tournament under way. */
+  'room:stake': (ack: (r: Ack<{ atStake: boolean }>) => void) => void;
   /** The host changes the rule variants (not during the game). */
   'room:options': (p: { options: unknown }, ack: (r: Ack) => void) => void;
   /** The host hands the role over to another player in the room (not during the game). */
@@ -391,6 +393,8 @@ export interface ServerToClient {
   'game:stream': (p: { code: string; change: unknown }) => void;
   /** The room no longer exists (all players have left). */
   'room:closed': (code: string) => void;
+  /** The room player `id` (you) has a seat in, from any tab (null for none): on connecting and whenever it changes. */
+  'room:seat': (seat: { id: PlayerId; code: string | null }) => void;
   /** The player has a game to go back to, or no longer has one (null). */
   'game:away': (game: AwayGame | null) => void;
   /** Friends or requests changed: reload the list. */

@@ -7,8 +7,8 @@ import {
   paperSecretsCleanText,
   type PaperSecretsView,
 } from '@veroplay/shared';
-import { Check, CornerRightUp, Hourglass } from 'lucide-react';
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { Check, CornerRightUp, Hourglass, Pencil } from 'lucide-react';
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import useSessionStorageState from 'use-session-storage-state';
 import type { OnlineGameProps } from '..';
 import { playSound } from '../../audio';
@@ -70,7 +70,7 @@ function Playing({ view, name, sendMove }: { view: PaperSecretsView; name: Name;
           <Sheet view={view} sendMove={sendMove} />
         </>
       ) : (
-        <Waiting view={view} name={name} />
+        <Waiting view={view} name={name} sendMove={sendMove} />
       )}
     </>
   );
@@ -99,14 +99,14 @@ function ReadySeats({ view, name, onTable }: { view: PaperSecretsView; name: Nam
 /** What the player was writing: a reload brings it back. */
 const DRAFT = 'veroplay:papersecrets-draft';
 
-function useDraft(key: string) {
+function useDraft(key: string, sent: string | null) {
   const [saved, setDraft] = useSessionStorageState<{ key: string; text: string } | null>(DRAFT, { defaultValue: null });
-  return [saved?.key === key ? saved.text : '', (text: string) => setDraft({ key, text })] as const;
+  return [saved?.key === key ? saved.text : (sent ?? ''), (text: string) => setDraft({ key, text })] as const;
 }
 
 /** The sheet with the question: folding it sends the answer. */
 function Sheet({ view, sendMove }: { view: PaperSecretsView; sendMove: (move: unknown) => void }) {
-  const [text, setText] = useDraft(`${view.id}/${view.round}/${view.step}`);
+  const [text, setText] = useDraft(`${view.id}/${view.round}/${view.step}`, view.mine);
   const [folding, setFolding] = useState(false);
   const [folded, setFolded] = useState(false);
   const question = QUESTIONS[PAPERSECRETS_STEPS[view.step]];
@@ -125,7 +125,9 @@ function Sheet({ view, sendMove }: { view: PaperSecretsView; sendMove: (move: un
 
   // Once folded, or when the time ends, what is written is sent (the game answers for an empty
   // sheet), again and again until it arrives: then this sheet leaves the screen.
-  const sending = folded || (timeUp && !folding);
+  // A change not finished in time is not sent: the answer sent before stays.
+  const editing = view.mine !== null;
+  const sending = folded || (timeUp && !folding && !editing);
   const sentAt = useRef(0);
   useEffect(() => {
     if (!sending || !paperSecretsCleanText(latest.current.text)) return;
@@ -138,17 +140,29 @@ function Sheet({ view, sendMove }: { view: PaperSecretsView; sendMove: (move: un
     return () => clearInterval(id);
   }, [sending, sendMove]);
 
-  function submit(e: FormEvent) {
-    e.preventDefault();
+  function fold() {
     if (!ready || folding) return;
     setFolding(true);
     playSound('flip');
     setTimeout(() => setFolded(true), FOLD_MS);
   }
 
+  // Back on the sheet to change the answer: ready to type.
+  const input = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (editing) input.current?.focus();
+  }, [editing]);
+
+  // Enter only closes the phone's keyboard: the sheet is folded with the button (not a submit one), never by mistake.
+  function keepSheet(e: KeyboardEvent<HTMLInputElement>) {
+    if (e.key !== 'Enter' || e.nativeEvent.isComposing) return;
+    e.preventDefault();
+    e.currentTarget.blur();
+  }
+
   const left = PAPERSECRETS_TEXT_MAX - text.length;
   return (
-    <Form className={`ps-sheet${folding ? ' folding' : ''}`} onSubmit={submit}>
+    <Form className={`ps-sheet${folding ? ' folding' : ''}`} onSubmit={(e) => e.preventDefault()}>
       {/* The answers already written, folded away: only the creases show. */}
       <div className="ps-folds" aria-hidden>
         {Array.from({ length: view.step }, (_, i) => (
@@ -161,6 +175,7 @@ function Sheet({ view, sendMove }: { view: PaperSecretsView; sendMove: (move: un
           <TimerChip seconds={seconds} label={t`Time left`} />
         </div>
         <Field.Control
+          ref={input}
           className="ps-line"
           value={text}
           maxLength={PAPERSECRETS_TEXT_MAX}
@@ -169,11 +184,12 @@ function Sheet({ view, sendMove }: { view: PaperSecretsView; sendMove: (move: un
           readOnly={folding}
           placeholder={tr(question.example)}
           onValueChange={setText}
+          onKeyDown={keepSheet}
         />
         <p className="hint ps-left">{t`Characters left: ${left}`}</p>
       </Field.Root>
       <div className="ps-actions">
-        <Button type="submit" className="btn primary" disabled={!ready || folding}>
+        <Button className="btn primary" disabled={!ready || folding} onClick={fold}>
           {t`End your turn`} <CornerRightUp size={18} />
         </Button>
       </div>
@@ -182,7 +198,7 @@ function Sheet({ view, sendMove }: { view: PaperSecretsView; sendMove: (move: un
 }
 
 /** After folding (or on a spectator screen): who is still writing. */
-function Waiting({ view, name }: { view: PaperSecretsView; name: Name }) {
+function Waiting({ view, name, sendMove }: { view: PaperSecretsView; name: Name; sendMove: (move: unknown) => void }) {
   const seconds = useCountdown(view.timeLeft, view);
   const ready = view.ready.filter(Boolean).length;
   const total = view.players.length;
@@ -199,6 +215,11 @@ function Waiting({ view, name }: { view: PaperSecretsView; name: Name }) {
           <span key={i} />
         ))}
       </div>
+      {view.me >= 0 && (
+        <Button className="btn ps-edit" onClick={() => sendMove({ round: view.round, step: view.step, edit: true })}>
+          <Pencil size={18} /> {t`Edit answer`}
+        </Button>
+      )}
       <ReadySeats view={view} name={name} />
     </div>
   );
