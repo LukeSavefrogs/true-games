@@ -5,6 +5,7 @@ const fake = vi.hoisted(() => ({
   handlers: {} as Record<string, (p: unknown) => void>,
   left: [] as (string | undefined)[],
   switchPlayer: () => {},
+  account: null as object | null,
   playing: false,
   connects: 0,
   stored: {} as Record<string, string>,
@@ -15,7 +16,11 @@ vi.mock('./socket', () => ({
   leaveRoom: (code?: string) => fake.left.push(code),
   connectOnce: () => fake.connects++,
 }));
-vi.mock('./account', () => ({ beforeSwitchingPlayer: (listener: () => void) => (fake.switchPlayer = listener) }));
+vi.mock('./account', () => ({
+  beforeSwitchingPlayer: (listener: () => void) => (fake.switchPlayer = listener),
+  currentAccount: () => fake.account,
+  accountFailed: () => false,
+}));
 vi.mock('./friends', () => ({ setPlaying: (playing: boolean) => (fake.playing = playing) }));
 vi.stubGlobal('sessionStorage', {
   getItem: (key: string) => fake.stored[key] ?? null,
@@ -36,7 +41,7 @@ const waiting = { code: 'ABCD', gameId: 'tictactoe', me: 'me', waiting: true } a
 
 beforeEach(async () => {
   vi.resetModules();
-  Object.assign(fake, { left: [], playing: false, connects: 0, stored: {} });
+  Object.assign(fake, { left: [], account: null, playing: false, connects: 0, stored: {} });
   game = await load();
 });
 
@@ -130,16 +135,34 @@ it('remembers the room while the server is being updated, and on its own page', 
   vi.useRealTimers();
 });
 
-it('signing in or out leaves a waiting room, not a game', () => {
+const playing = { code: 'ABCD', gameId: 'tictactoe', me: 'me' } as const;
+
+it.each([null, {}])('signing in or out leaves a waiting room (account: %o)', (account) => {
+  fake.account = account;
   game.setActiveGame(waiting);
   fake.switchPlayer();
   expect(fake.left).toEqual(['ABCD']);
   expect(game.currentActiveGame()).toBeNull();
+});
 
-  const playing = { code: 'ABCD', gameId: 'tictactoe', me: 'me' } as const;
+it('signing in as a guest gives up the game: nobody could go back to it', () => {
+  seat('ABCD');
   game.setActiveGame(playing);
   fake.switchPlayer();
-  seat(null, 'account');
   expect(fake.left).toEqual(['ABCD']);
+  expect(game.currentActiveGame()).toBeNull();
+  expect(fake.playing).toBe(false);
+});
+
+it('signing out and in again goes back to the game', () => {
+  seat('ABCD');
+  game.setActiveGame(playing);
+  fake.account = {};
+  fake.switchPlayer();
+  seat(null, 'guest');
+  fake.account = null;
+  fake.switchPlayer();
+  seat('ABCD');
+  expect(fake.left).toEqual([]);
   expect(game.currentActiveGame()).toEqual(playing);
 });

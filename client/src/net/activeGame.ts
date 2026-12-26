@@ -1,6 +1,6 @@
 import type { AwayGame, GameId, PlayerId, RoomView } from '@veroplay/shared';
 import { useSyncExternalStore } from 'react';
-import { beforeSwitchingPlayer } from './account';
+import { accountFailed, beforeSwitchingPlayer, currentAccount } from './account';
 import { setPlaying } from './friends';
 import { connectOnce, leaveRoom, socket } from './socket';
 
@@ -85,9 +85,13 @@ socket.on('server:restarting', () => void (updatedAt = Date.now()));
 /** The room of the page you are on, if you lost your seat in it: the page may still join it again. */
 let lost: string | null = null;
 
+/** The player this tab is connected as. */
+let you: PlayerId | null = null;
+
 // You can lose your seat while elsewhere: away for too long, or in another room from another tab.
 socket.on('room:seat', ({ id, code }) => {
-  // Of another player: you signed in or out during a game, and may go back to it.
+  you = id;
+  // Of another player: you signed out during a game, and may sign in again to go back to it.
   if (!state || id !== state.me) return;
   if (state.code === code) lost = null;
   else if (Date.now() - updatedAt < UPDATE_MS) return;
@@ -127,7 +131,10 @@ export function leaveIdleRoom() {
   if (!state) leaveRoom();
 }
 
-// As another player you'd leave your seat taken in a waiting room. A game goes on: you may sign in again.
+// As another player you'd leave your seat taken in a waiting room, or in a game where nobody could take it back:
+// signing in replaces the guest for good. Signing out keeps the game, to go back to it by signing in again.
 beforeSwitchingPlayer(() => {
-  if (state && !isPlaying(state)) leaveGame(state.code);
+  if (!state) return;
+  const guest = currentAccount() === null && !accountFailed() && state.me === you;
+  if (guest || !isPlaying(state)) leaveGame(state.code);
 });
