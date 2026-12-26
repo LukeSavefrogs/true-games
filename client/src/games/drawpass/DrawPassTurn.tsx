@@ -9,10 +9,11 @@ import {
   type DrawPassStroke,
   type DrawPassView,
 } from '@veroplay/shared';
-import { Send } from 'lucide-react';
+import { Send, ZoomIn } from 'lucide-react';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import type { CanvasPath } from 'react-sketch-canvas';
 import useSessionStorageState from 'use-session-storage-state';
+import { Dialog } from '../../components/Dialog';
 import { TimerChip } from '../../components/TimerChip';
 import { Button } from '../../components/ui/Button';
 import { Drawing, fromPath } from './DrawPassPaper';
@@ -81,6 +82,7 @@ function TextTurn({ view, sendMove }: TurnProps) {
   const seconds = useTurnEnd(view, send);
   const strokes = view.task?.kind === 'drawing' ? view.task.strokes : null;
   const first = view.turn === 0;
+  const macaron = view.mode === 'macaron';
   const left = DRAWPASS_TEXT_MAX - text.length;
 
   function submit(e: FormEvent) {
@@ -91,11 +93,17 @@ function TextTurn({ view, sendMove }: TurnProps) {
   return (
     <Form className="card stack dp-turn" onSubmit={submit}>
       <div className="dp-head">
-        <h2>{first ? t`Write a sentence for others to draw` : t`What does it show?`}</h2>
+        <h2>
+          {first ? t`Write a sentence for others to draw` : macaron ? t`Which word is it?` : t`What does it show?`}
+        </h2>
         <TimerChip seconds={seconds} label={t`Time left`} />
       </div>
       {!first && !strokes && (
-        <p className="dp-missing">{t`The player before you ran out of time to draw: write any sentence you like.`}</p>
+        <p className="dp-missing">
+          {macaron
+            ? t`Nobody drew anything in time: write any word you like.`
+            : t`The player before you ran out of time to draw: write any sentence you like.`}
+        </p>
       )}
       <div className="dp-work">
         {strokes && <Drawing strokes={strokes} label={t`Drawing to guess`} />}
@@ -143,24 +151,46 @@ function DrawTurn({ view, sendMove }: TurnProps) {
   const seconds = useTurnEnd(view, send);
   const hurry = seconds <= DRAWPASS_WARNING_SECONDS;
   const text = view.task?.kind === 'text' ? view.task.text : null;
+  const model = view.task?.kind === 'drawing' ? view.task.strokes : null;
 
   return (
     <div className={`card stack dp-turn${hurry ? ' hurry' : ''}`}>
       <div className="dp-head">
-        <h2>{text === null ? t`Draw whatever you like` : t`Draw this`}</h2>
+        <h2>{model ? t`Copy this drawing` : text === null ? t`Draw whatever you like` : t`Draw this`}</h2>
         {hurry && <strong className="dp-hurry" role="status">{t`Time is running out!`}</strong>}
         <TimerChip seconds={seconds} label={t`Time left`} />
       </div>
-      {text === null ? (
+      {model ? null : text === null ? (
         <p className="dp-missing">{t`The player before you ran out of time to write: draw whatever you like.`}</p>
       ) : (
         <p className="dp-sentence">{text}</p>
       )}
-      <DrawPassSheet restored={restored} onChange={onChange}>
+      <DrawPassSheet restored={restored} onChange={onChange} model={model && <Model strokes={model} />}>
         <Button className="btn primary" disabled={empty} onClick={send}>
           <Send size={18} /> {t`Send`}
         </Button>
       </DrawPassSheet>
     </div>
+  );
+}
+
+/** The drawing to copy: small beside the sheet, a tap opens it big. */
+function Model({ strokes }: { strokes: DrawPassStroke[] }) {
+  const [open, setOpen] = useState(false);
+  const label = t`Drawing to copy`;
+  return (
+    <>
+      <Button className="dp-model" onClick={() => setOpen(true)}>
+        <Drawing strokes={strokes} label={label} />
+        <span className="with-icon">
+          <ZoomIn size={18} /> {t`Enlarge`}
+        </span>
+      </Button>
+      {open && (
+        <Dialog title={label} className="dp-picture" onClose={() => setOpen(false)}>
+          <Drawing strokes={strokes} label={label} />
+        </Dialog>
+      )}
+    </>
   );
 }
