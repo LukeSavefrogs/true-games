@@ -3256,6 +3256,11 @@ msgstr "Separadas por comas. Se añaden a las del juego, y los demás no las ven
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/drawpass-guess.ts
+msgid "Only the host can show the drawings"
+msgstr "Solo el anfitrión puede mostrar los dibujos"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/drawpass-guess.ts
 msgid "It's not your turn to draw"
 msgstr "No te toca dibujar"
 
@@ -5055,15 +5060,43 @@ msgstr "Duración de la partida: {time}"
 msgid "Rules"
 msgstr "Reglas"
 
-#: src/components/InstallBanner.tsx
-msgid "Install TRUESAVE to open it like an app, even in full screen."
-msgstr "Instala TRUESAVE para abrirlo como una app, incluso a pantalla completa."
+#: src/components/ImageDialog.tsx
+msgid "Image not created, try again"
+msgstr "Imagen no creada, inténtalo de nuevo"
 
+#: src/components/ImageDialog.tsx
+#: src/games/drawpass/DrawPassGallery.tsx
+#: src/games/papersecrets/PaperSecretsStories.tsx
+msgid "Export as image"
+msgstr "Exportar como imagen"
+
+#: src/components/ImageDialog.tsx
+msgid "Download"
+msgstr "Descargar"
+
+#: src/components/ImageDialog.tsx
+msgid "Image not shared: download it instead"
+msgstr "Imagen no compartida: descárgala"
+
+#: src/components/ImageDialog.tsx
 #: src/components/InstallBanner.tsx
-#: src/games/papersecrets/StoryImageDialog.tsx
 #: src/pages/RoomPage.tsx
 msgid "Share"
 msgstr "Compartir"
+
+#: src/components/ImageDialog.tsx
+#: src/components/LoadingScreen.tsx
+#: src/components/Missions.tsx
+#: src/games/lazyGame.tsx
+#: src/pages/AccountPage.tsx
+#: src/pages/ChangelogPage.tsx
+#: src/pages/UserPage.tsx
+msgid "Loading…"
+msgstr "Cargando…"
+
+#: src/components/InstallBanner.tsx
+msgid "Install TRUESAVE to open it like an app, even in full screen."
+msgstr "Instala TRUESAVE para abrirlo como una app, incluso a pantalla completa."
 
 #: src/components/InstallBanner.tsx
 msgid "Install TRUESAVE: tap"
@@ -5161,16 +5194,6 @@ msgstr "{current}/{needed} puntos para el nivel {next}"
 #: src/components/Level.tsx
 msgid "Progress towards level {next}"
 msgstr "Progreso hacia el nivel {next}"
-
-#: src/components/LoadingScreen.tsx
-#: src/components/Missions.tsx
-#: src/games/lazyGame.tsx
-#: src/games/papersecrets/StoryImageDialog.tsx
-#: src/pages/AccountPage.tsx
-#: src/pages/ChangelogPage.tsx
-#: src/pages/UserPage.tsx
-msgid "Loading…"
-msgstr "Cargando…"
 
 #: src/components/LoadingScreen.tsx
 msgid "You're offline: you can play on this device."
@@ -10241,18 +10264,35 @@ msgid "Time ran out: there's nothing here."
 msgstr "Se acabó el tiempo: aquí no hay nada."
 
 #: src/games/drawpass/DrawPassAlbums.tsx
+#: src/games/drawpass/DrawPassGallery.tsx
 #: src/games/drawpass/SketchGuess.tsx
 msgid "Drawing by {author}"
 msgstr "Dibujo de {author}"
+
+#: src/games/drawpass/DrawPassAlbums.tsx
+msgctxt "final show"
+msgid "Skip"
+msgstr "Saltar"
+
+#: src/games/drawpass/DrawPassAlbums.tsx
+#: src/games/drawpass/DrawPassGallery.tsx
+#: src/games/papersecrets/PaperSecretsStories.tsx
+msgid "Previous"
+msgstr "Anterior"
+
+#: src/games/drawpass/DrawPassAlbums.tsx
+#: src/games/drawpass/DrawPassGallery.tsx
+msgctxt "album"
+msgid "Next"
+msgstr "Siguiente"
 
 #: src/games/drawpass/DrawPassAlbums.tsx
 msgid "{owner}'s album"
 msgstr "El álbum de {owner}"
 
 #: src/games/drawpass/DrawPassAlbums.tsx
-#: src/games/papersecrets/PaperSecretsStories.tsx
-msgid "Previous"
-msgstr "Anterior"
+msgid "{host} turns the pages for everyone."
+msgstr "{host} pasa las páginas para todos."
 
 #: src/games/drawpass/DrawPassAlbums.tsx
 #: src/games/papersecrets/PaperSecretsStories.tsx
@@ -10260,13 +10300,18 @@ msgid "Finish"
 msgstr "Fin"
 
 #: src/games/drawpass/DrawPassAlbums.tsx
-msgctxt "album"
-msgid "Next"
-msgstr "Siguiente"
+msgid "{host} shows the drawings to everyone."
+msgstr "{host} muestra los dibujos a todos."
 
 #: src/games/drawpass/DrawPassAlbums.tsx
-msgid "{host} turns the pages for everyone."
-msgstr "{host} pasa las páginas para todos."
+msgid "Ranking"
+msgstr "Clasificación"
+
+#: src/games/drawpass/DrawPassAlbums.tsx
+#: src/games/drawpass/DrawPassGallery.tsx
+#: src/games/drawpass/SketchGuess.tsx
+msgid "All the drawings"
+msgstr "Todos los dibujos"
 
 #: src/games/drawpass/DrawPassAlbums.tsx
 msgid "All the albums"
@@ -10387,8 +10432,12 @@ msgid "Classic: nobody wins. At the end the host turns the pages of the albums f
 msgstr "Clásica: no gana nadie. Al final el anfitrión pasa las páginas de los álbumes para todos, un paso cada vez. En línea todos reciben los mismos puntos, como en un empate."
 
 #: src/games/drawpass/DrawPassRules.tsx
-msgid "Sketch & Guess: whoever has the most points at the end of the rounds wins."
-msgstr "Sketch & Guess: gana quien tiene más puntos al final de las rondas."
+msgid "Sketch & Guess: whoever has the most points at the end of the rounds wins. Before the ranking, the host shows the drawings to everyone."
+msgstr "Sketch & Guess: gana quien tiene más puntos al final de las rondas. Antes de la clasificación, el anfitrión muestra los dibujos a todos."
+
+#: src/games/drawpass/DrawPassRules.tsx
+msgid "In both modes, at the end you can look at all the drawings again."
+msgstr "En los dos modos, al final podéis volver a ver todos los dibujos."
 
 #: src/games/drawpass/DrawPassSheet.tsx
 msgid "Drawing sheet"
@@ -13412,9 +13461,8 @@ msgid "“{text}”"
 msgstr "«{text}»"
 
 #: src/games/papersecrets/PaperSecretsStories.tsx
-#: src/games/papersecrets/StoryImageDialog.tsx
-msgid "Export as image"
-msgstr "Exportar como imagen"
+msgid "The sheet with the story"
+msgstr "El papel con la historia"
 
 #: src/games/papersecrets/PaperSecretsStories.tsx
 msgid "{owner}'s sheet"
@@ -13455,22 +13503,6 @@ msgstr "Rondas"
 #: src/games/papersecrets/PaperSecretsStories.tsx
 msgid "Round {n}"
 msgstr "Ronda {n}"
-
-#: src/games/papersecrets/StoryImageDialog.tsx
-msgid "Image not created, try again"
-msgstr "Imagen no creada, inténtalo de nuevo"
-
-#: src/games/papersecrets/StoryImageDialog.tsx
-msgid "The sheet with the story"
-msgstr "El papel con la historia"
-
-#: src/games/papersecrets/StoryImageDialog.tsx
-msgid "Download"
-msgstr "Descargar"
-
-#: src/games/papersecrets/StoryImageDialog.tsx
-msgid "Image not shared: download it instead"
-msgstr "Imagen no compartida: descárgala"
 
 #: src/games/papersecrets/paperSecretsTexts.ts
 msgid "Who? (him)"
@@ -15829,8 +15861,8 @@ msgid "If you leave, you lose the match and you're out of the tournament."
 msgstr "Si sales, pierdes el duelo y quedas fuera del torneo."
 
 #: src/pages/RoomPage.tsx
-msgid "You are out of the game: if you leave, the others keep playing."
-msgstr "Estás fuera de la partida: si sales, los demás siguen jugando."
+msgid "If you leave, the others go on without you."
+msgstr "Si sales, los demás siguen sin ti."
 
 #: src/pages/UserPage.tsx
 msgid "Hidden profile"

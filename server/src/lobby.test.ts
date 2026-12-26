@@ -1084,6 +1084,38 @@ describe('drawpass', () => {
       for (const p of ['host', 'b', 'c']) lobby.rematch(p, true);
     }
   });
+
+  it.each(['classic', 'guess'])('goes on when someone leaves during the final show (%s)', (mode) => {
+    const { hooks, lobby } = setup();
+    const room = created(lobby, 'drawpass');
+    for (const p of ['b', 'c']) join(lobby, room, p);
+    lobby.setOptions('host', { mode });
+    lobby.start('host');
+    const phase = () => (room.state as { phase: string }).phase;
+    const dot = [{ c: 1, w: 0, p: [1, 1] }];
+    if (mode === 'classic') {
+      for (let turn = 0; turn < 3; turn++)
+        for (const p of ['host', 'b', 'c']) lobby.move(p, turn === 1 ? { turn, strokes: dot } : { turn, text: p });
+    } else {
+      room.state = {
+        ...(room.state as object),
+        phase: 'reveal',
+        at: 0,
+        drawings: [{ author: 0, text: 'a', strokes: dot }],
+      };
+    }
+    expect(phase()).toBe('reveal');
+    lobby.leave('b');
+    expect([room.status, phase()]).toEqual(['playing', 'reveal']);
+    expect(room.view('c').gone).toEqual([expect.objectContaining({ id: 'b', name: 'b' })]);
+    // Even without the host the end comes, by itself.
+    lobby.leave('host');
+    expect(room.status).toBe('playing');
+    vi.advanceTimersByTime(4 * 60_000);
+    expect(room.status).toBe('finished');
+    expect(hooks.finished).toHaveBeenCalledOnce();
+    expect(Object.keys(room.awarded!).sort()).toEqual(['b', 'c', 'host']);
+  });
 });
 
 describe('game states', () => {

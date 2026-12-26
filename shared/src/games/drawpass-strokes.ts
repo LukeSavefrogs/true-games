@@ -32,6 +32,13 @@ export interface DrawPassStroke {
   p: number[];
 }
 
+/** A finished drawing, with what its author had to draw: null if they had nothing to go by. */
+export interface DrawPassPicture {
+  author: number;
+  text: string | null;
+  strokes: DrawPassStroke[];
+}
+
 /** Drops the points too close to the one before, always keeping the first and, with `end`, the last. */
 export function thin(points: readonly { x: number; y: number }[], gap: number, end = true): number[] {
   const clamp = (v: number) => Math.min(DRAWPASS_SIZE, Math.max(0, Math.round(v)));
@@ -44,16 +51,34 @@ export function thin(points: readonly { x: number; y: number }[], gap: number, e
   return out;
 }
 
-/** Makes a drawing small enough to send: whole coordinates, and fewer points the longer it is. */
+/**
+ * Makes a drawing small enough to send: whole coordinates, and fewer points the longer it is.
+ * `max` must leave two points for each stroke.
+ */
 export function drawPassPack(
   strokes: readonly { c: number; w: number; points: readonly { x: number; y: number }[] }[],
+  max = DRAWPASS_MAX_POINTS,
 ): DrawPassStroke[] {
   const list = strokes.filter((s) => s.points.length > 0).slice(0, DRAWPASS_MAX_STROKES);
   for (let gap = 3; ; gap *= 1.5) {
     const packed = list.map(({ c, w, points }) => ({ c, w, p: thin(points, gap) }));
-    if (packed.reduce((n, s) => n + s.p.length / 2, 0) <= DRAWPASS_MAX_POINTS) return packed;
+    if (packed.reduce((n, s) => n + s.p.length / 2, 0) <= max) return packed;
   }
 }
+
+/** Points of a drawing kept for the end of the game, when they are all sent together. */
+const KEPT_POINTS = DRAWPASS_MAX_STROKES * 2;
+
+/** A lighter copy of a finished drawing. */
+export const drawPassKeep = (strokes: readonly DrawPassStroke[]): DrawPassStroke[] =>
+  drawPassPack(
+    strokes.map(({ c, w, p }) => ({
+      c,
+      w,
+      points: Array.from({ length: p.length / 2 }, (_, i) => ({ x: p[i * 2], y: p[i * 2 + 1] })),
+    })),
+    KEPT_POINTS,
+  );
 
 /** Checks the points of a stroke from outside: null if they aren't valid. */
 export function readPoints(raw: unknown): number[] | null {

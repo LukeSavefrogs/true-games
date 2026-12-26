@@ -2,13 +2,13 @@ import { ph, t } from '@lingui/core/macro';
 import { PAPERSECRETS_STEPS, type PaperSecretsView, type PaperSecretsViewLine } from '@veroplay/shared';
 import { ChevronLeft, ChevronRight, Eye, EyeOff, ImageDown, PartyPopper } from 'lucide-react';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { elementImage } from '../../components/elementImage';
+import { ImageDialog } from '../../components/ImageDialog';
 import { SwitchTabs } from '../../components/ui/SwitchTabs';
 import { playSound } from '../../audio';
 import { tr } from '../../i18n';
 import type { Name } from './PaperSecretsOnline';
 import { QUESTIONS } from './paperSecretsTexts';
-import { StoryImageDialog } from './StoryImageDialog';
-import { paperImage } from './storyImage';
 import { Button } from '../../components/ui/Button';
 
 /**
@@ -71,10 +71,10 @@ function Paper({
       <div className="ps-paper" ref={paper}>
         <Story key={id} lines={lines} name={name} unfold={unfold} />
       </div>
-      <Button className="ps-export" onClick={() => setImage(paperImage(paper.current!, file))}>
+      <Button className="ps-export" onClick={() => setImage(elementImage(paper.current!, file))}>
         <ImageDown size={16} /> {t`Export as image`}
       </Button>
-      {image && <StoryImageDialog image={image} onClose={() => setImage(null)} />}
+      {image && <ImageDialog image={image} alt={t`The sheet with the story`} onClose={() => setImage(null)} />}
     </>
   );
 }

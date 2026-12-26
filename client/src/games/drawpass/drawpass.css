@@ -9,7 +9,7 @@
   max-width: max(240px, min(100%, 100dvh - 23.5rem));
   margin-inline: auto;
 }
-.dp-reveal .dp-paper {
+.dp-reveal .dp-stuck {
   max-width: max(240px, min(100%, 100dvh - 17rem));
   margin-inline: auto;
 }
@@ -301,21 +301,387 @@
   grid-template-columns: 1fr 1fr;
   gap: 0.6rem;
 }
+/* Paper dividers that stick out from behind the page: the open one is pulled up. */
 .dp-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: 0 0.3rem;
+  padding: 0.3rem 0.8rem 0 0.5rem;
+  margin-bottom: -1.05rem;
 }
 .dp-tabs button {
-  padding: 0.4rem 0.9rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--bg-2);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  max-width: 100%;
+  min-height: 2.9rem;
+  padding: 0.3rem 0.85rem 0.8rem;
+  margin-top: -0.35rem;
+  border: 1px solid rgb(84 60 20 / 0.25);
+  border-radius: 9px 9px 0 0;
+  background: var(--paper), var(--divider);
+  box-shadow: 0 -1px 3px rgb(60 42 12 / 0.18);
+  color: #54442b;
+  font-family: "Shantell Sans", system-ui, sans-serif;
+  overflow-wrap: anywhere;
 }
-.dp-tabs button[aria-pressed="true"] {
-  background: var(--lavender);
+.dp-tabs button:nth-child(5n + 1) {
+  --divider: #f3e3a4;
+}
+.dp-tabs button:nth-child(5n + 2) {
+  --divider: #f4ccd0;
+}
+.dp-tabs button:nth-child(5n + 3) {
+  --divider: #cde3c0;
+}
+.dp-tabs button:nth-child(5n + 4) {
+  --divider: #c6dcec;
+}
+.dp-tabs button:nth-child(5n) {
+  --divider: #dccff0;
+}
+.dp-tabs button.active {
+  z-index: 1;
+  translate: 0 -0.3rem;
+  background: var(--paper), #fffbea;
+  box-shadow:
+    inset 0 4px 0 var(--divider),
+    0 -2px 6px rgb(60 42 12 / 0.35);
   color: var(--ink);
   font-weight: 700;
+}
+.dp-tabs + * > .dp-page {
+  z-index: 2;
+}
+/* On a phone, one row that scrolls: it fades on the side where there is more. */
+@media (max-width: 40rem), (max-height: 30rem) {
+  .dp-tabs {
+    position: relative;
+    flex-wrap: nowrap;
+    padding-top: 0.85rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .dp-tabs button {
+    flex: none;
+    margin-top: 0;
+    white-space: nowrap;
+  }
+  @supports (animation-timeline: scroll()) {
+    .dp-tabs {
+      mask-image: linear-gradient(
+        90deg,
+        transparent,
+        #000 var(--fade-left) calc(100% - var(--fade-right)),
+        transparent
+      );
+      animation: dp-tabs-fade linear;
+      animation-timeline: scroll(self inline);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .dp-tabs {
+      scroll-behavior: smooth;
+    }
+  }
+}
+/* Lengths, so that they can change little by little; with nothing to scroll there is no fade. */
+@property --fade-left {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --fade-right {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@keyframes dp-tabs-fade {
+  0% {
+    --fade-left: 0px;
+    --fade-right: 2rem;
+  }
+  15%,
+  85% {
+    --fade-left: 2rem;
+    --fade-right: 2rem;
+  }
+  100% {
+    --fade-left: 2rem;
+    --fade-right: 0px;
+  }
+}
+
+/*
+ * The albums are of rough paper, light in the dark theme too, with the sheets
+ * stuck on by hand (see Stuck.tsx).
+ */
+.dp-page,
+.dp-reveal {
+  --page-ink: #54442b;
+  color: var(--page-ink);
+  background: var(--paper), #e6d2ab;
+}
+.dp-reveal {
+  border-color: #c9ae7c;
+}
+.dp-reveal :is(h2, .hint) {
+  color: var(--page-ink);
+}
+.dp-reveal .btn:not(.primary) {
+  color: var(--text);
+}
+:is(.dp-page, .dp-reveal) .dp-missing {
+  border-color: #a98d5b;
+}
+/* Never under the tape. */
+:is(.dp-page, .dp-reveal) figcaption {
+  position: relative;
+  z-index: 2;
+}
+/* Bound on the left with a thread through the holes, over the edges of the pages below. */
+.dp-page {
+  position: relative;
+  display: grid;
+  gap: 1.1rem 0.9rem;
+  padding: 1.1rem 0.9rem 1.1rem 2.1rem;
+  border-radius: 4px 10px 10px 4px;
+  box-shadow:
+    inset 1.5rem 0 1rem -1rem rgb(84 60 20 / 0.35),
+    2px 2px 0 #d3ba8a,
+    4px 4px 0 #bfa472,
+    0 8px 20px rgb(45 40 67 / 0.2);
+}
+.dp-page::before {
+  content: "";
+  position: absolute;
+  inset: 0.9rem auto 0.9rem 0.55rem;
+  width: 0.6rem;
+  background:
+    radial-gradient(circle at 50% 0.5rem, #6d5533 0.16rem, transparent 0.19rem) 0 0 / 100% 2rem repeat-y,
+    linear-gradient(#fdf6e3 0 0) 50% 0 / 2px 100% no-repeat;
+}
+.dp-page.dp-album {
+  gap: 1.4rem;
+}
+.dp-stuck {
+  position: relative;
+  display: block;
+  width: 100%;
+  transform: translate(var(--dx), var(--dy)) rotate(var(--tilt));
+}
+/* Bigger sheets, smaller angles. */
+.dp-album .dp-stuck,
+.dp-reveal .dp-stuck {
+  transform: translate(var(--dx), 0) rotate(calc(var(--tilt) * 0.5));
+}
+/* Shown to everyone: the sheet is laid on the page, then taped, without making the screen wider. */
+.dp-reveal {
+  overflow: clip;
+  overflow-clip-margin: 0.9rem;
+}
+/* As tall without the button to skip, on the last page. */
+.dp-reveal .dp-head {
+  min-height: 2.2rem;
+}
+.dp-reveal .dp-step {
+  animation: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dp-reveal .dp-stuck {
+    animation: dp-stick 0.35s ease-out;
+  }
+  .dp-reveal .dp-stuck::before {
+    animation: dp-tape 0.18s 0.35s ease-out backwards;
+  }
+  .dp-reveal .dp-stuck::after {
+    animation: dp-tape 0.18s 0.48s ease-out backwards;
+  }
+}
+@keyframes dp-stick {
+  from {
+    opacity: 0;
+    scale: 1.06;
+    rotate: 2deg;
+  }
+}
+@keyframes dp-tape {
+  from {
+    opacity: 0;
+    scale: 1.3;
+  }
+}
+.dp-stuck :is(.dp-paper, .dp-sentence) {
+  border-radius: 2px 5px 3px 6px / 5px 2px 6px 3px;
+  box-shadow:
+    0 0 0 1px rgb(84 60 20 / 0.12),
+    1px 3px 6px rgb(60 42 12 / 0.35);
+}
+.dp-stuck .dp-sentence {
+  display: block;
+  background: var(--paper), #fffbea;
+  font-family: "Shantell Sans", system-ui, sans-serif;
+}
+.dp-stuck::before,
+.dp-stuck::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  width: clamp(2.2rem, 26%, 3.6rem);
+  height: clamp(0.8rem, 10%, 1.1rem);
+  background:
+    linear-gradient(90deg, rgb(255 255 255 / 0.25), transparent 20% 80%, rgb(255 255 255 / 0.25)),
+    rgb(244 226 160 / 0.78);
+  box-shadow: 0 1px 2px rgb(60 42 12 / 0.25);
+  /* Torn at both ends. */
+  clip-path: polygon(0 0, 100% 0, 97% 20%, 100% 40%, 97% 60%, 100% 80%, 97% 100%, 0 100%, 3% 80%, 0 60%, 3% 40%, 0 20%);
+  pointer-events: none;
+}
+.tape-top::before {
+  top: -0.5rem;
+  left: var(--tape-x);
+  rotate: var(--tape-a);
+}
+.tape-top::after {
+  display: none;
+}
+.tape-corners::before {
+  top: 0.15rem;
+  left: -0.8rem;
+  rotate: calc(-42deg + var(--tape-a));
+}
+.tape-corners::after {
+  right: -0.8rem;
+  bottom: -0.1rem;
+  rotate: calc(-42deg + var(--tape-b));
+}
+.tape-sides::before {
+  top: 0.15rem;
+  left: -0.8rem;
+  rotate: calc(-40deg + var(--tape-a));
+}
+.tape-sides::after {
+  top: 0.15rem;
+  right: -0.8rem;
+  rotate: calc(40deg + var(--tape-b));
+}
+
+/* All the drawings of a game, small. */
+.dp-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6.8rem, 1fr));
+  margin: 0;
+  list-style: none;
+}
+.dp-gallery li,
+.dp-gallery button {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem 0;
+  min-width: 0;
+}
+.dp-gallery button {
+  width: 100%;
+  padding: 0.3rem;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  color: inherit;
+  text-align: center;
+}
+.dp-gallery li {
+  text-align: center;
+}
+.dp-gallery b {
+  font-family: "Shantell Sans", system-ui, sans-serif;
+  line-height: 1.2;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
+}
+.dp-gallery small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dp-save {
+  align-self: center;
+  display: flex;
+  margin: 1rem auto 0;
+}
+/* Out of sight, only to make the image. */
+.dp-export {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+.dp-export > div {
+  width: calc(var(--columns) * 11.5rem + 5rem);
+  padding: 1rem 1.2rem 1.4rem;
+  background: #f7efe0;
+}
+.dp-export > .one {
+  width: 30rem;
+}
+.dp-export > .one b {
+  font-size: 1.5rem;
+}
+.dp-export h2 {
+  margin: 0 0 0.7rem;
+  color: #54442b;
+}
+.dp-export .dp-gallery {
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+}
+.dp-export :is(b, small) {
+  display: block;
+  overflow: visible;
+  white-space: normal;
+}
+.dp-picture .window-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.8rem;
+}
+.dp-picture .dp-paper {
+  max-width: max(200px, min(100%, 100dvh - 22.5rem));
+  margin-inline: auto;
+}
+.dp-picture .dp-save {
+  margin-top: 0;
+}
+.dp-picture .dp-nav {
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.3rem;
+}
+.dp-picture .dp-nav .btn {
+  padding-inline: 0.3rem;
+}
+/* A phone on its side: the words and the buttons beside the drawing. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .dp-picture {
+    width: min(92vw, 640px);
+  }
+  .dp-picture .window-body {
+    grid-template: auto auto 1fr / max(180px, 100dvh - 9rem) minmax(0, 1fr);
+  }
+  .dp-picture .dp-paper {
+    grid-area: 1 / 1 / -1 / 2;
+    max-width: none;
+  }
+  .dp-picture :is(.dp-sentence, .dp-save, .dp-nav) {
+    grid-column: 2;
+  }
+  .dp-picture .dp-nav {
+    align-self: end;
+  }
 }
 
 .dp-example .dp-paper {
@@ -360,13 +726,23 @@
 .watch .dp-area:has(.dp-summary) {
   width: min(62vw, 88vh);
 }
-.watch .dp-summary {
-  display: grid;
+.watch .dp-album {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: end;
 }
-.watch .dp-summary > :not(.dp-step) {
-  grid-column: 1 / -1;
+.watch .dp-page {
+  gap: 0.8rem;
+}
+.watch .dp-page figcaption {
+  overflow: hidden;
+  font-size: 0.75em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.watch .dp-gallery li {
+  gap: 0.3rem;
+  font-size: 0.8em;
+  line-height: 1.2;
 }
 .watch .dp-summary :is(.dp-sentence, .dp-missing) {
   padding: 5cqi;
@@ -384,9 +760,24 @@
     width: 92vw;
   }
 }
+/* Six drawings at a time, all in sight. */
+.watch .dp-area:has(.dp-gallery) {
+  width: min(62vw, 72vh);
+}
+.watch .dp-gallery {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.watch .dp-gallery b {
+  -webkit-line-clamp: 1;
+}
+@media (max-aspect-ratio: 1 / 1) {
+  .watch .dp-area:has(.dp-gallery) {
+    width: 92vw;
+  }
+}
 /* On a phone held upright the album is one column, to scroll. */
 @media (max-aspect-ratio: 1 / 1) and (max-width: 599px) {
-  .watch .dp-summary {
+  .watch .dp-album {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -400,7 +791,7 @@
     width: 62vw;
     flex-shrink: 0;
   }
-  .watch .dp-summary {
+  .watch .dp-album {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .watch .dp-area {
@@ -417,7 +808,7 @@
     grid-template-columns: 1fr;
     align-self: end;
   }
-  :is(.watch, .room) .dp-reveal .dp-paper {
+  :is(.watch, .room) .dp-reveal .dp-stuck {
     max-width: none;
   }
   :is(.watch, .room) .dp-reveal {

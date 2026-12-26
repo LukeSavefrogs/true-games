@@ -2,8 +2,15 @@ import leven from 'leven';
 import type { GameOption, GameOptions, GameResult, MoveCheck, PlayerId, TurnBasedGame } from '../game';
 import { DEFAULT_LANG, isLang, msg, type Lang } from '../i18n';
 import { shuffle } from '../random';
-import { DRAWPASS_MAX_POINTS, DRAWPASS_MAX_STROKES, readPoints, readStrokes, thin } from './drawpass-strokes';
-import type { DrawPassStroke } from './drawpass-strokes';
+import {
+  DRAWPASS_MAX_POINTS,
+  DRAWPASS_MAX_STROKES,
+  drawPassKeep,
+  readPoints,
+  readStrokes,
+  thin,
+} from './drawpass-strokes';
+import type { DrawPassPicture, DrawPassStroke } from './drawpass-strokes';
 import { SKETCH_LEVELS, sketchWords, type SketchLevel } from './drawpass-words';
 
 export type { SketchLevel };
@@ -18,6 +25,8 @@ export type { SketchLevel };
 /** Time limits, in seconds. */
 export const SKETCH_CHOOSE_SECONDS = 15;
 export const SKETCH_RECAP_SECONDS = 7;
+/** With no page turned for this long the ranking comes by itself (the host may be gone). */
+export const SKETCH_REVEAL_IDLE_MS = 3 * 60_000;
 /** Points of a right answer, from the first moment to the last. */
 export const SKETCH_GUESS_MAX = 100;
 export const SKETCH_GUESS_MIN = 20;
@@ -109,15 +118,22 @@ export interface SketchState {
   /** When the game started: tells a game from the next one in the same room. */
   id: number;
   players: PlayerId[];
+  /** Index of who shows the drawings at the end. */
+  host: number;
   rounds: number;
   /** Time to draw and guess. */
   seconds: number;
   /** The words to choose from in each turn of the game. */
   choices: SketchChoice[][];
   turn: number;
-  phase: 'choose' | 'draw' | 'recap' | 'over';
+  /** In `reveal` the host shows the drawings to everyone, before the ranking. */
+  phase: 'choose' | 'draw' | 'recap' | 'reveal' | 'over';
   word: string | null;
   strokes: DrawPassStroke[];
+  /** The drawings of the turns already played. */
+  drawings: DrawPassPicture[];
+  /** The drawing on everyone's screen during the reveal. */
+  at: number;
   /** Counts the changes of the drawing, also from one turn to the next. */
   rev: number;
   /** Letters given so far, and those still to give, as positions in the word. */
@@ -145,11 +161,17 @@ export interface SketchChange {
   add: DrawPassStroke[];
 }
 
+/** The pages of the final reveal: `skip` goes straight to the end. */
+export type DrawPassNav = 'next' | 'prev' | 'skip';
+export const isDrawPassNav = (nav: unknown): nav is DrawPassNav => nav === 'next' || nav === 'prev' || nav === 'skip';
+
 export type SketchMove =
   | { turn: number; pick: number }
   /** `rev` is the drawing it changes. */
   | ({ turn: number; rev: number } & SketchChange)
   | { turn: number; guess: string }
+  /** `at` is the drawing it leaves: a double tap doesn't skip one. */
+  | { nav: DrawPassNav; at: number }
   /** Arrived once its turn was over: nobody's fault, and nothing to do. */
   | { late: true };
 
@@ -285,10 +307,22 @@ function endTurn(s: SketchState, now: number): SketchState {
     phase: 'recap',
     gained,
     scores: s.scores.map((n, i) => n + (gained[i] ?? 0)),
+    drawings: [
+      // Missing in the games started on an older server.
+      ...(s.drawings ?? []),
+      ...(s.strokes.length > 0 ? [{ author: drawer, text: s.word, strokes: drawPassKeep(s.strokes) }] : []),
+    ],
     hints: [],
     deadline: now + SKETCH_RECAP_SECONDS * 1000,
   };
 }
+
+const startReveal = (s: SketchState, at: number, now: number): SketchState => ({
+  ...s,
+  phase: 'reveal',
+  at,
+  deadline: now + SKETCH_REVEAL_IDLE_MS,
+});
 
 const fail = (error: string): MoveCheck<SketchMove> => ({ ok: false, error });
 const isIndex = (v: unknown): v is number => Number.isInteger(v) && (v as number) >= 0;
@@ -307,7 +341,7 @@ function readChange(strokes: DrawPassStroke[], raw: Record<string, unknown>): Sk
 }
 
 export const sketchGuess = {
-  setup(players: PlayerId[], options: GameOptions = {}): SketchState {
+  setup(players: PlayerId[], options: GameOptions = {}, host?: PlayerId): SketchState {
     const now = Date.now();
     const pick = (id: string, fallback: number) => Number(options[id]) || fallback;
     const rounds = pick('rounds', 3);
@@ -316,6 +350,7 @@ export const sketchGuess = {
       mode: 'guess',
       id: now,
       players,
+      host: Math.max(0, host === undefined ? 0 : players.indexOf(host)),
       rounds,
       seconds: pick('seconds', 80),
       choices: deal(rounds * players.length, lang, sketchCustomWords(String(options.words ?? ''))),
@@ -323,6 +358,8 @@ export const sketchGuess = {
       phase: 'choose',
       word: null,
       strokes: [],
+      drawings: [],
+      at: 0,
       rev: 0,
       shown: [],
       hints: [],
@@ -341,10 +378,18 @@ export const sketchGuess = {
     if (me < 0) return fail(msg("You're not in this game"));
     if (s.phase === 'over') return fail(msg('The game is over'));
     const move = (typeof raw === 'object' && raw !== null ? raw : {}) as Record<string, unknown>;
+    if ('nav' in move) {
+      const { nav, at } = move;
+      if (!isDrawPassNav(nav) || !isIndex(at)) return fail(msg('Invalid move'));
+      if (me !== (s.host ?? 0)) return fail(msg('Only the host can show the drawings'));
+      if (s.phase !== 'reveal' || at !== s.at) return { ok: true, move: { late: true } };
+      return nav === 'prev' && at === 0 ? fail(msg('Invalid move')) : { ok: true, move: { nav, at } };
+    }
     const { turn } = move;
     if (!isIndex(turn) || turn > s.turn) return fail(msg('Invalid move'));
     const drawing = me === sketchDrawer(s);
     const late: MoveCheck<SketchMove> = { ok: true, move: { late: true } };
+    if (s.phase === 'reveal') return late;
     if ('pick' in move) {
       if (turn < s.turn) return late;
       if (!drawing) return fail(msg("It's not your turn to draw"));
@@ -374,6 +419,11 @@ export const sketchGuess = {
   applyMove(s: SketchState, move: SketchMove, player: PlayerId): SketchState {
     if ('late' in move) return s;
     const now = Date.now();
+    if ('nav' in move) {
+      if (move.nav === 'skip') return { ...s, phase: 'over' };
+      const at = move.at + (move.nav === 'next' ? 1 : -1);
+      return at < s.drawings.length ? startReveal(s, at, now) : { ...s, phase: 'over' };
+    }
     if ('pick' in move) return startDrawing(s, move.pick, now);
     if ('keep' in move) return { ...s, strokes: sketchApply(s.strokes, move), rev: s.rev + 1 };
     const me = s.players.indexOf(player);
@@ -413,7 +463,9 @@ export const sketchGuess = {
     }
     if (s.phase === 'choose') return startDrawing(s, Math.floor(Math.random() * s.choices[s.turn].length), now);
     if (s.phase === 'draw') return endTurn(s, now);
-    return s.turn + 1 < s.choices.length ? startTurn(s, s.turn + 1, now) : { ...s, phase: 'over' };
+    if (s.phase === 'reveal') return { ...s, phase: 'over' };
+    if (s.turn + 1 < s.choices.length) return startTurn(s, s.turn + 1, now);
+    return s.drawings?.length > 0 ? startReveal(s, 0, now) : { ...s, phase: 'over' };
   },
 
   stream(before: SketchState, after: SketchState, move: SketchMove): SketchStream | null | undefined {
@@ -458,6 +510,11 @@ export interface SketchView {
   scores: number[];
   gained: (number | null)[];
   chat: SketchMessage[];
+  host: number;
+  /** The drawing the host is showing to everyone. */
+  shown: { at: number; total: number; picture: DrawPassPicture } | null;
+  /** Every drawing, once the game is over. */
+  drawings: DrawPassPicture[] | null;
   /** Time left in this phase (ms): a new object each time the room is sent, and the same while only the drawing changes. */
   time: { left: number };
 }
@@ -486,6 +543,9 @@ export function sketchView(s: SketchState, viewer: PlayerId | null, now = Date.n
     scores: s.scores,
     gained: s.gained,
     chat: knows ? s.chat : s.chat.filter((m) => m.kind !== 'close' || m.player === me),
+    host: s.host ?? 0,
+    shown: s.phase === 'reveal' ? { at: s.at, total: s.drawings.length, picture: s.drawings[s.at] } : null,
+    drawings: s.phase === 'over' ? (s.drawings ?? []) : null,
     time: { left: Math.max(0, s.deadline - now) },
   };
 }

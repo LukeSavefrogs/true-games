@@ -117,8 +117,8 @@ export interface TurnBasedGame<S, M> {
   /** Players taking part in the game (to award points). */
   participants(state: S): PlayerId[];
   /**
-   * Elimination games: true once `player` is out while the others play on, so
-   * they can leave without interrupting the game. It must work on the players'
+   * True once `player` has nothing left to play while the others go on (e.g.
+   * eliminated), so they can leave without interrupting the game. It must work on the players'
    * view too.
    */
   isOut?(state: S, player: PlayerId): boolean;
