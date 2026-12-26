@@ -482,9 +482,10 @@ test('a guest who signs in during a game gives it up', async ({ page, browser })
   await expect(anna.getByRole('link', { name: 'Torna alla partita' })).toHaveCount(0);
 });
 
-/** The account logged in on `page` starts a Tic-tac-toe game with a guest, whose page is returned. */
-async function startWithBruno(page: Page, browser: Browser) {
+/** The account logged in on `page` (or `guest`) starts a Tic-tac-toe game with a guest, whose page is returned. */
+async function startWithBruno(page: Page, browser: Browser, guest?: string) {
   await open(page, '/game/tictactoe');
+  if (guest) await page.getByLabel('Il tuo nome').fill(guest);
   await page.getByRole('button', { name: 'Crea una stanza' }).click();
   await expect(page).toHaveURL(/\/room\/\w{4}$/);
   const bruno = await (await browser.newContext()).newPage();
@@ -554,4 +555,43 @@ test('the game of an account is forgotten when another one signs in', async ({ p
   await expect(banner).toBeVisible();
   await login(page, zeno, 'password-zeno');
   await expect(banner).toHaveCount(0);
+});
+
+test('signing in from another tab takes the room page out of the game', async ({ page, browser }) => {
+  const ivo = unique('ivo');
+  await register(page, ivo, `${ivo}@example.com`, 'password-ivo');
+  const { anna, bruno } = await startTicTacToe(browser);
+  const tab = await anna.context().newPage();
+  await open(tab, '/account');
+  await tab.locator('#login').fill(ivo);
+  await tab.locator('#password').fill('password-ivo');
+  await tab.locator('form').getByRole('button', { name: 'Accedi', exact: true }).click();
+  await tab.getByRole('alertdialog').getByRole('button', { name: 'Accedi comunque' }).click();
+  await expect(tab).toHaveURL(/\/games$/);
+
+  await expect(anna).toHaveURL(/\/games$/);
+  await expect(bruno.locator('.tictactoe-cell')).toHaveCount(0);
+  // Not back in the room as the account.
+  await bruno.waitForTimeout(1000);
+  await expect(bruno.getByText(ivo)).toHaveCount(0);
+});
+
+test('signing out from an old tab keeps the game of the guest', async ({ page, browser }) => {
+  const lea = unique('lea');
+  await register(page, lea, `${lea}@example.com`, 'password-lea');
+  await open(page, '/account');
+  const tab = await page.context().newPage();
+  await open(tab, '/account');
+  const logout = { name: "Esci dall'account" };
+  await tab.getByRole('button', logout).click();
+  await expect(tab.locator('#login')).toBeVisible();
+
+  await startWithBruno(tab, browser, 'Ospite');
+  // The first tab still shows the account.
+  await page.getByRole('button', logout).click();
+  await expect(page.locator('#login')).toBeVisible();
+  await page.waitForTimeout(1000);
+  await expect(tab.locator('.tictactoe-cell')).toHaveCount(9);
+  await tab.reload();
+  await expect(tab.locator('.tictactoe-cell')).toHaveCount(9);
 });
