@@ -37,6 +37,7 @@ import {
   LayoutGrid,
   PencilLine,
   Puzzle,
+  RectangleHorizontal,
   Scissors,
   Ship,
   Hash,
@@ -52,6 +53,8 @@ import blocksArt from '../assets/games/blocks.webp';
 import blockPuzzleArt from '../assets/games/blockpuzzle.webp';
 import brickBreakerArt from '../assets/games/brickbreaker.webp';
 import airhockeyArt from '../assets/games/airhockey.webp';
+// Until it has its own cover.
+import paddlesArt from '../assets/games/soon.webp';
 import battleshipArt from '../assets/games/battleship.webp';
 import boardrentArt from '../assets/games/boardrent.webp';
 import briscolaArt from '../assets/games/briscola.webp';
@@ -121,6 +124,9 @@ const DominoOnline = lazyGame(() => import('./domino/DominoOnline').then((m) => 
 const DominoRules = lazyGame(() => import('./domino/DominoRules').then((m) => m.DominoRules));
 const DrawPassOnline = lazyGame(() => import('./drawpass/DrawPassOnline').then((m) => m.DrawPassOnline));
 const DrawPassRules = lazyGame(() => import('./drawpass/DrawPassRules').then((m) => m.DrawPassRules));
+const PaddlesLocal = lazyGame(() => import('./paddles/PaddlesLocal').then((m) => m.PaddlesLocal));
+const PaddlesOnline = lazyGame(() => import('./paddles/PaddlesOnline').then((m) => m.PaddlesOnline));
+const PaddlesRules = lazyGame(() => import('./paddles/PaddlesRules').then((m) => m.PaddlesRules));
 const PaperSecretsOnline = lazyGame(() =>
   import('./papersecrets/PaperSecretsOnline').then((m) => m.PaperSecretsOnline),
 );
@@ -396,6 +402,18 @@ const games: Entry<GameUi>[] = [
     Local: AirHockeyLocal,
     Online: AirHockeyOnline,
     Rules: AirHockeyRules,
+  },
+  {
+    id: 'paddles',
+    name: msg`Paddles`,
+    icon: RectangleHorizontal,
+    art: paddlesArt,
+    tagline: msg`Two paddles, a ball that gets faster and faster, and power-ups to grab.`,
+    players: msg`2 players`,
+    localModes: ['local', 'cpu'],
+    Local: PaddlesLocal,
+    Online: PaddlesOnline,
+    Rules: PaddlesRules,
   },
   {
     id: 'farkle',
