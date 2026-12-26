@@ -262,6 +262,7 @@ export const SOLO_MISSIONS: Record<SoloResultGameId, readonly { id: string; goal
     { id: 'level-5', goal: { kind: 'soloCleared', gameId: 'brickbreaker', count: 5 }, reward: 20 },
     { id: 'level-10', goal: { kind: 'soloCleared', gameId: 'brickbreaker', count: 10 }, reward: 50 },
     { id: 'level-15', goal: { kind: 'soloCleared', gameId: 'brickbreaker', count: 15 }, reward: 120 },
+    { id: 'level-30', goal: { kind: 'soloCleared', gameId: 'brickbreaker', count: 30 }, reward: 200 },
     {
       id: 'medium-games-20',
       goal: { kind: 'soloGames', gameId: 'brickbreaker', count: 20, minLevel: 'medium' },
