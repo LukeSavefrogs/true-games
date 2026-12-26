@@ -1085,6 +1085,29 @@ describe('drawpass', () => {
     }
   });
 
+  it('starts Macaron only with 3 players, and gives 5 points a turn to everyone', () => {
+    const { lobby } = setup();
+    const room = created(lobby, 'drawpass');
+    join(lobby, room, 'b');
+    lobby.setOptions('host', { mode: 'macaron' });
+    expect(lobby.start('host')).toMatch(/at least 3/);
+    join(lobby, room, 'c');
+    expect(lobby.start('host')).toBeNull();
+    const drawAll = (turn: number) =>
+      ['host', 'b', 'c'].map((p) => lobby.move(p, { turn, strokes: [{ c: 1, w: 0, p: [1, 1] }] }));
+    expect(drawAll(1)).toEqual([null, null, null]);
+    // The drawing to copy is only looked at, until it disappears.
+    expect(drawAll(2)[0]).toMatch(/Look at the drawing first/);
+    vi.advanceTimersByTime(10_000);
+    expect(drawAll(2)).toEqual([null, null, null]);
+    for (const p of ['host', 'b', 'c']) expect(lobby.move(p, { turn: 3, text: p })).toBeNull();
+    // The time doesn't count.
+    vi.advanceTimersByTime(60_000);
+    lobby.move('host', { nav: 'skip' });
+    expect(room.result).toEqual({ winners: [] });
+    expect(room.awarded).toEqual({ host: 15, b: 15, c: 15 });
+  });
+
   it.each(['classic', 'guess'])('goes on when someone leaves during the final show (%s)', (mode) => {
     const { hooks, lobby } = setup();
     const room = created(lobby, 'drawpass');

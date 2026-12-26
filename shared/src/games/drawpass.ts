@@ -1,5 +1,6 @@
 import type { GameOption, GameOptions, GameResult, MoveCheck, PlayerId, TurnBasedGame } from '../game';
-import { DEFAULT_LANG, isLang, msg } from '../i18n';
+import { DEFAULT_LANG, isLang, msg, type Lang } from '../i18n';
+import { TURN_POINTS } from '../points';
 import { shuffle } from '../random';
 import { DRAWPASS_PHRASES } from './drawpass-phrases';
 import { readStrokes, type DrawPassPicture, type DrawPassStroke } from './drawpass-strokes';
@@ -15,13 +16,14 @@ import {
   type SketchStream,
   type SketchView,
 } from './drawpass-guess';
+import { sketchWords } from './drawpass-words';
 
 export * from './drawpass-guess';
 export * from './drawpass-strokes';
 
 /*
- * DrawPass has two modes: the classic one, below, and Sketch & Guess
- * (./drawpass-guess.ts). `drawpass`, at the end, plays the one chosen.
+ * DrawPass has three modes: the classic one and Macaron, below, and Sketch &
+ * Guess (./drawpass-guess.ts). `drawpass`, at the end, plays the one chosen.
  *
  * Classic ("telefono senza fili"): everyone writes a sentence (or the game
  * gives one out), then the albums go round the table, and each player draws
@@ -29,6 +31,8 @@ export * from './drawpass-strokes';
  * the albums to everyone.
  * With two players an album would come back to whoever knows its sentence:
  * there each drawing starts from a new sentence of the game, and is guessed once.
+ * Macaron: the same albums, but each starts from a word of the game and holds
+ * only drawings, each copied from memory from the one before; the last player guesses the word.
  * Nobody wins: see NO_WINNER_GAMES in ../registry.ts.
  */
 
@@ -36,6 +40,8 @@ export * from './drawpass-strokes';
 export const DRAWPASS_WRITE_SECONDS = 45;
 export const DRAWPASS_DRAW_SECONDS = 120;
 export const DRAWPASS_GUESS_SECONDS = 30;
+/** Macaron: how long the drawing to copy is seen, before it disappears. */
+export const MACARON_LOOK_SECONDS = 10;
 /** The last seconds of a drawing, when the screen warns that time is running out. */
 export const DRAWPASS_WARNING_SECONDS = 20;
 /** Extra time, not shown, for what the clients send by themselves when the time ends. */
@@ -55,7 +61,11 @@ export type DrawPassEntry =
   | { kind: 'text'; author: number | null; text: string | null }
   | { kind: 'drawing'; author: number; strokes: DrawPassStroke[] | null };
 
-const classicMode = (values: GameOptions) => values.mode !== 'guess';
+/** Macaron with two players would have no copies: only a drawing and its guess. */
+export const MACARON_MIN_PLAYERS = 3;
+
+const macaronMode = (values?: GameOptions) => values?.mode === 'macaron';
+const classicMode = (values: GameOptions) => values.mode !== 'guess' && !macaronMode(values);
 
 export const DRAWPASS_OPTIONS: readonly GameOption[] = [
   {
@@ -90,6 +100,19 @@ export const DRAWPASS_OPTIONS: readonly GameOption[] = [
             icon: 'win',
             text: msg('The faster you guess, or the more people guess your drawing, the more points you get!'),
           },
+        ],
+      },
+      {
+        value: 'macaron',
+        label: 'Macaron',
+        tagline: msg('Copy the drawing… and guess at the end!'),
+        steps: [
+          { icon: 'draw', text: msg('Everyone starts by drawing the word they get.') },
+          {
+            icon: 'copy',
+            text: msg('Each turn you look at the drawing you receive for 10 seconds, then copy it from memory.'),
+          },
+          { icon: 'guess', text: msg('Only in the last turn, you guess the word from the last drawing of the chain.') },
         ],
       },
     ],
@@ -132,6 +155,8 @@ export const DRAWPASS_OPTIONS: readonly GameOption[] = [
 ];
 
 export interface DrawPassState {
+  /** Missing in the classic mode. */
+  mode?: 'macaron';
   /** When the game started: tells a game from the next one in the same room. */
   id: number;
   players: PlayerId[];
@@ -142,6 +167,8 @@ export interface DrawPassState {
   /** Step being played. */
   turn: number;
   phase: 'play' | 'reveal' | 'over';
+  /** Macaron: everyone is looking at the drawing they will copy, and nobody draws yet. */
+  looking?: boolean;
   /** `albums[a][t]`: step `t` of the album started by player `a`, null until it's sent. */
   albums: (DrawPassEntry | null)[][];
   /** Step on screen during the reveal. */
@@ -168,6 +195,21 @@ export function drawPassSeconds(turn: number, players: number): number {
   if (turn === 0) return DRAWPASS_WRITE_SECONDS;
   return drawPassKind(turn, players) === 'drawing' ? DRAWPASS_DRAW_SECONDS : DRAWPASS_GUESS_SECONDS;
 }
+
+/** What is done at `turn` of the game: Macaron has only drawings between the word and its guess. */
+const kindAt = (s: Pick<DrawPassState, 'mode' | 'turns' | 'players'>, turn: number): DrawPassKind =>
+  s.mode === 'macaron'
+    ? turn === 0 || turn === s.turns - 1
+      ? 'text'
+      : 'drawing'
+    : drawPassKind(turn, s.players.length);
+
+const secondsAt = (s: DrawPassState, turn: number) =>
+  s.mode === 'macaron'
+    ? kindAt(s, turn) === 'drawing'
+      ? DRAWPASS_DRAW_SECONDS
+      : DRAWPASS_GUESS_SECONDS
+    : drawPassSeconds(turn, s.players.length);
 
 /** A sentence as it is saved: single spaces, no control characters, '' if there is nothing left. */
 export const drawPassCleanText = (raw: string) =>
@@ -196,7 +238,12 @@ function withEntry(s: DrawPassState, player: number, entry: DrawPassEntry): Draw
 function advance(s: DrawPassState, now: number): DrawPassState {
   let turn = s.turn + 1;
   if (turn < s.turns && isGiven(s, turn)) turn++;
-  if (turn < s.turns) return { ...s, turn, deadline: now + drawPassSeconds(turn, s.players.length) * 1000 };
+  if (turn < s.turns) {
+    const next = { ...s, turn };
+    // With no drawing yet to copy there is nothing to look at.
+    const looking = s.players.some((_, i) => isCopy(next, i));
+    return { ...next, looking, deadline: now + (looking ? MACARON_LOOK_SECONDS : secondsAt(s, turn)) * 1000 };
+  }
   return { ...s, phase: 'reveal', shown: { album: 0, step: 0 }, deadline: now + DRAWPASS_REVEAL_IDLE_MS };
 }
 
@@ -213,20 +260,28 @@ function navigate(s: DrawPassState, nav: DrawPassNav, now: number): DrawPassStat
 
 const fail = (error: string): MoveCheck<DrawPassMove> => ({ ok: false, error });
 
-/** The classic mode. */
+/** Easy enough to be drawn, copied and still guessed. */
+const macaronWords = (lang: Lang) => [...sketchWords(lang, 'easy'), ...sketchWords(lang, 'medium')];
+
+/** The classic mode, and Macaron. */
 export const drawpassClassic = {
   setup(players: PlayerId[], options?: GameOptions, host?: PlayerId): DrawPassState {
     const now = Date.now();
     const n = players.length;
     const duel = n === 2;
-    const given = duel || options?.phrases === 'game';
+    const macaron = macaronMode(options);
+    const given = macaron || duel || options?.phrases === 'game';
     // With the game's sentences the albums have a step more, so everyone still plays once on each.
-    const turns = duel ? (options?.turns === '6' ? 3 : 2) * DUEL_ROUND : given ? n + 1 : n;
+    const turns = duel && !macaron ? (options?.turns === '6' ? 3 : 2) * DUEL_ROUND : given ? n + 1 : n;
     const turn = given ? 1 : 0;
-    const phrases = shuffle(DRAWPASS_PHRASES[isLang(options?.lang) ? options.lang : DEFAULT_LANG]);
+    const lang = isLang(options?.lang) ? options.lang : DEFAULT_LANG;
+    const phrases = shuffle(macaron ? macaronWords(lang) : DRAWPASS_PHRASES[lang]);
     const step = (t: number): DrawPassEntry | null =>
-      given && (duel ? t % DUEL_ROUND === 0 : t === 0) ? { kind: 'text', author: null, text: phrases.pop()! } : null;
+      given && (duel && !macaron ? t % DUEL_ROUND === 0 : t === 0)
+        ? { kind: 'text', author: null, text: phrases.pop()! }
+        : null;
     return {
+      ...(macaron && { mode: 'macaron' as const }),
       id: now,
       players,
       host: Math.max(0, host === undefined ? 0 : players.indexOf(host)),
@@ -252,7 +307,8 @@ export const drawpassClassic = {
     }
     if (move.turn !== s.turn) return fail(msg('The time for this turn is over'));
     if (isReady(s, me)) return fail(msg("You've already sent it"));
-    if (drawPassKind(s.turn, s.players.length) === 'text') {
+    if (s.looking) return fail(msg('Look at the drawing first'));
+    if (kindAt(s, s.turn) === 'text') {
       const text = typeof move.text === 'string' ? drawPassCleanText(move.text) : '';
       return text ? { ok: true, move: { turn: s.turn, text } } : fail(msg('Write something before sending'));
     }
@@ -275,18 +331,19 @@ export const drawpassClassic = {
   result: (s: DrawPassState): GameResult | null => (s.phase === 'over' ? { winners: [] } : null),
 
   deadline: (s: DrawPassState) =>
-    s.phase === 'over' ? null : s.phase === 'play' ? s.deadline + DRAWPASS_GRACE_MS : s.deadline,
+    s.phase === 'over' ? null : s.phase === 'play' && !s.looking ? s.deadline + DRAWPASS_GRACE_MS : s.deadline,
 
   expire(s: DrawPassState, now: number): DrawPassState {
     const at = drawpassClassic.deadline(s);
     if (at === null || at > now) return s;
     if (s.phase === 'reveal') return { ...s, phase: 'over' };
+    if (s.looking) return { ...s, looking: false, deadline: now + secondsAt(s, s.turn) * 1000 };
     // Whoever sent nothing leaves an empty step: the album goes on without it.
     let next = s;
     s.players.forEach((_, author) => {
       if (isReady(s, author)) return;
       const empty: DrawPassEntry =
-        drawPassKind(s.turn, s.players.length) === 'text'
+        kindAt(s, s.turn) === 'text'
           ? { kind: 'text', author, text: null }
           : { kind: 'drawing', author, strokes: null };
       next = withEntry(next, author, empty);
@@ -300,6 +357,9 @@ export const drawpass: TurnBasedGame<DrawPassState | SketchState, DrawPassMove |
   minPlayers: 2,
   maxPlayers: 10,
   options: DRAWPASS_OPTIONS,
+
+  checkPlayers: (count, options) =>
+    macaronMode(options) && count < MACARON_MIN_PLAYERS ? msg('Macaron needs at least 3 players') : null,
 
   setup: (players, options, host) =>
     options?.mode === 'guess'
@@ -322,6 +382,8 @@ export const drawpass: TurnBasedGame<DrawPassState | SketchState, DrawPassMove |
 
   hasWinner: (options) => options.mode === 'guess',
 
+  points: (s) => (!isSketch(s) && s.mode === 'macaron' ? TURN_POINTS * playedTurns(s).length : null),
+
   participants: (s) => s.players,
 
   // All played: whoever leaves the final show doesn't take the ranking and the drawings from the others.
@@ -341,6 +403,8 @@ export const drawpass: TurnBasedGame<DrawPassState | SketchState, DrawPassMove |
 };
 
 export interface DrawPassView {
+  /** Missing in the classic mode. */
+  mode?: 'macaron';
   id: number;
   players: PlayerId[];
   /** The viewer's index, -1 for spectators. */
@@ -356,7 +420,12 @@ export interface DrawPassView {
   phase: DrawPassState['phase'];
   /** Who has already sent their step of this turn. */
   ready: boolean[];
-  /** The step the viewer has to draw or guess (null in the first turn and for spectators). */
+  /** Macaron: the drawing to copy is on the screen, and disappears when `timeLeft` ends. */
+  looking: boolean;
+  /**
+   * The step the viewer has to draw, look at or guess: null in the first turn, for
+   * spectators, and while copying a drawing from memory.
+   */
   task: DrawPassEntry | null;
   /** Time left in this turn (ms), null once the turns are over. */
   timeLeft: number | null;
@@ -366,34 +435,59 @@ export interface DrawPassView {
   albums: DrawPassEntry[][] | null;
 }
 
-/** The drawings of the albums, each with the sentence before it. */
+/** The drawings of the albums, each with the sentence before it (in Macaron, the word they all come from). */
 export const drawPassPictures = (albums: readonly DrawPassEntry[][]): DrawPassPicture[] =>
   albums.flatMap((steps) =>
     steps.flatMap((entry, i) => {
       if (entry.kind !== 'drawing' || !entry.strokes) return [];
-      const before = steps[i - 1];
-      return [{ author: entry.author, text: before?.kind === 'text' ? before.text : null, strokes: entry.strokes }];
+      const before = steps
+        .slice(0, i)
+        .reverse()
+        .find((e) => e.kind === 'text');
+      return [{ author: entry.author, text: before?.text ?? null, strokes: entry.strokes }];
     }),
   );
+
+/** The turns that are played: not the sentences of the game. */
+const playedTurns = (s: DrawPassState) => s.albums[0].map((_, t) => t).filter((t) => !isGiven(s, t));
+
+/** What `player` works from. In Macaron, if the one before drew nothing, the last thing drawn (or the word). */
+function taskOf(s: DrawPassState, player: number): DrawPassEntry | null {
+  const steps = s.albums[drawPassAlbum(player, s.turn, s.players.length)];
+  if (s.mode !== 'macaron') return s.turn > 0 ? steps[s.turn - 1] : null;
+  const drawn = steps
+    .slice(0, s.turn)
+    .reverse()
+    .find((e) => e?.kind === 'drawing' && e.strokes);
+  // The word is never for who has to guess it.
+  return drawn ?? (kindAt(s, s.turn) === 'drawing' ? steps[0] : null);
+}
+
+/** Whether `player` copies a drawing in this turn, and not the word because nobody drew anything. */
+const isCopy = (s: DrawPassState, player: number) =>
+  s.mode === 'macaron' && kindAt(s, s.turn) === 'drawing' && taskOf(s, player)?.kind === 'drawing';
 
 /** What a player sees: only the step before theirs, until the albums are shown to everyone. */
 export function drawPassView(s: DrawPassState, viewer: PlayerId | null, now = Date.now()): DrawPassView {
   const me = viewer === null ? -1 : s.players.indexOf(viewer);
   const playing = s.phase === 'play';
   const { album, step } = s.shown;
-  const played = s.albums[0].map((_, t) => t).filter((t) => !isGiven(s, t));
+  const played = playedTurns(s);
   return {
+    ...(s.mode && { mode: s.mode }),
     id: s.id,
     players: s.players,
     me,
     host: s.host,
     turns: s.turns,
     turn: s.turn,
-    kind: drawPassKind(s.turn, s.players.length),
+    kind: kindAt(s, s.turn),
     count: { now: played.indexOf(s.turn) + 1, total: played.length },
     phase: s.phase,
     ready: s.players.map((_, i) => playing && isReady(s, i)),
-    task: playing && me >= 0 && s.turn > 0 ? s.albums[drawPassAlbum(me, s.turn, s.players.length)][s.turn - 1] : null,
+    looking: playing && !!s.looking,
+    // Once hidden, the drawing to copy isn't sent any more: a reload doesn't bring it back.
+    task: playing && me >= 0 && (s.looking || !isCopy(s, me)) ? taskOf(s, me) : null,
     timeLeft: playing ? Math.max(0, s.deadline - now) : null,
     shown: s.phase === 'reveal' ? { album, step, entry: s.albums[album][step]! } : null,
     albums: s.phase === 'over' ? (s.albums as DrawPassEntry[][]) : null,

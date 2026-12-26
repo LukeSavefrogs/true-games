@@ -13,7 +13,7 @@ import { Send } from 'lucide-react';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import type { CanvasPath } from 'react-sketch-canvas';
 import useSessionStorageState from 'use-session-storage-state';
-import { TimerChip } from '../../components/TimerChip';
+import { TimerChip, useCountdown } from '../../components/TimerChip';
 import { Button } from '../../components/ui/Button';
 import { Drawing, fromPath } from './DrawPassPaper';
 import { DrawPassSheet } from './DrawPassSheet';
@@ -64,6 +64,7 @@ interface TurnProps {
 
 /** The player's own step of the turn. Give it a `key` for each turn: nothing carries over. */
 export function DrawPassTurn({ view, sendMove }: TurnProps) {
+  if (view.looking) return <Look view={view} />;
   return view.kind === 'text' ? (
     <TextTurn view={view} sendMove={sendMove} />
   ) : (
@@ -81,6 +82,7 @@ function TextTurn({ view, sendMove }: TurnProps) {
   const seconds = useTurnEnd(view, send);
   const strokes = view.task?.kind === 'drawing' ? view.task.strokes : null;
   const first = view.turn === 0;
+  const macaron = view.mode === 'macaron';
   const left = DRAWPASS_TEXT_MAX - text.length;
 
   function submit(e: FormEvent) {
@@ -91,11 +93,17 @@ function TextTurn({ view, sendMove }: TurnProps) {
   return (
     <Form className="card stack dp-turn" onSubmit={submit}>
       <div className="dp-head">
-        <h2>{first ? t`Write a sentence for others to draw` : t`What does it show?`}</h2>
+        <h2>
+          {first ? t`Write a sentence for others to draw` : macaron ? t`Which word is it?` : t`What does it show?`}
+        </h2>
         <TimerChip seconds={seconds} label={t`Time left`} />
       </div>
       {!first && !strokes && (
-        <p className="dp-missing">{t`The player before you ran out of time to draw: write any sentence you like.`}</p>
+        <p className="dp-missing">
+          {macaron
+            ? t`Nobody drew anything in time: write any word you like.`
+            : t`The player before you ran out of time to draw: write any sentence you like.`}
+        </p>
       )}
       <div className="dp-work">
         {strokes && <Drawing strokes={strokes} label={t`Drawing to guess`} />}
@@ -143,15 +151,17 @@ function DrawTurn({ view, sendMove }: TurnProps) {
   const seconds = useTurnEnd(view, send);
   const hurry = seconds <= DRAWPASS_WARNING_SECONDS;
   const text = view.task?.kind === 'text' ? view.task.text : null;
+  // Macaron: the drawing to copy has just disappeared.
+  const memory = view.task === null;
 
   return (
     <div className={`card stack dp-turn${hurry ? ' hurry' : ''}`}>
       <div className="dp-head">
-        <h2>{text === null ? t`Draw whatever you like` : t`Draw this`}</h2>
+        <h2>{memory ? t`Copy it from memory` : text === null ? t`Draw whatever you like` : t`Draw this`}</h2>
         {hurry && <strong className="dp-hurry" role="status">{t`Time is running out!`}</strong>}
         <TimerChip seconds={seconds} label={t`Time left`} />
       </div>
-      {text === null ? (
+      {memory ? null : text === null ? (
         <p className="dp-missing">{t`The player before you ran out of time to write: draw whatever you like.`}</p>
       ) : (
         <p className="dp-sentence">{text}</p>
@@ -161,6 +171,30 @@ function DrawTurn({ view, sendMove }: TurnProps) {
           <Send size={18} /> {t`Send`}
         </Button>
       </DrawPassSheet>
+    </div>
+  );
+}
+
+/** Macaron: a few seconds to remember the drawing, before it disappears and can be copied. */
+function Look({ view }: { view: DrawPassView }) {
+  const seconds = useCountdown(view.timeLeft, view);
+  const { task } = view;
+  const over = seconds === 0;
+  return (
+    <div className="card stack dp-turn">
+      <div className="dp-head">
+        <h2>{t`Memorize it!`}</h2>
+        <TimerChip seconds={seconds} label={t`Time left`} />
+      </div>
+      {task?.kind === 'text' && <p className="dp-sentence">{task.text}</p>}
+      <div className="dp-work">
+        {task?.kind === 'drawing' && <Drawing strokes={over ? [] : task.strokes!} label={t`Drawing to copy`} />}
+        <p className="dp-side hint">
+          {task?.kind === 'text'
+            ? t`Nobody has drawn it yet: you will draw this word.`
+            : t`Soon the drawing disappears, and you copy it from memory.`}
+        </p>
+      </div>
     </div>
   );
 }

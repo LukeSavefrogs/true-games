@@ -31,6 +31,7 @@ La interfaz `TurnBasedGame` los cubre todos. Mira el juego de ejemplo para ver c
 | Texto escrito por el anfitrión | una opción con `text`: `clean` lo ordena, `redact` dice qué ven los demás. Nunca se guarda en la base de datos | DrawPass |
 | Cambios en directo, muchos por segundo | `stream` devuelve el pequeño cambio que enviar en lugar de toda la sala, `follow` lo aplica a la vista | DrawPass (Sketch & Guess) |
 | Sin ganador | añádelo a `NO_WINNER_GAMES` (`shared/src/registry.ts`) y devuelve `winners: []` en `result`: todos reciben los puntos de un empate, y queda fuera de los maratones y de las misiones de victorias. Si solo algunos modos no tienen ganador, añade también `hasWinner(options)` | DrawPass, Secretos de papel |
+| Puntos que no dependen del tiempo | `points` devuelve cuántos recibe cada uno, o null para los puntos de siempre | DrawPass (Macaron) |
 | Solo en línea | pon `localModes: []` y no pongas `Local` en `client/src/games/index.ts` | DrawPass, Secretos de papel |
 
 Muestra el tiempo restante con `TimerChip` y `useCountdown` (`client/src/components/TimerChip.tsx`). Un juego puede añadir un botón **Detalles** a la pantalla final con `useEndDetails` (`client/src/components/endDetails.ts`), por ejemplo para los puntos de la última mano.

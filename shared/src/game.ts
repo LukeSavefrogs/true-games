@@ -7,7 +7,7 @@ export interface GameResult {
 
 /** A step of how to play, with its picture. */
 export interface OptionStep {
-  icon: 'write' | 'draw' | 'reveal' | 'guess' | 'win';
+  icon: 'write' | 'draw' | 'copy' | 'reveal' | 'guess' | 'win';
   text: string;
 }
 
@@ -94,8 +94,8 @@ export interface TurnBasedGame<S, M> {
   maxPlayers: number;
   /** Rule variants the host can choose in the room. */
   options?: readonly GameOption[];
-  /** Error if the game can't be played with this number of players. */
-  checkPlayers?(count: number): string | null;
+  /** Error if the game can't be played with this number of players. Without `options`, as with the default variants. */
+  checkPlayers?(count: number, options?: GameOptions): string | null;
   /**
    * Team of each seat when `count` players play in teams (e.g. `[0, 1, 0, 1]`
    * for two couples), null when everyone plays for themselves. Without
@@ -114,6 +114,8 @@ export interface TurnBasedGame<S, M> {
   result(state: S): GameResult | null;
   /** Games of NO_WINNER_GAMES with a mode that has one: whether these variants do. */
   hasWinner?(options: GameOptions): boolean;
+  /** Points that everyone gets at the end, whatever the result and the time; null for the usual ones. */
+  points?(state: S): number | null;
   /** Players taking part in the game (to award points). */
   participants(state: S): PlayerId[];
   /**

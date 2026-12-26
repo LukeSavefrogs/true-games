@@ -27,12 +27,14 @@ function Step({
   album,
   step,
   name,
+  macaron = false,
   replay = false,
 }: {
   entry: DrawPassEntry;
   album: number;
   step: number;
   name: Name;
+  macaron?: boolean;
   /** The drawing draws itself again. */
   replay?: boolean;
 }) {
@@ -43,12 +45,16 @@ function Step({
     <figure className="dp-step">
       <figcaption>
         {entry.author === null
-          ? t`Sentence to draw`
+          ? macaron
+            ? t`Word to draw`
+            : t`Sentence to draw`
           : step === 0
             ? t`${ph({ author })} wrote`
             : entry.kind === 'text'
               ? t`${ph({ author })} understood`
-              : t`${ph({ author })} drew`}
+              : macaron && step > 1
+                ? t`${ph({ author })} copied`
+                : t`${ph({ author })} drew`}
       </figcaption>
       {missing ? (
         <p className="dp-missing">{t`Time ran out: there's nothing here.`}</p>
@@ -148,7 +154,7 @@ export function DrawPassReveal({ view, name, sendMove }: { view: DrawPassView; n
         ) : null
       }
     >
-      <Step key={page} entry={entry} album={album} step={step} name={name} replay />
+      <Step key={page} entry={entry} album={album} step={step} name={name} macaron={view.mode === 'macaron'} replay />
     </RevealPage>
   );
 }
@@ -229,7 +235,14 @@ export function DrawPassSummary({ view, name }: { view: DrawPassView; name: Name
         ) : (
           <div className="dp-page dp-album">
             {albums[open].map((entry, step) => (
-              <Step key={`${open}/${step}`} entry={entry} album={open} step={step} name={name} />
+              <Step
+                key={`${open}/${step}`}
+                entry={entry}
+                album={open}
+                step={step}
+                name={name}
+                macaron={view.mode === 'macaron'}
+              />
             ))}
           </div>
         )}

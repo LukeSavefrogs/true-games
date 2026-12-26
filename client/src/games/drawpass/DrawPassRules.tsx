@@ -4,10 +4,13 @@ import {
   DRAWPASS_DRAW_SECONDS,
   DRAWPASS_GUESS_SECONDS,
   DRAWPASS_WRITE_SECONDS,
+  MACARON_LOOK_SECONDS,
+  MACARON_MIN_PLAYERS,
   SKETCH_CHOOSE_SECONDS,
   SKETCH_DRAW_MAX,
   SKETCH_GUESS_MAX,
   SKETCH_GUESS_MIN,
+  TURN_POINTS,
   type DrawPassStroke,
 } from '@veroplay/shared';
 import { RulesArrow, RulesExample, RulesSections } from '../../components/RulesLayout';
@@ -34,12 +37,16 @@ export function DrawPassRules() {
   const guessMax = SKETCH_GUESS_MAX;
   const guessMin = SKETCH_GUESS_MIN;
   const drawMax = SKETCH_DRAW_MAX;
+  const lookSeconds = MACARON_LOOK_SECONDS;
+  const macaronMin = MACARON_MIN_PLAYERS;
+  const turnPoints = TURN_POINTS;
   return (
     <RulesSections
       goal={
         <>
           <p>{t`Classic: pass sentences and drawings along as in the telephone game, and laugh at how they change.`}</p>
           <p>{t`Sketch & Guess: be the first to guess what the others are drawing, while they draw it.`}</p>
+          <p>{t`Macaron: copy the drawings from memory, from player to player, and see whether the last one still guesses the word.`}</p>
         </>
       }
       play={
@@ -91,13 +98,24 @@ export function DrawPassRules() {
             <li>{t`Whoever draws gets up to ${drawMax} points, depending on how many guess. They can't write in the chat, and writing the word on the sheet is not allowed.`}</li>
             <li>{t`The host picks from 2 to 5 rounds, the time per turn (60, 80 or 100 seconds) and can add their own words.`}</li>
           </ul>
+          <h4>Macaron</h4>
+          <ol>
+            <li>{t`Everyone gets a word from the game and draws it, in ${drawMinutes} minutes.`}</li>
+            <li>{t`Each turn the drawings move to the next player. You see the one you receive for ${lookSeconds} seconds: then it disappears, and you have ${drawMinutes} minutes to copy it from memory.`}</li>
+            <li>{t`In the last turn, you have ${guessSeconds} seconds to guess the word from the last drawing of the chain.`}</li>
+          </ol>
+          <ul>
+            <li>{t`You need at least ${macaronMin} players. There are as many turns as players, and you only play once on each chain.`}</li>
+            <li>{t`If a player draws nothing in time, the next one gets the drawing before it.`}</li>
+          </ul>
         </>
       }
       win={
         <>
           <p>{t`Classic: nobody wins. At the end the host turns the pages of the albums for everyone, one step at a time. Online everyone gets the same points, as in a draw.`}</p>
           <p>{t`Sketch & Guess: whoever has the most points at the end of the rounds wins. Before the ranking, the host shows the drawings to everyone.`}</p>
-          <p>{t`In both modes, at the end you can look at all the drawings again.`}</p>
+          <p>{t`Macaron: nobody wins. The host shows every chain, from the word to the last guess. Everyone gets ${turnPoints} points for each turn, however long the game lasts.`}</p>
+          <p>{t`In every mode, at the end you can look at all the drawings again.`}</p>
         </>
       }
     />

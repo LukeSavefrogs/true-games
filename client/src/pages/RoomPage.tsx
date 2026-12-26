@@ -225,7 +225,9 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   const isHost = room.hostId === me;
   const enough = room.players.length >= room.minPlayers;
   // Player count the game doesn't allow (e.g. Scopa with 3).
-  const invalidPlayers = enough ? (getGame(room.gameId).checkPlayers?.(room.players.length) ?? null) : null;
+  const invalidPlayers = enough
+    ? (getGame(room.gameId).checkPlayers?.(room.players.length, room.options) ?? null)
+    : null;
   const optionsForm = (
     <GameOptionsForm
       defs={getGame(room.gameId).options ?? []}

@@ -4,6 +4,7 @@ import type { OptionStep } from '@veroplay/shared';
 import { Check } from 'lucide-react';
 import type { ComponentType, ReactNode } from 'react';
 import Palette from '~icons/noto/artist-palette';
+import Copy from '~icons/noto/counterclockwise-arrows-button';
 import OpenBook from '~icons/noto/open-book';
 import Speech from '~icons/noto/speech-balloon';
 import Trophy from '~icons/noto/trophy';
@@ -12,6 +13,7 @@ import Writing from '~icons/noto/writing-hand';
 const PICTURES: Record<OptionStep['icon'], ComponentType> = {
   write: Writing,
   draw: Palette,
+  copy: Copy,
   reveal: OpenBook,
   guess: Speech,
   win: Trophy,
