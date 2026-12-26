@@ -436,17 +436,19 @@ export interface DrawPassView {
 }
 
 /** The drawings of the albums, each with the sentence before it (in Macaron, the word they all come from). */
-export const drawPassPictures = (albums: readonly DrawPassEntry[][]): DrawPassPicture[] =>
-  albums.flatMap((steps) =>
-    steps.flatMap((entry, i) => {
+export const drawPassPictures = (albums: readonly DrawPassEntry[][], macaron = false): DrawPassPicture[] =>
+  albums.flatMap((steps) => {
+    let copy = 0;
+    return steps.flatMap((entry, i) => {
       if (entry.kind !== 'drawing' || !entry.strokes) return [];
       const before = steps
         .slice(0, i)
         .reverse()
         .find((e) => e.kind === 'text');
-      return [{ author: entry.author, text: before?.text ?? null, strokes: entry.strokes }];
-    }),
-  );
+      const picture = { author: entry.author, text: before?.text ?? null, strokes: entry.strokes };
+      return [macaron ? { ...picture, copy: copy++ } : picture];
+    });
+  });
 
 /** The turns that are played: not the sentences of the game. */
 const playedTurns = (s: DrawPassState) => s.albums[0].map((_, t) => t).filter((t) => !isGiven(s, t));

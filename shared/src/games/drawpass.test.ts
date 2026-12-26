@@ -321,8 +321,17 @@ describe('macaron', () => {
 
   it('gathers every drawing with the word of its chain', () => {
     const s = playTurns(start(3));
-    const texts = drawPassPictures(s.albums as DrawPassEntry[][]).map((p) => p.text);
-    expect(texts).toEqual([0, 0, 1, 1, 2, 2].map((a) => word(s, a)));
+    const pictures = drawPassPictures(s.albums as DrawPassEntry[][], true);
+    expect(pictures.map((p) => p.text)).toEqual([0, 0, 1, 1, 2, 2].map((a) => word(s, a)));
+    expect(pictures.map((p) => p.copy)).toEqual([0, 1, 0, 1, 0, 1]);
+  });
+
+  it('counts the copies from the first drawing there is', () => {
+    // The first ones draw nothing: the next ones draw the word, and theirs is the original.
+    const start4 = start(4);
+    const s = playTurns(drawpass.expire(start4, drawpass.deadline(start4)!));
+    const pictures = drawPassPictures(s.albums as DrawPassEntry[][], true);
+    expect(pictures.map((p) => p.copy)).toEqual([0, 1, 0, 1, 0, 1, 0, 1]);
   });
 
   it('gives 5 points a turn, with no limit, unlike the classic mode', () => {
