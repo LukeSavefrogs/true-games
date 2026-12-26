@@ -48,6 +48,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Paper Secrets**: **Edit answer** lets you change what you wrote until everyone has sent their answer. Enter no longer folds the sheet, only **End your turn** does.
 - **Board Rent**: offering or accepting a draw asks you to confirm, so a wrong tap no longer gives away a game you are winning.
 - **Solitaire**: the new, shorter name of Solitaire Challenge.
+- **Solitaire**: with **Auto-complete** the cards now fly to the foundations one by one, before the result appears.
 
 ### Fixed
 
