@@ -42,7 +42,7 @@ test('the others see who is preparing a trade or a counter-offer', async ({ brow
   await expect(first.getByText(`${other} sta preparando un rilancio…`)).toBeVisible();
 });
 
-test('offering a draw asks to confirm', async ({ browser }) => {
+test('offering and accepting a draw ask to confirm', async ({ browser }) => {
   const { first, second, name } = await start(browser);
   const offer = first.locator('.br-tools').getByRole('button', { name: 'Proponi patta' });
   const dialog = first.getByRole('alertdialog');
@@ -59,4 +59,16 @@ test('offering a draw asks to confirm', async ({ browser }) => {
   await dialog.getByRole('button', { name: 'Proponi patta' }).click();
   await expect(asked).toBeVisible();
   await expect(dialog).toBeHidden();
+
+  const accept = second.locator('.br-panel').getByRole('button', { name: 'Accetta', exact: true });
+  const answer = second.getByRole('alertdialog');
+  await accept.click();
+  await answer.getByRole('button', { name: 'Annulla' }).click();
+  await expect(answer).toBeHidden();
+  await expect(accept).toBeVisible();
+  await accept.click();
+  await answer.getByRole('button', { name: 'Accetta', exact: true }).click();
+  // The game is over for both.
+  await expect(offer).toBeHidden();
+  await expect(accept).toBeHidden();
 });
