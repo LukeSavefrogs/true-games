@@ -36,12 +36,17 @@ const send = (s: DrawPassState, i: number) =>
       ? { turn: s.turn, text: `t${s.turn} by ${i}` }
       : { turn: s.turn, strokes: [{ c: 1, w: 0, p: [s.turn, i] }] },
   );
+/** Macaron: the drawing to copy has been seen, and disappears. */
+const look = (s: DrawPassState) => (s.looking ? drawpass.expire(s, drawpass.deadline(s)!) : s);
 function playTurns(s: DrawPassState) {
-  while (s.phase === 'play')
+  while (s.phase === 'play') {
+    s = look(s);
     for (let i = 0, turn = s.turn; i < s.players.length && s.turn === turn; i++) s = send(s, i);
+  }
   return s;
 }
 function playTurn(s: DrawPassState) {
+  s = look(s);
   for (let i = 0; i < s.players.length; i++) s = send(s, i);
   return s;
 }
@@ -269,10 +274,24 @@ describe('macaron', () => {
     expect(drawPassView(s, 'p0')).toMatchObject({ mode: 'macaron', kind: 'drawing', count: { now: 1, total: 3 } });
     expect(drawPassView(s, 'p0').task).toMatchObject({ kind: 'text', author: null });
     s = send(send(send(s, 0), 1), 2);
-    expect(drawPassView(s, 'p0')).toMatchObject({ kind: 'drawing', task: { kind: 'drawing', author: 1 } });
-    expect(drawPassView(s, 'p0').timeLeft).toBe(120_000);
+    // First only to look at, then only from memory.
+    expect(drawPassView(s, 'p0')).toMatchObject({
+      kind: 'drawing',
+      looking: true,
+      task: { kind: 'drawing', author: 1 },
+    });
+    expect(drawPassView(s, 'p0').timeLeft).toBe(10_000);
+    expect(refused(s, 'p0', { turn: 2, strokes: LINE })).toBe(true);
+    s = look(s);
+    expect(drawPassView(s, 'p0', 1_010_000)).toMatchObject({
+      kind: 'drawing',
+      looking: false,
+      task: null,
+      timeLeft: 120_000,
+    });
     expect(refused(s, 'p0', { turn: 2, text: 'cat' })).toBe(true);
     s = send(send(send(s, 0), 1), 2);
+    expect(drawPassView(s, 'p0').looking).toBe(false);
     expect(drawPassView(s, 'p0')).toMatchObject({ kind: 'text', timeLeft: 30_000, task: { author: 1 } });
     expect(refused(s, 'p0', { turn: 3, strokes: LINE })).toBe(true);
     for (const p of [...ids(3), null])
@@ -285,8 +304,16 @@ describe('macaron', () => {
     let s = timeout(start(4));
     const album = drawPassAlbum(0, s.turn, 4);
     expect(drawPassView(s, 'p0').task).toMatchObject({ kind: 'text', text: word(s, album) });
-    s = timeout(playTurn(s));
+    // Nobody has a drawing to look at.
+    expect(s.looking).toBe(false);
+    s = timeout(look(playTurn(s)));
     expect(drawPassView(s, 'p0').task).toMatchObject({ kind: 'drawing', strokes: [{ p: [2, 2] }] });
+    // Only one draws: the others keep the word while that player copies from memory.
+    s = timeout(send(start(4), 1));
+    expect(drawPassView(s, 'p0')).toMatchObject({ looking: true, task: { kind: 'drawing', author: 1 } });
+    s = look(s);
+    expect(drawPassView(s, 'p0').task).toBeNull();
+    expect(drawPassView(s, 'p1').task).toMatchObject({ kind: 'text', text: word(s, drawPassAlbum(1, s.turn, 4)) });
     // Nothing at all: still not the word.
     s = timeout(timeout(timeout(start(4))));
     expect(drawPassView(s, 'p0')).toMatchObject({ kind: 'text', task: null });

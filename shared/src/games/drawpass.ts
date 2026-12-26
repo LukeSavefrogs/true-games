@@ -32,7 +32,7 @@ export * from './drawpass-strokes';
  * With two players an album would come back to whoever knows its sentence:
  * there each drawing starts from a new sentence of the game, and is guessed once.
  * Macaron: the same albums, but each starts from a word of the game and holds
- * only drawings, each copied from the one before; the last player guesses the word.
+ * only drawings, each copied from memory from the one before; the last player guesses the word.
  * Nobody wins: see NO_WINNER_GAMES in ../registry.ts.
  */
 
@@ -40,6 +40,8 @@ export * from './drawpass-strokes';
 export const DRAWPASS_WRITE_SECONDS = 45;
 export const DRAWPASS_DRAW_SECONDS = 120;
 export const DRAWPASS_GUESS_SECONDS = 30;
+/** Macaron: how long the drawing to copy is seen, before it disappears. */
+export const MACARON_LOOK_SECONDS = 10;
 /** The last seconds of a drawing, when the screen warns that time is running out. */
 export const DRAWPASS_WARNING_SECONDS = 20;
 /** Extra time, not shown, for what the clients send by themselves when the time ends. */
@@ -108,7 +110,7 @@ export const DRAWPASS_OPTIONS: readonly GameOption[] = [
           { icon: 'draw', text: msg('Everyone starts by drawing the word they get.') },
           {
             icon: 'copy',
-            text: msg('Each turn the drawings move on, and you copy the one you receive, without writing anything.'),
+            text: msg('Each turn you look at the drawing you receive for 10 seconds, then copy it from memory.'),
           },
           { icon: 'guess', text: msg('Only in the last turn, you guess the word from the last drawing of the chain.') },
         ],
@@ -165,6 +167,8 @@ export interface DrawPassState {
   /** Step being played. */
   turn: number;
   phase: 'play' | 'reveal' | 'over';
+  /** Macaron: everyone is looking at the drawing they will copy, and nobody draws yet. */
+  looking?: boolean;
   /** `albums[a][t]`: step `t` of the album started by player `a`, null until it's sent. */
   albums: (DrawPassEntry | null)[][];
   /** Step on screen during the reveal. */
@@ -234,7 +238,12 @@ function withEntry(s: DrawPassState, player: number, entry: DrawPassEntry): Draw
 function advance(s: DrawPassState, now: number): DrawPassState {
   let turn = s.turn + 1;
   if (turn < s.turns && isGiven(s, turn)) turn++;
-  if (turn < s.turns) return { ...s, turn, deadline: now + secondsAt(s, turn) * 1000 };
+  if (turn < s.turns) {
+    const next = { ...s, turn };
+    // With no drawing yet to copy there is nothing to look at.
+    const looking = s.players.some((_, i) => isCopy(next, i));
+    return { ...next, looking, deadline: now + (looking ? MACARON_LOOK_SECONDS : secondsAt(s, turn)) * 1000 };
+  }
   return { ...s, phase: 'reveal', shown: { album: 0, step: 0 }, deadline: now + DRAWPASS_REVEAL_IDLE_MS };
 }
 
@@ -298,6 +307,7 @@ export const drawpassClassic = {
     }
     if (move.turn !== s.turn) return fail(msg('The time for this turn is over'));
     if (isReady(s, me)) return fail(msg("You've already sent it"));
+    if (s.looking) return fail(msg('Look at the drawing first'));
     if (kindAt(s, s.turn) === 'text') {
       const text = typeof move.text === 'string' ? drawPassCleanText(move.text) : '';
       return text ? { ok: true, move: { turn: s.turn, text } } : fail(msg('Write something before sending'));
@@ -321,12 +331,13 @@ export const drawpassClassic = {
   result: (s: DrawPassState): GameResult | null => (s.phase === 'over' ? { winners: [] } : null),
 
   deadline: (s: DrawPassState) =>
-    s.phase === 'over' ? null : s.phase === 'play' ? s.deadline + DRAWPASS_GRACE_MS : s.deadline,
+    s.phase === 'over' ? null : s.phase === 'play' && !s.looking ? s.deadline + DRAWPASS_GRACE_MS : s.deadline,
 
   expire(s: DrawPassState, now: number): DrawPassState {
     const at = drawpassClassic.deadline(s);
     if (at === null || at > now) return s;
     if (s.phase === 'reveal') return { ...s, phase: 'over' };
+    if (s.looking) return { ...s, looking: false, deadline: now + secondsAt(s, s.turn) * 1000 };
     // Whoever sent nothing leaves an empty step: the album goes on without it.
     let next = s;
     s.players.forEach((_, author) => {
@@ -409,7 +420,12 @@ export interface DrawPassView {
   phase: DrawPassState['phase'];
   /** Who has already sent their step of this turn. */
   ready: boolean[];
-  /** The step the viewer has to draw, copy or guess (null in the first turn and for spectators). */
+  /** Macaron: the drawing to copy is on the screen, and disappears when `timeLeft` ends. */
+  looking: boolean;
+  /**
+   * The step the viewer has to draw, look at or guess: null in the first turn, for
+   * spectators, and while copying a drawing from memory.
+   */
   task: DrawPassEntry | null;
   /** Time left in this turn (ms), null once the turns are over. */
   timeLeft: number | null;
@@ -447,6 +463,10 @@ function taskOf(s: DrawPassState, player: number): DrawPassEntry | null {
   return drawn ?? (kindAt(s, s.turn) === 'drawing' ? steps[0] : null);
 }
 
+/** Whether `player` copies a drawing in this turn, and not the word because nobody drew anything. */
+const isCopy = (s: DrawPassState, player: number) =>
+  s.mode === 'macaron' && kindAt(s, s.turn) === 'drawing' && taskOf(s, player)?.kind === 'drawing';
+
 /** What a player sees: only the step before theirs, until the albums are shown to everyone. */
 export function drawPassView(s: DrawPassState, viewer: PlayerId | null, now = Date.now()): DrawPassView {
   const me = viewer === null ? -1 : s.players.indexOf(viewer);
@@ -465,7 +485,9 @@ export function drawPassView(s: DrawPassState, viewer: PlayerId | null, now = Da
     count: { now: played.indexOf(s.turn) + 1, total: played.length },
     phase: s.phase,
     ready: s.players.map((_, i) => playing && isReady(s, i)),
-    task: playing && me >= 0 ? taskOf(s, me) : null,
+    looking: playing && !!s.looking,
+    // Once hidden, the drawing to copy isn't sent any more: a reload doesn't bring it back.
+    task: playing && me >= 0 && (s.looking || !isCopy(s, me)) ? taskOf(s, me) : null,
     timeLeft: playing ? Math.max(0, s.deadline - now) : null,
     shown: s.phase === 'reveal' ? { album, step, entry: s.albums[album][step]! } : null,
     albums: s.phase === 'over' ? (s.albums as DrawPassEntry[][]) : null,

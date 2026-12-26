@@ -194,7 +194,9 @@ const cases = [
         : drawPassView(s, null).kind === 'text'
           ? { turn: s.turn, text: 'un gatto' }
           : { turn: s.turn, strokes: [{ c: 1, w: 0, p: [0, 0] }] },
-    anyone: (s: DrawPassState) => s.players[s.phase === 'reveal' ? s.host : drawPassView(s, null).ready.indexOf(false)],
+    // The time to look at the drawing passes by itself.
+    anyone: (s: DrawPassState) =>
+      s.looking ? null : s.players[s.phase === 'reveal' ? s.host : drawPassView(s, null).ready.indexOf(false)],
   } satisfies Case<DrawPassState>,
   {
     game: drawpass as unknown as TurnBasedGame<SketchState, unknown>,

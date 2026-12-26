@@ -1093,9 +1093,14 @@ describe('drawpass', () => {
     expect(lobby.start('host')).toMatch(/at least 3/);
     join(lobby, room, 'c');
     expect(lobby.start('host')).toBeNull();
-    for (let turn = 1; turn <= 3; turn++)
-      for (const p of ['host', 'b', 'c'])
-        expect(lobby.move(p, turn < 3 ? { turn, strokes: [{ c: 1, w: 0, p: [1, 1] }] } : { turn, text: p })).toBeNull();
+    const drawAll = (turn: number) =>
+      ['host', 'b', 'c'].map((p) => lobby.move(p, { turn, strokes: [{ c: 1, w: 0, p: [1, 1] }] }));
+    expect(drawAll(1)).toEqual([null, null, null]);
+    // The drawing to copy is only looked at, until it disappears.
+    expect(drawAll(2)[0]).toMatch(/Look at the drawing first/);
+    vi.advanceTimersByTime(10_000);
+    expect(drawAll(2)).toEqual([null, null, null]);
+    for (const p of ['host', 'b', 'c']) expect(lobby.move(p, { turn: 3, text: p })).toBeNull();
     // The time doesn't count.
     vi.advanceTimersByTime(60_000);
     lobby.move('host', { nav: 'skip' });
