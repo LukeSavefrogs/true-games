@@ -147,6 +147,8 @@ interface RoomTournament {
   /** Games played and their active time, by player: the bonus needs enough of it. */
   played: Record<PlayerId, { games: number; seconds: number }>;
   outcome: { winner: PlayerId; bonus: number } | null;
+  /** Entrants who can't come back: they lose their next match without playing it. */
+  quit?: PlayerId[];
 }
 
 /** The room of a tournament's match: where it is in the bracket. */
@@ -517,13 +519,32 @@ export class Lobby {
       : null;
   }
 
-  /** Refuses another game to who is still in a tournament: their next match would pull them out of it. */
-  private competing(playerId: PlayerId): string | null {
+  /** The tournament under way that the player is still in. */
+  private tournamentOf(playerId: PlayerId): RoomTournament | null {
     for (const { tournament: t } of this.rooms.values()) {
       if (!t?.bracket || t.outcome || !t.entrants.some((p) => p.id === playerId)) continue;
-      if (!eliminated(t.bracket).includes(playerId)) return msg("You're still in a tournament");
+      if (!eliminated(t.bracket).includes(playerId)) return t;
     }
     return null;
+  }
+
+  /** Refuses another game to who is still in a tournament: their next match would pull them out of it. */
+  private competing(playerId: PlayerId): string | null {
+    return this.tournamentOf(playerId) ? msg("You're still in a tournament") : null;
+  }
+
+  /** Whether `giveUp` would lose the player something. */
+  atStake(playerId: PlayerId): boolean {
+    const room = this.playerRoom.get(playerId);
+    const t = this.tournamentOf(playerId);
+    return (!!room && this.underWay(room)) || (!!t && !t.quit?.includes(playerId));
+  }
+
+  /** The player can't come back (e.g. a guest who logged in): frees their seat, and forfeits their tournament. */
+  giveUp(playerId: PlayerId) {
+    this.leave(playerId);
+    const t = this.tournamentOf(playerId);
+    if (t) t.quit = [...(t.quit ?? []), playerId];
   }
 
   /**
@@ -959,6 +980,9 @@ export class Lobby {
     for (const { round, index, match } of readyMatches(t.bracket)) {
       if (match.code !== null && this.rooms.get(match.code)?.match?.tournament === hub.code) continue;
       const pair = [match.a!, match.b!];
+      // Who quit loses without a room; the other matches follow right after.
+      const quitter = pair.find((id) => t.quit?.includes(id));
+      if (quitter) return this.advance(hub, round, index, pair.find((id) => id !== quitter)!, true);
       const room = new Room(this.newCode(), hub.gameId, pair[0]);
       room.options = { ...hub.options };
       room.match = {
@@ -1027,9 +1051,14 @@ export class Lobby {
     clearTimeout(room.timer);
     room.timer = undefined;
     const hub = this.rooms.get(m.tournament);
-    const t = hub?.tournament;
-    if (!hub || !t?.bracket) return;
-    t.bracket = decide(t.bracket, m.round, m.index, winner, forfeit);
+    if (hub) this.advance(hub, m.round, m.index, winner, forfeit);
+  }
+
+  /** Moves the bracket on, with match `index` of `round` won by `winner`. */
+  private advance(hub: Room, round: number, index: number, winner: PlayerId, forfeit: boolean) {
+    const t = hub.tournament;
+    if (!t?.bracket) return;
+    t.bracket = decide(t.bracket, round, index, winner, forfeit);
     const w = champion(t.bracket);
     if (w) {
       const played = t.played[w] ?? { games: 0, seconds: 0 };

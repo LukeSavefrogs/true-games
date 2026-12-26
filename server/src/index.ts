@@ -41,7 +41,16 @@ import {
   subscribePayload,
   userPayload,
 } from './schemas';
-import { authRouter, guestId, isValidToken, limiter, onSessionsRevoked, resolvePlayer, sha256 } from './auth';
+import {
+  authRouter,
+  guestId,
+  isValidToken,
+  limiter,
+  onGuestReplaced,
+  onSessionsRevoked,
+  resolvePlayer,
+  sha256,
+} from './auth';
 import { ENVIRONMENT, unavailableHoldMs } from './env';
 import {
   accountById,
@@ -119,6 +128,9 @@ onSessionsRevoked((id) => {
   io.to(personal(id)).emit('session:revoked');
   io.in(personal(id)).disconnectSockets(true);
 });
+
+// Also for the guest's other tabs, and if this one is offline: the others don't wait for who can't come back.
+onGuestReplaced((id) => lobby.giveUp(id));
 
 // Friends see each other's status in real time (and only friends).
 const presence = new Presence(
@@ -450,6 +462,8 @@ io.on('connection', (socket) => {
     lobby.leave(playerId, tab, p?.code);
     presence.refresh(playerId);
   });
+
+  socket.on('room:stake', (ack) => reply(ack, { ok: true, atStake: lobby.atStake(playerId) }));
 
   socket.on('room:options', (p, ack) => {
     const error = lobby.setOptions(playerId, p?.options);
