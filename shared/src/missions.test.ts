@@ -120,7 +120,9 @@ describe('daily missions', () => {
       other: '2027-01-30T08:00:00+01:00',
     } as typeof ONLINE;
     for (const day of days) expect(dailyMissions(day, later)).toEqual(dailyMissions(day, ONLINE));
-    expect(dailyMissions('2027-01-31', later)).not.toEqual(dailyMissions('2027-01-31', ONLINE));
+    // On a single day the pick can be the same by chance.
+    const after = Array.from({ length: 9 }, (_, i) => `2027-02-0${i + 1}`);
+    expect(after.map((day) => dailyMissions(day, later))).not.toEqual(after.map((day) => dailyMissions(day, ONLINE)));
   });
 
   it('passes when the games went live to the daily missions', () => {

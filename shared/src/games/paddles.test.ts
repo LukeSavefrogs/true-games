@@ -224,9 +224,9 @@ describe('paddles', () => {
           const { power } = run(still, 32, true, rng);
           if (!power) continue;
           for (const k of blocks) {
-            expect(Math.abs(power.x - k.x) > k.w / 2 + PD_POWER_R || Math.abs(power.y - k.y) > k.h / 2 + PD_POWER_R).toBe(
-              true,
-            );
+            expect(
+              Math.abs(power.x - k.x) > k.w / 2 + PD_POWER_R || Math.abs(power.y - k.y) > k.h / 2 + PD_POWER_R,
+            ).toBe(true);
           }
         }
       }
