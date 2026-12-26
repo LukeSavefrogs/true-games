@@ -5702,6 +5702,22 @@ msgstr "El perfil de {name}"
 msgid "Share profile"
 msgstr "Compartir perfil"
 
+#: src/components/SignInConfirm.tsx
+msgid "Lose the game in progress?"
+msgstr "¿Perder la partida en curso?"
+
+#: src/components/SignInConfirm.tsx
+msgid "You're playing as a guest: if you log in now, you leave the game and can't come back to it."
+msgstr "Estás jugando como invitado: si inicias sesión ahora, sales de la partida y no puedes volver a ella."
+
+#: src/components/SignInConfirm.tsx
+msgid "To keep it, finish the game first and then log in."
+msgstr "Para no perderla, termina primero la partida y luego inicia sesión."
+
+#: src/components/SignInConfirm.tsx
+msgid "Log in anyway"
+msgstr "Iniciar sesión de todos modos"
+
 #: src/components/SortMenu.tsx
 msgid "Sort: {order}"
 msgstr "Ordenar: {order}"

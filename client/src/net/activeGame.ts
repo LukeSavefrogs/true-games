@@ -131,10 +131,15 @@ export function leaveIdleRoom() {
   if (!state) leaveRoom();
 }
 
-// As another player you'd leave your seat taken in a waiting room, or in a game where nobody could take it back:
-// signing in replaces the guest for good. Signing out keeps the game, to go back to it by signing in again.
+/** Whether you are a guest still connected as such: signing in replaces you for good. */
+const isGuest = () => currentAccount() === null && !accountFailed();
+
+/** Signing in now would lose your game in progress: nobody could take the guest's seat back. */
+export const signInEndsGame = () => isGuest() && (!!away || (isPlaying(state) && state?.me === you));
+
+// Signing out keeps a game, to go back to it by signing in again; a waiting room isn't worth a taken seat.
 beforeSwitchingPlayer(() => {
-  if (!state) return;
-  const guest = currentAccount() === null && !accountFailed() && state.me === you;
-  if (guest || !isPlaying(state)) leaveGame(state.code);
+  const code = state && (signInEndsGame() || !isPlaying(state)) ? state.code : null;
+  if (isGuest() && away && away.code !== code) leaveRoom(away.code);
+  if (code) leaveGame(code);
 });

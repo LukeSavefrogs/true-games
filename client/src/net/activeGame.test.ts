@@ -166,3 +166,22 @@ it('signing out and in again goes back to the game', () => {
   expect(fake.left).toEqual([]);
   expect(game.currentActiveGame()).toEqual(playing);
 });
+
+it('says when signing in would lose a game', () => {
+  seat('ABCD');
+  expect(game.signInEndsGame()).toBe(false);
+  game.setActiveGame(waiting);
+  expect(game.signInEndsGame()).toBe(false);
+  game.setActiveGame(playing);
+  expect(game.signInEndsGame()).toBe(true);
+  // Signed out during a game: signing in goes back to it.
+  seat(null, 'guest');
+  expect(game.signInEndsGame()).toBe(false);
+});
+
+it('a guest with a game open in no tab loses that one too', () => {
+  fake.handlers['game:away']({ code: 'WXYZ', gameId: 'chess' });
+  expect(game.signInEndsGame()).toBe(true);
+  fake.switchPlayer();
+  expect(fake.left).toEqual(['WXYZ']);
+});
