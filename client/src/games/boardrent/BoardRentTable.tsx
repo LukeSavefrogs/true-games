@@ -254,6 +254,9 @@ export function BoardRentTable({
   const playing = me >= 0 && settled.alive[me];
   const actor = boardRentActor(settled);
   const over = settled.phase === 'over';
+  const canOfferDraw = playing && !busy && boardRentDrawError(settled, me) === null;
+  // Closed for good, not hidden: it must not come back by itself under a finger.
+  if (open?.kind === 'draw' && !canOfferDraw) setOpen(null);
   const dice = rolling ? tumble : view.dice;
   const card = drawnCard(settled);
   const focus = busy ? null : (settled.auction?.at ?? (settled.phase === 'buy' ? settled.pos[settled.turn] : null));
@@ -443,7 +446,7 @@ export function BoardRentTable({
                 {settled.phase !== 'pick' && (
                   <Button
                     className="btn small"
-                    disabled={busy || boardRentDrawError(settled, me) !== null}
+                    disabled={!canOfferDraw}
                     title={tr(boardRentDrawError(settled, me) ?? '')}
                     onClick={() => setOpen({ kind: 'draw' })}
                   >
@@ -483,7 +486,7 @@ export function BoardRentTable({
           {open?.kind === 'trade' && playing && !over && (
             <TradeDialog key="trade" {...dialogProps} counter={open.counter} />
           )}
-          {open?.kind === 'draw' && playing && boardRentDrawError(settled, me) === null && (
+          {open?.kind === 'draw' && canOfferDraw && (
             <ConfirmDialog
               question={t`Offer a draw to the others? If everyone accepts, the game ends with no winner.`}
               yes={t({ message: 'Offer a draw', context: 'boardrent' })}
