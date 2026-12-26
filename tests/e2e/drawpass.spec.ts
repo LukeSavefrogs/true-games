@@ -425,11 +425,18 @@ test('Sketch & Guess: guess the drawing while it is made', async ({ browser }) =
   await expect(bruno.getByRole('dialog', { name: 'Disegno di Anna' }).getByText(words[0])).toBeVisible();
   await bruno.getByRole('button', { name: 'Successivo' }).click();
   await expect(bruno.getByRole('dialog', { name: 'Disegno di Bruno' }).getByText(words[1])).toBeVisible();
-  await bruno.getByRole('button', { name: 'Chiudi' }).click();
-  // Everyone can keep them as an image; the spectator screen can't.
+  // One can be kept as an image, then the window is back to the drawings.
   await bruno.evaluate(() => Object.assign(navigator, { canShare: () => false }));
-  await bruno.getByRole('button', { name: 'Esporta come immagine' }).click();
   const image = bruno.getByRole('dialog', { name: 'Esporta come immagine' });
+  await bruno.getByRole('dialog').getByRole('button', { name: 'Esporta come immagine' }).click();
+  await expect(image.getByRole('img', { name: 'Disegno di Bruno' })).toBeVisible({ timeout: 15_000 });
+  await expect(image.getByRole('link', { name: 'Scarica' })).toHaveAttribute('download', `DrawPass - ${words[1]}.jpg`);
+  await image.getByRole('button', { name: 'Chiudi' }).click();
+  await bruno.getByRole('button', { name: 'Precedente' }).click();
+  await expect(bruno.getByRole('dialog', { name: 'Disegno di Anna' })).toBeVisible();
+  await bruno.getByRole('button', { name: 'Chiudi' }).click();
+  // Everyone can keep them all together; the spectator screen can't.
+  await bruno.getByRole('button', { name: 'Esporta come immagine' }).click();
   await expect(image.getByRole('img')).toBeVisible({ timeout: 15_000 });
   await expect(carla.getByRole('button', { name: 'Esporta come immagine' })).toHaveCount(1);
   await expect(tv.getByRole('button', { name: 'Esporta come immagine' })).toHaveCount(0);

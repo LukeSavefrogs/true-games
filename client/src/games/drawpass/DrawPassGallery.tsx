@@ -2,6 +2,7 @@ import { ph, t } from '@lingui/core/macro';
 import type { DrawPassPicture } from '@veroplay/shared';
 import { ChevronLeft, ChevronRight, ImageDown } from 'lucide-react';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { createPortal } from 'react-dom';
 import { Dialog } from '../../components/Dialog';
 import { elementImage } from '../../components/elementImage';
 import { ImageDialog } from '../../components/ImageDialog';
@@ -51,42 +52,54 @@ function Picture({ picture, at, name }: { picture: DrawPassPicture; at: number; 
 }
 
 /**
- * The gallery as an image. It's drawn again out of sight, always with the same measures
+ * The gallery as an image, or only the drawing `only`. It's drawn again out of sight, always with the same measures
  * and the whole sentences, so the image is the same from a phone and from a computer.
  */
 function GalleryImage({
   pictures,
+  only,
   name,
   onClose,
 }: {
   pictures: readonly DrawPassPicture[];
+  only?: number;
   name: Name;
   onClose: () => void;
 }) {
   const sheet = useRef<HTMLDivElement>(null);
   const [image, setImage] = useState<Promise<File> | null>(null);
-  const title = t`All the drawings`;
+  const one = only === undefined ? null : pictures[only];
+  const author = one && name(one.author);
+  const title = one ? t`Drawing by ${ph({ author: author! })}` : t`All the drawings`;
+  // A sentence can have signs that a file can't.
+  const file = (one?.text ?? title).replace(/[\\/:*?"<>|]+/g, ' ').trim();
   // Once, when it opens: the room may be sent again meanwhile.
   // biome-ignore lint/correctness/useExhaustiveDependencies: see above.
   useEffect(() => {
-    setImage(document.fonts.ready.then(() => elementImage(sheet.current!, `DrawPass - ${title}`)));
+    setImage(document.fonts.ready.then(() => elementImage(sheet.current!, `DrawPass - ${file}`)));
   }, []);
   // About as wide as tall, but readable on a phone.
-  const columns = Math.min(5, Math.max(2, Math.ceil(Math.sqrt(pictures.length))));
+  const columns = one ? 1 : Math.min(5, Math.max(2, Math.ceil(Math.sqrt(pictures.length))));
   return (
     <>
-      <div className="dp-export" aria-hidden>
-        <div ref={sheet} style={{ '--columns': columns } as CSSProperties}>
-          <h2>DrawPass</h2>
-          <ul className="dp-page dp-gallery">
-            {pictures.map((picture, i) => (
-              <li key={i}>
-                <Picture picture={picture} at={i} name={name} />
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
+      {createPortal(
+        <div className="dp-export" aria-hidden>
+          <div ref={sheet} className={one ? 'one' : undefined} style={{ '--columns': columns } as CSSProperties}>
+            <h2>DrawPass</h2>
+            <ul className="dp-page dp-gallery">
+              {pictures.map(
+                (picture, i) =>
+                  (only ?? i) === i && (
+                    <li key={i}>
+                      <Picture picture={picture} at={i} name={name} />
+                    </li>
+                  ),
+              )}
+            </ul>
+          </div>
+        </div>,
+        document.body,
+      )}
       {image && <ImageDialog image={image} alt={title} onClose={onClose} />}
     </>
   );
@@ -144,10 +157,15 @@ function PictureDialog({
   const label = t`Drawing by ${ph({ author })}`;
   const now = at + 1;
   const total = pictures.length;
+  const [exporting, setExporting] = useState(false);
   return (
     <Dialog title={label} className="dp-picture" onClose={onClose}>
       {text && <p className="dp-sentence">{text}</p>}
       <Drawing strokes={strokes} label={label} />
+      <Button className="btn dp-save" onClick={() => setExporting(true)}>
+        <ImageDown size={18} /> {t`Export as image`}
+      </Button>
+      {exporting && <GalleryImage pictures={pictures} only={at} name={name} onClose={() => setExporting(false)} />}
       {total > 1 && (
         <div className="dp-nav">
           <Button className="btn" disabled={at === 0} focusableWhenDisabled onClick={() => onTurn(at - 1)}>
