@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
-import { open } from './helpers';
+import { open, ready } from './helpers';
 import { mailedLink } from './mail';
-import { play } from './room';
+import { play, startTicTacToe } from './room';
 
 /** A new user name each run, so repeated runs and retries don't clash. */
 const unique = (name: string) => name + Math.random().toString(36).slice(2, 7);
@@ -455,4 +455,39 @@ test('signing in leaves the room of the guest', async ({ page, browser }) => {
   await expect(guest.getByRole('link', { name: 'Torna alla stanza' })).toHaveCount(0);
   // The seat is free at once.
   await expect(host.locator('.players')).not.toContainText('Bruno');
+});
+
+test('a guest who signs in during a game gives it up', async ({ page, browser }) => {
+  const sara = unique('sara');
+  await register(page, sara, `${sara}@example.com`, 'password-sara');
+  const { anna, bruno } = await startTicTacToe(browser);
+  await login(anna, sara, 'password-sara');
+  // The opponent doesn't wait for who can't come back.
+  await expect(bruno.locator('.tictactoe-cell')).toHaveCount(0);
+  await expect(anna.getByRole('link', { name: 'Torna alla partita' })).toHaveCount(0);
+  await anna.reload();
+  await ready(anna);
+  await expect(anna.getByRole('link', { name: 'Torna alla partita' })).toHaveCount(0);
+});
+
+test('signing out during a game and in again goes back to it', async ({ page, browser }) => {
+  const tina = unique('tina');
+  await register(page, tina, `${tina}@example.com`, 'password-tina');
+  await open(page, '/game/tictactoe');
+  await page.getByRole('button', { name: 'Crea una stanza' }).click();
+  await expect(page).toHaveURL(/\/room\/\w{4}$/);
+  const bruno = await (await browser.newContext()).newPage();
+  await open(bruno, page.url());
+  await bruno.getByRole('textbox').fill('Bruno');
+  await bruno.getByRole('button', { name: 'Entra nella stanza' }).click();
+  await page.getByRole('button', { name: 'Inizia la partita' }).click();
+  await expect(page.locator('.tictactoe-cell')).toHaveCount(9);
+
+  await open(page, '/account');
+  await page.getByRole('button', { name: "Esci dall'account" }).click();
+  await expect(page.locator('#login')).toBeVisible();
+  await login(page, tina, 'password-tina');
+  await page.getByRole('link', { name: 'Torna alla partita' }).click();
+  await expect(page.locator('.tictactoe-cell')).toHaveCount(9);
+  await expect(bruno.locator('.tictactoe-cell')).toHaveCount(9);
 });
