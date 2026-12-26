@@ -1,6 +1,6 @@
 import { ph, t } from '@lingui/core/macro';
 import type { AirHockeyState, AirHockeyTable as TableStyle } from '@veroplay/shared';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { playSound } from '../../audio';
 import { AirHockeyBoard } from './AirHockeyBoard';
 import { LOOKS } from './look';
@@ -20,10 +20,14 @@ interface Props {
   onAim?: (x: number, y: number) => void;
   /** Shown over the table while the game stands still (e.g. a player is away). */
   notice?: string;
+  /** On the line above the table: before the target, and at its end. */
+  info?: ReactNode;
+  tools?: ReactNode;
 }
 
 /** Scoreboard, table and the "Gol!" that flashes on every goal. */
-export function AirHockeyTable({ frame, me, table, players = ['0', '1'], names, score, target, onAim, notice }: Props) {
+export function AirHockeyTable(props: Props) {
+  const { frame, me, table, players = ['0', '1'], names, score, target, onAim, notice, info, tools } = props;
   const seat = me === 1 ? 1 : 0;
   const flash = useGoalFlash(score);
   const look = LOOKS[table];
@@ -45,7 +49,13 @@ export function AirHockeyTable({ frame, me, table, players = ['0', '1'], names, 
         name={(id) => names[players.indexOf(id)]}
         you={me >= 0 ? players[me] : null}
       />
-      <span className="ah-target">{t`first to ${ph({ n: target })}`}</span>
+      <div className="ah-head">
+        <div className="ah-info">
+          {info}
+          <span>{t`first to ${ph({ n: target })}`}</span>
+        </div>
+        {tools}
+      </div>
       <div className="ah-stage">
         <AirHockeyBoard frame={frame} seat={seat} table={table} onAim={onAim} label={t`Air hockey table`} />
         {notice && (

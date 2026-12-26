@@ -2,14 +2,40 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.3rem;
   width: 100%;
+  --ah-rail: 10px;
+  /* Height taken by the rest: the bars, the line above the table and some air below. */
+  --ah-chrome: 7.9rem;
+}
+.ah-wrap:not(:has(.ah-options)) {
+  --ah-chrome: 6.4rem;
 }
 
-.ah-target {
+.ah-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+}
+.ah-info {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 0.8rem;
   color: var(--muted);
   font-size: 0.85rem;
+}
+.ah-info > span {
   white-space: nowrap;
+}
+.ah-options {
+  flex: none;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: 0;
+  padding: 0;
 }
 
 @keyframes ah-pop {
@@ -24,13 +50,28 @@
 
 .ah-stage {
   position: relative;
-  width: min(100%, max(440px, min(600px, var(--board-big))), calc((100dvh - 250px) / 1.6));
-  min-width: 220px;
+  /* As big as the screen lets it: the table is 1 × 1.6, inside its rail. */
+  width: min(
+    100%,
+    600px,
+    (
+      100dvh -
+      var(--ah-chrome) -
+      env(safe-area-inset-top, 0px) -
+      env(safe-area-inset-bottom, 0px) -
+      2 *
+      var(--ah-rail)
+    ) /
+    1.6 +
+    2 *
+    var(--ah-rail)
+  );
+  min-width: 150px;
 }
 
 /* Wooden rail around the table, as in the illustration. */
 .ah-board {
-  border: 10px solid #c79a6b;
+  border: var(--ah-rail) solid #c79a6b;
   border-radius: 22px;
   box-shadow:
     inset 0 0 0 2px #a5774a,
@@ -181,6 +222,45 @@
 
   .ah-flash {
     animation: none;
+  }
+}
+
+/* On phones the table goes almost to the edges, and the page doesn't scroll. */
+@media (max-width: 899px), (max-height: 500px) {
+  .ah-wrap {
+    --ah-rail: 6px;
+  }
+  .app:has(.ah-wrap) {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+@media (max-width: 559px) {
+  .app .ah-wrap {
+    width: calc(100% + 1.25rem);
+    margin-inline: -0.625rem;
+    /* In the middle of what's left on tall screens, below the bar. */
+    justify-content: center;
+    min-height: calc(100dvh - 4.2rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  }
+}
+/* On its side, the line goes beside the table. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .ah-wrap,
+  .ah-wrap:not(:has(.ah-options)) {
+    flex-direction: row;
+    justify-content: center;
+    gap: 1rem;
+    --ah-chrome: 1.4rem;
+  }
+  .ah-head,
+  .ah-info {
+    flex-direction: column;
+  }
+}
+@media (min-width: 900px) and (min-height: 501px) {
+  .ah-wrap,
+  .ah-wrap:not(:has(.ah-options)) {
+    --ah-chrome: 12rem;
   }
 }
 
