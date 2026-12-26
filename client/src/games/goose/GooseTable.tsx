@@ -35,7 +35,11 @@ function effectText(e: GooseEffect, name: (i: number) => string): string {
 export function GooseTable({ state, name, controls, you, onMove, onBusy }: Props) {
   const { rolling, walking, shown } = useGooseAnimation(state);
   const busy = rolling || walking;
-  useEffect(() => onBusy?.(busy), [busy, onBusy]);
+  useEffect(() => {
+    onBusy?.(busy);
+    // Leaving halfway (e.g. for the next game): nothing is being shown any more.
+    return () => onBusy?.(false);
+  }, [busy, onBusy]);
   const tumble = useTumble(rolling, 2);
   useEffect(() => {
     if (rolling) playSound('dice');
