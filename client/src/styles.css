@@ -3527,7 +3527,15 @@ main:has(.reactions):not(:has(.game-bar)) {
 .tip p {
   margin: 0;
 }
+/* With a long game name: two lines at most. */
+.presence-text {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
 .presence-dot {
+  flex-shrink: 0;
   width: 9px;
   height: 9px;
   border-radius: 50%;

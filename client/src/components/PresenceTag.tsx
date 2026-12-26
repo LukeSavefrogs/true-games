@@ -16,8 +16,8 @@ const reach = ({ status, notifiable }: Reachable) =>
 export const invitable = ({ status, notifiable }: { status: Presence; notifiable?: boolean }) =>
   status === 'online' || status === 'playingLocal' || (status === 'offline' && !!notifiable);
 
-/** A friend's status: a colored dot and its name. */
-export function PresenceTag({ status }: { status: Presence }) {
+/** A friend's status: a colored dot and its name, with the name of the game they are playing if given. */
+export function PresenceTag({ status, game }: { status: Presence; game?: string }) {
   const label = {
     online: t`Online`,
     playing: t`In a game`,
@@ -29,7 +29,16 @@ export function PresenceTag({ status }: { status: Presence }) {
   const look = status === 'playingLocal' ? 'playing' : status;
   return (
     <span className={`presence presence-${look}`}>
-      <span className="presence-dot" aria-hidden /> {label}
+      <span className="presence-dot" aria-hidden />{' '}
+      <span className="presence-text" title={game}>
+        {label}
+        {game && (
+          <>
+            {' - '}
+            <span className="presence-game">{game}</span>
+          </>
+        )}
+      </span>
     </span>
   );
 }

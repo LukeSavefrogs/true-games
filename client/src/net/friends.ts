@@ -1,4 +1,4 @@
-import type { Ack, FriendsView, GameInvite, Presence } from '@veroplay/shared';
+import type { Ack, FriendsView, GameInvite } from '@veroplay/shared';
 import { useSyncExternalStore } from 'react';
 import { tError } from '../i18n';
 import { currentAccount, subscribeAccount } from './account';
@@ -98,9 +98,10 @@ export function setPlaying(playing: boolean) {
 socket.on('connect', () => void loadFriends());
 socket.on('presence:unavailable', ({ unavailable }) => keepUnavailable(unavailable));
 socket.on('friends:changed', () => void loadFriends());
-socket.on('friends:presence', ({ id, status }: { id: string; status: Presence }) => {
+socket.on('friends:presence', ({ id, status, gameId }) => {
   if (!state.view) return;
-  set({ view: { ...state.view, friends: state.view.friends.map((f) => (f.id === id ? { ...f, status } : f)) } });
+  const friends = state.view.friends.map((f) => (f.id === id ? { ...f, status, gameId } : f));
+  set({ view: { ...state.view, friends } });
 });
 socket.on('friends:invited', (invite) => {
   // A new invite to the same room replaces the old one.
