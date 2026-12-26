@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test, type Browser, type Page } from '@playwright/test';
-import { open } from './helpers';
+import { open, SHORT_TIMERS_URL } from './helpers';
 
 const QUESTIONS = [
   'Chi? (lui)',
@@ -162,31 +162,35 @@ test('an answer can be changed until everyone has sent theirs', async ({ browser
   await expect(anna.getByText('Domanda 2 di 8')).toBeVisible();
 });
 
-test('a change not finished in time leaves the answer already sent', async ({ browser }) => {
-  test.setTimeout(120_000);
-  const sent: string[] = [];
-  const { anna } = await startGame(browser, async (page) => {
-    page.on('websocket', (ws) => ws.on('framesent', ({ payload }) => sent.push(String(payload))));
-  });
-  await answer(anna, QUESTIONS[0], 'Un gatto blu');
-  await anna.getByRole('button', { name: 'Modifica risposta' }).click();
-  await anna.getByLabel(QUESTIONS[0]).fill('Un ga');
-  await expect(anna.getByText('Domanda 2 di 8')).toBeVisible({ timeout: 75_000 });
-  expect(sent.some((frame) => frame.includes('"Un gatto blu"'))).toBe(true);
-  expect(sent.some((frame) => frame.includes('"Un ga"'))).toBe(false);
-});
+test.describe(() => {
+  test.use({ baseURL: SHORT_TIMERS_URL });
 
-test('an answer is not sent before its time', async ({ browser }) => {
-  test.setTimeout(120_000);
-  const { anna, bruno } = await startGame(browser);
-  await anna.getByLabel(QUESTIONS[0]).fill('Un pingu');
-  // More than half of the time goes by before Bruno's answer updates Anna's screen.
-  await anna.waitForTimeout(33_000);
-  await answer(bruno, QUESTIONS[0], 'Bruno 0');
-  await expect(anna.getByText('Pronti: 1/2')).toBeVisible();
-  await anna.waitForTimeout(1_000);
-  await expect(anna.getByLabel(QUESTIONS[0])).toHaveValue('Un pingu');
-  await expect(anna.getByText('Pronti: 1/2')).toBeVisible();
+  test('a change not finished in time leaves the answer already sent', async ({ browser }) => {
+    test.setTimeout(120_000);
+    const sent: string[] = [];
+    const { anna } = await startGame(browser, async (page) => {
+      page.on('websocket', (ws) => ws.on('framesent', ({ payload }) => sent.push(String(payload))));
+    });
+    await answer(anna, QUESTIONS[0], 'Un gatto blu');
+    await anna.getByRole('button', { name: 'Modifica risposta' }).click();
+    await anna.getByLabel(QUESTIONS[0]).fill('Un ga');
+    await expect(anna.getByText('Domanda 2 di 8')).toBeVisible({ timeout: 35_000 });
+    expect(sent.some((frame) => frame.includes('"Un gatto blu"'))).toBe(true);
+    expect(sent.some((frame) => frame.includes('"Un ga"'))).toBe(false);
+  });
+
+  test('an answer is not sent before its time', async ({ browser }) => {
+    test.setTimeout(120_000);
+    const { anna, bruno } = await startGame(browser);
+    await anna.getByLabel(QUESTIONS[0]).fill('Un pingu');
+    // More than half of the time goes by before Bruno's answer updates Anna's screen.
+    await anna.waitForTimeout(11_000);
+    await answer(bruno, QUESTIONS[0], 'Bruno 0');
+    await expect(anna.getByText('Pronti: 1/2')).toBeVisible();
+    await anna.waitForTimeout(1_000);
+    await expect(anna.getByLabel(QUESTIONS[0])).toHaveValue('Un pingu');
+    await expect(anna.getByText('Pronti: 1/2')).toBeVisible();
+  });
 });
 
 test('an answer lost on the way is sent again', async ({ browser }) => {
