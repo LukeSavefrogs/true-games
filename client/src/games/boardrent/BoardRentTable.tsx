@@ -223,7 +223,11 @@ export function BoardRentTable({
   const skin = skinOf(view.theme);
   const { money, price, squareName, deckName, cardText, decks, words, sounds, jail: Jail } = skin;
   const { rolling, busy, settled, pos, notice, dismiss } = useMoveAnimation(view, sounds);
-  useEffect(() => onBusy?.(busy), [busy, onBusy]);
+  useEffect(() => {
+    onBusy?.(busy);
+    // Leaving halfway (e.g. for the next game): nothing is being shown any more.
+    return () => onBusy?.(false);
+  }, [busy, onBusy]);
   useEventSounds(settled, sounds);
   const built = useBuilt(settled);
   const news = useNews(settled);

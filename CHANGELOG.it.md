@@ -60,6 +60,8 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 - **Stanze**: una stanza che aspetta i giocatori resta aperta mentre guardi il resto del sito, quindi gli amici che accettano il tuo invito non trovano più **Stanza non trovata**. **Torna alla stanza**, in cima a ogni pagina, ti riporta lì.
 - **Account**: accedere durante una partita, una maratona o un torneo giocati come ospite, anche da un'altra scheda, ora te ne fa uscire, dopo averti chiesto conferma, quindi l'avviso della partita in corso non resta più lì a bloccare gli inviti dei tuoi amici.
 - **Board Rent**: nei messaggi su affitti e costruzioni, il disegno di ogni pedina ora è al centro del suo cerchio.
+- **Gioco dell'Oca e Board Rent**: online, il risultato compare appena finisce l'ultima mossa, senza aspettare per secondi davanti al tabellone fermo.
+- **Ludo**: il risultato aspetta che l'ultima pedina arrivi a casa, invece di coprirne gli ultimi passi.
 
 ## [0.13.0] - 2026-12-21
 

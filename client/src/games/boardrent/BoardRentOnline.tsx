@@ -3,7 +3,7 @@ import { useMemo } from 'react';
 import type { OnlineGameProps } from '..';
 import { BoardRentTable } from './BoardRentTable';
 
-export function BoardRentOnline({ room, me, sendMove, streamMove }: OnlineGameProps) {
+export function BoardRentOnline({ room, me, sendMove, streamMove, onBusy }: OnlineGameProps) {
   const state = room.state as BoardRentView | null;
   const { players } = room;
   // Who has lost the connection isn't preparing anything.
@@ -27,6 +27,7 @@ export function BoardRentOnline({ room, me, sendMove, streamMove }: OnlineGamePr
         // Without waiting for a reply, which would hide the error of a real move.
         onWriting={(on) => streamMove?.({ type: 'writing', on })}
         tick={view}
+        onBusy={onBusy}
       />
     </div>
   );
