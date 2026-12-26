@@ -462,7 +462,7 @@ const italy: BoardRentTheme = {
     msg('Ferry to the Islands'),
     msg('Travel Surprises'),
     msg('Trevi Fountain'),
-    msg('Motorway Toll'),
+    msg('Motorway Tollgate'),
     msg('Colosseum'),
   ],
   cards: {
@@ -521,7 +521,7 @@ const italy: BoardRentTheme = {
       msg('Go back to Village Lane (without collecting the 200 Florins of Piazza Grande).'),
     ],
   },
-  pawns: 8,
+  pawns: 9,
 };
 
 export const BOARD_RENT_THEMES: Readonly<Record<BoardRentThemeId, BoardRentTheme>> = {

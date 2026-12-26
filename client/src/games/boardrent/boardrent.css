@@ -2629,7 +2629,7 @@ button.br-dice:focus-visible {
     fill: color-mix(in srgb, var(--lemon) 35%, transparent);
   }
   & .br-strip .br-buildings svg {
-    stroke-width: 2.4;
+    stroke-width: 2;
   }
 }
 /* Stuck in the traffic: the stripes of a road barrier instead of the bars. */
@@ -2732,6 +2732,9 @@ button.br-dice:focus-visible {
   & .it-joints {
     fill: none;
     stroke: var(--it-shade);
+  & .br-strip .br-buildings {
+    color: #6b3322;
+  }
     stroke-width: 0.5;
   }
 }

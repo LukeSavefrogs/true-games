@@ -51,19 +51,29 @@ export const Mandolin = icon(
   path('m5.500 17 1.500 1.500'),
 );
 
-/** A trattoria with its awning. */
-export const Trattoria = icon(
-  'trattoria',
-  path('M3 10 5 4h14l2 6'),
-  path('M3 10a3 2.500 0 0 0 6 0 3 2.500 0 0 0 6 0 3 2.500 0 0 0 6 0z'),
-  path('M5 12.500V21h14v-8.500M13 21v-5h3v5M8 16h2'),
+/** An espresso cup on its saucer. */
+export const Espresso = icon(
+  'espresso',
+  path('M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z'),
+  path('M16 10.500h2a2.500 2.500 0 0 1 0 5h-2.300M2 21.800h16'),
+  path('M8 2.500c-1 1.200 1 2.300 0 3.500M12 2.500c-1 1.200 1 2.300 0 3.500'),
 );
 
-/** An old palace, with its windows lit by a warm light. */
-export const Palazzo = icon('palazzo', path('M2.500 7 12 2l9.500 5zM4 7v14M20 7v14M2 21h20M4 14h16'), [
-  'path',
-  { d: 'M8 10v1.500M12 10v1.500M16 10v1.500M8 17v1.500M12 17v4M16 17v1.500', stroke: '#e3b23c', strokeWidth: 2.4 },
-]);
+/** A trattoria under its roof of terracotta tiles. */
+export const Trattoria = icon(
+  'trattoria',
+  path('M4 11v10h16V11M13 21v-5h3.500v5M7 14.500h3v3H7z'),
+  ['path', { d: 'M1.500 11 5 3.500h14l3.500 7.500z', fill: '#dd8465' }],
+  ['path', { d: 'M9 4 7.500 10.500M12 4v6.500M15 4l1.500 6.500', strokeWidth: 0.9 }],
+);
+
+/** An old palace with little balconies, its windows lit by a warm light. */
+export const Palazzo = icon(
+  'palazzo',
+  path('M4 21V6.500M20 21V6.500M2.500 3h19v3.500h-19zM1.500 21h21'),
+  ['path', { d: 'M8 9.500v2M12 9.500v2M16 9.500v2M8 15.500v2M16 15.500v2', stroke: '#e3b23c', strokeWidth: 2.6 }],
+  ['path', { d: 'M6 13h4M10 13h4M14 13h4M6 19h4M14 19h4M12 16.500V21', strokeWidth: 1.4 }],
+);
 
 export const Aqueduct = icon(
   'aqueduct',

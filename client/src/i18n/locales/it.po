@@ -2733,6 +2733,11 @@ msgstr "Fontana di Trevi"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
+msgid "Motorway Tollgate"
+msgstr "Pedaggio Autostradale"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/boardrent-themes.ts
 msgid "Colosseum"
 msgstr "Colosseo"
 
@@ -9216,6 +9221,10 @@ msgstr "Scooter d'epoca"
 #: src/games/boardrent/skins.tsx
 msgid "Gondola"
 msgstr "Gondola"
+
+#: src/games/boardrent/skins.tsx
+msgid "Espresso cup"
+msgstr "Tazzina di espresso"
 
 #: src/games/boardrent/skins.tsx
 msgid "Slice of pizza"

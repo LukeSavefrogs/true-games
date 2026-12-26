@@ -97,6 +97,7 @@ import {
 } from './ForestIcons';
 import {
   Aqueduct,
+  Espresso,
   Fiorino,
   Gondola,
   Lemon,
@@ -684,6 +685,7 @@ const italy = skin('italy', {
   money: (amount) => plural(amount, { one: '# Florin', other: '# Florins' }),
   price: (amount) => (
     <span className="br-drops">
+    { icon: Espresso, name: () => t`Espresso cup` },
       {amount}
       <Fiorino />
     </span>
