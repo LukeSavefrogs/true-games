@@ -4,10 +4,12 @@ import { shuffle } from '../random';
 import { DRAWPASS_PHRASES } from './drawpass-phrases';
 import { readStrokes, type DrawPassPicture, type DrawPassStroke } from './drawpass-strokes';
 import {
+  isDrawPassNav,
   isSketch,
   SKETCH_OPTIONS,
   sketchGuess,
   sketchView,
+  type DrawPassNav,
   type SketchMove,
   type SketchState,
   type SketchStream,
@@ -150,7 +152,7 @@ export interface DrawPassState {
 
 export type DrawPassMove =
   /** `turn` refuses what arrives once its turn is over. */
-  { turn: number; text: string } | { turn: number; strokes: DrawPassStroke[] } | { nav: 'next' | 'prev' };
+  { turn: number; text: string } | { turn: number; strokes: DrawPassStroke[] } | { nav: DrawPassNav };
 
 /** Steps of a round between two players: the game's sentence, its drawing, the guess. */
 const DUEL_ROUND = 3;
@@ -198,7 +200,8 @@ function advance(s: DrawPassState, now: number): DrawPassState {
   return { ...s, phase: 'reveal', shown: { album: 0, step: 0 }, deadline: now + DRAWPASS_REVEAL_IDLE_MS };
 }
 
-function navigate(s: DrawPassState, nav: 'next' | 'prev', now: number): DrawPassState {
+function navigate(s: DrawPassState, nav: DrawPassNav, now: number): DrawPassState {
+  if (nav === 'skip') return { ...s, phase: 'over' };
   const at = s.shown.album * s.turns + s.shown.step + (nav === 'next' ? 1 : -1);
   if (at >= s.players.length * s.turns) return { ...s, phase: 'over' };
   return {
@@ -242,7 +245,7 @@ export const drawpassClassic = {
     if (s.phase === 'over') return fail(msg('The game is over'));
     const move = (typeof raw === 'object' && raw !== null ? raw : {}) as Record<string, unknown>;
     if (s.phase === 'reveal') {
-      if (move.nav !== 'next' && move.nav !== 'prev') return fail(msg('Invalid move'));
+      if (!isDrawPassNav(move.nav)) return fail(msg('Invalid move'));
       if (me !== s.host) return fail(msg('Only the host can turn the pages of the albums'));
       if (move.nav === 'prev' && s.shown.album === 0 && s.shown.step === 0) return fail(msg('Invalid move'));
       return { ok: true, move: { nav: move.nav } };

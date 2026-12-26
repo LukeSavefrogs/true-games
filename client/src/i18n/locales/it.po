@@ -10206,6 +10206,11 @@ msgid "Drawing by {author}"
 msgstr "Disegno di {author}"
 
 #: src/games/drawpass/DrawPassAlbums.tsx
+msgctxt "final show"
+msgid "Skip"
+msgstr "Salta"
+
+#: src/games/drawpass/DrawPassAlbums.tsx
 #: src/games/drawpass/DrawPassGallery.tsx
 #: src/games/papersecrets/PaperSecretsStories.tsx
 msgid "Previous"

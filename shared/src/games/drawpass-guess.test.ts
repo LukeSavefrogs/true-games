@@ -236,6 +236,11 @@ describe('sketch & guess', () => {
     s = play(play(s, 'p1', { nav: 'prev', at: 1 }), 'p1', { nav: 'next', at: 0 });
     expect(drawpass.deadline!(s)).toBe(Date.now() + SKETCH_REVEAL_IDLE_MS);
     expect(expire(s, s.deadline).phase).toBe('over');
+    // The host can also go straight to the ranking.
+    expect(refused(s, 'p0', { nav: 'skip', at: 1 })).toBe(true);
+    const skipped = play(play(s, 'p1', { nav: 'prev', at: 1 }), 'p1', { nav: 'skip', at: 0 });
+    expect(skipped.phase).toBe('over');
+    expect(sketchView(skipped, 'p0').drawings).toHaveLength(2);
     s = play(s, 'p1', { nav: 'next', at: 1 });
     expect(s.phase).toBe('over');
     expect(sketchView(s, 'p0').drawings).toHaveLength(2);

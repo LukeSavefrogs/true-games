@@ -1,6 +1,12 @@
 import { ph, t } from '@lingui/core/macro';
-import { drawPassPictures, type DrawPassEntry, type DrawPassView, type SketchView } from '@veroplay/shared';
-import { ChevronLeft, ChevronRight, Images, Medal, PartyPopper } from 'lucide-react';
+import {
+  drawPassPictures,
+  type DrawPassEntry,
+  type DrawPassNav,
+  type DrawPassView,
+  type SketchView,
+} from '@veroplay/shared';
+import { ChevronLeft, ChevronRight, Images, Medal, PartyPopper, SkipForward } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { playSound } from '../../audio';
 import { Button } from '../../components/ui/Button';
@@ -78,7 +84,7 @@ function RevealPage({
   /** For who can't turn the pages. */
   hint: string;
   /** Null for who can't. */
-  onTurn: ((nav: 'next' | 'prev') => void) | null;
+  onTurn: ((nav: DrawPassNav) => void) | null;
   first: boolean;
   /** On the last page: what comes next. */
   finish: ReactNode;
@@ -91,6 +97,11 @@ function RevealPage({
         <span className="dp-count">
           {now}/{total}
         </span>
+        {onTurn && !finish && (
+          <Button className="btn small" onClick={() => onTurn('skip')}>
+            <SkipForward size={16} /> {t({ message: 'Skip', context: 'final show' })}
+          </Button>
+        )}
       </div>
       {children}
       {onTurn ? (

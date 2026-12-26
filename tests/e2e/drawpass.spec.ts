@@ -403,7 +403,13 @@ test('Sketch & Guess: guess the drawing while it is made', async ({ browser }) =
     await anna.getByRole('button', { name: 'Successivo' }).click();
     for (const page of [...pages, tv]) await expect(page.getByText(`${at}/3`)).toBeVisible();
   }
-  await anna.locator('.dp-nav').getByRole('button', { name: 'Classifica' }).click();
+  await expect(anna.locator('.dp-nav').getByRole('button', { name: 'Classifica' })).toBeVisible();
+  // From any page but the last, the host can skip to the ranking.
+  await expect(anna.getByRole('button', { name: 'Salta' })).toHaveCount(0);
+  await anna.getByRole('button', { name: 'Precedente' }).click();
+  await expect(bruno.getByText('2/3')).toBeVisible();
+  await expect(bruno.getByRole('button', { name: 'Salta' })).toHaveCount(0);
+  await anna.getByRole('button', { name: 'Salta' }).click();
   for (const page of [...pages, tv]) {
     await expect(page.getByText('Classifica finale')).toBeVisible({ timeout: 15_000 });
     await expect(page.locator('.sk-podium li')).toHaveCount(3);

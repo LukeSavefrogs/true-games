@@ -161,13 +161,17 @@ export interface SketchChange {
   add: DrawPassStroke[];
 }
 
+/** The pages of the final reveal: `skip` goes straight to the end. */
+export type DrawPassNav = 'next' | 'prev' | 'skip';
+export const isDrawPassNav = (nav: unknown): nav is DrawPassNav => nav === 'next' || nav === 'prev' || nav === 'skip';
+
 export type SketchMove =
   | { turn: number; pick: number }
   /** `rev` is the drawing it changes. */
   | ({ turn: number; rev: number } & SketchChange)
   | { turn: number; guess: string }
   /** `at` is the drawing it leaves: a double tap doesn't skip one. */
-  | { nav: 'next' | 'prev'; at: number }
+  | { nav: DrawPassNav; at: number }
   /** Arrived once its turn was over: nobody's fault, and nothing to do. */
   | { late: true };
 
@@ -376,7 +380,7 @@ export const sketchGuess = {
     const move = (typeof raw === 'object' && raw !== null ? raw : {}) as Record<string, unknown>;
     if ('nav' in move) {
       const { nav, at } = move;
-      if ((nav !== 'next' && nav !== 'prev') || !isIndex(at)) return fail(msg('Invalid move'));
+      if (!isDrawPassNav(nav) || !isIndex(at)) return fail(msg('Invalid move'));
       if (me !== (s.host ?? 0)) return fail(msg('Only the host can show the drawings'));
       if (s.phase !== 'reveal' || at !== s.at) return { ok: true, move: { late: true } };
       return nav === 'prev' && at === 0 ? fail(msg('Invalid move')) : { ok: true, move: { nav, at } };
@@ -416,6 +420,7 @@ export const sketchGuess = {
     if ('late' in move) return s;
     const now = Date.now();
     if ('nav' in move) {
+      if (move.nav === 'skip') return { ...s, phase: 'over' };
       const at = move.at + (move.nav === 'next' ? 1 : -1);
       return at < s.drawings.length ? startReveal(s, at, now) : { ...s, phase: 'over' };
     }

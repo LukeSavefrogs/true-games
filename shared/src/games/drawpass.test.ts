@@ -186,6 +186,14 @@ describe('drawpass', () => {
     expect(s.albums.map((a) => (a[0] as { text: string | null }).text)).toEqual(['t0 by 0', null, null]);
   });
 
+  it('lets only the host skip the reveal', () => {
+    const s = play(playTurns(drawpass.setup(ids(3), {}, 'p1')), 'p1', { nav: 'next' });
+    expect(refused(s, 'p0', { nav: 'skip' })).toBe(true);
+    const end = play(s, 'p1', { nav: 'skip' });
+    expect(drawpass.result(end)).toEqual({ winners: [] });
+    expect(drawPassView(end, 'p0').albums).toHaveLength(3);
+  });
+
   it('lets only the host lead the reveal, step by step and back, then ends with no winner', () => {
     let s = playTurns(drawpass.setup(ids(3), {}, 'p1'));
     expect(s.host).toBe(1);
