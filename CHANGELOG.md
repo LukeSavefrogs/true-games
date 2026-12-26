@@ -43,6 +43,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Board Rent**: while a player prepares a trade, a counter-offer or a raise, the others see it.
 - **Block Rain**: a button above the board pauses the game, and from the pause you can change the controls, but no longer start a new game. The board is bigger, because the next piece is in the bar at the top and the buttons to go faster and to drop the piece at once are below the board. The points of each line show when you clear it, and with the phone on its side everything stays in sight. Holding an arrow key moves the piece faster, and moves made while a line disappears are no longer lost. If you leave halfway with a new record, it is saved.
 - **Paper Secrets**: **Edit answer** lets you change what you wrote until everyone has sent their answer. Enter no longer folds the sheet, only **End your turn** does.
+- **Solitaire**: the new, shorter name of Solitaire Challenge.
 
 ### Fixed
 

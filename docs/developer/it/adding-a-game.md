@@ -59,7 +59,7 @@ I giochi in singolo (Snake, 2048, Gioco del 15) girano solo sul dispositivo: nie
 
 - Le loro regole non sono un `TurnBasedGame`. Elencali in `SOLO_GAMES` e dagli una o più categorie in `CATEGORY` (`shared/src/registry.ts`).
 - In `client/src/games/index.ts` imposta `solo: true`, con la sola modalità locale `solo`.
-- Anche un gioco online può avere una modalità in singolo: elencalo in `SOLO_MODE_GAMES` (es. Sudoku, Solitario Sfida).
+- Anche un gioco online può avere una modalità in singolo: elencalo in `SOLO_MODE_GAMES` (es. Sudoku, Solitario).
 - Quando un gioco in singolo ottiene la modalità online, imposta il suo `ONLINE_SINCE` (`shared/src/registry.ts`) all'ora del merge, come `ADDED_AT`: le missioni giornaliere usano la modalità online solo da allora.
 - Per missioni e record aggiungi il gioco a `SOLO_RULES` (`shared/src/solo.ts`), `SOLO_MISSIONS` (`shared/src/missions.ts`), `SOLO_TEXTS` (`client/src/components/missionRules.ts`) e `client/src/games/soloRecords.ts`. Il typecheck fallisce se ne manca uno.
 - Un gioco che si può lasciare a metà va elencato in `client/src/games/suspended.ts`, così viene chiuso quando il giocatore inizia un'altra partita.

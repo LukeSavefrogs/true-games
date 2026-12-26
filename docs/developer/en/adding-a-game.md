@@ -59,7 +59,7 @@ Single-player games (Snake, 2048, Gioco del 15) run only on the device: no rooms
 
 - Their rules are not a `TurnBasedGame`. List them in `SOLO_GAMES` and give them one or more categories in `CATEGORY` (`shared/src/registry.ts`).
 - In `client/src/games/index.ts` set `solo: true`, with only the local mode `solo`.
-- An online game can also have a single-player mode: list it in `SOLO_MODE_GAMES` (e.g. Sudoku, Solitario Sfida).
+- An online game can also have a single-player mode: list it in `SOLO_MODE_GAMES` (e.g. Sudoku, Solitaire).
 - When a single-player game gets an online mode, set its `ONLINE_SINCE` (`shared/src/registry.ts`) to the merge time, like `ADDED_AT`: daily missions use the online mode only from then.
 - For missions and records add the game to `SOLO_RULES` (`shared/src/solo.ts`), `SOLO_MISSIONS` (`shared/src/missions.ts`), `SOLO_TEXTS` (`client/src/components/missionRules.ts`) and `client/src/games/soloRecords.ts`. The typecheck fails if one is missing.
 - A game left halfway must be listed in `client/src/games/suspended.ts`, so it is closed when the player starts another game.
