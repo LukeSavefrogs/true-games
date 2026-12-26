@@ -69,6 +69,8 @@ test('offering and accepting a draw ask to confirm', async ({ browser }) => {
   await accept.click();
   await answer.getByRole('button', { name: 'Accetta', exact: true }).click();
   // The game is over for both.
+  // No roll to show: the result comes at once.
+  for (const page of [first, second]) await expect(page.locator('.end-screen')).toBeVisible({ timeout: 2500 });
   await expect(offer).toBeHidden();
   await expect(accept).toBeHidden();
 });
