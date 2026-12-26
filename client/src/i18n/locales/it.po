@@ -10354,6 +10354,22 @@ msgstr "Tutti i disegni"
 msgid "All the albums"
 msgstr "Tutti gli album"
 
+#: src/games/drawpass/DrawPassGallery.tsx
+msgid "Original by {author}"
+msgstr "Originale di {author}"
+
+#: src/games/drawpass/DrawPassGallery.tsx
+msgid "Copy {copy} by {author}"
+msgstr "Copia {copy} di {author}"
+
+#: src/games/drawpass/DrawPassGallery.tsx
+msgid "Copy {copy}"
+msgstr "Copia {copy}"
+
+#: src/games/drawpass/DrawPassGallery.tsx
+msgid "Original"
+msgstr "Originale"
+
 #: src/games/drawpass/DrawPassOnline.tsx
 msgid "Turn {turn} of {turns}"
 msgstr "Turno {turn} di {turns}"

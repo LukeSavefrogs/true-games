@@ -190,7 +190,8 @@ export function SketchReveal({ view, name, sendMove }: { view: SketchView; name:
 export function DrawPassSummary({ view, name }: { view: DrawPassView; name: Name }) {
   const [open, setOpen] = useState<number | 'gallery'>(Math.max(0, view.me));
   const albums = view.albums!;
-  const pictures = useMemo(() => drawPassPictures(albums), [albums]);
+  const macaron = view.mode === 'macaron';
+  const pictures = useMemo(() => drawPassPictures(albums, macaron), [albums, macaron]);
   // A spectator screen shows the albums one after the other: the drawings are already there.
   const watching = view.me < 0;
   const album = open === 'gallery' ? 0 : open;
@@ -235,14 +236,7 @@ export function DrawPassSummary({ view, name }: { view: DrawPassView; name: Name
         ) : (
           <div className="dp-page dp-album">
             {albums[open].map((entry, step) => (
-              <Step
-                key={`${open}/${step}`}
-                entry={entry}
-                album={open}
-                step={step}
-                name={name}
-                macaron={view.mode === 'macaron'}
-              />
+              <Step key={`${open}/${step}`} entry={entry} album={open} step={step} name={name} macaron={macaron} />
             ))}
           </div>
         )}
