@@ -22,6 +22,9 @@ export const LONG_GAME_SECONDS = 30 * 60;
  */
 export const IDLE_SECONDS = 2 * 60;
 
+/** Points of everyone for each turn, in the modes that don't count the time (see `points` in ./game.ts). */
+export const TURN_POINTS = 5;
+
 /** Points earned with `outcome` in a game actively played for `seconds`. */
 export function pointsFor(outcome: Outcome, seconds: number): number {
   const { min, max } = POINTS[outcome];
