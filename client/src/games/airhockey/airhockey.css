@@ -40,13 +40,17 @@
   -webkit-user-select: none;
   -webkit-touch-callout: none;
 }
-.ah-board canvas {
-  display: block;
-  width: 100%;
+.ah-field {
   aspect-ratio: 1 / 1.6;
   border-radius: 12px;
+  overflow: hidden;
 }
-.ah-board.playable canvas {
+.ah-field canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ah-board.playable .ah-field {
   touch-action: none;
   cursor: none;
 }

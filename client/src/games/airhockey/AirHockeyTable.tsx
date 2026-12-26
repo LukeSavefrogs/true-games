@@ -2,7 +2,8 @@ import { ph, t } from '@lingui/core/macro';
 import type { AirHockeyState, AirHockeyTable as TableStyle } from '@veroplay/shared';
 import { useEffect, useRef, useState } from 'react';
 import { playSound } from '../../audio';
-import { AirHockeyBoard, LOOKS } from './AirHockeyBoard';
+import { AirHockeyBoard } from './AirHockeyBoard';
+import { LOOKS } from './look';
 import { Seats } from '../../components/Seats';
 import './airhockey.css';
 
