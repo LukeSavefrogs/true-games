@@ -48,6 +48,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 - **Secretos de papel**: con **Editar respuesta** puedes cambiar lo que escribiste hasta que todos envíen su respuesta. Intro ya no dobla la hoja, solo lo hace **Termina el turno**.
 - **Board Rent**: proponer o aceptar tablas pide confirmación, así un toque equivocado ya no regala una partida que vas ganando.
 - **Solitario**: el nuevo nombre, más corto, de Solitario Desafío.
+- **Solitario**: con **Completar automáticamente** ahora las cartas vuelan una a una a las bases, antes de que aparezca el resultado.
 
 ### Corregido
 

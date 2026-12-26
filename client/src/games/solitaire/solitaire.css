@@ -32,6 +32,14 @@
   user-select: none;
   -webkit-user-select: none;
 }
+/* The z-index of the flying cards stays inside the table. */
+.sol-table.finishing {
+  isolation: isolate;
+}
+/* More cards than usual lie on each foundation: their shadows would add up. */
+.finishing .sol-foundation > .sol-card:nth-last-child(n + 3) {
+  box-shadow: none;
+}
 .sol-top,
 .sol-tableau {
   display: grid;
