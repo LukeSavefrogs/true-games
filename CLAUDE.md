@@ -17,6 +17,7 @@
 
 - Always use git worktrees for every new session (background or parallel work)
 - The dev containers (`docker compose up`, ports 5173/3001) run from the main folder: in a worktree run checks with `docker compose run --rm deps ...` and don't start a second stack on the same ports
+- Run heavy jobs in containers (browsers, e2e tests, client builds, the full checks) with a CPU limit: `docker run --cpus=4 ...`, or `docker update --cpus=4 <container>` when Compose started it. Run one heavy job at a time per session
 
 ## Games
 
