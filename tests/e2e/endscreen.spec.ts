@@ -1,37 +1,26 @@
 import { expect, test, type Browser, type Page, type WebSocketRoute } from '@playwright/test';
-import type { RoomView } from '@veroplay/shared';
+import type { BoardRentView, CheckersCell, CheckersView, GooseState, LudoState, RoomView } from '@veroplay/shared';
 import { open } from './helpers';
+import { openRoom } from './room';
 
 // The end screen waits for the last move to be shown, and no longer than that.
 // Dice are random, so the last move is written into the room the server sends.
 
-type State = Record<string, any>;
-
 /** A started online game, seen by Anna: `show` changes the state of her room, `finish` also ends the game. */
-async function startOnline(browser: Browser, game: string) {
-  const anna = await (await browser.newContext()).newPage();
-  const bruno = await (await browser.newContext()).newPage();
+async function startOnline<S extends { players: string[] }>(browser: Browser, game: string) {
   let room: RoomView | undefined;
   let socket: WebSocketRoute;
-  await anna.routeWebSocket(/socket\.io/, (ws) => {
-    socket = ws;
-    const server = ws.connectToServer();
-    server.onMessage((message) => {
-      const text = String(message);
-      if (text.startsWith('42["room:update",')) room = JSON.parse(text.slice(2))[1];
-      ws.send(message);
-    });
-  });
-
-  await open(anna, `/game/${game}`);
-  await anna.getByLabel('Il tuo nome').fill('Anna');
-  await anna.getByRole('button', { name: 'Crea una stanza' }).click();
-  await expect(anna).toHaveURL(/\/room\/\w{4}$/);
-  await open(bruno, `/game/${game}`);
-  await bruno.getByLabel('Il tuo nome').fill('Bruno');
-  await bruno.getByPlaceholder('CODICE').fill(anna.url().split('/').pop()!);
-  await bruno.getByRole('button', { name: 'Entra', exact: true }).click();
-  await expect(anna.getByText('Bruno')).toBeVisible();
+  const { anna } = await openRoom(browser, game, (page) =>
+    page.routeWebSocket(/socket\.io/, (ws) => {
+      socket = ws;
+      const server = ws.connectToServer();
+      server.onMessage((message) => {
+        const text = String(message);
+        if (text.startsWith('42["room:update",')) room = JSON.parse(text.slice(2))[1];
+        ws.send(message);
+      });
+    }),
+  );
   await anna.clock.install();
   await anna.getByRole('button', { name: 'Inizia la partita' }).click();
   await expect.poll(() => room?.status).toBe('playing');
@@ -40,16 +29,16 @@ async function startOnline(browser: Browser, game: string) {
   // From here time goes on only in `endAfter`. A longer jump would time out the connection.
   await anna.clock.pauseAt(Date.now() + 5000);
 
-  const send = (over: boolean, change: (state: State) => State) => {
-    const state = room!.state as State;
+  const send = (over: boolean, change: (state: S) => Partial<S>) => {
+    const state = room!.state as S;
     const result = over ? { winners: [state.players[0]] } : null;
     room = { ...room!, status: over ? 'finished' : 'playing', result, state: { ...state, ...change(state) } };
     socket.send(`42${JSON.stringify(['room:update', room])}`);
   };
   return {
     anna,
-    show: (change: (state: State) => State) => send(false, change),
-    finish: (change: (state: State) => State) => send(true, change),
+    show: (change: (state: S) => Partial<S>) => send(false, change),
+    finish: (change: (state: S) => Partial<S>) => send(true, change),
   };
 }
 
@@ -67,22 +56,24 @@ async function endAfter(page: Page, max: number) {
 }
 
 /** The last roll of the Game of the Goose, square by square to the finish. */
-const gooseWin = (from: number, dice: [number, number]) => (s: State) => ({
-  pos: [63, 0],
-  rolls: s.rolls + 1,
-  winner: 0,
-  last: {
-    player: 0,
-    from,
-    dice,
-    path: Array.from({ length: 63 - from }, (_, i) => from + 1 + i),
-    effects: [{ square: 63, kind: 'finish' }],
-    skipped: [],
-  },
-});
+const gooseWin =
+  (from: number, dice: [number, number]) =>
+  (s: GooseState): Partial<GooseState> => ({
+    pos: [63, 0],
+    rolls: s.rolls + 1,
+    winner: 0,
+    last: {
+      player: 0,
+      from,
+      dice,
+      path: Array.from({ length: 63 - from }, (_, i) => from + 1 + i),
+      effects: [{ square: 63, kind: 'finish' }],
+      skipped: [],
+    },
+  });
 
 test('Game of the Goose online: the result follows a short last move', async ({ browser }) => {
-  const { anna, finish } = await startOnline(browser, 'goose');
+  const { anna, finish } = await startOnline<GooseState>(browser, 'goose');
   // Dice, then 2 more squares.
   finish(gooseWin(60, [1, 2]));
   const short = await endAfter(anna, 5000);
@@ -91,14 +82,16 @@ test('Game of the Goose online: the result follows a short last move', async ({ 
 });
 
 test('Game of the Goose online: the result waits for a long last move', async ({ browser }) => {
-  const { anna, finish } = await startOnline(browser, 'goose');
-  // Two geese on the way: 26 more squares.
-  finish(gooseWin(36, [3, 6]));
-  expect(await endAfter(anna, 15_000)).toBeGreaterThanOrEqual(8450);
+  const { anna, finish } = await startOnline<GooseState>(browser, 'goose');
+  // Dice, then 11 more squares: no fixed wait suits both this move and the short one.
+  finish(gooseWin(51, [6, 6]));
+  const ms = await endAfter(anna, 8000);
+  expect(ms).toBeGreaterThanOrEqual(3950);
+  expect(ms).toBeLessThan(7000);
 });
 
 test('Board Rent online: the result follows the last roll', async ({ browser }) => {
-  const { anna, finish } = await startOnline(browser, 'boardrent');
+  const { anna, finish } = await startOnline<BoardRentView>(browser, 'boardrent');
   finish((s) => ({
     phase: 'over',
     winner: 0,
@@ -115,7 +108,7 @@ test('Board Rent online: the result follows the last roll', async ({ browser }) 
 });
 
 test('Ludo online: the result waits for the last pawn', async ({ browser }) => {
-  const { anna, show, finish } = await startOnline(browser, 'ludo');
+  const { anna, show, finish } = await startOnline<LudoState>(browser, 'ludo');
   const pawns = (last: number) => [
     [56, 56, 56, last],
     [-1, -1, -1, -1],
@@ -134,9 +127,9 @@ test('Ludo online: the result waits for the last pawn', async ({ browser }) => {
 const LAST_CAPTURE = { path: [1, 19, 37, 55], captured: [10, 28, 46] };
 
 test('Italian Checkers online: the result waits for the last capture', async ({ browser }) => {
-  const { anna, finish } = await startOnline(browser, 'checkers');
+  const { anna, finish } = await startOnline<CheckersView>(browser, 'checkers');
   finish((s) => ({
-    board: s.board.map((_: unknown, cell: number) => (cell === 55 ? 'w' : null)),
+    board: s.board.map((_, cell) => (cell === 55 ? 'w' : null)),
     moves: s.moves + 1,
     last: { ...LAST_CAPTURE, taken: ['b', 'b', 'b'], promoted: false },
     winners: [0],
@@ -159,7 +152,9 @@ test('Italian Checkers on the device: the result waits for the last capture', as
   await page.evaluate(({ path, captured }) => {
     const key = Object.keys(sessionStorage).find((k) => sessionStorage.getItem(k)?.includes('"board"'))!;
     const state = JSON.parse(sessionStorage.getItem(key)!);
-    const board = state.board.map((_: unknown, i: number) => (i === path[0] ? 'w' : captured.includes(i) ? 'b' : null));
+    const board = state.board.map((_: CheckersCell, i: number) =>
+      i === path[0] ? 'w' : captured.includes(i) ? 'b' : null,
+    );
     sessionStorage.setItem(key, JSON.stringify({ ...state, board, turn: 0 }));
   }, LAST_CAPTURE);
   await page.clock.install();
