@@ -115,6 +115,9 @@ export function BoardRentRules() {
           <p>
             {t`In the Enchanted Forest you pay in Golden Acorns, houses are Mushroom Cottages, hotels are Tree Houses, stations are trails and bridges and the prison is the Cobweb.`}
           </p>
+          <p>
+            {t`In the Italy theme you pay in Lire, houses are Trattorias, hotels are Historic Palaces, stations are Transports and the prison is Stuck in Traffic.`}
+          </p>
           <h4>{t`Quick game`}</h4>
           <p>
             {t`Two options make the game shorter, also with two players. With “Deal half the properties at random” half the properties go to the players for free from the start, the same number each. With “Progressive rents” rents become 1.5 times as much once everyone has completed a lap, and double after 5 laps.`}
