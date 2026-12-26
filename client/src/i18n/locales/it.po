@@ -2744,7 +2744,7 @@ msgstr "Colosseo"
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
 msgid "Go to Piazza Grande! (Collect 200 Lire)."
-msgstr "Vai a Piazza Grande! (Incassle 200 Lire)."
+msgstr "Vai a Piazza Grande! (Incassi 200 Lire)."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts

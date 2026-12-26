@@ -9249,7 +9249,7 @@ msgstr "Cucurucho de helado"
 
 #: src/games/boardrent/skins.tsx
 msgid "{amount, plural, one {# Lira} other {# Lire}}"
-msgstr "{amount, plural, one {# Lira} other {# Liraes}}"
+msgstr "{amount, plural, one {# Lira} other {# Liras}}"
 
 #: src/games/boardrent/skins.tsx
 msgid "Historic Palace"
