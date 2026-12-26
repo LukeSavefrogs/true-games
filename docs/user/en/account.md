@@ -40,7 +40,7 @@ It applies to every device you have the site open on. It turns off when you clos
 
 ## Friends
 
-Open **Friends** to search players by name and send requests. You see whether your friends are online, in a game or [unavailable](#unavailable). Below **In a game** is the name of the game.
+Open **Friends** to search players by name and send requests. You see whether your friends are online, in a game or [unavailable](#unavailable). Next to **In a game** is the name of the game.
 
 - **Invite / Challenge**: pick a game and its rules; your friend gets an invite.
 - In a room, **Invite friends** calls more friends. In team games you can put them on your team. With many friends, search them by name.
