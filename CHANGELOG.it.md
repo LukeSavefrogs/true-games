@@ -10,7 +10,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 
 ### Aggiunto
 
-- **DrawPass** _(nuovo gioco)_: il telefono senza fili con i disegni, online da 2 a 10 giocatori. Scrivi una frase (o falla generare al gioco), disegna quella che ricevi, indovina i disegni degli altri, poi sfogliate insieme gli album per scoprire com'è cambiata ogni frase.
+- **DrawPass** _(nuovo gioco)_: il telefono senza fili con i disegni, online da 2 a 10 giocatori. Scrivi una frase (o falla generare al gioco), disegna quella che ricevi, indovina i disegni degli altri, poi sfogliate insieme gli album per scoprire com'è cambiata ogni frase. In tutte le modalità, alla fine l'host mostra a tutti i disegni, che si ridisegnano da soli, poi un album di carta li raccoglie tutti e ognuno può salvare come immagine tutto l'album o un solo disegno.
 
   Nella modalità **Sketch & Guess** un giocatore disegna una parola mentre gli altri la guardano in diretta e fanno a gara per indovinarla in chat. Più sei veloce, più punti ottieni. L'host può aggiungere parole sue.
 - **Torneo** _(nuova modalità)_: una sfida online a eliminazione diretta per 6 o 14 giocatori, con qualsiasi gioco per due. Chi vince guadagna 25 o 50 punti bonus. Mentre aspetti, o quando sei fuori, puoi guardare le altre partite dal tabellone. Tocca **Torneo**, accanto a **Maratona**.
@@ -50,6 +50,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 - **5 Dice**: i dadi restano in vista su ogni schermo, sotto la tabella dei punti o accanto, e sul telefono la tabella scorre nel suo riquadro, con la tua colonna più grande delle altre. Tocca il volto sopra una colonna per vedere di chi è, con i suoi punti.
 - **Stanze**: su computer, la riga dei giocatori ora è allineata al resto della pagina.
 - **Stanze**: sui telefoni piccoli il codice della stanza non esce più dallo schermo.
+- **Stanze**: se avevi scorso la stanza per iniziare, la pagina non salta più in basso da sola durante la partita o alla classifica.
 - **Pioggia di blocchi**: il contorno che mostra dove si ferma il pezzo ora ha il colore del pezzo.
 - **Stanze**: una stanza che aspetta i giocatori resta aperta mentre guardi il resto del sito, quindi gli amici che accettano il tuo invito non trovano più **Stanza non trovata**. **Torna alla stanza**, in cima a ogni pagina, ti riporta lì.
 - **Account**: accedere durante una partita, una maratona o un torneo giocati come ospite, anche da un'altra scheda, ora te ne fa uscire, dopo averti chiesto conferma, quindi l'avviso della partita in corso non resta più lì a bloccare gli inviti dei tuoi amici.

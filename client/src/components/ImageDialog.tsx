@@ -1,12 +1,12 @@
 import { t } from '@lingui/core/macro';
 import { Download, Share2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { Dialog } from '../../components/Dialog';
-import { Button } from '../../components/ui/Button';
-import { canShareImage, shareImage } from './storyImage';
+import { Dialog } from './Dialog';
+import { Button } from './ui/Button';
+import { canShareImage, shareImage } from './elementImage';
 
-/** The image of a story, to download or share. `image` is still being made at first. */
-export function StoryImageDialog({ image, onClose }: { image: Promise<File>; onClose: () => void }) {
+/** An image made from the page, to download or share. `image` is still being made at first. */
+export function ImageDialog({ image, alt, onClose }: { image: Promise<File>; alt: string; onClose: () => void }) {
   const [made, setMade] = useState<{ file: File; url: string } | null>(null);
   const [error, setError] = useState<string | null>(null);
   // The share menu can take a moment to open, and refuses a second tap.
@@ -35,8 +35,8 @@ export function StoryImageDialog({ image, onClose }: { image: Promise<File>; onC
     <Dialog title={t`Export as image`} onClose={onClose}>
       {made ? (
         <>
-          <img className="ps-image" src={made.url} alt={t`The sheet with the story`} />
-          <div className="ps-image-actions">
+          <img className="export-image" src={made.url} alt={alt} />
+          <div className="export-image-actions">
             <a className={`btn${share ? '' : ' primary'}`} href={made.url} download={made.file.name}>
               <Download size={18} /> {t`Download`}
             </a>

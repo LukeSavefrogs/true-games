@@ -5,6 +5,7 @@ import { roomHasWinner } from '../registry';
 import {
   drawpass,
   DRAWPASS_MAX_POINTS,
+  DRAWPASS_MAX_STROKES,
   DRAWPASS_OPTIONS,
   SKETCH_CHOOSE_SECONDS,
   SKETCH_DRAW_MAX,
@@ -12,6 +13,7 @@ import {
   SKETCH_GUESS_MIN,
   SKETCH_GUESS_PAUSE_MS,
   SKETCH_RECAP_SECONDS,
+  SKETCH_REVEAL_IDLE_MS,
   SKETCH_WORD_MAX,
   SKETCH_WORDS_MAX,
   sketchApply,
@@ -194,6 +196,61 @@ describe('sketch & guess', () => {
       expect(drawpass.stream!(state, after, move as never)).toBeNull();
     }
     expect(refused(s, 'p0', { turn: 5, guess: 'casa' })).toBe(true);
+  });
+
+  it('keeps the drawings for the end, lighter and without the turns with nothing drawn', () => {
+    let s = drawing();
+    const line = { c: 1, w: 0, p: Array.from({ length: 12_000 }, (_, i) => (i * 7) % 600) };
+    s = play(s, 'p0', { turn: 0, rev: s.rev, keep: 0, more: [], add: [line] });
+    s = expire(s, s.deadline);
+    expect(sketchView(s, 'p1').drawings).toBeNull();
+    while (s.phase !== 'over') s = expire(s, s.deadline);
+    const { drawings } = sketchView(s, 'p1');
+    expect(drawings).toMatchObject([{ author: 0, text: 'castello', strokes: [{ c: 1, w: 0 }] }]);
+    expect(drawings![0].strokes[0].p.length).toBeLessThanOrEqual(DRAWPASS_MAX_STROKES * 2 * 2);
+    expect(sketchView(s, null).drawings).toEqual(drawings);
+  });
+
+  it('lets the host show the drawings to everyone before the ranking', () => {
+    let s = drawpass.setup(ids(2), { mode: 'guess', rounds: '2' }, 'p1') as SketchState;
+    for (let turn = 0; turn < 4; turn++) {
+      const drawer = `p${turn % 2}`;
+      s = play(s, drawer, { turn, pick: 0 });
+      if (turn > 1) s = play(s, drawer, { turn, rev: s.rev, keep: 0, more: [], add: [LINE] });
+      for (let i = 0; i < 2; i++) s = expire(s, s.deadline);
+    }
+    expect(s.phase).toBe('reveal');
+    expect(drawpass.result(s)).toBeNull();
+    const shown = () => sketchView(s, 'p0').shown;
+    expect(shown()).toMatchObject({ at: 0, total: 2, picture: { author: 0 } });
+    expect(sketchView(s, 'p0').drawings).toBeNull();
+    // Only the host goes on, and an answer sent at the last moment is nobody's fault.
+    expect(refused(s, 'p0', { nav: 'next', at: 0 })).toBe(true);
+    expect(refused(s, 'p1', { nav: 'prev', at: 0 })).toBe(true);
+    expect(refused(s, 'p1', { nav: 'end', at: 0 })).toBe(true);
+    expect(play(s, 'p0', { turn: 3, guess: 'casa' })).toBe(s);
+    s = play(s, 'p1', { nav: 'next', at: 0 });
+    expect(shown()).toMatchObject({ at: 1, picture: { author: 1 } });
+    // A double tap doesn't skip a drawing.
+    expect(play(s, 'p1', { nav: 'next', at: 0 })).toBe(s);
+    s = play(play(s, 'p1', { nav: 'prev', at: 1 }), 'p1', { nav: 'next', at: 0 });
+    expect(drawpass.deadline!(s)).toBe(Date.now() + SKETCH_REVEAL_IDLE_MS);
+    expect(expire(s, s.deadline).phase).toBe('over');
+    // The host can also go straight to the ranking.
+    expect(refused(s, 'p0', { nav: 'skip', at: 1 })).toBe(true);
+    const skipped = play(play(s, 'p1', { nav: 'prev', at: 1 }), 'p1', { nav: 'skip', at: 0 });
+    expect(skipped.phase).toBe('over');
+    expect(sketchView(skipped, 'p0').drawings).toHaveLength(2);
+    s = play(s, 'p1', { nav: 'next', at: 1 });
+    expect(s.phase).toBe('over');
+    expect(sketchView(s, 'p0').drawings).toHaveLength(2);
+  });
+
+  it('goes on with a game started before the drawings were kept', () => {
+    const { drawings: _, ...old } = drawing();
+    let s = old as SketchState;
+    while (s.phase !== 'over') s = expire(s, s.deadline);
+    expect(sketchView(s, 'p0').drawings).toEqual([]);
   });
 
   it('ends with the ranking after every round, or in a draw if all have the same points', () => {

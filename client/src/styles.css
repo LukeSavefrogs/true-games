@@ -3389,6 +3389,22 @@ main:has(.reactions):not(:has(.game-bar)) {
   gap: 0.3rem;
   white-space: nowrap;
 }
+/* An image made from the page, whole, before downloading or sharing it. */
+.export-image {
+  display: block;
+  max-width: 100%;
+  max-height: 60dvh;
+  margin: 0.6rem auto 1rem;
+  border-radius: 6px;
+  box-shadow: 0 2px 10px rgb(45 40 67 / 0.25);
+}
+.export-image-actions {
+  display: flex;
+  gap: 0.6rem;
+}
+.export-image-actions .btn {
+  flex: 1;
+}
 @media (max-width: 420px) {
   .action-label {
     display: none;

@@ -20,6 +20,8 @@ import { Seats } from '../../components/Seats';
 import { TimerChip, useCountdown } from '../../components/TimerChip';
 import { Button } from '../../components/ui/Button';
 import { tr } from '../../i18n';
+import { SketchReveal } from './DrawPassAlbums';
+import { DrawPassGallery, useAutoTurn } from './DrawPassGallery';
 import { Drawing, fromPath } from './DrawPassPaper';
 import { DrawPassSheet } from './DrawPassSheet';
 
@@ -45,7 +47,7 @@ export function SketchGuess({ view, name, sendMove, colors }: Props) {
     if (phase === 'choose' && mine) playSound('turn');
     if (phase === 'recap') playSound('flip');
     // The page may still be scrolled down to the messages of the turn before.
-    if (phase === 'choose') window.scrollTo({ top: 0, behavior: 'instant' });
+    if (phase === 'choose' || phase === 'reveal') window.scrollTo({ top: 0, behavior: 'instant' });
   }, [phase, mine]);
   const guessed = view.gained.filter((g, i) => g !== null && i !== drawer).length;
   const before = useRef(guessed);
@@ -53,6 +55,9 @@ export function SketchGuess({ view, name, sendMove, colors }: Props) {
     if (guessed > before.current) playSound('right');
     before.current = guessed;
   }, [guessed]);
+
+  // Without the points: they come with the ranking.
+  if (phase === 'reveal') return <SketchReveal view={view} name={name} sendMove={sendMove} />;
 
   const seats = (
     <Seats
@@ -77,7 +82,7 @@ export function SketchGuess({ view, name, sendMove, colors }: Props) {
     return (
       <>
         {seats}
-        <Podium view={view} name={name} />
+        <End view={view} name={name} />
       </>
     );
   const key = `${view.id}/${turn}`;
@@ -367,6 +372,32 @@ function Recap({ view, name }: { view: SketchView; name: Name }) {
         ))}
       </ul>
     </div>
+  );
+}
+
+/** A spectator screen shows this many drawings at a time, for this long. */
+const PAGE = 6;
+const PAGE_MS = 10_000;
+
+/** The ranking and all the drawings: together, or one after the other where nobody scrolls. */
+function End({ view, name }: { view: SketchView; name: Name }) {
+  const pictures = view.drawings ?? [];
+  const watching = view.me < 0;
+  // The ranking, then the pages of the drawings.
+  const [page, setPage] = useState(0);
+  const pages = 1 + Math.ceil(pictures.length / PAGE);
+  useAutoTurn(watching && pages > 1, page, PAGE_MS, () => setPage((page + 1) % pages));
+  const shown = watching ? pictures.slice((page - 1) * PAGE, page * PAGE) : pictures;
+  return (
+    <>
+      {(!watching || page === 0) && <Podium view={view} name={name} />}
+      {pictures.length > 0 && (!watching || page > 0) && (
+        <div className="card stack">
+          <h2>{t`All the drawings`}</h2>
+          <DrawPassGallery pictures={shown} name={name} watch={watching} />
+        </div>
+      )}
+    </>
   );
 }
 

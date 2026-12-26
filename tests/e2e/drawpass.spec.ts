@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { expect, test, type Browser, type Page } from '@playwright/test';
 import { open } from './helpers';
 
@@ -203,19 +204,29 @@ test('online room: two players play DrawPass to the final albums', async ({ brow
     await expect(page.getByText('Partita finita!')).toBeVisible();
     await expect(page.locator('.dp-summary .dp-step')).toHaveCount(6);
   }
+  // All the drawings together: a tap opens one, with the sentence it was made from.
+  await anna.getByRole('button', { name: 'Riduci per vedere il tavolo' }).click();
+  await anna.getByRole('tab', { name: 'Tutti i disegni' }).click();
+  await expect(anna.locator('.dp-gallery li')).toHaveCount(4);
+  await anna.locator('.dp-gallery button', { hasText: given }).click();
+  const picture = anna.getByRole('dialog', { name: 'Disegno di Anna' });
+  await expect(picture.getByText(given)).toBeVisible();
+  await expect(picture.locator('.dp-paper path')).toHaveCount(2);
+  await picture.getByRole('button', { name: 'Chiudi' }).click();
+  await anna.getByRole('button', { name: 'Mostra il risultato' }).click();
   // On the spectator screen sentences are as big as drawings, even the longest ones.
   const boxes = tv.locator('.dp-summary .dp-step > :not(figcaption)');
   await expect(boxes).toHaveCount(6);
   await expect
     .poll(() =>
       boxes.evaluateAll((all) => {
-        const sizes = all.flatMap((e) => [e.getBoundingClientRect().width, e.getBoundingClientRect().height]);
+        const sizes = all.flatMap((e) => [(e as HTMLElement).offsetWidth, (e as HTMLElement).offsetHeight]);
         return Math.max(...sizes) - Math.min(...sizes);
       }),
     )
     .toBeLessThan(5);
   // It turns to the next album by itself.
-  await expect(tv.locator('.dp-tabs [aria-pressed="true"]')).toHaveText('Bruno', { timeout: 20_000 });
+  await expect(tv.locator('.dp-tabs [aria-selected="true"]')).toHaveText('Bruno', { timeout: 20_000 });
   for (const page of [anna, bruno]) {
     await page.getByRole('button', { name: 'Nuova partita' }).click();
   }
@@ -319,6 +330,7 @@ test('Sketch & Guess: guess the drawing while it is made', async ({ browser }) =
   await open(tv, `/watch/${anna.url().split('/').pop()}`);
   await anna.getByRole('button', { name: 'Inizia la partita' }).click();
 
+  const words: string[] = [];
   for (let turn = 0; turn < 6; turn++) {
     const drawer = pages[turn % 3];
     const [first, second] = pages.filter((p) => p !== drawer);
@@ -330,6 +342,8 @@ test('Sketch & Guess: guess the drawing while it is made', async ({ browser }) =
     await expect(first.getByText(word, { exact: true })).toHaveCount(0);
     await expect(first.getByRole('img', { name: /^Parola di \d+ letter/ })).toBeVisible();
 
+    if (turn > 0 && turn < 3) await drawLine(drawer, 0.2, 0.8);
+    words.push(word);
     if (turn === 0) {
       await expect(drawer.getByText(`Tocca a te! Disegna "${word}"`)).toBeVisible();
       await expect(first.getByText('Guarda il disegno e scrivi la parola in chat')).toBeVisible();
@@ -378,8 +392,59 @@ test('Sketch & Guess: guess the drawing while it is made', async ({ browser }) =
     await second.getByRole('button', { name: 'Invia' }).click();
     for (const page of [...pages, tv]) await expect(page.getByText(`La parola era "${word}"`)).toBeVisible();
   }
+  // The host shows the drawings to everyone, then the ranking comes.
+  for (const page of [...pages, tv]) {
+    await expect(page.locator('.dp-reveal').getByText(words[0])).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByText('Anna ha disegnato')).toBeVisible();
+    await expect(strokes(page)).toHaveCount(2);
+  }
+  await expect(bruno.getByText('Anna mostra i disegni a tutti.')).toBeVisible();
+  await expect(bruno.getByRole('button', { name: 'Successivo' })).toHaveCount(0);
+  for (const at of [2, 3]) {
+    await anna.getByRole('button', { name: 'Successivo' }).click();
+    for (const page of [...pages, tv]) await expect(page.getByText(`${at}/3`)).toBeVisible();
+  }
+  await expect(anna.locator('.dp-nav').getByRole('button', { name: 'Classifica' })).toBeVisible();
+  // From any page but the last, the host can skip to the ranking.
+  await expect(anna.getByRole('button', { name: 'Salta' })).toHaveCount(0);
+  await anna.getByRole('button', { name: 'Precedente' }).click();
+  await expect(bruno.getByText('2/3')).toBeVisible();
+  await expect(bruno.getByRole('button', { name: 'Salta' })).toHaveCount(0);
+  await anna.getByRole('button', { name: 'Salta' }).click();
   for (const page of [...pages, tv]) {
     await expect(page.getByText('Classifica finale')).toBeVisible({ timeout: 15_000 });
     await expect(page.locator('.sk-podium li')).toHaveCount(3);
   }
+  // The host had scrolled the lobby down to start the game: the ranking is still seen from the top.
+  await anna.waitForTimeout(500);
+  expect(await anna.evaluate(() => window.scrollY)).toBe(0);
+  // Under the ranking, the drawings of the turns where something was drawn.
+  for (const page of pages) await expect(page.locator('.dp-gallery li')).toHaveCount(3);
+  await bruno.getByRole('button', { name: 'Riduci per vedere il tavolo' }).click();
+  await bruno.locator('.dp-gallery button').first().click();
+  await expect(bruno.getByRole('dialog', { name: 'Disegno di Anna' }).getByText(words[0])).toBeVisible();
+  await bruno.getByRole('button', { name: 'Successivo' }).click();
+  await expect(bruno.getByRole('dialog', { name: 'Disegno di Bruno' }).getByText(words[1])).toBeVisible();
+  // One can be kept as an image, then the window is back to the drawings.
+  await bruno.evaluate(() => Object.assign(navigator, { canShare: () => false }));
+  const image = bruno.getByRole('dialog', { name: 'Esporta come immagine' });
+  await bruno.getByRole('dialog').getByRole('button', { name: 'Esporta come immagine' }).click();
+  await expect(image.getByRole('img', { name: 'Disegno di Bruno' })).toBeVisible({ timeout: 15_000 });
+  await expect(image.getByRole('link', { name: 'Scarica' })).toHaveAttribute('download', `DrawPass - ${words[1]}.jpg`);
+  await image.getByRole('button', { name: 'Chiudi' }).click();
+  await bruno.getByRole('button', { name: 'Precedente' }).click();
+  await expect(bruno.getByRole('dialog', { name: 'Disegno di Anna' })).toBeVisible();
+  await bruno.getByRole('button', { name: 'Chiudi' }).click();
+  // Everyone can keep them all together; the spectator screen can't.
+  await bruno.getByRole('button', { name: 'Esporta come immagine' }).click();
+  await expect(image.getByRole('img')).toBeVisible({ timeout: 15_000 });
+  await expect(carla.getByRole('button', { name: 'Esporta come immagine' })).toHaveCount(1);
+  await expect(tv.getByRole('button', { name: 'Esporta come immagine' })).toHaveCount(0);
+  // The spectator screen shows them after the ranking, by itself.
+  await expect(tv.locator('.dp-gallery li')).toHaveCount(3, { timeout: 15_000 });
+  const download = bruno.waitForEvent('download');
+  await image.getByRole('link', { name: 'Scarica' }).click();
+  expect((await download).suggestedFilename()).toBe('DrawPass - Tutti i disegni.jpg');
+  const jpeg = await readFile(await (await download).path());
+  expect(jpeg.subarray(0, 3).toString('hex')).toBe('ffd8ff');
 });
