@@ -48,6 +48,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 - **5 Dice**: los dados quedan a la vista en cualquier pantalla, debajo de la hoja de puntos o al lado, y en el móvil la hoja se desplaza dentro de su recuadro, con tu columna más grande que las demás. Toca la cara encima de una columna para ver de quién es, con sus puntos.
 - **Salas**: en el ordenador, la fila de los jugadores ahora está alineada con el resto de la página.
 - **Salas**: en los móviles pequeños el código de la sala ya no se sale de la pantalla.
+- **Salas**: si habías bajado por la sala para empezar, la página ya no salta sola hacia abajo durante la partida o en la clasificación.
 - **Lluvia de bloques**: el contorno que muestra dónde se detiene la pieza ahora tiene el color de la pieza.
 
 ## [0.13.0] - 2026-12-21

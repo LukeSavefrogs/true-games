@@ -408,6 +408,9 @@ test('Sketch & Guess: guess the drawing while it is made', async ({ browser }) =
     await expect(page.getByText('Classifica finale')).toBeVisible({ timeout: 15_000 });
     await expect(page.locator('.sk-podium li')).toHaveCount(3);
   }
+  // The host had scrolled the lobby down to start the game: the ranking is still seen from the top.
+  await anna.waitForTimeout(500);
+  expect(await anna.evaluate(() => window.scrollY)).toBe(0);
   // Under the ranking, the drawings of the turns where something was drawn.
   for (const page of pages) await expect(page.locator('.dp-gallery li')).toHaveCount(3);
   await bruno.getByRole('button', { name: 'Riduci per vedere il tavolo' }).click();

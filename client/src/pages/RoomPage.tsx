@@ -3,7 +3,7 @@ import { Trans } from '@lingui/react/macro';
 import { t, plural, ph } from '@lingui/core/macro';
 import { getGame, roomHasWinner } from '@veroplay/shared';
 import { ArrowLeft, Check, Share2, Tv } from 'lucide-react';
-import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { ConnectionNotice } from '../components/ConnectionNotice';
 import { useBackGuard } from '../components/backGuard';
@@ -353,6 +353,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
       <div className="room-main">
         <ConnectionNotice problem={updating ? 'updating' : !connected ? 'lost' : stalled ? 'stalled' : null} />
 
+        {inLobby && <GameFromTop />}
         {inLobby && <LobbyPlayers me={me} onHost={onHost} />}
 
         {room.status === 'lobby' && marathon && (
@@ -447,6 +448,21 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   ) : (
     layout
   );
+}
+
+/**
+ * In the lobby: the game starts from the top of the page. Otherwise Chrome remembers how far down the
+ * lobby was, and jumps there as soon as the game's page is long enough, even at the end of the game.
+ */
+function GameFromTop() {
+  useLayoutEffect(() => {
+    const { pathname } = window.location;
+    // While the lobby is still there; not when leaving for another page, which has its own place.
+    return () => {
+      if (window.location.pathname === pathname) window.scrollTo({ top: 0, behavior: 'instant' });
+    };
+  }, []);
+  return null;
 }
 
 /** Joins another room, for when the code didn't match one. */
