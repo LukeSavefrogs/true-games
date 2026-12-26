@@ -14,7 +14,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
   En el modo **Sketch & Guess** un jugador dibuja una palabra mientras los demás la ven en directo y compiten por adivinarla en el chat. Cuanto más rápido, más puntos consigues. El anfitrión puede añadir sus propias palabras.
 
-  En el modo **Macaron**, de 3 a 10 jugadores, todos dibujan una palabra, luego cada uno copia el dibujo que recibe y solo el último adivina la palabra. Todos reciben 5 puntos por cada turno.
+  En el modo **Macaron**, de 3 a 10 jugadores, todos dibujan una palabra, luego cada uno mira durante 10 segundos el dibujo que recibe y lo copia de memoria, y solo el último adivina la palabra. Todos reciben 5 puntos por cada turno.
 - **Torneo** _(nuevo modo)_: una competición en línea por eliminación directa para 6 o 14 jugadores, con cualquier juego para dos. Quien gana consigue 25 o 50 puntos de bonus. Mientras esperas, o cuando estás fuera, puedes ver las otras partidas desde el cuadro. Toca **Torneo**, junto a **Maratón**.
 - **Board Rent**: nuevo tema, **Viaje a Japón**, donde viajas en el Tren Bala, pagas en yenes y construyes Puestos de Ramen y Rascacielos de Neón. Lo elige el anfitrión con **Elige el tema** antes de la partida, y las reglas son las mismas. En el tablero hay un monte Fuji al atardecer, pétalos de cerezo que caen, puestos humeantes y rascacielos iluminados, y las cartas parecen billetes de metro y postales.
 - **Board Rent**: nuevo tema, **Reino de los Dulces**, donde compras pastelerías, pagas con Gotas de chocolate y construyes Cupcakes y Tartas nupciales de 3 pisos. Lo elige el anfitrión con **Elige el tema** antes de la partida, y las reglas son las mismas.

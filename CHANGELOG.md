@@ -14,7 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
   In **Sketch & Guess** mode, one player draws a word while the others watch it live and race to guess it in the chat. The faster you are, the more points you get. The host can add their own words.
 
-  In **Macaron** mode, for 3 to 10 players, everyone draws a word, then each player copies the drawing they receive, and only the last one guesses the word. Everyone gets 5 points for each turn.
+  In **Macaron** mode, for 3 to 10 players, everyone draws a word, then each player looks at the drawing they receive for 10 seconds and copies it from memory, and only the last one guesses the word. Everyone gets 5 points for each turn.
 - **Tournament** _(new mode)_: an online knockout for 6 or 14 players, with any game for two. The winner earns 25 or 50 bonus points. While you wait, or once out, you can watch the other matches from the bracket. Tap **Tournament**, next to **Marathon**.
 - **Board Rent**: new theme, **Journey to Japan**, where you travel on the Bullet Train, pay in yen and build Ramen Stalls and Neon Skyscrapers. The host picks it with **Choose a theme** before the game, and the rules stay the same. The board has Mount Fuji at sunset, falling cherry petals, steaming stalls and lit skyscrapers, and the cards look like metro tickets and postcards.
 - **Board Rent**: new theme, **Kingdom of Sweets**, where you buy pastry shops, pay in Chocolate Drops and build Cupcakes and 3-tier Wedding Cakes. The host picks it with **Choose a theme** before the game, and the rules stay the same.
