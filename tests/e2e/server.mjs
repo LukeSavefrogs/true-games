@@ -3,8 +3,8 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 
-const PORT = process.env.PORT ?? '3101';
-const MAIL_PORT = process.env.MAIL_PORT ?? '3102';
+// Set by playwright.config.ts, from servers.ts.
+const { PORT, MAIL_PORT } = process.env;
 
 const dir = new URL(`./.data/${PORT}/`, import.meta.url);
 rmSync(dir, { recursive: true, force: true });

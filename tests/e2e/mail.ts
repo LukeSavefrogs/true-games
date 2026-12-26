@@ -1,4 +1,5 @@
 import { expect } from '@playwright/test';
+import { localUrl, SERVERS } from './servers';
 
 /** An email the server sent, as kept by the mailbox of server.mjs. */
 interface Mail {
@@ -8,7 +9,7 @@ interface Mail {
   html: string;
 }
 
-const MAILBOX = 'http://localhost:3102/mails';
+const MAILBOX = `${localUrl(SERVERS.main.mailPort)}/mails`;
 
 /**
  * Waits for an email to this address with a link to this site's page
