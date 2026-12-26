@@ -14,6 +14,8 @@ Più dura la partita, più punti:
 
 Nei giochi senza un vincitore, come Segreti di carta e DrawPass in modalità Classica, tutti ricevono i punti di un pareggio.
 
+In DrawPass in modalità Macaron, tutti ricevono 5 punti per ogni turno, qualunque sia la durata della partita. C'è un turno per giocatore: in 4 ricevete 20 punti a testa.
+
 Se nessuno muove per 2 minuti, il tempo smette di contare fino alla mossa successiva.
 
 ## Livelli, titoli e cornici

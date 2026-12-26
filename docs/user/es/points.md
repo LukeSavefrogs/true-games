@@ -14,6 +14,8 @@ Cuanto más dura la partida, más puntos:
 
 En los juegos sin ganador, como Secretos de papel y DrawPass en modo Clásica, todos reciben los puntos de un empate.
 
+En DrawPass en modo Macaron, todos reciben 5 puntos por cada turno, dure lo que dure la partida. Hay un turno por jugador: con 4 jugadores recibís 20 puntos cada uno.
+
 Si nadie mueve durante 2 minutos, el tiempo deja de contar hasta el siguiente movimiento.
 
 ## Niveles, títulos y marcos
