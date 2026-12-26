@@ -14,6 +14,7 @@ import {
 import { useEffect, useMemo, useState } from 'react';
 import type { LocalMode } from '..';
 import { LocalEnd } from '../../components/EndScreen';
+import { useEndShown } from '../../components/useEndShown';
 import { GameLength } from '../../components/GameClock';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { SetupButton } from '../../marathon/SetupButton';
@@ -62,13 +63,13 @@ const isCpu = (id: PlayerId) => id.startsWith('cpu');
 function BoardRentGame({ ids, options, onChange }: { ids: PlayerId[]; options: GameOptions; onChange: () => void }) {
   const [state, setState] = useSaved<BoardRentState>('state', () => boardrent.setup(ids, options));
   const [score, setScore] = useSaved('score', { win: 0, loss: 0 });
-  const [busy, setBusy] = useState(false);
   const view = useMemo(() => boardRentView(state, 'you'), [state]);
 
   // Once you're out the game is lost: the CPUs don't play on among themselves.
   const out = !state.alive[state.players.indexOf('you')];
   const result = out ? { winners: state.players.filter((_, i) => state.alive[i]) } : boardrent.result(state);
   const over = result !== null;
+  const { shown: ended, busy, onBusy } = useEndShown(over);
   const current = boardrent.currentPlayer(state);
 
   const name = (id: PlayerId) => {
@@ -148,10 +149,10 @@ function BoardRentGame({ ids, options, onChange }: { ids: PlayerId[]; options: G
         you="you"
         onMove={(m) => !busy && !over && play(m, 'you')}
         tick={state}
-        onBusy={setBusy}
+        onBusy={onBusy}
         ended={over}
       />
-      {result && !busy && (
+      {result && ended && (
         <LocalEnd
           result={result}
           name={name}

@@ -1,7 +1,4 @@
-// Animation times of Board Rent, apart from the board so the game list can
-// read BOARD_RENT_MOVE_MS without loading the board.
-
-import { DICE_ROLL_MS } from '../../components/dice/rolling';
+// Animation times of Board Rent.
 
 /** One square of the walk after a roll. */
 export const BOARD_RENT_STEP_MS = 220;
@@ -18,9 +15,3 @@ export const BOARD_RENT_PAID_MS = 4000;
 export const BOARD_RENT_RENTS_MS = 5000;
 /** Shorter for the card that ends the game. */
 export const BOARD_RENT_LAST_CARD_MS = 1800;
-
-/**
- * The longest move that can end the game, so the end screen waits for it:
- * the dice, 12 squares, a card and its jump.
- */
-export const BOARD_RENT_MOVE_MS = DICE_ROLL_MS + 12 * BOARD_RENT_STEP_MS + BOARD_RENT_LAST_CARD_MS + BOARD_RENT_JUMP_MS;

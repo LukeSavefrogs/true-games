@@ -60,6 +60,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Block Rain**: the outline that shows where the piece lands now has the color of the piece.
 - **Rooms**: a room waiting for its players stays open while you look at the rest of the site, so friends who accept your invite no longer find **Room not found**. **Back to the room**, at the top of every page, takes you back.
 - **Account**: logging in during a game, marathon or tournament played as a guest, even from another tab, leaves it, after asking you first, so the notice of the game in progress no longer stays there, blocking the invites of your friends.
+- **Board Rent**: in the messages about rents and buildings, the drawing of each pawn is now in the middle of its circle.
+- **Game of the Goose and Board Rent**: online, the result shows as soon as the last move ends, without waiting for seconds on a still board.
+- **Ludo**: the result waits for the last pawn to reach home, instead of covering its last steps.
 
 ## [0.13.0] - 2026-12-21
 
