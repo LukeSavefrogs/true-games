@@ -2523,6 +2523,7 @@ button.br-dice:focus-visible {
   --br-line: light-dark(#b08a5a, #97794f);
   --br-house: light-dark(#466443, #b3d3ab);
   --br-hotel: light-dark(#a8472c, #f0a78d);
+  --sign: light-dark(#2f5676, #9fc0d6);
   --br-chance: light-dark(#f6ddcf, #573a2f);
   --br-chest: light-dark(#fbf1da, #4b3f2c);
   --wash: linear-gradient(120deg, #eba58a, #efc27a 55%, var(--lemon));
@@ -2531,7 +2532,6 @@ button.br-dice:focus-visible {
   /* Olive twigs, barely visible. */
   --twigs: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cg opacity='.2'%3E%3Cpath d='M4 40Q20 30 38 6' fill='none' stroke='%235b7b58' stroke-width='1.2'/%3E%3Cpath d='M12 35q-8-1-9-8 8 0 9 8zM20 28q-8-2-8-10 8 2 8 10zM28 20q-7-3-6-11 7 3 6 11zM15 33q6 5 13 1-6-6-13-1zM23 26q7 4 13-1-7-5-13 1zM31 16q6 3 11-2-6-4-11 2z' fill='%235b7b58'/%3E%3C/g%3E%3C/svg%3E");
   --postmark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Ccircle cx='20' cy='20' r='18'/%3E%3Ccircle cx='20' cy='20' r='13.5' stroke-width='.9'/%3E%3Cpath d='M12 27v-9h16v9M11 18l9-6 9 6zM16 27v-6M20 27v-6M24 27v-6M10.5 27h19'/%3E%3C/svg%3E");
-  color: var(--text);
   /* What the places have around: the sea, the hills, the arches of the cities of art, the Alps. */
   & .it-sea {
     --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M0 9q6-8 12 0t12 0M0 20q6-8 12 0t12 0' fill='none' stroke='%23000' stroke-opacity='.3' stroke-width='2'/%3E%3C/svg%3E");
@@ -2545,6 +2545,7 @@ button.br-dice:focus-visible {
   & .it-alps {
     --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M0 24 7 10l3.500 6L16 5l8 19zM16 5l-3 6 2.500-1 1.500 1.500 1.800-.5z' fill-opacity='.26'/%3E%3C/svg%3E");
   }
+  color: var(--text);
 
   & .g-brown {
     --g: #7a5138;
@@ -2623,6 +2624,46 @@ button.br-dice:focus-visible {
   & .br-square.k-parking {
     background-color: light-dark(#e0e7d3, #38452f);
   }
+  & .br-strip {
+    background-image: var(--motif);
+    background-size: 2.6cqw 2.6cqw;
+    background-repeat: round;
+  }
+  /* The names are on old enamelled street signs, with their double line. */
+  & .k-street:not(.corner) .br-name {
+    max-width: calc(100% - 0.6cqw);
+    margin-block: 0.25cqw;
+    padding: 0.2cqw 0.15cqw;
+    font-size: 1.1cqw;
+    hyphens: manual;
+    border: 0.1cqw solid var(--sign);
+    border-radius: 0.35cqw;
+    outline: 0.1cqw solid var(--sign);
+    outline-offset: 0.1cqw;
+    background: light-dark(#fffdf8, #221a17);
+  }
+  /* Dice of travertine, with terracotta pips. */
+  & .die {
+    --die-edge: #cdb692;
+    background:
+      radial-gradient(circle at 30% 25%, rgb(255 255 255 / 0.85), transparent 55%),
+      var(--grain) center / 90px,
+      #f4ead6;
+  }
+  & .die > .pip {
+    background: radial-gradient(circle at 35% 30%, #a34229, var(--terracotta));
+    box-shadow: inset 0 1px 1px rgb(44 34 30 / 0.45);
+  }
+  /* Pawns of aged metal: a bronze edge and a worn light over the colour of the player. */
+  & .br-pawn {
+    border-color: transparent;
+    background:
+      radial-gradient(circle at 30% 22%, rgb(255 232 190 / 0.45), transparent 50%) padding-box,
+      linear-gradient(145deg, transparent 45%, rgb(44 34 30 / 0.4)) padding-box,
+      linear-gradient(var(--c) 0 0) padding-box,
+      linear-gradient(145deg, #f3d9a4, #b07a3c 45%, #6d4522) border-box;
+    color: #fff6e2;
+  }
   & .br-deck {
     line-height: 1.15;
     text-align: center;
@@ -2630,8 +2671,58 @@ button.br-dice:focus-visible {
   & .br-big-card.payment {
     --tone: var(--br-paper);
   }
+  /* Contracts are old deeds of the town hall: paper by night too. */
+  & .br-deed {
+    --text: #2c221e;
+    --br-paper: #faf6ee;
+    --br-line: #b08a5a;
+    --br-house: #466443;
+    --br-hotel: #a8472c;
+    border: 3px double var(--br-line);
+    border-radius: 4px;
+    background: var(--grain), var(--br-paper);
+    background-blend-mode: multiply;
+    color: var(--text);
+  }
+  & .br-deed header {
+    --motif-size: 1.1rem;
+    padding-bottom: calc(0.6rem + var(--motif-size));
+    border-bottom: 2px solid var(--lemon);
+    background:
+      var(--motif, none) 0 100% / var(--motif-size) var(--motif-size) repeat-x,
+      linear-gradient(var(--g) 0 0) 0 100% / 100% var(--motif-size) no-repeat,
+      var(--cypress);
+    color: var(--br-paper);
+  }
   & .br-deed td {
     white-space: nowrap;
+  }
+  & .br-deed footer {
+    position: relative;
+    display: grid;
+    align-content: center;
+    min-height: 6rem;
+    padding-right: 6.6rem;
+    text-align: start;
+  }
+  & .it-stamp {
+    position: absolute;
+    right: 0.6rem;
+    bottom: 0.4rem;
+    width: 5.6rem;
+    fill: none;
+    stroke: #a8472c;
+    stroke-width: 1.6;
+    opacity: 0.6;
+    rotate: -12deg;
+
+    & text {
+      fill: #a8472c;
+      stroke: none;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
   }
   & .br-middle {
     position: relative;
@@ -2640,6 +2731,9 @@ button.br-dice:focus-visible {
   }
   & :is(.br-icon, .br-deck svg, .br-big-icon) {
     fill: color-mix(in srgb, var(--lemon) 35%, transparent);
+  }
+  & .br-strip .br-buildings {
+    color: #6b3322;
   }
   & .br-strip .br-buildings svg {
     stroke-width: 2;
@@ -2668,10 +2762,12 @@ button.br-dice:focus-visible {
   inset: 0;
   z-index: -1;
   overflow: hidden;
+  /* From a straw yellow afternoon to an amber sunset, as the turns go by. */
+  --left: calc((1 - var(--day, 0)) * 100%);
   background: linear-gradient(
-    light-dark(#f3cf9b, #33283a),
-    light-dark(#f8dba2, #5b3a3f) 35%,
-    light-dark(#eda37b, #9a5a42) 68%
+    color-mix(in srgb, light-dark(#f7e6b8, #3b3246) var(--left), light-dark(#eebd8d, #2e2336)),
+    color-mix(in srgb, light-dark(#fbeebf, #5c4645) var(--left), light-dark(#f5cb92, #5b3539)) 35%,
+    color-mix(in srgb, light-dark(#f3cf8d, #94684a) var(--left), light-dark(#e58f66, #9c523c)) 68%
   );
   pointer-events: none;
 
@@ -2696,34 +2792,20 @@ button.br-dice:focus-visible {
     width: 100%;
     height: 100%;
   }
-  & .it-halo {
-  & .br-deed footer {
-    position: relative;
-    display: grid;
-    align-content: center;
-    min-height: 6rem;
-    padding-right: 6.6rem;
-    text-align: start;
+  & :is(.it-halo, .it-sun) {
+    transform: translateY(calc(var(--day, 0) * 9px - 5px));
   }
-  & .it-stamp {
+  /* The warm light over the hills. */
+  &::before {
+    content: "";
     position: absolute;
-    right: 0.6rem;
-    bottom: 0.4rem;
-    width: 5.6rem;
-    fill: none;
-    stroke: #a8472c;
-    stroke-width: 1.6;
-    opacity: 0.6;
-    rotate: -12deg;
-
-    & text {
-      fill: #a8472c;
-      stroke: none;
-      font-size: 11.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-    }
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(#e3b23c, #c45b3e);
+    mix-blend-mode: soft-light;
+    opacity: calc(var(--day, 0) * 0.6);
   }
+  & .it-halo {
     fill: var(--it-halo);
     opacity: 0.6;
   }
@@ -2772,9 +2854,6 @@ button.br-dice:focus-visible {
   & .it-joints {
     fill: none;
     stroke: var(--it-shade);
-  & .br-strip .br-buildings {
-    color: #6b3322;
-  }
     stroke-width: 0.5;
   }
 }
@@ -2979,6 +3058,21 @@ button.br-dice:focus-visible {
   padding: 0.6rem 2.1rem 0.6rem 0.8rem;
 }
 
+/* A card slides up from its deck, then turns over. */
+.italy .br-big-card:not(.payment) {
+  animation: it-draw 0.6s ease-out;
+}
+@keyframes it-draw {
+  from {
+    opacity: 0;
+    transform: perspective(700px) translateY(-45%) rotateY(82deg) scale(0.45);
+  }
+  45% {
+    opacity: 1;
+    transform: perspective(700px) translateY(-12%) rotateY(70deg) scale(0.75);
+  }
+}
+
 /* On a phone the longest cards stay inside the board. */
 @container (max-width: 579px) {
   .italy .br-notice {
@@ -3058,21 +3152,6 @@ button.br-dice:focus-visible {
   z-index: auto;
   width: 5cqw;
   height: 5cqw;
-/* A card slides up from its deck, then turns over. */
-.italy .br-big-card:not(.payment) {
-  animation: it-draw 0.6s ease-out;
-}
-@keyframes it-draw {
-  from {
-    opacity: 0;
-    transform: perspective(700px) translateY(-45%) rotateY(82deg) scale(0.45);
-  }
-  45% {
-    opacity: 1;
-    transform: perspective(700px) translateY(-12%) rotateY(70deg) scale(0.75);
-  }
-}
-
   margin: -2.5cqw 0 0 -2.5cqw;
   background: radial-gradient(circle, #ffe3a3 20%, rgb(255 206 120 / 0.55) 40%, transparent 68%);
   opacity: 0.55;
@@ -3115,6 +3194,9 @@ button.br-dice:focus-visible {
   .it-speck,
   .italy .br-strip .br-buildings:not(.hotel)::after {
     display: none;
+  }
+  .italy .br-big-card:not(.payment) {
+    animation: none;
   }
   .italy :is(.br-buildings.hotel, .br-pawn-at.active .br-pawn)::after {
     animation: none;

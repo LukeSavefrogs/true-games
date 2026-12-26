@@ -685,6 +685,7 @@ const italy = skin('italy', {
     { icon: Moka, name: () => t`Moka pot` },
     { icon: Scooter, name: () => t`Vintage scooter` },
     { icon: Gondola, name: () => t`Gondola` },
+    { icon: Espresso, name: () => t`Espresso cup` },
     { icon: Pizza, name: () => t`Slice of pizza` },
     { icon: RomanArch, name: () => t`Roman arch` },
     { icon: Lemon, name: () => t`Lemon` },
@@ -696,13 +697,12 @@ const italy = skin('italy', {
   decks: { chance: TrainFront, chest: Postcard },
   square: (at) => ITALY_SQUARES[at] ?? null,
   scene: <HillsScene />,
-  jail: TrafficLight,
   motif: (at) => ITALY_MOTIFS.get(at),
   stamp: (name) => <TownStamp name={name} />,
+  jail: TrafficLight,
   money: (amount) => plural(amount, { one: '# Florin', other: '# Florins' }),
   price: (amount) => (
     <span className="br-drops">
-    { icon: Espresso, name: () => t`Espresso cup` },
       {amount}
       <Fiorino />
     </span>
