@@ -391,6 +391,19 @@ test('Sketch & Guess: guess the drawing while it is made', async ({ browser }) =
     await second.getByRole('button', { name: 'Invia' }).click();
     for (const page of [...pages, tv]) await expect(page.getByText(`La parola era "${word}"`)).toBeVisible();
   }
+  // The host shows the drawings to everyone, then the ranking comes.
+  for (const page of [...pages, tv]) {
+    await expect(page.locator('.dp-reveal').getByText(words[0])).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByText('Anna ha disegnato')).toBeVisible();
+    await expect(strokes(page)).toHaveCount(2);
+  }
+  await expect(bruno.getByText('Anna mostra i disegni a tutti.')).toBeVisible();
+  await expect(bruno.getByRole('button', { name: 'Successivo' })).toHaveCount(0);
+  for (const at of [2, 3]) {
+    await anna.getByRole('button', { name: 'Successivo' }).click();
+    for (const page of [...pages, tv]) await expect(page.getByText(`${at}/3`)).toBeVisible();
+  }
+  await anna.locator('.dp-nav').getByRole('button', { name: 'Classifica' }).click();
   for (const page of [...pages, tv]) {
     await expect(page.getByText('Classifica finale')).toBeVisible({ timeout: 15_000 });
     await expect(page.locator('.sk-podium li')).toHaveCount(3);

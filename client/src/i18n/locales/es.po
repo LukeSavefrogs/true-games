@@ -3256,6 +3256,11 @@ msgstr "Separadas por comas. Se añaden a las del juego, y los demás no las ven
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/drawpass-guess.ts
+msgid "Only the host can show the drawings"
+msgstr "Solo el anfitrión puede mostrar los dibujos"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/drawpass-guess.ts
 msgid "It's not your turn to draw"
 msgstr "No te toca dibujar"
 
@@ -10202,19 +10207,10 @@ msgid "Drawing by {author}"
 msgstr "Dibujo de {author}"
 
 #: src/games/drawpass/DrawPassAlbums.tsx
-msgid "{owner}'s album"
-msgstr "El álbum de {owner}"
-
-#: src/games/drawpass/DrawPassAlbums.tsx
 #: src/games/drawpass/DrawPassGallery.tsx
 #: src/games/papersecrets/PaperSecretsStories.tsx
 msgid "Previous"
 msgstr "Anterior"
-
-#: src/games/drawpass/DrawPassAlbums.tsx
-#: src/games/papersecrets/PaperSecretsStories.tsx
-msgid "Finish"
-msgstr "Fin"
 
 #: src/games/drawpass/DrawPassAlbums.tsx
 #: src/games/drawpass/DrawPassGallery.tsx
@@ -10223,8 +10219,25 @@ msgid "Next"
 msgstr "Siguiente"
 
 #: src/games/drawpass/DrawPassAlbums.tsx
+msgid "{owner}'s album"
+msgstr "El álbum de {owner}"
+
+#: src/games/drawpass/DrawPassAlbums.tsx
 msgid "{host} turns the pages for everyone."
 msgstr "{host} pasa las páginas para todos."
+
+#: src/games/drawpass/DrawPassAlbums.tsx
+#: src/games/papersecrets/PaperSecretsStories.tsx
+msgid "Finish"
+msgstr "Fin"
+
+#: src/games/drawpass/DrawPassAlbums.tsx
+msgid "{host} shows the drawings to everyone."
+msgstr "{host} muestra los dibujos a todos."
+
+#: src/games/drawpass/DrawPassAlbums.tsx
+msgid "Ranking"
+msgstr "Clasificación"
 
 #: src/games/drawpass/DrawPassAlbums.tsx
 #: src/games/drawpass/SketchGuess.tsx
@@ -10350,8 +10363,8 @@ msgid "Classic: nobody wins. At the end the host turns the pages of the albums f
 msgstr "Clásica: no gana nadie. Al final el anfitrión pasa las páginas de los álbumes para todos, un paso cada vez. En línea todos reciben los mismos puntos, como en un empate."
 
 #: src/games/drawpass/DrawPassRules.tsx
-msgid "Sketch & Guess: whoever has the most points at the end of the rounds wins."
-msgstr "Sketch & Guess: gana quien tiene más puntos al final de las rondas."
+msgid "Sketch & Guess: whoever has the most points at the end of the rounds wins. Before the ranking, the host shows the drawings to everyone."
+msgstr "Sketch & Guess: gana quien tiene más puntos al final de las rondas. Antes de la clasificación, el anfitrión muestra los dibujos a todos."
 
 #: src/games/drawpass/DrawPassRules.tsx
 msgid "In both modes, at the end you can look at all the drawings again."

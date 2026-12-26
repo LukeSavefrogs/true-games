@@ -19,7 +19,7 @@ export function DrawPassOnline({ room, sendMove }: OnlineGameProps) {
   const name = (i: number) => room.players.find((p) => p.id === view.players[i])?.name ?? '?';
   if (isSketch<SketchView>(view))
     return (
-      <div className="game-area dp-area sk-area">
+      <div className={`game-area dp-area ${view.phase === 'reveal' ? '' : 'sk-area'}`}>
         <SketchGuess view={view} name={name} sendMove={sendMove} colors={SEAT_COLORS} />
       </div>
     );

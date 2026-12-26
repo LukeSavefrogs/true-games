@@ -8,6 +8,7 @@ import {
 import type { DrawPassStroke } from '@veroplay/shared';
 import { useLayoutEffect, useMemo, useRef, useState, type ReactNode, type DOMAttributes } from 'react';
 import { Canvas, type CanvasPath } from 'react-sketch-canvas';
+import { reducedMotion } from '../../audio';
 
 /** Width of a stroke on the paper, in its own units. */
 export const strokeWidth = (c: number, w: number) =>
@@ -84,5 +85,53 @@ export function Drawing({ strokes, label }: { strokes: DrawPassStroke[]; label: 
         touchAction="auto"
       />
     </Paper>
+  );
+}
+
+/** The sheet is stuck on the page first. */
+const REPLAY_WAIT_MS = 600;
+const REPLAY_MIN_MS = 2_000;
+const REPLAY_MAX_MS = 7_000;
+/** Time for each unit of the lines, within those limits. */
+const REPLAY_UNIT_MS = 1.8;
+/** A dot takes as long as a line of this length. */
+const DOT_LENGTH = 40;
+
+/** A finished drawing that draws itself again when it appears, a stroke after the other. */
+export function ReplayDrawing(props: { strokes: DrawPassStroke[]; label: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  // Only once: the room may be sent again, with the same drawing, while it plays.
+  useLayoutEffect(() => {
+    if (reducedMotion()) return;
+    const lines = [...ref.current!.querySelectorAll<SVGPathElement>('.dp-paper path')].map((path) => {
+      const length = path.getTotalLength();
+      return { path, length, time: length + DOT_LENGTH };
+    });
+    const total = lines.reduce((n, l) => n + l.time, 0);
+    const ms = Math.min(REPLAY_MAX_MS, Math.max(REPLAY_MIN_MS, total * REPLAY_UNIT_MS));
+    let delay = REPLAY_WAIT_MS;
+    const running = lines.map(({ path, length, time }) => {
+      const duration = (time / total) * ms;
+      const dash = { strokeDasharray: `${length} ${length + 1}` };
+      const animation = path.animate(
+        [
+          { ...dash, strokeDashoffset: length, opacity: 0 },
+          // Round ends would show as a dot before their turn.
+          { ...dash, strokeDashoffset: length, opacity: 1, offset: 0.001 },
+          { ...dash, strokeDashoffset: 0, opacity: 1 },
+        ],
+        { delay, duration, fill: 'backwards' },
+      );
+      delay += duration;
+      return animation;
+    });
+    return () => {
+      for (const animation of running) animation.cancel();
+    };
+  }, []);
+  return (
+    <span className="contents" ref={ref}>
+      <Drawing {...props} />
+    </span>
   );
 }

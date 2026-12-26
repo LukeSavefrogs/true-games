@@ -20,6 +20,7 @@ import { Seats } from '../../components/Seats';
 import { TimerChip, useCountdown } from '../../components/TimerChip';
 import { Button } from '../../components/ui/Button';
 import { tr } from '../../i18n';
+import { SketchReveal } from './DrawPassAlbums';
 import { DrawPassGallery, useAutoTurn } from './DrawPassGallery';
 import { Drawing, fromPath } from './DrawPassPaper';
 import { DrawPassSheet } from './DrawPassSheet';
@@ -46,7 +47,7 @@ export function SketchGuess({ view, name, sendMove, colors }: Props) {
     if (phase === 'choose' && mine) playSound('turn');
     if (phase === 'recap') playSound('flip');
     // The page may still be scrolled down to the messages of the turn before.
-    if (phase === 'choose') window.scrollTo({ top: 0, behavior: 'instant' });
+    if (phase === 'choose' || phase === 'reveal') window.scrollTo({ top: 0, behavior: 'instant' });
   }, [phase, mine]);
   const guessed = view.gained.filter((g, i) => g !== null && i !== drawer).length;
   const before = useRef(guessed);
@@ -54,6 +55,9 @@ export function SketchGuess({ view, name, sendMove, colors }: Props) {
     if (guessed > before.current) playSound('right');
     before.current = guessed;
   }, [guessed]);
+
+  // Without the points: they come with the ranking.
+  if (phase === 'reveal') return <SketchReveal view={view} name={name} sendMove={sendMove} />;
 
   const seats = (
     <Seats
