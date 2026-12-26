@@ -50,6 +50,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 - **Solitario**: il nuovo nome, più corto, di Solitario Sfida.
 - **Solitario**: con **Completamento automatico** ora le carte volano una alla volta sulle basi, prima che compaia il risultato.
 - **Air Hockey**: il tavolo è più vivo, con una scia dietro al disco del colore di chi l'ha colpito per ultimo, scintille a ogni colpo, sponde che si illuminano e un'esplosione a ogni gol. Ogni tavolo ha le sue, dai fili d'erba alle gocce di colore. Se il tuo dispositivo è impostato per ridurre i movimenti, non compaiono.
+- **Air Hockey**: il tavolo è più grande, soprattutto sul telefono, dove riempie lo schermo e si vede tutto senza scorrere. Contro la CPU, il pulsante per cambiare le opzioni è ora nella riga sopra il tavolo.
 
 ### Corretto
 
