@@ -299,7 +299,9 @@ export const drawpass: TurnBasedGame<DrawPassState | SketchState, DrawPassMove |
   options: DRAWPASS_OPTIONS,
 
   setup: (players, options, host) =>
-    options?.mode === 'guess' ? sketchGuess.setup(players, options) : drawpassClassic.setup(players, options, host),
+    options?.mode === 'guess'
+      ? sketchGuess.setup(players, options, host)
+      : drawpassClassic.setup(players, options, host),
 
   // Everyone plays at the same time.
   currentPlayer: () => null,
