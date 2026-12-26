@@ -7927,6 +7927,10 @@ msgstr "Has propuesto tablas"
 msgid "Waiting for {names} to answer…"
 msgstr "Esperando la respuesta de {names}…"
 
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "Accept the draw? If everyone accepts, the game ends with no winner."
+msgstr "¿Aceptar las tablas? Si todos aceptan, la partida termina sin ganador."
+
 #: src/games/boardrent/log.ts
 msgid "{name}: dice {a}+{b}, to {square}"
 msgstr "{name}: dados {a}+{b}, hacia {square}"

@@ -946,6 +946,7 @@ function Picker({ view, nameOf, onMove }: Omit<PanelProps, 'onOpen'>) {
 /** A draw offered to everyone. */
 function DrawOffer({ view, nameOf, onMove }: Omit<PanelProps, 'onOpen'>) {
   const { from, accepted } = view.draw!;
+  const [accepting, setAccepting] = useState(false);
   const { me } = view;
   const asked = me >= 0 && me !== from && view.alive[me] && accepted[me] === null;
   const waiting = accepted.flatMap((a, i) => (a === null && i !== from && view.alive[i] ? [nameOf(i)] : []));
@@ -957,7 +958,7 @@ function DrawOffer({ view, nameOf, onMove }: Omit<PanelProps, 'onOpen'>) {
       </p>
       {asked ? (
         <div className="br-buttons">
-          <Button className="btn primary" onClick={() => onMove({ type: 'answerDraw', accept: true })}>
+          <Button className="btn primary" onClick={() => setAccepting(true)}>
             {t`Accept`}
           </Button>
           <Button className="btn" onClick={() => onMove({ type: 'answerDraw', accept: false })}>
@@ -966,6 +967,17 @@ function DrawOffer({ view, nameOf, onMove }: Omit<PanelProps, 'onOpen'>) {
         </div>
       ) : (
         <p className="hint">{t`Waiting for ${ph({ names: waiting.join(', ') })} to answer…`}</p>
+      )}
+      {asked && accepting && (
+        <ConfirmDialog
+          question={t`Accept the draw? If everyone accepts, the game ends with no winner.`}
+          yes={t`Accept`}
+          onYes={() => {
+            setAccepting(false);
+            onMove({ type: 'answerDraw', accept: true });
+          }}
+          onNo={() => setAccepting(false)}
+        />
       )}
     </>
   );

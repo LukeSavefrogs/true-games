@@ -7926,6 +7926,10 @@ msgstr "Hai proposto la patta"
 msgid "Waiting for {names} to answer…"
 msgstr "Aspetti la risposta di {names}…"
 
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "Accept the draw? If everyone accepts, the game ends with no winner."
+msgstr "Accettare la patta? Se accettano tutti, la partita finisce senza vincitori."
+
 #: src/games/boardrent/log.ts
 msgid "{name}: dice {a}+{b}, to {square}"
 msgstr "{name}: dadi {a}+{b}, verso {square}"
