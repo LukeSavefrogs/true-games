@@ -304,6 +304,88 @@ test('DrawPass: three players draw the sentences of the game', async ({ browser 
   await expect(strokes(page)).toHaveCount(1);
 });
 
+test('Macaron: copy the drawings, then guess the word', async ({ browser }) => {
+  test.setTimeout(120_000);
+  const pages = await roomOf(browser, 'Anna', 'Bruno');
+  const [anna, bruno] = pages;
+  await anna.getByText('Copia il disegno… e indovina alla fine!').click();
+  await expect(bruno.getByRole('radio', { name: /^Macaron/ })).toBeChecked();
+  // With two players there would be nothing to copy.
+  await expect(anna.getByText('Per Macaron servono almeno 3 giocatori')).toBeVisible();
+  await expect(anna.getByRole('button', { name: 'Inizia la partita' })).toHaveCount(0);
+  const carla = await (await browser.newContext()).newPage();
+  await open(carla, '/game/drawpass');
+  await carla.getByLabel('Il tuo nome').fill('Carla');
+  await carla.getByPlaceholder('CODICE').fill(anna.url().split('/').pop()!);
+  await carla.getByRole('button', { name: 'Entra', exact: true }).click();
+  pages.push(carla);
+  await anna.getByRole('button', { name: 'Inizia la partita' }).click();
+
+  const words: string[] = [];
+  const sheet = (page: Page) => page.locator('.dp-work > .dp-paper');
+  async function draw(page: Page, lines: number) {
+    const box = (await sheet(page).boundingBox())!;
+    for (let i = 1; i <= lines; i++) {
+      await page.mouse.move(box.x + box.width * 0.2, box.y + (box.height * i) / 5);
+      await page.mouse.down();
+      await page.mouse.move(box.x + box.width * 0.8, box.y + (box.height * i) / 5, { steps: 5 });
+      await page.mouse.up();
+    }
+    await expect(sheet(page).locator('path')).toHaveCount(lines);
+    await page.getByRole('button', { name: 'Invia' }).click();
+  }
+  for (const page of pages) {
+    await expect(page.getByText('Turno 1 di 3')).toBeVisible();
+    words.push(await sentence(page).innerText());
+  }
+  expect(new Set(words).size).toBe(3);
+  for (const page of pages) await draw(page, 1);
+
+  // The drawing to copy, with nothing to write. A tap makes it bigger.
+  for (const page of pages) {
+    await expect(page.getByText('Copia questo disegno')).toBeVisible();
+    await expect(page.locator('.dp-model path')).toHaveCount(1);
+    await expect(page.locator('.dp-area').getByRole('textbox')).toHaveCount(0);
+    for (const word of words) await expect(page.getByText(word, { exact: true })).toHaveCount(0);
+  }
+  await anna.locator('.dp-model').click();
+  const big = anna.getByRole('dialog', { name: 'Disegno da copiare' });
+  await expect(big.locator('.dp-paper path')).toHaveCount(1);
+  await big.getByRole('button', { name: 'Chiudi' }).click();
+  // The model, the sheet and the button to send fit on every screen, without scrolling.
+  const screen = anna.viewportSize()!;
+  for (const size of [
+    { width: 360, height: 640 },
+    { width: 640, height: 360 },
+    { width: 1280, height: 720 },
+    { width: 768, height: 1024 },
+  ]) {
+    await anna.setViewportSize(size);
+    for (const part of [anna.locator('.dp-model .dp-paper'), sheet(anna), anna.getByRole('button', { name: 'Invia' })])
+      await expect(part).toBeInViewport({ ratio: 1 });
+  }
+  await anna.setViewportSize(screen);
+  for (const page of pages) await draw(page, 2);
+
+  for (const page of pages) {
+    await expect(page.getByText('Che parola è?')).toBeVisible();
+    await expect(strokes(page)).toHaveCount(2);
+    await page.getByLabel('La tua risposta').fill('Un macaron');
+  }
+  for (const page of pages) await page.getByRole('button', { name: 'Invia' }).click();
+
+  // The whole chain: the word, the drawing, its copy and the guess.
+  for (const caption of ['Parola da disegnare', /ha disegnato$/, /ha copiato$/, /ha capito$/]) {
+    await expect(bruno.locator('.dp-reveal figcaption')).toHaveText(caption);
+    await anna.getByRole('button', { name: 'Successivo' }).click();
+  }
+  await anna.getByRole('button', { name: 'Salta' }).click();
+  for (const page of pages) {
+    await expect(page.getByText('+15 punti')).toBeVisible();
+    await expect(page.locator('.dp-summary .dp-step')).toHaveCount(4);
+  }
+});
+
 test('Sketch & Guess: guess the drawing while it is made', async ({ browser }) => {
   test.setTimeout(120_000);
   const pages = await roomOf(browser, 'Anna', 'Bruno', 'Carla');
