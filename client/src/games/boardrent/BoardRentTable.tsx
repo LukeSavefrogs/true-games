@@ -40,6 +40,7 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { ConfirmDialog } from '../../components/ConfirmDialog';
 import { Seats } from '../../components/Seats';
 import { DieFace, useTumble } from '../../components/dice';
 import { GameClock } from '../../components/GameClock';
@@ -89,6 +90,7 @@ type Open =
   | { kind: 'dealt' }
   | { kind: 'raise' }
   | { kind: 'redeem' }
+  | { kind: 'draw' }
   | { kind: 'trade'; counter?: BoardRentTrade };
 
 /** Plays the sound of the last new event. */
@@ -252,6 +254,9 @@ export function BoardRentTable({
   const playing = me >= 0 && settled.alive[me];
   const actor = boardRentActor(settled);
   const over = settled.phase === 'over';
+  const canOfferDraw = playing && !busy && boardRentDrawError(settled, me) === null;
+  // Closed for good, not hidden: it must not come back by itself under a finger.
+  if (open?.kind === 'draw' && !canOfferDraw) setOpen(null);
   const dice = rolling ? tumble : view.dice;
   const card = drawnCard(settled);
   const focus = busy ? null : (settled.auction?.at ?? (settled.phase === 'buy' ? settled.pos[settled.turn] : null));
@@ -441,9 +446,9 @@ export function BoardRentTable({
                 {settled.phase !== 'pick' && (
                   <Button
                     className="btn small"
-                    disabled={busy || boardRentDrawError(settled, me) !== null}
+                    disabled={!canOfferDraw}
                     title={tr(boardRentDrawError(settled, me) ?? '')}
-                    onClick={() => onMove({ type: 'offerDraw' })}
+                    onClick={() => setOpen({ kind: 'draw' })}
                   >
                     <Handshake size={16} /> {t({ message: 'Offer a draw', context: 'boardrent' })}
                   </Button>
@@ -480,6 +485,17 @@ export function BoardRentTable({
           {open?.kind === 'dealt' && <DealtDialog key="dealt" {...dialogProps} />}
           {open?.kind === 'trade' && playing && !over && (
             <TradeDialog key="trade" {...dialogProps} counter={open.counter} />
+          )}
+          {open?.kind === 'draw' && canOfferDraw && (
+            <ConfirmDialog
+              question={t`Offer a draw to the others? If everyone accepts, the game ends with no winner.`}
+              yes={t({ message: 'Offer a draw', context: 'boardrent' })}
+              onYes={() => {
+                close();
+                onMove({ type: 'offerDraw' });
+              }}
+              onNo={close}
+            />
           )}
 
           <TurnBanner
@@ -933,6 +949,7 @@ function Picker({ view, nameOf, onMove }: Omit<PanelProps, 'onOpen'>) {
 /** A draw offered to everyone. */
 function DrawOffer({ view, nameOf, onMove }: Omit<PanelProps, 'onOpen'>) {
   const { from, accepted } = view.draw!;
+  const [accepting, setAccepting] = useState(false);
   const { me } = view;
   const asked = me >= 0 && me !== from && view.alive[me] && accepted[me] === null;
   const waiting = accepted.flatMap((a, i) => (a === null && i !== from && view.alive[i] ? [nameOf(i)] : []));
@@ -944,7 +961,7 @@ function DrawOffer({ view, nameOf, onMove }: Omit<PanelProps, 'onOpen'>) {
       </p>
       {asked ? (
         <div className="br-buttons">
-          <Button className="btn primary" onClick={() => onMove({ type: 'answerDraw', accept: true })}>
+          <Button className="btn primary" onClick={() => setAccepting(true)}>
             {t`Accept`}
           </Button>
           <Button className="btn" onClick={() => onMove({ type: 'answerDraw', accept: false })}>
@@ -953,6 +970,17 @@ function DrawOffer({ view, nameOf, onMove }: Omit<PanelProps, 'onOpen'>) {
         </div>
       ) : (
         <p className="hint">{t`Waiting for ${ph({ names: waiting.join(', ') })} to answer…`}</p>
+      )}
+      {asked && accepting && (
+        <ConfirmDialog
+          question={t`Accept the draw? If everyone accepts, the game ends with no winner.`}
+          yes={t`Accept`}
+          onYes={() => {
+            setAccepting(false);
+            onMove({ type: 'answerDraw', accept: true });
+          }}
+          onNo={() => setAccepting(false)}
+        />
       )}
     </>
   );
