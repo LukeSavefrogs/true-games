@@ -63,7 +63,10 @@ function reconnect() {
 
 const switching = new Set<() => void>();
 /** Calls `listener` before signing in or out, while still connected as the player you were. */
-export const beforeSwitchingPlayer = (listener: () => void) => void switching.add(listener);
+export function beforeSwitchingPlayer(listener: () => void) {
+  switching.add(listener);
+  return () => void switching.delete(listener);
+}
 
 /** Reconnects as another player, who starts out available. */
 function switchPlayer() {
@@ -224,6 +227,11 @@ export async function setLanguage(lang: Lang): Promise<Result> {
 }
 
 export async function logout() {
+  // Already out from another tab: join the player this browser has now, who may be in a game.
+  if (getToken() !== (socket.auth as { token?: string }).token) {
+    switchPlayer();
+    return loadAccount();
+  }
   await api('logout', {});
   setToken();
   switchPlayer();

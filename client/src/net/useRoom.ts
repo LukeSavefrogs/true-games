@@ -1,6 +1,7 @@
 import type { Ack, GameOptions, PlayerId, Reaction, RoomView } from '@veroplay/shared';
 import { useCallback, useEffect, useState } from 'react';
 import { tError } from '../i18n';
+import { beforeSwitchingPlayer } from './account';
 import { moveSender } from './moves';
 import { connectOnce, request, socket } from './socket';
 import { getSeated, saveSeated } from './storage';
@@ -79,6 +80,8 @@ export function useRoom(code: string, name: string) {
     socket.on('room:update', onUpdate);
     socket.on('game:stream', onStream);
     socket.on('connect', join);
+    // Another player from now on (logged in from another tab): the seat wasn't theirs.
+    const forget = beforeSwitchingPlayer(() => socket.off('connect', join));
     socket.on('disconnect', onDisconnect);
     socket.on('server:restarting', onRestarting);
     if (socket.connected) join();
@@ -86,6 +89,7 @@ export function useRoom(code: string, name: string) {
 
     return () => {
       clearTimeout(retry);
+      forget();
       socket.off('room:update', onUpdate);
       socket.off('game:stream', onStream);
       socket.off('connect', join);
