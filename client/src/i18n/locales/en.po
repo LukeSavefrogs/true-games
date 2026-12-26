@@ -7710,6 +7710,10 @@ msgid "What happened ({n})"
 msgstr "What happened ({n})"
 
 #: src/games/boardrent/BoardRentTable.tsx
+msgid "Offer a draw to the others? If everyone accepts, the game ends with no winner."
+msgstr "Offer a draw to the others? If everyone accepts, the game ends with no winner."
+
+#: src/games/boardrent/BoardRentTable.tsx
 msgctxt "boardrent"
 msgid "Draw!"
 msgstr "Draw!"

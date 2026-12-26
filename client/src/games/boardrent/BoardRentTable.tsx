@@ -40,6 +40,7 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { ConfirmDialog } from '../../components/ConfirmDialog';
 import { Seats } from '../../components/Seats';
 import { DieFace, useTumble } from '../../components/dice';
 import { GameClock } from '../../components/GameClock';
@@ -89,6 +90,7 @@ type Open =
   | { kind: 'dealt' }
   | { kind: 'raise' }
   | { kind: 'redeem' }
+  | { kind: 'draw' }
   | { kind: 'trade'; counter?: BoardRentTrade };
 
 /** Plays the sound of the last new event. */
@@ -443,7 +445,7 @@ export function BoardRentTable({
                     className="btn small"
                     disabled={busy || boardRentDrawError(settled, me) !== null}
                     title={tr(boardRentDrawError(settled, me) ?? '')}
-                    onClick={() => onMove({ type: 'offerDraw' })}
+                    onClick={() => setOpen({ kind: 'draw' })}
                   >
                     <Handshake size={16} /> {t({ message: 'Offer a draw', context: 'boardrent' })}
                   </Button>
@@ -480,6 +482,17 @@ export function BoardRentTable({
           {open?.kind === 'dealt' && <DealtDialog key="dealt" {...dialogProps} />}
           {open?.kind === 'trade' && playing && !over && (
             <TradeDialog key="trade" {...dialogProps} counter={open.counter} />
+          )}
+          {open?.kind === 'draw' && playing && boardRentDrawError(settled, me) === null && (
+            <ConfirmDialog
+              question={t`Offer a draw to the others? If everyone accepts, the game ends with no winner.`}
+              yes={t({ message: 'Offer a draw', context: 'boardrent' })}
+              onYes={() => {
+                close();
+                onMove({ type: 'offerDraw' });
+              }}
+              onNo={close}
+            />
           )}
 
           <TurnBanner
