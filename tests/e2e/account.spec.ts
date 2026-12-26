@@ -384,7 +384,7 @@ test('an unavailable player is left alone until they close the site', async ({ p
   // A game on the device works, and doesn't show.
   await open(page, '/game/tictactoe/cpu');
   await expect(row.getByText('Non disponibile')).toBeVisible();
-  await expect(row.locator('.person-game')).toHaveCount(0);
+  await expect(row.locator('.presence-game')).toHaveCount(0);
 
   // Losing the connection doesn't turn it off.
   const context = page.context();
@@ -418,7 +418,7 @@ test('friends see the name of the game you are playing', async ({ page, browser 
   await expect(friend.locator('.profile-actions').getByText('Amici', { exact: true })).toBeVisible();
   await open(friend, '/friends');
   const row = friend.locator('.person').filter({ hasText: nora });
-  const game = row.locator('.person-game');
+  const game = row.locator('.presence-game');
   await expect(row.getByText('Online')).toBeVisible();
   await expect(game).toHaveCount(0);
 

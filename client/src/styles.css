@@ -3375,25 +3375,6 @@ main:has(.reactions):not(:has(.game-bar)) {
   gap: 0.4rem;
   flex-wrap: wrap;
 }
-/* Lined up with the text of the status above, after its dot. */
-.person-game {
-  padding-left: calc(9px + 0.3rem);
-  overflow: hidden;
-  color: var(--muted);
-  font-size: 0.75rem;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-/* On phones the level may not fit beside the status: below the game, never between the two. */
-@media (max-width: 480px) {
-  .person-meta:has(+ .person-game) {
-    display: contents;
-  }
-  .person-meta:has(+ .person-game) > :not(.presence) {
-    order: 1;
-    align-self: flex-start;
-  }
-}
 .person-actions {
   display: flex;
   align-items: center;
@@ -3546,7 +3527,15 @@ main:has(.reactions):not(:has(.game-bar)) {
 .tip p {
   margin: 0;
 }
+/* With a long game name: two lines at most. */
+.presence-text {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
 .presence-dot {
+  flex-shrink: 0;
   width: 9px;
   height: 9px;
   border-radius: 50%;

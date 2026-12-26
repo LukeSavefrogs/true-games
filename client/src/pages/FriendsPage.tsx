@@ -17,17 +17,10 @@ import { profilePath } from '../net/profile';
 import { TextField } from '../components/ui/TextField';
 import { Button } from '../components/ui/Button';
 
-/** The game a friend is playing, below their status. */
-function FriendGame({ gameId }: { gameId: Friend['gameId'] }) {
-  // Not found for a game newer than this copy of the site.
+/** The name of the game a friend is playing: none for a game newer than this copy of the site. */
+function gameName({ gameId }: Friend) {
   const game = gameId && findGame(gameId);
-  if (!game) return null;
-  const name = tr(game.name);
-  return (
-    <span className="person-game" title={name}>
-      {name}
-    </span>
-  );
+  return game ? tr(game.name) : undefined;
 }
 
 /** A player in a list: avatar, name, and actions on the right. */
@@ -191,12 +184,9 @@ export function FriendsPage() {
               key={f.id}
               user={f}
               extra={
-                <>
-                  <span className="person-meta">
-                    <PresenceTag status={f.status} /> <LevelBadge level={f.level} />
-                  </span>
-                  <FriendGame gameId={f.gameId} />
-                </>
+                <span className="person-meta">
+                  <PresenceTag status={f.status} game={gameName(f)} /> <LevelBadge level={f.level} />
+                </span>
               }
             >
               <Button
