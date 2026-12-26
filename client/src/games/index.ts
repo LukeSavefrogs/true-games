@@ -432,7 +432,7 @@ const games: Entry<GameUi>[] = [
   },
   {
     id: 'solitaire',
-    name: msg`Solitaire Challenge`,
+    name: msg`Solitaire`,
     icon: Club,
     art: solitaireArt,
     tagline: msg`Same deck, same time: who completes the 4 foundations first?`,

@@ -12333,8 +12333,9 @@ msgid "Play your cards, draw, and don't get left with the chili in your mouth."
 msgstr "Juega tus cartas, roba y que no te toque el chile."
 
 #: src/games/index.ts
-msgid "Solitaire Challenge"
-msgstr "Solitario Desafío"
+#: src/games/suspended.ts
+msgid "Solitaire"
+msgstr "Solitario"
 
 #: src/games/index.ts
 msgid "Same deck, same time: who completes the 4 foundations first?"
@@ -15012,10 +15013,6 @@ msgstr "Una partida interrumpida queda guardada y se puede continuar más tarde.
 #: src/games/sudoku/SudokuRules.tsx
 msgid "<0>1 vs 1 online challenge</0>: when the grid is complete, whoever found more cells wins (the same number is a draw), and whoever reaches mistake number {SUDOKU_DUEL_MAX_MISTAKES} loses at once. Like every online game, it awards points based on its length and counts for missions."
 msgstr "<0>Desafío 1 contra 1 online</0>: cuando la cuadrícula está completa gana quien ha encontrado más casillas (con el mismo número es empate), y quien llega al error número {SUDOKU_DUEL_MAX_MISTAKES} pierde enseguida. Como toda partida online, da puntos según su duración y cuenta para las misiones."
-
-#: src/games/suspended.ts
-msgid "Solitaire"
-msgstr "Solitario"
 
 #: src/games/tictactoe/TicTacToeBoard.tsx
 msgid "cross"

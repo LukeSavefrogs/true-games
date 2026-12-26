@@ -20,7 +20,7 @@ export const GAME_NAMES: Record<GameId | SoloGameId, string> = {
   memory: 'At a Glance',
   airhockey: 'Air Hockey',
   farkle: 'Farkle',
-  solitaire: 'Solitaire Challenge',
+  solitaire: 'Solitaire',
   checkers: 'Italian Checkers',
   burraco: 'Burraco',
   chess: 'Chess',
