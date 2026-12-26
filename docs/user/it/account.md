@@ -40,7 +40,7 @@ Vale su tutti i dispositivi su cui hai il sito aperto. Si disattiva quando chiud
 
 ## Amici
 
-Apri **Amici** per cercare i giocatori per nome e mandare richieste. Vedi se i tuoi amici sono online, in partita o [non disponibili](#non-disponibile).
+Apri **Amici** per cercare i giocatori per nome e mandare richieste. Vedi se i tuoi amici sono online, in partita o [non disponibili](#non-disponibile). Sotto **In partita** c'è il nome del gioco.
 
 - **Invita / Sfida**: scegli un gioco e le regole; il tuo amico riceve un invito.
 - In una stanza, **Invita amici** chiama altri amici. Nei giochi a squadre puoi metterli nella tua squadra. Se hai molti amici, cercali per nome.
