@@ -1,5 +1,5 @@
 import { t } from '@lingui/core/macro';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { signInEndsGame } from '../net/activeGame';
 import { LeaveGameDialog } from './LeaveGameDialog';
 
@@ -9,9 +9,14 @@ import { LeaveGameDialog } from './LeaveGameDialog';
  */
 export function useSignInConfirm() {
   const [pending, setPending] = useState<{ run: () => void } | null>(null);
+  const checking = useRef(false);
 
-  function ask(run: () => void) {
-    if (signInEndsGame()) setPending({ run });
+  async function ask(run: () => void) {
+    if (checking.current) return;
+    checking.current = true;
+    const ends = await signInEndsGame();
+    checking.current = false;
+    if (ends) setPending({ run });
     else run();
   }
 

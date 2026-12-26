@@ -1,5 +1,5 @@
 const NAME_KEY = 'veroplay:name';
-const TOKEN_KEY = 'veroplay:token';
+export const TOKEN_KEY = 'veroplay:token';
 
 const SEATED_KEY = 'veroplay:seated';
 

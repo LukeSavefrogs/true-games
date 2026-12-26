@@ -222,7 +222,7 @@ function RenameDialog({ current, onClose }: { current: string; onClose: () => vo
 /** `ask` may hold the submission back until the player confirms it. */
 function useSubmit(
   action: () => Promise<{ ok: true } | { ok: false; error: string; params?: MsgParams }>,
-  ask = (run: () => void) => run(),
+  ask: (run: () => void) => void = (run) => run(),
 ) {
   const navigate = useNavigate();
   // The page that asked to sign in (e.g. a player's profile), to go back to it.

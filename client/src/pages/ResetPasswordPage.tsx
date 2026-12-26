@@ -40,7 +40,7 @@ export function ResetPasswordPage() {
     e.preventDefault();
     if (!token) return;
     if (password !== repeat) return setError(t`The two passwords don't match`);
-    ask(() => void save(token));
+    void ask(() => void save(token));
   }
 
   async function save(token: string) {

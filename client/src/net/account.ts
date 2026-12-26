@@ -3,7 +3,7 @@ import type { Account, Lang, MsgParams, Visibility } from '@veroplay/shared';
 import { useSyncExternalStore } from 'react';
 import { getLang, setLang } from '../i18n';
 import { socket, socketAuth } from './socket';
-import { getToken, saveName, setToken } from './storage';
+import { getToken, saveName, setToken, TOKEN_KEY } from './storage';
 import { rememberUnavailable } from './unavailable';
 
 /*
@@ -71,6 +71,13 @@ function switchPlayer() {
   rememberUnavailable(false);
   reconnect();
 }
+
+// The guest logged in from another tab (e.g. with the link of a password reset): this one follows.
+globalThis.window?.addEventListener('storage', (e) => {
+  if (e.key !== TOKEN_KEY || !e.oldValue || !e.newValue || currentAccount() !== null) return;
+  switchPlayer();
+  void loadAccount();
+});
 
 // Connected as a guest while the database was down: the server found the account again.
 socket.on('session:stale', reconnect);

@@ -1,8 +1,8 @@
 import type { AwayGame, GameId, PlayerId, RoomView } from '@veroplay/shared';
 import { useSyncExternalStore } from 'react';
-import { accountFailed, beforeSwitchingPlayer, currentAccount } from './account';
+import { accountFailed, beforeSwitchingPlayer, currentAccount, subscribeAccount } from './account';
 import { setPlaying } from './friends';
-import { connectOnce, leaveRoom, socket } from './socket';
+import { connectOnce, leaveRoom, request, socket } from './socket';
 
 /*
  * The online room you are in, kept while you look at other pages (e.g. the
@@ -21,6 +21,8 @@ export interface ActiveGame {
   over?: boolean;
   /** No game is on: it is still to start, or you have already seen its result. */
   waiting?: boolean;
+  /** A marathon is under way: leaving would wipe it out, also between its games. */
+  marathon?: boolean;
 }
 
 const KEY = 'veroplay:active-game';
@@ -65,6 +67,7 @@ export function activeIn(room: RoomView, me: PlayerId, seen: boolean): ActiveGam
   const { code, status, match } = room;
   // Before a marathon's games there is only the draft.
   const active: ActiveGame = { code, gameId: room.marathon && status === 'lobby' ? null : room.gameId, me };
+  if (room.marathon && room.marathon.picks.length > 0 && !room.marathon.outcome) active.marathon = true;
   // A tournament match still to be decided starts, or starts again, by itself.
   if (status === 'playing' || (match && !match.winner)) return active;
   if (status === 'finished' && !seen) return { ...active, over: true };
@@ -85,12 +88,26 @@ socket.on('server:restarting', () => void (updatedAt = Date.now()));
 /** The room of the page you are on, if you lost your seat in it: the page may still join it again. */
 let lost: string | null = null;
 
-/** The player this tab is connected as. */
+/** The player this tab is connected as; null while it changes. */
 let you: PlayerId | null = null;
+/** Connected as a guest because the database is down: `you` may not be the real player. */
+let fallback = false;
+socket.on('connect', () => {
+  fallback = false;
+  you = null;
+});
+socket.on('session:fallback', () => void (fallback = true));
+
+/** Forgets the game of an account that signed out here, once someone else signs in: it isn't theirs. */
+function dropOthers() {
+  if (state && you && !fallback && currentAccount() && state.me !== you) setActiveGame(null);
+}
+subscribeAccount(dropOthers);
 
 // You can lose your seat while elsewhere: away for too long, or in another room from another tab.
 socket.on('room:seat', ({ id, code }) => {
   you = id;
+  dropOthers();
   // Of another player: you signed out during a game, and may sign in again to go back to it.
   if (!state || id !== state.me) return;
   if (state.code === code) lost = null;
@@ -131,15 +148,22 @@ export function leaveIdleRoom() {
   if (!state) leaveRoom();
 }
 
-/** Whether you are a guest still connected as such: signing in replaces you for good. */
+/** Whether you are a guest: signing in replaces you for good. */
 const isGuest = () => currentAccount() === null && !accountFailed();
+const underWay = () => isPlaying(state) || !!state?.marathon;
 
-/** Signing in now would lose your game in progress: nobody could take the guest's seat back. */
-export const signInEndsGame = () => isGuest() && (!!away || (isPlaying(state) && state?.me === you));
+/**
+ * Whether signing in now would lose your game, marathon or tournament: nobody
+ * could take the guest's seat back. The server knows of your other tabs too.
+ */
+export async function signInEndsGame(): Promise<boolean> {
+  if (!isGuest()) return false;
+  const res = await request((s) => s.emitWithAck('room:stake'));
+  return res.ok ? res.atStake : !!away || (underWay() && state?.me === you);
+}
 
 // Signing out keeps a game, to go back to it by signing in again; a waiting room isn't worth a taken seat.
 beforeSwitchingPlayer(() => {
-  const code = state && (signInEndsGame() || !isPlaying(state)) ? state.code : null;
-  if (isGuest() && away && away.code !== code) leaveRoom(away.code);
-  if (code) leaveGame(code);
+  if (state && ((isGuest() && state.me === you) || !underWay())) leaveGame(state.code);
+  you = null;
 });
