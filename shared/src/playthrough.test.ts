@@ -19,14 +19,7 @@ import { chess, chessCell, type ChessState } from './games/chess';
 import { checkers, checkersCpuMove, type CheckersState } from './games/checkers';
 import { briscola, briscolaCpuMove, briscolaView, type BriscolaState } from './games/briscola';
 import { domino, dominoCpuMove, dominoView, type DominoState } from './games/domino';
-import {
-  drawpass,
-  drawPassKind,
-  drawPassView,
-  sketchDrawer,
-  type DrawPassState,
-  type SketchState,
-} from './games/drawpass';
+import { drawpass, drawPassView, sketchDrawer, type DrawPassState, type SketchState } from './games/drawpass';
 import { papersecrets, paperSecretsView, type PaperSecretsState } from './games/papersecrets';
 import { farkle, farkleCpuMove, type FarkleLevel, type FarkleState } from './games/farkle';
 import { fivedice, fiveDiceCpuMove, type FiveDiceLevel, type FiveDiceState } from './games/fivedice';
@@ -185,10 +178,22 @@ const cases = [
     cpu: (s: DrawPassState) =>
       s.phase === 'reveal'
         ? { nav: 'next' }
-        : drawPassKind(s.turn, s.players.length) === 'text'
+        : drawPassView(s, null).kind === 'text'
           ? { turn: s.turn, text: 'un gatto' }
           : { turn: s.turn, strokes: [{ c: 1, w: 0, p: [0, 0] }] },
     // Everyone sends in order, then the host shows the albums.
+    anyone: (s: DrawPassState) => s.players[s.phase === 'reveal' ? s.host : drawPassView(s, null).ready.indexOf(false)],
+  } satisfies Case<DrawPassState>,
+  {
+    game: drawpass as unknown as TurnBasedGame<DrawPassState, unknown>,
+    players: [3, 4, 10],
+    options: [{ mode: 'macaron' }],
+    cpu: (s: DrawPassState) =>
+      s.phase === 'reveal'
+        ? { nav: 'next' }
+        : drawPassView(s, null).kind === 'text'
+          ? { turn: s.turn, text: 'un gatto' }
+          : { turn: s.turn, strokes: [{ c: 1, w: 0, p: [0, 0] }] },
     anyone: (s: DrawPassState) => s.players[s.phase === 'reveal' ? s.host : drawPassView(s, null).ready.indexOf(false)],
   } satisfies Case<DrawPassState>,
   {

@@ -6,6 +6,7 @@ import {
   DRAWPASS_REVEAL_IDLE_MS,
   DRAWPASS_SIZE,
   DRAWPASS_TEXT_MAX,
+  drawpass as game,
   drawpassClassic as drawpass,
   drawPassAlbum,
   drawPassCleanText,
@@ -31,13 +32,17 @@ const send = (s: DrawPassState, i: number) =>
   play(
     s,
     `p${i}`,
-    drawPassKind(s.turn, s.players.length) === 'text'
+    drawPassView(s, null).kind === 'text'
       ? { turn: s.turn, text: `t${s.turn} by ${i}` }
       : { turn: s.turn, strokes: [{ c: 1, w: 0, p: [s.turn, i] }] },
   );
 function playTurns(s: DrawPassState) {
   while (s.phase === 'play')
     for (let i = 0, turn = s.turn; i < s.players.length && s.turn === turn; i++) s = send(s, i);
+  return s;
+}
+function playTurn(s: DrawPassState) {
+  for (let i = 0; i < s.players.length; i++) s = send(s, i);
   return s;
 }
 /** A game between two, which starts from a drawing, up to its first guess. */
@@ -232,6 +237,72 @@ describe('drawpass', () => {
     const at = drawpass.deadline!(s)!;
     expect(at).toBe(Date.now() + DRAWPASS_REVEAL_IDLE_MS);
     expect(drawpass.expire!(s, at).phase).toBe('over');
+  });
+});
+
+describe('macaron', () => {
+  const start = (n: number, options = {}) => drawpass.setup(ids(n), { mode: 'macaron', lang: 'en', ...options });
+  const word = (s: DrawPassState, album: number) => (s.albums[album][0] as { text: string }).text;
+
+  it('needs 3 players, and shows only the language', () => {
+    expect(game.checkPlayers!(2, { mode: 'macaron' })).toMatch(/at least 3/);
+    expect(game.checkPlayers!(3, { mode: 'macaron' })).toBeNull();
+    for (const mode of ['classic', 'guess']) expect(game.checkPlayers!(2, { mode })).toBeNull();
+    expect(game.hasWinner!({ mode: 'macaron' })).toBe(false);
+    const shown = DRAWPASS_OPTIONS.filter((o) => o.shownIf?.({ mode: 'macaron', phrases: 'game' }, 3));
+    expect(shown.map((o) => o.id)).toEqual(['lang']);
+  });
+
+  it.each([3, 4, 10])('has only drawings between the word and the guess with %i players', (n) => {
+    const s = playTurns(start(n));
+    expect(new Set(s.albums.map((_, a) => word(s, a))).size).toBe(n);
+    for (const [given, ...steps] of s.albums) {
+      expect(given).toMatchObject({ kind: 'text', author: null });
+      expect(steps.map((e) => e!.kind)).toEqual([...Array(n - 1).fill('drawing'), 'text']);
+      // Everyone plays once on each chain: who guesses has never seen it.
+      expect(new Set(steps.map((e) => e!.author)).size).toBe(n);
+    }
+  });
+
+  it('gives the word only to who draws first, and text only in the last turn', () => {
+    let s = start(3);
+    expect(drawPassView(s, 'p0')).toMatchObject({ mode: 'macaron', kind: 'drawing', count: { now: 1, total: 3 } });
+    expect(drawPassView(s, 'p0').task).toMatchObject({ kind: 'text', author: null });
+    s = send(send(send(s, 0), 1), 2);
+    expect(drawPassView(s, 'p0')).toMatchObject({ kind: 'drawing', task: { kind: 'drawing', author: 1 } });
+    expect(drawPassView(s, 'p0').timeLeft).toBe(120_000);
+    expect(refused(s, 'p0', { turn: 2, text: 'cat' })).toBe(true);
+    s = send(send(send(s, 0), 1), 2);
+    expect(drawPassView(s, 'p0')).toMatchObject({ kind: 'text', timeLeft: 30_000, task: { author: 1 } });
+    expect(refused(s, 'p0', { turn: 3, strokes: LINE })).toBe(true);
+    for (const p of [...ids(3), null])
+      for (let a = 0; a < 3; a++) expect(JSON.stringify(drawPassView(s, p))).not.toContain(`"${word(s, a)}"`);
+  });
+
+  it('goes back to the last thing drawn when someone draws nothing', () => {
+    const timeout = (s: DrawPassState) => drawpass.expire(s, drawpass.deadline(s)!);
+    // The first ones draw nothing: the next ones draw the word.
+    let s = timeout(start(4));
+    const album = drawPassAlbum(0, s.turn, 4);
+    expect(drawPassView(s, 'p0').task).toMatchObject({ kind: 'text', text: word(s, album) });
+    s = timeout(playTurn(s));
+    expect(drawPassView(s, 'p0').task).toMatchObject({ kind: 'drawing', strokes: [{ p: [2, 2] }] });
+    // Nothing at all: still not the word.
+    s = timeout(timeout(timeout(start(4))));
+    expect(drawPassView(s, 'p0')).toMatchObject({ kind: 'text', task: null });
+  });
+
+  it('gathers every drawing with the word of its chain', () => {
+    const s = playTurns(start(3));
+    const texts = drawPassPictures(s.albums as DrawPassEntry[][]).map((p) => p.text);
+    expect(texts).toEqual([0, 0, 1, 1, 2, 2].map((a) => word(s, a)));
+  });
+
+  it('gives 5 points a turn, with no limit, unlike the classic mode', () => {
+    expect(game.points!(start(4))).toBe(20);
+    expect(game.points!(start(10))).toBe(50);
+    expect(game.points!(drawpass.setup(ids(4)))).toBeNull();
+    expect(game.points!(game.setup(ids(4), { mode: 'guess' }))).toBeNull();
   });
 });
 

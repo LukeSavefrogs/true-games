@@ -1085,6 +1085,24 @@ describe('drawpass', () => {
     }
   });
 
+  it('starts Macaron only with 3 players, and gives 5 points a turn to everyone', () => {
+    const { lobby } = setup();
+    const room = created(lobby, 'drawpass');
+    join(lobby, room, 'b');
+    lobby.setOptions('host', { mode: 'macaron' });
+    expect(lobby.start('host')).toMatch(/at least 3/);
+    join(lobby, room, 'c');
+    expect(lobby.start('host')).toBeNull();
+    for (let turn = 1; turn <= 3; turn++)
+      for (const p of ['host', 'b', 'c'])
+        expect(lobby.move(p, turn < 3 ? { turn, strokes: [{ c: 1, w: 0, p: [1, 1] }] } : { turn, text: p })).toBeNull();
+    // The time doesn't count.
+    vi.advanceTimersByTime(60_000);
+    lobby.move('host', { nav: 'skip' });
+    expect(room.result).toEqual({ winners: [] });
+    expect(room.awarded).toEqual({ host: 15, b: 15, c: 15 });
+  });
+
   it.each(['classic', 'guess'])('goes on when someone leaves during the final show (%s)', (mode) => {
     const { hooks, lobby } = setup();
     const room = created(lobby, 'drawpass');
