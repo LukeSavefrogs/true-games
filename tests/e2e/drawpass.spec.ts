@@ -341,18 +341,26 @@ test('Macaron: copy the drawings, then guess the word', async ({ browser }) => {
   expect(new Set(words).size).toBe(3);
   for (const page of pages) await draw(page, 1);
 
-  // The drawing to copy, with nothing to write. A tap makes it bigger.
+  // The drawing to copy is only looked at, with nothing to write or draw.
+  const seen = (page: Page) => page.getByRole('img', { name: 'Disegno da copiare' });
   for (const page of pages) {
-    await expect(page.getByText('Copia questo disegno')).toBeVisible();
-    await expect(page.locator('.dp-model path')).toHaveCount(1);
+    await expect(page.getByText('Memorizzalo!')).toBeVisible();
+    await expect(sheet(page).locator('path')).toHaveCount(1);
+    await expect(seen(page)).toBeInViewport({ ratio: 1 });
     await expect(page.locator('.dp-area').getByRole('textbox')).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Invia' })).toHaveCount(0);
     for (const word of words) await expect(page.getByText(word, { exact: true })).toHaveCount(0);
   }
-  await anna.locator('.dp-model').click();
-  const big = anna.getByRole('dialog', { name: 'Disegno da copiare' });
-  await expect(big.locator('.dp-paper path')).toHaveCount(1);
-  await big.getByRole('button', { name: 'Chiudi' }).click();
-  // The model, the sheet and the button to send fit on every screen, without scrolling.
+  // Then it disappears and leaves an empty sheet: a reload doesn't bring it back.
+  for (const page of pages) {
+    await expect(page.getByText('Copialo a memoria')).toBeVisible({ timeout: 15_000 });
+    await expect(seen(page)).toHaveCount(0);
+    await expect(sheet(page).locator('path')).toHaveCount(0);
+  }
+  await anna.reload();
+  await expect(anna.getByText('Copialo a memoria')).toBeVisible();
+  await expect(seen(anna)).toHaveCount(0);
+  // The sheet and the button to send fit on every screen, without scrolling.
   const screen = anna.viewportSize()!;
   for (const size of [
     { width: 360, height: 640 },
@@ -361,7 +369,7 @@ test('Macaron: copy the drawings, then guess the word', async ({ browser }) => {
     { width: 768, height: 1024 },
   ]) {
     await anna.setViewportSize(size);
-    for (const part of [anna.locator('.dp-model .dp-paper'), sheet(anna), anna.getByRole('button', { name: 'Invia' })])
+    for (const part of [sheet(anna), anna.getByRole('button', { name: 'Invia' })])
       await expect(part).toBeInViewport({ ratio: 1 });
   }
   await anna.setViewportSize(screen);
