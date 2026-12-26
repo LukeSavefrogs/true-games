@@ -134,11 +134,14 @@ onGuestReplaced((id) => lobby.giveUp(id));
 
 // Friends see each other's status in real time (and only friends).
 const presence = new Presence(
-  (id) => lobby.roomOf(id)?.status === 'playing',
-  (id, status) => {
+  (id) => {
+    const room = lobby.roomOf(id);
+    return room?.status === 'playing' ? room.gameId : null;
+  },
+  (id, status, gameId) => {
     friendIds(id)
       .then((ids) => {
-        for (const f of ids) io.to(personal(f)).emit('friends:presence', { id, status });
+        for (const f of ids) io.to(personal(f)).emit('friends:presence', { id, status, gameId });
       })
       .catch((e) => console.error('Sending presence failed', e));
   },
@@ -669,7 +672,12 @@ io.on('connection', (socket) => {
         links.friends.map((f) => f.id),
         'invite',
       );
-      const friends = links.friends.map((f) => ({ ...f, status: presence.status(f.id), notifiable: push.has(f.id) }));
+      const friends = links.friends.map((f) => ({
+        ...f,
+        status: presence.status(f.id),
+        gameId: presence.gameId(f.id),
+        notifiable: push.has(f.id),
+      }));
       return { ok: true, view: { ...links, friends } };
     }),
   );
@@ -816,13 +824,13 @@ io.on('connection', (socket) => {
   );
 
   socket.on('presence:local', (p) => {
-    const { playing } = lenient(presencePayload, p);
+    const { playing, gameId } = lenient(presencePayload, p);
     // Stopping is always accepted, so a status can't stay stuck on playing.
     if (playing) {
       if (localStarts.blocked(playerId)) return;
       localStarts.hit(playerId);
     }
-    presence.setLocal(playerId, socket.id, playing);
+    presence.setLocal(playerId, socket.id, playing, gameId);
   });
 
   socket.on('presence:unavailable', (p, ack) =>
