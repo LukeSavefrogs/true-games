@@ -636,6 +636,12 @@
     scrollbar-width: none;
   }
 }
+/* On a computer the page widens until the whole chain is in sight, if there is room. */
+@media (min-width: 60rem) {
+  .dp-summary:has(.dp-chains) {
+    max-width: max(560px, var(--drawings) * 8rem + 5.5rem);
+  }
+}
 /* It fades on the side where there is more, like the dividers. */
 @supports (animation-timeline: scroll()) {
   .dp-chain {

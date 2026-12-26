@@ -7,7 +7,7 @@ import {
   type SketchView,
 } from '@veroplay/shared';
 import { ChevronLeft, ChevronRight, Images, Medal, PartyPopper, SkipForward } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { playSound } from '../../audio';
 import { Button } from '../../components/ui/Button';
 import { SwitchTabs } from '../../components/ui/SwitchTabs';
@@ -219,7 +219,12 @@ export function DrawPassSummary({ view, name }: { view: DrawPassView; name: Name
     ),
   };
   return (
-    <div className="card stack dp-summary" ref={card}>
+    <div
+      className="card stack dp-summary"
+      ref={card}
+      // In Macaron everyone but who guesses draws on each chain.
+      style={{ '--drawings': view.players.length - 1 } as CSSProperties}
+    >
       <h2>{open === 'gallery' ? t`All the drawings` : t`${ph({ owner })}'s album`}</h2>
       <SwitchTabs<number | 'gallery'>
         label={t`All the albums`}
