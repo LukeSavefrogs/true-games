@@ -25,7 +25,7 @@ import { findOnlineGame } from '../games';
 import { preloadGame } from '../games/lazyGame';
 import { listNames, tr } from '../i18n';
 import { MarathonBanner, MarathonEnd, MarathonLobby } from '../marathon/MarathonRoom';
-import { useAccount } from '../net/account';
+import { useAccount, beforeSwitchingPlayer } from '../net/account';
 import { socket } from '../net/socket';
 import {
   activeIn,
@@ -120,12 +120,15 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   const seated = !!active;
   const activeGameId = active?.gameId ?? null;
   const waiting = active?.waiting;
+  const inMarathon = active?.marathon;
   const settled = !!error || (!!room && !!me);
   useEffect(() => {
-    if (seated && me) setActiveGame({ code, gameId: activeGameId, me, waiting });
+    if (seated && me) setActiveGame({ code, gameId: activeGameId, me, waiting, marathon: inMarathon });
     else if (settled && currentActiveGame()?.code === code) setActiveGame(null);
-  }, [seated, settled, code, activeGameId, me, waiting]);
+  }, [seated, settled, code, activeGameId, me, waiting, inMarathon]);
   useEffect(() => () => forgetLostSeat(code), [code]);
+  // Logged in from another tab: out of the room, as the one who logs in is told.
+  useEffect(() => beforeSwitchingPlayer(() => void navigate('/games')), [navigate]);
   // Fetch the game's screens while the room waits in the lobby.
   useEffect(() => {
     const game = findOnlineGame(gameId);

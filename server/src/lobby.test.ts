@@ -123,6 +123,26 @@ describe('rooms', () => {
     expect(lobby.setHost('b', 'host')).toBe('Game in progress');
   });
 
+  it('tells what giving up would lose: a game or a marathon, not a waiting room', () => {
+    const { lobby } = setup();
+    const waiting = lobby.create('g', 's-g', 'G', null, 'tictactoe');
+    if (!waiting.ok) throw new Error(waiting.error);
+    expect(lobby.atStake('g')).toBe(false);
+    join(lobby, waiting.value, 'h');
+    lobby.start('g');
+    expect(lobby.atStake('g')).toBe(true);
+    lobby.giveUp('g');
+    expect(lobby.atStake('g')).toBe(false);
+    expect(lobby.roomOf('g')).toBeUndefined();
+
+    const marathon = lobby.create('m', 's-m', 'M', null, '', { length: 3 });
+    if (!marathon.ok) throw new Error(marathon.error);
+    join(lobby, marathon.value, 'n');
+    expect(lobby.atStake('m')).toBe(false);
+    expect([lobby.pick('m', 'tictactoe'), lobby.pick('n', 'tictactoe')]).toContain(null);
+    expect(lobby.atStake('m')).toBe(true);
+  });
+
   it('keeps the host when the other player is away, and in marathons', () => {
     const { lobby } = setup();
     const room = created(lobby);
@@ -1213,6 +1233,38 @@ describe('tournaments', () => {
     join(lobby, absent, here);
     vi.advanceTimersByTime(3 * 60_000);
     expect(absent.match).toMatchObject({ winner: here, forfeit: true });
+  });
+
+  it('forfeits the next match of who gave up between two matches', () => {
+    const { hooks, lobby, hub } = tournament();
+    lobby.start('p0');
+    const [first, second] = open(lobby, hub);
+    arrive(lobby, first);
+    playTicTacToe(lobby, first);
+    const quitter = first.match!.winner!;
+    lobby.leave(quitter);
+    expect(lobby.atStake(quitter)).toBe(true);
+    lobby.giveUp(quitter);
+    expect(lobby.atStake(quitter)).toBe(false);
+    hooks.matchReady.mockClear();
+    arrive(lobby, second);
+    playTicTacToe(lobby, second);
+    vi.advanceTimersByTime(10_000);
+    const match = hub.tournament!.bracket![1].find((m) => m.a === quitter || m.b === quitter)!;
+    expect(match).toMatchObject({ winner: match.a === quitter ? match.b : match.a, forfeit: true });
+    expect(hooks.matchReady).not.toHaveBeenCalledWith(quitter, expect.anything(), hub);
+    expect(hub.tournament!.bracket![1].filter((m) => m !== match).every((m) => m.a && m.b && m.code)).toBe(true);
+  });
+
+  it('gives up the match being played', () => {
+    const { lobby, hub } = tournament();
+    lobby.start('p0');
+    const [room] = open(lobby, hub);
+    arrive(lobby, room);
+    const [quitter, stays] = room.players.map((p) => p.id);
+    lobby.giveUp(quitter);
+    expect(room.match).toMatchObject({ winner: stays, forfeit: true });
+    expect(lobby.atStake(quitter)).toBe(false);
   });
 
   it('gives no bonus to who never had to play', () => {

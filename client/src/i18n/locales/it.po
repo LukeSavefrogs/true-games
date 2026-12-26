@@ -5701,6 +5701,22 @@ msgstr "Il profilo di {name}"
 msgid "Share profile"
 msgstr "Condividi profilo"
 
+#: src/components/SignInConfirm.tsx
+msgid "Lose the game in progress?"
+msgstr "Perdere la partita in corso?"
+
+#: src/components/SignInConfirm.tsx
+msgid "You're playing as a guest: if you log in now, you leave the game and can't come back to it."
+msgstr "Stai giocando come ospite: se accedi ora esci dalla partita e non puoi più tornarci."
+
+#: src/components/SignInConfirm.tsx
+msgid "To keep it, finish the game first and then log in."
+msgstr "Per non perderla, finisci prima la partita e poi accedi."
+
+#: src/components/SignInConfirm.tsx
+msgid "Log in anyway"
+msgstr "Accedi comunque"
+
 #: src/components/SortMenu.tsx
 msgid "Sort: {order}"
 msgstr "Ordina: {order}"

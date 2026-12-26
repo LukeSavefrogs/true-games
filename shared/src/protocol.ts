@@ -294,6 +294,8 @@ export interface ClientToServer {
    * purpose: from any tab. Without, the player's seat in another tab is kept.
    */
   'room:leave': (p?: { code: string }) => void;
+  /** Whether the player would lose something by giving up their seats: a game, a marathon or a tournament under way. */
+  'room:stake': (ack: (r: Ack<{ atStake: boolean }>) => void) => void;
   /** The host changes the rule variants (not during the game). */
   'room:options': (p: { options: unknown }, ack: (r: Ack) => void) => void;
   /** The host hands the role over to another player in the room (not during the game). */
