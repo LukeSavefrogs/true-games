@@ -18,26 +18,26 @@ const P = FARKLE_POINTS;
 /** Name, example dice and points of each row of the table. */
 export const COMBO_INFO: Record<FarkleCombo, { name: MessageDescriptor; example: number[]; points: () => ReactNode }> =
   {
-    one: { name: msg`Singolo 1`, example: [1], points: () => formatPoints(P.one) },
-    five: { name: msg`Singolo 5`, example: [5], points: () => formatPoints(P.five) },
+    one: { name: msg`Single 1`, example: [1], points: () => formatPoints(P.one) },
+    five: { name: msg`Single 5`, example: [5], points: () => formatPoints(P.five) },
     three: {
       // The context keeps it apart from the game of the same name.
-      name: msg({ message: 'Tris', context: 'dice' }),
+      name: msg({ message: 'Three of a kind', context: 'dice' }),
       example: [4, 4, 4],
       points: () => (
         <>
-          {t`faccia × ${ph({ factor: P.threeFactor })}`}
+          {t`face × ${ph({ factor: P.threeFactor })}`}
           <br />
           {t`1-1-1: ${ph({ ones: formatPoints(P.threeOnes) })}`}
         </>
       ),
     },
-    four: { name: msg`Poker`, example: [3, 3, 3, 3], points: () => formatPoints(P.four) },
-    'five-kind': { name: msg`Cinque uguali`, example: [6, 6, 6, 6, 6], points: () => formatPoints(P.fiveKind) },
-    'six-kind': { name: msg`Sei uguali`, example: [2, 2, 2, 2, 2, 2], points: () => formatPoints(P.sixKind) },
-    straight: { name: msg`Scala 1-6`, example: [1, 2, 3, 4, 5, 6], points: () => formatPoints(P.straight) },
-    'three-pairs': { name: msg`Tre coppie`, example: [2, 2, 4, 4, 6, 6], points: () => formatPoints(P.threePairs) },
-    'two-triplets': { name: msg`Due tris`, example: [3, 3, 3, 5, 5, 5], points: () => formatPoints(P.twoTriplets) },
+    four: { name: msg`Four of a kind`, example: [3, 3, 3, 3], points: () => formatPoints(P.four) },
+    'five-kind': { name: msg`Five of a kind`, example: [6, 6, 6, 6, 6], points: () => formatPoints(P.fiveKind) },
+    'six-kind': { name: msg`Six of a kind`, example: [2, 2, 2, 2, 2, 2], points: () => formatPoints(P.sixKind) },
+    straight: { name: msg`Straight 1-6`, example: [1, 2, 3, 4, 5, 6], points: () => formatPoints(P.straight) },
+    'three-pairs': { name: msg`Three pairs`, example: [2, 2, 4, 4, 6, 6], points: () => formatPoints(P.threePairs) },
+    'two-triplets': { name: msg`Two triplets`, example: [3, 3, 3, 5, 5, 5], points: () => formatPoints(P.twoTriplets) },
   };
 
 interface Props {
@@ -58,7 +58,7 @@ export function FarkleCombos({ set, available = [], picked = null }: Props) {
   for (const part of picked?.parts ?? []) used.set(part.combo, (used.get(part.combo) ?? 0) + part.points);
   return (
     <table className="fk-combos">
-      <caption>{t`Combinazioni`}</caption>
+      <caption>{t`Combinations`}</caption>
       <tbody>
         {farkleComboRows(set).map((combo) => {
           const info = COMBO_INFO[combo];

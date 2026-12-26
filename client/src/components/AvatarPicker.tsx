@@ -41,13 +41,11 @@ export function AvatarPicker({ username, current, progress }: Props) {
       className="avatar-section"
       title={
         <>
-          Avatar <small className="muted">{t`${ph({ n: unlocked })}/${ph({ total: AVATARS.length })} sbloccati`}</small>
+          Avatar <small className="muted">{t`${ph({ n: unlocked })}/${ph({ total: AVATARS.length })} unlocked`}</small>
         </>
       }
     >
-      <p className="hint">
-        {t`Gioca online per sbloccarne di nuovi: contano le partite, le vittorie, il tempo di gioco e le missioni.`}
-      </p>
+      <p className="hint">{t`Play online to unlock new ones: games, wins, play time and missions all count.`}</p>
       {error && <p className="error">{error}</p>}
       <Choice
         className="avatar-picker"
@@ -61,7 +59,7 @@ export function AvatarPicker({ username, current, progress }: Props) {
               <>
                 {current === null && <Badge selected />}
                 <Avatar id={null} name={username} size={48} />
-                {t`Iniziale`}
+                {t`Initial`}
               </>
             ),
           },

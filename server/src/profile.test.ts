@@ -15,7 +15,7 @@ beforeAll(async () => {
     'token-anna',
   );
   await db.recordGame(
-    'tris',
+    'tictactoe',
     [
       { playerId: 'anna', name: 'Anna_1', outcome: 'win', points: 10 },
       { playerId: 'guest', name: 'Ospite', outcome: 'loss', points: 1 },
@@ -32,7 +32,7 @@ describe('public profile', () => {
       id: 'anna',
       name: 'Anna_1',
       total: { points: 10, wins: 1, draws: 0, losses: 0, rank: 1 },
-      perGame: [{ gameId: 'tris', points: 10, wins: 1 }],
+      perGame: [{ gameId: 'tictactoe', points: 10, wins: 1 }],
     });
   });
 

@@ -25,7 +25,7 @@ afterAll(() => {
 
 describe('site', () => {
   it('sends the page on every address of the app', async () => {
-    for (const address of ['/', '/game/tris', '/room/ABCD']) {
+    for (const address of ['/', '/game/tictactoe', '/room/ABCD']) {
       const res = await fetch(url + address);
       expect(res.status).toBe(200);
       expect(await res.text()).toContain(`content="${url}/og-image.jpg"`);

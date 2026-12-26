@@ -24,7 +24,7 @@ export function LudoLocal({ mode }: { mode: LocalMode }) {
     return (
       <div className="game-area ludo-area">
         <div className="card stack center">
-          <h2>{vsCpu ? t`Quanti avversari?` : t`Quanti giocatori?`}</h2>
+          <h2>{vsCpu ? t`How many opponents?` : t`How many players?`}</h2>
           <div className="row">
             {options.map((n) => (
               <Button key={n} className="btn" style={{ minWidth: 64 }} onClick={() => setCount(n)}>
@@ -33,7 +33,7 @@ export function LudoLocal({ mode }: { mode: LocalMode }) {
             ))}
           </div>
           <p className="hint">
-            {t`Serve un 6 per uscire, col 6 si ritira. Chi porta a casa tutte e 4 le pedine vince.`}
+            {t`You need a 6 to leave the base, and a 6 rolls again. The first to bring all 4 pawns home wins.`}
           </p>
         </div>
       </div>
@@ -41,7 +41,7 @@ export function LudoLocal({ mode }: { mode: LocalMode }) {
   }
 
   const ids = vsCpu
-    ? ['tu', ...Array.from({ length: count }, (_, i) => `cpu${i + 1}`)]
+    ? ['you', ...Array.from({ length: count }, (_, i) => `cpu${i + 1}`)]
     : (marathon?.seats ?? Array.from({ length: count }, (_, i) => `p${i + 1}`));
   return (
     <SaveScope key={ids.join()} name="game">
@@ -56,7 +56,7 @@ function LudoLocalGame({ ids, vsCpu, onChange }: { ids: PlayerId[]; vsCpu: boole
 
   const isCpu = (id: PlayerId) => id.startsWith('cpu');
   const name = (id: PlayerId) => {
-    if (id === 'tu') return t`Tu`;
+    if (id === 'you') return t`You`;
     if (isCpu(id)) return ids.length > 2 ? `CPU ${id.slice(3)}` : 'CPU';
     return tr(COLOR_NAMES[state.colors[state.players.indexOf(id)]]);
   };
@@ -92,21 +92,21 @@ function LudoLocalGame({ ids, vsCpu, onChange }: { ids: PlayerId[]; vsCpu: boole
         state={state}
         name={name}
         controls={(id) => !isCpu(id)}
-        you={vsCpu ? 'tu' : undefined}
+        you={vsCpu ? 'you' : undefined}
         onMove={(m) => current && play(m, current)}
       />
       {done && (
         <LocalEnd
           result={ludo.result(state)!}
           name={name}
-          you={vsCpu ? 'tu' : undefined}
+          you={vsCpu ? 'you' : undefined}
           onRematch={() => setState(ludo.setup(ids))}
         />
       )}
       <SetupButton onClick={onChange}>
-        {vsCpu ? t`Cambia numero di avversari` : t`Cambia numero di giocatori`}
+        {vsCpu ? t`Change number of opponents` : t`Change number of players`}
       </SetupButton>
-      {vsCpu && <p className="hint">{t`Le partite contro la CPU non assegnano punti in classifica.`}</p>}
+      {vsCpu && <p className="hint">{t`Games against the CPU do not count towards the leaderboard.`}</p>}
     </div>
   );
 }

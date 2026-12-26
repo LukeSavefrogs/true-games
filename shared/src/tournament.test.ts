@@ -75,7 +75,7 @@ describe('tournament', () => {
   });
 
   it('is played with the games for two', () => {
-    expect(tournamentGames()).toContain('tris');
+    expect(tournamentGames()).toContain('tictactoe');
     expect(tournamentGames()).not.toContain('snake');
   });
 });

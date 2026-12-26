@@ -26,16 +26,16 @@ export function LoadingScreen() {
     <div className="loading-screen" role="status" aria-live="polite" aria-busy="true">
       <img src="/logo.png" alt="" />
       <div className="loading-spinner" aria-hidden="true" />
-      <p>{t`Caricamento…`}</p>
+      <p>{t`Loading…`}</p>
       {(slow || offline) && (
         <>
           <p className="hint">
             {offline
-              ? t`Sei offline: puoi giocare su questo dispositivo.`
-              : t`Il server si sta avviando, può volerci fino a un minuto.`}
+              ? t`You're offline: you can play on this device.`
+              : t`The server is starting up, it may take up to a minute.`}
           </p>
           <Button className="btn" onClick={skipLoading}>
-            {t`Continua senza aspettare`}
+            {t`Continue without waiting`}
           </Button>
         </>
       )}

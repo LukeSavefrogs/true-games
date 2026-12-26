@@ -24,32 +24,30 @@ function MiniRow({ values }: { values: number[] }) {
 export function Rules2048() {
   return (
     <RulesSections
-      goal={
-        <p>{t`Far scorrere le tessere numerate sulla griglia 4×4 e fondere quelle uguali fino a creare la tessera 2048.`}</p>
-      }
+      goal={<p>{t`Slide the numbered tiles on the 4×4 grid and merge equal ones until you make the 2048 tile.`}</p>}
       play={
         <>
-          <p>{t`Scorri sulla griglia in una delle quattro direzioni (su un computer, frecce o WASD): tutte le tessere scivolano da quella parte finché non trovano il bordo o un'altra tessera.`}</p>
-          <p>{t`Due tessere uguali che si scontrano si fondono in una sola con il valore doppio, e il nuovo valore si aggiunge al punteggio. In una mossa ogni tessera si fonde una volta sola.`}</p>
-          <RulesExample caption={t`Verso sinistra: i due 2 diventano un 4, i due 4 un 8.`}>
+          <p>{t`Swipe on the grid in one of the four directions (on a computer, arrow keys or WASD): every tile slides that way until it meets the edge or another tile.`}</p>
+          <p>{t`Two equal tiles that collide merge into one with double the value, and the new value is added to the score. In one move each tile merges only once.`}</p>
+          <RulesExample caption={t`To the left: the two 2s become a 4, the two 4s an 8.`}>
             <MiniRow values={[2, 2, 4, 4]} />
             <RulesArrow />
             <MiniRow values={[4, 8, 0, 0]} />
           </RulesExample>
-          <p>{t`Dopo ogni mossa compare una nuova tessera, un 2 o (più di rado) un 4, in una casella vuota.`}</p>
+          <p>{t`After every move a new tile appears in an empty cell: a 2 or (more rarely) a 4.`}</p>
           <p>
             <Trans>
-              <b>Annulla mossa</b> <Undo2 size={14} aria-hidden /> toglie l'ultima mossa, una volta sola: rifacendola
-              compare la stessa tessera, quindi non serve a cambiare la fortuna. Il pulsante <b>Tutorial</b> ti guida
-              nelle prime mosse.
+              <b>Undo move</b> <Undo2 size={14} aria-hidden /> takes back the last move, only once: playing it again
+              brings the same tile, so it can't change your luck. The <b>Tutorial</b> button guides you through the
+              first moves.
             </Trans>
           </p>
         </>
       }
       win={
         <>
-          <p>{t`Vinci quando crei la tessera 2048, e puoi continuare a giocare per alzare il punteggio. La partita finisce quando la griglia è piena e nessuna mossa può fondere più niente.`}</p>
-          <p>{t`Il punteggio migliore resta salvato su questo dispositivo come record, e la partita in corso si salva da sola: la ritrovi quando torni. È un gioco per un giocatore: le partite non danno punti in classifica, che si guadagnano solo con le missioni (la tessera più alta di ogni partita conta per i traguardi).`}</p>
+          <p>{t`You win when you make the 2048 tile, and you can keep playing to raise your score. The game ends when the grid is full and no move can merge anything.`}</p>
+          <p>{t`Your best score stays saved on this device as your record, and the game in progress saves itself: you'll find it when you come back. It's a single-player game: games give no leaderboard points, which you earn only with missions (the biggest tile of each game counts for the milestones).`}</p>
         </>
       }
     />

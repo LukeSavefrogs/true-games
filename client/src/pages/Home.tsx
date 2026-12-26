@@ -17,7 +17,7 @@ export function Home() {
     <>
       <InstallBanner />
       <PushBanner afterInstall />
-      <h1 className="catalog-title">{t`A cosa vuoi giocare?`}</h1>
+      <h1 className="catalog-title">{t`What do you want to play?`}</h1>
       <div className="section-grid">
         {SECTION_IDS.map((id) => {
           const games = gameList.filter((g) => inSection(g.id, id)).length;
@@ -26,7 +26,7 @@ export function Home() {
               <img src={SECTIONS[id].art} alt="" />
               <span className="section-text">
                 <strong>{tr(SECTIONS[id].label)}</strong>
-                <span>{plural(games, { one: '# gioco', other: '# giochi' })}</span>
+                <span>{plural(games, { one: '# game', other: '# games' })}</span>
               </span>
             </Link>
           );
@@ -35,15 +35,15 @@ export function Home() {
           <Link to="/marathon" className="section-card mode">
             <Trophy aria-hidden />
             <span className="section-text">
-              <strong>{t`Maratona`}</strong>
-              <span>{t`3 o 5 giochi di fila`}</span>
+              <strong>{t`Marathon`}</strong>
+              <span>{t`3 or 5 games in a row`}</span>
             </span>
           </Link>
           <Link to="/tournament" className="section-card mode">
             <Network aria-hidden />
             <span className="section-text">
-              <strong>{t`Torneo`}</strong>
-              <span>{t`6 o 14 giocatori`}</span>
+              <strong>{t`Tournament`}</strong>
+              <span>{t`6 or 14 players`}</span>
             </span>
           </Link>
         </div>

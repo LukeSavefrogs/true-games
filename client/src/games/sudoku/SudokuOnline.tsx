@@ -131,7 +131,7 @@ export function SudokuDuel({ view, name, canPlay, onMove }: DuelProps) {
     <div className="game-area sudoku-area">
       <div className="card sudoku-bar">
         <span className="sudoku-level">{tr(LEVEL_NAMES[view.level])}</span>
-        <span className="with-icon sudoku-time" title={t`Tempo`}>
+        <span className="with-icon sudoku-time" title={t`Time`}>
           <Timer size={16} aria-hidden /> <b>{formatTime(seconds)}</b>
         </span>
       </div>
@@ -145,12 +145,12 @@ export function SudokuDuel({ view, name, canPlay, onMove }: DuelProps) {
             value: (
               <>
                 {found}
-                <span className={`with-icon sudoku-mistakes${mistakes ? ' some' : ''}`} title={t`Errori`}>
+                <span className={`with-icon sudoku-mistakes${mistakes ? ' some' : ''}`} title={t`Mistakes`}>
                   <X size={14} aria-hidden /> {mistakes}/{SUDOKU_DUEL_MAX_MISTAKES}
                 </span>
               </>
             ),
-            valueLabel: t`Caselle trovate`,
+            valueLabel: t`Cells found`,
           };
         })}
         name={name}
@@ -166,7 +166,7 @@ export function SudokuDuel({ view, name, canPlay, onMove }: DuelProps) {
           <div className="sudoku-tools">
             <Button className="sudoku-tool" onClick={erase} disabled={!active || selected === null}>
               <Eraser size={22} aria-hidden />
-              <span>{t`Cancella`}</span>
+              <span>{t`Erase`}</span>
             </Button>
             <Button
               className={`sudoku-tool${pencil ? ' on' : ''}`}
@@ -175,7 +175,7 @@ export function SudokuDuel({ view, name, canPlay, onMove }: DuelProps) {
               disabled={!active}
             >
               <Pencil size={22} aria-hidden />
-              <span>{t`Matita`}</span>
+              <span>{t`Pencil`}</span>
               <small className="sudoku-badge">{pencil ? t`ON` : t`OFF`}</small>
             </Button>
           </div>
@@ -183,7 +183,7 @@ export function SudokuDuel({ view, name, canPlay, onMove }: DuelProps) {
           <div
             className={`sudoku-pad${pencil ? ' pencil' : ''}`}
             role="group"
-            aria-label={pencil ? t`Appunti` : t`Numeri`}
+            aria-label={pencil ? t`Notes` : t`Numbers`}
           >
             {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => {
               const left = 9 - gridPlaced(grid, d);
@@ -192,7 +192,7 @@ export function SudokuDuel({ view, name, canPlay, onMove }: DuelProps) {
                   key={d}
                   onClick={() => input(d)}
                   disabled={!active || left === 0}
-                  aria-label={pencil ? t`Appunto ${d}` : String(d)}
+                  aria-label={pencil ? t`Note ${d}` : String(d)}
                 >
                   {d}
                   <small aria-hidden>{left || ''}</small>
@@ -205,8 +205,8 @@ export function SudokuDuel({ view, name, canPlay, onMove }: DuelProps) {
 
       <p className="hint sudoku-hint">
         {view.reason === 'mistakes'
-          ? t`Partita finita: troppi errori`
-          : t`Vince chi trova più caselle · Al ${ph({ max: SUDOKU_DUEL_MAX_MISTAKES })}° errore si perde`}
+          ? t`Game over: too many mistakes`
+          : t`Whoever finds more cells wins · Mistake number ${ph({ max: SUDOKU_DUEL_MAX_MISTAKES })} loses`}
       </p>
     </div>
   );

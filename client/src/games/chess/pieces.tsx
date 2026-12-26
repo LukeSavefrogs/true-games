@@ -30,27 +30,27 @@ const IMAGES: Record<ChessPiece, string> = {
   p: bP,
 };
 
-/** Italian keys: translate with tr() at render. */
+/** English keys: translate with tr() at render. */
 const NAMES = {
   white: {
-    k: msg`re bianco`,
-    q: msg`donna bianca`,
-    r: msg`torre bianca`,
-    b: msg`alfiere bianco`,
-    n: msg`cavallo bianco`,
-    p: msg`pedone bianco`,
+    k: msg`white king`,
+    q: msg`white queen`,
+    r: msg`white rook`,
+    b: msg`white bishop`,
+    n: msg`white knight`,
+    p: msg`white pawn`,
   },
   black: {
-    k: msg`re nero`,
-    q: msg`donna nera`,
-    r: msg`torre nera`,
-    b: msg`alfiere nero`,
-    n: msg`cavallo nero`,
-    p: msg`pedone nero`,
+    k: msg`black king`,
+    q: msg`black queen`,
+    r: msg`black rook`,
+    b: msg`black bishop`,
+    n: msg`black knight`,
+    p: msg`black pawn`,
   },
 } as const;
 
-export const SIDE_NAMES = [msg`bianco`, msg`nero`] as const;
+export const SIDE_NAMES = [msg`white`, msg`black`] as const;
 
 export const sideColor = (side: number) => (side === 0 ? 'var(--chess-0)' : 'var(--chess-1)');
 

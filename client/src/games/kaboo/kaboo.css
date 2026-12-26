@@ -226,7 +226,7 @@ button.kb-slot.picked {
 }
 
 .kb-center {
-  /* Fixed columns: a label changing (e.g. "In mano a te") doesn't move the piles. */
+  /* Fixed columns: a label changing (e.g. "In your hand") doesn't move the piles. */
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 5.5rem));
   align-items: end;

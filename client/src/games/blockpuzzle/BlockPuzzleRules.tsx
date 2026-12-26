@@ -40,14 +40,14 @@ export function BlockPuzzleRules() {
   return (
     <RulesSections
       goal={
-        <p>{t`Sistemare i blocchi di legno sulla griglia per completare righe e colonne, che così si liberano e danno punti. Fai più punti che puoi prima che finisca lo spazio.`}</p>
+        <p>{t`Place the wooden blocks on the board to fill rows and columns, which then clear and give points. Score as many points as you can before you run out of room.`}</p>
       }
       play={
         <>
           <p>
             <Trans>
-              Sotto la griglia ci sono <b>tre pezzi</b>. Puoi metterli dove vuoi e nell'ordine che vuoi, ma{' '}
-              <b>non si possono ruotare</b>. Quando li hai sistemati tutti e tre ne arrivano altri tre.
+              Below the board there are <b>three pieces</b>. You can put them wherever you like and in any order, but{' '}
+              <b>they can't be turned</b>. Once all three are placed, three more come.
             </Trans>
           </p>
           <p className="bp-rules-pieces">
@@ -58,23 +58,23 @@ export function BlockPuzzleRules() {
           <ul>
             <li>
               <Trans>
-                <b>Trascina</b> un pezzo sulla griglia e lascialo dove vuoi metterlo.
+                <b>Drag</b> a piece onto the board and let go where you want it.
               </Trans>
             </li>
             <li>
               <Trans>
-                Oppure <b>tocca</b> un pezzo (si illumina) e poi tocca la casella dove vuoi il suo centro.
+                Or <b>tap</b> a piece (it lights up) and then tap the square where you want its middle.
               </Trans>
             </li>
             <li>
               <Trans>
-                Sul computer puoi usare anche la tastiera: <b>1</b>, <b>2</b> o <b>3</b> per scegliere un pezzo, le{' '}
-                <b>frecce</b> per spostarlo sulla griglia e <b>Invio</b> o la <b>barra spaziatrice</b> per metterlo.
+                On a computer you can also use the keyboard: <b>1</b>, <b>2</b> or <b>3</b> to pick a piece, the{' '}
+                <b>arrows</b> to move it on the board and <b>Enter</b> or the <b>space bar</b> to place it.
               </Trans>
             </li>
           </ul>
-          <p>{t`Mentre scegli il posto, la griglia mostra dove andrà il pezzo e fa brillare le righe e le colonne che si libereranno.`}</p>
-          <RulesExample caption={t`Una riga piena si libera.`}>
+          <p>{t`While you pick the spot, the board shows where the piece will go and makes the rows and columns that will clear glow.`}</p>
+          <RulesExample caption={t`A full row is cleared.`}>
             <MiniBoard rows={['.....', '.#...', '##.##', '.#..#', '.....']} />
             <RulesArrow />
             <MiniBoard rows={['.....', '.#...', '##+##', '.#..#', '.....']} />
@@ -83,28 +83,28 @@ export function BlockPuzzleRules() {
           </RulesExample>
           <p>
             <Trans>
-              Prima di iniziare scegli la griglia: <b>8×8</b>, <b>9×9</b> o <b>10×10</b>. Sulla 9×9 si liberano anche i{' '}
-              <b>riquadri 3×3</b> pieni, segnati da linee più scure.
+              Before starting, choose the board: <b>8×8</b>, <b>9×9</b> or <b>10×10</b>. On the 9×9 one, full{' '}
+              <b>3×3 boxes</b>, marked by darker lines, are cleared too.
             </Trans>
           </p>
-          <p>{t`Puoi lasciare la partita e riprenderla più tardi da dove eri rimasto.`}</p>
+          <p>{t`You can leave the game and pick it up later where you left off.`}</p>
         </>
       }
       win={
         <>
-          <p>{t`La partita finisce quando nessuno dei pezzi rimasti entra più nella griglia: i pezzi che non entrano diventano più chiari.`}</p>
+          <p>{t`The game ends when none of the pieces left fits on the board: pieces that don't fit turn paler.`}</p>
           <ul>
-            <li>{t`Ogni blocco che metti: ${BLOCK_PUZZLE_PLACE_POINTS} punto.`}</li>
-            <li>{t`Righe, colonne e riquadri liberati con una sola mossa: 1 vale ${one}, 2 insieme ${two}, 3 insieme ${three}, e così via.`}</li>
+            <li>{t`Each block you place: ${BLOCK_PUZZLE_PLACE_POINTS} point.`}</li>
+            <li>{t`Rows, columns and boxes cleared with one move: 1 is worth ${one}, 2 together ${two}, 3 together ${three}, and so on.`}</li>
             <li>
-              {t`Serie: se liberi qualcosa per più mosse di fila, ogni riga vale ${BLOCK_PUZZLE_STREAK_POINTS} punti in più per ogni mossa della serie dopo la prima (fino a ${BLOCK_PUZZLE_MAX_STREAK} mosse). Una mossa che non libera niente ferma la serie.`}
+              {t`Streak: if you clear something on several moves in a row, each line is worth ${BLOCK_PUZZLE_STREAK_POINTS} more points for each move of the streak after the first (up to ${BLOCK_PUZZLE_MAX_STREAK} moves). A move that clears nothing ends the streak.`}
             </li>
           </ul>
           <p>
             <Trans>
-              Il punteggio più alto resta salvato come <b>record</b>, uno per ogni griglia. Nella pagina Classifica,
-              sotto Record, puoi confrontarlo con quello degli altri giocatori. Le partite non danno punti in
-              classifica, ma fanno avanzare le missioni in singolo del profilo, che danno punti extra.
+              The highest score is saved as your <b>record</b>, one for each board. On the Leaderboard page, under
+              Record, you can compare it with the other players'. Games give no leaderboard points, but they move
+              forward the single-player missions on your profile, which give extra points.
             </Trans>
           </p>
         </>

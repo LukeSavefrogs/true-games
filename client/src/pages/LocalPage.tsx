@@ -32,8 +32,8 @@ export function LocalPage() {
     return (
       <ErrorState
         icon={<GameDie />}
-        title={t`Modalità non disponibile`}
-        message={t`Questa modalità di gioco non esiste, o il link è sbagliato.`}
+        title={t`Mode not available`}
+        message={t`This game mode doesn't exist, or the link is wrong.`}
       >
         <GamesLink />
       </ErrorState>
@@ -64,7 +64,7 @@ export function LocalPage() {
         open={confirmLeave && midGame}
         onLeave={leave}
         onStay={() => setConfirmLeave(false)}
-        message={t`La partita in corso andrà persa.`}
+        message={t`The game in progress will be lost.`}
         hint={null}
       />
     </>

@@ -1,7 +1,7 @@
 import { expect } from '@playwright/test';
 
 /** An email the server sent, as kept by the mailbox of server.mjs. */
-export interface Mail {
+interface Mail {
   to: string;
   subject: string;
   text: string;
@@ -10,22 +10,24 @@ export interface Mail {
 
 const MAILBOX = 'http://localhost:3102/mails';
 
-/** Waits for the latest email to this address and returns it. */
-export async function lastMailTo(to: string): Promise<Mail> {
-  let found: Mail | undefined;
+/**
+ * Waits for an email to this address with a link to this site's page
+ * (e.g. `/verify-email`) and returns the latest such link. Other emails are
+ * skipped: the one the test waits for may still be on its way.
+ */
+export async function mailedLink(to: string, path: string): Promise<string> {
+  const pattern = new RegExp(`https?://\\S+${path}#[\\w-]+`);
+  let link: string | undefined;
   await expect
-    .poll(async () => {
-      const mails: Mail[] = await (await fetch(MAILBOX)).json();
-      found = mails.filter((m) => m.to === to).at(-1);
-      return found;
-    })
+    .poll(
+      async () => {
+        const mails: Mail[] = await (await fetch(MAILBOX)).json();
+        const links = mails.filter((m) => m.to === to).flatMap((m) => m.text.match(pattern)?.[0] ?? []);
+        link = links.at(-1);
+        return link;
+      },
+      { message: `an email to ${to} with a ${path} link` },
+    )
     .toBeTruthy();
-  return found!;
-}
-
-/** The first link to this site's page (e.g. `/verify-email`) in an email. */
-export function linkIn(mail: Mail, path: string) {
-  const link = mail.text.match(new RegExp(`https?://\\S+${path}#[\\w-]+`))?.[0];
-  if (!link) throw new Error(`No ${path} link in "${mail.subject}"`);
-  return link;
+  return link!;
 }

@@ -44,9 +44,9 @@ export function MemoryTable({ view, name, you, tagYou = false, canPlay, onPlay, 
   const turnLeft = useCountdown(view.turnLeft, tick);
 
   let notice = '';
-  if (view.auto) notice = t`Tempo scaduto: turno perso`;
+  if (view.auto) notice = t`Time's up: turn lost`;
   else if (view.last?.match) {
-    notice = over || view.turns === 'alternate' ? t`Coppia!` : t`Coppia! Si continua`;
+    notice = over || view.turns === 'alternate' ? t`Pair!` : t`Pair! Play again`;
   }
 
   return (
@@ -58,7 +58,7 @@ export function MemoryTable({ view, name, you, tagYou = false, canPlay, onPlay, 
           active: id === current,
           icon: <SeatIcon seat={i} />,
           value: view.scores[i],
-          valueLabel: plural(view.scores[i], { one: '# coppia', other: '# coppie' }),
+          valueLabel: plural(view.scores[i], { one: '# pair', other: '# pairs' }),
         }))}
         name={name}
         you={tagYou ? you : null}
@@ -66,9 +66,9 @@ export function MemoryTable({ view, name, you, tagYou = false, canPlay, onPlay, 
       {extra}
       {!over && (
         <p className="status with-icon">
-          {current === you ? t`Tocca a te` : t`Tocca a ${ph({ name: name(current!) })}`}
+          {current === you ? t`Your turn` : t`${ph({ name: name(current!) })}'s turn`}
           <SeatIcon seat={view.turn} />
-          <TimerChip seconds={revealing ? null : turnLeft} label={t`Tempo per il turno`} />
+          <TimerChip seconds={revealing ? null : turnLeft} label={t`Time for the turn`} />
         </p>
       )}
       <p className="mem-notice" aria-live="polite">

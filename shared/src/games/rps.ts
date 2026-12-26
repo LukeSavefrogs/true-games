@@ -9,11 +9,11 @@ export const RPS_EXTENDED: readonly RpsSign[] = ['rock', 'paper', 'scissors', 'l
 
 /** What each sign beats, and how (the verb shown in the rules and on the reveal). */
 export const RPS_BEATS: Record<RpsSign, Partial<Record<RpsSign, string>>> = {
-  scissors: { paper: msg('taglia'), lizard: msg('decapita') },
-  paper: { rock: msg('avvolge'), spock: msg('smentisce') },
-  rock: { lizard: msg('schiaccia'), scissors: msg('rompe') },
-  lizard: { spock: msg('avvelena'), paper: msg('mangia') },
-  spock: { scissors: msg('rompe'), rock: msg('vaporizza') },
+  scissors: { paper: msg('cuts'), lizard: msg('decapitates') },
+  paper: { rock: msg('covers'), spock: msg('disproves') },
+  rock: { lizard: msg('crushes'), scissors: msg('smashes') },
+  lizard: { spock: msg('poisons'), paper: msg('eats') },
+  spock: { scissors: msg('smashes'), rock: msg('vaporizes') },
 };
 
 /** Time to choose a sign, in seconds, with the "timed" option. */
@@ -30,51 +30,51 @@ export type RpsStreak = '2' | '3';
 export const RPS_OPTIONS: readonly GameOption[] = [
   {
     id: 'lizardSpock',
-    label: msg('Lucertola & Spock'),
-    description: msg('5 simboli invece di 3: meno pareggi e più strategia.'),
+    label: msg('Lizard & Spock'),
+    description: msg('5 signs instead of 3: fewer draws and more strategy.'),
     default: false,
   },
   {
     id: 'streak',
-    label: msg('Vittorie consecutive'),
-    description: msg('Vince chi vince più round di fila: una sconfitta azzera la serie.'),
+    label: msg('Consecutive wins'),
+    description: msg('Win several rounds in a row to win: a lost round resets the streak.'),
     default: false,
   },
   {
     id: 'length',
-    label: msg('Lunghezza della partita'),
+    label: msg('Match length'),
     default: '5',
     choices: [
-      { value: '3', label: msg('Rapida: al meglio di 3 round') },
-      { value: '5', label: msg('Classica: al meglio di 5 round') },
-      { value: '7', label: msg('Sfida lunga: al meglio di 7 round') },
+      { value: '3', label: msg('Quick: best of 3 rounds') },
+      { value: '5', label: msg('Classic: best of 5 rounds') },
+      { value: '7', label: msg('Long challenge: best of 7 rounds') },
     ],
     shownIf: (o) => o.streak !== true,
   },
   {
     id: 'streakLength',
-    label: msg('Round di fila per vincere'),
+    label: msg('Rounds in a row to win'),
     default: '2',
     choices: [
-      { value: '2', label: msg('2 round di fila') },
-      { value: '3', label: msg('3 round di fila') },
+      { value: '2', label: msg('2 rounds in a row') },
+      { value: '3', label: msg('3 rounds in a row') },
     ],
     shownIf: (o) => o.streak === true,
   },
   {
     id: 'noRepeat',
-    label: msg('Divieto di ripetizione'),
-    description: msg('Non puoi giocare lo stesso simbolo per due round di fila.'),
+    label: msg('No repeats'),
+    description: msg("You can't play the same sign two rounds in a row."),
     default: false,
   },
   {
     id: 'timer',
-    label: msg('Tempo'),
+    label: msg('Time'),
     default: 'none',
     // The number is RPS_TIMER_SECONDS (checked by the tests).
     choices: [
-      { value: 'none', label: msg('Senza limiti') },
-      { value: 'timed', label: msg('A tempo: 10 secondi per scegliere') },
+      { value: 'none', label: msg('No limits') },
+      { value: 'timed', label: msg('Timed: 10 seconds to choose') },
     ],
   },
 ];
@@ -192,13 +192,14 @@ export const rps: TurnBasedGame<RpsState, RpsMove> = {
   currentPlayer: () => null,
 
   checkMove(s, move, player) {
-    if (s.winner !== null) return fail(msg('La partita è finita'));
+    if (s.winner !== null) return fail(msg('The game is over'));
     const me = s.players.indexOf(player);
-    if (me < 0) return fail(msg('Non sei in questa partita'));
-    if (s.picks[me] !== null) return fail(msg('Hai già scelto'));
+    if (me < 0) return fail(msg("You're not in this game"));
+    if (s.picks[me] !== null) return fail(msg("You've already chosen"));
     const sign = typeof move === 'object' && move !== null ? (move as { sign?: unknown }).sign : undefined;
-    if (!s.signs.includes(sign as RpsSign)) return fail(msg('Mossa non valida'));
-    if (!rpsAllowed(s, me).includes(sign as RpsSign)) return fail(msg('Non puoi ripetere il simbolo del round prima'));
+    if (!s.signs.includes(sign as RpsSign)) return fail(msg('Invalid move'));
+    if (!rpsAllowed(s, me).includes(sign as RpsSign))
+      return fail(msg("You can't repeat the sign of the previous round"));
     return { ok: true, move: { sign: sign as RpsSign } };
   },
 

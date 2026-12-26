@@ -17,9 +17,8 @@ export function SolitaireRules() {
       goal={
         <p>
           <Trans>
-            Una sfida a <b>Solitario</b> (Klondike) in due: ricevete <b>lo stesso identico mazzo</b>, mescolato allo
-            stesso modo, e giocate in contemporanea, ognuno sul proprio tavolo. Vince chi è più bravo, non chi è più
-            fortunato.
+            A two-player <b>Solitaire</b> (Klondike) challenge: you both get <b>the very same deck</b>, shuffled the
+            same way, and play at the same time, each on your own table. The better player wins, not the luckier one.
           </Trans>
         </p>
       }
@@ -27,32 +26,32 @@ export function SolitaireRules() {
         <>
           <p>
             <Trans>
-              Sul tavolo ci sono <b>7 colonne</b>: nella prima 1 carta, nell'ultima 7, e solo quella in cima è scoperta.
-              In alto ci sono il <b>mazzo</b>, gli <b>scarti</b> e le <b>4 scale</b>, una per seme, da costruire
-              dall'Asso al Re.
+              The table has <b>7 columns</b>: 1 card in the first, 7 in the last, and only the top one is face up. At
+              the top are the <b>deck</b>, the <b>waste</b> and the <b>4 foundations</b>, one per suit, to build from
+              Ace to King.
             </Trans>
           </p>
           <ul>
             <li>
               <Trans>
-                Nelle colonne le carte si impilano <b>in ordine decrescente</b> e <b>a colori alterni</b> (rosso su
-                nero, nero su rosso). Puoi spostare anche una fila intera di carte scoperte.
+                In the columns cards stack <b>in descending order</b> and <b>in alternating colors</b> (red on black,
+                black on red). You can also move a whole run of face-up cards.
               </Trans>
             </li>
             <li>
               <Trans>
-                In una colonna vuota può andare solo un <b>Re</b> (con la fila che ha sopra).
+                Only a <b>King</b> (with the run on top of it) can go into an empty column.
               </Trans>
             </li>
             <li>
-              <Trans>Quando sposti l'ultima carta scoperta di una colonna, quella coperta sotto si gira.</Trans>
+              <Trans>When you move the last face-up card of a column, the face-down one below turns over.</Trans>
             </li>
             <li>
-              <Trans>Tocca il mazzo per pescare. Quando finisce, toccalo ancora per rigirare gli scarti.</Trans>
+              <Trans>Tap the deck to draw. When it runs out, tap it again to turn the waste over.</Trans>
             </li>
           </ul>
           <RulesExample
-            caption={t`Il 6 di fiori va sul 7 di cuori: nero su rosso, uno in meno. Le scale invece salgono per seme: Asso, 2, 3…`}
+            caption={t`The 6 of clubs goes on the 7 of hearts: black on red, one lower. The foundations instead go up by suit: Ace, 2, 3…`}
           >
             <span className="sol-rules-col">
               <CardBack style={{ '--y': 0 } as CSSProperties} />
@@ -67,60 +66,61 @@ export function SolitaireRules() {
             </span>
           </RulesExample>
 
-          <h4>{t`Comandi rapidi`}</h4>
+          <h4>{t`Quick controls`}</h4>
           <ul>
             <li>
               <Trans>
-                <b>Trascina</b> le carte dove vuoi metterle, oppure toccane una e poi tocca la colonna o la scala di
-                arrivo.
+                <b>Drag</b> the cards where you want them, or tap one and then tap the column or foundation to move it
+                to.
               </Trans>
             </li>
             <li>
               <Trans>
-                Con un <b>doppio tocco</b> (o doppio clic) una carta va da sola sulla sua scala, o se non può nella
-                prima colonna dove sta.
+                With a <b>double tap</b> (or double click) a card goes by itself to its foundation or, if it can't, to
+                the first column where it fits.
               </Trans>
             </li>
             <li>
               <Trans>
-                <b>Annulla mossa</b> torna indietro di una mossa, anche più volte, e restituisce i punti di prima.
+                <b>Undo move</b> goes back one move, even several times, and restores the score you had.
               </Trans>
             </li>
             <li>
               <Trans>
-                <b>Completamento automatico</b> compare quando tutte le carte del tavolo sono scoperte (pescando 3
-                carte, anche il mazzo deve essere finito): chiude le scale in un colpo.
+                <b>Auto-complete</b> appears when every card on the table is face up (drawing 3 cards, the deck must be
+                used up too): it completes the foundations in one go.
               </Trans>
             </li>
           </ul>
 
-          <h4>{t`Punteggio`}</h4>
+          <h4>{t`Score`}</h4>
           <ul>
-            <li>{t`Carta su una scala: +${p.toFoundation}`}</li>
-            <li>{t`Carta dagli scarti a una colonna: +${p.wasteToTableau}`}</li>
-            <li>{t`Carta coperta che si gira: +${p.reveal}`}</li>
-            <li>{t`Carta tolta da una scala e rimessa in colonna: ${p.foundationToTableau}`}</li>
-            <li>{t`Scarti rigirati: ${p.recycle[1]} pescando 1 carta, ${p.recycle[3]} pescando 3 carte`}</li>
+            <li>{t`Card on a foundation: +${p.toFoundation}`}</li>
+            <li>{t`Card from the waste to a column: +${p.wasteToTableau}`}</li>
+            <li>{t`Face-down card turned over: +${p.reveal}`}</li>
+            <li>{t`Card taken from a foundation back to a column: ${p.foundationToTableau}`}</li>
+            <li>{t`Waste turned over: ${p.recycle[1]} drawing 1 card, ${p.recycle[3]} drawing 3 cards`}</li>
           </ul>
-          <p>{t`Il punteggio non scende mai sotto zero.`}</p>
+          <p>{t`The score never goes below zero.`}</p>
 
-          <h4>{t`Opzioni prima della partita`}</h4>
+          <h4>{t`Options before the game`}</h4>
           <ul>
             <li>
               <Trans>
-                <b>1 carta alla volta</b>: più rapida e scorrevole. <b>3 carte alla volta</b>: la pescata classica, più
-                tattica, in cui puoi giocare solo l'ultima delle tre.
+                <b>1 card at a time</b>: quicker and smoother. <b>3 cards at a time</b>: the classic draw, more
+                tactical, where you can only play the last of the three.
               </Trans>
             </li>
             <li>
               <Trans>
-                <b>Sfida a tempo</b> (3 o 5 minuti) oppure <b>Tempo libero</b>, senza cronometro.
+                <b>Timed challenge</b> (3 or 5 minutes) or <b>Free time</b>, with no clock.
               </Trans>
             </li>
           </ul>
           <p>
             <Trans>
-              In alto vedi quante carte ha già messo l'avversario sulle scale e il suo punteggio, ma non le sue mosse.
+              At the top you see how many cards your opponent has put on the foundations and their score, but not their
+              moves.
             </Trans>
           </p>
         </>
@@ -128,30 +128,30 @@ export function SolitaireRules() {
       win={
         <>
           <p>
-            <Trans>Chi completa per primo tutte e 4 le scale vince subito, in qualunque modalità.</Trans>
+            <Trans>Whoever completes all 4 foundations first wins at once, in any mode.</Trans>
           </p>
           <ul>
             <li>
               <Trans>
-                <b>Sfida a tempo</b>: allo scadere vince il punteggio più alto (a parità, chi ha più carte sulle scale).
-                Con tutto uguale è pareggio.
+                <b>Timed challenge</b>: when time is up the highest score wins (if tied, whoever has more cards on the
+                foundations). If everything is equal it's a draw.
               </Trans>
             </li>
             <li>
               <Trans>
-                <b>Tempo libero</b>: se non trovi più mosse premi «Non ho più mosse» (vale solo se davvero non ce ne
-                sono più). L'avversario ha ancora {grace} minuti per completare le scale; poi, o se anche l'avversario
-                si ferma, vince chi ha più carte sulle scale (a parità, il punteggio più alto).
+                <b>Free time</b>: if you can't find any more moves, press “No more moves” (it only works when there
+                really are none left). Your opponent still has {grace} minutes to complete the foundations; then, or if
+                they stop too, whoever has more cards on the foundations wins (if tied, the highest score).
               </Trans>
             </li>
           </ul>
           <p>
             <Trans>
-              <b>Da solo</b>: un solitario classico, senza limiti di tempo, pescando 1 o 3 carte. Vinci completando le 4
-              scale; se ti blocchi puoi abbandonare. Puoi lasciare la partita e riprenderla più tardi.
+              <b>Alone</b>: a classic solitaire, with no time limit, drawing 1 or 3 cards. You win by completing the 4
+              foundations; if you get stuck you can give up. You can leave the game and resume it later.
             </Trans>
           </p>
-          <p>{t`Le partite online assegnano i punti in classifica. Quelle contro il computer sono solo allenamento, quelle da solo contano per le missioni in singolo.`}</p>
+          <p>{t`Online games award leaderboard points. Games against the computer are just practice, games alone count for the single-player missions.`}</p>
         </>
       }
     />

@@ -155,7 +155,7 @@ describe('race', () => {
 
   it('reads the options', () => {
     const labels = SOLITAIRE_OPTIONS.find((o) => o.id === 'time')!.choices!.map((c) => c.label);
-    for (const m of SOL_TIMED_MINUTES) expect(labels.some((l) => l.includes(`${m} minuti`))).toBe(true);
+    for (const m of SOL_TIMED_MINUTES) expect(labels.some((l) => l.includes(`${m} minutes`))).toBe(true);
     expect(setup('3').minutes).toBe(3);
     expect(setup('free').minutes).toBe(null);
     expect(setup('free').deadline).toBe(null);
@@ -315,8 +315,8 @@ describe('single player', () => {
     const s = solSoloSetup(3, seededRng(4));
     expect(s.player.board.draw).toBe(3);
     expect(allCards(s.player.board)).toEqual(Array.from({ length: 52 }, (_, i) => i));
-    const v = solSoloView(s, 'tu');
-    expect(v).toMatchObject({ players: ['tu'], me: 0, timeLeft: null, winners: null, canUndo: false });
+    const v = solSoloView(s, 'you');
+    expect(v).toMatchObject({ players: ['you'], me: 0, timeLeft: null, winners: null, canUndo: false });
     expect(v.progress).toHaveLength(1);
     expect(v.board!.stock.every((c) => c === SOL_HIDDEN)).toBe(true);
   });
@@ -328,7 +328,7 @@ describe('single player', () => {
     if (!drawn.ok) throw new Error(drawn.error);
     s = drawn.state;
     expect(s.player.board.waste).toHaveLength(1);
-    expect(solSoloView(s, 'tu').canUndo).toBe(true);
+    expect(solSoloView(s, 'you').canUndo).toBe(true);
     const undone = solSoloMove(s, { type: 'undo' });
     expect(undone.ok && undone.state.player.board.waste).toHaveLength(0);
   });
@@ -339,7 +339,7 @@ describe('single player', () => {
     b.tableau[0].up = [card(13, 3)];
     const won = solSoloMove({ player: { board: b, undo: [], stuck: false }, over: null }, { type: 'finish' });
     expect(won.ok && won.state.over).toBe('won');
-    expect(won.ok && solSoloView(won.state, 'tu').winners).toEqual([0]);
+    expect(won.ok && solSoloView(won.state, 'you').winners).toEqual([0]);
 
     const stuck = { ...emptyBoard(), foundations: [0, 0, 0, 0] as SolBoard['foundations'] };
     stuck.tableau[0] = { down: [card(9, 1)], up: [card(5, 2)] };

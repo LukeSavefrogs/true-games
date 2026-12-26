@@ -1,9 +1,11 @@
 import type { Ack, GameOptions, PlayerId, Reaction, RoomView } from '@veroplay/shared';
 import { useCallback, useEffect, useState } from 'react';
 import { tError } from '../i18n';
+import { beforeSwitchingPlayer } from './account';
 import { moveSender } from './moves';
 import { connectOnce, request, socket } from './socket';
 import { getSeated, saveSeated } from './storage';
+import { followRoom } from './stream';
 import { useReactions } from './useReactions';
 
 /**
@@ -13,8 +15,8 @@ import { useReactions } from './useReactions';
 const UPDATE_RETRY_MS = 3_000;
 const UPDATE_WAIT_MS = 2 * 60_000;
 /** Errors of a room on its way: not saved by the old server yet, or the old one is stopping. */
-const NOT_FOUND = 'Stanza non trovata';
-const MOVING = [NOT_FOUND, 'Server in aggiornamento, riprova tra poco'];
+const NOT_FOUND = 'Room not found';
+const MOVING = [NOT_FOUND, 'Server updating, try again shortly'];
 
 export function useRoom(code: string, name: string) {
   const [room, setRoom] = useState<RoomView | null>(null);
@@ -33,6 +35,9 @@ export function useRoom(code: string, name: string) {
   useEffect(() => {
     const onUpdate = (r: RoomView) => {
       if (r.code === code) setRoom(r);
+    };
+    const onStream = (p: { code: string; change: unknown }) => {
+      if (p.code === code) setRoom((r) => r && followRoom(r, p.change));
     };
     // Seated here before, maybe in another tab or before a reload.
     let joined = getSeated() === code.toUpperCase();
@@ -73,7 +78,10 @@ export function useRoom(code: string, name: string) {
     };
     const onRestarting = () => setUpdating(true);
     socket.on('room:update', onUpdate);
+    socket.on('game:stream', onStream);
     socket.on('connect', join);
+    // Another player from now on (logged in from another tab): the seat wasn't theirs.
+    const forget = beforeSwitchingPlayer(() => socket.off('connect', join));
     socket.on('disconnect', onDisconnect);
     socket.on('server:restarting', onRestarting);
     if (socket.connected) join();
@@ -81,7 +89,9 @@ export function useRoom(code: string, name: string) {
 
     return () => {
       clearTimeout(retry);
+      forget();
       socket.off('room:update', onUpdate);
+      socket.off('game:stream', onStream);
       socket.off('connect', join);
       socket.off('disconnect', onDisconnect);
       socket.off('server:restarting', onRestarting);
@@ -113,6 +123,9 @@ export function useRoom(code: string, name: string) {
 
   const setOptions = useCallback((options: unknown) => run((s) => s.emitWithAck('room:options', { options })), [run]);
 
+  /** The host hands the role over to another player. */
+  const setHost = useCallback((playerId: PlayerId) => run((s) => s.emitWithAck('room:host', { playerId })), [run]);
+
   // A refused reaction (e.g. too soon) is just dropped: no error under the game.
   const react = useCallback((reaction: Reaction) => {
     void request((s) => s.emitWithAck('room:react', { reaction }));
@@ -133,6 +146,7 @@ export function useRoom(code: string, name: string) {
     streamMove,
     setOptions,
     setGame,
+    setHost,
     react,
     pick,
   };

@@ -14,7 +14,7 @@ Tocca **Accedi** per registrarti con nome utente, email e password. I punti fatt
 
 Ogni account ha una pagina all'indirizzo `/user/` seguito dal nome utente, es. `/user/anna`. Per mandare il link, tocca l'icona di condivisione (**Condividi profilo**) in alto a destra nel profilo.
 
-Chi ha il link può aprirla, anche senza account, a meno che tu non la [nasconda](#visibilità-del-profilo). Mostra avatar, livello, posizione in classifica, il giorno in cui ti sei registrato e i tuoi risultati in ogni gioco online. Non mostra la tua email, le tue ultime partite e se sei online.
+Chi ha il link può aprirla, anche senza account, a meno che tu non la [nasconda](#visibilità-del-profilo). Mostra avatar, livello, posizione in classifica, il giorno in cui ti sei registrato e i tuoi risultati in ogni gioco online. Non mostra la tua email e le tue ultime partite. Solo i tuoi amici vedono se sei online.
 
 Con un account puoi toccare **Aggiungi agli amici** nella pagina di un altro giocatore. Ci arrivi anche toccando un nome in classifica o in **Amici**.
 
@@ -28,12 +28,24 @@ Nel profilo, in **Visibilità del profilo**, scegli chi può trovarti. Ogni acco
 
 Vale anche per i tuoi amici. Resti nel loro elenco e potete giocare insieme come prima.
 
+## Non disponibile
+
+Attiva **Non disponibile** nel profilo per giocare senza essere disturbato.
+
+- Gli amici vedono **Non disponibile** in rosso, non se sei online o in partita.
+- Nessuno può invitarti o mandarti richieste di amicizia.
+- Puoi usare il sito e giocare come sempre.
+
+Vale su tutti i dispositivi su cui hai il sito aperto. Si disattiva quando chiudi il sito ovunque. Se perdi solo la connessione, per esempio con il telefono bloccato, resta attivo per un po' (di solito 30 minuti). Se usi le [notifiche](#notifiche), da quel momento gli amici possono di nuovo invitarti.
+
 ## Amici
 
-Apri **Amici** per cercare i giocatori per nome e mandare richieste. Vedi se i tuoi amici sono online o in partita.
+Apri **Amici** per cercare i giocatori per nome e mandare richieste. Vedi se i tuoi amici sono online, in partita o [non disponibili](#non-disponibile).
 
 - **Invita / Sfida**: scegli un gioco e le regole; il tuo amico riceve un invito.
-- In una stanza, **Invita amici** chiama altri amici. Nei giochi a squadre puoi metterli nella tua squadra.
+- In una stanza, **Invita amici** chiama altri amici. Nei giochi a squadre puoi metterli nella tua squadra. Se hai molti amici, cercali per nome.
+- **Condividi tramite link**, in alto nella stessa finestra, manda il link della stanza a chiunque con WhatsApp, Telegram o un'altra app. Dove la condivisione non è disponibile, il link viene copiato.
+- Puoi invitare un amico offline solo se ha la scritta **Notifiche attive**: riceve l'invito con una notifica. Agli altri manda il link.
 - Se un amico non ha visto o ha chiuso il tuo invito, dopo 30 secondi mandalo di nuovo con **Invita di nuovo**.
 
 ## Notifiche

@@ -155,21 +155,21 @@ function GameFifteen() {
   return (
     <div className="game-area fifteen-area">
       <div className="fifteen-bar">
-        <div className="fifteen-chip" aria-label={t`Tempo: ${formatClock(seconds)}`}>
+        <div className="fifteen-chip" aria-label={t`Time: ${formatClock(seconds)}`}>
           <Timer size={17} aria-hidden />
-          <span>{t`Tempo`}</span>
+          <span>{t`Time`}</span>
           <b>{formatClock(seconds)}</b>
         </div>
-        <div className="fifteen-chip" aria-label={t`Mosse: ${state.moves}`}>
+        <div className="fifteen-chip" aria-label={t`Moves: ${state.moves}`}>
           <Footprints size={17} aria-hidden />
-          <span>{t`Mosse`}</span>
+          <span>{t`Moves`}</span>
           <b>{state.moves}</b>
         </div>
         <Button
           className="btn fifteen-new"
           onClick={() => (moved.current && !state.solved ? setConfirmNew(true) : newGame())}
         >
-          <RotateCcw size={17} /> {t`Nuova partita`}
+          <RotateCcw size={17} /> {t`New game`}
         </Button>
       </div>
 
@@ -179,42 +179,42 @@ function GameFifteen() {
           onTap={play}
           onSwipe={(dir) => play(fifteenCellFor(latest.current.state.tiles, dir))}
           solved={state.solved}
-          label={state.solved ? t`Gioco del 15 risolto` : t`Gioco del 15: riordina le tessere da 1 a 15`}
+          label={state.solved ? t`15 Puzzle solved` : t`15 Puzzle: put the tiles in order from 1 to 15`}
         />
       </div>
 
       {showEnd && (
         <EndScreen
           outcome="win"
-          title={newRecord ? t`Nuovo record!` : t`Risolto!`}
-          detail={t`${state.moves} mosse in ${formatClock(seconds)}`}
+          title={newRecord ? t`New record!` : t`Solved!`}
+          detail={t`${state.moves} moves in ${formatClock(seconds)}`}
           rematch={
             <Button className="btn primary" onClick={restart}>
-              <RotateCcw size={18} /> {t`Nuova partita`}
+              <RotateCcw size={18} /> {t`New game`}
             </Button>
           }
         />
       )}
 
       <div className="card fifteen-foot">
-        <p className="fifteen-hint">{t`Trascina o tocca una tessera per muoverla!`}</p>
+        <p className="fifteen-hint">{t`Drag or tap a tile to move it!`}</p>
         {best && (
           <p className="fifteen-best with-icon">
             <Trophy size={15} className="fifteen-trophy" aria-hidden />
-            {t`Record: ${formatClock(best.seconds)} · ${best.moves} mosse`}
+            {t`Record: ${formatClock(best.seconds)} · ${best.moves} moves`}
           </p>
         )}
       </div>
-      <p className="hint">{t`1 giocatore · Punti solo con le missioni`}</p>
+      <p className="hint">{t`1 player · Points only from missions`}</p>
 
       <LeaveGameDialog
         open={confirmNew}
         onLeave={newGame}
         onStay={() => setConfirmNew(false)}
-        title={t`Iniziare una nuova partita?`}
-        message={t`La partita in corso finisce senza essere risolta, e conta per le missioni solo con il tempo giocato.`}
+        title={t`Start a new game?`}
+        message={t`The game in progress ends unsolved, and counts for the missions only with the time played.`}
         hint={null}
-        leaveLabel={t`Nuova partita`}
+        leaveLabel={t`New game`}
       />
     </div>
   );

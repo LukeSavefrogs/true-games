@@ -3,7 +3,8 @@ import type { Account, Lang, MsgParams, Visibility } from '@veroplay/shared';
 import { useSyncExternalStore } from 'react';
 import { getLang, setLang } from '../i18n';
 import { socket, socketAuth } from './socket';
-import { getToken, saveName, setToken } from './storage';
+import { getToken, saveName, setToken, TOKEN_KEY } from './storage';
+import { rememberUnavailable } from './unavailable';
 
 /*
  * Optional account of this browser. Guests play as before; logging in swaps
@@ -50,15 +51,37 @@ async function api<T>(
     });
     return await res.json();
   } catch {
-    return { ok: false, error: t`Server non raggiungibile` };
+    return { ok: false, error: t`Server unreachable` };
   }
 }
 
 /** Reconnects the socket with the current token, so the server sees the new identity. */
 function reconnect() {
   socket.auth = socketAuth();
-  if (socket.connected) socket.disconnect().connect();
+  // Also while still connecting: it may have sent the old token already.
+  if (socket.active) socket.disconnect().connect();
 }
+
+const switching = new Set<() => void>();
+/** Calls `listener` before signing in or out, while still connected as the player you were. */
+export function beforeSwitchingPlayer(listener: () => void) {
+  switching.add(listener);
+  return () => void switching.delete(listener);
+}
+
+/** Reconnects as another player, who starts out available. */
+function switchPlayer() {
+  for (const l of switching) l();
+  rememberUnavailable(false);
+  reconnect();
+}
+
+// The guest logged in from another tab (e.g. with the link of a password reset): this one follows.
+globalThis.window?.addEventListener('storage', (e) => {
+  if (e.key !== TOKEN_KEY || !e.oldValue || !e.newValue || currentAccount() !== null) return;
+  switchPlayer();
+  void loadAccount();
+});
 
 // Connected as a guest while the database was down: the server found the account again.
 socket.on('session:stale', reconnect);
@@ -69,6 +92,7 @@ socket.on('session:revoked', () => {
   // (the reset happened here): only drop the token this socket was using.
   const revoked = (socket.auth as { token?: string }).token;
   if (getToken() === revoked) setToken();
+  rememberUnavailable(false);
   socket.auth = socketAuth();
   // The server closes the old connection: open a new one with the current token.
   socket.disconnect().connect();
@@ -109,7 +133,7 @@ export async function login(loginName: string, password: string): Promise<Result
   if (!res.ok) return res;
   setToken(res.token);
   saveName(res.account.username);
-  reconnect();
+  switchPlayer();
   set({ status: 'ready', account: res.account });
   return { ok: true };
 }
@@ -153,7 +177,7 @@ export async function resetPassword(token: string, password: string): Promise<Re
   if (!res.ok) return res;
   setToken(res.token);
   saveName(res.account.username);
-  reconnect();
+  switchPlayer();
   set({ status: 'ready', account: res.account });
   return { ok: true };
 }
@@ -204,8 +228,14 @@ export async function setLanguage(lang: Lang): Promise<Result> {
 }
 
 export async function logout() {
+  // Another tab changed the player: if it is a guest, you are already out, and they may be in a game.
+  if (getToken() !== (socket.auth as { token?: string }).token) {
+    switchPlayer();
+    await loadAccount();
+    if (!failed && !currentAccount()) return;
+  }
   await api('logout', {});
   setToken();
-  reconnect();
+  switchPlayer();
   set({ status: 'ready', account: null });
 }

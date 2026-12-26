@@ -15,21 +15,21 @@ export interface PickTarget {
 }
 
 interface Props {
-  /** The card being played: Mano in pentola also asks which card to name. */
-  kind: 'fiamma' | 'mano';
+  /** The card being played: Hand in the Pot also asks which card to name. */
+  kind: 'flame' | 'hand';
   targets: PickTarget[];
   /** Opponent already chosen (e.g. the card was dropped on them). */
   first: number | null;
-  /** Cards the chosen opponent will have to draw (Fiamma Alta). */
+  /** Cards the chosen opponent will have to draw (High Flame). */
   draws: number;
   onPick: (target: number, declared?: HabaneroKind) => void;
   onClose: () => void;
 }
 
-/** Popup to choose an opponent, then (Mano in pentola) the card to ask for. */
+/** Popup to choose an opponent, then (Hand in the Pot) the card to ask for. */
 export function HabaneroPick({ kind, targets, first, draws, onPick, onClose }: Props) {
   const only = targets.length === 1 ? targets[0].seat : null;
-  const [seat, setSeat] = useState<number | null>(kind === 'mano' ? (first ?? only) : null);
+  const [seat, setSeat] = useState<number | null>(kind === 'hand' ? (first ?? only) : null);
   const target = targets.find((p) => p.seat === seat);
 
   return (
@@ -42,13 +42,13 @@ export function HabaneroPick({ kind, targets, first, draws, onPick, onClose }: P
     >
       {target ? (
         <>
-          <h3>{t`Quale carta chiedi a ${ph({ name: target.name })}?`}</h3>
+          <h3>{t`Which card do you ask ${ph({ name: target.name })} for?`}</h3>
           <div className="hb-pick-cards">
             {HABANERO_KINDS.map((k) => (
               <Button
                 key={k}
                 disabled={!habaneroCanDeclare(k)}
-                title={habaneroCanDeclare(k) ? undefined : t`Nessuno può avere un Habanero in mano`}
+                title={habaneroCanDeclare(k) ? undefined : t`Nobody can hold a Habanero in their hand`}
                 onClick={() => onPick(target.seat, k)}
               >
                 <CardFace kind={k} compact />
@@ -57,20 +57,20 @@ export function HabaneroPick({ kind, targets, first, draws, onPick, onClose }: P
           </div>
           {only === null && (
             <Button className="btn" onClick={() => setSeat(null)}>
-              <ArrowLeft size={18} /> {t`Cambia avversario`}
+              <ArrowLeft size={18} /> {t`Change opponent`}
             </Button>
           )}
         </>
       ) : (
         <>
-          <h3>{kind === 'fiamma' ? t`Chi deve pescare ${ph({ n: draws })} carte?` : t`A chi chiedi una carta?`}</h3>
+          <h3>{kind === 'flame' ? t`Who has to draw ${ph({ n: draws })} cards?` : t`Who do you ask for a card?`}</h3>
           <div className="hb-pick-players">
             {targets.map((p) => (
               <Button
                 key={p.seat}
                 className="btn hb-victim"
                 style={{ ['--seat' as string]: p.color }}
-                onClick={() => (kind === 'mano' ? setSeat(p.seat) : onPick(p.seat))}
+                onClick={() => (kind === 'hand' ? setSeat(p.seat) : onPick(p.seat))}
               >
                 <span>{p.name}</span>
                 <b className="hb-count">

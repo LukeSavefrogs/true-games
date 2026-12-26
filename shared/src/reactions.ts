@@ -8,20 +8,20 @@ export const REACTION_EMOJI = ['👍', '👏', '😄', '😱', '🤔', '🔥', '
  * nobody can write free text.
  */
 export const REACTION_PHRASES = {
-  hello: msg('Ciao!'),
-  goodLuck: msg('Buona fortuna!'),
-  thanks: msg('Grazie!'),
-  goodMove: msg('Buona mossa!'),
-  wellDone: msg('Complimenti!'),
-  thinking: msg('Ci sto pensando...'),
-  yourTurn: msg('Tocca a te!'),
-  lucky: msg('Che fortuna!'),
+  hello: msg('Hi!'),
+  goodLuck: msg('Good luck!'),
+  thanks: msg('Thanks!'),
+  goodMove: msg('Nice move!'),
+  wellDone: msg('Well done!'),
+  thinking: msg("I'm thinking..."),
+  yourTurn: msg('Your turn!'),
+  lucky: msg('So lucky!'),
   ohNo: msg('Oh no!'),
-  ouch: msg('Ahi, che colpo!'),
-  teamwork: msg('Ottimo gioco di squadra!'),
-  goodGame: msg('Bella partita!'),
-  rematch: msg('Rivincita?'),
-  seeYou: msg('Alla prossima!'),
+  ouch: msg('Ouch, what a blow!'),
+  teamwork: msg('Great teamwork!'),
+  goodGame: msg('Good game!'),
+  rematch: msg('Rematch?'),
+  seeYou: msg('See you next time!'),
 } as const;
 
 export type ReactionPhrase = keyof typeof REACTION_PHRASES;
@@ -29,12 +29,12 @@ export type Reaction = (typeof REACTION_EMOJI)[number] | ReactionPhrase;
 
 /** Phrases grouped as in the picker. */
 export const REACTION_GROUPS = [
-  { title: msg('Saluti'), phrases: ['hello', 'goodLuck', 'thanks'] },
+  { title: msg('Greetings'), phrases: ['hello', 'goodLuck', 'thanks'] },
   {
-    title: msg('In gioco'),
+    title: msg('In game'),
     phrases: ['goodMove', 'wellDone', 'thinking', 'yourTurn', 'lucky', 'ohNo', 'ouch', 'teamwork'],
   },
-  { title: msg('Fine partita'), phrases: ['goodGame', 'rematch', 'seeYou'] },
+  { title: msg('Game over'), phrases: ['goodGame', 'rematch', 'seeYou'] },
 ] as const satisfies readonly { title: string; phrases: readonly ReactionPhrase[] }[];
 
 /** Minimum time between two reactions of the same player. */

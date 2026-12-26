@@ -6,7 +6,12 @@ name: Docker
 on:
   push:
     branches: [main]
+    # Neither can break the image (CI builds the client with the changelogs).
+    paths-ignore: &ignored
+      - .claude/**
+      - "**/*.md"
   pull_request:
+    paths-ignore: *ignored
   workflow_dispatch:
   # Run by deploy.yml before a release goes to production.
   workflow_call:

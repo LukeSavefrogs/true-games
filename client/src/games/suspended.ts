@@ -49,7 +49,7 @@ const RESUMABLE: Resumable[] = [
   {
     gameId: 'solitaire',
     mode: 'solo',
-    name: msg`Solitario`,
+    name: msg`Solitaire`,
     saved: () => solitaire.readSaved() !== null,
     end() {
       const saved = solitaire.readSaved();
@@ -83,7 +83,7 @@ const RESUMABLE: Resumable[] = [
   {
     gameId: 'fifteen',
     mode: 'solo',
-    name: msg`Gioco del 15`,
+    name: msg`15 Puzzle`,
     saved: () => fifteen.readSaved() !== null,
     end() {
       const saved = fifteen.readSaved();
@@ -94,7 +94,7 @@ const RESUMABLE: Resumable[] = [
   {
     gameId: 'blockpuzzle',
     mode: 'solo',
-    name: msg`Puzzle di blocchi`,
+    name: msg`Block Puzzle`,
     saved: () => blockpuzzle.readSaved() !== null,
     end() {
       const saved = blockpuzzle.readSaved();

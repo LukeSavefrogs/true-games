@@ -270,7 +270,7 @@ button.hb-pile:not(:disabled) {
     transform: scale(0);
   }
 }
-/* Time left to answer with a Sputa. */
+/* Time left to answer with a Spit. */
 .hb-window {
   width: 100%;
   height: 5px;
@@ -324,7 +324,7 @@ button.hb-pile:not(:disabled) {
 }
 
 /* Actions */
-.btn.hb-sputa {
+.btn.hb-spit {
   font-size: 1.15rem;
   font-weight: 800;
   padding: 0.6rem 1.4rem;
@@ -350,7 +350,7 @@ button.hb-pile:not(:disabled) {
   gap: 0.6rem;
   min-height: 3.4rem;
 }
-/* Draw, raise or Sputa: the three buttons on one line on a phone too. */
+/* Draw, raise or Spit: the three buttons on one line on a phone too. */
 .hb-bar.three {
   gap: 0.4rem;
 }
@@ -648,7 +648,7 @@ button.hb-pile:not(:disabled) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hb-sputa,
+  .hb-spit,
   .hb-shout .hb-card,
   .hb-landed {
     animation: none;
@@ -683,7 +683,7 @@ button.hb-pile:not(:disabled) {
 .hb-reveal-cards > span {
   display: inline-flex;
 }
-/* Several cards at once (Fiamma Alta): smaller, side by side. */
+/* Several cards at once (High Flame): smaller, side by side. */
 .hb-reveal-cards.many {
   --hb-w: min(26vw, 130px);
   width: max-content;

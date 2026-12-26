@@ -73,7 +73,7 @@ export function MarathonLobby({
       <div className="card stack center">
         <p>
           <Trans>
-            Condividi il codice <b>{code}</b> per sfidare qualcuno nella maratona.
+            Share the code <b>{code}</b> to challenge someone to the marathon.
           </Trans>
         </p>
       </div>
@@ -92,8 +92,8 @@ export function MarathonLobby({
     };
     return (
       <div className="card stack marathon-rules-pick">
-        <h2>{t`Regole di ${ph({ game: tr(game.name) })}`}</h2>
-        <p className="muted">{t`Hai scelto tu questo gioco: decidi con quali regole giocarlo.`}</p>
+        <h2>{t`${ph({ game: tr(game.name) })} rules`}</h2>
+        <p className="muted">{t`You picked this game: choose the rules to play it with.`}</p>
         <GameOptionsForm
           defs={defs}
           values={config.options}
@@ -101,10 +101,10 @@ export function MarathonLobby({
         />
         <div className="row">
           <Button className="btn" onClick={() => setConfig(null)}>
-            <ArrowLeft size={18} /> {t`Cambia gioco`}
+            <ArrowLeft size={18} /> {t`Change game`}
           </Button>
           <Button className="btn primary" onClick={confirm}>
-            <Check size={18} /> {t`Conferma`}
+            <Check size={18} /> {t`Confirm`}
           </Button>
         </div>
       </div>
@@ -139,8 +139,8 @@ export function MarathonLobby({
         <Button className="btn primary" onClick={onStart}>
           <Play size={18} />{' '}
           {m.results.length
-            ? t`Riprendi con ${ph({ game: tr(next.name) })}`
-            : t`Inizia con ${ph({ game: tr(next.name) })}`}
+            ? t`Resume with ${ph({ game: tr(next.name) })}`
+            : t`Start with ${ph({ game: tr(next.name) })}`}
         </Button>
       )}
     </div>
@@ -157,7 +157,7 @@ export function MarathonEnd({
 }: {
   room: RoomView & { marathon: MarathonView };
   me: PlayerId;
-  /** What the game just played gave (e.g. "+12 punti", who won). */
+  /** What the game just played gave (e.g. "+12 points", who won). */
   points: ReactNode;
   onStart: () => void;
   onBack: () => void;
@@ -184,7 +184,7 @@ export function MarathonEnd({
         rematch={
           next && (
             <Button className="btn primary" onClick={onStart} disabled={!enough}>
-              <Play size={18} /> {t`Prossima partita: ${ph({ game: tr(next.name) })}`}
+              <Play size={18} /> {t`Next game: ${ph({ game: tr(next.name) })}`}
             </Button>
           )
         }
@@ -199,15 +199,15 @@ export function MarathonEnd({
   const outcome = winner === null ? 'draw' : winner === me ? 'win' : 'loss';
   const title =
     outcome === 'win'
-      ? t`Hai vinto la maratona!`
+      ? t`You won the marathon!`
       : outcome === 'loss'
-        ? t`${ph({ name: name(winner!) })} vince la maratona!`
-        : t`Maratona in parità`;
+        ? t`${ph({ name: name(winner!) })} wins the marathon!`
+        : t`The marathon is a draw`;
   const total = (m.points[me] ?? 0) + (outcome === 'win' ? bonus : 0);
   const detail =
     outcome === 'win' && bonus > 0
-      ? t`${ph({ games: m.points[me] ?? 0 })} punti dalle partite + ${ph({ bonus })} di bonus = ${ph({ total })} punti`
-      : plural(total, { one: '# punto dalle partite della maratona', other: '# punti dalle partite della maratona' });
+      ? t`${ph({ games: m.points[me] ?? 0 })} points from the games + ${ph({ bonus })} bonus = ${ph({ total })} points`
+      : plural(total, { one: "# point from the marathon's games", other: "# points from the marathon's games" });
   // Lightning games: the winner gets no bonus, say why.
   const noBonus = winner !== null && bonus === 0;
   return (
@@ -218,14 +218,12 @@ export function MarathonEnd({
       onBack={onBack}
       rematch={
         <Button className="btn primary" onClick={onStart} disabled={!enough}>
-          <RotateCcw size={18} /> {t`Nuova maratona`}
+          <RotateCcw size={18} /> {t`New marathon`}
         </Button>
       }
     >
       {queue}
-      {noBonus && (
-        <p className="hint">{t`Niente bonus: le partite sono state troppo brevi (in media meno di un minuto).`}</p>
-      )}
+      {noBonus && <p className="hint">{t`No bonus: the games were too short (under a minute on average).`}</p>}
     </EndScreen>
   );
 }

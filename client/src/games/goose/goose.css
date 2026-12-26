@@ -1,0 +1,313 @@
+.goose-area,
+.game-bar {
+  /* Watercolor red, green, yellow and blue pawns, as in Ludo. */
+  --goose-0: light-dark(#e0646a, #ff9a9e);
+  --goose-1: light-dark(#3a9e68, #86ddaa);
+  --goose-2: light-dark(#d6a227, #f5d06b);
+  --goose-3: light-dark(#4f84d4, #94bcff);
+  /* Pastel squares by effect. */
+  --goose-plain: light-dark(#f8ecd4, #463d5e);
+  --goose-geese: light-dark(#fbe7a6, #5c5232);
+  --goose-up: light-dark(#cdebd3, #2f4d3e);
+  --goose-down: light-dark(#f7cfd3, #57343f);
+  --goose-stop: light-dark(#dccff3, #3f3760);
+  --goose-goal: light-dark(#eef5dc, #3d4a3a);
+  --goose-paper: light-dark(#fffdf8, #2f2a44);
+  --goose-wood: light-dark(#d7b98c, #8a7356);
+  --goose-line: light-dark(#c9ab80, #7c6a92);
+  --goose-ink: light-dark(#4a3b2c, #f3e9d8);
+  --goose-ladder: light-dark(#9a6b3c, #e0b07c);
+}
+.goose-area .c0 {
+  --c: var(--goose-0);
+}
+.goose-area .c1 {
+  --c: var(--goose-1);
+}
+.goose-area .c2 {
+  --c: var(--goose-2);
+}
+.goose-area .c3 {
+  --c: var(--goose-3);
+}
+
+.goose-play {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+/* The board (3:4.2, like a printed one) takes the room left by the controls below it. */
+.goose-board {
+  position: relative;
+  aspect-ratio: 300 / 420;
+  width: min(96vw, 500px, calc((100dvh - 18rem) * 300 / 420));
+  min-width: min(96vw, 280px);
+}
+.goose-board svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.goose-halo {
+  border-radius: 24px;
+}
+
+/* Mint, rose and lavender: fainter on the dark paper. */
+.goose-wash.w1 stop {
+  stop-color: light-dark(rgb(149 228 220 / 0.5), rgb(149 228 220 / 0.14));
+}
+.goose-wash.w2 stop {
+  stop-color: light-dark(rgb(245 179 211 / 0.5), rgb(245 179 211 / 0.14));
+}
+.goose-wash.w3 stop {
+  stop-color: light-dark(rgb(211 179 244 / 0.5), rgb(211 179 244 / 0.14));
+}
+.goose-road {
+  fill: none;
+  stroke: var(--goose-paper);
+  stroke-linejoin: round;
+  filter: drop-shadow(0 1px 2px rgb(45 40 67 / 0.12));
+}
+.goose-track {
+  fill: none;
+  stroke: var(--goose-line);
+  stroke-linejoin: round;
+}
+
+.goose-cell > path {
+  fill: var(--goose-plain);
+  stroke: var(--goose-line);
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+}
+.goose-cell.k-goose > path {
+  fill: var(--goose-geese);
+}
+.goose-cell:is(.k-bridge, .k-ladder, .k-forward) > path {
+  fill: var(--goose-up);
+}
+.goose-cell:is(.k-back, .k-maze) > path {
+  fill: var(--goose-down);
+}
+.goose-cell.k-skeleton > path {
+  fill: light-dark(#d9a5c6, #a5718f);
+}
+.goose-cell:is(.k-inn, .k-prison, .k-well) > path {
+  fill: var(--goose-stop);
+}
+.goose-cell.k-start > path {
+  fill: color-mix(in srgb, var(--mint) 60%, var(--goose-plain));
+}
+.goose-num {
+  font-size: 9.5px;
+  font-weight: 700;
+  fill: var(--goose-ink);
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+.goose-num.small {
+  font-size: 6.5px;
+}
+.goose-to {
+  font-size: 6px;
+  font-weight: 800;
+  fill: var(--goose-ink);
+  text-anchor: middle;
+  dominant-baseline: middle;
+  opacity: 0.8;
+}
+.goose-caption rect {
+  fill: light-dark(#fffaf0, #2f2a44);
+  stroke: var(--goose-line);
+  stroke-width: 0.5;
+  opacity: 0.92;
+}
+.goose-caption text {
+  font-size: 4.6px;
+  font-weight: 800;
+  fill: var(--goose-ink);
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+.goose-start {
+  font-size: 9px;
+  font-weight: 800;
+  fill: var(--goose-ink);
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+
+.goose-island rect {
+  fill: var(--goose-goal);
+  stroke: var(--goose-wood);
+  stroke-width: 2;
+}
+.goose-goal {
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+  fill: var(--goose-ink);
+  text-anchor: middle;
+  text-transform: uppercase;
+}
+
+.goose-ladder line {
+  stroke: var(--goose-ladder);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.goose-ladder .rung {
+  stroke-width: 1.5;
+}
+.goose-ladder {
+  pointer-events: none;
+  filter: drop-shadow(0 1px 0.5px rgb(45 40 67 / 0.3));
+}
+
+.goose-pawn {
+  transition: transform 0.26s ease-in-out;
+}
+.goose-pawn.small .goose-pawn-shape {
+  transform: scale(0.78);
+}
+.goose-pawn-body {
+  fill: var(--c);
+  stroke: color-mix(in srgb, var(--c) 45%, var(--ink));
+  stroke-width: 0.9;
+}
+.goose-pawn-neck {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 3.6;
+  stroke-linecap: round;
+}
+.goose-pawn-beak {
+  fill: #f0a03a;
+  stroke: #b86d1c;
+  stroke-width: 0.5;
+}
+.goose-pawn-eye {
+  fill: #2d2843;
+}
+.goose-pawn-label {
+  font-size: 6px;
+  font-weight: 900;
+  text-anchor: middle;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  fill: color-mix(in srgb, var(--c) 55%, var(--ink));
+  paint-order: stroke;
+  stroke: var(--goose-paper);
+  stroke-width: 2px;
+}
+.goose-pawn-base {
+  fill: rgb(45 40 67 / 0.35);
+}
+.goose-pawn-shape {
+  filter: drop-shadow(0 1px 0.6px rgb(45 40 67 / 0.4));
+}
+.goose-pawn.active .goose-pawn-shape {
+  animation: goose-bob 1s ease-in-out infinite;
+}
+@keyframes goose-bob {
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.goose-controls {
+  width: min(96vw, 600px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 0.8rem;
+}
+.goose-controls .status {
+  margin: 0;
+}
+.goose-note {
+  min-height: 1.3em;
+  margin: 0;
+  color: var(--muted);
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.goose-roll {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+.goose-dice {
+  --dice-c: var(--c);
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  border: 0;
+  border-radius: 18px;
+  background: none;
+}
+.goose-dice-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+}
+
+/* On a computer, or a phone on its side, the dice are beside the board, which takes the whole height. */
+@media (min-width: 560px) and (orientation: landscape), (min-width: 1100px) {
+  .goose-area:not(.watch *) {
+    /* The dice, and what is around the board: the bar of the game, and the site's own where it shows. */
+    --side: clamp(10rem, 30vw, 19rem);
+    --around: 9rem;
+    --above: 1.6rem;
+    --tall: calc(100dvh - 1rem);
+  }
+  .goose-area:not(.watch *) .goose-play {
+    /* Without the site's bar, in the middle of the screen. */
+    min-height: var(--tall);
+    flex-direction: row;
+    justify-content: center;
+    gap: 1.5rem;
+  }
+  .goose-area:not(.watch *) .goose-board {
+    width: min(600px, 100vw - var(--side) - var(--around), (100dvh - var(--above)) * 300 / 420);
+    min-width: 0;
+  }
+  .goose-area:not(.watch *) .goose-controls {
+    box-sizing: border-box;
+    width: var(--side);
+    text-align: center;
+  }
+}
+/* Room for two lines, so the dice don't move when a text gets longer. */
+@media (min-width: 560px) and (max-width: 1099px) and (orientation: landscape) {
+  .goose-area:not(.watch *) :is(.status, .goose-note) {
+    min-height: 2lh;
+    justify-content: center;
+  }
+}
+@media (min-width: 900px) and (min-height: 501px) {
+  .goose-area:not(.watch *) {
+    --above: 8rem;
+    --tall: 0;
+  }
+}
+@media (min-width: 1100px) {
+  .goose-area:not(.watch *) {
+    --around: 21rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goose-pawn,
+  .goose-pawn.active .goose-pawn-shape {
+    animation: none;
+    transition: none;
+  }
+}

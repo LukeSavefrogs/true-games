@@ -6,8 +6,8 @@ import { ProgressBar } from './ui/ProgressBar';
 export function LevelBadge({ level }: { level: number }) {
   const tier = rewardTier(level);
   return (
-    <span className={tier ? `level-badge tier-${tier}` : 'level-badge'} title={t`Livello ${level}`}>
-      {t`Liv. ${level}`}
+    <span className={tier ? `level-badge tier-${tier}` : 'level-badge'} title={t`Level ${level}`}>
+      {t`Lv. ${level}`}
     </span>
   );
 }
@@ -18,14 +18,14 @@ export function LevelBar({ points }: { points: number }) {
   return (
     <div className="level-bar">
       <div className="level-bar-head">
-        <b>{t`Livello ${level}`}</b>
+        <b>{t`Level ${level}`}</b>
         <small className="muted">
-          {t`${ph({ current })}/${ph({ needed })} punti al livello ${ph({ next: level + 1 })}`}
+          {t`${ph({ current })}/${ph({ needed })} points to level ${ph({ next: level + 1 })}`}
         </small>
       </div>
       <ProgressBar
         className="level-bar-track"
-        label={t`Progresso verso il livello ${ph({ next: level + 1 })}`}
+        label={t`Progress towards level ${ph({ next: level + 1 })}`}
         value={current}
         max={needed}
       />

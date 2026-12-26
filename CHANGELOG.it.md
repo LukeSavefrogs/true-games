@@ -10,14 +10,24 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 
 ### Aggiunto
 
-- **DrawPass** _(nuovo gioco)_: il telefono senza fili con i disegni, online da 2 a 10 giocatori. Scrivi una frase (o falla generare al gioco), disegna quella che ricevi, indovina i disegni degli altri, poi sfogliate insieme gli album per scoprire com'è cambiata ogni frase.
+- **DrawPass** _(nuovo gioco)_: il telefono senza fili con i disegni, online da 2 a 10 giocatori. Scrivi una frase (o falla generare al gioco), disegna quella che ricevi, indovina i disegni degli altri, poi sfogliate insieme gli album per scoprire com'è cambiata ogni frase. In tutte le modalità, alla fine l'host mostra a tutti i disegni, che si ridisegnano da soli, poi un album di carta li raccoglie tutti e ognuno può salvare come immagine tutto l'album o un solo disegno.
+
+  Nella modalità **Sketch & Guess** un giocatore disegna una parola mentre gli altri la guardano in diretta e fanno a gara per indovinarla in chat. Più sei veloce, più punti ottieni. L'host può aggiungere parole sue.
 - **Torneo** _(nuova modalità)_: una sfida online a eliminazione diretta per 6 o 14 giocatori, con qualsiasi gioco per due. Chi vince guadagna 25 o 50 punti bonus. Mentre aspetti, o quando sei fuori, puoi guardare le altre partite dal tabellone. Tocca **Torneo**, accanto a **Maratona**.
+- **Board Rent**: nuovo tema, **Viaggio in Giappone**, dove viaggi sul Treno Proiettile, paghi in yen e costruisci Chioschi di Ramen e Grattacieli Neon. Lo sceglie l'host con **Scegli tema** prima della partita, e le regole restano le stesse. Sul tabellone ci sono il Monte Fuji al tramonto, petali di ciliegio che cadono, chioschi fumanti e grattacieli illuminati, e le carte sembrano biglietti della metro e cartoline.
+- **Board Rent**: nuovo tema, **Regno dei Dolci**, dove compri pasticcerie, paghi in Gocce di cioccolato e costruisci Cupcake e Torte nuziali a 3 piani. Lo sceglie l'host con **Scegli tema** prima della partita, e le regole restano le stesse.
+- **Board Rent**: nuovo tema, **Arcade Retrogame**, un tabellone scuro con luci al neon dove compri le zone di una sala giochi, paghi in Gettoni e costruisci Cabinati e Sale Giochi. Lo sceglie chi crea la partita con **Scegli tema**, e le regole restano le stesse.
+- **Board Rent**: nuovo tema, **Bosco Incantato**, dove percorri sentieri e ponti, paghi in Ghiande d'oro e costruisci Funghi Casette e Case sull'Albero. Lo sceglie l'host con **Scegli tema** prima della partita, e le regole restano le stesse. Al centro del tabellone c'è una vecchia quercia, circondata dalle lucciole.
 - **Board Rent**: nuovo tema, **Italia**, dove viaggi dal Vicolo del Borgo al Colosseo, paghi in Fiorini e costruisci Trattorie e Palazzi d'Epoca. Lo sceglie l'host con **Scegli tema** prima della partita, e le regole restano le stesse. Sul tabellone ci sono un borgo sulle colline al tramonto, foglie d'ulivo che fluttuano, trattorie fumanti e palazzi illuminati, e le carte sembrano vecchi biglietti del treno e cartoline.
 - **Visibilità del profilo**: scegli chi può trovarti, nel profilo. **Privato** ti toglie dalla ricerca e nasconde la tua pagina, **Invisibile** ti toglie anche da tutte le classifiche, dove solo tu vedi la posizione che avresti. I profili restano **Pubblici** finché non lo cambi.
+- **Non disponibile**: un nuovo interruttore nel profilo, per giocare senza essere disturbato. I tuoi amici vedono **Non disponibile** in rosso invece di sapere se sei online o in partita, e nessuno può mandarti inviti o richieste di amicizia. Si disattiva quando chiudi il sito.
+- **Cambio dell'host**: chi è l'host di una stanza può passare il ruolo a un altro giocatore, che da quel momento sceglie le regole e avvia la partita. Mentre aspetti la partita, tocca la corona accanto al suo nome.
+- **Segreti di carta**: **Esporta come immagine** trasforma una storia in una foto del suo foglietto, da scaricare o condividere con gli amici. I nomi ci sono solo se l'host li mostra.
+- **Pioggia di blocchi**: **Tieni** mette da parte il pezzo che cade e lo scambia più avanti, una volta per pezzo. Tocca il riquadro sotto il campo, o premi C o Shift.
 
 ### Modificato
 
-- **Stanze**: durante una partita, online o sul tuo dispositivo, una barra sottile prende il posto della riga con i giocatori, così il gioco ha più spazio e il pulsante della chat non lo copre mai. Tocca gli avatar, o il nome del gioco quando giochi da solo, per vedere i nomi, le regole, il codice della stanza e lo schermo spettatore. Mostra anche punti, carte o tempo di ogni giocatore, una volta sola invece di due. Su computer la barra è accanto al gioco, con i nomi sempre in vista.
+- **Stanze**: durante una partita, online o sul tuo dispositivo, una barra sottile prende il posto della riga con i giocatori, così il gioco ha più spazio e il pulsante della chat non lo copre mai. Tocca gli avatar, o il nome del gioco quando giochi da solo, per vedere i nomi, le regole, il codice della stanza e lo schermo spettatore. Mostra anche punti, carte o tempo di ogni giocatore, una volta sola invece di due. Su computer la barra è accanto al gioco, con i nomi sempre in vista. La barra c'è anche mentre aspetti una partita online, con il codice della stanza da condividere. Su telefono, nello stesso elenco trovi anche il tuo profilo.
 - **Burraco**: il traguardo è accanto ai punti di ogni squadra e il numero della smazzata è nell'elenco dei giocatori, così il tavolo ha più spazio.
 - **Gioco dell'Oca**: l'elenco dei giocatori mostra la casella raggiunta da ognuno. Su computer, o con il telefono in orizzontale, i dadi sono accanto al tabellone, sempre in vista.
 - **Ludo**: su computer, o con il telefono in orizzontale, il dado è accanto al tabellone, sempre in vista.
@@ -25,10 +35,17 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 - **Scopa, Domino e Rubamazzo**: il tavolo è come negli altri giochi di carte, con i giocatori sopra e di chi è il turno in alto.
 - **Tastiera e lettori di schermo**: finestre, menu, elenchi e impostazioni si usano tutti senza mouse e senza tocco, e chiudendo una finestra torni dove eri.
 - **Regole dei giochi e impostazioni**: quello che attivi e disattivi ora è un interruttore, e gli elenchi sono uguali su ogni dispositivo.
+- **Invita amici**: **Condividi tramite link** manda il link della stanza a chiunque, con WhatsApp, Telegram o un'altra app. Gli amici offline che ricevono l'invito con una notifica hanno la scritta **Notifiche attive**. Puoi anche cercare gli amici per nome.
 - **Pagina iniziale**: il sito si apre direttamente sulla scelta dei giochi, senza la schermata di benvenuto. Sui telefoni il nome del sito è accanto al logo, tranne sugli schermi più piccoli.
+- **Gioca online**: il nome è in cima, e sotto creare una stanza ed entrare in quella di un amico con il codice sono due parti separate, perché il nome serve per entrambe. I pulsanti sono sempre attivi, e se manca qualcosa ti ci portano.
 - **Elenco dei giochi**: la ricerca e **Filtri** restano in vista mentre scorri i giochi.
 - **Missioni**: ogni gioco online ora ha tre traguardi, e tre sfide a tempo se ha un vincitore, invece di uno. Nel profilo sono divise per gioco, tocca un gioco per aprire o chiudere le sue missioni.
 - **Board Rent**: ogni mazzo ha ora 16 carte invece di 12. Tra le nuove, una ti porta alla prossima società, dove paghi 10 volte un nuovo lancio dei dadi, e una ti riporta a Vicolo Corto. La carta per Corso Roma ora ti manda in Via Marconi.
+- **Board Rent**: mentre un giocatore prepara uno scambio o un rilancio, anche all'asta, gli altri lo vedono.
+- **Pioggia di blocchi**: un tasto sopra il campo mette in pausa il gioco, e dalla pausa puoi cambiare i comandi, ma non più iniziare una nuova partita. Il campo è più grande, perché il prossimo pezzo sta nella barra in alto e i tasti per andare più veloce e per far cadere subito il pezzo sono sotto il campo. I punti di ogni riga compaiono quando la completi e con il telefono in orizzontale tutto resta in vista. Tenendo premuta una freccia il pezzo si sposta più in fretta, e le mosse fatte mentre una riga sparisce non vanno più perse. Se esci a metà partita con un nuovo record, viene salvato.
+- **Segreti di carta**: con **Modifica risposta** puoi cambiare quello che hai scritto finché tutti non hanno inviato la loro risposta. Invio non piega più il foglio, lo fa solo **Finisci il turno**.
+- **Board Rent**: proporre o accettare la patta chiede conferma, così un tocco sbagliato non regala più una partita che stai vincendo.
+- **Solitario**: il nuovo nome, più corto, di Solitario Sfida.
 
 ### Corretto
 
@@ -36,6 +53,10 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 - **5 Dice**: i dadi restano in vista su ogni schermo, sotto la tabella dei punti o accanto, e sul telefono la tabella scorre nel suo riquadro, con la tua colonna più grande delle altre. Tocca il volto sopra una colonna per vedere di chi è, con i suoi punti.
 - **Stanze**: su computer, la riga dei giocatori ora è allineata al resto della pagina.
 - **Stanze**: sui telefoni piccoli il codice della stanza non esce più dallo schermo.
+- **Stanze**: se avevi scorso la stanza per iniziare, la pagina non salta più in basso da sola durante la partita o alla classifica.
+- **Pioggia di blocchi**: il contorno che mostra dove si ferma il pezzo ora ha il colore del pezzo.
+- **Stanze**: una stanza che aspetta i giocatori resta aperta mentre guardi il resto del sito, quindi gli amici che accettano il tuo invito non trovano più **Stanza non trovata**. **Torna alla stanza**, in cima a ogni pagina, ti riporta lì.
+- **Account**: accedere durante una partita, una maratona o un torneo giocati come ospite, anche da un'altra scheda, ora te ne fa uscire, dopo averti chiesto conferma, quindi l'avviso della partita in corso non resta più lì a bloccare gli inviti dei tuoi amici.
 
 ## [0.13.0] - 2026-12-21
 

@@ -70,7 +70,7 @@ export function RpsTable({ view, names, players = ['0', '1'], onPick, tick, reve
     if (over && last) return <SignIcon sign={last.signs[i]} className={last.winner === i ? 'win' : 'lose'} />;
     if (i === view.me && view.mine) return <SignIcon sign={view.mine} />;
     return view.ready[i] ? (
-      <Check size={44} className="rps-ready" aria-label={t`Ha scelto`} />
+      <Check size={44} className="rps-ready" aria-label={t`Has chosen`} />
     ) : (
       <span className="rps-emoji wait">?</span>
     );
@@ -81,10 +81,10 @@ export function RpsTable({ view, names, players = ['0', '1'], onPick, tick, reve
   else if ((busy || over) && last) {
     const [a, b] = last.signs;
     status =
-      last.winner === null ? t`Pareggio: si ripete il round` : last.winner === 0 ? beatLine(a, b) : beatLine(b, a);
-  } else if (view.me < 0) status = t`I giocatori stanno scegliendo…`;
-  else if (view.mine) status = view.ready[1 - view.me] ? '' : t`In attesa di ${ph({ name: names[1 - view.me] })}…`;
-  else status = t`Scegli la tua mossa`;
+      last.winner === null ? t`Draw: the round is played again` : last.winner === 0 ? beatLine(a, b) : beatLine(b, a);
+  } else if (view.me < 0) status = t`The players are choosing…`;
+  else if (view.mine) status = view.ready[1 - view.me] ? '' : t`Waiting for ${ph({ name: names[1 - view.me] })}…`;
+  else status = t`Choose your move`;
 
   return (
     <div className="rps-table">
@@ -95,7 +95,7 @@ export function RpsTable({ view, names, players = ['0', '1'], onPick, tick, reve
           won: over && !busy && view.winner === i,
           value: <Pips filled={score[i]} total={view.target} />,
           tag: view.streak ? (
-            <span className="muted">{plural(wins[i], { one: '# round vinto', other: '# round vinti' })}</span>
+            <span className="muted">{plural(wins[i], { one: '# round won', other: '# rounds won' })}</span>
           ) : undefined,
         }))}
         name={(id) => names[players.indexOf(id)]}
@@ -103,8 +103,8 @@ export function RpsTable({ view, names, players = ['0', '1'], onPick, tick, reve
       />
       <p className="hint rps-goal">
         {view.streak
-          ? plural(view.target, { other: 'Vince chi vince # round di fila' })
-          : plural(view.target, { other: 'Vince chi arriva per primo a # round' })}
+          ? plural(view.target, { one: 'Win # round in a row to win', other: 'Win # rounds in a row to win' })
+          : plural(view.target, { one: 'First to # round wins', other: 'First to # rounds wins' })}
       </p>
 
       <div className="rps-arena">
@@ -121,14 +121,14 @@ export function RpsTable({ view, names, players = ['0', '1'], onPick, tick, reve
 
       {picking && last && !busy && (
         <p className="muted rps-last">
-          {t`Ultimo round:`} <SignIcon sign={last.signs[order[0]]} className="small" /> {t`contro`}{' '}
+          {t`Last round:`} <SignIcon sign={last.signs[order[0]]} className="small" /> {t`vs`}{' '}
           <SignIcon sign={last.signs[order[1]]} className="small" />
         </p>
       )}
 
       {picking && onPick && view.me >= 0 && !view.mine && (
         <>
-          <TimerChip seconds={seconds} label={t`Tempo per scegliere`} />
+          <TimerChip seconds={seconds} label={t`Time to choose`} />
           <div className="rps-picker">
             {view.signs.map((s) => {
               const allowed = view.allowed.includes(s);
@@ -137,7 +137,7 @@ export function RpsTable({ view, names, players = ['0', '1'], onPick, tick, reve
                   key={s}
                   className="rps-pick"
                   disabled={!allowed}
-                  title={allowed ? signName(s) : t`Hai giocato ${ph({ sign: signName(s) })} nel round prima`}
+                  title={allowed ? signName(s) : t`You played ${ph({ sign: signName(s) })} in the previous round`}
                   onClick={() => onPick(s)}
                 >
                   <SignIcon sign={s} />
@@ -151,7 +151,7 @@ export function RpsTable({ view, names, players = ['0', '1'], onPick, tick, reve
 
       {view.signs.length > 3 && (
         <details className="rps-chart">
-          <summary>{t`Chi batte chi`}</summary>
+          <summary>{t`Who beats whom`}</summary>
           <BeatsChart signs={view.signs} />
         </details>
       )}

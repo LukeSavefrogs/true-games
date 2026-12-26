@@ -79,12 +79,12 @@ describe('farkle scoring', () => {
   it('labels the options with the right numbers', () => {
     const label = (id: string, value: string) =>
       FARKLE_OPTIONS.find((o) => o.id === id)!.choices!.find((c) => c.value === value)!.label;
-    const it = (n: number) => String(n).replace(/\B(?=(\d{3})+$)/g, '.');
-    expect(label('mode', 'quick')).toContain(`${it(FARKLE_MODES.quick.target)} punti`);
-    expect(label('mode', 'classic')).toContain(`${it(FARKLE_MODES.classic.target)} punti`);
-    expect(label('mode', 'classic')).toContain(`ingresso a ${FARKLE_MODES.classic.entry}`);
-    expect(label('timer', 'turn20')).toContain(`${FARKLE_TURN_SECONDS.turn20} secondi`);
-    expect(label('timer', 'turn40')).toContain(`${FARKLE_TURN_SECONDS.turn40} secondi`);
+    const format = (n: number) => String(n).replace(/\B(?=(\d{3})+$)/g, ',');
+    expect(label('mode', 'quick')).toContain(`${format(FARKLE_MODES.quick.target)} points`);
+    expect(label('mode', 'classic')).toContain(`${format(FARKLE_MODES.classic.target)} points`);
+    expect(label('mode', 'classic')).toContain(`${FARKLE_MODES.classic.entry} to get on the board`);
+    expect(label('timer', 'turn20')).toContain(`${FARKLE_TURN_SECONDS.turn20} seconds`);
+    expect(label('timer', 'turn40')).toContain(`${FARKLE_TURN_SECONDS.turn40} seconds`);
   });
 });
 
@@ -188,7 +188,7 @@ describe('farkle computer', () => {
     rigRolls([1, 2, 2, 3, 4, 6]);
     let s: FarkleState = { ...setup(), banked: [4200, 3000], finalBy: 0, turn: 1 };
     s = play(s, { type: 'roll' });
-    expect(farkleCpuMove({ ...s, turnPoints: 900 }, 'media')).toMatchObject({ then: 'roll' });
-    expect(farkleCpuMove({ ...s, turnPoints: 1200 }, 'media')).toMatchObject({ then: 'bank' });
+    expect(farkleCpuMove({ ...s, turnPoints: 900 }, 'medium')).toMatchObject({ then: 'roll' });
+    expect(farkleCpuMove({ ...s, turnPoints: 1200 }, 'medium')).toMatchObject({ then: 'bank' });
   });
 });

@@ -13,15 +13,16 @@ export function HangmanRules() {
   const chooseSeconds = HANGMAN_CHOOSE_SECONDS;
   return (
     <RulesSections
-      goal={<p>{t`Indovinare la parola nascosta prima che l'omino sia completo.`}</p>}
+      goal={<p>{t`Guess the hidden word before the stick figure is complete.`}</p>}
       win={
         <>
           <p>
             <Trans>
-              Al <b>6° errore</b> l'omino è completo e la mano è persa. Se scopri tutte le lettere prima, vinci.
+              At the <b>6th mistake</b> the little man is complete and the hand is lost. If you find all the letters
+              first, you win.
             </Trans>
           </p>
-          <RulesExample caption={t`Parola scoperta: hai vinto.`}>
+          <RulesExample caption={t`Word revealed: you won.`}>
             <HangmanWord revealed={[...'GATTO']} />
           </RulesExample>
         </>
@@ -29,18 +30,18 @@ export function HangmanRules() {
       play={
         <div className="hm-rules">
           <p>
-            {t`Indovina la parola nascosta scegliendo una lettera alla volta. Se la lettera c'è, compare in tutti i punti in cui si trova; se non c'è, si aggiunge un pezzo all'omino.`}
+            {t`Guess the hidden word one letter at a time. If the letter is in it, it appears everywhere it occurs; if not, a piece is added to the little man.`}
           </p>
 
-          <h4>{t`I 6 errori`}</h4>
-          <p>{t`Il patibolo c'è fin dall'inizio. A ogni lettera sbagliata si disegna, in quest'ordine:`}</p>
+          <h4>{t`The 6 mistakes`}</h4>
+          <p>{t`The gallows is there from the start. Each wrong letter draws, in this order:`}</p>
           <ol className="hm-rules-steps">
             {HANGMAN_PARTS.map((part, i) => {
               const n = i + 1;
               const name = tr(part);
               return (
                 <li key={n}>
-                  <HangmanDrawing misses={n} animate={false} className="mini" label={t`${n}° errore: ${name}`} />
+                  <HangmanDrawing misses={n} animate={false} className="mini" label={t`Mistake ${n}: ${name}`} />
                   <span>
                     {n}. {name}
                   </span>
@@ -49,48 +50,49 @@ export function HangmanRules() {
             })}
           </ol>
 
-          <h4>{t`Modalità online (1 contro 1)`}</h4>
+          <h4>{t`Online mode (1 vs 1)`}</h4>
           <ul>
             <li>
               <Trans>
-                <b>Sfida simultanea</b>: tutti e due cercano la stessa parola scelta dal sistema, filtrabile per
-                categoria. Se scegli una categoria precisa la vedi per tutta la partita (l'hai scelta tu); se scegli
-                "Tutte" resta nascosta fino alla fine, altrimenti ridurrebbe troppo le parole possibili. Vince chi la
-                scopre per primo, oppure chi resta in gioco se l'avversario viene impiccato. Non vedi le lettere
-                dell'altro, solo quante ne ha trovate e quanti errori ha fatto.
+                <b>Simultaneous challenge</b>: both look for the same word picked by the system, which can be filtered
+                by category. If you choose a specific category you see it for the whole game (you chose it); if you
+                choose "All" it stays hidden until the end, otherwise it would narrow the possible words too much.
+                Whoever finds it first wins, or whoever is still in the game if the opponent is hanged. You don't see
+                the other player's letters, only how many they found and how many mistakes they made.
               </Trans>
             </li>
             <li>
               <Trans>
-                <b>Parola a scelta</b>: un giocatore scrive la parola (con un indizio, se vuole) e l'altro la indovina.
-                Chi l'ha scritta vince se l'avversario viene impiccato. A ogni rivincita i ruoli si scambiano.
+                <b>Your own word</b>: one player writes the word (with a hint, if they like) and the other guesses it.
+                Whoever wrote it wins if the opponent is hanged. The roles swap at every rematch.
               </Trans>
             </li>
           </ul>
-          <p>{t`Le partite online assegnano i punti in classifica. Quelle contro il computer sono solo allenamento.`}</p>
+          <p>{t`Online games award leaderboard points. Those against the computer are just practice.`}</p>
 
-          <h4>{t`Opzioni prima della partita`}</h4>
+          <h4>{t`Options before the game`}</h4>
           <ul>
             <li>
               <Trans>
-                <b>Lingua delle parole</b>: le parole scelte dal sistema sono in italiano, inglese o spagnolo. Contro il
-                computer è la tua lingua, online quella di chi crea la stanza; si può cambiare prima di iniziare.
+                <b>Language of the words</b>: the words picked by the system are in Italian, English or Spanish. Against
+                the computer it's your language, online the language of whoever creates the room; it can be changed
+                before starting.
               </Trans>
             </li>
             <li>
               <Trans>
-                <b>Prima e ultima lettera</b>: si possono mostrare subito, oppure lasciare la parola tutta nascosta.
+                <b>First and last letter</b>: they can be shown right away, or the whole word can stay hidden.
               </Trans>
               <HangmanWord revealed={['G', null, null, null, null, 'O']} />
             </li>
             <li>
               <Trans>
-                <b>Senza limiti</b> di tempo, oppure <b>a tempo</b>: {letterSeconds} secondi per ogni lettera (se
-                scadono conta come un errore) o {wordMinutes} minuti per tutta la parola (se scadono la mano è persa;
-                nella sfida simultanea finisce in parità).
+                <b>No time limits</b>, or <b>timed</b>: {letterSeconds} seconds for each letter (if they run out it
+                counts as a mistake) or {wordMinutes} minutes for the whole word (if they run out the hand is lost; in
+                the simultaneous challenge it's a draw).
               </Trans>
             </li>
-            <li>{t`A tempo, chi scrive la parola ha ${chooseSeconds} secondi: poi la sceglie il sistema.`}</li>
+            <li>{t`When timed, whoever writes the word has ${chooseSeconds} seconds: then the system picks it.`}</li>
           </ul>
         </div>
       }

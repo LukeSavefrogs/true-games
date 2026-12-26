@@ -33,62 +33,62 @@ export function SudokuRules() {
   return (
     <RulesSections
       goal={
-        <p>{t`Riempire la griglia 9×9 in modo che ogni riga, ogni colonna e ogni riquadro 3×3 contenga tutti i numeri da 1 a 9, senza ripetizioni.`}</p>
+        <p>{t`Fill the 9×9 grid so that every row, every column and every 3×3 box holds all the numbers from 1 to 9, with no repeats.`}</p>
       }
       play={
         <>
-          <p>{t`Tocca una casella vuota e poi un numero. Le caselle della stessa riga, colonna e riquadro, e i numeri uguali, si colorano per aiutarti a vedere cosa manca.`}</p>
-          <RulesExample caption={t`Nel riquadro manca solo il 3: va nella casella vuota.`}>
+          <p>{t`Tap an empty cell, then a number. The cells of the same row, column and box, and the matching numbers, are highlighted to help you see what's missing.`}</p>
+          <RulesExample caption={t`Only the 3 is missing from the box: it goes in the empty cell.`}>
             <MiniGrid cells={['1', '>', '2', '4', '5', '6', '7', '8', '9']} />
             <RulesArrow />
             <MiniGrid cells={['1', '>+3', '2', '4', '5', '6', '7', '8', '9']} />
           </RulesExample>
           <p>
             <Trans>
-              Con la <b>Matita</b> attiva i numeri diventano appunti: piccoli candidati da segnare nelle caselle vuote.
-              Quando scrivi un numero giusto, lo stesso appunto sparisce da riga, colonna e riquadro.
+              With the <b>Pencil</b> on, numbers become notes: small candidates to mark in empty cells. When you write a
+              right number, the same note disappears from its row, column and box.
             </Trans>
           </p>
-          <RulesExample caption={t`Appunti: qui può andare il 2, il 5 o il 7.`}>
+          <RulesExample caption={t`Notes: a 2, a 5 or a 7 can go here.`}>
             <MiniGrid cells={['1', 'n257', '3', '', '4', '9', '8', '6', '']} />
           </RulesExample>
           <p>
             <Trans>
-              Ogni numero sbagliato resta in rosso e conta come <b>errore</b>: in <b>Facile</b> e <b>Medio</b> la
-              partita finisce al 5° errore, in <b>Difficile</b> e <b>Master</b> già al 3°.
+              Every wrong number stays in red and counts as a <b>mistake</b>: in <b>Easy</b> and <b>Medium</b> the game
+              ends at the 5th mistake, in <b>Hard</b> and <b>Master</b> already at the 3rd.
             </Trans>
           </p>
-          <RulesExample caption={t`L'8 c'è già nel riquadro: errore.`}>
+          <RulesExample caption={t`The 8 is already in the box: mistake.`}>
             <MiniGrid cells={['1', '!8', '2', '4', '5', '6', '7', '8', '9']} />
           </RulesExample>
           <p>
             <Trans>
-              Il pulsante <b>Aiuto</b> <Lightbulb size={14} aria-hidden /> rivela il numero giusto della casella
-              selezionata. All'inizio è scarico: ogni riquadro 3×3 completato ti dà un aiuto.
+              The <b>Hint</b> <Lightbulb size={14} aria-hidden /> button reveals the right number of the selected cell.
+              It starts empty: every 3×3 box you complete gives you a hint.
             </Trans>
           </p>
           <p>
             <Trans>
-              Nella <b>sfida 1 contro 1 online</b> due giocatori riempiono la stessa griglia nello stesso momento, senza
-              turni: una casella va a chi scrive per primo il numero giusto, e prende il suo colore. Errori e appunti
-              sono di ciascuno e l'avversario non li vede. Non ci sono aiuti, e gli errori concessi sono{' '}
-              {SUDOKU_DUEL_MAX_MISTAKES} a ogni difficoltà.
+              In the <b>1 vs 1 online challenge</b> two players fill the same grid at the same time, with no turns: a
+              cell goes to whoever first writes the right number, and takes their colour. Mistakes and notes are each
+              player's own, and the opponent can't see them. There are no hints, and {SUDOKU_DUEL_MAX_MISTAKES} mistakes
+              are allowed at every difficulty.
             </Trans>
           </p>
-          <RulesExample caption={t`Le caselle trovate da te e dall'avversario, in due colori.`}>
+          <RulesExample caption={t`The cells found by you and by your opponent, in two colours.`}>
             <MiniGrid cells={['1', 'a3', '2', 'b4', '5', '', 'a7', '8', 'b9']} />
           </RulesExample>
         </>
       }
       win={
         <>
-          <p>{t`Da solo vinci quando tutte le caselle sono giuste. Il cronometro misura quanto ci metti: il tempo migliore di ogni difficoltà resta salvato come record, da confrontare con gli altri giocatori nella pagina Classifica.`}</p>
-          <p>{t`Una partita interrotta resta salvata e si può continuare più tardi. Da solo le partite non danno punti in classifica, che si guadagnano solo con le missioni.`}</p>
+          <p>{t`Alone, you win when every cell is right. The timer measures how long you take: the best time of each difficulty is saved as a record, to compare with other players on the Leaderboard page.`}</p>
+          <p>{t`An interrupted game stays saved and can be continued later. Played alone, games give no leaderboard points, which are earned only with missions.`}</p>
           <p>
             <Trans>
-              <b>Sfida 1 contro 1 online</b>: quando la griglia è completa vince chi ha trovato più caselle (con lo
-              stesso numero è pareggio), e chi arriva al {SUDOKU_DUEL_MAX_MISTAKES}° errore perde subito. Come ogni
-              partita online, assegna punti in base alla durata e conta per le missioni.
+              <b>1 vs 1 online challenge</b>: when the grid is complete, whoever found more cells wins (the same number
+              is a draw), and whoever reaches mistake number {SUDOKU_DUEL_MAX_MISTAKES} loses at once. Like every online
+              game, it awards points based on its length and counts for missions.
             </Trans>
           </p>
         </>

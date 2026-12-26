@@ -42,16 +42,16 @@ const END_DELAY_MS = 700;
 const DIFFICULTIES: readonly Difficulty[] = ['easy', 'medium', 'hard'];
 
 const DIFFICULTY_NAMES: Record<Difficulty, MessageDescriptor> = {
-  easy: msg`Facile`,
-  medium: msg`Medio`,
-  hard: msg`Difficile`,
+  easy: msg`Easy`,
+  medium: msg`Medium`,
+  hard: msg`Hard`,
 };
 
 const LEVEL_HINTS: Record<MoleLevel, MessageDescriptor> = {
-  lives: msg`Nessun limite di tempo: ogni talpa che scappa costa una vita, e ogni 10 talpe si va più veloci. Ne hai 3.`,
-  easy: msg`60 secondi. Le talpe restano fuori a lungo, una alla volta.`,
-  medium: msg`60 secondi. Le talpe sono più svelte, fino a 2 alla volta.`,
-  hard: msg`60 secondi. Le talpe spariscono in un attimo, fino a 3 alla volta.`,
+  lives: msg`No time limit: every mole that gets away costs a life, and every 10 moles it gets faster. You have 3.`,
+  easy: msg`60 seconds. Moles stay out a long time, one at a time.`,
+  medium: msg`60 seconds. Moles are quicker, up to 2 at a time.`,
+  hard: msg`60 seconds. Moles vanish in a flash, up to 3 at a time.`,
 };
 
 function readBest(): Partial<Record<MoleLevel, number>> {
@@ -101,22 +101,22 @@ function SoloMole() {
     );
   }
 
-  const names: Record<Mode, string> = { time: t`A tempo`, lives: t`Tre vite` };
+  const names: Record<Mode, string> = { time: t`Timed`, lives: t`Three lives` };
   return (
     <div className="game-area">
       <div className="card stack center mole-setup">
-        <h2>{t`Partita in solitaria`}</h2>
-        <p className="hint">{t`Modalità`}</p>
+        <h2>{t`Solo game`}</h2>
+        <p className="hint">{t`Mode`}</p>
         <Choice
-          label={t`Modalità`}
+          label={t`Mode`}
           options={(['time', 'lives'] as const).map((m) => ({ value: m, label: names[m] }))}
           value={mode}
           onChange={(m) => choose(m === 'lives' ? 'lives' : lastTimed)}
         />
         {/* Always there, so the card doesn't jump when the mode changes. */}
-        <p className="hint">{t`Difficoltà`}</p>
+        <p className="hint">{t`Difficulty`}</p>
         <Choice
-          label={t`Difficoltà`}
+          label={t`Difficulty`}
           options={DIFFICULTIES.map((d) => ({ value: d, label: tr(DIFFICULTY_NAMES[d]) }))}
           value={level}
           onChange={choose}
@@ -125,13 +125,11 @@ function SoloMole() {
         <p className="hint mole-level-hint">{tr(LEVEL_HINTS[level])}</p>
         <p className="hint with-icon mole-record">
           <Trophy size={16} className="mole-trophy" aria-hidden />{' '}
-          {best[level]
-            ? plural(best[level], { one: 'Record: # punto', other: 'Record: # punti' })
-            : t`Ancora nessun record`}
+          {best[level] ? plural(best[level], { one: 'Record: # point', other: 'Record: # points' }) : t`No record yet`}
         </p>
         <Legend />
         <Button className="btn primary mole-start" onClick={() => setPlaying(true)}>
-          {t`Inizia`}
+          {t`Start`}
         </Button>
       </div>
     </div>
@@ -180,12 +178,12 @@ function MoleGame({ level, record, onRecord, onChange }: GameProps) {
         break;
       case 'bunny':
         playSound('wrong');
-        float(e.hole, level === 'lives' ? t`-1 vita` : `${e.points}`, true);
+        float(e.hole, level === 'lives' ? t`-1 life` : `${e.points}`, true);
         break;
       case 'escape':
         if (e.lifeLost) {
           playSound('wrong', 0, 0.6);
-          float(e.hole, t`-1 vita`, true);
+          float(e.hole, t`-1 life`, true);
         }
         break;
       case 'miss':
@@ -274,20 +272,20 @@ function MoleGame({ level, record, onRecord, onChange }: GameProps) {
   return (
     <div className="game-area mole-area">
       <div className="mole-bar">
-        <div className="mole-chip" aria-label={t`Punti: ${state.score}`}>
+        <div className="mole-chip" aria-label={t`Points: ${state.score}`}>
           <Star size={17} aria-hidden />
-          <span>{t`Punti`}</span>
+          <span>{t`Points`}</span>
           <b>{state.score}</b>
         </div>
         {timed ? (
-          <div className="mole-chip" aria-label={t`Tempo: ${formatClock(left ?? 0)}`}>
+          <div className="mole-chip" aria-label={t`Time: ${formatClock(left ?? 0)}`}>
             <Timer size={17} aria-hidden />
             <b>{formatClock(left ?? 0)}</b>
           </div>
         ) : (
           <div
             className="mole-chip mole-hearts"
-            aria-label={plural(state.lives, { one: '# vita rimasta', other: '# vite rimaste' })}
+            aria-label={plural(state.lives, { one: '# life left', other: '# lives left' })}
           >
             {Array.from({ length: MOLE_LIVES }, (_, i) => (
               <Heart key={i} size={18} aria-hidden className={i < state.lives ? 'on' : 'off'} />
@@ -313,12 +311,14 @@ function MoleGame({ level, record, onRecord, onChange }: GameProps) {
       {showEnd && (
         <EndScreen
           outcome={newRecord ? 'win' : timed ? 'draw' : 'loss'}
-          title={newRecord ? t`Nuovo record!` : timed ? t`Tempo scaduto!` : t`Partita finita`}
-          detail={plural(state.score, { one: 'Hai fatto # punto', other: 'Hai fatto # punti' })}
+          title={
+            newRecord ? t`New record!` : timed ? t`Time's up!` : t({ message: 'Game over', context: 'announcement' })
+          }
+          detail={plural(state.score, { one: 'You scored # point', other: 'You scored # points' })}
           onRematch={restart}
         >
           <Button className="btn" onClick={onChange}>
-            {t`Cambia modalità`}
+            {t`Change mode`}
           </Button>
         </EndScreen>
       )}
@@ -326,14 +326,14 @@ function MoleGame({ level, record, onRecord, onChange }: GameProps) {
       <div className="card mole-foot">
         <p className="hint mole-hint">
           {timed
-            ? t`Tocca le talpe prima che si nascondano, ma non il coniglio!`
-            : t`Ogni talpa che scappa costa una vita: non farle scappare!`}
+            ? t`Tap the moles before they hide, but not the bunny!`
+            : t`Every mole that gets away costs a life: don't let them escape!`}
         </p>
         <p className="hint with-icon mole-record">
           <Trophy size={15} className="mole-trophy" aria-hidden /> {t`Record`}: {Math.max(record, state.score)}
         </p>
       </div>
-      <p className="hint">{t`1 giocatore · Punti solo con le missioni`}</p>
+      <p className="hint">{t`1 player · Points only from missions`}</p>
     </div>
   );
 }

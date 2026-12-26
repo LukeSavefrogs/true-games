@@ -24,11 +24,11 @@ import { SolitaireSolo } from './SolitaireSolo';
 import { SolitaireTable } from './SolitaireTable';
 import { Button } from '../../components/ui/Button';
 
-const IDS = ['tu', 'cpu'];
+const IDS = ['you', 'cpu'];
 const LEVEL_NAMES: Record<SolCpuLevel, MessageDescriptor> = {
-  easy: msg`Facile`,
-  medium: msg`Medio`,
-  hard: msg`Difficile`,
+  easy: msg`Easy`,
+  medium: msg`Medium`,
+  hard: msg`Hard`,
 };
 
 /** Alone (`solo`), or practice against the computer: options first, then the race. */
@@ -45,16 +45,16 @@ function SolitaireCpu() {
     return (
       <div className="game-area">
         <div className="card stack center sol-setup">
-          <h2>{t`Allenamento contro il computer`}</h2>
+          <h2>{t`Practice against the computer`}</h2>
           <Choice
-            label={t`Velocità del computer`}
+            label={t`Computer speed`}
             options={(Object.keys(SOL_CPU) as SolCpuLevel[]).map((l) => ({ value: l, label: tr(LEVEL_NAMES[l]) }))}
             value={level}
             onChange={setLevel}
           />
           <GameOptionsForm defs={SOLITAIRE_OPTIONS} values={options} onChange={setOptions} />
           <Button className="btn primary" onClick={() => setPlaying(true)}>
-            {t`Inizia`}
+            {t`Start`}
           </Button>
         </div>
       </div>
@@ -76,21 +76,21 @@ interface GameProps {
 function SolitaireCpuGame({ options, level, onChange }: GameProps) {
   const [state, setState] = useSaved<SolitaireState>('state', () => solitaireSetup(IDS, options));
   const [score, setScore] = useSaved('score', { win: 0, loss: 0, draw: 0 });
-  const view = useMemo(() => solitaireView(state, 'tu'), [state]);
+  const view = useMemo(() => solitaireView(state, 'you'), [state]);
   const result = solitaire.result(state);
-  const names: Record<string, string> = { tu: t`Tu`, cpu: 'CPU' };
+  const names: Record<string, string> = { you: t`You`, cpu: 'CPU' };
 
   const [error, setError] = useState<string | null>(null);
 
   function play(move: SolMove) {
-    // Your own board can't change in between, so `state` is enough to check (e.g. "Non ho più mosse" refused).
-    const refused = solitaire.checkMove(state, move, 'tu');
+    // Your own board can't change in between, so `state` is enough to check (e.g. "No more moves" refused).
+    const refused = solitaire.checkMove(state, move, 'you');
     setError(refused.ok ? null : refused.error);
     if (!refused.ok) return;
     // Applied to the latest state: the computer may have just moved.
     setState((s) => {
-      const check = solitaire.checkMove(s, move, 'tu');
-      return check.ok ? solitaire.applyMove(s, check.move, 'tu') : s;
+      const check = solitaire.checkMove(s, move, 'you');
+      return check.ok ? solitaire.applyMove(s, check.move, 'you') : s;
     });
   }
 
@@ -119,7 +119,7 @@ function SolitaireCpuGame({ options, level, onChange }: GameProps) {
 
   // Counts every game once, however it ended (your move, the computer's, the clock).
   useCountOnce(!!result, () => {
-    const key = result!.winners.length === 0 ? 'draw' : result!.winners.includes('tu') ? 'win' : 'loss';
+    const key = result!.winners.length === 0 ? 'draw' : result!.winners.includes('you') ? 'win' : 'loss';
     setScore((s) => ({ ...s, [key]: s[key] + 1 }));
   });
 
@@ -138,23 +138,23 @@ function SolitaireCpuGame({ options, level, onChange }: GameProps) {
         extra={
           <div className="scoreline">
             <span>
-              {t`Vinte`}: <b>{score.win}</b>
+              {t`Won`}: <b>{score.win}</b>
             </span>
             <span>
-              {t`Perse`}: <b>{score.loss}</b>
+              {t`Lost`}: <b>{score.loss}</b>
             </span>
             <span>
-              {t`Pari`}: <b>{score.draw}</b>
+              {t`Draws`}: <b>{score.draw}</b>
             </span>
           </div>
         }
       />
       {error && !result && <p className="error">{tr(error)}</p>}
-      {result && <LocalEnd result={result} name={(id) => names[id]} you="tu" onRematch={rematch} />}
+      {result && <LocalEnd result={result} name={(id) => names[id]} you="you" onRematch={rematch} />}
       <Button className="btn" onClick={onChange}>
-        {t`Cambia opzioni`}
+        {t`Change options`}
       </Button>
-      <p className="hint">{t`Le partite contro il computer non assegnano punti in classifica.`}</p>
+      <p className="hint">{t`Games against the computer don't award leaderboard points.`}</p>
     </div>
   );
 }

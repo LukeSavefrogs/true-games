@@ -5,7 +5,7 @@ import { env } from '../env';
  * together. Card games add `CPU_THINK_MS` to their card flights
  * (components/cards/timing.ts);
  * Burraco's pauses live in `shared` (online games use them too). Games where
- * the computer's speed is its difficulty (Solitario Sfida, Acchiappa la talpa,
+ * the computer's speed is its difficulty (Solitaire, Acchiappa la talpa,
  * Air hockey) or a reaction (quick discards, twins) keep their own values.
  */
 
@@ -15,7 +15,7 @@ export const CPU_THINK_MS = 1600;
 /** How long the computer waits before rolling the dice. */
 export const CPU_ROLL_MS = 1100;
 
-/** How long the computer takes to answer a draw offer (Dama, Scacchi). */
+/** How long the computer takes to answer a draw offer (Checkers, Chess). */
 export const CPU_DRAW_ANSWER_MS = 2000;
 
 export const LUDO = {
@@ -23,11 +23,11 @@ export const LUDO = {
   cpuChooseMs: 1200,
 } as const;
 
-export const TRIS = {
+export const TICTACTOE = {
   cpuMoveMs: 1200,
 } as const;
 
-export const FORZA4 = {
+export const LINE4 = {
   /** Its disc falls only after this, so the last one can be seen landing. */
   cpuMoveMs: 1400,
 } as const;
@@ -62,7 +62,7 @@ export const CPU_PAUSE_LONGER_PERCENT = env.VITE_CPU_PAUSE_LONGER_PERCENT;
  * A computer's pause, varied at random between `CPU_PAUSE_SHORTER_PERCENT`
  * shorter and `CPU_PAUSE_LONGER_PERCENT` longer, so it doesn't move like a
  * clock. Only for the computer's thinking: where a game knows how long its
- * animations take (card flights, dice, Dama replays) it adds that time
+ * animations take (card flights, dice, Checkers replays) it adds that time
  * outside.
  */
 export function varyCpuPause(

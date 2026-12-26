@@ -102,7 +102,7 @@ export function ChessBoard({ state, legal, onPlay, hints, flip = false, halo, on
 
   return (
     <div ref={frame} className="chess-frame turn-halo" style={{ ['--turn-color' as string]: halo }}>
-      <div className="chess-board" role="group" aria-label={t`Scacchiera`}>
+      <div className="chess-board" role="group" aria-label={t`Chessboard`}>
         {order.map((cell) => {
           const piece: ChessCell = board[cell];
           const dark = (chessRank(cell) + chessFile(cell)) % 2 === 0;
@@ -126,7 +126,7 @@ export function ChessBoard({ state, legal, onPlay, hints, flip = false, halo, on
               className={classes.join(' ')}
               onClick={() => tap(cell)}
               disabled={!legal.length}
-              aria-label={piece ? `${name}, ${pieceName(piece)}` : target ? t`${ph({ name })}: muovi qui` : name}
+              aria-label={piece ? `${name}, ${pieceName(piece)}` : target ? t`${ph({ name })}: move here` : name}
               aria-pressed={sel === cell || undefined}
             >
               {chessRank(cell) === bottomRank && <span className="chess-coord file">{name[0]}</span>}
@@ -152,8 +152,8 @@ export function ChessBoard({ state, legal, onPlay, hints, flip = false, halo, on
         // Over the board alone, so the rest of the page stays in sight.
         <Dialog.Root open modal="trap-focus" disablePointerDismissal onOpenChange={(open) => !open && select(null)}>
           <Dialog.Portal container={frame}>
-            <Dialog.Popup className="chess-promo" aria-label={t`Promozione del pedone`}>
-              <p>{t`Promuovi il pedone a:`}</p>
+            <Dialog.Popup className="chess-promo" aria-label={t`Pawn promotion`}>
+              <p>{t`Promote the pawn to:`}</p>
               <div className="row">
                 {PROMOTIONS.map((p) => {
                   const piece = pieceOf(p, chessSide(board[sel]!));
@@ -173,7 +173,7 @@ export function ChessBoard({ state, legal, onPlay, hints, flip = false, halo, on
                 })}
               </div>
               <Button className="btn small" onClick={() => select(null)}>
-                {t`Annulla`}
+                {t`Cancel`}
               </Button>
             </Dialog.Popup>
           </Dialog.Portal>

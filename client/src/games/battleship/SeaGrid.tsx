@@ -129,15 +129,15 @@ export function SeaGrid({
           ].join(' ');
           const name = cellName(cell);
           const state = land[cell]
-            ? t`terraferma`
+            ? t`land`
             : shot === true
               ? ship?.sunk
-                ? t`affondata`
-                : t`colpito`
+                ? t`sunk`
+                : t`hit`
               : shot === false
-                ? t`acqua`
+                ? t`miss`
                 : ship
-                  ? t`nave`
+                  ? t`ship`
                   : '';
           const aria = state ? t`${ph({ name })}: ${ph({ state })}` : name;
           const style = { ...at(cell), ...shore?.style };
@@ -181,7 +181,7 @@ export function SeaGrid({
 
 /** Ships still afloat as small drawings, or just how many when their sizes are hidden. */
 export function Afloat({ sea }: { sea: Pick<BattleshipSea, 'ships' | 'afloat' | 'afloatCount'> }) {
-  const label = t`Navi rimaste: ${ph({ n: sea.afloatCount })}`;
+  const label = t`Ships left: ${ph({ n: sea.afloatCount })}`;
   if (!sea.afloat) return <p className="hint">{label}</p>;
   // The sunk ships are always shown, so the others are the ones afloat.
   const sunk = new Set(sea.ships.filter((s) => s.sunk).map((s) => s.index));

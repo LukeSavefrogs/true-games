@@ -56,9 +56,9 @@ export function ProfileCard({
           {!total
             ? '\u00a0'
             : total.rank
-              ? t`#${ph({ rank: total.rank })} in classifica · ${plural(total.points, { one: '# punto', other: '# punti' })}`
+              ? t`#${ph({ rank: total.rank })} on the leaderboard · ${plural(total.points, { one: '# point', other: '# points' })}`
               : unranked}
-          {total?.rank && invisible && <small className="only-you">{t`Visibile solo a te`}</small>}
+          {total?.rank && invisible && <small className="only-you">{t`Only visible to you`}</small>}
         </p>
         {total && <LevelBar points={total.points} />}
         {children && <div className="profile-actions">{children}</div>}
@@ -66,15 +66,15 @@ export function ProfileCard({
       <div className="profile-stats">
         <div>
           <b>{total ? games : '–'}</b>
-          <small>{t`partite`}</small>
+          <small>{t`games`}</small>
         </div>
         <div>
           <b>{total ? total.wins : '–'}</b>
-          <small>{t`vittorie`}</small>
+          <small>{t`wins`}</small>
         </div>
         <div>
           <b>{total && games > 0 ? `${Math.round((total.wins / games) * 100)}%` : '–'}</b>
-          <small>{t`vinte`}</small>
+          <small>{t`won`}</small>
         </div>
       </div>
     </section>
@@ -90,7 +90,7 @@ export function FavoriteGame({ perGame }: { perGame: PlayerStats['perGame'] | un
     <section className="card profile-favorite">
       {ui ? <ui.icon size={28} /> : <Trophy size={28} />}
       <div>
-        <small className="muted">{t`Gioco preferito`}</small>
+        <small className="muted">{t`Favourite game`}</small>
         <b>{ui ? tr(ui.name) : favorite.gameId}</b>
       </div>
       <b className="profile-favorite-points">{favorite.points} pt</b>

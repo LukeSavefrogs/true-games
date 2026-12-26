@@ -112,13 +112,13 @@ export function ReactionPicker({
   return (
     <div className="reactions" ref={ref}>
       <Popover.Root open={open} onOpenChange={setOpen}>
-        <Popover.Trigger className="reaction-toggle" aria-label={t`Reazioni`} title={t`Reazioni`}>
+        <Popover.Trigger className="reaction-toggle" aria-label={t`Reactions`} title={t`Reactions`}>
           <MessageCircle size={22} />
         </Popover.Trigger>
         <Popover.Portal container={ref} className="reaction-place">
           {/* Its place is in the styles: beside the button or beside the bar of the game. */}
           <Popover.Positioner className="reaction-place">
-            <Popover.Popup className="reaction-box" aria-label={t`Reazioni`}>
+            <Popover.Popup className="reaction-box" aria-label={t`Reactions`}>
               <div className="reaction-emoji">
                 {REACTION_EMOJI.map((e) => {
                   const Drawing = DRAWINGS[e];
@@ -143,7 +143,7 @@ export function ReactionPicker({
               ))}
               <Toggle className="reaction-mute" pressed={muted} onPressedChange={onMute}>
                 {muted ? <BellOff size={16} /> : <Bell size={16} />}
-                {muted ? t`Reazioni degli altri silenziate` : t`Silenzia le reazioni degli altri`}
+                {muted ? t`Others' reactions muted` : t`Mute others' reactions`}
               </Toggle>
             </Popover.Popup>
           </Popover.Positioner>

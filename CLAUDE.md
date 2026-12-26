@@ -17,6 +17,7 @@
 
 - Always use git worktrees for every new session (background or parallel work)
 - The dev containers (`docker compose up`, ports 5173/3001) run from the main folder: in a worktree run checks with `docker compose run --rm deps ...` and don't start a second stack on the same ports
+- Run heavy jobs in containers (browsers, e2e tests, client builds, the full checks) on at most half of the cores Docker has (`docker info --format '{{.NCPU}}'`): `docker run --cpus=<half> ...`, or `docker update --cpus=<half> <container>` when Compose started it. Run one heavy job at a time per session
 
 ## Games
 
@@ -25,7 +26,7 @@
 ## Language
 
 - Write code, comments, logs and developer-facing messages in English
-- Keep user-facing text (UI, game messages, errors shown to players) in Italian and translate it to English and Spanish (see `docs/developer/en/translations.md`)
+- Write user-facing text (UI, game messages, errors shown to players) in English and translate it to Italian (the default language of the site) and Spanish (see `docs/developer/en/translations.md`)
 
 ## Docs
 

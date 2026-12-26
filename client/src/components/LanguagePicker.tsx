@@ -23,7 +23,7 @@ export function LanguageChoice({ short = false }: { short?: boolean }) {
   return (
     <>
       <Choice
-        label={t`Lingua`}
+        label={t`Language`}
         options={LANGS.map((l) => ({
           value: l,
           label: short ? l.toUpperCase() : LANG_NAMES[l],

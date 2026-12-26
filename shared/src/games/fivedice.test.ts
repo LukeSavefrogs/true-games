@@ -172,6 +172,6 @@ describe('5 Dice with more players and the computer', () => {
       vi.restoreAllMocks();
       return sum / 8;
     };
-    expect(average('difficile')).toBeGreaterThan(average('facile'));
+    expect(average('hard')).toBeGreaterThan(average('easy'));
   }, 30_000);
 });

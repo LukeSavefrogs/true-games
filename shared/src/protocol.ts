@@ -186,8 +186,8 @@ export interface PublicProfile extends UserCard {
 }
 
 /** What a friend is doing: only confirmed friends can see it. */
-/** `playing` is an online room in play; `playingLocal` a game on the device (it can still be invited). */
-export type Presence = 'online' | 'playing' | 'playingLocal' | 'offline';
+/** `playing` is an online room in play; `playingLocal` a game on the device (it can still be invited); `unavailable` hides them both. */
+export type Presence = 'online' | 'playing' | 'playingLocal' | 'unavailable' | 'offline';
 
 /** A registered player, as shown in the friends page. */
 export interface UserCard {
@@ -294,8 +294,12 @@ export interface ClientToServer {
    * purpose: from any tab. Without, the player's seat in another tab is kept.
    */
   'room:leave': (p?: { code: string }) => void;
+  /** Whether the player would lose something by giving up their seats: a game, a marathon or a tournament under way. */
+  'room:stake': (ack: (r: Ack<{ atStake: boolean }>) => void) => void;
   /** The host changes the rule variants (not during the game). */
   'room:options': (p: { options: unknown }, ack: (r: Ack) => void) => void;
+  /** The host hands the role over to another player in the room (not during the game). */
+  'room:host': (p: { playerId: PlayerId }, ack: (r: Ack) => void) => void;
   'game:start': (ack: (r: Ack) => void) => void;
   /** After a game: asks for the rematch (`want`), or takes the request back. */
   'game:rematch': (p: { want: boolean }, ack: (r: Ack) => void) => void;
@@ -373,6 +377,8 @@ export interface ClientToServer {
   'push:unsubscribe': (p: { endpoint: string }, ack: (r: Ack) => void) => void;
   /** This tab started or stopped a game played on the device (CPU, alone, same screen): friends see you "in partita". */
   'presence:local': (p: { playing: boolean }) => void;
+  /** "Unavailable" on or off, for all the player's tabs and devices, until the last one closes. */
+  'presence:unavailable': (p: { unavailable: boolean }, ack: (r: Ack) => void) => void;
 }
 
 /** A game of the player left without a tab (`gameId` is null between the games of a marathon). */
@@ -383,14 +389,20 @@ export interface AwayGame {
 
 export interface ServerToClient {
   'room:update': (room: RoomView) => void;
+  /** A live change of the game on screen (e.g. of a drawing while it's made), for `follow` in TurnBasedGame. */
+  'game:stream': (p: { code: string; change: unknown }) => void;
   /** The room no longer exists (all players have left). */
   'room:closed': (code: string) => void;
+  /** The room player `id` (you) has a seat in, from any tab (null for none): on connecting and whenever it changes. */
+  'room:seat': (seat: { id: PlayerId; code: string | null }) => void;
   /** The player has a game to go back to, or no longer has one (null). */
   'game:away': (game: AwayGame | null) => void;
   /** Friends or requests changed: reload the list. */
   'friends:changed': () => void;
   /** A friend went online, offline, into or out of a game (online or on their device). */
   'friends:presence': (p: { id: PlayerId; status: Presence }) => void;
+  /** You are "Unavailable" or not: changed on another tab or device, or already set when this one connected. */
+  'presence:unavailable': (p: { unavailable: boolean }) => void;
   'friends:invited': (invite: GameInvite) => void;
   /** A friend turned down your invite. */
   'friends:declined': (p: { name: string }) => void;

@@ -53,11 +53,11 @@ function cellLabel(grid: SudokuGrid, cell: number, me: number | undefined) {
   const col = sudokuCol(cell) + 1;
   const v = grid.values[cell];
   const owner = grid.owners?.[cell] ?? -1;
-  if (!v) return t`Riga ${row}, colonna ${col}, vuota`;
-  if (grid.wrong[cell]) return t`Riga ${row}, colonna ${col}: ${v}, sbagliato`;
-  if (owner >= 0 && owner === me) return t`Riga ${row}, colonna ${col}: ${v}, trovato da te`;
-  if (owner >= 0) return t`Riga ${row}, colonna ${col}: ${v}, trovato dall'avversario`;
-  return t`Riga ${row}, colonna ${col}: ${v}`;
+  if (!v) return t`Row ${row}, column ${col}, empty`;
+  if (grid.wrong[cell]) return t`Row ${row}, column ${col}: ${v}, wrong`;
+  if (owner >= 0 && owner === me) return t`Row ${row}, column ${col}: ${v}, found by you`;
+  if (owner >= 0) return t`Row ${row}, column ${col}: ${v}, found by your opponent`;
+  return t`Row ${row}, column ${col}: ${v}`;
 }
 
 /** The 9×9 grid: highlights the selected cell, its row, column and box, and the same numbers. */
@@ -72,12 +72,7 @@ export function SudokuBoard({ grid, selected, onSelect, shake, glow, flash, me }
     (el.children[selected] as HTMLElement | undefined)?.focus();
   }, [selected]);
   return (
-    <div
-      ref={board}
-      className={`sudoku-board${grid.over ? ' over' : ''}`}
-      role="group"
-      aria-label={t`Griglia del Sudoku`}
-    >
+    <div ref={board} className={`sudoku-board${grid.over ? ' over' : ''}`} role="group" aria-label={t`Sudoku grid`}>
       {grid.values.map((v, c) => {
         const classes = ['sudoku-cell'];
         if (sudokuCol(c) % 3 === 2 && sudokuCol(c) < 8) classes.push('edge-r');

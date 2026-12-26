@@ -15,7 +15,7 @@ const https = z.url({ protocol: /^https$/ });
 export const envSchema = z.object({
   /** Pause in card games before the next player can move, in ms. */
   VITE_TURN_GAP_MS: z.catch(z.pipe(trimmed, z._default(nonNegative, 500)), 500),
-  /** Idle time before "Tocca a te" in every game, in ms (unset: each game's own wait). */
+  /** Idle time before "Your turn" in every game, in ms (unset: each game's own wait). */
   VITE_TURN_REMINDER_MS: z.catch(z.pipe(trimmed, z.optional(nonNegative)), undefined),
   /** How much longer a computer's pause can be, in percent. */
   VITE_CPU_PAUSE_LONGER_PERCENT: z.catch(z.pipe(trimmed, z._default(nonNegative, 20)), 20),

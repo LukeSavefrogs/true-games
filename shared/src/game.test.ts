@@ -47,7 +47,7 @@ describe('registry', () => {
     expect(isCatalogGameId('snake')).toBe(true);
     // Sudoku is played alone and online (1 vs 1).
     expect(isGameId('sudoku')).toBe(true);
-    expect(isCatalogGameId('tris')).toBe(true);
+    expect(isCatalogGameId('tictactoe')).toBe(true);
   });
 
   it('gives each option a unique id', () => {
@@ -95,6 +95,6 @@ describe('seatTeams', () => {
     expect(getGame('briscola').teams?.(4)).toEqual(couples);
     expect(getGame('scopa').teams?.(4)).toEqual(couples);
     expect(getGame('briscola').teams?.(2)).toBeNull();
-    expect(getGame('tris').teams).toBeUndefined();
+    expect(getGame('tictactoe').teams).toBeUndefined();
   });
 });

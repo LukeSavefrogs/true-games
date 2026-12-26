@@ -22,12 +22,12 @@ export function SortMenu<T extends string>({
 
   return (
     <Menu.Root modal={false}>
-      <Menu.Trigger className="sort-toggle" aria-label={t`Ordina: ${ph({ order: current })}`}>
+      <Menu.Trigger className="sort-toggle" aria-label={t`Sort: ${ph({ order: current })}`}>
         <ArrowUpDown size={16} aria-hidden /> {current}
       </Menu.Trigger>
       <Menu.Portal>
         <Menu.Positioner align="end" sideOffset={6} collisionPadding={8}>
-          <Menu.Popup className="sort-list" aria-label={t`Ordina i giochi`}>
+          <Menu.Popup className="sort-list" aria-label={t`Sort the games`}>
             <Menu.RadioGroup value={value} onValueChange={(v) => onChange(v as T)}>
               {options.map((o) => (
                 <Menu.RadioItem key={o.value} value={o.value} disabled={o.disabled} closeOnClick className="sort-item">

@@ -8,18 +8,18 @@ export function LudoRules() {
   const tokens = LUDO_TOKENS;
   return (
     <RulesSections
-      goal={<p>{t`Portare tutte le tue ${tokens} pedine dalla base fino a casa, al centro del tabellone.`}</p>}
+      goal={<p>{t`Bring all your ${tokens} pawns from the base home, to the centre of the board.`}</p>}
       play={
         <>
           <p>
-            {t`Si gioca da 2 a 4, ognuno con un colore. A turno tiri il dado e muovi una pedina di tanti passi quanti indica il dado, in senso orario.`}
+            {t`Played by 2 to 4, each with a colour. In turn you roll the die and move a pawn clockwise by as many squares as the die shows.`}
           </p>
           <ul className="rules-tiles">
             <li>
               <Dice6 size={26} />
               <span>
                 <Trans>
-                  Serve un <b>6</b> per far uscire una pedina dalla base.
+                  You need a <b>6</b> to bring a pawn out of the base.
                 </Trans>
               </span>
             </li>
@@ -27,7 +27,7 @@ export function LudoRules() {
               <RotateCw size={26} />
               <span>
                 <Trans>
-                  Con un <b>6</b> tiri di nuovo; al terzo 6 di fila il turno passa.
+                  With a <b>6</b> you roll again; on the third 6 in a row your turn passes.
                 </Trans>
               </span>
             </li>
@@ -35,7 +35,7 @@ export function LudoRules() {
               <Swords size={26} />
               <span>
                 <Trans>
-                  Se finisci su una pedina avversaria la <b>mangi</b>: torna nella sua base.
+                  If you land on an opponent's pawn you <b>capture</b> it: it goes back to its base.
                 </Trans>
               </span>
             </li>
@@ -43,7 +43,7 @@ export function LudoRules() {
               <Shield size={26} />
               <span>
                 <Trans>
-                  Le caselle di <b>partenza</b> colorate sono sicure: lì non si mangia.
+                  The coloured <b>start</b> squares are safe: no captures there.
                 </Trans>
               </span>
             </li>
@@ -51,20 +51,20 @@ export function LudoRules() {
               <House size={26} />
               <span>
                 <Trans>
-                  Dopo il giro entri nella colonna del tuo colore: per arrivare a casa serve il numero <b>esatto</b>.
+                  After a full lap you enter the column of your colour: to get home you need the <b>exact</b> number.
                 </Trans>
               </span>
             </li>
             <li>
               <Undo2 size={26} />
               <span>
-                <Trans>Se nessuna pedina può muoversi, il turno passa (con un 6 tiri ancora).</Trans>
+                <Trans>If no pawn can move, your turn passes (with a 6 you roll again).</Trans>
               </span>
             </li>
           </ul>
         </>
       }
-      win={<p>{t`Vince chi porta a casa per primo tutte le sue pedine.`}</p>}
+      win={<p>{t`The first to bring all their pawns home wins.`}</p>}
     />
   );
 }

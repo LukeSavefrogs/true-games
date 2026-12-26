@@ -3,9 +3,9 @@ import type { GameOption, GameResult, MoveCheck, PlayerId, TurnBasedGame } from 
 import { MATCH_OPTION, matchWinner, newMatch, recordHand, type MatchProgress } from './match';
 import { shuffle } from '../random';
 
-export const BRISCOLA_SUITS = ['coppe', 'denari', 'spade', 'bastoni'] as const;
+export const BRISCOLA_SUITS = ['cups', 'coins', 'swords', 'clubs'] as const;
 export type BriscolaSuit = (typeof BRISCOLA_SUITS)[number];
-/** 1 = Ace, 2–7 = numbers, 8 = Jack (Fante), 9 = Knight (Cavallo), 10 = King (Re). */
+/** 1 = Ace, 2–7 = numbers, 8 = Jack, 9 = Knight, 10 = King. */
 export type BriscolaRank = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
 
 export interface BriscolaCard {
@@ -124,14 +124,14 @@ function deal(players: number, played: number): Omit<BriscolaState, 'players' | 
 
 const isOver = (s: BriscolaState) => s.table.length === 0 && s.hands.every((h) => h.length === 0);
 
-export const BRISCOLA_PLAYERS_ERROR = msg('La Briscola si gioca in 2 oppure in 4 (a coppie)');
+export const BRISCOLA_PLAYERS_ERROR = msg('Briscola is played by 2 or 4 (in pairs)');
 
 export const BRISCOLA_OPTIONS: readonly GameOption[] = [
   MATCH_OPTION,
   {
     id: 'showPoints',
-    label: msg('Punti visibili'),
-    description: msg('Mostra i punti presi durante la partita.'),
+    label: msg('Visible points'),
+    description: msg('Shows the points taken during the game.'),
     default: false,
   },
 ];
@@ -161,10 +161,10 @@ export const briscola: TurnBasedGame<BriscolaState, BriscolaMove> = {
   currentPlayer: (s) => (isOver(s) ? null : s.players[s.turn]),
 
   checkMove(s, move, player) {
-    if (isOver(s)) return fail(msg('La partita è finita'));
-    if (s.players[s.turn] !== player) return fail(msg('Non è il tuo turno'));
+    if (isOver(s)) return fail(msg('The game is over'));
+    if (s.players[s.turn] !== player) return fail(msg("It's not your turn"));
     const card = typeof move === 'object' && move !== null ? (move as { card?: unknown }).card : undefined;
-    if (typeof card !== 'object' || card === null) return fail(msg('Mossa non valida'));
+    if (typeof card !== 'object' || card === null) return fail(msg('Invalid move'));
     const { suit, rank } = card as { suit?: unknown; rank?: unknown };
     if (
       !BRISCOLA_SUITS.includes(suit as BriscolaSuit) ||
@@ -173,10 +173,10 @@ export const briscola: TurnBasedGame<BriscolaState, BriscolaMove> = {
       rank < 1 ||
       rank > 10
     ) {
-      return fail(msg('Carta non valida'));
+      return fail(msg('Invalid card'));
     }
     const c = { suit: suit as BriscolaSuit, rank: rank as BriscolaRank };
-    if (!s.hands[s.turn].some((h) => sameBriscolaCard(h, c))) return fail(msg('Non hai questa carta'));
+    if (!s.hands[s.turn].some((h) => sameBriscolaCard(h, c))) return fail(msg("You don't have this card"));
     return { ok: true, move: { card: c } };
   },
 

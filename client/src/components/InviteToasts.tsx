@@ -23,28 +23,28 @@ export function InviteToasts() {
               <b className="with-icon">
                 <Swords size={16} />{' '}
                 {invite.marathon
-                  ? t`${ph({ name })} ti sfida a una maratona`
+                  ? t`${ph({ name })} challenges you to a marathon`
                   : invite.tournament
-                    ? t`${ph({ name })} ti invita a un torneo di ${ph({ game })}`
+                    ? t`${ph({ name })} invites you to a ${ph({ game })} tournament`
                     : invite.team
-                      ? t`${ph({ name })} ti vuole in squadra a ${ph({ game })}`
-                      : t`${ph({ name })} ti sfida a ${ph({ game })}`}
+                      ? t`${ph({ name })} wants you on their team at ${ph({ game })}`
+                      : t`${ph({ name })} challenges you to ${ph({ game })}`}
               </b>
             </span>
             <span className="toast-actions">
               <Button
                 className="btn small primary"
                 disabled={playing}
-                title={playing ? t`Finisci prima la partita in corso` : undefined}
+                title={playing ? t`Finish the game in progress first` : undefined}
                 onClick={() => {
                   answerInvite(invite, true);
                   navigate(`/room/${invite.code}`);
                 }}
               >
-                <Check size={16} /> {t`Accetta`}
+                <Check size={16} /> {t`Accept`}
               </Button>
               <Button className="btn small" onClick={() => answerInvite(invite, false)}>
-                <X size={16} /> {t`Rifiuta`}
+                <X size={16} /> {t`Decline`}
               </Button>
             </span>
           </div>
@@ -54,10 +54,10 @@ export function InviteToasts() {
         <div className="toast">
           <span className="toast-text">
             {declined.map((name) => (
-              <span key={name}>{t`${ph({ name })} ha rifiutato l'invito`}</span>
+              <span key={name}>{t`${ph({ name })} declined the invite`}</span>
             ))}
           </span>
-          <Button className="icon-btn" onClick={dismissDeclined} aria-label={t`Chiudi`}>
+          <Button className="icon-btn" onClick={dismissDeclined} aria-label={t`Close`}>
             <X size={18} />
           </Button>
         </div>

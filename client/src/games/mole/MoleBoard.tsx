@@ -34,7 +34,7 @@ interface Props {
 /** The meadow: 3 × 3 holes, each a button. */
 export function MoleBoard({ holes, floats, onWhack, idle }: Props) {
   return (
-    <div className={idle ? 'mole-meadow idle' : 'mole-meadow'} role="group" aria-label={t`Prato con 9 buche`}>
+    <div className={idle ? 'mole-meadow idle' : 'mole-meadow'} role="group" aria-label={t`Meadow with 9 holes`}>
       {holes.map((c, i) => (
         <Hole key={i} index={i} critter={c} floats={floats} onWhack={onWhack} />
       ))}
@@ -45,13 +45,13 @@ export function MoleBoard({ holes, floats, onWhack, idle }: Props) {
 function kindName(kind: MoleKind) {
   switch (kind) {
     case 'mole':
-      return t`talpa`;
+      return t`mole`;
     case 'gold':
-      return t`talpa d'oro`;
+      return t`golden mole`;
     case 'helmet':
-      return t`talpa col casco`;
+      return t`mole with helmet`;
     case 'bunny':
-      return t`coniglio`;
+      return t`bunny`;
   }
 }
 
@@ -72,7 +72,7 @@ function Hole({
   if (critter) last.current = critter;
   const shown = critter ?? last.current;
   const up = critter !== null;
-  const label = up ? t`Buca ${index + 1}: ${kindName(critter.kind)}` : t`Buca ${index + 1}: vuota`;
+  const label = up ? t`Hole ${index + 1}: ${kindName(critter.kind)}` : t`Hole ${index + 1}: empty`;
   return (
     <Button
       className="mole-hole"

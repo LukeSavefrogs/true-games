@@ -21,20 +21,20 @@ const LESSONS: Lesson[] = [
   {
     rows: ['0 0 0 0', '2 0 0 0', '0 0 0 0', '0 0 0 0'],
     dir: 'right',
-    ask: msg`Scorri verso destra (o premi →): tutte le tessere scivolano fino al bordo.`,
-    done: msg`Visto? Dopo ogni mossa compare una nuova tessera, un 2 o a volte un 4.`,
+    ask: msg`Swipe right (or press →): every tile slides to the edge.`,
+    done: msg`See? After every move a new tile appears, a 2 or sometimes a 4.`,
   },
   {
     rows: ['0 0 0 0', '2 0 2 0', '0 0 0 0', '0 4 0 0'],
     dir: 'left',
-    ask: msg`Due tessere uguali che si scontrano si fondono in una sola: scorri verso sinistra per unire i due 2.`,
-    done: msg`2 + 2 = 4: il valore della nuova tessera si aggiunge al punteggio.`,
+    ask: msg`Two equal tiles that collide merge into one: swipe left to join the two 2s.`,
+    done: msg`2 + 2 = 4: the value of the new tile is added to your score.`,
   },
   {
     rows: ['0 8 0 0', '0 0 0 0', '0 8 0 0', '0 4 2 0'],
     dir: 'up',
-    ask: msg`Ora scorri verso l'alto per unire i due 8.`,
-    done: msg`Ottimo! Continua a fondere: 16, 32, 64… fino a 2048. Tieni la tessera più grande in un angolo e non riempire la griglia.`,
+    ask: msg`Now swipe up to join the two 8s.`,
+    done: msg`Great! Keep merging: 16, 32, 64… up to 2048. Keep the biggest tile in a corner and don't fill up the grid.`,
   },
 ];
 
@@ -109,32 +109,32 @@ export function Tutorial2048({ onClose }: { onClose: () => void }) {
     <Dialog title={t`Tutorial`} className="g2048-tutorial" onClose={onClose}>
       {lesson ? (
         <div className="stack center">
-          <p className="g2048-tutorial-step hint">{t`Passo ${step + 1} di ${LESSONS.length}`}</p>
+          <p className="g2048-tutorial-step hint">{t`Step ${step + 1} of ${LESSONS.length}`}</p>
           <p className="g2048-tutorial-text" aria-live="polite">
             {done ? tr(lesson.done) : tr(lesson.ask)}
           </p>
           <div className="g2048-tutorial-board">
-            <Board2048 tiles={tiles} onMove={move} small label={t`Griglia del tutorial`} />
+            <Board2048 tiles={tiles} onMove={move} small label={t`Tutorial grid`} />
             {!done && Arrow && (
               <span className={`g2048-tutorial-arrow to-${lesson.dir}`} aria-hidden>
                 <Arrow size={36} />
               </span>
             )}
           </div>
-          {wrong && !done && <p className="hint">{t`Non in quella direzione: segui la freccia.`}</p>}
+          {wrong && !done && <p className="hint">{t`Not that way: follow the arrow.`}</p>}
           {done && (
             <Button className="btn primary" autoFocus onClick={() => show(step + 1)}>
-              <Check size={18} /> {t`Avanti`}
+              <Check size={18} /> {t`Next`}
             </Button>
           )}
         </div>
       ) : (
         <div className="stack center">
           <p className="g2048-tutorial-text">
-            {t`Hai capito tutto! Se una mossa non ti convince, Annulla mossa la toglie (solo l'ultima). La partita finisce quando la griglia è piena e non si può più fondere niente.`}
+            {t`You've got it! If you don't like a move, Undo move takes it back (only the last one). The game ends when the grid is full and nothing can merge anymore.`}
           </p>
           <Button className="btn primary" autoFocus onClick={onClose}>
-            <Play size={18} /> {t`Gioca`}
+            <Play size={18} /> {t`Play`}
           </Button>
         </div>
       )}

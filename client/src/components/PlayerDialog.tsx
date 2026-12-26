@@ -39,13 +39,13 @@ export function PlayerDialog({
           <div>
             <h2>
               {player.name}
-              {player.you && player.name !== t`Tu` && <small> {t`(tu)`}</small>}
+              {player.you && player.name !== t`You` && <small> {t`(you)`}</small>}
               {player.host && <Crown size={16} className="crown" aria-label={t`Host`} />}
             </h2>
             <PlayerTitle id={player.title} />
             {player.connected === false && (
               <span className="muted with-icon">
-                <WifiOff size={14} /> {t`Scollegato`}
+                <WifiOff size={14} /> {t`Disconnected`}
               </span>
             )}
           </div>

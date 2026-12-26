@@ -46,17 +46,17 @@ export function ScopaLocal({ mode }: { mode: LocalMode }) {
   if (count === null) {
     const options = vsCpu
       ? [
-          { n: 2, label: t`1 avversario` },
-          { n: 4, label: t`3 CPU (in coppia con una)` },
+          { n: 2, label: t`1 opponent` },
+          { n: 4, label: t`3 CPUs (teamed with one)` },
         ]
       : [
-          { n: 2, label: t`2 giocatori` },
-          { n: 4, label: t`4 giocatori (a coppie)` },
+          { n: 2, label: t`2 players` },
+          { n: 4, label: t`4 players (in pairs)` },
         ];
     return (
       <div className="game-area">
         <div className="card stack center sp-setup">
-          <h2>{vsCpu ? t`Contro chi giochi?` : t`Quanti giocatori?`}</h2>
+          <h2>{vsCpu ? t`Who are you playing against?` : t`How many players?`}</h2>
           <GameOptionsForm defs={SCOPA_OPTIONS} values={rules} onChange={setRules} />
           {options.map(({ n, label }) => (
             <Button key={n} className="btn" onClick={() => setCount(n)}>
@@ -64,7 +64,7 @@ export function ScopaLocal({ mode }: { mode: LocalMode }) {
             </Button>
           ))}
           <p className="hint">
-            {t`Prendi le carte dalla tavola con una carta di pari valore o con una somma. Scope, carte, denari, settebello e primiera danno punti. Scegli sopra la durata: fino a 11 punti, una sola smazzata o al meglio di 3.`}
+            {t`Take cards from the table with a card of equal value or with a sum. Sweeps, cards, coins, settebello and primiera score points. Choose the length above: up to 11 points, a single hand or best of 3.`}
           </p>
         </div>
       </div>
@@ -72,7 +72,7 @@ export function ScopaLocal({ mode }: { mode: LocalMode }) {
   }
 
   const ids = vsCpu
-    ? ['tu', ...Array.from({ length: count - 1 }, (_, i) => `cpu${i + 1}`)]
+    ? ['you', ...Array.from({ length: count - 1 }, (_, i) => `cpu${i + 1}`)]
     : (marathon?.seats ?? Array.from({ length: count }, (_, i) => `p${i + 1}`));
   return (
     <SaveScope key={ids.join()} name="game">
@@ -97,14 +97,14 @@ function ScopaLocalGame({ ids, rules, vsCpu, onChange }: GameProps) {
 
   const isCpu = (id: PlayerId) => id.startsWith('cpu');
   const nameOf = (id: PlayerId) => {
-    if (id === 'tu') return t`Tu`;
+    if (id === 'you') return t`You`;
     if (isCpu(id)) return ids.length > 2 ? t`CPU ${ph({ n: id.slice(3) })}` : t`CPU`;
-    return t`Giocatore ${ph({ n: id.slice(1) })}`;
+    return t`Player ${ph({ n: id.slice(1) })}`;
   };
   const name = (seat: number) => nameOf(state.players[seat]);
 
   const current = scopaCurrent(state);
-  const viewer = vsCpu ? 'tu' : (current ?? revealed ?? state.players[0]);
+  const viewer = vsCpu ? 'you' : (current ?? revealed ?? state.players[0]);
   const view = scopaView(state, viewer);
   const finished = scopaOver(state);
   const summary = useSummary(view.summary, true, finished);
@@ -144,7 +144,7 @@ function ScopaLocalGame({ ids, rules, vsCpu, onChange }: GameProps) {
   return (
     <div className="game-area">
       <div className="scoreline">
-        <span>{t`Partite vinte`}</span>
+        <span>{t`Games won`}</span>
         {[0, 1].map((side) => (
           <span key={side}>
             {sideName(view, name, side)}: <b>{wins[teamKey(state, side)] ?? 0}</b>
@@ -156,13 +156,13 @@ function ScopaLocalGame({ ids, rules, vsCpu, onChange }: GameProps) {
         name={name}
         canPlay={!!current && !isCpu(current) && current === viewer && !covered}
         onMove={(m) => current && play(m, current)}
-        you={vsCpu ? 'tu' : undefined}
+        you={vsCpu ? 'you' : undefined}
         handCover={
           covered ? (
             <Button className="sp-cover" onClick={() => setRevealed(current)}>
               <Hand size={28} />
-              {t`Passa il dispositivo a ${ph({ name: current ? nameOf(current) : '' })}`}
-              <span className="hint">{t`Tocca qui quando sei pronto per vedere le tue carte`}</span>
+              {t`Pass the device to ${ph({ name: current ? nameOf(current) : '' })}`}
+              <span className="hint">{t`Tap here when you are ready to see your cards`}</span>
             </Button>
           ) : undefined
         }
@@ -170,7 +170,7 @@ function ScopaLocalGame({ ids, rules, vsCpu, onChange }: GameProps) {
       {!summary.open && (
         <TurnBanner
           current={current}
-          you={vsCpu ? 'tu' : undefined}
+          you={vsCpu ? 'you' : undefined}
           name={nameOf}
           color={(id) => sideColor(scopaSide(seatOf(id)))}
           paused={covered}
@@ -178,11 +178,9 @@ function ScopaLocalGame({ ids, rules, vsCpu, onChange }: GameProps) {
         />
       )}
       {summary.open && <SummaryDialog view={view} name={name} onClose={summary.close} />}
-      {result && <LocalEnd result={result} name={nameOf} you={vsCpu ? 'tu' : undefined} onRematch={rematch} />}
-      <SetupButton onClick={onChange}>
-        {vsCpu ? t`Cambia avversari o regole` : t`Cambia giocatori o regole`}
-      </SetupButton>
-      {vsCpu && <p className="hint">{t`Le partite contro la CPU non assegnano punti in classifica.`}</p>}
+      {result && <LocalEnd result={result} name={nameOf} you={vsCpu ? 'you' : undefined} onRematch={rematch} />}
+      <SetupButton onClick={onChange}>{vsCpu ? t`Change opponents or rules` : t`Change players or rules`}</SetupButton>
+      {vsCpu && <p className="hint">{t`Games against the CPU do not count towards the leaderboard.`}</p>}
     </div>
   );
 }

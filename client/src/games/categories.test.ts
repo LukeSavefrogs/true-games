@@ -18,6 +18,6 @@ describe('catalog sections', () => {
   it('can have a game in several sections', () => {
     expect(SECTION_IDS.filter((s) => inSection('memory', s))).toEqual(['all', 'arcade', 'casual', 'logic']);
     expect(SECTION_IDS.filter((s) => inSection('ludo', s))).toEqual(['all', 'board', 'cards-dice']);
-    expect(SECTION_IDS.filter((s) => inSection('segreti', s))).toEqual(['all', 'casual']);
+    expect(SECTION_IDS.filter((s) => inSection('papersecrets', s))).toEqual(['all', 'casual']);
   });
 });

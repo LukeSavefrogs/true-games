@@ -36,17 +36,17 @@ describe('account bodies', () => {
       const r = parse(registerBody, body);
       return r.ok ? null : r.error;
     };
-    expect(error({})).toBe('Il nome utente deve avere 3-20 caratteri tra lettere, numeri e _');
-    expect(error(['x'])).toBe('Il nome utente deve avere 3-20 caratteri tra lettere, numeri e _');
+    expect(error({})).toBe('The username must be 3-20 characters long: letters, numbers and _');
+    expect(error(['x'])).toBe('The username must be 3-20 characters long: letters, numbers and _');
     expect(error({ username: 'a b c', email: 'x', password: '' })).toBe(
-      'Il nome utente deve avere 3-20 caratteri tra lettere, numeri e _',
+      'The username must be 3-20 characters long: letters, numbers and _',
     );
-    expect(error({ username: 'anna', email: 'anna@', password: 'secret123' })).toBe('Email non valida');
-    expect(error({ username: 'anna', email: `${'a'.repeat(250)}@x.it`, password: 'secret123' })).toBe(
-      'Email non valida',
+    expect(error({ username: 'anna', email: 'anna@', password: 'secret123' })).toBe('Invalid email');
+    expect(error({ username: 'anna', email: `${'a'.repeat(250)}@x.it`, password: 'secret123' })).toBe('Invalid email');
+    expect(error({ username: 'anna', email: 'a@b.it', password: 7 })).toBe(
+      'The password must be at least 8 characters long',
     );
-    expect(error({ username: 'anna', email: 'a@b.it', password: 7 })).toBe('La password deve avere almeno 8 caratteri');
-    expect(error({ username: 'anna', email: 'a@b.it', password: 'x'.repeat(201) })).toBe('Password troppo lunga');
+    expect(error({ username: 'anna', email: 'a@b.it', password: 'x'.repeat(201) })).toBe('Password too long');
   });
 
   it('leaves an unknown language unset', () => {
@@ -80,17 +80,23 @@ describe('socket payloads', () => {
   it('reads lenient payloads with defaults', () => {
     expect(lenient(leaderboardPayload, undefined)).toEqual({ gameId: null, friends: false });
     expect(lenient(leaderboardPayload, { gameId: 4, friends: 'yes' })).toEqual({ gameId: null, friends: false });
-    expect(lenient(leaderboardPayload, { gameId: 'tris', friends: true })).toEqual({ gameId: 'tris', friends: true });
+    expect(lenient(leaderboardPayload, { gameId: 'tictactoe', friends: true })).toEqual({
+      gameId: 'tictactoe',
+      friends: true,
+    });
     expect(lenient(searchPayload, { query: 'x'.repeat(30) }).query).toHaveLength(20);
     expect(lenient(searchPayload, null).query).toBe('');
   });
 
   it('refuses invalid payloads', () => {
-    expect(payload(favoritePayload, { gameId: 'tris', favorite: true })).toEqual({ gameId: 'tris', favorite: true });
+    expect(payload(favoritePayload, { gameId: 'tictactoe', favorite: true })).toEqual({
+      gameId: 'tictactoe',
+      favorite: true,
+    });
     expect(payload(favoritePayload, { gameId: 'nope', favorite: true })).toBeNull();
-    expect(payload(favoritePayload, { gameId: 'tris', favorite: 1 })).toBeNull();
+    expect(payload(favoritePayload, { gameId: 'tictactoe', favorite: 1 })).toBeNull();
     expect(payload(recordsPayload, { gameId: 'sudoku' })).toEqual({ gameId: 'sudoku', level: null, friends: false });
-    expect(payload(recordsPayload, { gameId: 'tris' })).toBeNull();
+    expect(payload(recordsPayload, { gameId: 'tictactoe' })).toBeNull();
     expect(payload(soloPayload, { results: [] })).toBeNull();
     expect(payload(soloPayload, { results: Array(51).fill({}) })).toBeNull();
   });

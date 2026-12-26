@@ -28,7 +28,8 @@ export function AirHockeyTable({ frame, me, table, players = ['0', '1'], names, 
   const look = LOOKS[table];
   let goalText = '';
   if (flash)
-    goalText = flash.seat === me ? t`Gol!` : me >= 0 ? t`Gol subito!` : t`Gol di ${ph({ name: names[flash.seat] })}!`;
+    goalText =
+      flash.seat === me ? t`Goal!` : me >= 0 ? t`Goal conceded!` : t`${ph({ name: names[flash.seat] })} scores!`;
 
   return (
     <div className="ah-wrap">
@@ -38,14 +39,14 @@ export function AirHockeyTable({ frame, me, table, players = ['0', '1'], names, 
           id: players[i],
           color: look.mallets[i],
           value: score[i],
-          valueLabel: t`Gol`,
+          valueLabel: t`Goals`,
         }))}
         name={(id) => names[players.indexOf(id)]}
         you={me >= 0 ? players[me] : null}
       />
-      <span className="ah-target">{t`a ${ph({ n: target })} gol`}</span>
+      <span className="ah-target">{t`first to ${ph({ n: target })}`}</span>
       <div className="ah-stage">
-        <AirHockeyBoard frame={frame} seat={seat} table={table} onAim={onAim} label={t`Tavolo da air hockey`} />
+        <AirHockeyBoard frame={frame} seat={seat} table={table} onAim={onAim} label={t`Air hockey table`} />
         {notice && (
           <div className="ah-notice" role="status">
             {notice}

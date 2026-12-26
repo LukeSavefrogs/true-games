@@ -3,13 +3,13 @@ import { chessCell, chessMoves, type ChessPromotion, randomItem } from '@veropla
 import engineUrl from 'stockfish/bin/stockfish-19-lite-single.js?url';
 import wasmUrl from 'stockfish/bin/stockfish-19-lite-single.wasm?url';
 
-export type ChessLevel = 'facile' | 'media' | 'difficile';
+export type ChessLevel = 'easy' | 'medium' | 'hard';
 
 /** Stockfish's strength (Skill Level, 0–20) and thinking time per move at each level. */
 export const STOCKFISH_LEVELS: Record<ChessLevel, { skill: number; ms: number }> = {
-  facile: { skill: 0, ms: 150 },
-  media: { skill: 6, ms: 400 },
-  difficile: { skill: 15, ms: 900 },
+  easy: { skill: 0, ms: 150 },
+  medium: { skill: 6, ms: 400 },
+  hard: { skill: 15, ms: 900 },
 };
 
 /** How long the engine may take to download and start, and to answer beyond its thinking time. */

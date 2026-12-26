@@ -16,9 +16,9 @@ export function NameForm({ onDone, cta }: { onDone: (name: string) => void; cta?
   }
   return (
     <Form className="card stack" onSubmit={submit}>
-      <TextField label={t`Come ti chiami?`} value={name} maxLength={20} autoFocus onValueChange={setName} />
+      <TextField label={t`What's your name?`} value={name} maxLength={20} autoFocus onValueChange={setName} />
       <Button type="submit" className="btn primary" disabled={!name.trim()}>
-        {cta ?? t`Continua`}
+        {cta ?? t`Continue`}
       </Button>
     </Form>
   );

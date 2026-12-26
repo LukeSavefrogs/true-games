@@ -95,13 +95,13 @@ export function FiveDiceTable({ view, players, you, onMove, Rules }: Props) {
   const round = Math.min(FIVEDICE_ROUNDS, fiveDiceFilled(view.sheets[view.turn]) + (over ? 0 : 1));
 
   let hint: string;
-  if (over) hint = t`Partita finita`;
-  else if (rolling) hint = t`I dadi rotolano…`;
-  else if (!mine) hint = t`Tocca a ${ph({ name: nameOf(view.turn) })}…`;
-  else if (!view.rolls) hint = t`Tocca i dadi per lanciarli`;
-  else if (!rollsLeft) hint = t`Lanci finiti: tocca una casella per segnare i punti`;
-  else if (held.length === FIVEDICE_DICE) hint = t`Sblocca un dado per lanciare, oppure tocca una casella`;
-  else hint = t`Tocca i dadi da tenere, il vassoio per rilanciare`;
+  if (over) hint = t({ message: 'Game over', context: 'announcement' });
+  else if (rolling) hint = t`The dice are rolling…`;
+  else if (!mine) hint = t`${ph({ name: nameOf(view.turn) })}'s turn…`;
+  else if (!view.rolls) hint = t`Tap the dice to roll them`;
+  else if (!rollsLeft) hint = t`No rolls left: tap a box to score`;
+  else if (held.length === FIVEDICE_DICE) hint = t`Unlock a die to roll, or tap a box`;
+  else hint = t`Tap the dice to keep, the tray to roll again`;
 
   /** Your column stands out, bigger than the others. */
   const mineClass = (seat: number) => (seat === mySeat ? 'mine' : '');
@@ -117,7 +117,7 @@ export function FiveDiceTable({ view, players, you, onMove, Rules }: Props) {
     if (!preview) {
       return (
         <td className={mineClass(seat)}>
-          <span className="fd-free" aria-label={t`Libera`}>
+          <span className="fd-free" aria-label={t`Free`}>
             --
           </span>
         </td>
@@ -131,7 +131,7 @@ export function FiveDiceTable({ view, players, you, onMove, Rules }: Props) {
           className={`fd-pick ${points ? '' : 'zero'}`}
           disabled={!canScore}
           onClick={() => score(box)}
-          aria-label={t`Segna ${ph({ points })} punti in ${ph({ name })}`}
+          aria-label={t`Score ${ph({ points })} points in ${ph({ name })}`}
         >
           [ {points} ]
         </Button>
@@ -146,7 +146,7 @@ export function FiveDiceTable({ view, players, you, onMove, Rules }: Props) {
           <Button
             className="fd-info"
             onClick={() => setHelp(box)}
-            aria-label={t`Com'è fatta: ${ph({ name: tr(BOX_NAMES[box]) })}`}
+            aria-label={t`What it looks like: ${ph({ name: tr(BOX_NAMES[box]) })}`}
           >
             {tr(BOX_NAMES[box])} <Info size={14} />
           </Button>
@@ -165,7 +165,7 @@ export function FiveDiceTable({ view, players, you, onMove, Rules }: Props) {
           color: fiveDiceColor(seat),
           active: seat === view.turn && !over,
           value: totals[seat].total,
-          valueLabel: t`Punteggio: ${ph({ total: totals[seat].total })}`,
+          valueLabel: t`Score: ${ph({ total: totals[seat].total })}`,
         }))}
         name={(id) => nameOf(view.players.indexOf(id))}
         you={you}
@@ -174,7 +174,7 @@ export function FiveDiceTable({ view, players, you, onMove, Rules }: Props) {
         <table className={`fd-sheet cols-${n}`}>
           <thead>
             <tr>
-              <th scope="col">{t`Combinazione`}</th>
+              <th scope="col">{t`Combination`}</th>
               {columns.map((seat) => (
                 <th
                   key={seat}
@@ -185,10 +185,10 @@ export function FiveDiceTable({ view, players, you, onMove, Rules }: Props) {
                   <Button
                     className="fd-who"
                     onClick={() => setWho(seat)}
-                    aria-label={t`Informazioni su ${ph({ name: nameOf(seat) })}`}
+                    aria-label={t`About ${ph({ name: nameOf(seat) })}`}
                   >
                     {seat === mySeat ? (
-                      t`Tu`
+                      t`You`
                     ) : (
                       <SeatLabel id={view.players[seat]} name={nameOf(seat)} color={fiveDiceColor(seat)} />
                     )}
@@ -216,7 +216,7 @@ export function FiveDiceTable({ view, players, you, onMove, Rules }: Props) {
             {rows(FIVEDICE_LOWER)}
             {view.extraFives.some(Boolean) && (
               <tr className="bonus">
-                <th scope="row">{t`Altri 5 Dice (+${ph({ extra: FIVEDICE_POINTS.extraFive })})`}</th>
+                <th scope="row">{t`More 5 Dice (+${ph({ extra: FIVEDICE_POINTS.extraFive })})`}</th>
                 {columns.map((seat) => (
                   <td key={seat} className={mineClass(seat)}>
                     {totals[seat].extra ? `+${totals[seat].extra}` : ''}
@@ -227,7 +227,7 @@ export function FiveDiceTable({ view, players, you, onMove, Rules }: Props) {
           </tbody>
           <tfoot>
             <tr>
-              <th scope="row">{t`TOTALE`}</th>
+              <th scope="row">{t`TOTAL`}</th>
               {columns.map((seat) => (
                 <td key={seat} className={mineClass(seat)}>
                   {totals[seat].total}
@@ -248,10 +248,10 @@ export function FiveDiceTable({ view, players, you, onMove, Rules }: Props) {
         </p>
         <p className="fd-round">
           <span>
-            {t`Turno`} <b>{t`${ph({ round })} / ${ph({ rounds: FIVEDICE_ROUNDS })}`}</b>
+            {t`Turn`} <b>{t`${ph({ round })} / ${ph({ rounds: FIVEDICE_ROUNDS })}`}</b>
           </span>
           <span className="with-icon">
-            {t`Lanci: ${ph({ rolls: view.rolls })} di ${ph({ max: FIVEDICE_ROLLS })}`}
+            {t`Rolls: ${ph({ rolls: view.rolls })} of ${ph({ max: FIVEDICE_ROLLS })}`}
             <span className="fd-dots" aria-hidden>
               {Array.from({ length: FIVEDICE_ROLLS }, (_, i) => (
                 <i key={i} className={i < view.rolls ? 'on' : ''} />
@@ -260,7 +260,7 @@ export function FiveDiceTable({ view, players, you, onMove, Rules }: Props) {
           </span>
         </p>
         {extra && (
-          <p className="fd-extra">{t`Un altro 5 Dice: +${ph({ extra: FIVEDICE_POINTS.extraFive })} punti, in qualunque casella lo segni`}</p>
+          <p className="fd-extra">{t`Another 5 Dice: +${ph({ extra: FIVEDICE_POINTS.extraFive })} points, whatever box you put it in`}</p>
         )}
         <div className="fd-dice">
           {dice
@@ -283,7 +283,7 @@ export function FiveDiceTable({ view, players, you, onMove, Rules }: Props) {
         </div>
         {/* The tray is the button; this one is for the keyboard and screen readers. */}
         <Button className="fd-sr" disabled={!canRoll} onClick={(e) => (e.stopPropagation(), roll())}>
-          {view.rolls ? t`Rilancia i dadi non bloccati` : t`Lancia i dadi`}
+          {view.rolls ? t`Roll the unlocked dice again` : t`Roll the dice`}
         </Button>
       </div>
 
@@ -304,16 +304,16 @@ export function FiveDiceTable({ view, players, you, onMove, Rules }: Props) {
           onClose={() => setWho(null)}
         >
           <dl>
-            <dt>{t`Totale`}</dt>
+            <dt>{t`Total`}</dt>
             <dd>{totals[who].total}</dd>
-            <dt>{t`Numeri`}</dt>
+            <dt>{t`Numbers`}</dt>
             <dd>
               {totals[who].upper} / {FIVEDICE_POINTS.upperTarget}
               {totals[who].bonus > 0 && ` (+${totals[who].bonus})`}
             </dd>
-            <dt>{t`Combinazioni`}</dt>
+            <dt>{t`Combinations`}</dt>
             <dd>{totals[who].lower + totals[who].extra}</dd>
-            <dt>{t`Caselle segnate`}</dt>
+            <dt>{t`Boxes filled`}</dt>
             <dd>
               {fiveDiceFilled(view.sheets[who])} / {FIVEDICE_ROUNDS}
             </dd>

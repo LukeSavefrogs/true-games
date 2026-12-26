@@ -43,11 +43,11 @@ const state = (over: Partial<RubamazzoState>): RubamazzoState => ({
 describe('rubamazzo cards', () => {
   it('encodes rank and suit', () => {
     expect(cardRank(0)).toBe(1);
-    expect(cardSuit(0)).toBe('denari');
+    expect(cardSuit(0)).toBe('coins');
     expect(cardRank(15)).toBe(6);
-    expect(cardSuit(15)).toBe('coppe');
+    expect(cardSuit(15)).toBe('cups');
     expect(cardRank(39)).toBe(10);
-    expect(cardSuit(39)).toBe('bastoni');
+    expect(cardSuit(39)).toBe('clubs');
   });
 
   it('finds triples', () => {
@@ -104,19 +104,19 @@ describe('rubamazzo rules', () => {
     const s = state({ hands: [[card(5), card(2)], [card(9)]], table: [card(5, 1)], piles: [[], [card(2, 3)]] });
     expect(rubamazzo.checkMove(s, { card: card(9), action: 'drop' }, 'a')).toEqual({
       ok: false,
-      error: 'Non hai questa carta',
+      error: "You don't have this card",
     });
     expect(rubamazzo.checkMove(s, { card: card(5), action: 'drop' }, 'a')).toEqual({
       ok: false,
-      error: 'Con questa carta devi prendere',
+      error: 'With this card you must capture',
     });
     expect(rubamazzo.checkMove(s, { card: card(2), action: 'drop' }, 'a')).toEqual({
       ok: false,
-      error: 'Con questa carta devi rubare un mazzetto',
+      error: 'With this card you must steal a pile',
     });
     expect(rubamazzo.checkMove(s, { card: card(5), action: 'take', target: card(5, 1) }, 'b')).toEqual({
       ok: false,
-      error: 'Non è il tuo turno',
+      error: "It's not your turn",
     });
   });
 

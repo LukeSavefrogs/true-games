@@ -6,8 +6,9 @@ import { useNavigate } from 'react-router';
 import { Choice } from './ui/Choice';
 import { onlineGameList } from '../games';
 import { getLang, tError, tr } from '../i18n';
+import { leaveGame } from '../net/activeGame';
 import { inviteFriend } from '../net/friends';
-import { leaveRoom, request } from '../net/socket';
+import { request } from '../net/socket';
 import { Dialog } from './Dialog';
 import { GameOptionsForm } from './GameOptionsForm';
 import { useSuspendedConfirm } from './SuspendedGuard';
@@ -20,7 +21,7 @@ export const hasTeams = (gameId: GameId, options?: GameOptions) => {
   return !!game.teams?.(game.maxPlayers, options);
 };
 
-/** Starting values of a game's variants: words in your language (L'Impiccato). */
+/** Starting values of a game's variants: words in your language (Hangman). */
 function startOptions(gameId: GameId): GameOptions {
   const game = getGame(gameId);
   const options = defaultOptions(game.options);
@@ -60,7 +61,7 @@ export function ChallengeDialog({ friend, you, onClose }: { friend: UserCard; yo
     const invited = set.ok ? await inviteFriend(friend.id, team) : tError(set);
     setBusy(false);
     if (invited) {
-      leaveRoom();
+      leaveGame(created.code);
       return setError(invited);
     }
     navigate(`/room/${created.code}`);
@@ -68,11 +69,11 @@ export function ChallengeDialog({ friend, you, onClose }: { friend: UserCard; yo
 
   const game = getGame(gameId);
   return (
-    <Dialog title={t`Sfida ${ph({ name: friend.name })}`} className="challenge-modal" onClose={onClose}>
-      <p className="hint">{t`Scegli il gioco: creiamo la stanza e ${ph({ name: friend.name })} riceve l'invito.`}</p>
+    <Dialog title={t`Challenge ${ph({ name: friend.name })}`} className="challenge-modal" onClose={onClose}>
+      <p className="hint">{t`Pick the game: we create the room and ${ph({ name: friend.name })} gets the invite.`}</p>
       <Choice
         className="chips challenge-games"
-        label={t`Gioco`}
+        label={t`Game`}
         options={onlineGameList.map((g) => ({
           value: g.id,
           label: (
@@ -88,9 +89,9 @@ export function ChallengeDialog({ friend, you, onClose }: { friend: UserCard; yo
       {hasTeams(gameId, options) && (
         <SwitchRow checked={team} onChange={setTeam}>
           <span className="with-icon">
-            <Users size={16} /> {t`Gioca in squadra con me`}
+            <Users size={16} /> {t`Play on my team`}
           </span>
-          <small className="muted">{t`Nella partita a coppie siete compagni: invitate poi gli avversari.`}</small>
+          <small className="muted">{t`You are partners in the team game: then invite the opponents.`}</small>
         </SwitchRow>
       )}
       {error && <p className="error">{error}</p>}
@@ -100,7 +101,7 @@ export function ChallengeDialog({ friend, you, onClose }: { friend: UserCard; yo
         disabled={busy}
         focusableWhenDisabled
       >
-        <Send size={18} /> {t`Invia l'invito`}
+        <Send size={18} /> {t`Send the invite`}
       </Button>
       {/* Inside the challenge, so closing this doesn't close it too. */}
       {suspended.dialog}

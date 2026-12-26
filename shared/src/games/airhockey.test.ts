@@ -117,18 +117,15 @@ describe('airhockey', () => {
     expect(airHockeyView(s, null).me).toBe(-1);
   });
 
-  it.each<AirHockeyLevel>(['facile', 'media', 'difficile'])(
-    'the computer (%s) keeps the mallet in its half',
-    (level) => {
-      vi.spyOn(Math, 'random').mockReturnValue(0.5);
-      let s = inPlay(0.5, 0.5, 0.4, -1);
-      const cpu = airHockeyCpuInit();
-      for (let i = 0; i < 120; i++) {
-        const now = s.at + 16;
-        s = airHockeyAdvance(airHockeyCpuAim(s, 1, level, cpu, now, 0.016), now);
-        expect(s.mallets[1].y).toBeLessThanOrEqual(AH_H / 2 - AH_MALLET_R + 1e-9);
-      }
-      vi.restoreAllMocks();
-    },
-  );
+  it.each<AirHockeyLevel>(['easy', 'medium', 'hard'])('the computer (%s) keeps the mallet in its half', (level) => {
+    vi.spyOn(Math, 'random').mockReturnValue(0.5);
+    let s = inPlay(0.5, 0.5, 0.4, -1);
+    const cpu = airHockeyCpuInit();
+    for (let i = 0; i < 120; i++) {
+      const now = s.at + 16;
+      s = airHockeyAdvance(airHockeyCpuAim(s, 1, level, cpu, now, 0.016), now);
+      expect(s.mallets[1].y).toBeLessThanOrEqual(AH_H / 2 - AH_MALLET_R + 1e-9);
+    }
+    vi.restoreAllMocks();
+  });
 });

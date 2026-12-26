@@ -97,21 +97,21 @@ export function ChessTable({
   const shared = you === undefined;
 
   const notices: string[] = [];
-  if (!over && view.check) notices.push(t`Scacco!`);
-  if (!over && wrong === view.moves) notices.push(t`Mossa non valida`);
-  if (!over && view.last?.promo) notices.push(t`Pedone promosso!`);
-  if (!over && view.last?.castle) notices.push(t`Arrocco`);
+  if (!over && view.check) notices.push(t`Check!`);
+  if (!over && wrong === view.moves) notices.push(t`Invalid move`);
+  if (!over && view.last?.promo) notices.push(t`Pawn promoted!`);
+  if (!over && view.last?.castle) notices.push(t`Castling`);
   if (over && view.end) {
     const end = {
-      checkmate: t`Scacco matto!`,
-      stalemate: t`Patta per stallo: nessuna mossa possibile senza essere sotto scacco`,
-      repetition: t`Patta: stessa posizione ripetuta tre volte`,
-      fifty: t`Patta: ${CHESS_QUIET_MOVES} mosse a testa senza catture né pedoni mossi`,
-      material: t`Patta: pezzi insufficienti per dare scacco matto`,
-      time: t`Tempo scaduto!`,
-      timeDraw: t`Tempo scaduto, ma l'avversario non può dare scacco matto: patta`,
-      agreement: t`Patta per accordo`,
-      resign: t`${ph({ name: name(view.players[view.winners![0] === 0 ? 1 : 0]) })} abbandona`,
+      checkmate: t`Checkmate!`,
+      stalemate: t`Stalemate: a draw, no legal move and not in check`,
+      repetition: t`Draw: same position three times`,
+      fifty: t`Draw: ${CHESS_QUIET_MOVES} moves each with no captures or pawn moves`,
+      material: t`Draw: not enough pieces to checkmate`,
+      time: t`Time's up!`,
+      timeDraw: t`Time's up, but the opponent can't checkmate: draw`,
+      agreement: t`Draw by agreement`,
+      resign: t`${ph({ name: name(view.players[view.winners![0] === 0 ? 1 : 0]) })} gives up`,
     } as const;
     notices.push(end[view.end]);
   }
@@ -154,7 +154,7 @@ export function ChessTable({
           value: view.clockLeft ? (
             <TimerChip
               seconds={clock(i)}
-              label={t`Tempo di ${ph({ name: name(id) })}`}
+              label={t`${ph({ name: name(id) })}'s time`}
               active={i === view.turn && !over}
             />
           ) : undefined,
@@ -168,7 +168,7 @@ export function ChessTable({
           const taken = lost(view.board, other);
           const ahead = material(view.board, side) - material(view.board, other);
           return (
-            <span key={side} className="chess-taken" aria-label={t`Pezzi catturati`}>
+            <span key={side} className="chess-taken" aria-label={t`Captured pieces`}>
               {taken.length > 0 && <PieceImg piece={pieceOf('k', side)} className="chess-badge" />}
               {taken.map((p, k) => (
                 <PieceImg key={k} piece={p} />
@@ -181,7 +181,7 @@ export function ChessTable({
       {extra}
       {!over && (
         <p className="status with-icon">
-          {status ?? (current === you ? t`Tocca a te` : t`Tocca a ${ph({ name: name(current!) })}`)}
+          {status ?? (current === you ? t`Your turn` : t`${ph({ name: name(current!) })}'s turn`)}
           <PieceImg piece={pieceOf('k', view.turn)} className="chess-badge" />
         </p>
       )}
@@ -191,14 +191,14 @@ export function ChessTable({
       {offerer !== null && !over && (
         <div className="chess-offer" role="status">
           <Handshake size={18} aria-hidden />
-          <span>{t`${ph({ name: name(view.players[offerer]) })} propone la patta`}</span>
+          <span>{t`${ph({ name: name(view.players[offerer]) })} offers a draw`}</span>
           {canAnswer && (
             <>
               <Button className="btn small primary" onClick={() => onDraw!('accept', responder!)}>
-                {t`Accetta`}
+                {t`Accept`}
               </Button>
               <Button className="btn small" onClick={() => onDraw!('decline', responder!)}>
-                {t`Rifiuta`}
+                {t`Decline`}
               </Button>
             </>
           )}
@@ -217,19 +217,19 @@ export function ChessTable({
         <div className="row chess-actions">
           {canOffer && canPlay && (
             <Button className="btn small" onClick={() => onDraw!('offer', view.turn)}>
-              <Handshake size={16} aria-hidden /> {t`Proponi la patta`}
+              <Handshake size={16} aria-hidden /> {t`Offer a draw`}
             </Button>
           )}
           {resignSide !== null && (
             <Button className="btn small" onClick={() => setResigning(resignSide)}>
-              <Flag size={16} aria-hidden /> {t`Abbandona`}
+              <Flag size={16} aria-hidden /> {t`Give up`}
             </Button>
           )}
         </div>
       ) : null}
       {view.log.length > 0 && (
         <details className="chess-log">
-          <summary>{t`Mosse giocate (${ph({ n: view.log.length })})`}</summary>
+          <summary>{t`Moves played (${ph({ n: view.log.length })})`}</summary>
           <ol>
             {pairs.map((p, i) => (
               <li key={i}>
@@ -246,13 +246,9 @@ export function ChessTable({
           if (resigning !== null) onResign!(resigning);
           setResigning(null);
         }}
-        message={
-          resigning === null
-            ? ''
-            : t`Abbandonando, la vittoria va a ${ph({ name: name(view.players[1 - resigning]) })}.`
-        }
+        message={resigning === null ? '' : t`If you give up, ${ph({ name: name(view.players[1 - resigning]) })} wins.`}
         hint={null}
-        leaveLabel={t`Abbandona`}
+        leaveLabel={t`Give up`}
       />
       <TurnBanner
         idle={SLOW_IDLE}

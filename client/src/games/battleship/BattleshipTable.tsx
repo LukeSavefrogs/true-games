@@ -49,7 +49,7 @@ export function BattleshipTable({ view, name, you, tagYou = false, canFire, onFi
       you={tagYou ? you : null}
     />
   );
-  const mapLine = <p className="hint">{t`Mappa: ${ph({ map: tr(BATTLESHIP_MAP_NAMES[view.map]) })}`}</p>;
+  const mapLine = <p className="hint">{t`Map: ${ph({ map: tr(BATTLESHIP_MAP_NAMES[view.map]) })}`}</p>;
 
   if (view.placing) {
     const mine = me >= 0 && !view.seas[me].ready;
@@ -59,14 +59,14 @@ export function BattleshipTable({ view, name, you, tagYou = false, canFire, onFi
         {players}
         {extra}
         {mapLine}
-        <TimerChip seconds={timeLeft} label={t`Tempo per schierare la flotta`} />
+        <TimerChip seconds={timeLeft} label={t`Time to deploy the fleet`} />
         {mine ? (
           <FleetPlacement land={view.land} onDone={onPlace} />
         ) : (
           <p className="status">
             {waiting.length === 1
-              ? t`${ph({ name: name(waiting[0]) })} sta schierando la flotta…`
-              : t`I giocatori stanno schierando la flotta…`}
+              ? t`${ph({ name: name(waiting[0]) })} is deploying their fleet…`
+              : t`The players are deploying their fleets…`}
           </p>
         )}
       </>
@@ -83,18 +83,15 @@ export function BattleshipTable({ view, name, you, tagYou = false, canFire, onFi
     const where = cellName(last.cell);
     const what =
       last.sunk === 0
-        ? t`Colpita e affondata!`
+        ? t`Hit and sunk!`
         : last.sunk
-          ? plural(last.sunk, {
-              one: 'Colpita e affondata! (nave da # casella)',
-              other: 'Colpita e affondata! (nave da # caselle)',
-            })
+          ? plural(last.sunk, { one: 'Hit and sunk! (# cell ship)', other: 'Hit and sunk! (# cell ship)' })
           : last.hit
-            ? t`Colpito!`
-            : t`Acqua.`;
+            ? t`Hit!`
+            : t`Miss.`;
     notice = last.auto
-      ? t`Tempo scaduto: ${ph({ name: shooter })} spara a caso in ${ph({ where })}. ${ph({ what })}`
-      : t`${ph({ name: shooter })} spara in ${ph({ where })}: ${ph({ what })}`;
+      ? t`Time's up: ${ph({ name: shooter })} fires at random at ${ph({ where })}. ${ph({ what })}`
+      : t`${ph({ name: shooter })} fires at ${ph({ where })}: ${ph({ what })}`;
   }
 
   return (
@@ -103,8 +100,8 @@ export function BattleshipTable({ view, name, you, tagYou = false, canFire, onFi
       {extra}
       {!over && (
         <p className="status with-icon">
-          {current === you ? t`Tocca a te: spara!` : t`Tocca a ${ph({ name: name(current!) })}`}
-          <TimerChip seconds={timeLeft} label={t`Tempo per il tiro`} />
+          {current === you ? t`Your turn: fire!` : t`${ph({ name: name(current!) })}'s turn`}
+          <TimerChip seconds={timeLeft} label={t`Time for the shot`} />
         </p>
       )}
       <p className="bs-notice" aria-live="polite">
@@ -112,7 +109,7 @@ export function BattleshipTable({ view, name, you, tagYou = false, canFire, onFi
       </p>
       <div className="bs-seas">
         <section className="bs-sea">
-          <h3>{me >= 0 ? t`Mare avversario` : t`Mare di ${ph({ name: name(view.players[target]) })}`}</h3>
+          <h3>{me >= 0 ? t`Enemy sea` : t`${ph({ name: name(view.players[target]) })}'s sea`}</h3>
           <SeaGrid
             land={view.land}
             ships={view.seas[target].ships}
@@ -120,20 +117,20 @@ export function BattleshipTable({ view, name, you, tagYou = false, canFire, onFi
             last={last?.by === own ? last.cell : null}
             onCell={canFire ? onFire : undefined}
             canTap={(c) => !view.land[c] && !view.seas[target].shots.some((s) => s.cell === c)}
-            label={t`Mare avversario`}
+            label={t`Enemy sea`}
             tone="attack"
             halo={current === view.players[own] ? COLORS[own] : undefined}
           />
           <Afloat sea={view.seas[target]} />
         </section>
         <section className="bs-sea">
-          <h3>{me >= 0 ? t`La tua flotta` : t`Mare di ${ph({ name: name(view.players[own]) })}`}</h3>
+          <h3>{me >= 0 ? t`Your fleet` : t`${ph({ name: name(view.players[own]) })}'s sea`}</h3>
           <SeaGrid
             land={view.land}
             ships={view.seas[own].ships}
             shots={view.seas[own].shots}
             last={last?.by === target ? last.cell : null}
-            label={me >= 0 ? t`La tua flotta` : t`Mare di ${ph({ name: name(view.players[own]) })}`}
+            label={me >= 0 ? t`Your fleet` : t`${ph({ name: name(view.players[own]) })}'s sea`}
             halo={current === view.players[target] ? COLORS[target] : undefined}
             small={me >= 0}
           />

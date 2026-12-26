@@ -5,7 +5,7 @@ import { formatter } from '@lingui/format-po';
 /*
  * Translations (see src/i18n). The client uses the Lingui macros; shared and
  * server can't (they also run without a build step), so their texts are
- * marked with the plain `msg()` of @veroplay/shared and use the Italian text
+ * marked with the plain `msg()` of @veroplay/shared and use the English text
  * as message id: `plainMsgExtractor` collects them.
  */
 
@@ -23,9 +23,9 @@ const plainMsgExtractor: ExtractorType = {
 };
 
 export default defineConfig({
-  sourceLocale: 'it',
+  sourceLocale: 'en',
   locales: ['it', 'en', 'es'],
-  fallbackLocales: { default: 'it' },
+  fallbackLocales: { default: 'en' },
   catalogs: [
     {
       path: '<rootDir>/src/i18n/locales/{locale}',

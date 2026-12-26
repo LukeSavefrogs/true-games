@@ -4,8 +4,8 @@ import { LUDO_BASE, LUDO_HOME, LUDO_LAST_TRACK, ludoSquare } from '@veroplay/sha
 /** [row, column] on a 15×15 grid */
 export type Cell = [number, number];
 
-/** Italian keys: translate with t() at render. */
-export const COLOR_NAMES = [msg`Rosso`, msg`Verde`, msg`Giallo`, msg`Blu`] as const;
+/** English keys: translate with t() at render. */
+export const COLOR_NAMES = [msg`Red`, msg`Green`, msg`Yellow`, msg`Blue`] as const;
 
 /** Shared clockwise track, starting from color 0's start square. */
 export const TRACK: Cell[] = [

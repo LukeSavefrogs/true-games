@@ -24,22 +24,22 @@ export function LeaveGameDialog({ open, title, onLeave, onStay, message, hint, l
   if (!open) return null;
   return (
     // Esc and a tap outside keep playing.
-    <Window label={title ?? t`Abbandonare la partita?`} alert initialFocus={stay} onClose={onStay}>
+    <Window label={title ?? t`Leave the game?`} alert initialFocus={stay} onClose={onStay}>
       <div className="stack">
-        <h2>{title ?? t`Abbandonare la partita?`}</h2>
-        <p>{message ?? t`Se esci, la partita viene interrotta per tutti i giocatori.`}</p>
+        <h2>{title ?? t`Leave the game?`}</h2>
+        <p>{message ?? t`If you leave, the game is interrupted for every player.`}</p>
         {hint !== null && (
           <p className="hint">
             {hint ??
-              t`Puoi aprire la classifica o le altre pagine dal menu in alto senza interromperla: potrai sempre tornarci.`}
+              t`You can open the leaderboard or other pages from the menu at the top without interrupting it: you can always come back.`}
           </p>
         )}
         <div className="row">
           <Button ref={stay} className="btn grow" onClick={onStay}>
-            {t`Continua a giocare`}
+            {t`Keep playing`}
           </Button>
           <Button className="btn danger grow" onClick={onLeave}>
-            <LogOut size={18} /> {leaveLabel ?? t`Esci`}
+            <LogOut size={18} /> {leaveLabel ?? t`Leave`}
           </Button>
         </div>
       </div>

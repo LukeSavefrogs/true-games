@@ -62,10 +62,10 @@ describe('memory', () => {
     const label = (id: string, value: string) =>
       MEMORY_OPTIONS.find((o) => o.id === id)!.choices!.find((c) => c.value === value)!.label;
     for (const [value, [c, r]] of Object.entries(MEMORY_SIZES)) {
-      expect(label('size', value)).toContain(`${c}×${r}, ${(c * r) / 2} coppie`);
+      expect(label('size', value)).toContain(`${c}×${r}, ${(c * r) / 2} pairs`);
     }
-    expect(label('timer', 'turn15')).toContain(`${MEMORY_TURN_SECONDS.turn15} secondi`);
-    expect(label('timer', 'turn30')).toContain(`${MEMORY_TURN_SECONDS.turn30} secondi`);
+    expect(label('timer', 'turn15')).toContain(`${MEMORY_TURN_SECONDS.turn15} seconds`);
+    expect(label('timer', 'turn30')).toContain(`${MEMORY_TURN_SECONDS.turn30} seconds`);
   });
 
   it('keeps the turn after a pair in the classic rules', () => {

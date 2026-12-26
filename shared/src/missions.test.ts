@@ -102,7 +102,7 @@ describe('daily missions', () => {
   it('counts a game first played alone as added online when its online mode came', () => {
     expect(ONLINE_ADDED_AT.sudoku).toBe(ONLINE_SINCE.sudoku);
     expect(Date.parse(ONLINE_SINCE.sudoku!)).toBeGreaterThan(Date.parse(ADDED_AT.sudoku));
-    expect(ONLINE_ADDED_AT.tris).toBe(ADDED_AT.tris);
+    expect(ONLINE_ADDED_AT.tictactoe).toBe(ADDED_AT.tictactoe);
   });
 
   it('gives three missions, the same all day', () => {
@@ -134,14 +134,14 @@ describe('daily missions', () => {
 
   it('asks for a game only from the day after its release', () => {
     const third = (day: string) =>
-      dailyMissions(day, { tris: '2027-01-01T10:00:00+01:00', ludo: '2027-01-05T00:30:00+01:00' })[2].id;
+      dailyMissions(day, { tictactoe: '2027-01-01T10:00:00+01:00', ludo: '2027-01-05T00:30:00+01:00' })[2].id;
     // 00:30 in Rome is still 4 January in UTC: ludo joins on the 5th.
     const days = Array.from({ length: 60 }, (_, i) => new Date(Date.UTC(2027, 0, 2 + i)).toISOString().slice(0, 10));
     for (const day of days.filter((d) => d < '2027-01-05')) expect(third(day)).not.toMatch(/play-ludo$/);
     expect(days.some((d) => third(d).endsWith('play-ludo'))).toBe(true);
     // Released at 23:30 UTC, it may go live after midnight: it waits a day more.
     const late = (day: string) =>
-      dailyMissions(day, { tris: '2027-01-01T10:00:00+01:00', ludo: '2027-01-04T23:30:00Z' })[2].id;
+      dailyMissions(day, { tictactoe: '2027-01-01T10:00:00+01:00', ludo: '2027-01-04T23:30:00Z' })[2].id;
     for (const day of days.filter((d) => d < '2027-01-06')) expect(late(day)).not.toMatch(/play-ludo$/);
     // A game released later on the day of the fix doesn't change that day either.
     const fixDay = { ...ONLINE, newgame: '2026-12-14T23:30:00+01:00' } as typeof ONLINE;
@@ -168,11 +168,14 @@ describe('daily missions', () => {
   });
 
   it('counts only the games of the day', () => {
-    const records = [game('tris', 'win', 60, '2026-12-12 23:59:59'), game('tris', 'win', 60, `${DAY} 00:00:01`)];
+    const records = [
+      game('tictactoe', 'win', 60, '2026-12-12 23:59:59'),
+      game('tictactoe', 'win', 60, `${DAY} 00:00:01`),
+    ];
     const daily = evaluateMissions(records, 0, DAY).filter((m) => m.category === 'daily');
     for (const m of daily) {
       if (m.goal.kind === 'games' || m.goal.kind === 'wins')
-        expect(m.current).toBe(m.goal.gameId && m.goal.gameId !== 'tris' ? 0 : 1);
+        expect(m.current).toBe(m.goal.gameId && m.goal.gameId !== 'tictactoe' ? 0 : 1);
       if (m.goal.kind === 'variety') expect(m.current).toBe(1);
       if (m.goal.kind === 'playtime') expect(m.current).toBe(1);
     }
@@ -186,11 +189,11 @@ describe('achievements', () => {
     expect(m.get('wins-20')).toMatchObject({ current: 20, target: 20, done: true });
     expect(m.get('wins-30')).toMatchObject({ current: 25, target: 30, done: false });
     expect(m.get('master-scopa')?.done).toBe(true);
-    expect(m.get('master-tris')).toMatchObject({ current: 0, done: false });
+    expect(m.get('master-tictactoe')).toMatchObject({ current: 0, done: false });
   });
 
   it('counts masteries and past daily missions', () => {
-    const records = ['tris', 'scopa', 'ludo'].flatMap((g) => Array.from({ length: 10 }, () => game(g, 'win')));
+    const records = ['tictactoe', 'scopa', 'ludo'].flatMap((g) => Array.from({ length: 10 }, () => game(g, 'win')));
     expect(byId(records).get('masters-3')?.done).toBe(true);
     expect(byId([], 29).get('dailies-30')).toMatchObject({ current: 29, done: false });
     expect(byId([], 30).get('dailies-30')?.done).toBe(true);
@@ -218,12 +221,12 @@ describe('timed challenges', () => {
 
   it('counts games saved without their rules, and games with no length rules', () => {
     expect(byId([{ ...game('scopa', 'win', 60), options: null }]).get('fast-scopa')?.done).toBe(true);
-    expect(countsForChallenge('tris', {})).toBe(true);
+    expect(countsForChallenge('tictactoe', {})).toBe(true);
     expect(countsForChallenge('briscola', { match: 'best3' })).toBe(true);
   });
 
   it('ignores old results without a duration', () => {
-    expect(byId([game('tris', 'win', 0)]).get('fast-tris')?.done).toBe(false);
+    expect(byId([game('tictactoe', 'win', 0)]).get('fast-tictactoe')?.done).toBe(false);
   });
 
   it('has an easier challenge and one asking for five quick wins', () => {
@@ -329,7 +332,7 @@ describe('single-player missions', () => {
     expect(m.get('solo-solitaire-cards-500')).toMatchObject({ current: 134 });
     expect(m.get('solo-solitaire-fast-1')?.done).toBe(true);
     expect(m.get('solo-solitaire-fast-3')?.done).toBe(false);
-    // Online Solitario Sfida missions see nothing of it.
+    // Online Solitaire missions see nothing of it.
     for (const [id, mission] of m) if (!id.startsWith('solo-')) expect(mission.current).toBe(0);
   });
 

@@ -423,12 +423,12 @@ export const SUDOKU_DUEL_MAX_MISTAKES = 5;
 export const SUDOKU_OPTIONS: readonly GameOption[] = [
   {
     id: 'level',
-    label: msg('Difficoltà'),
+    label: msg('Difficulty'),
     default: 'easy',
     choices: [
-      { value: 'easy', label: msg('Facile') },
-      { value: 'medium', label: msg('Medio') },
-      { value: 'hard', label: msg('Difficile') },
+      { value: 'easy', label: msg('Easy') },
+      { value: 'medium', label: msg('Medium') },
+      { value: 'hard', label: msg('Hard') },
       { value: 'master', label: msg('Master') },
     ],
   },
@@ -497,28 +497,28 @@ const isDigit = (v: unknown): v is number => Number.isInteger(v) && (v as number
 
 /** Validates a move from outside (untrusted). */
 export function sudokuDuelCheck(s: SudokuDuelState, raw: unknown, player: PlayerId): MoveCheck<SudokuDuelMove> {
-  if (s.winners !== null) return duelFail(msg('La partita è finita'));
+  if (s.winners !== null) return duelFail(msg('The game is over'));
   const me = s.players.indexOf(player);
-  if (me < 0) return duelFail(msg('Non sei in questa partita'));
+  if (me < 0) return duelFail(msg("You're not in this game"));
   const m = (typeof raw === 'object' && raw !== null ? raw : {}) as Record<string, unknown>;
-  if (!isCell(m.cell)) return duelFail(msg('Mossa non valida'));
+  if (!isCell(m.cell)) return duelFail(msg('Invalid move'));
   const cell = m.cell;
-  if (s.values[cell]) return duelFail(msg('Questa casella è già risolta'));
+  if (s.values[cell]) return duelFail(msg('This cell is already solved'));
   const mine = s.boards[me];
   switch (m.type) {
     case 'place':
-      if (!isDigit(m.digit)) return duelFail(msg('Mossa non valida'));
+      if (!isDigit(m.digit)) return duelFail(msg('Invalid move'));
       // Writing the same wrong number again isn't a new mistake.
-      if (mine.wrong[cell] === m.digit) return duelFail(msg('Hai già scritto questo numero'));
+      if (mine.wrong[cell] === m.digit) return duelFail(msg('You already wrote this number'));
       return { ok: true, move: { type: 'place', cell, digit: m.digit } };
     case 'note':
-      if (!isDigit(m.digit)) return duelFail(msg('Mossa non valida'));
+      if (!isDigit(m.digit)) return duelFail(msg('Invalid move'));
       return { ok: true, move: { type: 'note', cell, digit: m.digit } };
     case 'erase':
-      if (!mine.wrong[cell] && !mine.notes[cell]) return duelFail(msg('Non c’è niente da cancellare'));
+      if (!mine.wrong[cell] && !mine.notes[cell]) return duelFail(msg("There's nothing to erase"));
       return { ok: true, move: { type: 'erase', cell } };
     default:
-      return duelFail(msg('Mossa non valida'));
+      return duelFail(msg('Invalid move'));
   }
 }
 

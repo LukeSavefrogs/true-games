@@ -12,13 +12,13 @@ import './tournament.css';
 export function roundName(round: number, rounds: number): string {
   switch (rounds - round) {
     case 1:
-      return t`Finale`;
+      return t`Final`;
     case 2:
-      return t`Semifinali`;
+      return t`Semifinals`;
     case 3:
-      return t`Quarti di finale`;
+      return t`Quarterfinals`;
     default:
-      return t`Ottavi di finale`;
+      return t`Round of 16`;
   }
 }
 
@@ -31,7 +31,7 @@ export function GamePicker({ selected, onPick }: { selected: string | null; onPi
   return (
     <Choice
       className="marathon-pick-grid"
-      label={t`Gioco`}
+      label={t`Game`}
       options={games.map((g) => ({
         value: g.id as string,
         className: g.id === selected ? 'marathon-pick picked' : 'marathon-pick',

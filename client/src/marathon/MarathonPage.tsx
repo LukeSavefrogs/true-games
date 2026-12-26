@@ -1,126 +1,64 @@
-import { Form } from '@base-ui/react/form';
-import { Trans } from '@lingui/react/macro';
 import { ph, t } from '@lingui/core/macro';
 import { MARATHON_BONUS, MARATHON_LENGTHS, type MarathonLength } from '@veroplay/shared';
-import { ArrowLeft, Globe, Trophy, Users } from 'lucide-react';
-import { useEffect, useState, type FormEvent } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { ArrowLeft, Trophy, Users } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router';
 import { Choice } from '../components/ui/Choice';
-import { getLang, tError } from '../i18n';
-import { useAccount } from '../net/account';
+import { getLang } from '../i18n';
 import { leaveIdleRoom } from '../net/activeGame';
 import { request } from '../net/socket';
-import { getName, saveName } from '../net/storage';
-import { useSuspendedConfirm } from '../components/SuspendedGuard';
-import { CodeField } from '../components/ui/CodeField';
-import { TextField } from '../components/ui/TextField';
-import { Button } from '../components/ui/Button';
+import { OnlinePlay } from '../components/OnlinePlay';
 import './marathon.css';
 
 /** Marathon setup: how many games, then on this device or online. */
 export function MarathonPage() {
-  const navigate = useNavigate();
-  const account = useAccount();
   const [length, setLength] = useState<MarathonLength>(3);
-  const [guestName, setName] = useState(getName());
-  const name = account ? account.username : guestName;
-  const [code, setCode] = useState('');
-  const [error, setError] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
-  // Creating a room ends the single-player games left halfway, once confirmed.
-  const suspended = useSuspendedConfirm();
 
   useEffect(leaveIdleRoom, []);
 
-  async function create() {
-    if (!name.trim()) return;
-    if (!account) saveName(name);
-    setBusy(true);
-    // Games with words (e.g. L'Impiccato) are played in the host's language.
-    const res = await request((s) =>
-      s.emitWithAck('room:create', { gameId: '', name, marathon: { length, lang: getLang() } }),
-    );
-    setBusy(false);
-    if (res.ok) navigate(`/room/${res.code}`);
-    else setError(tError(res));
-  }
-
-  function join(e: FormEvent) {
-    e.preventDefault();
-    if (!name.trim() || !code.trim()) return;
-    if (!account) saveName(name);
-    navigate(`/room/${code.trim().toUpperCase()}`);
-  }
+  const create = (name: string) =>
+    // Games with words (e.g. Hangman) are played in the host's language.
+    request((s) => s.emitWithAck('room:create', { gameId: '', name, marathon: { length, lang: getLang() } }));
 
   return (
     <div className="form-page">
       <div className="room-head">
         <Link to="/games" className="back">
-          <ArrowLeft size={18} /> {t`Giochi`}
+          <ArrowLeft size={18} /> {t`Games`}
         </Link>
       </div>
       <h1 className="with-icon">
-        <Trophy size={30} /> {t`Maratona`}
+        <Trophy size={30} /> {t`Marathon`}
       </h1>
-      <p className="muted">{t`Una sfida a più giochi tra due giocatori: scegliete i giochi a turno, vince chi ne porta a casa di più.`}</p>
+      <p className="muted">{t`A multi-game challenge for two players: take turns picking the games, whoever wins the most wins.`}</p>
 
       <section className="card stack">
-        <h2>{t`Quante partite?`}</h2>
+        <h2>{t`How many games?`}</h2>
         <Choice
           className="segmented marathon-length"
-          label={t`Quante partite?`}
-          options={MARATHON_LENGTHS.map((n) => ({ value: n, label: <>{t`Al meglio di ${ph({ n })}`}</> }))}
+          label={t`How many games?`}
+          options={MARATHON_LENGTHS.map((n) => ({ value: n, label: <>{t`Best of ${ph({ n })}`}</> }))}
           value={length}
           onChange={setLength}
         />
         <ul className="marathon-rules">
-          <li>{t`Ognuno sceglie un gioco a turno, finché la coda non è completa.`}</li>
-          <li>{t`Online chi sceglie un gioco ne decide anche le regole; sullo stesso dispositivo si gioca con quelle standard.`}</li>
-          <li>{t`I giochi si fanno in ordine: chi vince la maggioranza delle partite vince la maratona.`}</li>
+          <li>{t`You take turns picking a game until the queue is full.`}</li>
+          <li>{t`Online, whoever picks a game also chooses its rules; on the same device the standard ones are used.`}</li>
+          <li>{t`The games are played in order: whoever wins most of them wins the marathon.`}</li>
           <li>
-            {t`Online ogni partita dà i suoi punti, e chi vince la maratona guadagna un bonus: +${ph({ bonus3: MARATHON_BONUS[3] })} su 3 giochi, +${ph({ bonus5: MARATHON_BONUS[5] })} su 5, se le partite durano in media almeno un minuto.`}
+            {t`Online every game gives its points, and the marathon's winner earns a bonus: +${ph({ bonus3: MARATHON_BONUS[3] })} for 3 games, +${ph({ bonus5: MARATHON_BONUS[5] })} for 5, if the games last at least a minute on average.`}
           </li>
         </ul>
       </section>
 
       <section className="card stack">
-        <h2>{t`Gioca offline`}</h2>
+        <h2>{t`Play offline`}</h2>
         <Link to={`/marathon/local/${length}`} className="btn">
-          <Users size={20} /> {t`Sullo stesso dispositivo`}
+          <Users size={20} /> {t`On the same device`}
         </Link>
       </section>
 
-      <section className="card stack">
-        <h2 className="with-icon">
-          <Globe size={20} /> {t`Gioca online`}
-        </h2>
-        {account ? (
-          <p>
-            <Trans>
-              Giochi come <strong>{account.username}</strong>
-            </Trans>
-          </p>
-        ) : (
-          <>
-            <TextField label={t`Il tuo nome`} value={guestName} maxLength={20} onValueChange={setName} />
-          </>
-        )}
-        <Button
-          className="btn primary"
-          onClick={() => suspended.ask(() => void create())}
-          disabled={!name.trim() || busy}
-        >
-          {t`Crea una stanza`}
-        </Button>
-        <Form className="row" onSubmit={join}>
-          <CodeField value={code} onChange={setCode} />
-          <Button type="submit" className="btn" disabled={!name.trim() || code.trim().length < 4}>
-            {t`Entra`}
-          </Button>
-        </Form>
-        {error && <p className="error">{error}</p>}
-      </section>
-      {suspended.dialog}
+      <OnlinePlay create={create} />
     </div>
   );
 }

@@ -12,7 +12,7 @@ export const SCARTINO_COLORS = 4;
 export const SCARTINO_HAND = 7;
 export const SCARTINO_PENALTY = 2;
 
-export type ScartinoAction = 'salta' | 'inverti' | 'pesca2' | 'cambia' | 'cambia4';
+export type ScartinoAction = 'skip' | 'reverse' | 'draw2' | 'wild' | 'wild4';
 /** Number from 0 to 9 or action. */
 export type ScartinoFace = number | ScartinoAction;
 
@@ -38,30 +38,30 @@ export interface ScartinoRules {
 export const SCARTINO_OPTIONS: readonly GameOption[] = [
   {
     id: 'freeDraw',
-    label: msg('Pesca libera'),
-    description: msg('Puoi pescare anche se hai una carta da giocare.'),
+    label: msg('Free draw'),
+    description: msg('You can draw even if you have a card to play.'),
     default: false,
   },
   {
     id: 'stacking',
-    label: msg('Accumulo'),
+    label: msg('Stacking'),
     description: msg(
-      'Rispondi a un Pesca 2 con un Pesca 2 e a un +4 con un +4: chi non risponde pesca il totale e salta il turno.',
+      "Answer a Draw 2 with a Draw 2 and a +4 with a +4: whoever can't answer draws the total and skips the turn.",
     ),
     default: false,
   },
   {
     id: 'twinCard',
-    label: msg('Carta gemella'),
+    label: msg('Twin card'),
     description: msg(
-      'Chi ha una carta identica a quella appena scartata può giocarla subito, anche fuori turno: il gioco riprende da lui.',
+      'Whoever has a card identical to the one just discarded can play it at once, even out of turn: play continues from them.',
     ),
     default: false,
   },
   {
     id: 'specialFinish',
-    label: msg('Chiusura speciale'),
-    description: msg('Puoi chiudere la partita anche con una carta speciale, non solo con un numero.'),
+    label: msg('Special finish'),
+    description: msg('You can end the game with a special card too, not just a number.'),
     default: false,
   },
 ];
@@ -136,7 +136,7 @@ export type ScartinoMove =
   | { type: 'catch'; target: number };
 
 export const isWild = (c: ScartinoCard) => c.color === null;
-const isDrawCard = (c: ScartinoCard) => c.face === 'pesca2' || c.face === 'cambia4';
+const isDrawCard = (c: ScartinoCard) => c.face === 'draw2' || c.face === 'wild4';
 const sameCard = (a: ScartinoCard, b: ScartinoCard) => a.color === b.color && a.face === b.face;
 
 /** 108-card deck: per color one 0, two of each number and action; 4+4 Cambia colore. */
@@ -145,9 +145,9 @@ export function scartinoDeck(): ScartinoCard[] {
   for (let color = 0; color < SCARTINO_COLORS; color++) {
     cards.push({ color, face: 0 });
     for (let n = 1; n <= 9; n++) cards.push({ color, face: n }, { color, face: n });
-    for (const a of ['salta', 'inverti', 'pesca2'] as const) cards.push({ color, face: a }, { color, face: a });
+    for (const a of ['skip', 'reverse', 'draw2'] as const) cards.push({ color, face: a }, { color, face: a });
   }
-  for (let i = 0; i < 4; i++) cards.push({ color: null, face: 'cambia' }, { color: null, face: 'cambia4' });
+  for (let i = 0; i < 4; i++) cards.push({ color: null, face: 'wild' }, { color: null, face: 'wild4' });
   return cards.map((c, id) => ({ id, ...c }));
 }
 
@@ -233,18 +233,18 @@ function discard(
   const n = s.players.length;
   let next = step(s, me);
   switch (card.face) {
-    case 'inverti':
+    case 'reverse':
       s.direction = s.direction === 1 ? -1 : 1;
       // With two, Inverti lets whoever discarded it play again.
       next = n === 2 ? me : step(s, me);
       break;
-    case 'salta':
+    case 'skip':
       event.victim = next;
       next = step(s, me, 2);
       break;
-    case 'pesca2':
-    case 'cambia4': {
-      const amount = card.face === 'pesca2' ? 2 : 4;
+    case 'draw2':
+    case 'wild4': {
+      const amount = card.face === 'draw2' ? 2 : 4;
       // With stacking the next player can respond: they draw only if they don't.
       if (s.rules.stacking) {
         s.pending += amount;
@@ -282,10 +282,10 @@ function discardExtras(
 ): { error: string; extras?: undefined } | { error?: undefined; extras: { color?: number; call?: boolean } } {
   let color: number | undefined;
   if (isWild(card)) {
-    if (!isIndex(m.color, SCARTINO_COLORS)) return { error: msg('Scegli un colore') };
+    if (!isIndex(m.color, SCARTINO_COLORS)) return { error: msg('Choose a colour') };
     color = m.color;
   }
-  if (m.call !== undefined && typeof m.call !== 'boolean') return { error: msg('Mossa non valida') };
+  if (m.call !== undefined && typeof m.call !== 'boolean') return { error: msg('Invalid move') };
   return { extras: { ...(color !== undefined && { color }), ...(m.call === true && { call: true }) } };
 }
 
@@ -333,72 +333,70 @@ export const scartino: TurnBasedGame<ScartinoState, ScartinoMove> = {
   currentPlayer: (s) => (s.winner !== null ? null : s.players[s.turn]),
 
   checkMove(s, move, player) {
-    if (s.winner !== null) return fail(msg('La partita è finita'));
+    if (s.winner !== null) return fail(msg('The game is over'));
     const me = s.players.indexOf(player);
-    if (me < 0) return fail(msg('Non partecipi a questa partita'));
-    if (typeof move !== 'object' || move === null) return fail(msg('Mossa non valida'));
+    if (me < 0) return fail(msg("You're not playing in this game"));
+    if (typeof move !== 'object' || move === null) return fail(msg('Invalid move'));
     const m = move as Record<string, unknown>;
     const hand = s.hands[me];
 
     switch (m.type) {
       case 'call':
-        if (s.called[me]) return fail(msg('Hai già detto Scartino!'));
+        if (s.called[me]) return fail(msg('You already said Scartino!'));
         if (hand.length === 1 || (hand.length === 2 && s.turn === me)) return { ok: true, move: { type: 'call' } };
-        return fail(msg('Puoi dire Scartino! solo quando ti resta una carta'));
+        return fail(msg('You can say Scartino! only when you have one card left'));
 
       case 'catch': {
-        if (!isIndex(m.target, s.players.length) || m.target === me) return fail(msg('Giocatore non valido'));
-        if (!s.exposed[m.target]) return fail(msg('Non puoi coglierlo adesso'));
+        if (!isIndex(m.target, s.players.length) || m.target === me) return fail(msg('Invalid player'));
+        if (!s.exposed[m.target]) return fail(msg("You can't catch them now"));
         return { ok: true, move: { type: 'catch', target: m.target } };
       }
 
       case 'twin': {
-        if (!s.rules.twinCard) return fail(msg('La carta gemella non è attiva'));
-        if (s.twinFrom === null) return fail(msg('Troppo tardi per la carta gemella'));
-        if (s.twinFrom === me) return fail(msg('Hai appena scartato tu'));
+        if (!s.rules.twinCard) return fail(msg('The twin card is not active'));
+        if (s.twinFrom === null) return fail(msg('Too late for the twin card'));
+        if (s.twinFrom === me) return fail(msg('You just discarded'));
         const card = hand.find((c) => c.id === m.card);
-        if (!card) return fail(msg('Non hai questa carta'));
-        if (!sameCard(card, top(s))) return fail(msg('La carta non è identica a quella scartata'));
-        if (!canFinishWith(s, hand, card)) return fail(msg("L'ultima carta deve essere un numero"));
+        if (!card) return fail(msg("You don't have this card"));
+        if (!sameCard(card, top(s))) return fail(msg('The card is not identical to the discarded one'));
+        if (!canFinishWith(s, hand, card)) return fail(msg('The last card must be a number'));
         const r = discardExtras(card, m);
         if (r.error) return fail(r.error);
         return { ok: true, move: { type: 'twin', card: card.id, ...r.extras } };
       }
     }
 
-    if (s.turn !== me) return fail(msg('Non è il tuo turno'));
+    if (s.turn !== me) return fail(msg("It's not your turn"));
     switch (m.type) {
       case 'draw':
-        if (s.drawn !== null) return fail(msg('Hai già pescato: gioca la carta o passa'));
+        if (s.drawn !== null) return fail(msg('You already drew: play the card or pass'));
         if (
           s.pending === 0 &&
           !s.rules.freeDraw &&
           hand.some((c) => scartinoCanPlay(c, top(s), s.color) && canFinishWith(s, hand, c))
         ) {
-          return fail(msg('Hai una carta da giocare'));
+          return fail(msg('You have a card to play'));
         }
         return { ok: true, move: { type: 'draw' } };
 
       case 'pass':
-        if (s.drawn === null) return fail(msg('Puoi passare solo dopo aver pescato'));
+        if (s.drawn === null) return fail(msg('You can pass only after drawing'));
         return { ok: true, move: { type: 'pass' } };
 
       case 'play': {
         const card = hand.find((c) => c.id === m.card);
-        if (!card) return fail(msg('Non hai questa carta'));
-        if (s.drawn !== null && card.id !== s.drawn) return fail(msg('Puoi giocare solo la carta pescata'));
+        if (!card) return fail(msg("You don't have this card"));
+        if (s.drawn !== null && card.id !== s.drawn) return fail(msg('You can only play the card you drew'));
         if (!canPlayNow(s, card, top(s))) {
-          return fail(
-            s.pending > 0 ? msg('Rispondi con la stessa carta o pesca') : msg('Questa carta non si può scartare'),
-          );
+          return fail(s.pending > 0 ? msg('Answer with the same card or draw') : msg("This card can't be discarded"));
         }
-        if (!canFinishWith(s, hand, card)) return fail(msg("L'ultima carta deve essere un numero"));
+        if (!canFinishWith(s, hand, card)) return fail(msg('The last card must be a number'));
         const r = discardExtras(card, m);
         if (r.error) return fail(r.error);
         return { ok: true, move: { type: 'play', card: card.id, ...r.extras } };
       }
     }
-    return fail(msg('Mossa non valida'));
+    return fail(msg('Invalid move'));
   },
 
   applyMove(prev, move, player) {
@@ -552,8 +550,8 @@ export function scartinoCpuMove(v: ScartinoView, forget = 0.15): ScartinoMove {
   const lastSpecial = !v.rules.specialFinish && v.hand.length === 2;
   const score = (c: ScartinoCard) => {
     if (lastSpecial && typeof c.face !== 'number') return 100;
-    if (c.face === 'cambia4') return threat || v.pending > 0 ? 50 : -20;
-    if (c.face === 'cambia') return -10;
+    if (c.face === 'wild4') return threat || v.pending > 0 ? 50 : -20;
+    if (c.face === 'wild') return -10;
     if (typeof c.face === 'number') return c.face + (c.color === v.color ? 2 : 0);
     // Actions: more useful when the next player is about to go out.
     return (threat ? 30 : 8) + (isDrawCard(c) ? 2 : 0);

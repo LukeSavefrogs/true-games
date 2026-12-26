@@ -40,9 +40,9 @@ const SOILED = [card(10, 0), card(11, 0), card(2, 2), card(13, 0), card(1, 0)];
 
 export function BurracoRules() {
   const hand = BURRACO_HAND;
-  const rapida = BURRACO_TARGETS.rapida;
-  const classica = BURRACO_TARGETS.classica;
-  const lunga = BURRACO_TARGETS.lunga;
+  const quick = BURRACO_TARGETS.quick;
+  const classic = BURRACO_TARGETS.classic;
+  const long = BURRACO_TARGETS.long;
   const big = BURRACO_POZZETTO_ALONE;
   const allAlone = BURRACO_ALL_ALONE;
   const clean = BURRACO_CLEAN;
@@ -54,9 +54,9 @@ export function BurracoRules() {
       goal={
         <p>
           <Trans>
-            Calare le carte in <b>scale</b> e <b>tris</b>, fare <b>burraco</b> (combinazioni di almeno 7 carte) e
-            arrivare per primi al traguardo: {classica} punti nella partita Classica, {rapida} nella Rapida e {lunga}{' '}
-            nella Lunga.
+            Lay down cards in <b>sequences</b> and <b>sets</b>, make <b>burracos</b> (melds of at least 7 cards) and be
+            the first to reach the target: {classic} points in the Classic game, {quick} in the Quick one and {long} in
+            the Long one.
           </Trans>
         </p>
       }
@@ -64,43 +64,43 @@ export function BurracoRules() {
         <>
           <p>
             <Trans>
-              Si gioca in 2 (uno contro uno), in 3 o in 4 (a coppie, col compagno di fronte), con due mazzi di carte
-              francesi e 4 jolly: 108 carte. Ognuno riceve {hand} carte e a parte si preparano due <b>pozzetti</b>{' '}
-              coperti da {hand} carte. Nelle partite online i posti liberi possono andare al computer.
+              It's played by 2 (one against one), 3 or 4 (in pairs, with your partner opposite you), with two French
+              decks and 4 jokers: 108 cards. Everyone gets {hand} cards and two face-down <b>pozzetti</b> of {hand}{' '}
+              cards are set aside. In online games the empty seats can go to the computer.
             </Trans>
           </p>
           <p>
             <Trans>
-              Al tuo turno <b>peschi una carta dal mazzo</b> oppure <b>prendi tutti gli scarti</b>. Poi puoi calare
-              nuove combinazioni o attaccare carte a quelle della tua squadra, e finisci il turno{' '}
-              <b>scartando una carta</b>.
+              On your turn you <b>draw a card from the deck</b> or <b>take all the discards</b>. Then you can lay down
+              new melds or add cards to your team's ones, and you end the turn by <b>discarding a card</b>.
             </Trans>
           </p>
           <RulesExample
             className="kb-area"
-            caption={t`Scala: almeno 3 carte in fila dello stesso seme (l'asso va prima del 2 o dopo il Re).`}
+            caption={t`Run: at least 3 cards in a row of the same suit (the ace goes before the 2 or after the King).`}
           >
             <Fan cards={SEQ} />
           </RulesExample>
-          <RulesExample className="kb-area" caption={t`Tris: almeno 3 carte dello stesso valore, di qualsiasi seme.`}>
+          <RulesExample className="kb-area" caption={t`Set: at least 3 cards of the same rank, of any suit.`}>
             <Fan cards={GROUP} />
           </RulesExample>
           <p>
             <Trans>
-              Il <b>jolly</b> e la <b>pinella</b> (il 2) sostituiscono qualsiasi carta, ma ce ne può essere solo una per
-              combinazione. Un 2 messo al suo posto nella scala del suo seme conta come carta normale.
+              The <b>joker</b> and the <b>pinella</b> (the 2) stand for any card, but there can be only one per meld. A
+              2 in its own place in a run of its suit counts as a normal card.
             </Trans>
           </p>
-          <RulesExample className="kb-area" caption={t`Il jolly prende il posto del Jack mancante.`}>
+          <RulesExample className="kb-area" caption={t`The joker takes the place of the missing Jack.`}>
             <Fan cards={DIRTY} />
           </RulesExample>
           <p>
             <Trans>
-              Quando finisci le carte prendi il <b>pozzetto</b>: se le hai finite calando lo prendi «al volo» e continui
-              a giocare, se le hai finite scartando lo giochi dal turno dopo. Ogni squadra prende un solo pozzetto.
+              When you run out of cards you take the <b>pozzetto</b>: if you ran out laying down you take it on the fly
+              and keep playing, if you ran out discarding you play it from your next turn. Each team takes only one
+              pozzetto.
             </Trans>
           </p>
-          <RulesExample className="kb-area" caption={t`Finite le carte, arriva il pozzetto: altre 11 carte.`}>
+          <RulesExample className="kb-area" caption={t`Out of cards, here comes the pozzetto: 11 more cards.`}>
             <CardBack />
             <RulesArrow />
             <CardBack />
@@ -109,54 +109,49 @@ export function BurracoRules() {
           </RulesExample>
           <p>
             <Trans>
-              Puoi <b>chiudere</b> la smazzata scartando la tua ultima carta solo se la tua squadra ha preso il pozzetto
-              e ha almeno un burraco, e l'ultima carta non può essere un jolly o una pinella. Se il mazzo arriva a 2
-              carte la smazzata finisce senza chiusura.
+              You can <b>close</b> the hand by discarding your last card only if your team took its pozzetto and has at
+              least one burraco, and the last card can't be a joker or a 2. If the deck gets down to 2 cards the hand
+              ends without a close.
             </Trans>
           </p>
           <p>
             <Trans>
-              <b>In 3 giocatori</b> i pozzetti sono due, da {big} e da {hand} carte. All'inizio ognuno gioca per conto
-              suo: chi finisce per primo le carte prende il pozzetto da {big} e resta <b>da solo</b>, gli altri due
-              diventano una <b>coppia</b>, si possono attaccare carte a vicenda e prendono insieme il pozzetto da {hand}
-              .
+              <b>With 3 players</b> there are two pozzetti, of {big} and {hand} cards. At first everyone plays on their
+              own: whoever runs out of cards first takes the {big}-card pozzetto and stays <b>alone</b>, the other two
+              become a <b>pair</b>, can add cards to each other's melds and share the {hand}-card pozzetto.
             </Trans>
           </p>
           <p>
             <Trans>
-              A fine smazzata chi gioca da solo prende tutti i suoi punti, mentre la coppia li divide a metà
-              (arrotondati per eccesso alla decina). Appena un giocatore arriva a {allAlone} punti, dalla smazzata dopo
-              si usano tre pozzetti da {hand} carte e si gioca tutti contro tutti fino alla fine.
+              At the end of the hand the player alone gets all their points, while the pair splits theirs in half
+              (rounded up to the ten). As soon as a player reaches {allAlone} points, from the next hand there are three
+              pozzetti of {hand} cards and it's everyone for themselves until the end.
             </Trans>
           </p>
         </>
       }
       win={
         <>
-          <RulesExample
-            className="kb-area"
-            caption={t`Burraco pulito: 7 carte senza jolly né pinelle, ${clean} punti.`}
-          >
+          <RulesExample className="kb-area" caption={t`Clean burraco: 7 cards with no jokers or 2s, ${clean} points.`}>
             <Fan cards={CLEAN} />
           </RulesExample>
           <RulesExample
             className="kb-area"
-            caption={t`Burraco sporco: 7 carte o più con un jolly o una pinella, ${dirty} punti.`}
+            caption={t`Dirty burraco: 7 or more cards with a joker or a 2, ${dirty} points.`}
           >
             <Fan cards={[card(7, 0), card(8, 0), card(9, 0), ...SOILED]} />
           </RulesExample>
-          <p>{t`A fine smazzata ogni squadra somma:`}</p>
+          <p>{t`At the end of a hand each team adds up:`}</p>
           <ul>
-            <li>{t`il valore delle carte calate: jolly 30, pinella 20, asso 15, dall'8 al Re 10, dal 3 al 7 5;`}</li>
-            <li>{t`${clean} punti per ogni burraco pulito e ${dirty} per ogni burraco sporco;`}</li>
-            <li>{t`${close} punti per la chiusura;`}</li>
-            <li>{t`meno il valore delle carte rimaste in mano, e ${pozzetto} punti in meno se non ha preso il pozzetto.`}</li>
+            <li>{t`the value of the cards laid down: joker 30, 2 20, ace 15, 8 to King 10, 3 to 7 5;`}</li>
+            <li>{t`${clean} points for each clean burraco and ${dirty} for each dirty one;`}</li>
+            <li>{t`${close} points for closing;`}</li>
+            <li>{t`minus the value of the cards left in hand, and ${pozzetto} points less if it didn't take its pozzetto.`}</li>
           </ul>
           <p>
             <Trans>
-              Vince chi arriva per primo al traguardo ({rapida}, {classica} o {lunga} punti); se più squadre lo superano
-              nella stessa smazzata vince chi ha più punti. Le partite con il computer non assegnano punti in
-              classifica.
+              The first to reach the target ({quick}, {classic} or {long} points) wins; if more than one team passes it
+              in the same hand, whoever has more points wins. Games with the computer award no leaderboard points.
             </Trans>
           </p>
         </>

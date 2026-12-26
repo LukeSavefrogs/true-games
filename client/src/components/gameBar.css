@@ -1,5 +1,5 @@
 /*
- * The bar of a game (GameBar). Three shapes:
+ * The bar of a game (GameBar), also while its room waits to start. Three shapes:
  * - a row at the top: phones and tablets held upright, narrow windows;
  * - a thin column with the avatars: phones on their side, tablets;
  * - a wide column with the names: computers.
@@ -57,6 +57,13 @@
 .bar-tools {
   display: flex;
   gap: 0.5rem;
+}
+/* The code of the room, in the lobby. */
+.bar-tools .room-code {
+  min-height: 2.4rem;
+  padding-block: 0;
+  border-radius: 999px;
+  letter-spacing: 0.1em;
 }
 :is(.bar-btn, .bar-avatars):focus-visible {
   outline: 2px solid var(--accent);
@@ -219,6 +226,13 @@
   align-items: center;
   gap: 0.5rem;
 }
+.bar-links .account-toggle {
+  border-color: var(--line);
+}
+/* The crowns to change host line up at the end. */
+.game-bar .players .make-host {
+  margin: 0 0.1rem 0 auto;
+}
 /* On the line of who sent it, instead of over the names above. */
 .game-bar .players .reaction-bubble {
   inset: 50% 0 auto auto;
@@ -227,6 +241,18 @@
 }
 .game-bar .players .reaction-bubble::after {
   display: none;
+}
+
+/* In the page of the lobby, right under the bar: below who sent it, or the bar would cover it. */
+.room-main > .players .reaction-bubble {
+  top: calc(100% + 6px);
+  bottom: auto;
+}
+.room-main > .players .reaction-bubble::after {
+  top: auto;
+  bottom: 100%;
+  border-top-color: transparent;
+  border-bottom-color: var(--accent);
 }
 
 /* The last reaction, inside the row: it covers the title and never the game. */
@@ -285,7 +311,7 @@
 
 /* A column beside the game: height is what these screens lack. */
 @media (min-width: 560px) and (orientation: landscape), (min-width: 1100px) {
-  .room.playing {
+  .room:has(> .game-bar) {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     align-items: start;
@@ -373,7 +399,7 @@
   .app:has(.game-bar) {
     max-width: 1436px;
   }
-  .room.playing {
+  .room:has(> .game-bar) {
     column-gap: 1.5rem;
   }
   .game-bar {

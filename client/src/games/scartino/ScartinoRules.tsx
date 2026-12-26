@@ -24,45 +24,49 @@ export function ScartinoRules() {
   const penalty = SCARTINO_PENALTY;
   return (
     <RulesSections
-      goal={<p>{t`Restare senza carte prima degli altri.`}</p>}
+      goal={<p>{t`Run out of cards before everyone else.`}</p>}
       play={
         <>
           <p>
             <Trans>
-              Si gioca da 2 a 6, con {hand} carte a testa. A turno scarti una carta dello stesso <b>colore</b> o dello
-              stesso <b>numero o simbolo</b> di quella in cima agli scarti.
+              Played by 2 to 6, with {hand} cards each. In turn you discard a card of the same <b>colour</b> or the same{' '}
+              <b>number or symbol</b> as the one on top of the discard pile.
             </Trans>
           </p>
           <RulesExample
             className="sc-area"
-            caption={t`Sul 5 viola puoi scartare un viola qualsiasi o un 5 di un altro colore.`}
+            caption={t`On the purple 5 you can discard any purple card or a 5 of another colour.`}
           >
             <CardFace card={card(0, 5)} />
             <RulesArrow />
             <CardFace card={card(0, 2)} />
             <CardFace card={card(2, 5)} />
           </RulesExample>
-          <p>{t`Se non puoi scartare peschi una carta: se si può giocare puoi scartarla subito, altrimenti passi.`}</p>
-          <p>{t`Le carte speciali:`}</p>
+          <p>{t`If you can't discard you draw a card: if it can be played you may discard it right away, otherwise you pass.`}</p>
+          <p>{t`The special cards:`}</p>
           <ul className="rules-tiles">
-            <Special c={card(1, 'salta')}>{t`Salta: il prossimo giocatore perde il turno.`}</Special>
-            <Special c={card(2, 'inverti')}>{t`Inverti: cambia il verso del giro (in due, rigiochi tu).`}</Special>
-            <Special c={card(3, 'pesca2')}>{t`Pesca 2: il prossimo pesca 2 carte e salta il turno.`}</Special>
-            <Special c={card(null, 'cambia')}>{t`Cambia colore: si gioca su tutto e scegli il colore.`}</Special>
-            <Special c={card(null, 'cambia4')}>
-              {t`Cambia colore + Pesca 4: scegli il colore e il prossimo pesca 4 carte e salta il turno.`}
+            <Special c={card(1, 'skip')}>{t`Skip: the next player loses their turn.`}</Special>
+            <Special
+              c={card(2, 'reverse')}
+            >{t`Reverse: changes the direction of play (with two, you play again).`}</Special>
+            <Special c={card(3, 'draw2')}>{t`Draw 2: the next player draws 2 cards and loses their turn.`}</Special>
+            <Special
+              c={card(null, 'wild')}
+            >{t`Change colour: can be played on anything and you choose the colour.`}</Special>
+            <Special c={card(null, 'wild4')}>
+              {t`Change colour + Draw 4: you choose the colour and the next player draws 4 cards and loses their turn.`}
             </Special>
           </ul>
           <p>
             <Trans>
-              Quando ti resta una carta sola devi dire <b>«Scartino!»</b>: se ti dimentichi e un avversario ti scopre,
-              peschi {penalty} carte. Prima della partita puoi attivare alcune varianti.
+              When you have just one card left you must say <b>“Scartino!”</b>: if you forget and an opponent catches
+              you, you draw {penalty} cards. Before the game you can turn on some variants.
             </Trans>
           </p>
         </>
       }
       win={
-        <p>{t`Vince chi scarta per primo la sua ultima carta, che deve essere un numero (a meno che non sia attiva la variante Chiusura speciale).`}</p>
+        <p>{t`The first to discard their last card wins: it must be a number (unless the Special finish variant is on).`}</p>
       }
     />
   );

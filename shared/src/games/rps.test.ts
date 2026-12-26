@@ -117,7 +117,7 @@ describe('extra modes', () => {
 describe('timer', () => {
   it('matches the label of the option', () => {
     const label = RPS_OPTIONS.find((o) => o.id === 'timer')!.choices!.find((c) => c.value === 'timed')!.label;
-    expect(label).toContain(`${RPS_TIMER_SECONDS} secondi`);
+    expect(label).toContain(`${RPS_TIMER_SECONDS} seconds`);
   });
 
   it('has no deadline without the option', () => {

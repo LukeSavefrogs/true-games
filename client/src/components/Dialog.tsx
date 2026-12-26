@@ -89,7 +89,7 @@ export function Dialog({ title, heading, className = '', initialFocus, onClose, 
       head={
         <div className="rules-head">
           {heading ?? <h2>{title}</h2>}
-          <Base.Close className="icon-btn" aria-label={t`Chiudi`}>
+          <Base.Close className="icon-btn" aria-label={t`Close`}>
             <X size={18} />
           </Base.Close>
         </div>

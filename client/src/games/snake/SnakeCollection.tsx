@@ -16,34 +16,31 @@ import { Button } from '../../components/ui/Button';
  */
 
 const SPEED_NAMES: Record<SnakeSpeed, () => string> = {
-  classic: () => t`Classica`,
-  easy: () => t`Facile`,
-  medium: () => t`Medio`,
-  hard: () => t`Difficile`,
+  classic: () => t`Classic`,
+  easy: () => t`Easy`,
+  medium: () => t`Medium`,
+  hard: () => t`Hard`,
 };
 
 /** What a Snake mission asks, for players. */
 export function snakeGoalText(goal: SnakeGoal): string {
   switch (goal.kind) {
     case 'games':
-      return plural(goal.count, { one: 'Gioca # partita', other: 'Gioca # partite' });
+      return plural(goal.count, { one: 'Play # game', other: 'Play # games' });
     case 'fruits':
-      return plural(goal.count, { one: 'Mangia # frutto in totale', other: 'Mangia # frutti in totale' });
+      return plural(goal.count, { one: 'Eat # fruit in total', other: 'Eat # fruits in total' });
     case 'best':
       return goal.speed
-        ? t`Mangia ${goal.count} frutti in una partita a velocità ${SPEED_NAMES[goal.speed]()}`
-        : plural(goal.count, { one: 'Mangia # frutto in una partita', other: 'Mangia # frutti in una partita' });
+        ? t`Eat ${goal.count} fruits in one game at ${SPEED_NAMES[goal.speed]()} speed`
+        : plural(goal.count, { one: 'Eat # fruit in one game', other: 'Eat # fruits in one game' });
     case 'survive':
-      return t`Resisti ${formatMinutes(Math.round(goal.seconds / 60))} in una partita`;
+      return t`Survive ${formatMinutes(Math.round(goal.seconds / 60))} in one game`;
     case 'potions':
       return goal.count === 1
-        ? t`Raccogli la tua prima Pozione Scudo`
-        : plural(goal.count, {
-            one: 'Raccogli # Pozione Scudo in una partita',
-            other: 'Raccogli # Pozioni Scudo in una partita',
-          });
+        ? t`Take your first Shield Potion`
+        : plural(goal.count, { one: 'Take # Shield Potion in one game', other: 'Take # Shield Potions in one game' });
     case 'cross':
-      return t`Attraversa il tuo corpo grazie allo scudo`;
+      return t`Go through your own body thanks to the shield`;
   }
 }
 
@@ -100,16 +97,16 @@ export function SnakeCollection({ stats, skin, onSkin }: Props) {
     <>
       <div className="snake-collection">
         <Button className="btn" onClick={() => setShown('missions')}>
-          <Target size={18} /> {t`Missioni`} <small>{`${done}/${SNAKE_MISSIONS.length}`}</small>
+          <Target size={18} /> {t`Missions`} <small>{`${done}/${SNAKE_MISSIONS.length}`}</small>
         </Button>
         <Button className="btn" onClick={() => setShown('skins')}>
-          <Palette size={18} /> {t`Skin`} <small>{`${unlocked.size}/${SNAKE_SKINS.length}`}</small>
+          <Palette size={18} /> {t`Skins`} <small>{`${unlocked.size}/${SNAKE_SKINS.length}`}</small>
         </Button>
       </div>
 
       {shown === 'missions' && (
-        <Dialog title={t`Missioni di Snake`} className="rules-modal snake-modal" onClose={close}>
-          <p className="hint">{t`Sfide di Snake, salvate su questo dispositivo: non danno punti, ma ognuna sblocca una skin per il serpente.`}</p>
+        <Dialog title={t`Snake missions`} className="rules-modal snake-modal" onClose={close}>
+          <p className="hint">{t`Snake challenges, saved on this device: they give no points, but each one unlocks a skin for the snake.`}</p>
           <ul className="mission-list">
             {SNAKE_MISSIONS.map((m) => {
               const progress = snakeProgress(stats, m.goal);
@@ -120,7 +117,7 @@ export function SnakeCollection({ stats, skin, onSkin }: Props) {
                     <span className="mission-state">
                       {progress.done ? (
                         <>
-                          <CircleCheck size={16} /> {t`Fatta`}
+                          <CircleCheck size={16} /> {t`Done`}
                         </>
                       ) : (
                         `${formatValue(m.goal, progress.value)}/${formatValue(m.goal, progress.target)}`
@@ -131,7 +128,7 @@ export function SnakeCollection({ stats, skin, onSkin }: Props) {
                     <span style={{ width: `${(progress.value / progress.target) * 100}%` }} />
                   </span>
                   <div className="mission-foot snake-reward">
-                    <span className="hint">{t`Premio`}</span>
+                    <span className="hint">{t`Reward`}</span>
                     <span className="mission-avatar">
                       <SkinSample skin={m.skin} /> {tr(findSnakeSkin(m.skin).name)}
                     </span>
@@ -144,8 +141,8 @@ export function SnakeCollection({ stats, skin, onSkin }: Props) {
       )}
 
       {shown === 'skins' && (
-        <Dialog title={t`Skin del serpente`} className="rules-modal snake-modal" onClose={close}>
-          <p className="hint">{t`Completa le missioni di Snake per sbloccare nuove skin.`}</p>
+        <Dialog title={t`Snake skins`} className="rules-modal snake-modal" onClose={close}>
+          <p className="hint">{t`Complete Snake's missions to unlock new skins.`}</p>
           <ul className="snake-skins">
             {SNAKE_SKINS.map((s) => {
               const mission = SNAKE_MISSIONS.find((m) => m.skin === s.id);

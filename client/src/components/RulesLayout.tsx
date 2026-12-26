@@ -17,13 +17,13 @@ function Section({ icon: Icon, title, children }: { icon: LucideIcon; title: str
 export function RulesSections({ goal, play, win }: { goal: ReactNode; play: ReactNode; win: ReactNode }) {
   return (
     <div className="rules-body">
-      <Section icon={Target} title={t`Obiettivo`}>
+      <Section icon={Target} title={t`Goal`}>
         {goal}
       </Section>
-      <Section icon={Gamepad2} title={t`Come si gioca`}>
+      <Section icon={Gamepad2} title={t`How to play`}>
         {play}
       </Section>
-      <Section icon={Trophy} title={t`Come si vince`}>
+      <Section icon={Trophy} title={t`How to win`}>
         {win}
       </Section>
     </div>

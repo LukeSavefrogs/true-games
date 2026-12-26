@@ -5,7 +5,7 @@ import { tr } from '../../i18n';
 
 /** Hearts, diamonds, spades, clubs (the order of the shared rules). */
 export const SUITS = ['♥', '♦', '♠', '♣'] as const;
-const SUIT_NAMES = [msg`cuori`, msg`quadri`, msg`picche`, msg`fiori`] as const;
+const SUIT_NAMES = [msg`hearts`, msg`diamonds`, msg`spades`, msg`clubs`] as const;
 
 export const rankLabel = (rank: number) => ({ 1: 'A', 11: 'J', 12: 'Q', 13: 'K' })[rank] ?? String(rank);
 
@@ -13,15 +13,15 @@ export function cardName(c: SolCard): string {
   const suit = tr(SUIT_NAMES[solSuit(c)]);
   switch (solRank(c)) {
     case 1:
-      return t`Asso di ${ph({ suit })}`;
+      return t`Ace of ${ph({ suit })}`;
     case 11:
-      return t`Jack di ${ph({ suit })}`;
+      return t`Jack of ${ph({ suit })}`;
     case 12:
-      return t`Donna di ${ph({ suit })}`;
+      return t`Queen of ${ph({ suit })}`;
     case 13:
-      return t`Re di ${ph({ suit })}`;
+      return t`King of ${ph({ suit })}`;
     default:
-      return t`${ph({ n: solRank(c) })} di ${ph({ suit })}`;
+      return t`${ph({ n: solRank(c) })} of ${ph({ suit })}`;
   }
 }
 

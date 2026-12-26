@@ -10,14 +10,24 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 ### Añadido
 
-- **DrawPass** _(nuevo juego)_: el teléfono escacharrado con dibujos, en línea de 2 a 10 jugadores. Escribe una frase (o deja que la genere el juego), dibuja la que recibes, adivina los dibujos de los demás y luego mirad juntos los álbumes para ver cómo cambió cada frase.
+- **DrawPass** _(nuevo juego)_: el teléfono escacharrado con dibujos, en línea de 2 a 10 jugadores. Escribe una frase (o deja que la genere el juego), dibuja la que recibes, adivina los dibujos de los demás y luego mirad juntos los álbumes para ver cómo cambió cada frase. En todos los modos, al final el anfitrión muestra a todos los dibujos, que se vuelven a dibujar solos, y luego un álbum de papel los reúne todos y cada uno puede guardar como imagen todo el álbum o un solo dibujo.
+
+  En el modo **Sketch & Guess** un jugador dibuja una palabra mientras los demás la ven en directo y compiten por adivinarla en el chat. Cuanto más rápido, más puntos consigues. El anfitrión puede añadir sus propias palabras.
 - **Torneo** _(nuevo modo)_: una competición en línea por eliminación directa para 6 o 14 jugadores, con cualquier juego para dos. Quien gana consigue 25 o 50 puntos de bonus. Mientras esperas, o cuando estás fuera, puedes ver las otras partidas desde el cuadro. Toca **Torneo**, junto a **Maratón**.
+- **Board Rent**: nuevo tema, **Viaje a Japón**, donde viajas en el Tren Bala, pagas en yenes y construyes Puestos de Ramen y Rascacielos de Neón. Lo elige el anfitrión con **Elige el tema** antes de la partida, y las reglas son las mismas. En el tablero hay un monte Fuji al atardecer, pétalos de cerezo que caen, puestos humeantes y rascacielos iluminados, y las cartas parecen billetes de metro y postales.
+- **Board Rent**: nuevo tema, **Reino de los Dulces**, donde compras pastelerías, pagas con Gotas de chocolate y construyes Cupcakes y Tartas nupciales de 3 pisos. Lo elige el anfitrión con **Elige el tema** antes de la partida, y las reglas son las mismas.
+- **Board Rent**: nuevo tema, **Arcade Retro**, un tablero oscuro con luces de neón donde compras las zonas de un salón recreativo, pagas en Fichas y construyes Máquinas y Salones Recreativos. Lo elige quien crea la partida con **Elige el tema**, y las reglas son las mismas.
+- **Board Rent**: nuevo tema, **Bosque Encantado**, donde recorres senderos y puentes, pagas con Bellotas de oro y construyes Setas Casita y Casas del Árbol. Lo elige el anfitrión con **Elige el tema** antes de la partida, y las reglas son las mismas. En el centro del tablero hay un viejo roble, rodeado de luciérnagas.
 - **Board Rent**: nuevo tema, **Italia**, donde viajas del Callejón del Pueblo al Coliseo, pagas con Florines y construyes Trattorias y Palacios de Época. Lo elige el anfitrión con **Elige el tema** antes de la partida, y las reglas son las mismas. En el tablero hay un pueblo en las colinas al atardecer, hojas de olivo que flotan, trattorias humeantes y palacios iluminados, y las cartas parecen viejos billetes de tren y postales.
 - **Visibilidad del perfil**: elige quién puede encontrarte, en el perfil. **Privado** te quita de la búsqueda y oculta tu página, **Invisible** también te quita de todas las clasificaciones, donde solo tú ves el puesto que tendrías. Los perfiles siguen siendo **Públicos** hasta que lo cambies.
+- **No disponible**: un nuevo interruptor en el perfil, para jugar sin que te molesten. Tus amigos ven **No disponible** en rojo en lugar de saber si estás en línea o en partida, y nadie puede enviarte invitaciones ni solicitudes de amistad. Se desactiva cuando cierras el sitio.
+- **Cambio de anfitrión**: el anfitrión de una sala puede pasar el papel a otro jugador, que desde ese momento elige las reglas y empieza la partida. Mientras esperas la partida, toca la corona junto a su nombre.
+- **Secretos de papel**: **Exportar como imagen** convierte una historia en una foto de su papel, para descargarla o compartirla con tus amigos. Los nombres aparecen solo si los muestra el anfitrión.
+- **Lluvia de bloques**: **Guardar** aparta la pieza que cae y la cambia más adelante, una vez por pieza. Toca su recuadro debajo del tablero, o pulsa C o Shift.
 
 ### Cambiado
 
-- **Salas**: durante una partida, en línea o en tu dispositivo, una barra fina sustituye a la fila de jugadores, así el juego tiene más espacio y el botón del chat nunca lo tapa. Toca los avatares, o el nombre del juego cuando juegas solo, para ver los nombres, las reglas, el código de la sala y la pantalla de espectador. También muestra los puntos, las cartas o el tiempo de cada jugador, una sola vez en lugar de dos. En el ordenador la barra está al lado del juego, con los nombres siempre a la vista.
+- **Salas**: durante una partida, en línea o en tu dispositivo, una barra fina sustituye a la fila de jugadores, así el juego tiene más espacio y el botón del chat nunca lo tapa. Toca los avatares, o el nombre del juego cuando juegas solo, para ver los nombres, las reglas, el código de la sala y la pantalla de espectador. También muestra los puntos, las cartas o el tiempo de cada jugador, una sola vez en lugar de dos. En el ordenador la barra está al lado del juego, con los nombres siempre a la vista. La barra también está mientras esperas una partida en línea, con el código de la sala para compartir. En el teléfono, tu perfil está en la misma lista.
 - **Burraco**: la meta está junto a los puntos de cada equipo y el número de la mano está en la lista de jugadores, así la mesa tiene más espacio.
 - **Juego de la Oca**: la lista de los jugadores muestra la casilla a la que ha llegado cada uno. En el ordenador, o con el teléfono en horizontal, los dados están al lado del tablero, siempre a la vista.
 - **Ludo**: en el ordenador, o con el teléfono en horizontal, el dado está al lado del tablero, siempre a la vista.
@@ -25,10 +35,17 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 - **Scopa, Dominó y Rubamazzo**: la mesa es como en los demás juegos de cartas, con los jugadores en ella y de quién es el turno arriba.
 - **Teclado y lectores de pantalla**: las ventanas, los menús, las listas y los ajustes se usan sin ratón y sin tocar la pantalla, y al cerrar una ventana vuelves adonde estabas.
 - **Reglas de los juegos y ajustes**: lo que activas y desactivas ahora es un interruptor, y las listas son iguales en todos los dispositivos.
+- **Invitar amigos**: **Compartir con un enlace** envía el enlace de la sala a cualquiera, por WhatsApp, Telegram u otra app. Los amigos desconectados que reciben la invitación con una notificación tienen el texto **Notificaciones activadas**. También puedes buscar a tus amigos por nombre.
 - **Página de inicio**: el sitio se abre directamente en la elección de los juegos, sin la pantalla de bienvenida. En los teléfonos, el nombre del sitio está junto al logo, salvo en las pantallas más pequeñas.
+- **Jugar en línea**: el nombre está arriba, y debajo crear una sala y entrar en la de un amigo con el código son dos partes separadas, porque el nombre sirve para ambas. Los botones están siempre activos, y si falta algo te llevan a ello.
 - **Lista de juegos**: la búsqueda y **Filtros** quedan a la vista mientras te desplazas por los juegos.
 - **Misiones**: cada juego en línea tiene ahora tres logros, y tres desafíos contrarreloj si tiene ganador, en lugar de uno. En el perfil están agrupadas por juego, toca un juego para abrir o cerrar sus misiones.
 - **Board Rent**: cada mazo tiene ahora 16 cartas en lugar de 12. Entre las nuevas, una te lleva a la próxima compañía, donde pagas 10 veces una nueva tirada de dados, y otra te devuelve a Vicolo Corto. La carta de Corso Roma ahora te lleva a Via Marconi.
+- **Board Rent**: mientras un jugador prepara un intercambio, una contraoferta o una puja, los demás lo ven.
+- **Lluvia de bloques**: un botón encima del tablero pone el juego en pausa, y desde la pausa puedes cambiar los controles, pero ya no empezar una partida nueva. El tablero es más grande, porque la siguiente pieza está en la barra de arriba y los botones para ir más rápido y para soltar la pieza de golpe están debajo del tablero. Los puntos de cada línea aparecen al completarla y con el móvil en horizontal todo queda a la vista. Al mantener pulsada una flecha la pieza se mueve más rápido, y los movimientos hechos mientras una línea desaparece ya no se pierden. Si sales a mitad de la partida con un nuevo récord, se guarda.
+- **Secretos de papel**: con **Editar respuesta** puedes cambiar lo que escribiste hasta que todos envíen su respuesta. Intro ya no dobla la hoja, solo lo hace **Termina el turno**.
+- **Board Rent**: proponer o aceptar tablas pide confirmación, así un toque equivocado ya no regala una partida que vas ganando.
+- **Solitario**: el nuevo nombre, más corto, de Solitario Desafío.
 
 ### Corregido
 
@@ -36,6 +53,10 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 - **5 Dice**: los dados quedan a la vista en cualquier pantalla, debajo de la hoja de puntos o al lado, y en el móvil la hoja se desplaza dentro de su recuadro, con tu columna más grande que las demás. Toca la cara encima de una columna para ver de quién es, con sus puntos.
 - **Salas**: en el ordenador, la fila de los jugadores ahora está alineada con el resto de la página.
 - **Salas**: en los móviles pequeños el código de la sala ya no se sale de la pantalla.
+- **Salas**: si habías bajado por la sala para empezar, la página ya no salta sola hacia abajo durante la partida o en la clasificación.
+- **Lluvia de bloques**: el contorno que muestra dónde se detiene la pieza ahora tiene el color de la pieza.
+- **Salas**: una sala que espera a sus jugadores sigue abierta mientras miras el resto del sitio, así que los amigos que aceptan tu invitación ya no encuentran **Sala no encontrada**. **Volver a la sala**, arriba en cada página, te lleva de vuelta.
+- **Cuenta**: iniciar sesión durante una partida, un maratón o un torneo jugados como invitado, incluso desde otra pestaña, ahora te saca de ahí, tras pedirte confirmación, así que el aviso de la partida en curso ya no se queda ahí bloqueando las invitaciones de tus amigos.
 
 ## [0.13.0] - 2026-12-21
 

@@ -12,7 +12,7 @@
 5. **Textos y sonidos**: ver [Traducciones](translations.md) y [Sonidos](sounds.md).
 6. **Fecha de alta**: pon `ADDED_AT` en `shared/src/registry.ts` a la hora del merge, en un último commit justo antes del merge. El orden "Más recientes" prefiere la fecha de git y usa `ADDED_AT` solo cuando falta el historial. Cuando sale la release con el juego, quien tiene las notificaciones activadas recibe una notificación que lo anuncia, sin más pasos: el servidor anuncia cada juego de `ADDED_AT` que aún no ha anunciado.
 
-Copia un juego existente parecido al tuyo. Línea 4 (`forza4`) es un buen ejemplo pequeño.
+Copia un juego existente parecido al tuyo. Línea 4 (`line4`) es un buen ejemplo pequeño.
 
 ## Tipos de juego
 
@@ -27,7 +27,10 @@ La interfaz `TurnBasedGame` los cubre todos. Mira el juego de ejemplo para ver c
 | Tiempo real | `realtime: true`; el servidor hace avanzar el juego con `deadline`/`expire` | Air Hockey |
 | Equipos | `teams` dice el equipo de cada asiento | Briscola, Scopa |
 | Opciones | `options`: sí/no o una elección entre valores. `shownIf` oculta una, según los otros valores o el número de jugadores | casi todos |
-| Sin ganador | añádelo a `NO_WINNER_GAMES` (`shared/src/registry.ts`) y devuelve `winners: []` en `result`: todos reciben los puntos de un empate, y queda fuera de los maratones y de las misiones de victorias | DrawPass, Secretos de papel |
+| Modos que explicar | da a cada opción una `tagline` y los `steps`: se convierte en una tarjeta | DrawPass |
+| Texto escrito por el anfitrión | una opción con `text`: `clean` lo ordena, `redact` dice qué ven los demás. Nunca se guarda en la base de datos | DrawPass |
+| Cambios en directo, muchos por segundo | `stream` devuelve el pequeño cambio que enviar en lugar de toda la sala, `follow` lo aplica a la vista | DrawPass (Sketch & Guess) |
+| Sin ganador | añádelo a `NO_WINNER_GAMES` (`shared/src/registry.ts`) y devuelve `winners: []` en `result`: todos reciben los puntos de un empate, y queda fuera de los maratones y de las misiones de victorias. Si solo algunos modos no tienen ganador, añade también `hasWinner(options)` | DrawPass, Secretos de papel |
 | Solo en línea | pon `localModes: []` y no pongas `Local` en `client/src/games/index.ts` | DrawPass, Secretos de papel |
 
 Muestra el tiempo restante con `TimerChip` y `useCountdown` (`client/src/components/TimerChip.tsx`). Un juego puede añadir un botón **Detalles** a la pantalla final con `useEndDetails` (`client/src/components/endDetails.ts`), por ejemplo para los puntos de la última mano.
@@ -56,7 +59,7 @@ Los juegos individuales (Snake, 2048, Gioco del 15) se ejecutan solo en el dispo
 
 - Sus reglas no son un `TurnBasedGame`. Añádelos a `SOLO_GAMES` y dales una o más categorías en `CATEGORY` (`shared/src/registry.ts`).
 - En `client/src/games/index.ts` pon `solo: true`, con solo el modo local `solo`.
-- Un juego en línea también puede tener un modo individual: añádelo a `SOLO_MODE_GAMES` (p. ej. Sudoku, Solitario Sfida).
+- Un juego en línea también puede tener un modo individual: añádelo a `SOLO_MODE_GAMES` (p. ej. Sudoku, Solitario).
 - Cuando un juego individual gana un modo en línea, pon su `ONLINE_SINCE` (`shared/src/registry.ts`) a la hora del merge, como `ADDED_AT`: las misiones diarias usan el modo en línea solo desde entonces.
 - Para misiones y récords añade el juego a `SOLO_RULES` (`shared/src/solo.ts`), `SOLO_MISSIONS` (`shared/src/missions.ts`), `SOLO_TEXTS` (`client/src/components/missionRules.ts`) y `client/src/games/soloRecords.ts`. El typecheck falla si falta uno.
 - Un juego que se puede dejar a medias va en `client/src/games/suspended.ts`, para que se cierre cuando el jugador empieza otra partida.

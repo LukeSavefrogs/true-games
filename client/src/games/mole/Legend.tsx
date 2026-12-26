@@ -8,14 +8,14 @@ export function Legend() {
   // Unique per copy: the rules can show one while the page shows another.
   const id = useId();
   const items: { kind: MoleKind; name: string; what: string }[] = [
-    { kind: 'mole', name: t`Talpa`, what: '+1' },
-    { kind: 'gold', name: t`Talpa d'oro`, what: t`+3, scappa presto` },
-    { kind: 'helmet', name: t`Col casco`, what: t`2 colpi, +2` },
-    { kind: 'bunny', name: t`Coniglio`, what: t`non colpirlo!` },
+    { kind: 'mole', name: t`Mole`, what: '+1' },
+    { kind: 'gold', name: t`Golden mole`, what: t`+3, quick to hide` },
+    { kind: 'helmet', name: t`With helmet`, what: t`2 hits, +2` },
+    { kind: 'bunny', name: t`Bunny`, what: t`don't hit it!` },
   ];
   return (
     <>
-      <p className="hint mole-legend-title">{t`Chi c'è nel prato`}</p>
+      <p className="hint mole-legend-title">{t`Who's in the meadow`}</p>
       <ul className="mole-legend">
         {items.map(({ kind, name, what }) => (
           <li key={kind}>

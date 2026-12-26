@@ -20,7 +20,7 @@ describe('checkSoloResult', () => {
   it('rejects malformed results', () => {
     expect(checkSoloResult(null)).toBeNull();
     expect(checkSoloResult({ ...result, id: 'x' })).toBeNull();
-    expect(checkSoloResult({ ...result, gameId: 'tris' })).toBeNull();
+    expect(checkSoloResult({ ...result, gameId: 'tictactoe' })).toBeNull();
     expect(checkSoloResult({ ...result, level: 'turbo' })).toBeNull();
     expect(checkSoloResult({ ...result, level: null })).toBeNull();
     expect(checkSoloResult({ ...result, score: -1 })).toBeNull();

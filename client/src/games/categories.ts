@@ -22,14 +22,14 @@ import logicArt from '../assets/categories/logic.webp';
 
 /** Name and icon of each game category, for the catalog filters and the game page. */
 export const CATEGORY_LABELS: Record<GameCategory, { label: MessageDescriptor; icon: LucideIcon }> = {
-  cards: { label: msg`Carte`, icon: Spade },
-  board: { label: msg`Tavolo`, icon: Grid2x2 },
-  dice: { label: msg`Dadi`, icon: Dices },
-  strategy: { label: msg`Strategia`, icon: Crown },
-  puzzle: { label: msg`Rompicapo`, icon: Puzzle },
-  words: { label: msg`Parole`, icon: WholeWord },
+  cards: { label: msg`Cards`, icon: Spade },
+  board: { label: msg({ message: 'Board', context: 'category' }), icon: Grid2x2 },
+  dice: { label: msg`Dice`, icon: Dices },
+  strategy: { label: msg`Strategy`, icon: Crown },
+  puzzle: { label: msg`Puzzles`, icon: Puzzle },
+  words: { label: msg`Words`, icon: WholeWord },
   arcade: { label: msg`Arcade`, icon: Gamepad2 },
-  quick: { label: msg`Rapidi`, icon: Zap },
+  quick: { label: msg`Quick`, icon: Zap },
   party: { label: msg`Party`, icon: PartyPopper },
 };
 
@@ -48,12 +48,12 @@ export const SECTIONS: Record<
   SectionId,
   { label: MessageDescriptor; art: string; categories: readonly GameCategory[] | null }
 > = {
-  all: { label: msg`Tutti i giochi`, art: allArt, categories: null },
-  board: { label: msg`Tavolo`, art: boardArt, categories: ['board'] },
-  'cards-dice': { label: msg`Carte e Dadi`, art: cardsDiceArt, categories: ['cards', 'dice'] },
+  all: { label: msg`All games`, art: allArt, categories: null },
+  board: { label: msg({ message: 'Board', context: 'category' }), art: boardArt, categories: ['board'] },
+  'cards-dice': { label: msg`Cards and Dice`, art: cardsDiceArt, categories: ['cards', 'dice'] },
   arcade: { label: msg`Arcade`, art: arcadeArt, categories: ['arcade'] },
   casual: { label: msg`Casual`, art: casualArt, categories: ['quick', 'party'] },
-  logic: { label: msg`Logica`, art: logicArt, categories: ['puzzle', 'words'] },
+  logic: { label: msg`Logic`, art: logicArt, categories: ['puzzle', 'words'] },
 };
 
 export const isSectionId = (id: unknown): id is SectionId => SECTION_IDS.includes(id as SectionId);

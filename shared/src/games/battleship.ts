@@ -70,46 +70,46 @@ export const BATTLESHIP_MAPS: Record<BattleshipMapId, readonly string[]> = {
 
 export const BATTLESHIP_MAP_IDS = Object.keys(BATTLESHIP_MAPS) as BattleshipMapId[];
 
-/** Italian names of the maps: translate them with tr(). */
+/** English names of the maps: translate them with tr(). */
 export const BATTLESHIP_MAP_NAMES: Record<BattleshipMapId, string> = {
-  open: msg('Mare aperto'),
-  island: msg('Isola centrale'),
-  archipelago: msg('Arcipelago'),
-  strait: msg('Lo stretto'),
-  atoll: msg('Atollo'),
+  open: msg('Open sea'),
+  island: msg('Central island'),
+  archipelago: msg('Archipelago'),
+  strait: msg('The strait'),
+  atoll: msg('Atoll'),
 };
 
 // The numbers in the labels are the constants above (checked by the tests).
 export const BATTLESHIP_OPTIONS: readonly GameOption[] = [
   {
     id: 'map',
-    label: msg('Mappa'),
+    label: msg('Map'),
     default: 'open',
     choices: [
       ...BATTLESHIP_MAP_IDS.map((id) => ({ value: id, label: BATTLESHIP_MAP_NAMES[id] })),
-      { value: 'random', label: msg('Casuale') },
+      { value: 'random', label: msg('Random') },
     ],
   },
   {
     id: 'timer',
-    label: msg('Tempo'),
+    label: msg('Time'),
     default: 'none',
     choices: [
-      { value: 'none', label: msg('Senza limiti') },
-      { value: 'turn15', label: msg('A tempo: 15 secondi per tiro') },
-      { value: 'turn30', label: msg('A tempo: 30 secondi per tiro') },
+      { value: 'none', label: msg('No limits') },
+      { value: 'turn15', label: msg('Timed: 15 seconds per shot') },
+      { value: 'turn30', label: msg('Timed: 30 seconds per shot') },
     ],
   },
   {
     id: 'extraShot',
-    label: msg('Tiro extra su colpo a segno'),
-    description: msg('Chi colpisce una nave continua a sparare finché non fa acqua.'),
+    label: msg('Extra shot on a hit'),
+    description: msg('Whoever hits a ship keeps firing until they miss.'),
     default: true,
   },
   {
     id: 'hideSizes',
-    label: msg('Nascondi le navi rimaste'),
-    description: msg("L'avversario vede solo quante navi ti restano, non quanto sono grandi."),
+    label: msg('Hide the remaining ships'),
+    description: msg('Your opponent only sees how many ships you have left, not how big they are.'),
     default: false,
   },
 ];
@@ -306,28 +306,28 @@ export const battleship: TurnBasedGame<BattleshipState, BattleshipMove> = {
   currentPlayer: (s) => (s.winner !== null || battleshipPlacing(s) ? null : s.players[s.turn]),
 
   checkMove(s, move, player) {
-    if (s.winner !== null) return fail(msg('La partita è finita'));
+    if (s.winner !== null) return fail(msg('The game is over'));
     const index = s.players.indexOf(player);
-    if (index < 0) return fail(msg('Non sei in questa partita'));
+    if (index < 0) return fail(msg("You're not in this game"));
     const me = index as 0 | 1;
     const m = typeof move === 'object' && move !== null ? (move as Record<string, unknown>) : {};
     if (battleshipPlacing(s)) {
-      if (s.fleets[me]) return fail(msg('Hai già schierato la flotta'));
-      if (!Array.isArray(m.place)) return fail(msg('Prima schiera la flotta'));
+      if (s.fleets[me]) return fail(msg('You have already deployed your fleet'));
+      if (!Array.isArray(m.place)) return fail(msg('Deploy your fleet first'));
       const placements = m.place.map((p: unknown) => {
         const { cell, vertical } = (typeof p === 'object' && p !== null ? p : {}) as Record<string, unknown>;
         return { cell: Number.isInteger(cell) ? (cell as number) : -1, vertical: vertical === true };
       });
-      if (!battleshipFleet(s.land, placements)) return fail(msg('Posizione delle navi non valida'));
+      if (!battleshipFleet(s.land, placements)) return fail(msg('Invalid ship placement'));
       return { ok: true, move: { place: placements } };
     }
-    if (s.turn !== me) return fail(msg('Non è il tuo turno'));
+    if (s.turn !== me) return fail(msg("It's not your turn"));
     const cell = m.fire;
     if (typeof cell !== 'number' || !Number.isInteger(cell) || cell < 0 || cell >= s.land.length) {
-      return fail(msg('Mossa non valida'));
+      return fail(msg('Invalid move'));
     }
-    if (s.land[cell]) return fail(msg('Non si può sparare sulla terraferma'));
-    if (s.shots[me].includes(cell)) return fail(msg('Hai già sparato qui'));
+    if (s.land[cell]) return fail(msg("You can't fire on land"));
+    if (s.shots[me].includes(cell)) return fail(msg('You have already fired here'));
     return { ok: true, move: { fire: cell } };
   },
 
@@ -420,7 +420,7 @@ export function battleshipView(s: BattleshipState, viewer: PlayerId | null, now 
 
 /* Computer: counts in how many ways the ships still afloat can lie over each cell and fires at the likeliest. */
 
-export type BattleshipLevel = 'facile' | 'media' | 'difficile';
+export type BattleshipLevel = 'easy' | 'medium' | 'hard';
 
 const neighbours = (cell: number) => {
   const n = BATTLESHIP_SIZE;
@@ -435,15 +435,15 @@ const neighbours = (cell: number) => {
 };
 
 /**
- * Next shot of the computer on the `target` sea (as it sees it). "facile"
- * fires at random, finishing a hit ship only now and then; "media" finishes
- * the ships it hits and otherwise fires at random on a checkerboard; "difficile"
+ * Next shot of the computer on the `target` sea (as it sees it). "easy"
+ * fires at random, finishing a hit ship only now and then; "medium" finishes
+ * the ships it hits and otherwise fires at random on a checkerboard; "hard"
  * always fires where a ship is most likely.
  */
 export function battleshipCpuShot(
   target: BattleshipSea,
   land: boolean[],
-  level: BattleshipLevel = 'media',
+  level: BattleshipLevel = 'medium',
   random = Math.random,
 ): number {
   const n = BATTLESHIP_SIZE;
@@ -454,7 +454,7 @@ export function battleshipCpuShot(
   // Hits on ships not sunk yet.
   const open = [...fired].filter(([c, hit]) => hit && !sunkCells.has(c)).map(([c]) => c);
 
-  if (level === 'facile' && (!open.length || random() < 0.5)) return any(free);
+  if (level === 'easy' && (!open.length || random() < 0.5)) return any(free);
 
   // Sizes still afloat: from the view, or from the fleet minus the ships sunk.
   const sizes =
@@ -478,7 +478,7 @@ export function battleshipCpuShot(
       }
     }
   }
-  if (!open.length && level === 'media') {
+  if (!open.length && level === 'medium') {
     const checker = free.filter((c) => (Math.floor(c / n) + (c % n)) % 2 === 0 && weight.has(c));
     return any(checker.length ? checker : free);
   }

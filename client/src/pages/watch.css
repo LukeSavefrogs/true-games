@@ -119,7 +119,7 @@
 .watch .game-area {
   font-size: 1.2em;
 }
-.watch .tris-board {
+.watch .tictactoe-board {
   width: min(70vh, 55vw);
 }
 .watch .ludo-board {
@@ -134,7 +134,7 @@
     max-width: none;
     align-items: center;
   }
-  .watch .tris-board,
+  .watch .tictactoe-board,
   .watch .ludo-board {
     width: min(90vw, 60vh);
   }

@@ -10,12 +10,12 @@ export const MATCH_WINS = 2;
  */
 export const MATCH_OPTION = {
   id: 'match',
-  label: msg('Durata'),
-  description: msg('Al meglio di 3: vince chi vince per primo 2 mani; una mano pari non conta.'),
+  label: msg('Length'),
+  description: msg("Best of 3: the first to win 2 hands wins; a tied hand doesn't count."),
   default: 'single',
   choices: [
-    { value: 'single', label: msg('Partita secca (1 mano)') },
-    { value: 'best3', label: msg('Al meglio di 3') },
+    { value: 'single', label: msg('Single game (1 hand)') },
+    { value: 'best3', label: msg('Best of 3') },
   ],
 } as const satisfies GameOption;
 

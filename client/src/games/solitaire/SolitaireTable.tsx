@@ -38,7 +38,7 @@ interface Props {
   tick: unknown;
   /** Extra line under the progress bars (e.g. the score of local games). */
   extra?: ReactNode;
-  /** Extra buttons next to "Annulla mossa" while playing (e.g. "Abbandona" alone). */
+  /** Extra buttons next to "Undo move" while playing (e.g. "Give up" alone). */
   actions?: ReactNode;
 }
 
@@ -98,12 +98,12 @@ export function SolitaireTable({ view, name, tagYou = false, disabled, onMove, t
               won: view.winners?.includes(i),
               value: (
                 <>
-                  {p.stuck && <Flag size={14} aria-label={t`Senza mosse`} />}
+                  {p.stuck && <Flag size={14} aria-label={t`No moves`} />}
                   {p.foundations}/{SOL_CARDS}
                 </>
               ),
-              valueLabel: t`Avanzamento`,
-              tag: <span className="muted">{plural(p.score, { one: '# punto', other: '# punti' })}</span>,
+              valueLabel: t`Progress`,
+              tag: <span className="muted">{plural(p.score, { one: '# point', other: '# points' })}</span>,
               progress: p.foundations / SOL_CARDS,
             };
           })}
@@ -113,18 +113,18 @@ export function SolitaireTable({ view, name, tagYou = false, disabled, onMove, t
       )}
       {extra}
       <p className="status with-icon sol-status">
-        {view.draw === 1 ? t`Pescata: 1 carta` : t`Pescata: 3 carte`}
+        {view.draw === 1 ? t`Draw: 1 card` : t`Draw: 3 cards`}
         <TimerChip
           seconds={timeLeft}
-          label={view.minutes !== null ? t`Tempo rimasto` : t`Tempo per completare le scale`}
+          label={view.minutes !== null ? t`Time left` : t`Time to complete the foundations`}
         />
       </p>
       {alone && (
         <p className="hint">
-          <span title={t`Avanzamento`}>
+          <span title={t`Progress`}>
             {mine.foundations}/{SOL_CARDS}
           </span>{' '}
-          · {plural(mine.score, { one: '# punto', other: '# punti' })}
+          · {plural(mine.score, { one: '# point', other: '# points' })}
         </p>
       )}
 
@@ -138,7 +138,7 @@ export function SolitaireTable({ view, name, tagYou = false, disabled, onMove, t
           actions={actions}
         />
       ) : (
-        <p className="sol-notice">{t`Le carte dei giocatori restano nascoste a chi guarda: segui la gara dalle barre.`}</p>
+        <p className="sol-notice">{t`Players' cards stay hidden from spectators: follow the race with the bars.`}</p>
       )}
     </div>
   );
@@ -286,9 +286,9 @@ function SolitaireBoard({ view, board: b, name, disabled, onMove, actions }: Boa
 
   let notice: string | null = null;
   if (!over && view.me >= 0) {
-    if (view.stuck) notice = t`Hai detto di non avere più mosse: se ne trovi una, giocala pure.`;
+    if (view.stuck) notice = t`You said you have no more moves: if you find one, go ahead and play it.`;
     else if (view.progress[other]?.stuck)
-      notice = t`${ph({ name: name(view.players[other]) })} non ha più mosse: continua a giocare!`;
+      notice = t`${ph({ name: name(view.players[other]) })} has no more moves: keep playing!`;
   }
 
   return (
@@ -301,7 +301,7 @@ function SolitaireBoard({ view, board: b, name, disabled, onMove, actions }: Boa
             onClick={() => send({ type: 'draw' })}
             disabled={locked || (b.stock.length === 0 && b.waste.length === 0)}
             aria-label={
-              b.stock.length > 0 ? t`Pesca dal mazzo (${ph({ n: b.stock.length })} carte)` : t`Rigira gli scarti`
+              b.stock.length > 0 ? t`Draw from the deck (${ph({ n: b.stock.length })} cards)` : t`Turn the waste over`
             }
           >
             {b.stock.length > 0 ? <CardBack /> : <RotateCcw className="sol-recycle" aria-hidden />}
@@ -338,7 +338,7 @@ function SolitaireBoard({ view, board: b, name, disabled, onMove, actions }: Boa
                     {...grab(pile, 1)}
                   />
                 ) : (
-                  <span className="sol-card sol-empty" aria-label={t`Scala vuota`}>
+                  <span className="sol-card sol-empty" aria-label={t`Empty foundation`}>
                     {SUITS[suit]}
                   </span>
                 )}
@@ -385,17 +385,17 @@ function SolitaireBoard({ view, board: b, name, disabled, onMove, actions }: Boa
       {view.me >= 0 && !over && (
         <div className="sol-actions">
           <Button className="btn" onClick={() => send({ type: 'undo' })} disabled={locked || !view.canUndo}>
-            <Undo2 size={18} /> {t`Annulla mossa`}
+            <Undo2 size={18} /> {t`Undo move`}
           </Button>
           {view.canFinish && (
             <Button className="btn primary" onClick={() => send({ type: 'finish' })} disabled={locked}>
-              <WandSparkles size={18} /> {t`Completamento automatico`}
+              <WandSparkles size={18} /> {t`Auto-complete`}
             </Button>
           )}
-          {/* Alone, giving up is up to the game (e.g. "Abbandona"). */}
+          {/* Alone, giving up is up to the game (e.g. "Give up"). */}
           {view.progress.length > 1 && (
             <Button className="btn" onClick={() => send({ type: 'stuck' })} disabled={locked || view.stuck}>
-              <Flag size={18} /> {t`Non ho più mosse`}
+              <Flag size={18} /> {t`No more moves`}
             </Button>
           )}
           {actions}

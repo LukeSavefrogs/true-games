@@ -11,7 +11,7 @@ RUN npm ci
 COPY . .
 # Pause between turns in card games, in milliseconds (empty: default).
 ARG VITE_TURN_GAP_MS
-# Idle time before "Tocca a te", in milliseconds (empty: default).
+# Idle time before "Your turn", in milliseconds (empty: default).
 ARG VITE_TURN_REMINDER_MS
 # How much longer the computer's pauses can be, in percent (empty: 20).
 ARG VITE_CPU_PAUSE_LONGER_PERCENT

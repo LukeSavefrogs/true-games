@@ -17,7 +17,7 @@ export function PasswordInput(props: Omit<Field.Control.Props, 'type'>) {
         spellCheck={false}
       />
       <Button
-        aria-label={visible ? t`Nascondi password` : t`Mostra password`}
+        aria-label={visible ? t`Hide password` : t`Show password`}
         aria-pressed={visible}
         onClick={() => setVisible((v) => !v)}
       >

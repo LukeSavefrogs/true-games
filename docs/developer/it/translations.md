@@ -1,11 +1,12 @@
 # Traduzioni
 
-Il sito è in italiano (predefinito), inglese e spagnolo. I testi si scrivono in italiano e si traducono con [Lingui](https://lingui.dev).
+Il sito è in italiano (predefinito), inglese e spagnolo. I testi si scrivono in inglese e si traducono con [Lingui](https://lingui.dev).
 
 ## Scrivere i testi
 
-- **Client**: usa le macro di `@lingui/core/macro` (``t`Testo ${nome}` ``, `plural(...)`, ``msg`…` ``) o `<Trans>` di `@lingui/react/macro` quando il testo ha dei tag (es. grassetto). Chiama le macro durante il render, non a livello di modulo.
-- **`shared/` e `server/`**: racchiudi i testi mostrati ai giocatori in `msg('Testo')` di `@veroplay/shared`. Il client li traduce con `tr()` (gli errori con valori usano `tError()`).
+- **Client**: usa le macro di `@lingui/core/macro` (``t`Hello ${name}` ``, `plural(...)`, ``msg`…` ``) o `<Trans>` di `@lingui/react/macro` quando il testo ha dei tag (es. grassetto). Chiama le macro durante il render, non a livello di modulo.
+- **`shared/` e `server/`**: racchiudi i testi mostrati ai giocatori in `msg('Text')` di `@veroplay/shared`. Il client li traduce con `tr()` (gli errori con valori usano `tError()`).
+- **Stesso inglese, traduzioni diverse** (es. "Draw" per pescare o per il pareggio): aggiungi un `context`, ``t({ message: 'Draw', context: 'cards' })``. `msg()` in `shared/` e `server/` non lo prevede: usa un testo inglese diverso.
 - **Email**: hanno i loro file di testo, vedi [Email](emails.md).
 
 ## Aggiornare i cataloghi
@@ -16,7 +17,7 @@ Dopo aver aggiunto o cambiato un testo:
 docker compose run --rm deps npm run i18n:extract -w client
 ```
 
-Poi compila `msgstr` in `client/src/i18n/locales/en.po` ed `es.po`. Il typecheck fallisce se un catalogo non è aggiornato o manca una traduzione.
+Poi compila `msgstr` in `client/src/i18n/locales/it.po` ed `es.po`. Il typecheck fallisce se un catalogo non è aggiornato o manca una traduzione.
 
 Spostare il codice non cambia i cataloghi: li cambia solo aggiungere, modificare o togliere un testo. Dopo aver unito `main` in un branch, rilancia l'estrazione.
 

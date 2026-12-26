@@ -21,7 +21,7 @@ export function HangmanOnline({ room, me, sendMove }: OnlineGameProps) {
   if (!view) return null;
 
   const name = (i: number) => room.players.find((p) => p.id === view.players[i])?.name ?? '?';
-  const you = (i: number) => (i === view.me ? t`${ph({ name: name(i) })} (tu)` : name(i));
+  const you = (i: number) => (i === view.me ? t`${ph({ name: name(i) })} (you)` : name(i));
 
   // Who writes the word has no board: only the letters of who guesses count.
   const seats = (
@@ -34,7 +34,7 @@ export function HangmanOnline({ room, me, sendMove }: OnlineGameProps) {
           active:
             view.phase === 'choose' ? i === view.setter : view.phase === 'guess' && view.setter !== null && !!board,
           value: board && `${board.found}/${board.total}`,
-          valueLabel: board && t`Lettere trovate`,
+          valueLabel: board && t`Letters found`,
           alert: board?.misses === 5,
         };
       })}
@@ -53,8 +53,8 @@ export function HangmanOnline({ room, me, sendMove }: OnlineGameProps) {
         ) : (
           <div className="card stack center hm-waiting">
             <HangmanDrawing misses={0} animate={false} className="mini" />
-            <p className="status">{t`${ph({ name: name(view.setter!) })} sta scegliendo la parola…`}</p>
-            <TimerChip seconds={chooseLeft} label={t`Tempo per scegliere`} />
+            <p className="status">{t`${ph({ name: name(view.setter!) })} is choosing the word…`}</p>
+            <TimerChip seconds={chooseLeft} label={t`Time to choose`} />
           </div>
         )}
       </div>
@@ -75,11 +75,11 @@ export function HangmanOnline({ room, me, sendMove }: OnlineGameProps) {
           {over ? (
             <EndLine view={view} />
           ) : guessing ? (
-            t`Indovina la parola di ${ph({ name: name(view.setter) })}`
+            t`Guess ${ph({ name: name(view.setter) })}'s word`
           ) : view.me === view.setter ? (
-            t`${ph({ name: name(board.player) })} sta indovinando la tua parola`
+            t`${ph({ name: name(board.player) })} is guessing your word`
           ) : (
-            t`${ph({ guesser: name(board.player) })} indovina la parola di ${ph({ setter: name(view.setter) })}`
+            t`${ph({ guesser: name(board.player) })} is guessing ${ph({ setter: name(view.setter) })}'s word`
           )}
         </p>
         <HangmanTable
@@ -99,7 +99,13 @@ export function HangmanOnline({ room, me, sendMove }: OnlineGameProps) {
     <div className="game-area">
       {seats}
       <p className="status">
-        {over ? <EndLine view={view} /> : mine ? t`Sfida simultanea: trova la parola per primo!` : t`Sfida simultanea`}
+        {over ? (
+          <EndLine view={view} />
+        ) : mine ? (
+          t`Simultaneous challenge: find the word first!`
+        ) : (
+          t`Simultaneous challenge`
+        )}
       </p>
       {mine ? (
         <HangmanTable
@@ -124,9 +130,9 @@ export function HangmanOnline({ room, me, sendMove }: OnlineGameProps) {
 function EndLine({ view }: { view: HangmanView }) {
   return (
     <>
-      {view.timedOut ? `${t`Tempo scaduto!`} ` : ''}
+      {view.timedOut ? `${t`Time's up!`} ` : ''}
       <Trans>
-        La parola era <b>{view.word}</b>
+        The word was <b>{view.word}</b>
       </Trans>
     </>
   );
@@ -153,15 +159,15 @@ function WordForm({ view, seconds, onSend }: FormProps) {
   return (
     <Form className="card stack hm-word-form" onSubmit={submit}>
       <div className="row hm-form-head">
-        <h2>{t`Scegli la parola segreta`}</h2>
-        <TimerChip seconds={seconds} label={t`Tempo per scegliere`} />
+        <h2>{t`Choose the secret word`}</h2>
+        <TimerChip seconds={seconds} label={t`Time to choose`} />
       </div>
       <p className="hint">
-        {t`L'avversario dovrà indovinarla prima di sbagliare 6 lettere.`}
-        {seconds !== null && ` ${t`Se il tempo finisce, la sceglie il sistema.`}`}
+        {t`Your opponent must guess it before getting 6 letters wrong.`}
+        {seconds !== null && ` ${t`If time runs out, the system picks it.`}`}
       </p>
       <TextField
-        label={t`Parola o frase`}
+        label={t`Word or phrase`}
         error={check && !check.ok ? tr(check.error) : null}
         control={
           <div className="password-input">
@@ -179,24 +185,24 @@ function WordForm({ view, seconds, onSend }: FormProps) {
               spellCheck={false}
               onValueChange={setWord}
             />
-            <Button onClick={() => setShow(!show)} aria-label={show ? t`Nascondi` : t`Mostra`}>
+            <Button onClick={() => setShow(!show)} aria-label={show ? t`Hide` : t`Show`}>
               {show ? <EyeOff size={18} /> : <Eye size={18} />}
             </Button>
           </div>
         }
       />
       <TextField
-        label={t`Indizio (facoltativo)`}
+        label={t`Hint (optional)`}
         value={hint}
         maxLength={HANGMAN_HINT_MAX}
         onValueChange={setHint}
-        placeholder={t`Es. un animale`}
+        placeholder={t`E.g. an animal`}
       />
       <Button type="submit" className="btn primary" disabled={!check?.ok}>
-        {t`Conferma la parola`}
+        {t`Confirm the word`}
       </Button>
       <Button className="btn" onClick={() => onSend({ random: true })}>
-        <Dices size={18} /> {t`Parola a caso`}
+        <Dices size={18} /> {t`Random word`}
       </Button>
     </Form>
   );

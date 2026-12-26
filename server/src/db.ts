@@ -819,17 +819,17 @@ export async function searchUsers(me: string, query: string, limit = 10): Promis
  * friendship is confirmed instead. Returns an error for players, or the result.
  */
 export async function requestFriend(me: string, other: string): Promise<{ error: string } | { accepted: boolean }> {
-  if (me === other) return { error: msg('Non puoi aggiungere te stesso') };
-  if (!(await accountById(other))) return { error: msg('Giocatore non trovato') };
+  if (me === other) return { error: msg("You can't add yourself") };
+  if (!(await accountById(other))) return { error: msg('Player not found') };
   const links = await linksOf(me);
   const existing = links.find((l) => l.requesterId === other || l.addresseeId === other);
-  if (existing?.status === 'accepted') return { error: msg('Siete già amici') };
-  if (existing?.requesterId === me) return { error: msg('Richiesta già inviata') };
+  if (existing?.status === 'accepted') return { error: msg('You are already friends') };
+  if (existing?.requesterId === me) return { error: msg('Request already sent') };
   if (existing) {
     await db.update(friendships).set({ status: 'accepted' }).where(between(me, other));
     return { accepted: true };
   }
-  if (links.length >= MAX_FRIENDS) return { error: msg('Hai raggiunto il limite di amici') };
+  if (links.length >= MAX_FRIENDS) return { error: msg('You have reached the friends limit') };
   // The unique couple key stops two crossed requests sent at the same time:
   // the second one isn't saved and, as both asked, confirms the friendship.
   const saved = await db

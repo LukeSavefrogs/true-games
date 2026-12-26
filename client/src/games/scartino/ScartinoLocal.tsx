@@ -42,7 +42,7 @@ export function ScartinoLocal({ mode }: { mode: LocalMode }) {
       <div className="game-area sc-area">
         <div className="card stack center">
           <GameOptionsForm defs={SCARTINO_OPTIONS} values={options} onChange={setOptions} />
-          <h2>{vsCpu ? t`Quanti avversari?` : t`Quanti giocatori?`}</h2>
+          <h2>{vsCpu ? t`How many opponents?` : t`How many players?`}</h2>
           <div className="row">
             {counts.map((n) => (
               <Button key={n} className="btn" style={{ minWidth: 48 }} onClick={() => setCount(n)}>
@@ -51,7 +51,7 @@ export function ScartinoLocal({ mode }: { mode: LocalMode }) {
             ))}
           </div>
           <p className="hint">
-            {t`Scarta una carta dello stesso colore o simbolo. Quando ti resta una carta grida «Scartino!», o chi ti coglie ti fa pescare 2 carte. Chi finisce le carte vince.`}
+            {t`Discard a card of the same colour or symbol. When you have one card left, shout “Scartino!”, or whoever catches you makes you draw 2 cards. The first to run out of cards wins.`}
           </p>
         </div>
       </div>
@@ -59,7 +59,7 @@ export function ScartinoLocal({ mode }: { mode: LocalMode }) {
   }
 
   const ids = vsCpu
-    ? ['tu', ...Array.from({ length: count }, (_, i) => `cpu${i + 1}`)]
+    ? ['you', ...Array.from({ length: count }, (_, i) => `cpu${i + 1}`)]
     : (marathon?.seats ?? Array.from({ length: count }, (_, i) => `p${i + 1}`));
   return (
     <SaveScope key={ids.join()} name="game">
@@ -84,9 +84,9 @@ function ScartinoLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
 
   const isCpu = (id: PlayerId) => id.startsWith('cpu');
   const name = (id: PlayerId) => {
-    if (id === 'tu') return t`Tu`;
+    if (id === 'you') return t`You`;
     if (isCpu(id)) return ids.length > 2 ? t`CPU ${ph({ n: id.slice(3) })}` : t`CPU`;
-    return t`Giocatore ${ph({ n: id.slice(1) })}`;
+    return t`Player ${ph({ n: id.slice(1) })}`;
   };
   const current = scartino.currentPlayer(state);
 
@@ -134,7 +134,7 @@ function ScartinoLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
   // A CPU catches whoever forgot to say Scartino!.
   const stateRef = useRef(state);
   stateRef.current = state;
-  const youExposed = vsCpu && state.exposed[state.players.indexOf('tu')];
+  const youExposed = vsCpu && state.exposed[state.players.indexOf('you')];
   useEffect(() => {
     if (!youExposed) return;
     const timer = setTimeout(() => {
@@ -156,7 +156,7 @@ function ScartinoLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
   }
 
   // Who is looking at the screen: "you" against the CPU, otherwise the current player.
-  const viewer = vsCpu ? 'tu' : (current ?? shownFor);
+  const viewer = vsCpu ? 'you' : (current ?? shownFor);
   const hidden = !vsCpu && current !== null && shownFor !== current;
   const view = scartinoView(state, hidden ? null : viewer);
 
@@ -184,18 +184,18 @@ function ScartinoLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
           view={view}
           name={name}
           canAct={vsCpu ? true : state.winner === null}
-          you={vsCpu ? 'tu' : undefined}
+          you={vsCpu ? 'you' : undefined}
           onMove={(m) => viewer && play(m, viewer)}
         />
       )}
 
       {state.winner !== null && (
-        <LocalEnd result={scartino.result(state)!} name={name} you={vsCpu ? 'tu' : undefined} onRematch={rematch} />
+        <LocalEnd result={scartino.result(state)!} name={name} you={vsCpu ? 'you' : undefined} onRematch={rematch} />
       )}
       <SetupButton onClick={onChange}>
-        {vsCpu ? t`Cambia numero di avversari` : t`Cambia numero di giocatori`}
+        {vsCpu ? t`Change number of opponents` : t`Change number of players`}
       </SetupButton>
-      {vsCpu && <p className="hint">{t`Le partite contro la CPU non assegnano punti in classifica.`}</p>}
+      {vsCpu && <p className="hint">{t`Games against the CPU do not count towards the leaderboard.`}</p>}
     </div>
   );
 }
@@ -210,7 +210,7 @@ interface PassProps {
 
 /** Hides the cards until the next player takes the device. */
 function PassScreen({ state, to, name, onShow, onMove }: PassProps) {
-  /** Twin card: choose who plays it, then (for Cambia colore) the color. */
+  /** Twin card: choose who plays it, then (for Wild) the color. */
   const [twin, setTwin] = useState<null | 'who' | { player: PlayerId; card: number }>(null);
   /** Player who claimed a twin card without having one. */
   const [miss, setMiss] = useState<PlayerId | null>(null);
@@ -235,10 +235,10 @@ function PassScreen({ state, to, name, onShow, onMove }: PassProps) {
 
   return (
     <div className="card stack center sc-pass" style={{ ['--seat' as string]: seatColor(i) }}>
-      <h2>{t`Passa il dispositivo a ${ph({ name: name(to) })}`}</h2>
-      <p className="hint">{t`Le carte restano coperte finché ${ph({ name: name(to) })} non tocca il pulsante.`}</p>
+      <h2>{t`Pass the device to ${ph({ name: name(to) })}`}</h2>
+      <p className="hint">{t`The cards stay hidden until ${ph({ name: name(to) })} taps the button.`}</p>
       <Button className="btn primary" onClick={onShow}>
-        <Eye size={18} /> {t`Sono ${ph({ name: name(to) })}: mostra le carte`}
+        <Eye size={18} /> {t`I'm ${ph({ name: name(to) })}: show the cards`}
       </Button>
       {forgot.map((id) => (
         <Button key={id} className="btn sc-call" onClick={() => onMove({ type: 'call' }, id)}>
@@ -253,12 +253,12 @@ function PassScreen({ state, to, name, onShow, onMove }: PassProps) {
             setTwin('who');
           }}
         >
-          <Copy size={18} /> {t`Gemella!`}
+          <Copy size={18} /> {t`Twin!`}
         </Button>
       )}
       {twin === 'who' && (
         <div className="stack center">
-          <p className="hint">{t`Chi ha la carta gemella?`}</p>
+          <p className="hint">{t`Who has the twin card?`}</p>
           <div className="row" style={{ flexWrap: 'wrap', justifyContent: 'center' }}>
             {twinners.map((id) => (
               <Button key={id} className="btn" onClick={() => tryTwin(id)}>
@@ -281,7 +281,7 @@ function PassScreen({ state, to, name, onShow, onMove }: PassProps) {
           ))}
         </div>
       )}
-      {miss && <p className="hint">{t`${ph({ name: name(miss) })} non ha una carta gemella`}</p>}
+      {miss && <p className="hint">{t`${ph({ name: name(miss) })} doesn't have a twin card`}</p>}
     </div>
   );
 }

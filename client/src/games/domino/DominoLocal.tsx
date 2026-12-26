@@ -33,33 +33,33 @@ export function DominoLocal(_: { mode: LocalMode }) {
   const [playing, setPlaying] = useSaved('playing', false);
 
   if (!playing) {
-    // "In 4 giocatori" only matters at a table of four.
+    // "With 4 players" only matters at a table of four.
     const defs = count === 4 ? DOMINO_OPTIONS : DOMINO_OPTIONS.filter((o) => o.id !== 'teams');
     return (
       <div className="game-area">
         <div className="card stack center dm-setup">
-          <h2>{t`Allenamento contro il computer`}</h2>
+          <h2>{t`Practice against the computer`}</h2>
           <Choice
-            label={t`Giocatori`}
+            label={t`Players`}
             options={[
-              { value: 2, label: t`1 contro 1` },
-              { value: 4, label: t`4 giocatori` },
+              { value: 2, label: t`1 vs 1` },
+              { value: 4, label: t`4 players` },
             ]}
             value={count}
             onChange={setCount}
           />
           <GameOptionsForm defs={defs} values={rules} onChange={setRules} />
           <Button className="btn primary" onClick={() => setPlaying(true)}>
-            {t`Inizia`}
+            {t`Start`}
           </Button>
           <p className="hint">
-            {t`Attacca le tessere con lo stesso numero delle estremità libere. Chi resta senza tessere vince la mano e prende i pallini degli avversari.`}
+            {t`Match your tiles to the numbers on the open ends. Whoever runs out of tiles wins the hand and scores the opponents' pips.`}
           </p>
         </div>
       </div>
     );
   }
-  const ids = ['tu', ...Array.from({ length: count - 1 }, (_, i) => `cpu${i + 1}`)];
+  const ids = ['you', ...Array.from({ length: count - 1 }, (_, i) => `cpu${i + 1}`)];
   return (
     <SaveScope key={ids.join()} name="game">
       <DominoLocalGame ids={ids} rules={rules} onChange={() => setPlaying(false)} />
@@ -82,12 +82,12 @@ function DominoLocalGame({ ids, rules, onChange }: { ids: PlayerId[]; rules: Gam
 
   const isCpu = (id: PlayerId) => id.startsWith('cpu');
   const nameOf = (id: PlayerId) => {
-    if (id === 'tu') return t`Tu`;
+    if (id === 'you') return t`You`;
     return ids.length > 2 ? t`CPU ${ph({ n: id.slice(3) })}` : t`CPU`;
   };
   const name = (seat: number) => nameOf(state.players[seat]);
   const current = dominoCurrent(state);
-  const view = dominoView(state, 'tu');
+  const view = dominoView(state, 'you');
   const summary = useSummary(view.summary, true, state.winners !== null);
   const settling = useTurnGap(view.turn);
 
@@ -143,7 +143,7 @@ function DominoLocalGame({ ids, rules, onChange }: { ids: PlayerId[]; rules: Gam
   return (
     <div className="game-area">
       <div className="scoreline">
-        <span>{t`Partite vinte`}</span>
+        <span>{t`Games won`}</span>
         {sides.map((side) => (
           <span key={side}>
             {sideName(view, name, side)}: <b>{wins[sideKey(state, side)] ?? 0}</b>
@@ -153,26 +153,26 @@ function DominoLocalGame({ ids, rules, onChange }: { ids: PlayerId[]; rules: Gam
       <DominoTable
         view={view}
         name={name}
-        canPlay={current === 'tu' && !summary.open}
-        onMove={(m) => play(m, 'tu')}
+        canPlay={current === 'you' && !summary.open}
+        onMove={(m) => play(m, 'you')}
         clock={clock}
-        you="tu"
+        you="you"
       />
       {!summary.open && (
         <TurnBanner
           current={current}
-          you="tu"
+          you="you"
           name={nameOf}
           color={(id) => sideColor(dominoSide(state, state.players.indexOf(id)))}
           settling={settling}
         />
       )}
       {summary.open && <SummaryDialog view={view} name={name} onClose={closeSummary} />}
-      {result && <LocalEnd result={result} name={nameOf} you="tu" onRematch={rematch} />}
+      {result && <LocalEnd result={result} name={nameOf} you="you" onRematch={rematch} />}
       <Button className="btn" onClick={onChange}>
-        {t`Cambia avversari o regole`}
+        {t`Change opponents or rules`}
       </Button>
-      <p className="hint">{t`Le partite contro il computer non assegnano punti in classifica.`}</p>
+      <p className="hint">{t`Games against the computer don't award leaderboard points.`}</p>
     </div>
   );
 }

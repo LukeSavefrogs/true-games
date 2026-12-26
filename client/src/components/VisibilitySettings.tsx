@@ -22,21 +22,21 @@ export function VisibilitySection({ account }: { account: Account }) {
   }
 
   const names: Record<Visibility, string> = {
-    public: t`Pubblico`,
-    private: t`Privato`,
-    invisible: t`Invisibile`,
+    public: t`Public`,
+    private: t`Private`,
+    invisible: t`Invisible`,
   };
   const about: Record<Visibility, string> = {
-    public: t`Chiunque può cercarti per nome e aprire la tua pagina.`,
-    private: t`Nessuno può cercarti per nome o aprire la tua pagina, nemmeno i tuoi amici. Resti in classifica.`,
-    invisible: t`Come privato, e non compari in nessuna classifica, nemmeno in quella degli amici.`,
+    public: t`Anyone can search for you by name and open your page.`,
+    private: t`Nobody can search for you by name or open your page, not even your friends. You stay in the leaderboard.`,
+    invisible: t`Like private, and you don't appear in any leaderboard, not even your friends'.`,
   };
 
   return (
     <section className="card stack visibility">
-      <h2>{t`Visibilità del profilo`}</h2>
+      <h2>{t`Profile visibility`}</h2>
       <Choice
-        label={t`Visibilità del profilo`}
+        label={t`Profile visibility`}
         options={VISIBILITIES.map((v) => {
           const Icon = ICONS[v];
           return {

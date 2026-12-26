@@ -23,10 +23,10 @@ export function Die({ value, held, rolling, canHold, onToggle }: DieProps) {
         e.stopPropagation();
         onToggle();
       }}
-      aria-label={held ? t`Dado ${ph({ n: value })}: bloccato` : t`Dado ${ph({ n: value })}`}
+      aria-label={held ? t`Die ${ph({ n: value })}: locked` : t`Die ${ph({ n: value })}`}
     >
       <span className={`fd-ribbon ${held ? '' : 'off'}`} aria-hidden>
-        {t`BLOCCATO`}
+        {t`LOCKED`}
       </span>
       <DieFace value={value} rolling={rolling && !held} />
     </Button>

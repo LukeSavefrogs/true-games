@@ -155,26 +155,26 @@ export const fivedice: TurnBasedGame<FiveDiceState, FiveDiceMove> = {
   currentPlayer: (s) => (s.winners ? null : s.players[s.turn]),
 
   checkMove(s, move, player) {
-    if (s.winners) return fail(msg('La partita è finita'));
-    if (s.players[s.turn] !== player) return fail(msg('Non è il tuo turno'));
-    if (typeof move !== 'object' || move === null) return fail(msg('Mossa non valida'));
+    if (s.winners) return fail(msg('The game is over'));
+    if (s.players[s.turn] !== player) return fail(msg("It's not your turn"));
+    if (typeof move !== 'object' || move === null) return fail(msg('Invalid move'));
     const m = move as { type?: unknown; hold?: unknown; box?: unknown };
     if (m.type === 'roll') {
-      if (s.rolls >= FIVEDICE_ROLLS) return fail(msg('Hai già fatto 3 lanci: scegli una casella'));
+      if (s.rolls >= FIVEDICE_ROLLS) return fail(msg("You've already rolled 3 times: choose a box"));
       const hold = m.hold ?? [];
       if (
         !Array.isArray(hold) ||
         new Set(hold).size !== hold.length ||
         !hold.every((i) => Number.isInteger(i) && i >= 0 && i < s.dice.length)
       ) {
-        return fail(msg('Mossa non valida'));
+        return fail(msg('Invalid move'));
       }
-      if (hold.length === FIVEDICE_DICE) return fail(msg('Sblocca almeno un dado per lanciare'));
+      if (hold.length === FIVEDICE_DICE) return fail(msg('Unlock at least one die to roll'));
       return { ok: true, move: { type: 'roll', hold: [...(hold as number[])].sort() } };
     }
-    if (m.type !== 'score' || !FIVEDICE_BOXES.includes(m.box as FiveDiceBox)) return fail(msg('Mossa non valida'));
-    if (!s.rolls) return fail(msg('Prima lancia i dadi'));
-    if (s.sheets[s.turn][m.box as FiveDiceBox] !== null) return fail(msg('Questa casella è già piena'));
+    if (m.type !== 'score' || !FIVEDICE_BOXES.includes(m.box as FiveDiceBox)) return fail(msg('Invalid move'));
+    if (!s.rolls) return fail(msg('Throw the dice first'));
+    if (s.sheets[s.turn][m.box as FiveDiceBox] !== null) return fail(msg('This box is already filled'));
     return { ok: true, move: { type: 'score', box: m.box as FiveDiceBox } };
   },
 
@@ -213,7 +213,7 @@ export const fivedice: TurnBasedGame<FiveDiceState, FiveDiceMove> = {
 
 /* Computer */
 
-export type FiveDiceLevel = 'facile' | 'media' | 'difficile';
+export type FiveDiceLevel = 'easy' | 'medium' | 'hard';
 
 /** About what each box scores in a normal game: filling it with less is a loss. */
 const PAR: Record<FiveDiceBox, number> = {
@@ -260,17 +260,17 @@ function easyHold(dice: readonly number[]) {
   return dice.flatMap((d, i) => (d === face ? [i] : []));
 }
 
-const SAMPLES: Record<FiveDiceLevel, number> = { facile: 0, media: 8, difficile: 120 };
+const SAMPLES: Record<FiveDiceLevel, number> = { easy: 0, medium: 8, hard: 120 };
 
 /**
  * Computer move. The easy level keeps its most common face and scores the
  * box with the most points now; the others try every set of dice to keep, roll the
  * rest many times in their head and keep the set whose rolls end best.
  */
-export function fiveDiceCpuMove(s: FiveDiceState, level: FiveDiceLevel = 'media'): FiveDiceMove {
+export function fiveDiceCpuMove(s: FiveDiceState, level: FiveDiceLevel = 'medium'): FiveDiceMove {
   const sheet = s.sheets[s.turn];
   if (s.rolls === 0) return { type: 'roll', hold: [] };
-  if (level === 'facile') {
+  if (level === 'easy') {
     // The box with the most points right now, whatever it costs later.
     const free = freeBoxes(sheet);
     const box = free.reduce((a, b) => (fiveDiceScore(b, s.dice) > fiveDiceScore(a, s.dice) ? b : a));

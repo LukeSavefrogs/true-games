@@ -9,36 +9,36 @@ import { SOLO_RULES, type SoloResultGameId } from '@veroplay/shared';
 
 /** Short names of each game's levels, in the order of SOLO_RULES' `levels`. */
 export const SOLO_LEVEL_NAMES: Record<SoloResultGameId, Record<string, MessageDescriptor>> = {
-  snake: { classic: msg`Classica`, easy: msg`Facile`, medium: msg`Medio`, hard: msg`Difficile` },
-  sudoku: { easy: msg`Facile`, medium: msg`Medio`, hard: msg`Difficile`, master: msg`Master` },
-  solitaire: { 1: msg`1 carta`, 3: msg`3 carte` },
+  snake: { classic: msg`Classic`, easy: msg`Easy`, medium: msg`Medium`, hard: msg`Hard` },
+  sudoku: { easy: msg`Easy`, medium: msg`Medium`, hard: msg`Hard`, master: msg`Master` },
+  solitaire: { 1: msg`1 card`, 3: msg`3 cards` },
   '2048': {},
   fifteen: {},
-  blocks: { easy: msg`Facile`, medium: msg`Medio`, hard: msg`Difficile` },
+  blocks: { easy: msg`Easy`, medium: msg`Medium`, hard: msg`Hard` },
   blockpuzzle: { 8: msg`8×8`, 9: msg`9×9`, 10: msg`10×10` },
-  mole: { lives: msg`Tre vite`, easy: msg`Facile`, medium: msg`Medio`, hard: msg`Difficile` },
+  mole: { lives: msg`Three lives`, easy: msg`Easy`, medium: msg`Medium`, hard: msg`Hard` },
 };
 
 /** What a score counts, for the games whose record is a score. */
 const SCORE_UNITS: Record<SoloResultGameId, ((n: number) => string) | null> = {
-  snake: (n) => plural(n, { one: '# frutto', other: '# frutti' }),
+  snake: (n) => plural(n, { one: '# fruit', other: '# fruits' }),
   sudoku: null,
   solitaire: null,
   '2048': null,
   fifteen: null,
-  blocks: (n) => plural(n, { one: '# punto', other: '# punti' }),
-  blockpuzzle: (n) => plural(n, { one: '# punto', other: '# punti' }),
-  mole: (n) => plural(n, { one: '# punto', other: '# punti' }),
+  blocks: (n) => plural(n, { one: '# point', other: '# points' }),
+  blockpuzzle: (n) => plural(n, { one: '# point', other: '# points' }),
+  mole: (n) => plural(n, { one: '# point', other: '# points' }),
 };
 
 /** What a record is, for the games whose score needs saying. */
 export const RECORD_HINTS: Partial<Record<SoloResultGameId, MessageDescriptor>> = {
-  '2048': msg`La tessera più alta fatta in una partita.`,
+  '2048': msg`The biggest tile made in a game.`,
 };
 
 /** Name of the record column, for the games whose score needs saying. */
 export const RECORD_COLUMNS: Partial<Record<SoloResultGameId, MessageDescriptor>> = {
-  '2048': msg`Tessera`,
+  '2048': msg`Tile`,
 };
 
 /** 4:05, or 1:02:03 past an hour. */

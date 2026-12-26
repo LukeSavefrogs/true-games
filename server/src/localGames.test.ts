@@ -17,7 +17,7 @@ afterAll(() => rmSync(dir, { recursive: true, force: true }));
 const chess: LocalGame = { id: 'game-0001', gameId: 'chess', mode: 'cpu' };
 
 it('saves games played on the device once per player and id', async () => {
-  await db.recordLocal('guest-1', [chess, { id: 'game-0002', gameId: 'tris', mode: 'local' }]);
+  await db.recordLocal('guest-1', [chess, { id: 'game-0002', gameId: 'tictactoe', mode: 'local' }]);
   // Sent again (a lost reply).
   await db.recordLocal('guest-1', [chess]);
   await db.recordLocal('guest-2', [chess]);
@@ -27,7 +27,7 @@ it('saves games played on the device once per player and id', async () => {
   await conn.close();
   expect(rows.map((r) => `${r.playerId} ${r.gameId} ${r.mode}`).sort()).toEqual([
     'guest-1 chess cpu',
-    'guest-1 tris local',
+    'guest-1 tictactoe local',
     'guest-2 chess cpu',
   ]);
 });

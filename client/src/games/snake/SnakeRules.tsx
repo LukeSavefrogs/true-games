@@ -36,17 +36,17 @@ export function SnakeRules() {
   const shieldSeconds = SNAKE_SHIELD_MS / 1000;
   return (
     <RulesSections
-      goal={<p>{t`Guidare il serpente per mangiare più frutta possibile e battere il proprio record.`}</p>}
+      goal={<p>{t`Guide the snake to eat as much fruit as you can and beat your own record.`}</p>}
       play={
         <>
           <p>
             <Trans>
-              Il serpente avanza da solo: tu scegli solo la direzione. Ogni frutto mangiato lo allunga di un pezzo.
-              Sull'arena ci sono al massimo {SNAKE_MAX_FRUITS} frutti alla volta, scelti tra ciliegia, mela rossa, mela
-              verde, fragola e banana.
+              The snake moves on its own: you only choose the direction. Every fruit it eats makes it one piece longer.
+              There are at most {SNAKE_MAX_FRUITS} fruits in the arena at a time, among cherry, red apple, green apple,
+              strawberry and banana.
             </Trans>
           </p>
-          <RulesExample caption={t`Mangiando un frutto il serpente cresce di un pezzo.`}>
+          <RulesExample caption={t`Eating a fruit, the snake grows by one piece.`}>
             <MiniArena rows={['.....', 'ooHf.', '.....']} />
             <RulesArrow />
             <MiniArena rows={['.....', '.ooH.', '.....']} />
@@ -58,33 +58,31 @@ export function SnakeRules() {
           </p>
           <p>
             <Trans>
-              Dal {SNAKE_POTION_AFTER}° frutto in poi, ogni tanto compare una <b>Pozione Scudo</b>. Chi la raccoglie ha
-              uno scudo turchese per {shieldSeconds} secondi: il serpente può attraversare il proprio corpo, senza
-              accelerare né allungarsi. Accanto alla testa si leggono i secondi rimasti, e negli ultimi 2 lo scudo
-              lampeggia.
+              From fruit number {SNAKE_POTION_AFTER} on, a <b>Shield Potion</b> shows up now and then. Taking it gives a
+              turquoise shield for {shieldSeconds} seconds: the snake can go through its own body, without getting
+              faster or longer. The seconds left show next to the head, and in the last 2 the shield flashes.
             </Trans>
           </p>
           <p className="rules-snake-fruits" aria-hidden>
             <Potion width={32} height={32} />
           </p>
-          <p>{t`Prima della partita si sceglie la velocità:`}</p>
+          <p>{t`Before the game you choose the speed:`}</p>
           <ul>
             <li>
               <Trans>
-                <b>Classica</b>: si parte piano e il serpente accelera a ogni frutto, fino alla velocità di{' '}
-                <b>Difficile</b>.
+                <b>Classic</b>: it starts slow and the snake speeds up with every fruit, up to the <b>Hard</b> speed.
               </Trans>
             </li>
             <li>
               <Trans>
-                <b>Facile</b>, <b>Medio</b> e <b>Difficile</b>: la velocità resta la stessa per tutta la partita.
+                <b>Easy</b>, <b>Medium</b> and <b>Hard</b>: the speed stays the same for the whole game.
               </Trans>
             </li>
           </ul>
           <p>
             <Trans>
-              Con <b>Swipe</b> si scorre il dito sull'arena (o si usano le frecce della tastiera), che occupa tutto lo
-              schermo; con <b>Tasti</b> compaiono quattro piccole frecce sotto l'arena.
+              With <b>Swipe</b> you slide your finger on the arena (or use the arrow keys), which fills the whole
+              screen; with <b>Buttons</b> four small arrows appear under the arena.
             </Trans>
           </p>
         </>
@@ -93,32 +91,34 @@ export function SnakeRules() {
         <>
           <p>
             <Trans>
-              Fino al {lastDeadly}° frutto mangiato i bordi dell'arena sono letali: la partita finisce quando la testa
-              urta un bordo o il corpo del serpente.
+              Up to the {lastDeadly}th fruit eaten the edges of the arena are deadly: the game ends when the head hits
+              an edge or the snake's body.
             </Trans>
           </p>
-          <RulesExample caption={t`La testa sbatte contro il bordo: partita finita.`}>
+          <RulesExample caption={t`The head hits the edge: game over.`}>
             <MiniArena rows={['.....', '.ooox', '.....']} />
           </RulesExample>
           <p>
             <Trans>
-              Dal {SNAKE_WRAP_AFTER}° frutto mangiato in poi i bordi si possono attraversare: il serpente esce da un
-              lato e rientra da quello opposto, con la stessa direzione e la stessa velocità. Da quel momento si perde
-              solo se la testa urta il corpo del serpente senza lo scudo. Non compare nessun avviso: il bordo dell'arena
-              diventa piano piano tratteggiato.
+              From the {SNAKE_WRAP_AFTER}th fruit eaten onwards the snake can go through the edges: it leaves on one
+              side and comes back in on the opposite one, with the same direction and the same speed. From then on you
+              lose only if the head hits the snake's body without the shield. No notice appears: the edge of the arena
+              slowly turns dashed.
             </Trans>
           </p>
-          <RulesExample caption={t`Dal ${SNAKE_WRAP_AFTER}° frutto la testa esce da destra e rientra da sinistra.`}>
+          <RulesExample
+            caption={t`From the ${SNAKE_WRAP_AFTER}th fruit the head leaves on the right and comes back in on the left.`}
+          >
             <MiniArena rows={['.....', '..ooH', '.....']} wraps />
             <RulesArrow />
             <MiniArena rows={['.....', 'H..oo', '.....']} wraps />
           </RulesExample>
           <p>
             <Trans>
-              Ogni frutto vale un punto: se ne mangi più del tuo <b>record</b> a quella velocità, il nuovo record resta
-              salvato, uno per ogni velocità. Nella pagina Classifica, sotto Record, puoi confrontarlo con quello degli
-              altri giocatori. Le partite non danno punti in classifica, ma fanno avanzare le missioni in singolo del
-              profilo, che danno punti extra.
+              Each fruit is worth one point: if you eat more than your <b>record</b> at that speed, the new record is
+              saved, one for each speed. On the Leaderboard page, under Record, you can compare it with other players'.
+              Games give no leaderboard points, but they move forward the single-player missions on your profile, which
+              give extra points.
             </Trans>
           </p>
         </>

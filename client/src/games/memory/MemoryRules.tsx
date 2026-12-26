@@ -45,35 +45,35 @@ export function MemoryRules() {
   const [short, long] = [MEMORY_TURN_SECONDS.turn15, MEMORY_TURN_SECONDS.turn30];
   return (
     <RulesSections
-      goal={<p>{t`Trovare più coppie di carte uguali dell'avversario, ricordando dove sono le figure.`}</p>}
+      goal={<p>{t`Find more pairs of matching cards than your opponent, by remembering where the pictures are.`}</p>}
       play={
         <>
           <p>
             <Trans>
-              Le carte sono tutte coperte sul tavolo, in una griglia. A turno ogni giocatore <b>scopre due carte</b>:
+              All the cards lie face down on the table, in a grid. Taking turns, each player <b>turns two cards</b>:
             </Trans>
           </p>
           <ul>
             <li>
               <Trans>
-                se le figure sono <b>uguali</b> hai fatto coppia: le carte vanno nel tuo mazzetto e guadagni un punto;
+                if the pictures <b>match</b> you made a pair: the cards go to your pile and you score a point;
               </Trans>
             </li>
-            <li>{t`se sono diverse restano scoperte per un attimo, poi si ricoprono: cerca di ricordarle!`}</li>
+            <li>{t`if they are different they stay face up for a moment, then turn back over: try to remember them!`}</li>
           </ul>
-          <RulesExample caption={t`Due cani: coppia! Le carte passano nel tuo mazzetto.`}>
+          <RulesExample caption={t`Two dogs: a pair! The cards go to your pile.`}>
             <MiniCards cards={['.', 0, '.', 0]} />
             <RulesArrow />
             <MiniCards cards={['.', 'a', '.', 'a']} />
           </RulesExample>
-          <RulesExample caption={t`Un cane e un gatto: si ricoprono e il turno passa.`}>
+          <RulesExample caption={t`A dog and a cat: they turn back over and the turn passes.`}>
             <MiniCards cards={[0, '.', 1, '.']} />
             <RulesArrow />
             <MiniCards cards={['.', '.', '.', '.']} />
           </RulesExample>
-          <p>{t`Prima della partita si sceglie la griglia, cioè quanto dura la partita:`}</p>
+          <p>{t`Before the game you choose the grid, that is how long the game lasts:`}</p>
           <RulesExample
-            caption={t`Rapida: 16 carte (8 coppie). Classica: 36 carte (18 coppie). Sfida lunga: 48 carte (24 coppie).`}
+            caption={t`Quick: 16 cards (8 pairs). Classic: 36 cards (18 pairs). Long challenge: 48 cards (24 pairs).`}
           >
             <div className="rules-mem-sizes">
               <MiniGrid size="4x4" label="4×4" />
@@ -81,42 +81,42 @@ export function MemoryRules() {
               <MiniGrid size="8x6" label="8×6" />
             </div>
           </RulesExample>
-          <p>{t`Si sceglie anche il tema delle figure (animali, emoji, bandiere, cibi, sport o monumenti) e come passano i turni:`}</p>
+          <p>{t`You also choose the theme of the pictures (animals, emoji, flags, food, sports or monuments) and how the turns pass:`}</p>
           <ul>
             <li>
               <Trans>
-                <b>Classica (turno extra)</b>: chi fa coppia rigioca e continua a scoprire carte finché non sbaglia.
+                <b>Classic (extra turn)</b>: whoever makes a pair plays again and keeps turning cards until they miss.
               </Trans>
             </li>
             <li>
               <Trans>
-                <b>Turni alternati</b>: dopo ogni tentativo il turno passa all'altro, anche se hai fatto coppia. Un
-                tentativo a testa.
+                <b>Alternate turns</b>: after every try the turn passes to the other player, even if you made a pair.
+                One try each.
               </Trans>
             </li>
           </ul>
           <RulesExample
-            caption={t`Dopo una coppia: col turno extra rigioca lo stesso giocatore, coi turni alternati tocca all'altro.`}
+            caption={t`After a pair: with the extra turn the same player plays again, with alternate turns it's the other player's turn.`}
           >
             <span className="with-icon">
-              <SeatIcon seat={0} size={22} /> {t`Coppia!`}
+              <SeatIcon seat={0} size={22} /> {t`Pair!`}
             </span>
             <RulesArrow />
             <span className="with-icon">
-              <SeatIcon seat={0} size={22} /> {t`Turno extra`}
+              <SeatIcon seat={0} size={22} /> {t`Extra turn`}
             </span>
             <span className="muted">/</span>
             <span className="with-icon">
-              <SeatIcon seat={1} size={22} /> {t`Turni alternati`}
+              <SeatIcon seat={1} size={22} /> {t`Alternate turns`}
             </span>
           </RulesExample>
-          <p>{t`Infine il tempo: senza limiti, oppure ${short} o ${long} secondi per turno. Se il tempo finisce, le carte si ricoprono e il turno passa.`}</p>
+          <p>{t`Lastly the time: no limit, or ${short} or ${long} seconds per turn. If time runs out, the cards turn back over and the turn passes.`}</p>
         </>
       }
       win={
         <>
-          <p>{t`La partita finisce quando tutte le coppie sono state trovate: vince chi ne ha di più.`}</p>
-          <p>{t`Se i due giocatori hanno lo stesso numero di coppie, è parità.`}</p>
+          <p>{t`The game ends when all the pairs have been found: whoever has the most wins.`}</p>
+          <p>{t`If both players have the same number of pairs, it's a draw.`}</p>
         </>
       }
     />

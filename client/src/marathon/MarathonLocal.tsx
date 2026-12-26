@@ -46,8 +46,8 @@ export function MarathonLocal() {
     return (
       <ErrorState
         icon={<GameDie />}
-        title={t`Modalità non disponibile`}
-        message={t`Questa modalità di gioco non esiste, o il link è sbagliato.`}
+        title={t`Mode not available`}
+        message={t`This game mode doesn't exist, or the link is wrong.`}
       >
         <GamesLink />
       </ErrorState>
@@ -67,7 +67,7 @@ function LocalMarathon({ length }: { length: 3 | 5 }) {
   // Between two games the summary is shown, until someone starts the next one.
   const [playing, setPlaying] = useState(false);
   const games = useMemo(localGames, []);
-  const names: Record<string, string> = { p1: t`Giocatore ${ph({ n: 1 })}`, p2: t`Giocatore ${ph({ n: 2 })}` };
+  const names: Record<string, string> = { p1: t`Player ${ph({ n: 1 })}`, p2: t`Player ${ph({ n: 2 })}` };
   const name = (id: string) => names[id] ?? id;
   const players = IDS.map((id) => ({ id, name: name(id) }));
   const wins = marathonWins(marathon, IDS);
@@ -105,7 +105,7 @@ function LocalMarathon({ length }: { length: 3 | 5 }) {
   const head = (
     <div className="room-head">
       <Link to="/marathon" className="back">
-        <ArrowLeft size={18} /> {t`Maratona`}
+        <ArrowLeft size={18} /> {t`Marathon`}
       </Link>
     </div>
   );
@@ -139,7 +139,7 @@ function LocalMarathon({ length }: { length: 3 | 5 }) {
           canPick
           onPick={pick}
         />
-        <p className="hint">{t`Sullo stesso dispositivo le partite non assegnano punti né bonus.`}</p>
+        <p className="hint">{t`Games on the same device give no points or bonus.`}</p>
       </>
     );
   }
@@ -153,7 +153,9 @@ function LocalMarathon({ length }: { length: 3 | 5 }) {
         {outcome && (
           <OutcomeTitle
             outcome={outcome.winner ? 'win' : 'draw'}
-            title={outcome.winner ? t`${ph({ name: name(outcome.winner) })} vince la maratona!` : t`Maratona in parità`}
+            title={
+              outcome.winner ? t`${ph({ name: name(outcome.winner) })} wins the marathon!` : t`The marathon is a draw`
+            }
           />
         )}
         <MarathonScore
@@ -166,24 +168,24 @@ function LocalMarathon({ length }: { length: 3 | 5 }) {
         <div className="end-actions">
           {outcome ? (
             <Button className="btn primary" onClick={() => setMarathon(newMarathon(length))}>
-              <RotateCcw size={18} /> {t`Nuova maratona`}
+              <RotateCcw size={18} /> {t`New marathon`}
             </Button>
           ) : (
             nextGame && (
               <Button className="btn primary" onClick={() => setPlaying(true)}>
                 <Play size={18} />{' '}
                 {marathon.results.length
-                  ? t`Prossima partita: ${ph({ game: tr(nextGame.name) })}`
-                  : t`Inizia con ${ph({ game: tr(nextGame.name) })}`}
+                  ? t`Next game: ${ph({ game: tr(nextGame.name) })}`
+                  : t`Start with ${ph({ game: tr(nextGame.name) })}`}
               </Button>
             )
           )}
           <Link to="/games" className="btn">
-            <LayoutGrid size={18} /> {t`Torna ai giochi`}
+            <LayoutGrid size={18} /> {t`Back to the games`}
           </Link>
         </div>
       </div>
-      <p className="hint">{t`Sullo stesso dispositivo le partite non assegnano punti né bonus.`}</p>
+      <p className="hint">{t`Games on the same device give no points or bonus.`}</p>
     </>
   );
 }

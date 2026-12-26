@@ -28,12 +28,7 @@ export function HangmanWord({
   const ref = useRef<HTMLDivElement>(null);
   const perLine = useSlotsPerLine(ref);
   return (
-    <div
-      ref={ref}
-      className="hm-word"
-      style={{ '--letters': longest } as CSSProperties}
-      aria-label={t`Parola da indovinare`}
-    >
+    <div ref={ref} className="hm-word" style={{ '--letters': longest } as CSSProperties} aria-label={t`Word to guess`}>
       {groups.flatMap((g, i) =>
         splitLine(g, perLine).map((part, k, parts) => (
           <span key={`${i}-${k}`} className="hm-word-group">
@@ -50,7 +45,7 @@ export function HangmanWord({
             )}
             {/* The same word goes on in the next line (not a space between two words). */}
             {k < parts.length - 1 && (
-              <span className="hm-cont" title={t`La parola continua sotto`} aria-hidden="true">
+              <span className="hm-cont" title={t`The word goes on below`} aria-hidden="true">
                 ↵
               </span>
             )}
@@ -134,7 +129,7 @@ export function HangmanKeyboard({ guessed, hits, disabled, onLetter }: KeyboardP
                 className={`hm-key ${state} ${i === 0 ? `row-${r}` : ''}`}
                 disabled={disabled || used}
                 onClick={() => onLetter(l)}
-                aria-label={used ? (hits.has(l) ? t`${l}, presente` : t`${l}, assente`) : l}
+                aria-label={used ? (hits.has(l) ? t`${l}, in the word` : t`${l}, not in the word`) : l}
               >
                 {l}
               </Button>
@@ -156,14 +151,14 @@ const LAYOUTS: { id: KeyboardLayout; label: string }[] = [
 function KeyboardLayoutPicker({ layout }: { layout: KeyboardLayout }) {
   return (
     <div className="hm-layout">
-      <span className="muted">{t`Tastiera`}</span>
+      <span className="muted">{t`Keyboard`}</span>
       <Choice
         inGame
-        label={t`Disposizione delle lettere`}
+        label={t`Letter layout`}
         options={LAYOUTS.map(({ id, label }) => ({
           value: id,
           label,
-          title: id === 'abc' ? t`In ordine alfabetico` : t`Come la tastiera del computer`,
+          title: id === 'abc' ? t`In alphabetical order` : t`Like a computer keyboard`,
         }))}
         value={layout}
         onChange={setKeyboardLayout}
@@ -178,7 +173,7 @@ export const hitsOf = (revealed: (string | null)[] | null) =>
 
 export function MissCount({ misses }: { misses: number }) {
   return (
-    <span className="hm-misses" aria-label={t`Errori ${misses} su ${ph({ max: HANGMAN_MAX_MISSES })}`}>
+    <span className="hm-misses" aria-label={t`Mistakes ${misses} of ${ph({ max: HANGMAN_MAX_MISSES })}`}>
       {Array.from({ length: HANGMAN_MAX_MISSES }, (_, i) => (
         <i key={i} className={i < misses ? 'on' : ''} />
       ))}

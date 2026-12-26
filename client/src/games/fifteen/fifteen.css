@@ -1,4 +1,4 @@
-/* Il Gioco del 15: pastel watercolor tiles in a light wooden tray (ink numbers in both themes). */
+/* The 15 puzzle: pastel watercolor tiles in a light wooden tray (ink numbers in both themes). */
 :root {
   --fifteen-wood: light-dark(#e8c899, #9c7a52);
   --fifteen-wood-dark: light-dark(#cfa56d, #7a5b38);
