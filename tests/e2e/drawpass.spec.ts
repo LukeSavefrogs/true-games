@@ -431,9 +431,13 @@ test.describe(() => {
     for (const page of pages) await expect(page.locator('.dp-gallery li')).toHaveCount(3);
     await bruno.getByRole('button', { name: 'Riduci per vedere il tavolo' }).click();
     await bruno.locator('.dp-gallery button').first().click();
-    await expect(bruno.getByRole('dialog', { name: 'Disegno di Anna' }).getByText(words[0])).toBeVisible();
+    await expect(
+      bruno.getByRole('dialog', { name: 'Disegno di Anna' }).getByText(words[0], { exact: true }),
+    ).toBeVisible();
     await bruno.getByRole('button', { name: 'Successivo' }).click();
-    await expect(bruno.getByRole('dialog', { name: 'Disegno di Bruno' }).getByText(words[1])).toBeVisible();
+    await expect(
+      bruno.getByRole('dialog', { name: 'Disegno di Bruno' }).getByText(words[1], { exact: true }),
+    ).toBeVisible();
     // One can be kept as an image, then the window is back to the drawings.
     await bruno.evaluate(() => Object.assign(navigator, { canShare: () => false }));
     const image = bruno.getByRole('dialog', { name: 'Esporta come immagine' });
