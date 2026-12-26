@@ -116,7 +116,7 @@ export function BoardRentRules() {
             {t`In the Enchanted Forest you pay in Golden Acorns, houses are Mushroom Cottages, hotels are Tree Houses, stations are trails and bridges and the prison is the Cobweb.`}
           </p>
           <p>
-            {t`In the Italy theme you pay in Florins, houses are Trattorias, hotels are Historic Palaces, stations are Transports and the prison is Stuck in Traffic.`}
+            {t`In the Italy theme you pay in Lire, houses are Trattorias, hotels are Historic Palaces, stations are Transports and the prison is Stuck in Traffic.`}
           </p>
           <h4>{t`Quick game`}</h4>
           <p>

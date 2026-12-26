@@ -98,7 +98,7 @@ import {
 import {
   Aqueduct,
   Espresso,
-  Fiorino,
+  LiraCoin,
   Gondola,
   Lemon,
   Mandolin,
@@ -700,14 +700,14 @@ const italy = skin('italy', {
   motif: (at) => ITALY_MOTIFS.get(at),
   stamp: (name) => <TownStamp name={name} />,
   jail: TrafficLight,
-  money: (amount) => plural(amount, { one: '# Florin', other: '# Florins' }),
+  money: (amount) => plural(amount, { one: '# Lira', other: '# Lire' }),
   price: (amount) => (
     <span className="br-drops">
       {amount}
-      <Fiorino />
+      <LiraCoin />
     </span>
   ),
-  coin: <Fiorino size={18} />,
+  coin: <LiraCoin size={18} />,
   // "Stuck in Traffic" is the name of a place, as on the board: it fits players of any gender.
   words: {
     level: (level) =>
@@ -754,8 +754,8 @@ const italy = skin('italy', {
     'Sell the houses of the group first': () => t`First sell the Trattorias of the group`,
     'There are no houses to sell': () => t`There are no Trattorias to sell`,
     "There's already a hotel": () => t`There is already a Historic Palace`,
-    "You don't have enough money": () => t`You don't have enough Florins`,
-    "There isn't enough money for the trade": () => t`There aren't enough Florins for the trade`,
+    "You don't have enough money": () => t`You don't have enough Lire`,
+    "There isn't enough money for the trade": () => t`There aren't enough Lire for the trade`,
   },
 });
 

@@ -1051,7 +1051,7 @@ describe('themes', () => {
     },
     {
       theme: 'italy',
-      coins: /Florins/,
+      coins: /Lire/,
       house: 'Trattoria',
       hotel: 'Historic Palace',
       start: 'Piazza Grande',

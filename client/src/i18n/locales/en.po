@@ -2744,13 +2744,13 @@ msgstr "Colosseum"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Go to Piazza Grande! (Collect 200 Florins)."
-msgstr "Go to Piazza Grande! (Collect 200 Florins)."
+msgid "Go to Piazza Grande! (Collect 200 Lire)."
+msgstr "Go to Piazza Grande! (Collect 200 Lire)."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Traffic jam! Go straight to Stuck in Traffic without passing Piazza Grande and without collecting the 200 Florins."
-msgstr "Traffic jam! Go straight to Stuck in Traffic without passing Piazza Grande and without collecting the 200 Florins."
+msgid "Traffic jam! Go straight to Stuck in Traffic without passing Piazza Grande and without collecting the 200 Lire."
+msgstr "Traffic jam! Go straight to Stuck in Traffic without passing Piazza Grande and without collecting the 200 Lire."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
@@ -2759,13 +2759,13 @@ msgstr "City Centre Pass (Leave Stuck in Traffic for free): keep this card until
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Walk by the sea: go to the Bari Seafront. (If you pass Piazza Grande, collect 200 Florins)."
-msgstr "Walk by the sea: go to the Bari Seafront. (If you pass Piazza Grande, collect 200 Florins)."
+msgid "Walk by the sea: go to the Bari Seafront. (If you pass Piazza Grande, collect 200 Lire)."
+msgstr "Walk by the sea: go to the Bari Seafront. (If you pass Piazza Grande, collect 200 Lire)."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Run to the Colosseum! (If you pass Piazza Grande, collect 200 Florins)."
-msgstr "Run to the Colosseum! (If you pass Piazza Grande, collect 200 Florins)."
+msgid "Run to the Colosseum! (If you pass Piazza Grande, collect 200 Lire)."
+msgstr "Run to the Colosseum! (If you pass Piazza Grande, collect 200 Lire)."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
@@ -2779,33 +2779,33 @@ msgstr "Road diversion: go back 3 squares."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Parking fine: pay 15 Florins."
-msgstr "Parking fine: pay 15 Florins."
+msgid "Parking fine: pay 15 Lire."
+msgstr "Parking fine: pay 15 Lire."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Record tourist season: the bank pays you a dividend of 50 Florins."
-msgstr "Record tourist season: the bank pays you a dividend of 50 Florins."
+msgid "Record tourist season: the bank pays you a dividend of 50 Lire."
+msgstr "Record tourist season: the bank pays you a dividend of 50 Lire."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Restoring façades and roofs: pay 25 Florins for each Trattoria and 100 Florins for each Historic Palace you own."
-msgstr "Restoring façades and roofs: pay 25 Florins for each Trattoria and 100 Florins for each Historic Palace you own."
+msgid "Restoring façades and roofs: pay 25 Lire for each Trattoria and 100 Lire for each Historic Palace you own."
+msgstr "Restoring façades and roofs: pay 25 Lire for each Trattoria and 100 Lire for each Historic Palace you own."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "You have been elected President of the local tourist board: pay 50 Florins to each other player."
-msgstr "You have been elected President of the local tourist board: pay 50 Florins to each other player."
+msgid "You have been elected President of the local tourist board: pay 50 Lire to each other player."
+msgstr "You have been elected President of the local tourist board: pay 50 Lire to each other player."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Your farm stay has won a prize: collect 150 Florins."
-msgstr "Your farm stay has won a prize: collect 150 Florins."
+msgid "Your farm stay has won a prize: collect 150 Lire."
+msgstr "Your farm stay has won a prize: collect 150 Lire."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Night at the opera: go to Teatro Massimo (Palermo). (If you pass Piazza Grande, collect 200 Florins)."
-msgstr "Night at the opera: go to Teatro Massimo (Palermo). (If you pass Piazza Grande, collect 200 Florins)."
+msgid "Night at the opera: go to Teatro Massimo (Palermo). (If you pass Piazza Grande, collect 200 Lire)."
+msgstr "Night at the opera: go to Teatro Massimo (Palermo). (If you pass Piazza Grande, collect 200 Lire)."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
@@ -2814,78 +2814,78 @@ msgstr "Change of route: move forward to the nearest Transport. If it is free yo
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Stop in the country: move forward to the Ancient Aqueduct or the Historic Oil Mill (the nearest). If it is free you can buy it; if it already has an owner, throw the dice and pay 10 times the result in Florins."
-msgstr "Stop in the country: move forward to the Ancient Aqueduct or the Historic Oil Mill (the nearest). If it is free you can buy it; if it already has an owner, throw the dice and pay 10 times the result in Florins."
+msgid "Stop in the country: move forward to the Ancient Aqueduct or the Historic Oil Mill (the nearest). If it is free you can buy it; if it already has an owner, throw the dice and pay 10 times the result in Lire."
+msgstr "Stop in the country: move forward to the Ancient Aqueduct or the Historic Oil Mill (the nearest). If it is free you can buy it; if it already has an owner, throw the dice and pay 10 times the result in Lire."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Heading North: go to the Northern Arrow. (If you pass Piazza Grande, collect 200 Florins)."
-msgstr "Heading North: go to the Northern Arrow. (If you pass Piazza Grande, collect 200 Florins)."
+msgid "Heading North: go to the Northern Arrow. (If you pass Piazza Grande, collect 200 Lire)."
+msgstr "Heading North: go to the Northern Arrow. (If you pass Piazza Grande, collect 200 Lire)."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Bank error: collect 200 Florins."
-msgstr "Bank error: collect 200 Florins."
+msgid "Bank error: collect 200 Lire."
+msgstr "Bank error: collect 200 Lire."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Cost of a medical visit: pay 50 Florins."
-msgstr "Cost of a medical visit: pay 50 Florins."
+msgid "Cost of a medical visit: pay 50 Lire."
+msgstr "Cost of a medical visit: pay 50 Lire."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Sale of a vintage bottle: collect 50 Florins."
-msgstr "Sale of a vintage bottle: collect 50 Florins."
+msgid "Sale of a vintage bottle: collect 50 Lire."
+msgstr "Sale of a vintage bottle: collect 50 Lire."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Birthday in the square: receive 10 Florins from each other player."
-msgstr "Birthday in the square: receive 10 Florins from each other player."
+msgid "Birthday in the square: receive 10 Lire from each other player."
+msgstr "Birthday in the square: receive 10 Lire from each other player."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Refund on your train ticket: collect 20 Florins."
-msgstr "Refund on your train ticket: collect 20 Florins."
+msgid "Refund on your train ticket: collect 20 Lire."
+msgstr "Refund on your train ticket: collect 20 Lire."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Regional cooking class: pay 50 Florins."
-msgstr "Regional cooking class: pay 50 Florins."
+msgid "Regional cooking class: pay 50 Lire."
+msgstr "Regional cooking class: pay 50 Lire."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Inheritance of an old family home: collect 100 Florins."
-msgstr "Inheritance of an old family home: collect 100 Florins."
+msgid "Inheritance of an old family home: collect 100 Lire."
+msgstr "Inheritance of an old family home: collect 100 Lire."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Second place at the village fair: collect 10 Florins."
-msgstr "Second place at the village fair: collect 10 Florins."
+msgid "Second place at the village fair: collect 10 Lire."
+msgstr "Second place at the village fair: collect 10 Lire."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Major maintenance work: pay 40 Florins for each Trattoria and 115 Florins for each Historic Palace you own."
-msgstr "Major maintenance work: pay 40 Florins for each Trattoria and 115 Florins for each Historic Palace you own."
+msgid "Major maintenance work: pay 40 Lire for each Trattoria and 115 Lire for each Historic Palace you own."
+msgstr "Major maintenance work: pay 40 Lire for each Trattoria and 115 Lire for each Historic Palace you own."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Your sunset photo goes viral: collect 100 Florins."
-msgstr "Your sunset photo goes viral: collect 100 Florins."
+msgid "Your sunset photo goes viral: collect 100 Lire."
+msgstr "Your sunset photo goes viral: collect 100 Lire."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Cost of new period windows: pay 100 Florins."
-msgstr "Cost of new period windows: pay 100 Florins."
+msgid "Cost of new period windows: pay 100 Lire."
+msgstr "Cost of new period windows: pay 100 Lire."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Advice for an event in the square: collect 25 Florins."
-msgstr "Advice for an event in the square: collect 25 Florins."
+msgid "Advice for an event in the square: collect 25 Lire."
+msgstr "Advice for an event in the square: collect 25 Lire."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Go back to Village Lane (without collecting the 200 Florins of Piazza Grande)."
-msgstr "Go back to Village Lane (without collecting the 200 Florins of Piazza Grande)."
+msgid "Go back to Village Lane (without collecting the 200 Lire of Piazza Grande)."
+msgstr "Go back to Village Lane (without collecting the 200 Lire of Piazza Grande)."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent.ts
@@ -7943,8 +7943,8 @@ msgid "In the Enchanted Forest you pay in Golden Acorns, houses are Mushroom Cot
 msgstr "In the Enchanted Forest you pay in Golden Acorns, houses are Mushroom Cottages, hotels are Tree Houses, stations are trails and bridges and the prison is the Cobweb."
 
 #: src/games/boardrent/BoardRentRules.tsx
-msgid "In the Italy theme you pay in Florins, houses are Trattorias, hotels are Historic Palaces, stations are Transports and the prison is Stuck in Traffic."
-msgstr "In the Italy theme you pay in Florins, houses are Trattorias, hotels are Historic Palaces, stations are Transports and the prison is Stuck in Traffic."
+msgid "In the Italy theme you pay in Lire, houses are Trattorias, hotels are Historic Palaces, stations are Transports and the prison is Stuck in Traffic."
+msgstr "In the Italy theme you pay in Lire, houses are Trattorias, hotels are Historic Palaces, stations are Transports and the prison is Stuck in Traffic."
 
 #: src/games/boardrent/BoardRentRules.tsx
 msgid "Quick game"
@@ -9248,8 +9248,8 @@ msgid "Ice cream cone"
 msgstr "Ice cream cone"
 
 #: src/games/boardrent/skins.tsx
-msgid "{amount, plural, one {# Florin} other {# Florins}}"
-msgstr "{amount, plural, one {# Florin} other {# Florins}}"
+msgid "{amount, plural, one {# Lira} other {# Lire}}"
+msgstr "{amount, plural, one {# Lira} other {# Lire}}"
 
 #: src/games/boardrent/skins.tsx
 msgid "Historic Palace"
@@ -9380,12 +9380,12 @@ msgid "There is already a Historic Palace"
 msgstr "There is already a Historic Palace"
 
 #: src/games/boardrent/skins.tsx
-msgid "You don't have enough Florins"
-msgstr "You don't have enough Florins"
+msgid "You don't have enough Lire"
+msgstr "You don't have enough Lire"
 
 #: src/games/boardrent/skins.tsx
-msgid "There aren't enough Florins for the trade"
-msgstr "There aren't enough Florins for the trade"
+msgid "There aren't enough Lire for the trade"
+msgstr "There aren't enough Lire for the trade"
 
 #: src/games/briscola/BriscolaLocal.tsx
 #: src/games/goose/GooseLocal.tsx

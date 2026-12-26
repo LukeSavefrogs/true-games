@@ -103,9 +103,9 @@ export const Postcard = icon(
   path('m4.500 16 2.500-4 2.500 4zM5 8.500h.01'),
 );
 
-/** The gold coin of Florence, with its lily and a milled edge. */
-export const Fiorino = icon(
-  'fiorino',
+/** A lira of aged gold, with its sign and a milled edge. */
+export const LiraCoin = icon(
+  'lira-coin',
   [
     'circle',
     { cx: 12, cy: 12, r: 10.2, fill: '#c9922e', stroke: '#7a5318', strokeWidth: 2.4, strokeDasharray: '1.4 1' },
@@ -114,10 +114,10 @@ export const Fiorino = icon(
   [
     'path',
     {
-      d: 'M12 6c2 2.500 2 4.500.600 7h-1.200C10 10.500 10 8.500 12 6zM10.600 13C7 13 6.500 9.500 8.500 9c1.300-.2 1.500 1.500.7 1.800M13.400 13c3.600 0 4.100-3.500 2.100-4-1.300-.2-1.500 1.500-.7 1.800M9.500 13.800h5M12 14v3.500',
+      d: 'M15 8.700c-.4-1.700-1.400-2.500-2.700-2.500-1.900 0-2.800 1.400-2.600 3.300.3 2.800.9 5-1.500 8h7.400M7.700 10.700h6M7.700 13.300h6',
       fill: 'none',
       stroke: '#7a5318',
-      strokeWidth: 1.3,
+      strokeWidth: 1.6,
     },
   ],
   // The light on its edge.
