@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Browser, type Page } from '@playwright/test';
 import { open, ready } from './helpers';
 import { mailedLink } from './mail';
 import { play, startTicTacToe } from './room';
@@ -482,9 +482,8 @@ test('a guest who signs in during a game gives it up', async ({ page, browser })
   await expect(anna.getByRole('link', { name: 'Torna alla partita' })).toHaveCount(0);
 });
 
-test('signing out during a game and in again goes back to it', async ({ page, browser }) => {
-  const tina = unique('tina');
-  await register(page, tina, `${tina}@example.com`, 'password-tina');
+/** The account logged in on `page` starts a Tic-tac-toe game with a guest, whose page is returned. */
+async function startWithBruno(page: Page, browser: Browser) {
   await open(page, '/game/tictactoe');
   await page.getByRole('button', { name: 'Crea una stanza' }).click();
   await expect(page).toHaveURL(/\/room\/\w{4}$/);
@@ -494,6 +493,13 @@ test('signing out during a game and in again goes back to it', async ({ page, br
   await bruno.getByRole('button', { name: 'Entra nella stanza' }).click();
   await page.getByRole('button', { name: 'Inizia la partita' }).click();
   await expect(page.locator('.tictactoe-cell')).toHaveCount(9);
+  return bruno;
+}
+
+test('signing out during a game and in again goes back to it', async ({ page, browser }) => {
+  const tina = unique('tina');
+  await register(page, tina, `${tina}@example.com`, 'password-tina');
+  const bruno = await startWithBruno(page, browser);
 
   await open(page, '/account');
   await page.getByRole('button', { name: "Esci dall'account" }).click();
@@ -502,4 +508,50 @@ test('signing out during a game and in again goes back to it', async ({ page, br
   await page.getByRole('link', { name: 'Torna alla partita' }).click();
   await expect(page.locator('.tictactoe-cell')).toHaveCount(9);
   await expect(bruno.locator('.tictactoe-cell')).toHaveCount(9);
+});
+
+test('resetting the password in another tab asks before losing the game', async ({ page, browser }) => {
+  const ugo = unique('ugo');
+  await register(page, ugo, `${ugo}@example.com`, 'password-ugo');
+  const { anna, bruno } = await startTicTacToe(browser);
+  // Away from the room's page, where the banner stays.
+  await open(anna, '/account');
+  await anna.getByRole('button', { name: 'Password dimenticata?' }).click();
+  await anna.locator('#forgot-login').fill(ugo);
+  await anna.getByRole('button', { name: 'Invia il link' }).click();
+  await expect(anna.getByText('Controlla la tua email')).toBeVisible();
+  const banner = anna.getByRole('link', { name: 'Torna alla partita' });
+  await expect(banner).toBeVisible();
+
+  const tab = await anna.context().newPage();
+  await tab.goto(await mailedLink(`${ugo}@example.com`, '/reset-password'));
+  await tab.locator('#reset-password').fill('nuova-password-ugo');
+  await tab.locator('#reset-repeat').fill('nuova-password-ugo');
+  await tab.getByRole('button', { name: 'Salva e accedi' }).click();
+  await tab.getByRole('alertdialog').getByRole('button', { name: 'Accedi comunque' }).click();
+  await expect(tab).not.toHaveURL(/reset-password/);
+
+  await expect(bruno.locator('.tictactoe-cell')).toHaveCount(0);
+  // The first tab follows, logged in.
+  await expect(banner).toHaveCount(0);
+  await expect(anna.getByRole('button', { name: "Esci dall'account" })).toBeVisible();
+  await anna.reload();
+  await ready(anna);
+  await expect(banner).toHaveCount(0);
+});
+
+test('the game of an account is forgotten when another one signs in', async ({ page, browser }) => {
+  const vera = unique('vera');
+  const zeno = unique('zeno');
+  await register(await (await browser.newContext()).newPage(), zeno, `${zeno}@example.com`, 'password-zeno');
+  await register(page, vera, `${vera}@example.com`, 'password-vera');
+  await startWithBruno(page, browser);
+
+  await open(page, '/account');
+  await page.getByRole('button', { name: "Esci dall'account" }).click();
+  await expect(page.locator('#login')).toBeVisible();
+  const banner = page.getByRole('link', { name: 'Torna alla partita' });
+  await expect(banner).toBeVisible();
+  await login(page, zeno, 'password-zeno');
+  await expect(banner).toHaveCount(0);
 });
