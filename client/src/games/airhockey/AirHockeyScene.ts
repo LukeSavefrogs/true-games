@@ -28,8 +28,6 @@ const JUMP = 0.2;
 /** Between two hits, and how far from what it touched the puck can be when a hit is seen. */
 const HIT_GAP_MS = 70;
 const HIT_REACH = 0.12;
-/** Hits faster than this shake the table. */
-const HARD = AH_MAX_SPEED * 0.75;
 
 type Image = GameObjects.Image;
 type Emitter = GameObjects.Particles.ParticleEmitter;
@@ -227,7 +225,6 @@ class AirHockeyScene extends Scene {
       this.ring(x, y, this.look.mallets[touched.mallet], 30 + 60 * force, 260);
       this.bump(this.mallets[touched.mallet], 1 + 0.16 * force);
     } else this.lightRail(x, y, touched.side, force);
-    if (speed > HARD) this.cameras.main.shake(80, 0.002);
   }
 
   private checkGoal(s: AirHockeyState) {
@@ -258,7 +255,7 @@ class AirHockeyScene extends Scene {
       .rectangle((AH_W / 2) * K, y, AH_GOAL_W * K, 16, tint(color), 0.9)
       .setBlendMode(this.look.glow ? BlendModes.ADD : BlendModes.NORMAL);
     this.fade(light, 600, { scaleY: 3 });
-    this.cameras.main.shake(240, 0.005);
+    this.cameras.main.shake(160, 0.0015);
     if (s.winner === null) this.bump(this.puck, 0, 380);
   }
 
