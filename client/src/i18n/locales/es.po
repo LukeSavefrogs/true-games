@@ -15864,8 +15864,8 @@ msgid "If you leave, you lose the match and you're out of the tournament."
 msgstr "Si sales, pierdes el duelo y quedas fuera del torneo."
 
 #: src/pages/RoomPage.tsx
-msgid "You are out of the game: if you leave, the others keep playing."
-msgstr "Estás fuera de la partida: si sales, los demás siguen jugando."
+msgid "If you leave, the others go on without you."
+msgstr "Si sales, los demás siguen sin ti."
 
 #: src/pages/UserPage.tsx
 msgid "Hidden profile"

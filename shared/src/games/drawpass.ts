@@ -324,6 +324,9 @@ export const drawpass: TurnBasedGame<DrawPassState | SketchState, DrawPassMove |
 
   participants: (s) => s.players,
 
+  // All played: whoever leaves the final show doesn't take the ranking and the drawings from the others.
+  isOut: (s) => s.phase === 'reveal',
+
   playerView: (s, viewer) => (isSketch(s) ? sketchView(s, viewer) : drawPassView(s, viewer)),
 
   stream: (before, after, move) =>

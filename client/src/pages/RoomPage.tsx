@@ -451,7 +451,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
             match
               ? t`If you leave, you lose the match and you're out of the tournament.`
               : out
-                ? t`You are out of the game: if you leave, the others keep playing.`
+                ? t`If you leave, the others go on without you.`
                 : undefined
           }
         />

@@ -15863,8 +15863,8 @@ msgid "If you leave, you lose the match and you're out of the tournament."
 msgstr "Se esci, perdi la sfida e sei fuori dal torneo."
 
 #: src/pages/RoomPage.tsx
-msgid "You are out of the game: if you leave, the others keep playing."
-msgstr "Sei fuori dalla partita: se esci, gli altri continuano a giocare."
+msgid "If you leave, the others go on without you."
+msgstr "Se esci, gli altri continuano senza di te."
 
 #: src/pages/UserPage.tsx
 msgid "Hidden profile"
