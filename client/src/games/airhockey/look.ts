@@ -21,8 +21,6 @@ export interface Look {
   puck: string;
   /** A football instead of a puck. */
   ball?: boolean;
-  /** What's written over it is white. */
-  dark?: boolean;
   /** Neon glow around lines and pieces. */
   glow: boolean;
   /** The goal mouths in the rail. */
@@ -49,7 +47,6 @@ export const LOOKS: Record<AirHockeyTable, Look> = {
   },
   neon: {
     halves: ['#160f2e', '#160f2e'],
-    dark: true,
     surface: 'dots',
     detail: 'rgba(255, 255, 255, 0.08)',
     markings: 'hockey',
@@ -76,7 +73,6 @@ export const LOOKS: Record<AirHockeyTable, Look> = {
   },
   soccer: {
     halves: ['#5fae4f', '#5fae4f'],
-    dark: true,
     surface: 'grass',
     detail: '#53a044',
     markings: 'soccer',
@@ -91,7 +87,6 @@ export const LOOKS: Record<AirHockeyTable, Look> = {
   },
   space: {
     halves: ['#0d1030', '#0d1030'],
-    dark: true,
     surface: 'stars',
     detail: '#ffffff',
     markings: 'hockey',

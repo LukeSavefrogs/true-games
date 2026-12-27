@@ -3,6 +3,7 @@ import type { AirHockeyState, AirHockeyTable as TableStyle } from '@veroplay/sha
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { playSound } from '../../audio';
 import { AirHockeyBoard } from './AirHockeyBoard';
+import { AirHockeyScore } from './AirHockeyScore';
 import { LOOKS } from './look';
 import { Seats } from '../../components/Seats';
 import './airhockey.css';
@@ -59,19 +60,7 @@ export function AirHockeyTable(props: Props) {
         {flash && (
           <div key={flash.key} className="ah-flash" role="status">
             <span className="sr-only">{goalText}</span>
-            <span className="ah-score" style={look.dark ? { color: '#fff', background: look.halves[0] } : undefined}>
-              {/* In the same order as the players at the top. */}
-              {[1 - seat, seat].map((i) => (
-                <span key={i} className={i === flash.seat ? 'up' : ''} style={{ borderColor: look.mallets[i] }}>
-                  {i === flash.seat && (
-                    <span className="before" aria-hidden>
-                      {score[i] - 1}
-                    </span>
-                  )}
-                  <b>{score[i]}</b>
-                </span>
-              ))}
-            </span>
+            <AirHockeyScore table={table} seat={seat} score={score} scorer={flash.seat} />
           </div>
         )}
       </div>
