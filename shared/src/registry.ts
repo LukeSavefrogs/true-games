@@ -139,8 +139,7 @@ export const ADDED_AT: Record<GameId | SoloGameId, string> = {
   drawpass: '2026-12-23T15:20:05+01:00',
   boardrent: '2026-12-19T15:04:20+01:00',
   papersecrets: '2026-12-21T11:51:47+01:00',
-  // Set again right before merging.
-  paddles: '2026-12-26T21:30:00+01:00',
+  paddles: '2026-12-27T18:59:59+01:00',
 };
 
 /** Kinds of games, to browse the catalog by category. */
