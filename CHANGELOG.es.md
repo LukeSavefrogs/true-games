@@ -65,7 +65,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 - **Ludo**: el resultado espera a que la última ficha llegue a casa, en lugar de tapar sus últimos pasos.
 - **Damas italianas**: el resultado espera a que termine la última captura, en lugar de tapar los saltos.
 - **Pantalla de espectador**: el resultado aparece cuando termina la última jugada, en lugar de revelarse antes.
-- **Partidas en un mismo dispositivo**: el marcador ya no cambia antes de que termine la última jugada, por ejemplo en Damas italianas, Ludo y Piedra, papel o tijera.
+- **Marcadores y ganadores**: el marcador de las partidas en un mismo dispositivo y el ganador resaltado ya no cambian antes de que termine la última jugada, por ejemplo en Ludo, Juego de la Oca, Habanero y Solitario.
 - **Catálogo de juegos**: el filtro de 1 jugador ahora muestra también los juegos que puedes jugar contra la CPU, como Ajedrez y Farkle.
 
 ## [0.13.0] - 2026-12-21

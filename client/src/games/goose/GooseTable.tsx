@@ -95,7 +95,7 @@ export function GooseTable({ state, name, controls, you, onMove, onBusy }: Props
           id,
           color: colorOf(id),
           active: i === state.turn && state.winner === null,
-          won: i === state.winner,
+          won: i === state.winner && !busy,
           value: (
             <>
               {shown[i]}

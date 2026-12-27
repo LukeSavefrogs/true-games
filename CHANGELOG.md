@@ -65,7 +65,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Ludo**: the result waits for the last pawn to reach home, instead of covering its last steps.
 - **Italian Checkers**: the result waits for the last capture to end, instead of covering the jumps.
 - **Spectator screen**: the result shows when the last move ends, instead of giving it away before.
-- **Games on one device**: the score no longer changes before the last move ends, for example in Italian Checkers, Ludo and Rock, Paper, Scissors.
+- **Scores and winners**: the score of games on one device and the highlighted winner no longer change before the last move ends, for example in Ludo, Game of the Goose, Habanero and Solitaire.
 - **Game catalogue**: the filter for 1 player now also shows the games you can play against the CPU, such as Chess and Farkle.
 
 ## [0.13.0] - 2026-12-21

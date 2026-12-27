@@ -14,6 +14,7 @@ import {
 } from '@veroplay/shared';
 import { Flag, RotateCcw, Undo2, WandSparkles } from 'lucide-react';
 import {
+  useCallback,
   useEffect,
   useLayoutEffect,
   useRef,
@@ -25,6 +26,7 @@ import {
 import { playSound, reducedMotion } from '../../audio';
 import { Seats } from '../../components/Seats';
 import { TimerChip, useCountdown } from '../../components/TimerChip';
+import { useEndShown, useHeld, useReportBusy } from '../../components/useEndShown';
 import { CardBack, CardFace, SUITS } from './SolitaireCard';
 import { Button } from '../../components/ui/Button';
 import './solitaire.css';
@@ -162,17 +164,28 @@ export function SolitaireTable({ view, name, tagYou = false, disabled, onMove, t
   const other = 1 - me;
   // Alone (single-player mode) there's no race, only your progress.
   const alone = view.progress.length === 1;
-  const mine = view.progress[me];
+  // The race waits for the cards of auto-complete, like the end screen.
+  const { shown: ended, onBusy: onBoardBusy } = useEndShown(view.winners !== null);
+  const progress = useHeld(view.progress, view.winners !== null && !ended);
+  // Passed on at once, not from a state: the end screen would show before.
+  const reportBusy = useCallback(
+    (busy: boolean) => {
+      onBoardBusy(busy);
+      onBusy?.(busy);
+    },
+    [onBoardBusy, onBusy],
+  );
+  const mine = progress[me];
   return (
     <div className="sol-area">
       {!alone && (
         <Seats
           seats={[me, other].map((i) => {
-            const p = view.progress[i];
+            const p = progress[i];
             return {
               id: view.players[i],
               color: i === 0 ? 'var(--x)' : 'var(--o)',
-              won: view.winners?.includes(i),
+              won: ended && view.winners?.includes(i),
               value: (
                 <>
                   {p.stuck && <Flag size={14} aria-label={t`No moves`} />}
@@ -213,7 +226,7 @@ export function SolitaireTable({ view, name, tagYou = false, disabled, onMove, t
           disabled={disabled}
           onMove={onMove}
           actions={actions}
-          onBusy={onBusy}
+          onBusy={reportBusy}
         />
       ) : (
         <p className="sol-notice">{t`Players' cards stay hidden from spectators: follow the race with the bars.`}</p>
@@ -236,11 +249,7 @@ interface BoardProps {
 function SolitaireBoard({ view, board, name, disabled, onMove, actions, onBusy }: BoardProps) {
   const { table, finish, shown: b } = useFinish(board);
   const busy = finish !== null;
-  useEffect(() => {
-    onBusy?.(busy);
-    // Leaving halfway (e.g. for the next game): nothing is being shown any more.
-    return () => onBusy?.(false);
-  }, [busy, onBusy]);
+  useReportBusy(busy, onBusy);
   const [picked, setPicked] = useState<Pick | null>(null);
   const [drag, setDrag] = useState<Drag | null>(null);
   const press = useRef<
