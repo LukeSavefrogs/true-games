@@ -2,7 +2,7 @@ import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { AH_GOAL_W, AH_H, AH_MALLET_R, AH_PUCK_R, AH_W } from '@veroplay/shared';
 import { RulesExample, RulesSections } from '../../components/RulesLayout';
-import { LOOKS } from './AirHockeyBoard';
+import { LOOKS } from './look';
 import './airhockey.css';
 
 /** The table seen from above, with the mallets and the puck. */

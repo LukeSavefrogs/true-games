@@ -6825,6 +6825,25 @@ msgid "Start"
 msgstr "Start"
 
 #: src/games/airhockey/AirHockeyLocal.tsx
+#: src/games/battleship/BattleshipLocal.tsx
+#: src/games/boardrent/BoardRentLocal.tsx
+#: src/games/burraco/BurracoLocal.tsx
+#: src/games/checkers/CheckersLocal.tsx
+#: src/games/chess/ChessLocal.tsx
+#: src/games/domino/DominoLocal.tsx
+#: src/games/farkle/FarkleLocal.tsx
+#: src/games/fivedice/FiveDiceLocal.tsx
+#: src/games/habanero/HabaneroLocal.tsx
+#: src/games/hangman/HangmanLocal.tsx
+#: src/games/kaboo/KabooLocal.tsx
+#: src/games/line4/Line4Local.tsx
+#: src/games/memory/MemoryLocal.tsx
+#: src/games/rps/RpsLocal.tsx
+#: src/games/solitaire/SolitaireLocal.tsx
+msgid "Games against the computer don't award leaderboard points."
+msgstr "Games against the computer don't award leaderboard points."
+
+#: src/games/airhockey/AirHockeyLocal.tsx
 #: src/games/boardrent/BoardRentLocal.tsx
 #: src/games/burraco/BurracoLocal.tsx
 #: src/games/habanero/HabaneroLocal.tsx
@@ -6860,25 +6879,6 @@ msgstr "Lost:"
 #: src/games/solitaire/SolitaireLocal.tsx
 msgid "Change options"
 msgstr "Change options"
-
-#: src/games/airhockey/AirHockeyLocal.tsx
-#: src/games/battleship/BattleshipLocal.tsx
-#: src/games/boardrent/BoardRentLocal.tsx
-#: src/games/burraco/BurracoLocal.tsx
-#: src/games/checkers/CheckersLocal.tsx
-#: src/games/chess/ChessLocal.tsx
-#: src/games/domino/DominoLocal.tsx
-#: src/games/farkle/FarkleLocal.tsx
-#: src/games/fivedice/FiveDiceLocal.tsx
-#: src/games/habanero/HabaneroLocal.tsx
-#: src/games/hangman/HangmanLocal.tsx
-#: src/games/kaboo/KabooLocal.tsx
-#: src/games/line4/Line4Local.tsx
-#: src/games/memory/MemoryLocal.tsx
-#: src/games/rps/RpsLocal.tsx
-#: src/games/solitaire/SolitaireLocal.tsx
-msgid "Games against the computer don't award leaderboard points."
-msgstr "Games against the computer don't award leaderboard points."
 
 #: src/games/airhockey/AirHockeyOnline.tsx
 #: src/games/rps/RpsTable.tsx
@@ -6955,12 +6955,12 @@ msgid "Goals"
 msgstr "Goals"
 
 #: src/games/airhockey/AirHockeyTable.tsx
-msgid "first to {n}"
-msgstr "first to {n}"
-
-#: src/games/airhockey/AirHockeyTable.tsx
 msgid "Air hockey table"
 msgstr "Air hockey table"
+
+#: src/games/airhockey/AirHockeyTable.tsx
+msgid "first to {n}"
+msgstr "first to {n}"
 
 #: src/games/battleship/BattleshipLocal.tsx
 #: src/games/checkers/CheckersLocal.tsx

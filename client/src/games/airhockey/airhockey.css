@@ -2,14 +2,40 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.7rem;
   width: 100%;
+  --ah-rail: 10px;
+  /* Height taken by the rest: the bars, the line below the table and some air. */
+  --ah-chrome: 7.9rem;
+}
+.ah-wrap:not(:has(.ah-options)) {
+  --ah-chrome: 6.4rem;
 }
 
-.ah-target {
+.ah-foot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+}
+.ah-info {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 0.8rem;
   color: var(--muted);
   font-size: 0.85rem;
+}
+.ah-info > span {
   white-space: nowrap;
+}
+.ah-options {
+  flex: none;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: 0;
+  padding: 0;
 }
 
 @keyframes ah-pop {
@@ -24,13 +50,30 @@
 
 .ah-stage {
   position: relative;
-  width: min(100%, max(440px, min(600px, var(--board-big))), calc((100dvh - 250px) / 1.6));
-  min-width: 220px;
+  /* The score is sized on it. */
+  container-type: inline-size;
+  /* As big as the screen lets it: the table is 1 × 1.6, inside its rail. */
+  width: min(
+    100%,
+    600px,
+    (
+      100dvh -
+      var(--ah-chrome) -
+      env(safe-area-inset-top, 0px) -
+      env(safe-area-inset-bottom, 0px) -
+      2 *
+      var(--ah-rail)
+    ) /
+    1.6 +
+    2 *
+    var(--ah-rail)
+  );
+  min-width: 150px;
 }
 
 /* Wooden rail around the table, as in the illustration. */
 .ah-board {
-  border: 10px solid #c79a6b;
+  border: var(--ah-rail) solid #c79a6b;
   border-radius: 22px;
   box-shadow:
     inset 0 0 0 2px #a5774a,
@@ -40,13 +83,17 @@
   -webkit-user-select: none;
   -webkit-touch-callout: none;
 }
-.ah-board canvas {
-  display: block;
-  width: 100%;
+.ah-field {
   aspect-ratio: 1 / 1.6;
   border-radius: 12px;
+  overflow: hidden;
 }
-.ah-board.playable canvas {
+.ah-field canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ah-board.playable .ah-field {
   touch-action: none;
   cursor: none;
 }
@@ -103,42 +150,305 @@
 .ah-flash {
   position: absolute;
   inset: 0;
-  display: grid;
-  place-items: center;
   pointer-events: none;
-  font-family: "Shantell Sans", var(--font, inherit);
-  font-size: clamp(2rem, 9vw, 3.2rem);
-  font-weight: 800;
-  color: var(--ink);
-  text-shadow:
-    0 0 12px #fff,
-    0 0 4px #fff;
-  animation: ah-flash 1.3s ease-out forwards;
+  opacity: 0;
+  animation: ah-flash 1.45s linear;
 }
-.ah-flash.good {
-  color: #2b9864;
-}
-.ah-flash.bad {
-  color: #d14343;
+@keyframes ah-flash {
+  10%,
+  86% {
+    opacity: 1;
+  }
 }
 
-@keyframes ah-flash {
+/*
+ * The score, beside the middle of the table: clear of the goals and of the
+ * circle where the puck is served. It has the sizes of a 378px wide table.
+ */
+.ah-marks {
+  --u: calc(100cqw / 378);
+  position: absolute;
+  top: 50%;
+  left: 78%;
+  display: grid;
+  grid-auto-rows: calc(var(--u) * 124);
+  place-items: center;
+  translate: -50% -50%;
+  color: #2d2843;
+  font-family: "Shantell Sans", system-ui, sans-serif;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.ah-marks svg {
+  display: block;
+  width: calc(var(--u) * 110);
+  overflow: visible;
+}
+.ah-mark,
+.ah-mark > span {
+  display: grid;
+  place-items: center;
+}
+.ah-mark > span,
+.ah-mark > span > * {
+  grid-area: 1 / 1;
+}
+/* The old number leaves, then each table brings the new one its own way. */
+.ah-marks .before {
+  opacity: 0;
+  animation: ah-leave 0.15s 0.3s ease-out backwards;
+}
+@keyframes ah-leave {
+  from {
+    opacity: 1;
+  }
+}
+@keyframes ah-appear {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes ah-draw {
+  from {
+    stroke-dashoffset: var(--dash, 1);
+  }
+}
+
+.ah-marks-ice .edge {
+  fill: #fff;
+  stroke: #fff;
+  stroke-width: 6;
+}
+.ah-marks-ice .ice {
+  --dash: 420;
+  fill: #a9cbea;
+  stroke: #5f93cc;
+  stroke-width: 3;
+  stroke-dasharray: 420;
+  paint-order: stroke;
+}
+.ah-marks-ice .scratch {
+  stroke: #fff;
+  stroke-width: 1.8;
+  stroke-dasharray: 1;
+}
+.ah-marks-ice .changed .after .edge {
+  animation: ah-appear 0.3s 0.52s ease-out backwards;
+}
+.ah-marks-ice .changed .after .ice {
+  animation:
+    ah-appear 0.02s 0.3s backwards,
+    ah-draw 0.48s 0.3s linear backwards,
+    ah-ice-fill 0.3s 0.55s ease-out backwards;
+}
+.ah-marks-ice .changed .after .scratch {
+  animation: ah-draw 0.14s calc(0.5s + var(--i) * 0.024s) ease-out backwards;
+}
+@keyframes ah-ice-fill {
+  from {
+    fill: rgb(169 203 234 / 0);
+  }
+}
+
+.ah-marks-neon text {
+  /* The color of the table, to hide where the strokes cross. */
+  fill: #160f2e;
+  stroke: currentColor;
+  stroke-width: 6;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  font-weight: 400;
+}
+.ah-marks-neon svg {
+  filter: drop-shadow(0 0 3px) drop-shadow(0 0 12px);
+}
+.ah-marks-neon .changed .after {
+  animation: ah-flicker 0.45s 0.38s linear backwards;
+}
+@keyframes ah-flicker {
   0% {
     opacity: 0;
-    transform: scale(0.6);
   }
-  15% {
+  12% {
+    opacity: 0.9;
+  }
+  20%,
+  38% {
+    opacity: 0.1;
+  }
+  46% {
     opacity: 1;
-    transform: scale(1.1);
   }
-  30% {
-    transform: scale(1);
+  56% {
+    opacity: 0.25;
   }
-  80% {
+  70% {
     opacity: 1;
   }
+}
+
+.ah-marks-redblue .ah-card {
+  position: relative;
+  display: grid;
+  border-radius: calc(var(--u) * 12);
+  box-shadow: 0 calc(var(--u) * 4) 0 rgb(45 40 67 / 0.25);
+  perspective: calc(var(--u) * 300);
+}
+.ah-marks-redblue .ah-card::after {
+  content: "";
+  position: absolute;
+  inset: calc(50% - var(--u)) 0 auto;
+  height: calc(var(--u) * 2);
+  background: rgb(45 40 67 / 0.33);
+}
+.ah-marks-redblue .half {
+  grid-area: 1 / 1;
+  display: grid;
+  place-items: center;
+  width: calc(var(--u) * 68);
+  height: calc(var(--u) * 88);
+  border-radius: calc(var(--u) * 12);
+  color: #fff;
+  font-size: calc(var(--u) * 66);
+}
+.ah-marks-redblue .long {
+  font-size: calc(var(--u) * 46);
+}
+.ah-marks-redblue .top {
+  background-image: linear-gradient(rgb(255 255 255 / 0.15) 0 0);
+  clip-path: inset(0 0 50%);
+}
+.ah-marks-redblue .bottom {
+  clip-path: inset(50% 0 0);
+}
+.ah-marks-redblue .old {
+  visibility: hidden;
+  animation: ah-stay 0.73s;
+}
+@keyframes ah-stay {
+  0%,
   100% {
+    visibility: visible;
+  }
+}
+.ah-marks-redblue .top.flap {
+  transform: rotateX(-90deg);
+  animation: ah-flip-top 0.19s 0.3s ease-in backwards;
+}
+.ah-marks-redblue .bottom.flap {
+  animation: ah-flip-bottom 0.24s 0.49s cubic-bezier(0.3, 1.5, 0.6, 1) backwards;
+}
+@keyframes ah-flip-top {
+  from {
+    transform: none;
+  }
+}
+@keyframes ah-flip-bottom {
+  from {
+    transform: rotateX(90deg);
+  }
+}
+
+/* One board for both numbers. */
+.ah-marks-soccer {
+  left: 80%;
+  grid-auto-rows: auto;
+  gap: calc(var(--u) * 15);
+  min-width: calc(var(--u) * 68);
+  padding: calc(var(--u) * 9);
+  box-sizing: border-box;
+  border: calc(var(--u) * 2) solid #eef3ee;
+  border-radius: calc(var(--u) * 9);
+  background: #1d2733;
+}
+.ah-marks-soccer::before {
+  content: "";
+  position: absolute;
+  inset: calc(50% - var(--u)) 15% auto;
+  height: calc(var(--u) * 2);
+  background: rgb(255 255 255 / 0.25);
+}
+.ah-marks-soccer svg {
+  width: auto;
+  height: calc(var(--u) * 53);
+}
+.ah-marks-soccer .on {
+  --was: rgb(255 255 255 / 0.11);
+  fill: currentColor;
+}
+.ah-marks-soccer .off {
+  --was: currentColor;
+  fill: rgb(255 255 255 / 0.11);
+}
+.ah-marks-soccer .changed {
+  animation: ah-light 0.03s calc(0.3s + var(--i) * 0.45s) backwards;
+}
+@keyframes ah-light {
+  from {
+    fill: var(--was);
+  }
+}
+
+.ah-marks-space svg {
+  width: calc(var(--u) * 84);
+}
+.ah-marks-space polyline {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.ah-marks-space .star circle {
+  fill: currentColor;
+  opacity: 0.35;
+}
+.ah-marks-space .star path {
+  fill: #fff;
+  stroke: #fff;
+  stroke-width: 1.8;
+}
+.ah-marks-space .changed .after {
+  stroke-dasharray: 1;
+  animation: ah-draw 0.3s 0.6s ease-out backwards;
+}
+.ah-marks-space .changed .star {
+  animation: ah-fly 0.4s calc(0.3s + var(--i) * 0.02s) ease-in-out backwards;
+}
+@keyframes ah-fly {
+  from {
+    transform: translate(var(--x), var(--y));
+  }
+}
+
+.ah-marks-watercolor .blot {
+  width: calc(var(--u) * 130);
+  fill: currentColor;
+}
+.ah-marks-watercolor .rim {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+}
+.ah-marks-watercolor .number {
+  fill: #6b6778;
+}
+.ah-marks-watercolor .changed .blot {
+  animation: ah-spread 0.48s 0.32s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+}
+.ah-marks-watercolor .changed .before .blot {
+  animation: none;
+}
+.ah-marks-watercolor .changed .after .number {
+  animation: ah-appear 0.26s 0.48s ease-out backwards;
+}
+@keyframes ah-spread {
+  from {
     opacity: 0;
+    transform: scale(0.15);
+  }
+  25% {
+    opacity: 1;
   }
 }
 
@@ -176,7 +486,50 @@
   }
 
   .ah-flash {
+    opacity: 1;
     animation: none;
+  }
+  .ah-marks * {
+    animation: none !important;
+  }
+}
+
+/* On phones the table goes almost to the edges, and the page doesn't scroll. */
+@media (max-width: 899px), (max-height: 500px) {
+  .ah-wrap {
+    --ah-rail: 6px;
+  }
+  .app:has(.ah-wrap) {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+@media (max-width: 559px) {
+  .app .ah-wrap {
+    width: calc(100% + 1.25rem);
+    margin-inline: -0.625rem;
+    /* In the middle of what's left on tall screens, below the bar. */
+    justify-content: center;
+    min-height: calc(100dvh - 4.2rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  }
+}
+/* On its side, the line goes beside the table. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .ah-wrap,
+  .ah-wrap:not(:has(.ah-options)) {
+    flex-direction: row;
+    justify-content: center;
+    gap: 1rem;
+    --ah-chrome: 1.4rem;
+  }
+  .ah-foot,
+  .ah-info {
+    flex-direction: column;
+  }
+}
+@media (min-width: 900px) and (min-height: 501px) {
+  .ah-wrap,
+  .ah-wrap:not(:has(.ah-options)) {
+    --ah-chrome: 12rem;
   }
 }
 

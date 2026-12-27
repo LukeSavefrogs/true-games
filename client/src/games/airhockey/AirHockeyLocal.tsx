@@ -11,6 +11,7 @@ import {
   type AirHockeyState,
   type GameOptions,
 } from '@veroplay/shared';
+import { SlidersHorizontal } from 'lucide-react';
 import { useCallback, useRef, useState } from 'react';
 import { Choice } from '../../components/ui/Choice';
 import type { LocalMode } from '..';
@@ -48,6 +49,7 @@ export function AirHockeyLocal(_: { mode: LocalMode }) {
           <Button className="btn primary" onClick={() => setPlaying(true)}>
             {t`Start`}
           </Button>
+          <p className="hint">{t`Games against the computer don't award leaderboard points.`}</p>
         </div>
       </div>
     );
@@ -103,15 +105,6 @@ function CpuGame({ options, level, onChange }: { options: GameOptions; level: Ai
 
   return (
     <div className="game-area">
-      <div className="scoreline">
-        <span>
-          {t`Won:`} <b>{record.win}</b>
-        </span>
-        <span>
-          {t`Lost:`} <b>{record.loss}</b>
-        </span>
-        <span className="muted">{tr(LEVELS[level])}</span>
-      </div>
       <AirHockeyTable
         frame={frame}
         me={me}
@@ -120,6 +113,27 @@ function CpuGame({ options, level, onChange }: { options: GameOptions; level: Ai
         score={hud.score}
         target={hud.target}
         onAim={over ? undefined : aim}
+        info={
+          <>
+            <span>
+              {t`Won:`} <b>{record.win}</b>
+            </span>
+            <span>
+              {t`Lost:`} <b>{record.loss}</b>
+            </span>
+            <span>{tr(LEVELS[level])}</span>
+          </>
+        }
+        tools={
+          <Button
+            className="btn ah-options"
+            aria-label={t`Change options`}
+            title={t`Change options`}
+            onClick={onChange}
+          >
+            <SlidersHorizontal size={18} />
+          </Button>
+        }
       />
       {over && (
         <EndScreen
@@ -128,10 +142,6 @@ function CpuGame({ options, level, onChange }: { options: GameOptions; level: Ai
           onRematch={rematch}
         />
       )}
-      <Button className="btn" onClick={onChange}>
-        {t`Change options`}
-      </Button>
-      <p className="hint">{t`Games against the computer don't award leaderboard points.`}</p>
     </div>
   );
 }
