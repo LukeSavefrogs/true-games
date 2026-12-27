@@ -3,6 +3,7 @@ import { seededRng } from '../random';
 import {
   PD_BALL_R,
   PD_FAST,
+  PD_GRACE_MS,
   PD_H,
   PD_LAYOUTS,
   PD_MAX_BALLS,
@@ -21,6 +22,7 @@ import {
   paddlesCpuInit,
   paddlesFromView,
   paddlesLanding,
+  paddlesLateHit,
   pdPaddleY,
   type PaddlesBall,
   type PaddlesPower,
@@ -139,6 +141,48 @@ describe('paddles', () => {
     expect(next.score).toEqual([0, 0]);
     expect(next.balls[0].vy).toBe(0);
     expect(next.power).not.toBeNull();
+  });
+
+  describe('online, with the paddles arriving late', () => {
+    /** The server's side: seat 0's paddle is still in the corner when the ball gets there. */
+    const shot = () => inPlay([{ x: 0.7, y: 1.2, vx: 0.4, vy: 1.5 }]);
+    const serve = (s: PaddlesState, ms: number) => {
+      const end = s.at + ms;
+      while (s.at < end - 8) s = paddles.expire!(s, s.at + 33);
+      return s;
+    };
+    /** The same shot on the player's screen, where the paddle is in time. */
+    const seen = (ms: number) => run(paddlesAim(shot(), 0, 0.75), ms, false);
+
+    it('gives the point only after a moment', () => {
+      const s = serve(shot(), 250);
+      expect(s.score).toEqual([0, 0]);
+      expect(s.balls[0].miss).toMatchObject({ seat: 0 });
+      expect(serve(s, PD_GRACE_MS).score).toEqual([0, 1]);
+    });
+
+    it('takes a hit seen on the screen of the player', () => {
+      const { hitAt } = seen(300).balls[0];
+      const move = paddles.checkMove(shot(), { x: 0.75, hitAt }, 'a');
+      expect(move).toEqual({ ok: true, move: { x: 0.75, hitAt } });
+      const s = paddles.applyMove(serve(shot(), 300), { x: 0.75, hitAt }, 'a');
+      expect(s.balls[0]).toMatchObject({ last: 0, hits: 1, miss: undefined });
+      // Where it would be, had the paddle been there all along.
+      const same = seen(s.t).balls[0];
+      expect(Math.hypot(s.balls[0].x - same.x, s.balls[0].y - same.y)).toBeLessThan(0.03);
+      expect(serve(s, 200).score).toEqual([0, 0]);
+    });
+
+    it('refuses hits that could not be', () => {
+      const s = serve(shot(), 300);
+      const { hitAt } = seen(300).balls[0];
+      // Too far from the ball, at the wrong time, by the wrong player.
+      expect(paddlesLateHit(s, 0, 0.4, hitAt!)).toBe(s);
+      expect(paddlesLateHit(s, 0, 0.75, hitAt! - 50)).toBe(s);
+      expect(paddlesLateHit(s, 0, 0.75, hitAt! + 100)).toBe(s);
+      expect(paddlesLateHit(s, 1, 0.75, hitAt!)).toBe(s);
+      expect(paddles.checkMove(s, { x: 0.75, hitAt: 'now' }, 'a').ok).toBe(false);
+    });
   });
 
   it('turns the ball away from the blocks, never through them', () => {

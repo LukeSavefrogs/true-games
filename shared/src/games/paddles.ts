@@ -22,6 +22,11 @@ export const PD_SIZE_MS = 10_000;
 export const PD_MAX_BALLS = 3;
 /** How often the server sends the field to the players. */
 export const PD_TICK_MS = 33;
+/**
+ * Online, a point waits this long after the ball gets to a paddle: the player
+ * may have hit it on their screen, and the news is still on its way.
+ */
+export const PD_GRACE_MS = 250;
 
 /** Speed of a serve (units per second), what each paddle adds, and the most they reach. */
 export const PD_SERVE_SPEED = 0.8;
@@ -120,8 +125,11 @@ export interface PaddlesBall extends PaddlesPoint {
   vy: number;
   /** Seat that hit it last: power-ups go to them. Null right after a serve. */
   last: number | null;
-  /** Times a paddle hit it. */
+  /** Times a paddle hit it, and when it was the last time. */
   hits: number;
+  hitAt?: number;
+  /** It got to a seat's paddle, which wasn't there: when, and how it was moving. */
+  miss?: PaddlesPoint & { seat: number; at: number; vx: number; vy: number };
 }
 
 export interface PaddlesPaddle {
@@ -162,6 +170,8 @@ export interface PaddlesState {
 
 export interface PaddlesMove {
   x: number;
+  /** The player saw their paddle hit a ball there, at this time on the clock of the game. */
+  hitAt?: number;
 }
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
@@ -204,14 +214,17 @@ function steady(b: PaddlesBall, speed: number, forward = Math.sign(b.vy) || 1) {
 }
 
 /** Where on the paddle the ball lands (-1 to 1) decides where it goes. */
-function hitPaddle(b: PaddlesBall, seat: number, p: PaddlesPaddle): boolean {
+function hitPaddle(b: PaddlesBall, seat: number, p: PaddlesPaddle, t: number): boolean {
   const end = endOf(seat);
   if (b.vy * end <= 0) return false;
   // How far the ball is past the front of the paddle.
   const depth = (b.y - pdPaddleY(seat)) * end + PD_PADDLE_H / 2;
   if (depth + PD_BALL_R < 0 || depth > PD_PADDLE_H) return false;
   const half = PD_WIDTHS[p.width] / 2;
-  if (Math.abs(b.x - p.x) > half + PD_BALL_R * 0.8) return false;
+  if (Math.abs(b.x - p.x) > half + PD_BALL_R * 0.8) {
+    b.miss ??= { seat, at: t, x: b.x, y: b.y, vx: b.vx, vy: b.vy };
+    return false;
+  }
   const speed = Math.hypot(b.vx, b.vy);
   // A fast ball keeps its speed.
   const next = Math.max(speed, Math.min(speed * PD_SPEED_UP, PD_RALLY_SPEED));
@@ -221,6 +234,8 @@ function hitPaddle(b: PaddlesBall, seat: number, p: PaddlesPaddle): boolean {
   b.y = pdPaddleY(seat) - end * (PD_PADDLE_H / 2 + PD_BALL_R);
   b.last = seat;
   b.hits++;
+  b.hitAt = t;
+  b.miss = undefined;
   return true;
 }
 
@@ -331,7 +346,7 @@ function score(s: PaddlesState, b: PaddlesBall, seat: number, rng: Rng) {
 }
 
 /** One fixed step of the simulation. */
-function step(s: PaddlesState, live: boolean, rng: Rng) {
+function step(s: PaddlesState, live: boolean, rng: Rng, grace: number) {
   s.at += STEP_MS;
   s.t += STEP_MS;
   for (const p of s.paddles) if (p.width !== 'normal' && s.t >= p.until) p.width = 'normal';
@@ -342,12 +357,12 @@ function step(s: PaddlesState, live: boolean, rng: Rng) {
   }
   for (const b of s.balls.slice()) {
     fly(b, s.blocks, STEP_MS / 1000);
-    for (const seat of [0, 1]) hitPaddle(b, seat, s.paddles[seat]);
-    const out = b.y < -PD_BALL_R ? 0 : b.y > PD_H + PD_BALL_R ? 1 : null;
+    for (const seat of [0, 1]) hitPaddle(b, seat, s.paddles[seat], s.t);
+    const out = b.y <= -PD_BALL_R ? 0 : b.y >= PD_H + PD_BALL_R ? 1 : null;
     if (out === null) continue;
-    if (live) score(s, b, out, rng);
+    if (live && (!b.miss || s.t - b.miss.at >= grace)) score(s, b, out, rng);
     else {
-      // It waits outside for the server.
+      // It waits outside, for the server or for a late hit.
       b.y = clamp(b.y, -PD_BALL_R, PD_H + PD_BALL_R);
       b.vx = 0;
       b.vy = 0;
@@ -359,13 +374,20 @@ function step(s: PaddlesState, live: boolean, rng: Rng) {
 
 /**
  * Advances the game to `now`. When not `live` (the clients' prediction while
- * waiting for the server) nobody scores or takes power-ups.
+ * waiting for the server) nobody scores or takes power-ups. With a `grace`,
+ * points wait that long for `paddlesLateHit`.
  */
-export function paddlesAdvance(s: PaddlesState, now: number, live = true, rng: Rng = Math.random): PaddlesState {
+export function paddlesAdvance(
+  s: PaddlesState,
+  now: number,
+  live = true,
+  rng: Rng = Math.random,
+  grace = 0,
+): PaddlesState {
   if (s.winner !== null || now - s.at < STEP_MS) return s;
   const next = clone(s);
   if (now - next.at > MAX_CATCH_UP_MS) next.at = now - MAX_CATCH_UP_MS;
-  while (now - next.at >= STEP_MS && next.winner === null) step(next, live, rng);
+  while (now - next.at >= STEP_MS && next.winner === null) step(next, live, rng, grace);
   return next;
 }
 
@@ -374,6 +396,26 @@ export function paddlesAim(s: PaddlesState, seat: number, x: number): PaddlesSta
   const paddles = s.paddles.slice() as PaddlesState['paddles'];
   paddles[seat] = { ...paddles[seat], x: keepIn(x, paddles[seat].width) };
   return { ...s, paddles };
+}
+
+/**
+ * A hit seen on the player's screen that the state doesn't have yet, because
+ * their paddle got here late: the ball goes back to that moment and bounces.
+ * Nothing changes if it wasn't there to hit.
+ */
+export function paddlesLateHit(s: PaddlesState, seat: number, x: number, hitAt: number): PaddlesState {
+  for (const missed of s.balls) {
+    const { miss } = missed;
+    if (miss?.seat !== seat || hitAt > s.t) continue;
+    const b: PaddlesBall = { ...missed, x: miss.x, y: miss.y, vx: miss.vx, vy: miss.vy };
+    let t = miss.at;
+    // Half a step of room: the two clocks add up the same steps from different points.
+    for (; t < hitAt - STEP_MS / 2; t += STEP_MS) fly(b, s.blocks, STEP_MS / 1000);
+    if (Math.abs(t - hitAt) > STEP_MS || !hitPaddle(b, seat, { ...s.paddles[seat], x }, t)) continue;
+    for (; t < s.t - STEP_MS / 2; t += STEP_MS) fly(b, s.blocks, STEP_MS / 1000);
+    return { ...s, balls: s.balls.map((other) => (other === missed ? b : other)) };
+  }
+  return s;
 }
 
 const fail = (error: string): MoveCheck<PaddlesMove> => ({ ok: false, error });
@@ -417,12 +459,18 @@ export const paddles: TurnBasedGame<PaddlesState, PaddlesMove> = {
   checkMove(s, move, player) {
     if (s.winner !== null) return fail(msg('The game is over'));
     if (!s.players.includes(player)) return fail(msg("You're not in this game"));
-    const { x } = (typeof move === 'object' && move !== null ? move : {}) as Record<string, unknown>;
+    const { x, hitAt } = (typeof move === 'object' && move !== null ? move : {}) as Record<string, unknown>;
     if (typeof x !== 'number' || !Number.isFinite(x)) return fail(msg('Invalid move'));
-    return { ok: true, move: { x } };
+    if (hitAt === undefined) return { ok: true, move: { x } };
+    if (typeof hitAt !== 'number' || !Number.isFinite(hitAt)) return fail(msg('Invalid move'));
+    return { ok: true, move: { x, hitAt } };
   },
 
-  applyMove: (s, { x }, player) => paddlesAim(s, s.players.indexOf(player), x),
+  applyMove(s, { x, hitAt }, player) {
+    const seat = s.players.indexOf(player);
+    const next = paddlesAim(s, seat, x);
+    return hitAt === undefined ? next : paddlesLateHit(next, seat, next.paddles[seat].x, hitAt);
+  },
 
   result: (s): GameResult | null => (s.winner === null ? null : { winners: [s.players[s.winner]] }),
 
@@ -432,7 +480,7 @@ export const paddles: TurnBasedGame<PaddlesState, PaddlesMove> = {
 
   deadline: (s) => (s.winner === null ? s.at + PD_TICK_MS : null),
 
-  expire: (s, now) => paddlesAdvance(s, now),
+  expire: (s, now) => paddlesAdvance(s, now, true, Math.random, PD_GRACE_MS),
 
   // Back at the centre, ready to serve once everyone is back.
   pause(s, now) {
