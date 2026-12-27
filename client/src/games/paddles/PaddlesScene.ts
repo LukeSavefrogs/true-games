@@ -1,0 +1,304 @@
+import {
+  PD_BALL_R,
+  PD_H,
+  PD_LAYOUTS,
+  PD_PADDLE_H,
+  PD_POWERS,
+  PD_POWER_R,
+  PD_RALLY_SPEED,
+  PD_W,
+  PD_WIDTHS,
+  pdPaddleY,
+  type PaddleWidth,
+  type PaddlesBlock,
+  type PaddlesState,
+} from '@veroplay/shared';
+import { AUTO, Game, type GameObjects, Math as PhaserMath, Scale, Scene } from 'phaser';
+import { playSound } from '../../audio';
+import { drawBall, drawBlock, drawPaddle, drawPower } from './look';
+
+/** Units of the drawing for one of the rules: the field is 360 wide. */
+const K = 360;
+/** How long a paddle takes to stretch or shrink, and a power-up to reach who took it. */
+const RESIZE_MS = 280;
+const TAKEN_MS = 350;
+/** A paddle blinks when it is about to go back to normal. */
+const BLINK_MS = 2000;
+/** Between two dots of the trail, and between two sounds of the same ball. */
+const TRAIL_MS = 28;
+const BOUNCE_GAP_MS = 90;
+const LINE = 0xa99fc4;
+
+type Image = GameObjects.Image;
+type Emitter = GameObjects.Particles.ParticleEmitter;
+
+interface Ball {
+  image: Image;
+  vx: number;
+  vy: number;
+  /** The most hits seen: online, one can be predicted and then come from the server too. */
+  hits: number;
+  bouncedAt: number;
+}
+
+export interface PaddlesFieldProps {
+  /** The game as it is at `now`. Called at every frame. */
+  frame: (now: number) => PaddlesState;
+  /** The seat drawn at the bottom. */
+  seat: () => number;
+}
+
+/** Draws the game, with its effects and sounds: the rules in @veroplay/shared move everything. */
+class PaddlesScene extends Scene {
+  private paddles: { image: Image; width: PaddleWidth }[] = [];
+  private balls = new Map<number, Ball>();
+  private blocks: Image[] = [];
+  private layout: readonly PaddlesBlock[] = [];
+  private power: { image: Image; key: string } | null = null;
+  private lines!: GameObjects.Graphics;
+  private trail!: Emitter;
+  private sparks!: Emitter;
+  private nextTrail = 0;
+  private taken: number | null = null;
+  private points = 0;
+  private flip = false;
+
+  constructor(
+    private readonly props: PaddlesFieldProps,
+    /** Canvas pixels for each unit of the drawing. */
+    private readonly ratio: number,
+    private readonly calm: boolean,
+  ) {
+    super('paddles');
+  }
+
+  create() {
+    this.cameras.main.setOrigin(0, 0).setZoom(this.ratio);
+    for (const seat of [0, 1]) {
+      for (const [width, w] of Object.entries(PD_WIDTHS)) {
+        this.draw(`paddle-${seat}-${width}`, w, PD_PADDLE_H, (ctx, w, h) => drawPaddle(ctx, w, h, seat));
+      }
+    }
+    this.draw('ball', PD_BALL_R * 2, PD_BALL_R * 2, (ctx, w) => drawBall(ctx, w));
+    this.draw('ball-fast', PD_BALL_R * 2, PD_BALL_R * 2, (ctx, w) => drawBall(ctx, w, true));
+    for (const kind of PD_POWERS) {
+      this.draw(`power-${kind}`, PD_POWER_R * 2, PD_POWER_R * 2, (ctx, w) => drawPower(ctx, w, kind));
+    }
+    for (const { w, h } of PD_LAYOUTS.flat()) {
+      if (!this.textures.exists(`block-${w}-${h}`)) this.draw(`block-${w}-${h}`, w, h, drawBlock);
+    }
+
+    this.lines = this.add.graphics();
+    const scale = 1 / this.ratio;
+    this.trail = this.add.particles(0, 0, 'ball', {
+      emitting: false,
+      lifespan: 260,
+      alpha: { start: 0.35, end: 0 },
+      scale: { start: scale * 0.85, end: scale * 0.2 },
+    });
+    this.sparks = this.add.particles(0, 0, 'ball', {
+      emitting: false,
+      lifespan: 320,
+      speed: { min: 50, max: 150 },
+      alpha: { start: 0.9, end: 0 },
+      scale: { start: scale * 0.35, end: 0 },
+    });
+
+    const s = this.props.frame(Date.now());
+    // What happened before the field was on screen makes no noise.
+    this.taken = s.taken?.at ?? null;
+    this.points = s.score[0] + s.score[1];
+    this.paddles = s.paddles.map((p, seat) => ({ image: this.sprite(`paddle-${seat}-${p.width}`), width: p.width }));
+  }
+
+  /** A texture drawn at the size of the screen's pixels. `w` and `h` are in units of the rules. */
+  private draw(
+    key: string,
+    w: number,
+    h: number,
+    paint: (ctx: CanvasRenderingContext2D, w: number, h: number) => void,
+  ) {
+    const px = K * this.ratio;
+    const texture = this.textures.createCanvas(key, Math.ceil(w * px), Math.ceil(h * px))!;
+    texture.context.scale(this.ratio, this.ratio);
+    paint(texture.context, w * K, h * K);
+    texture.refresh();
+  }
+
+  private sprite = (key: string, x = 0, y = 0) => this.add.image(x, y, key).setScale(1 / this.ratio);
+
+  private x = (x: number) => (this.flip ? PD_W - x : x) * K;
+  private y = (y: number) => (this.flip ? PD_H - y : y) * K;
+
+  update() {
+    const s = this.props.frame(Date.now());
+    this.flip = this.props.seat() === 1;
+    this.drawLines(s);
+    this.drawBlocks(s);
+    this.drawPaddles(s);
+    this.drawPower(s);
+    this.drawBalls(s);
+
+    const points = s.score[0] + s.score[1];
+    if (points > this.points && !this.calm) this.cameras.main.shake(140, 0.006);
+    this.points = points;
+  }
+
+  private drawLines(s: PaddlesState) {
+    const g = this.lines.clear();
+    g.fillStyle(LINE, 0.45);
+    for (let x = 6; x < K; x += 18) g.fillRect(x, (PD_H / 2) * K - 1, 9, 2);
+    if (s.serveAt === null || s.winner !== null) return;
+    // Where the ball is about to go.
+    const pulse = this.calm ? 0.5 : 0.5 + 0.5 * Math.sin(s.t / 90);
+    const x = this.x(PD_W / 2);
+    const y = this.y(PD_H / 2);
+    const way = (this.flip ? -1 : 1) / Math.hypot(s.serve.vx, s.serve.vy);
+    g.lineStyle(1.5, LINE, 0.4 + 0.4 * pulse).strokeCircle(x, y, PD_BALL_R * K + 4 + 3 * pulse);
+    g.fillStyle(LINE, 0.9);
+    for (let i = 1; i <= 4; i++) {
+      const far = 16 + i * 9;
+      g.fillCircle(x + s.serve.vx * way * far, y + s.serve.vy * way * far, 2.4 - i * 0.35);
+    }
+  }
+
+  private drawBlocks(s: PaddlesState) {
+    // The state may be a copy from the server: compared by where they are.
+    if (JSON.stringify(s.blocks) !== JSON.stringify(this.layout)) {
+      this.layout = s.blocks;
+      for (const b of this.blocks) b.destroy();
+      this.blocks = s.blocks.map(({ w, h }) => this.sprite(`block-${w}-${h}`));
+      if (!this.calm) this.tweens.add({ targets: this.blocks, alpha: { from: 0, to: 1 }, duration: 250 });
+    }
+    this.blocks.forEach((b, i) => b.setPosition(this.x(s.blocks[i].x), this.y(s.blocks[i].y)));
+  }
+
+  private drawPaddles(s: PaddlesState) {
+    s.paddles.forEach((p, seat) => {
+      const mine = this.paddles[seat];
+      if (p.width !== mine.width) this.resize(mine, seat, p.width);
+      mine.image.setPosition(this.x(p.x), this.y(pdPaddleY(seat)));
+      const ending = p.width !== 'normal' && p.until - s.t < BLINK_MS;
+      mine.image.setAlpha(ending && Math.floor(s.t / 160) % 2 ? 0.55 : 1);
+    });
+  }
+
+  private resize(paddle: { image: Image; width: PaddleWidth }, seat: number, width: PaddleWidth) {
+    const { image } = paddle;
+    const before = image.displayWidth;
+    paddle.width = width;
+    this.tweens.killTweensOf(image);
+    image.setTexture(`paddle-${seat}-${width}`).setScale(1 / this.ratio);
+    if (this.calm) return;
+    const from = (before / image.displayWidth) * image.scaleX;
+    this.tweens.add({
+      targets: image,
+      scaleX: { from, to: 1 / this.ratio },
+      duration: RESIZE_MS,
+      ease: 'Back.easeOut',
+    });
+  }
+
+  private drawPower(s: PaddlesState) {
+    const key = s.power ? `${s.power.kind}:${s.power.until}` : null;
+    if (this.power && this.power.key !== key) {
+      const { image } = this.power;
+      this.power = null;
+      const isNew = s.taken !== null && s.taken.at !== this.taken;
+      if (isNew) this.flyTo(image, s.taken!.kind === 'narrow' ? 1 - s.taken!.seat : s.taken!.seat, s);
+      else image.destroy();
+    }
+    if (s.taken && s.taken.at !== this.taken) {
+      playSound(s.taken.kind === 'narrow' ? 'whack' : 'match', 0, 0.8);
+    }
+    this.taken = s.taken?.at ?? null;
+    if (!s.power || !key) return;
+    if (!this.power) {
+      const image = this.sprite(`power-${s.power.kind}`);
+      this.power = { image, key };
+      if (!this.calm) {
+        this.tweens.add({
+          targets: image,
+          scale: { from: 0, to: 1 / this.ratio },
+          duration: 300,
+          ease: 'Back.easeOut',
+        });
+      }
+    }
+    const bob = this.calm ? 0 : Math.sin(s.t / 260) * 2.5;
+    this.power.image.setPosition(this.x(s.power.x), this.y(s.power.y) + bob);
+  }
+
+  /** A power-up goes to the paddle it changes, or to who took it. */
+  private flyTo(image: Image, seat: number, s: PaddlesState) {
+    this.tweens.killTweensOf(image);
+    if (this.calm) {
+      image.destroy();
+      return;
+    }
+    this.tweens.add({
+      targets: image,
+      x: this.x(s.paddles[seat].x),
+      y: this.y(pdPaddleY(seat)),
+      alpha: 0.2,
+      scale: 0.4 / this.ratio,
+      duration: TAKEN_MS,
+      ease: 'Quad.easeIn',
+      onComplete: () => image.destroy(),
+    });
+  }
+
+  private drawBalls(s: PaddlesState) {
+    const now = this.time.now;
+    const trail = !this.calm && now >= this.nextTrail;
+    if (trail) this.nextTrail = now + TRAIL_MS;
+    for (const b of s.balls) {
+      const x = this.x(b.x);
+      const y = this.y(b.y);
+      let ball = this.balls.get(b.id);
+      if (!ball) {
+        ball = { image: this.sprite('ball', x, y), vx: b.vx, vy: b.vy, hits: b.hits, bouncedAt: 0 };
+        this.balls.set(b.id, ball);
+      }
+      ball.image.setPosition(x, y).setTexture(Math.hypot(b.vx, b.vy) > PD_RALLY_SPEED * 1.02 ? 'ball-fast' : 'ball');
+      if (b.hits > ball.hits) {
+        ball.hits = b.hits;
+        ball.bouncedAt = now;
+        playSound('puck', 0, 0.7);
+        if (!this.calm) this.sparks.emitParticleAt(x, y, 7);
+      } else if ((b.vx * ball.vx < 0 || b.vy * ball.vy < 0) && now - ball.bouncedAt > BOUNCE_GAP_MS) {
+        ball.bouncedAt = now;
+        playSound('puck', 0, 0.35);
+      }
+      ball.vx = b.vx;
+      ball.vy = b.vy;
+      if (trail && (b.vx || b.vy)) this.trail.emitParticleAt(x, y, 1);
+    }
+    for (const [id, ball] of this.balls) {
+      if (s.balls.some((b) => b.id === id)) continue;
+      ball.image.destroy();
+      this.balls.delete(id);
+    }
+  }
+}
+
+/** Puts the field in `parent`, sharp for the size it has on the screen. Returns how to remove it. */
+export function createField(parent: HTMLElement, props: PaddlesFieldProps): () => void {
+  const pixels = (parent.clientWidth || K) * (window.devicePixelRatio || 1);
+  const ratio = PhaserMath.Clamp(Math.ceil(pixels / K), 2, 4);
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const game = new Game({
+    type: AUTO,
+    parent,
+    width: K * PD_W * ratio,
+    height: K * PD_H * ratio,
+    scale: { mode: Scale.NONE },
+    transparent: true,
+    banner: false,
+    // Sounds and controls are the site's own.
+    audio: { noAudio: true },
+    input: { keyboard: false, mouse: false, touch: false, gamepad: false },
+    scene: new PaddlesScene(props, ratio, calm),
+  });
+  return () => game.destroy(true);
+}

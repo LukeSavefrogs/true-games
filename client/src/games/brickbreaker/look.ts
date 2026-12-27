@@ -31,7 +31,7 @@ const PAPER = '#fffaf3';
 type Ctx = CanvasRenderingContext2D;
 
 /** A rounded box washed with a color: lighter at its top left, darker at the rim. */
-function wash(ctx: Ctx, w: number, h: number, r: number, color: string) {
+export function wash(ctx: Ctx, w: number, h: number, r: number, color: string) {
   ctx.beginPath();
   ctx.roundRect(0.75, 0.75, w - 1.5, h - 1.5, r);
   ctx.fillStyle = color;
@@ -91,10 +91,13 @@ export function drawFireBall(ctx: Ctx, size: number) {
 export function drawDrop(ctx: Ctx, w: number, h: number, drop: BrickDrop) {
   const malus = bbIsMalus(drop);
   wash(ctx, w, h, malus ? 3 : h / 2, DROP_COLORS[drop]);
-  const x = w / 2;
-  const y = h / 2;
-  ctx.strokeStyle = malus ? PAPER : INK;
-  ctx.fillStyle = malus ? PAPER : INK;
+  drawSign(ctx, w / 2, h / 2, drop, malus ? PAPER : INK);
+}
+
+/** The sign of a drop, centred in (x, y) and about 14 units wide. */
+export function drawSign(ctx: Ctx, x: number, y: number, drop: BrickDrop, color = INK) {
+  ctx.strokeStyle = color;
+  ctx.fillStyle = color;
   ctx.lineWidth = 1.6;
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
