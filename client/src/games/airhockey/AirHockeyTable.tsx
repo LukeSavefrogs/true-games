@@ -59,7 +59,7 @@ export function AirHockeyTable(props: Props) {
         {flash && (
           <div key={flash.key} className="ah-flash" role="status">
             <span className="sr-only">{goalText}</span>
-            <span className="ah-score">
+            <span className="ah-score" style={look.dark ? { color: '#fff', background: look.halves[0] } : undefined}>
               {/* In the same order as the players at the top. */}
               {[1 - seat, seat].map((i) => (
                 <span key={i} className={i === flash.seat ? 'up' : ''} style={{ borderColor: look.mallets[i] }}>
