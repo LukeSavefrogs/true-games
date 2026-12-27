@@ -1,16 +1,22 @@
+import type { GameId, SoloGameId } from '@veroplay/shared';
 import { useEffect, useSyncExternalStore } from 'react';
 import { socket } from './socket';
 
+type AnyGameId = GameId | SoloGameId;
+
 /**
  * Tells the server when this tab plays a game on the device (against the
- * CPU, alone or with friends on the same screen), so friends see you "in
- * partita" like in an online room. Counters rather than flags, so the order
+ * CPU, alone or with friends on the same screen) and which one, so friends see
+ * you "in partita" like in an online room. Counters rather than flags, so the order
  * in which pages and end screens mount and unmount doesn't matter. A hidden
  * tab doesn't count, so one forgotten in the background doesn't either.
  */
 let pages = 0;
 let ended = 0;
-let sent: boolean | null = null;
+/** The game on the page, null when none is chosen yet (e.g. between the games of a marathon). */
+let game: AnyGameId | null = null;
+/** Last thing told to the server (`gameId` only while playing), null when nothing was. */
+let sent: { playing: boolean; gameId: AnyGameId | null } | null = null;
 /** Tables of a game in progress on screen (a setup menu doesn't count). */
 let tables = 0;
 const listeners = new Set<() => void>();
@@ -19,14 +25,15 @@ const visible = () => typeof document === 'undefined' || document.visibilityStat
 const playing = () => pages > 0 && ended === 0 && visible();
 
 function send() {
-  if (!socket.connected || sent === playing()) return;
-  sent = playing();
-  socket.emit('presence:local', { playing: sent });
+  const now = { playing: playing(), gameId: playing() ? game : null };
+  if (!socket.connected || (sent?.playing === now.playing && sent.gameId === now.gameId)) return;
+  sent = now;
+  socket.emit('presence:local', now);
 }
 
 // A new connection is a new socket on the server: it starts out not playing.
 socket.on('connect', () => {
-  sent = false;
+  sent = { playing: false, gameId: null };
   send();
 });
 socket.on('disconnect', () => void (sent = null));
@@ -52,8 +59,21 @@ export const startPlaying = () => count((n) => void (pages += n));
 /** An end screen is showing (the game is over), until the returned function is called. */
 export const showGameOver = () => count((n) => void (ended += n));
 
+/** Sets the game on the page, for friends to see. */
+export function setGameHere(gameId: AnyGameId | null) {
+  game = gameId;
+  send();
+}
+
+/** The game on the page is `gameId`. */
+export const useGameHere = (gameId: AnyGameId | null) => useEffect(() => setGameHere(gameId), [gameId]);
+
 /** On the page of a game played on the device. */
-export const usePlayingHere = () => useEffect(startPlaying, []);
+export function usePlayingHere(gameId: AnyGameId | null) {
+  // Before starting, so that friends see the game at once.
+  useGameHere(gameId);
+  useEffect(startPlaying, []);
+}
 
 /** An end screen is showing: the game is over (until a rematch). */
 export const useGameOverHere = () => useEffect(showGameOver, []);

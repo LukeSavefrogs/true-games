@@ -6,7 +6,7 @@ import type { Bracket, TournamentSize } from './tournament';
 import type { MissionStatus } from './missions';
 import type { Reaction } from './reactions';
 import type { Outcome } from './points';
-import type { GameId } from './registry';
+import type { GameId, SoloGameId } from './registry';
 
 export type Ack<T extends object = object> = ({ ok: true } & T) | { ok: false; error: string; params?: MsgParams };
 
@@ -198,6 +198,8 @@ export interface UserCard {
 
 export interface Friend extends UserCard {
   status: Presence;
+  /** The game they are in, while `status` is `playing` or `playingLocal`: null when unknown (e.g. between the games of a marathon). */
+  gameId: GameId | SoloGameId | null;
   level: number;
   /** Gets push notifications: can be invited even when offline. */
   notifiable: boolean;
@@ -375,8 +377,8 @@ export interface ClientToServer {
   'push:subscribe': (p: { subscription: PushSubscriptionJSON }, ack: (r: Ack) => void) => void;
   /** Turns them off on this device. */
   'push:unsubscribe': (p: { endpoint: string }, ack: (r: Ack) => void) => void;
-  /** This tab started or stopped a game played on the device (CPU, alone, same screen): friends see you "in partita". */
-  'presence:local': (p: { playing: boolean }) => void;
+  /** This tab started or stopped a game played on the device (CPU, alone, same screen): friends see you "in partita", and `gameId`. */
+  'presence:local': (p: { playing: boolean; gameId: GameId | SoloGameId | null }) => void;
   /** "Unavailable" on or off, for all the player's tabs and devices, until the last one closes. */
   'presence:unavailable': (p: { unavailable: boolean }, ack: (r: Ack) => void) => void;
 }
@@ -399,8 +401,8 @@ export interface ServerToClient {
   'game:away': (game: AwayGame | null) => void;
   /** Friends or requests changed: reload the list. */
   'friends:changed': () => void;
-  /** A friend went online, offline, into or out of a game (online or on their device). */
-  'friends:presence': (p: { id: PlayerId; status: Presence }) => void;
+  /** A friend went online, offline, into or out of a game (online or on their device), or changed game. */
+  'friends:presence': (p: { id: PlayerId } & Pick<Friend, 'status' | 'gameId'>) => void;
   /** You are "Unavailable" or not: changed on another tab or device, or already set when this one connected. */
   'presence:unavailable': (p: { unavailable: boolean }) => void;
   'friends:invited': (invite: GameInvite) => void;

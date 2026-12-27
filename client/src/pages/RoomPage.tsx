@@ -14,6 +14,7 @@ import { GameOptionsForm } from '../components/GameOptionsForm';
 import { LeaveGameDialog } from '../components/LeaveGameDialog';
 import { NameForm } from '../components/NameForm';
 import { EndScreen } from '../components/EndScreen';
+import { useEndShown } from '../components/useEndShown';
 import { RematchStatus } from '../components/RematchStatus';
 import { ErrorState } from '../components/ErrorState';
 import { RoomInvites } from '../components/RoomInvites';
@@ -161,7 +162,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   // Hides the others' reactions until turned back on (one's own still show).
   const [muted, setMuted] = useState(false);
   // Some games show the last move first (e.g. a reveal), then the end screen.
-  const ended = useHeld(!!room?.result, findOnlineGame(room?.gameId)?.endDelayMs ?? 0);
+  const { shown: ended, onBusy } = useEndShown(!!room?.result, findOnlineGame(room?.gameId)?.endDelayMs);
 
   function exit() {
     setConfirmLeave(false);
@@ -436,6 +437,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
                 me={me}
                 sendMove={sendMove}
                 streamMove={streamMove}
+                onBusy={onBusy}
               />
             </div>
           </WindowLock>
@@ -499,18 +501,4 @@ function OtherCode() {
       <Button type="submit" className="btn" disabled={code.trim().length < 4}>{t`Join`}</Button>
     </Form>
   );
-}
-
-/** `on`, turning true only `ms` after it does (false again at once). */
-function useHeld(on: boolean, ms: number) {
-  const [held, setHeld] = useState(on);
-  useEffect(() => {
-    if (!on || ms <= 0) {
-      setHeld(on);
-      return;
-    }
-    const timer = setTimeout(() => setHeld(true), ms);
-    return () => clearTimeout(timer);
-  }, [on, ms]);
-  return on && (held || ms <= 0);
 }

@@ -40,7 +40,7 @@ Vale en todos los dispositivos donde tengas el sitio abierto. Se desactiva cuand
 
 ## Amigos
 
-Abre **Amigos** para buscar jugadores por nombre y enviar solicitudes. Ves si tus amigos están en línea, en partida o [no disponibles](#no-disponible).
+Abre **Amigos** para buscar jugadores por nombre y enviar solicitudes. Ves si tus amigos están en línea, en partida o [no disponibles](#no-disponible). Al lado de **En partida** está el nombre del juego.
 
 - **Invitar / Desafiar**: elige un juego y sus reglas; tu amigo recibe una invitación.
 - En una sala, **Invitar amigos** llama a más amigos. En los juegos por equipos puedes ponerlos en tu equipo. Si tienes muchos amigos, búscalos por nombre.

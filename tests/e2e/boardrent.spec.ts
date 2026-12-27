@@ -1,19 +1,9 @@
 import { expect, test, type Browser, type Page } from '@playwright/test';
-import { open } from './helpers';
+import { openRoom } from './room';
 
 /** Starts a game online: the pages and names of the two players, first who has to roll. */
 async function start(browser: Browser) {
-  const anna = await (await browser.newContext()).newPage();
-  const bruno = await (await browser.newContext()).newPage();
-  await open(anna, '/game/boardrent');
-  await anna.getByLabel('Il tuo nome').fill('Anna');
-  await anna.getByRole('button', { name: 'Crea una stanza' }).click();
-  await expect(anna).toHaveURL(/\/room\/\w{4}$/);
-  await open(bruno, '/game/boardrent');
-  await bruno.getByLabel('Il tuo nome').fill('Bruno');
-  await bruno.getByPlaceholder('CODICE').fill(anna.url().split('/').pop()!);
-  await bruno.getByRole('button', { name: 'Entra', exact: true }).click();
-  await expect(anna.getByText('Bruno')).toBeVisible();
+  const { anna, bruno } = await openRoom(browser, 'boardrent');
   await anna.getByRole('button', { name: 'Inizia la partita' }).click();
   for (const page of [anna, bruno]) await page.getByRole('button', { name: 'Conferma', exact: true }).click();
 
@@ -69,6 +59,8 @@ test('offering and accepting a draw ask to confirm', async ({ browser }) => {
   await accept.click();
   await answer.getByRole('button', { name: 'Accetta', exact: true }).click();
   // The game is over for both.
+  // No roll to show: the result comes at once.
+  for (const page of [first, second]) await expect(page.locator('.end-screen')).toBeVisible({ timeout: 2500 });
   await expect(offer).toBeHidden();
   await expect(accept).toBeHidden();
 });

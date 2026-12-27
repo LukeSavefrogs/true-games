@@ -15,13 +15,16 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
   En el modo **Sketch & Guess** un jugador dibuja una palabra mientras los demás la ven en directo y compiten por adivinarla en el chat. Cuanto más rápido, más puntos consigues. El anfitrión puede añadir sus propias palabras.
 
   En el modo **Macaron**, de 3 a 10 jugadores, todos dibujan una palabra, luego cada uno mira durante 10 segundos el dibujo que recibe y lo copia de memoria, y solo el último adivina la palabra. Todos reciben 5 puntos por cada turno.
+- **Rompeladrillos** _(nuevo juego)_: un juego individual en el que haces rebotar una pelota en la pala para romper todos los ladrillos. Tiene 30 niveles, tres dificultades y seis potenciadores, pala larga, pelota triple, pelota lenta, bola de fuego, puntería asistida y vida extra, además de tres trampas que evitar, pala corta, pelota rápida y pala bloqueada.
 - **Torneo** _(nuevo modo)_: una competición en línea por eliminación directa para 6 o 14 jugadores, con cualquier juego para dos. Quien gana consigue 25 o 50 puntos de bonus. Mientras esperas, o cuando estás fuera, puedes ver las otras partidas desde el cuadro. Toca **Torneo**, junto a **Maratón**.
 - **Board Rent**: nuevo tema, **Viaje a Japón**, donde viajas en el Tren Bala, pagas en yenes y construyes Puestos de Ramen y Rascacielos de Neón. Lo elige el anfitrión con **Elige el tema** antes de la partida, y las reglas son las mismas. En el tablero hay un monte Fuji al atardecer, pétalos de cerezo que caen, puestos humeantes y rascacielos iluminados, y las cartas parecen billetes de metro y postales.
 - **Board Rent**: nuevo tema, **Reino de los Dulces**, donde compras pastelerías, pagas con Gotas de chocolate y construyes Cupcakes y Tartas nupciales de 3 pisos. Lo elige el anfitrión con **Elige el tema** antes de la partida, y las reglas son las mismas.
 - **Board Rent**: nuevo tema, **Arcade Retro**, un tablero oscuro con luces de neón donde compras las zonas de un salón recreativo, pagas en Fichas y construyes Máquinas y Salones Recreativos. Lo elige quien crea la partida con **Elige el tema**, y las reglas son las mismas.
 - **Board Rent**: nuevo tema, **Bosque Encantado**, donde recorres senderos y puentes, pagas con Bellotas de oro y construyes Setas Casita y Casas del Árbol. Lo elige el anfitrión con **Elige el tema** antes de la partida, y las reglas son las mismas. En el centro del tablero hay un viejo roble, rodeado de luciérnagas.
+- **Board Rent**: nuevo tema, **Italia**, donde viajas del Callejón del Pueblo al Coliseo, pagas con Liras y construyes Trattorias y Palacios de Época. Lo elige el anfitrión con **Elige el tema** antes de la partida, y las reglas son las mismas. En el tablero hay un pueblo en las colinas, donde el sol baja a medida que pasan los turnos, y las cartas parecen viejos billetes de tren y postales. Las calles tienen antiguas placas esmaltadas, y los contratos parecen escrituras selladas del ayuntamiento.
 - **Visibilidad del perfil**: elige quién puede encontrarte, en el perfil. **Privado** te quita de la búsqueda y oculta tu página, **Invisible** también te quita de todas las clasificaciones, donde solo tú ves el puesto que tendrías. Los perfiles siguen siendo **Públicos** hasta que lo cambies.
 - **No disponible**: un nuevo interruptor en el perfil, para jugar sin que te molesten. Tus amigos ven **No disponible** en rojo en lugar de saber si estás en línea o en partida, y nadie puede enviarte invitaciones ni solicitudes de amistad. Se desactiva cuando cierras el sitio.
+- **Amigos**: cuando un amigo está **En partida**, en la lista ves el nombre del juego al lado de su estado.
 - **Cambio de anfitrión**: el anfitrión de una sala puede pasar el papel a otro jugador, que desde ese momento elige las reglas y empieza la partida. Mientras esperas la partida, toca la corona junto a su nombre.
 - **Secretos de papel**: **Exportar como imagen** convierte una historia en una foto de su papel, para descargarla o compartirla con tus amigos. Los nombres aparecen solo si los muestra el anfitrión.
 - **Lluvia de bloques**: **Guardar** aparta la pieza que cae y la cambia más adelante, una vez por pieza. Toca su recuadro debajo del tablero, o pulsa C o Shift.
@@ -47,6 +50,9 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 - **Secretos de papel**: con **Editar respuesta** puedes cambiar lo que escribiste hasta que todos envíen su respuesta. Intro ya no dobla la hoja, solo lo hace **Termina el turno**.
 - **Board Rent**: proponer o aceptar tablas pide confirmación, así un toque equivocado ya no regala una partida que vas ganando.
 - **Solitario**: el nuevo nombre, más corto, de Solitario Desafío.
+- **Solitario**: con **Completar automáticamente** ahora las cartas vuelan una a una a las bases, antes de que aparezca el resultado.
+- **Air Hockey**: la mesa tiene más vida, con una estela detrás del disco del color de quien lo golpeó por última vez, chispas en cada golpe, bandas que se iluminan y una explosión en cada gol, con el nuevo marcador al estilo de la mesa, del letrero de neón al marcador de un estadio. Cada mesa tiene también sus propias chispas, de briznas de hierba a gotas de pintura. Si tu dispositivo está configurado para reducir el movimiento, los efectos no aparecen.
+- **Air Hockey**: la mesa es más grande, sobre todo en el móvil, donde llena la pantalla y se ve entera sin desplazarse. Contra la CPU, el botón para cambiar las opciones está ahora en la línea de debajo de la mesa.
 
 ### Corregido
 
@@ -58,6 +64,13 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 - **Lluvia de bloques**: el contorno que muestra dónde se detiene la pieza ahora tiene el color de la pieza.
 - **Salas**: una sala que espera a sus jugadores sigue abierta mientras miras el resto del sitio, así que los amigos que aceptan tu invitación ya no encuentran **Sala no encontrada**. **Volver a la sala**, arriba en cada página, te lleva de vuelta.
 - **Cuenta**: iniciar sesión durante una partida, un maratón o un torneo jugados como invitado, incluso desde otra pestaña, ahora te saca de ahí, tras pedirte confirmación, así que el aviso de la partida en curso ya no se queda ahí bloqueando las invitaciones de tus amigos.
+- **Board Rent**: en los mensajes sobre alquileres y construcciones, el dibujo de cada ficha ahora está en el centro de su círculo.
+- **Juego de la Oca y Board Rent**: en línea, el resultado aparece en cuanto termina la última jugada, sin esperar varios segundos con el tablero parado.
+- **Ludo**: el resultado espera a que la última ficha llegue a casa, en lugar de tapar sus últimos pasos.
+- **Damas italianas**: el resultado espera a que termine la última captura, en lugar de tapar los saltos.
+- **Pantalla de espectador**: el resultado aparece cuando termina la última jugada, en lugar de revelarse antes.
+- **Marcadores y ganadores**: el marcador de las partidas en un mismo dispositivo y el ganador resaltado ya no cambian antes de que termine la última jugada, por ejemplo en Ludo, Juego de la Oca, Habanero y Solitario.
+- **Catálogo de juegos**: el filtro de 1 jugador ahora muestra también los juegos que puedes jugar contra la CPU, como Ajedrez y Farkle.
 
 ## [0.13.0] - 2026-12-21
 

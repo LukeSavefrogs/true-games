@@ -134,5 +134,5 @@ export const pushKindPayload = z.object({ kind: z.enum(PUSH_KINDS), on: z.boolea
 export const subscribePayload = z.object({
   subscription: z.object({ endpoint, keys: z.object({ p256dh: pushKey, auth: pushKey }) }),
 });
-export const presencePayload = z.object({ playing: flag });
+export const presencePayload = z.object({ playing: flag, gameId: gameId.nullable().catch(null) });
 export const unavailablePayload = z.object({ unavailable: z.boolean() });

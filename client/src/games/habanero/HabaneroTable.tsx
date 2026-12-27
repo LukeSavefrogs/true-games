@@ -38,6 +38,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode }
 import { CardMotion, type ExtraFlight } from '../../components/cards/CardMotion';
 import { playSound } from '../../audio';
 import { TurnBanner } from '../../components/TurnBanner';
+import { useEndShown } from '../../components/useEndShown';
 import { useCountdown } from '../../components/TimerChip';
 import { listNames, tr } from '../../i18n';
 import { CardBack, CardFace, CARDS, cardName, CloseCard } from './HabaneroCard';
@@ -105,6 +106,9 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
     theirs: MessageDescriptor,
     params: Record<string, string | number> = {},
   ) => (isYou(i) ? tr(yours, params) : tr(theirs, { name: name(v.players[i]), ...params }));
+
+  // The winner is told once the last Habanero has been shown.
+  const { shown: ended } = useEndShown(v.phase === 'over', HABANERO.shoutMs);
 
   const [selected, setSelected] = useState<number | null>(null);
   /** The Steal card whose details list the opponents to rob. */
@@ -466,16 +470,15 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
   const inserting = mine && v.phase === 'insert' && v.actor === me;
   let status: ReactNode;
   if (v.phase === 'over') {
-    status =
-      v.winner !== null && isYou(v.winner) ? (
-        <>
-          {t`You won!`} <PartyPopper size={20} />
-        </>
-      ) : (
-        <>
-          {t`${ph({ name: v.winner !== null ? name(v.players[v.winner]) : '?' })} wins!`} <PartyPopper size={20} />
-        </>
-      );
+    status = !ended ? null : v.winner !== null && isYou(v.winner) ? (
+      <>
+        {t`You won!`} <PartyPopper size={20} />
+      </>
+    ) : (
+      <>
+        {t`${ph({ name: v.winner !== null ? name(v.players[v.winner]) : '?' })} wins!`} <PartyPopper size={20} />
+      </>
+    );
   } else if (v.phase === 'pending' && v.pending) {
     const card = cardName(v.pending.card.kind);
     const by = who(v.pending.spit.length ? v.pending.spit[v.pending.spit.length - 1] : v.pending.player);
@@ -650,7 +653,7 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
           id,
           color: seatColor(i),
           active: v.discarding.length ? v.discarding.includes(i) : i === (v.actor ?? v.turn) && v.phase !== 'over',
-          won: v.winner === i,
+          won: ended && v.winner === i,
           out: !v.alive[i],
           value: v.alive[i] ? (
             <>
@@ -674,7 +677,7 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
         keepGrid
       />
 
-      <p className={`status with-icon steady ${v.phase === 'over' ? 'done' : ''}`}>
+      <p className={`status with-icon steady ${ended ? 'done' : ''}`}>
         {status}
         {timed && (
           <span

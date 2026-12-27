@@ -7,7 +7,7 @@ import { BOARD_RENT_CARDS, BOARD_RENT_SQUARES, type BoardRentDeck } from './boar
  * theme (icons, colours, the other words) is in the client.
  */
 
-export type BoardRentThemeId = 'classic' | 'sweets' | 'arcade' | 'japan' | 'forest';
+export type BoardRentThemeId = 'classic' | 'sweets' | 'arcade' | 'japan' | 'forest' | 'italy';
 
 export interface BoardRentTheme {
   label: string;
@@ -421,12 +421,112 @@ const forest: BoardRentTheme = {
   pawns: 8,
 };
 
+const italy: BoardRentTheme = {
+  label: msg('Italy'),
+  squares: [
+    msg('Piazza Grande'),
+    msg('Village Lane'),
+    msg('Wonders of Italy'),
+    msg('Fountain Square'),
+    msg('Tourist Tax'),
+    msg('Northern Arrow'),
+    msg('Sassi of Matera'),
+    msg('Travel Surprises'),
+    msg('Trulli of Alberobello'),
+    msg('Civita Village'),
+    msg('Waiting / Stuck in Traffic'),
+    msg('Bari Seafront'),
+    msg('Ancient Aqueduct'),
+    msg('Tower of Pisa'),
+    msg('Verona Arena'),
+    msg('Little Dolomites Train'),
+    msg('Porticoes of Bologna'),
+    msg('Wonders of Italy'),
+    msg('Piazza Castello (Turin)'),
+    msg('Royal Palace of Caserta'),
+    msg('Aperitivo Break'),
+    msg('Milan Cathedral'),
+    msg('Travel Surprises'),
+    msg('Spaccanapoli'),
+    msg('Teatro Massimo (Palermo)'),
+    msg('Tyrrhenian Express'),
+    msg('Cinque Terre'),
+    msg('Amalfi Coast'),
+    msg('Historic Oil Mill'),
+    msg('Costa Smeralda'),
+    msg('Traffic jam! Stuck in Traffic'),
+    msg('Piazza del Campo (Siena)'),
+    msg('Ponte Vecchio (Florence)'),
+    msg('Wonders of Italy'),
+    msg('Grand Canal (Venice)'),
+    msg('Ferry to the Islands'),
+    msg('Travel Surprises'),
+    msg('Trevi Fountain'),
+    msg('Motorway Tollgate'),
+    msg('Colosseum'),
+  ],
+  cards: {
+    chance: [
+      msg('Go to Piazza Grande! (Collect 200 Lire).'),
+      msg(
+        'Traffic jam! Go straight to Stuck in Traffic without passing Piazza Grande and without collecting the 200 Lire.',
+      ),
+      msg(
+        'City Centre Pass (Leave Stuck in Traffic for free): keep this card until you need it (you can also sell it).',
+      ),
+      msg('Walk by the sea: go to the Bari Seafront. (If you pass Piazza Grande, collect 200 Lire).'),
+      msg('Run to the Colosseum! (If you pass Piazza Grande, collect 200 Lire).'),
+      msg(
+        'Quick connection: move forward to the nearest Transport (Northern Arrow, Little Dolomites Train, Tyrrhenian Express or Ferry to the Islands). If it is free you can buy it; if it already has an owner, pay twice the normal rent.',
+      ),
+      msg('Road diversion: go back 3 squares.'),
+      msg('Parking fine: pay 15 Lire.'),
+      msg('Record tourist season: the bank pays you a dividend of 50 Lire.'),
+      msg('Restoring façades and roofs: pay 25 Lire for each Trattoria and 100 Lire for each Historic Palace you own.'),
+      msg('You have been elected President of the local tourist board: pay 50 Lire to each other player.'),
+      msg('Your farm stay has won a prize: collect 150 Lire.'),
+      msg('Night at the opera: go to Teatro Massimo (Palermo). (If you pass Piazza Grande, collect 200 Lire).'),
+      msg(
+        'Change of route: move forward to the nearest Transport. If it is free you can buy it; if it already has an owner, pay twice the normal rent.',
+      ),
+      msg(
+        'Stop in the country: move forward to the Ancient Aqueduct or the Historic Oil Mill (the nearest). If it is free you can buy it; if it already has an owner, throw the dice and pay 10 times the result in Lire.',
+      ),
+      msg('Heading North: go to the Northern Arrow. (If you pass Piazza Grande, collect 200 Lire).'),
+    ],
+    chest: [
+      msg('Go to Piazza Grande! (Collect 200 Lire).'),
+      msg(
+        'Traffic jam! Go straight to Stuck in Traffic without passing Piazza Grande and without collecting the 200 Lire.',
+      ),
+      msg(
+        'City Centre Pass (Leave Stuck in Traffic for free): keep this card until you need it (you can also sell it).',
+      ),
+      msg('Bank error: collect 200 Lire.'),
+      msg('Cost of a medical visit: pay 50 Lire.'),
+      msg('Sale of a vintage bottle: collect 50 Lire.'),
+      msg('Birthday in the square: receive 10 Lire from each other player.'),
+      msg('Refund on your train ticket: collect 20 Lire.'),
+      msg('Regional cooking class: pay 50 Lire.'),
+      msg('Inheritance of an old family home: collect 100 Lire.'),
+      msg('Second place at the village fair: collect 10 Lire.'),
+      msg('Major maintenance work: pay 40 Lire for each Trattoria and 115 Lire for each Historic Palace you own.'),
+      msg('Your sunset photo goes viral: collect 100 Lire.'),
+      msg('Cost of new period windows: pay 100 Lire.'),
+      msg('Advice for an event in the square: collect 25 Lire.'),
+      msg('Go back to Village Lane (without collecting the 200 Lire of Piazza Grande).'),
+    ],
+  },
+  pawns: 9,
+};
+
 export const BOARD_RENT_THEMES: Readonly<Record<BoardRentThemeId, BoardRentTheme>> = {
   classic,
   sweets,
   arcade,
   japan,
   forest,
+  italy,
 };
 
 export const isBoardRentTheme = (id: unknown): id is BoardRentThemeId =>

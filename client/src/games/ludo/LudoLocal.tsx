@@ -8,6 +8,7 @@ import { SaveScope, useSaved } from '../saveLocal';
 import { useMarathon } from '../../marathon/context';
 import { SetupButton } from '../../marathon/SetupButton';
 import { LocalEnd } from '../../components/EndScreen';
+import { useEndShown, useHeld } from '../../components/useEndShown';
 import { tr } from '../../i18n';
 import { LudoTable } from './LudoTable';
 import { COLOR_NAMES } from './geometry';
@@ -78,13 +79,15 @@ function LudoLocalGame({ ids, vsCpu, onChange }: { ids: PlayerId[]; vsCpu: boole
     return () => clearTimeout(timer);
   }, [state, current, vsCpu]);
 
-  const done = state.winner !== null;
+  const { shown: done, onBusy } = useEndShown(state.winner !== null);
+  // The score waits too: it would give the result away.
+  const shownScore = useHeld(score, state.winner !== null && !done);
   return (
     <div className="game-area ludo-area">
       <div className="scoreline">
         {ids.map((id) => (
           <span key={id}>
-            {name(id)}: <b>{score[id] ?? 0}</b>
+            {name(id)}: <b>{shownScore[id] ?? 0}</b>
           </span>
         ))}
       </div>
@@ -94,6 +97,7 @@ function LudoLocalGame({ ids, vsCpu, onChange }: { ids: PlayerId[]; vsCpu: boole
         controls={(id) => !isCpu(id)}
         you={vsCpu ? 'you' : undefined}
         onMove={(m) => current && play(m, current)}
+        onBusy={onBusy}
       />
       {done && (
         <LocalEnd

@@ -1,4 +1,6 @@
-import type { PlayerId, Presence as Status } from '@veroplay/shared';
+import type { GameId, PlayerId, SoloGameId, Presence as Status } from '@veroplay/shared';
+
+type AnyGameId = GameId | SoloGameId;
 
 /**
  * Who is online, and who is in a game, from each player's open sockets (a
@@ -7,24 +9,25 @@ import type { PlayerId, Presence as Status } from '@veroplay/shared';
  * friends on the same screen) that a socket reports. A player can also be
  * unavailable, which hides both until they close their last tab: a tab that only
  * lost the connection (e.g. a locked phone) counts as open for `holdMs`. Calls
- * `changed` only when a player's status really changes, to tell their friends.
+ * `changed` only when a player's status or game really changes, to tell their friends.
  */
 export class Presence {
   /** Each socket's tab: null once the tab has closed, if an old connection of it is still timing out. */
   private sockets = new Map<PlayerId, Map<string, string | null>>();
-  /** Sockets whose tab is playing a game on the device. */
-  private local = new Set<string>();
+  /** Sockets whose tab is playing a game on the device, each with the game (null when unknown). */
+  private local = new Map<string, AnyGameId | null>();
   private unavailable = new Set<PlayerId>();
   /** Players who turned it off: a tab that missed it can't turn it on again. */
   private turnedOff = new Set<PlayerId>();
   /** Tabs that lost the connection, each with the timer that gives up on it. */
   private lost = new Map<PlayerId, Map<string, ReturnType<typeof setTimeout>>>();
-  /** Last status reported, offline when missing. */
-  private reported = new Map<PlayerId, Status>();
+  /** Last status and game reported, offline when missing. */
+  private reported = new Map<PlayerId, { status: Status; gameId: AnyGameId | null }>();
 
   constructor(
-    private playing: (id: PlayerId) => boolean,
-    private changed: (id: PlayerId, status: Status) => void,
+    /** The game of the online room in play the player is in, or null. */
+    private playing: (id: PlayerId) => AnyGameId | null,
+    private changed: (id: PlayerId, status: Status, gameId: AnyGameId | null) => void,
     private holdMs = 0,
   ) {}
 
@@ -33,11 +36,27 @@ export class Presence {
     return this.unavailable.has(id) ? 'unavailable' : this.activity(id);
   }
 
+  /** The game friends see the player in, or null. */
+  gameId(id: PlayerId): AnyGameId | null {
+    const status = this.status(id);
+    if (status === 'playing') return this.playing(id);
+    if (status !== 'playingLocal') return null;
+    // With games in several tabs, the first one that is known.
+    return this.localGames(id).find((g) => g !== null) ?? null;
+  }
+
+  /** The games on the device in each of the player's tabs. */
+  private localGames(id: PlayerId): (AnyGameId | null)[] {
+    return [...(this.sockets.get(id)?.keys() ?? [])].flatMap(
+      (s) => this.local.get(s) ?? (this.local.has(s) ? null : []),
+    );
+  }
+
   /** What the player is really doing, even when unavailable. */
   private activity(id: PlayerId): Status {
     if (!this.sockets.get(id)?.size) return 'offline';
     if (this.playing(id)) return 'playing';
-    return [...(this.sockets.get(id)?.keys() ?? [])].some((s) => this.local.has(s)) ? 'playingLocal' : 'online';
+    return this.localGames(id).length > 0 ? 'playingLocal' : 'online';
   }
 
   /** Every player online, with what they are really doing. */
@@ -45,10 +64,10 @@ export class Presence {
     return [...this.sockets.keys()].map((id) => ({ id, status: this.activity(id) }));
   }
 
-  /** A tab started or stopped playing a game on the device. */
-  setLocal(id: PlayerId, socketId: string, playing: boolean) {
+  /** A tab started, changed or stopped playing a game on the device. */
+  setLocal(id: PlayerId, socketId: string, playing: boolean, gameId: AnyGameId | null = null) {
     if (!this.sockets.get(id)?.has(socketId)) return;
-    if (playing) this.local.add(socketId);
+    if (playing) this.local.set(socketId, gameId);
     else this.local.delete(socketId);
     this.refresh(id);
   }
@@ -122,9 +141,11 @@ export class Presence {
   /** Something that can change the status happened (e.g. a game started). */
   refresh(id: PlayerId) {
     const status = this.status(id);
-    if ((this.reported.get(id) ?? 'offline') === status) return;
+    const gameId = this.gameId(id);
+    const last = this.reported.get(id);
+    if ((last?.status ?? 'offline') === status && (last?.gameId ?? null) === gameId) return;
     if (status === 'offline') this.reported.delete(id);
-    else this.reported.set(id, status);
-    this.changed(id, status);
+    else this.reported.set(id, { status, gameId });
+    this.changed(id, status, gameId);
   }
 }

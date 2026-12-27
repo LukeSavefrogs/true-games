@@ -6,7 +6,7 @@ Il sito si apre sulla scelta di cosa giocare: **Tutti i giochi**, **Tavolo**, **
 
 - Tocca la stellina di un gioco per metterlo tra i preferiti: i preferiti restano in cima, tranne nei due ordini **Più giocati**.
 - Il pulsante con due frecce mostra l'ordine degli altri giochi. Toccalo per scegliere **Più recenti**, **Ordine alfabetico**, **Più giocati da te** o **Più giocati da tutti**: la scelta resta salvata su questo dispositivo.
-- Cerca un gioco per nome, o con un altro nome con cui è conosciuto. **Filtri** mostra solo i giochi per un certo numero di giocatori o di una categoria (carte, tavolo, dadi, strategia, rompicapo, parole, arcade, rapidi, party). La ricerca e i filtri restano in vista mentre scorri.
+- Cerca un gioco per nome, o con un altro nome con cui è conosciuto. **Filtri** mostra solo i giochi per un certo numero di giocatori o di una categoria (carte, tavolo, dadi, strategia, rompicapo, parole, arcade, rapidi, party). Il filtro per 1 giocatore comprende i giochi contro la CPU. La ricerca e i filtri restano in vista mentre scorri.
 
 Ogni gioco ha le sue **Regole**, prima della partita e durante.
 
@@ -15,7 +15,7 @@ Ogni gioco ha le sue **Regole**, prima della partita e durante.
 - **Online**: crea una stanza e condividi il link, oppure invita i tuoi amici. Le partite online danno punti.
 - **Contro il computer**: sul tuo dispositivo, al livello che scegli.
 - **Sullo stesso dispositivo**: due giocatori a turno su un solo schermo.
-- **Da solo**: giochi in singolo come Snake, Sudoku, 2048, Gioco del 15, Acchiappa la talpa, Pioggia di blocchi e Puzzle di blocchi.
+- **Da solo**: giochi in singolo come Snake, Sudoku, 2048, Gioco del 15, Acchiappa la talpa, Pioggia di blocchi, Puzzle di blocchi e Spaccamattoni.
 
 Può restare a metà una sola partita in singolo. Se inizi un'altra partita, l'app chiede prima conferma, poi chiude quella a metà come persa.
 

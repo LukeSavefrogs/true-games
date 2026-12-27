@@ -15,13 +15,16 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
   Nella modalità **Sketch & Guess** un giocatore disegna una parola mentre gli altri la guardano in diretta e fanno a gara per indovinarla in chat. Più sei veloce, più punti ottieni. L'host può aggiungere parole sue.
 
   Nella modalità **Macaron**, da 3 a 10 giocatori, tutti disegnano una parola, poi ognuno guarda per 10 secondi il disegno che riceve e lo copia a memoria, e solo l'ultimo indovina la parola. Tutti ricevono 5 punti per ogni turno.
+- **Spaccamattoni** _(nuovo gioco)_: un gioco in singolo in cui fai rimbalzare una pallina sulla racchetta per rompere tutti i mattoni. Ha 30 livelli, tre difficoltà e sei potenziamenti, racchetta lunga, pallina tripla, pallina lenta, palla di fuoco, mira assistita e vita extra, più tre trappole da evitare, racchetta corta, pallina veloce e racchetta bloccata.
 - **Torneo** _(nuova modalità)_: una sfida online a eliminazione diretta per 6 o 14 giocatori, con qualsiasi gioco per due. Chi vince guadagna 25 o 50 punti bonus. Mentre aspetti, o quando sei fuori, puoi guardare le altre partite dal tabellone. Tocca **Torneo**, accanto a **Maratona**.
 - **Board Rent**: nuovo tema, **Viaggio in Giappone**, dove viaggi sul Treno Proiettile, paghi in yen e costruisci Chioschi di Ramen e Grattacieli Neon. Lo sceglie l'host con **Scegli tema** prima della partita, e le regole restano le stesse. Sul tabellone ci sono il Monte Fuji al tramonto, petali di ciliegio che cadono, chioschi fumanti e grattacieli illuminati, e le carte sembrano biglietti della metro e cartoline.
 - **Board Rent**: nuovo tema, **Regno dei Dolci**, dove compri pasticcerie, paghi in Gocce di cioccolato e costruisci Cupcake e Torte nuziali a 3 piani. Lo sceglie l'host con **Scegli tema** prima della partita, e le regole restano le stesse.
 - **Board Rent**: nuovo tema, **Arcade Retrogame**, un tabellone scuro con luci al neon dove compri le zone di una sala giochi, paghi in Gettoni e costruisci Cabinati e Sale Giochi. Lo sceglie chi crea la partita con **Scegli tema**, e le regole restano le stesse.
 - **Board Rent**: nuovo tema, **Bosco Incantato**, dove percorri sentieri e ponti, paghi in Ghiande d'oro e costruisci Funghi Casette e Case sull'Albero. Lo sceglie l'host con **Scegli tema** prima della partita, e le regole restano le stesse. Al centro del tabellone c'è una vecchia quercia, circondata dalle lucciole.
+- **Board Rent**: nuovo tema, **Italia**, dove viaggi dal Vicolo del Borgo al Colosseo, paghi in Lire e costruisci Trattorie e Palazzi d'Epoca. Lo sceglie l'host con **Scegli tema** prima della partita, e le regole restano le stesse. Sul tabellone c'è un borgo sulle colline, dove il sole cala con il passare dei turni, e le carte sembrano vecchi biglietti del treno e cartoline. Le vie hanno vecchie targhe smaltate, e i contratti sembrano atti comunali timbrati.
 - **Visibilità del profilo**: scegli chi può trovarti, nel profilo. **Privato** ti toglie dalla ricerca e nasconde la tua pagina, **Invisibile** ti toglie anche da tutte le classifiche, dove solo tu vedi la posizione che avresti. I profili restano **Pubblici** finché non lo cambi.
 - **Non disponibile**: un nuovo interruttore nel profilo, per giocare senza essere disturbato. I tuoi amici vedono **Non disponibile** in rosso invece di sapere se sei online o in partita, e nessuno può mandarti inviti o richieste di amicizia. Si disattiva quando chiudi il sito.
+- **Amici**: quando un amico è **In partita**, nell'elenco trovi accanto allo stato il nome del gioco.
 - **Cambio dell'host**: chi è l'host di una stanza può passare il ruolo a un altro giocatore, che da quel momento sceglie le regole e avvia la partita. Mentre aspetti la partita, tocca la corona accanto al suo nome.
 - **Segreti di carta**: **Esporta come immagine** trasforma una storia in una foto del suo foglietto, da scaricare o condividere con gli amici. I nomi ci sono solo se l'host li mostra.
 - **Pioggia di blocchi**: **Tieni** mette da parte il pezzo che cade e lo scambia più avanti, una volta per pezzo. Tocca il riquadro sotto il campo, o premi C o Shift.
@@ -47,6 +50,9 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 - **Segreti di carta**: con **Modifica risposta** puoi cambiare quello che hai scritto finché tutti non hanno inviato la loro risposta. Invio non piega più il foglio, lo fa solo **Finisci il turno**.
 - **Board Rent**: proporre o accettare la patta chiede conferma, così un tocco sbagliato non regala più una partita che stai vincendo.
 - **Solitario**: il nuovo nome, più corto, di Solitario Sfida.
+- **Solitario**: con **Completamento automatico** ora le carte volano una alla volta sulle basi, prima che compaia il risultato.
+- **Air Hockey**: il tavolo è più vivo, con una scia dietro al disco del colore di chi l'ha colpito per ultimo, scintille a ogni colpo, sponde che si illuminano e un'esplosione a ogni gol, con il nuovo punteggio nello stile del tavolo, dall'insegna al neon al tabellone dello stadio. Ogni tavolo ha anche le sue scintille, dai fili d'erba alle gocce di colore. Se il tuo dispositivo è impostato per ridurre i movimenti, gli effetti non compaiono.
+- **Air Hockey**: il tavolo è più grande, soprattutto sul telefono, dove riempie lo schermo e si vede tutto senza scorrere. Contro la CPU, il pulsante per cambiare le opzioni è ora nella riga sotto il tavolo.
 
 ### Corretto
 
@@ -58,6 +64,13 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 - **Pioggia di blocchi**: il contorno che mostra dove si ferma il pezzo ora ha il colore del pezzo.
 - **Stanze**: una stanza che aspetta i giocatori resta aperta mentre guardi il resto del sito, quindi gli amici che accettano il tuo invito non trovano più **Stanza non trovata**. **Torna alla stanza**, in cima a ogni pagina, ti riporta lì.
 - **Account**: accedere durante una partita, una maratona o un torneo giocati come ospite, anche da un'altra scheda, ora te ne fa uscire, dopo averti chiesto conferma, quindi l'avviso della partita in corso non resta più lì a bloccare gli inviti dei tuoi amici.
+- **Board Rent**: nei messaggi su affitti e costruzioni, il disegno di ogni pedina ora è al centro del suo cerchio.
+- **Gioco dell'Oca e Board Rent**: online, il risultato compare appena finisce l'ultima mossa, senza aspettare per secondi davanti al tabellone fermo.
+- **Ludo**: il risultato aspetta che l'ultima pedina arrivi a casa, invece di coprirne gli ultimi passi.
+- **Dama Italiana**: il risultato aspetta la fine dell'ultima presa, invece di coprirne i salti.
+- **Schermo spettatore**: il risultato compare quando finisce l'ultima mossa, invece di svelarlo prima.
+- **Punteggi e vincitori**: il punteggio delle partite sullo stesso dispositivo e il vincitore evidenziato non cambiano più prima che finisca l'ultima mossa, ad esempio in Ludo, Gioco dell'Oca, Habanero e Solitario.
+- **Catalogo dei giochi**: il filtro per 1 giocatore ora mostra anche i giochi che puoi fare contro la CPU, come Scacchi e Farkle.
 
 ## [0.13.0] - 2026-12-21
 

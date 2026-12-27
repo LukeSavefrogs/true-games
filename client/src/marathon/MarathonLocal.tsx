@@ -25,7 +25,7 @@ import { preloadGame } from '../games/lazyGame';
 import GameDie from '~icons/noto/game-die';
 import { tr } from '../i18n';
 import { ReportLocalGames } from '../net/localGames';
-import { useGameOverHere, usePlayingHere } from '../net/localPlay';
+import { useGameHere, useGameOverHere, usePlayingHere } from '../net/localPlay';
 import { MarathonContext } from './context';
 import { MarathonDraft, MarathonQueue, MarathonScore } from './MarathonParts';
 import { Button } from '../components/ui/Button';
@@ -40,7 +40,8 @@ const localGames = () => gameList.filter((g) => !g.solo && hasWinner(g.id) && g.
 export function MarathonLocal() {
   const { length } = useParams();
   const navigate = useNavigate();
-  usePlayingHere();
+  // Which game it is comes from LocalMarathon, once one starts.
+  usePlayingHere(null);
   const n = Number(length);
   if (!isMarathonLength(n)) {
     return (
@@ -78,6 +79,7 @@ function LocalMarathon({ length }: { length: 3 | 5 }) {
   useEffect(() => {
     if (nextGame) preloadGame(nextGame);
   }, [nextGame]);
+  useGameHere(playing && nextGame ? nextGame.id : null);
   const picker = marathonPicker(marathon, IDS);
 
   // Who starts alternates from game to game, as online.

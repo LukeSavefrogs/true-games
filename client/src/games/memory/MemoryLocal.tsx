@@ -21,6 +21,7 @@ import { SaveScope, useSaved } from '../saveLocal';
 import { useMarathon } from '../../marathon/context';
 import { SetupButton } from '../../marathon/SetupButton';
 import { LocalEnd } from '../../components/EndScreen';
+import { useHeld } from '../../components/useEndShown';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { tr } from '../../i18n';
 import { MemoryTable } from './MemoryTable';
@@ -109,6 +110,8 @@ function MemoryGame({ vsCpu, options, difficulty, onChange }: GameProps) {
     const timer = setTimeout(() => setEndShown(true), MEMORY_REVEAL_MS);
     return () => clearTimeout(timer);
   }, [over]);
+  // The score waits too: it would give the result away.
+  const shownScore = useHeld(score, over && !endShown);
 
   useEffect(() => {
     recall.current = memoryRemember(recall.current, view, DIFFICULTY[difficulty]);
@@ -169,11 +172,11 @@ function MemoryGame({ vsCpu, options, difficulty, onChange }: GameProps) {
           <div className="scoreline">
             {ids.map((id) => (
               <span key={id}>
-                {names[id]}: <b>{score[id] ?? 0}</b>
+                {names[id]}: <b>{shownScore[id] ?? 0}</b>
               </span>
             ))}
             <span>
-              {t`Draws`}: <b>{score.draw ?? 0}</b>
+              {t`Draws`}: <b>{shownScore.draw ?? 0}</b>
             </span>
           </div>
         }

@@ -1,7 +1,7 @@
 import type { MessageDescriptor } from '@lingui/core';
 import { t, ph, msg } from '@lingui/core/macro';
 
-import { type CatalogPrefs, CATEGORY, type GameCategory, playerCounts } from '@veroplay/shared';
+import { type CatalogPrefs, CATEGORY, type GameCategory } from '@veroplay/shared';
 import { ArrowLeft, Star } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useNavigationType, useParams } from 'react-router';
@@ -11,6 +11,7 @@ import { FilterMenu } from '../components/FilterMenu';
 import { SortMenu } from '../components/SortMenu';
 import { gameList, type GameUi } from '../games';
 import { CATEGORY_FILTERS, inSection, isSectionId, type SectionId, SECTIONS } from '../games/categories';
+import { playerCounts } from '../games/playerCounts';
 import { searchGames } from '../games/search';
 import { locale, tr } from '../i18n';
 import { leaveIdleRoom } from '../net/activeGame';
@@ -80,7 +81,7 @@ function Catalog({ section }: { section: SectionId }) {
   }, [navigationType]);
   const sectionGames = gameList.filter((g) => inSection(g.id, section));
   // Only the filters that narrow this section down.
-  const counts = [...new Set(sectionGames.flatMap((g) => playerCounts(g.id)))].sort((a, b) => a - b);
+  const counts = [...new Set(sectionGames.flatMap((g) => playerCounts(g)))].sort((a, b) => a - b);
   const categoryFilters = CATEGORY_FILTERS.filter(({ value }) => {
     const matching = sectionGames.filter((g) => CATEGORY[g.id].includes(value)).length;
     return matching > 0 && matching < sectionGames.length;
@@ -112,7 +113,7 @@ function Catalog({ section }: { section: SectionId }) {
   const games = sortGames(
     sectionGames.filter(
       (g) =>
-        (players.length === 0 || playerCounts(g.id).some((n) => players.includes(n))) &&
+        (players.length === 0 || playerCounts(g).some((n) => players.includes(n))) &&
         (found === null || found.has(g.id)) &&
         (categories.length === 0 || CATEGORY[g.id].some((c) => categories.includes(c))),
     ),

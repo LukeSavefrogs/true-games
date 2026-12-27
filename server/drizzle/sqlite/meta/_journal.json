@@ -148,6 +148,13 @@
       "when": 1798118019375,
       "tag": "20261224131339_rename_saved_ids",
       "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "6",
+      "when": 1798223048994,
+      "tag": "20261225182408_add_solo_cleared",
+      "breakpoints": true
     }
   ]
 }

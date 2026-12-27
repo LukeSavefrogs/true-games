@@ -7,6 +7,8 @@ import {
   solCpuMove,
   solDeal,
   solDrawCards,
+  solFinish,
+  solFinishSteps,
   solFoundationCount,
   solHasMoves,
   solitaire,
@@ -134,6 +136,26 @@ describe('moves', () => {
     expect(solCanFinish({ ...b, draw: 3 })).toBe(false);
     b.tableau[1].down = [card(5, 1)];
     expect(solCanFinish(b)).toBe(false);
+  });
+
+  it('finishes one card at a time, always from the top of a column or from the deck', () => {
+    const b = emptyBoard(1);
+    b.foundations = [10, 11, 10, 11];
+    b.tableau[0].up = [card(13, 0), card(12, 2), card(11, 0)];
+    b.tableau[1].up = [card(13, 2), card(12, 0), card(11, 2)];
+    b.waste = [card(13, 1), card(12, 1)];
+    b.stock = [card(12, 3), card(13, 3)].map(() => SOL_HIDDEN);
+    const steps = solFinishSteps(b);
+    expect(steps).toHaveLength(solFinish(b).autoPlayed!);
+    let before = b;
+    for (const { card: c, from, board } of steps) {
+      if (from.startsWith('t')) expect(before.tableau[Number(from[1])].up.at(-1)).toBe(c);
+      expect(solFoundationCount(board)).toBe(solFoundationCount(before) + 1);
+      before = board;
+    }
+    expect(steps.map((s) => s.from)).toEqual(['t0', 't1', 't1', 'w', 't0', 's', 't0', 'w', 't1', 's']);
+    expect(solComplete(before)).toBe(true);
+    expect([...before.stock, ...before.waste, ...before.tableau.flatMap((c) => c.up)]).toEqual([]);
   });
 
   it('sends a double-tapped card to its foundation, else to a column', () => {
