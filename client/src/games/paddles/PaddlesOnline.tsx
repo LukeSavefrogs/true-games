@@ -1,5 +1,13 @@
 import { ph, t } from '@lingui/core/macro';
-import { paddlesAdvance, paddlesAim, paddlesFromView, type PaddlesState, type PaddlesView } from '@veroplay/shared';
+import {
+  paddlesAdvance,
+  paddlesAim,
+  paddlesFromView,
+  paddlesLateHit,
+  type PaddlesMove,
+  type PaddlesState,
+  type PaddlesView,
+} from '@veroplay/shared';
 import { useCallback, useEffect, useRef } from 'react';
 import type { OnlineGameProps } from '..';
 import { PaddlesTable } from './PaddlesTable';
@@ -31,14 +39,17 @@ const fading = (o: Offsets, now: number) => Math.exp(-Math.max(0, now - o.at) / 
  * Online match. The server runs the game; between its updates (about 30 a
  * second) the client keeps simulating, so the balls move smoothly and your
  * paddle answers at once. Server corrections are blended in, not jumped to.
+ * The server hears of your paddle late, so your hits are sent as they happen.
  */
 export function PaddlesOnline({ room, me, sendMove, streamMove }: OnlineGameProps) {
   const view = room.state as PaddlesView | null;
   const seat = me === null ? -1 : (view?.me ?? -1);
   const sim = useRef<PaddlesState | null>(null);
   const offsets = useRef<Offsets>({ balls: new Map(), paddle: 0, at: 0 });
-  const pending = useRef<{ x: number } | null>(null);
-  const resend = useRef({ move: null as { x: number } | null, left: 0, at: 0 });
+  const pending = useRef<PaddlesMove | null>(null);
+  const resend = useRef({ move: null as PaddlesMove | null, left: 0, at: 0 });
+  /** Your last hit of each ball, by id, until the server has it too. */
+  const hits = useRef(new Map<number, { count: number; x: number; at: number }>());
   // Someone is disconnected: the server holds the game still, and so does the field.
   const away = room.players.find((p) => !p.connected && view?.players.includes(p.id));
   const paused = useRef(false);
@@ -70,14 +81,31 @@ export function PaddlesOnline({ room, me, sendMove, streamMove }: OnlineGameProp
       // Your own paddle stays where you are pointing: the server's lags behind.
       if (seat >= 0) next = paddlesAim(next, seat, prev.paddles[seat].x);
     }
+    for (const [id, hit] of hits.current) {
+      const ball = next.balls.find((b) => b.id === id);
+      if (!ball || ball.hits >= hit.count) hits.current.delete(id);
+      else next = paddlesLateHit(next, seat, hit.x, hit.at);
+    }
     sim.current = next;
   }, [view, seat, other]);
 
   const frame = useCallback(
     (now: number) => {
       // Points and power-ups are the server's.
-      const s = paused.current ? { ...sim.current!, at: now } : paddlesAdvance(sim.current!, now, false);
+      const prev = sim.current!;
+      const s = paused.current ? { ...prev, at: now } : paddlesAdvance(prev, now, false);
       sim.current = s;
+      for (const b of s.balls) {
+        if (b.last !== seat || b.hitAt === undefined || hits.current.get(b.id)?.count === b.hits) continue;
+        if (b.hits === prev.balls.find((p) => p.id === b.id)?.hits) continue;
+        const { x } = s.paddles[seat];
+        hits.current.set(b.id, { count: b.hits, x, at: b.hitAt });
+        const move: PaddlesMove = { x, hitAt: b.hitAt };
+        send(move);
+        // A repeat only has to place the paddle.
+        resend.current = { move: { x }, left: RESENDS, at: now };
+        pending.current = null;
+      }
       const k = fading(offsets.current, now);
       const paddles = s.paddles.slice() as PaddlesState['paddles'];
       paddles[other] = { ...paddles[other], x: paddles[other].x + offsets.current.paddle * k };
@@ -87,7 +115,7 @@ export function PaddlesOnline({ room, me, sendMove, streamMove }: OnlineGameProp
       });
       return { ...s, paddles, balls };
     },
-    [other],
+    [other, seat, send],
   );
 
   // The paddle's position goes out a few dozen times a second, the latest only.
