@@ -226,7 +226,9 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   const isHost = room.hostId === me;
   const enough = room.players.length >= room.minPlayers;
   // Player count the game doesn't allow (e.g. Scopa with 3).
-  const invalidPlayers = enough ? (getGame(room.gameId).checkPlayers?.(room.players.length) ?? null) : null;
+  const invalidPlayers = enough
+    ? (getGame(room.gameId).checkPlayers?.(room.players.length, room.options) ?? null)
+    : null;
   const optionsForm = (
     <GameOptionsForm
       defs={getGame(room.gameId).options ?? []}
@@ -276,8 +278,10 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
     const asked = room.rematch.includes(me);
     const goneNames = listNames(room.gone.map((p) => p.name));
     const winnable = roomHasWinner(room.gameId, room.options);
-    const blocked = invalidPlayers
-      ? tr(invalidPlayers)
+    // Without the options: back in the lobby the host can still pick a mode for the players left.
+    const unplayable = enough ? getGame(room.gameId).checkPlayers?.(room.players.length) : null;
+    const blocked = unplayable
+      ? tr(unplayable)
       : enough
         ? null
         : room.gone.length > 0

@@ -14,6 +14,8 @@ The longer the game, the more points:
 
 In games without a winner, such as Paper Secrets and DrawPass in Classic mode, everyone gets the points of a draw.
 
+In DrawPass in Macaron mode, everyone gets 5 points for each turn, however long the game lasts. There is one turn per player: with 4 players you get 20 points.
+
 If nobody moves for 2 minutes, the time stops counting until the next move.
 
 ## Levels, titles and frames

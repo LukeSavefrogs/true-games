@@ -13,6 +13,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **DrawPass** _(new game)_: the telephone game with drawings, online for 2 to 10 players. Write a phrase (or let the game make one up), draw the one you get, guess what others drew, then look through the albums together to see how each phrase changed. In every mode, at the end the host shows the drawings to everyone as they draw themselves again, then a paper album keeps them all, and everyone can save it, or a single drawing, as an image.
 
   In **Sketch & Guess** mode, one player draws a word while the others watch it live and race to guess it in the chat. The faster you are, the more points you get. The host can add their own words.
+
+  In **Macaron** mode, for 3 to 10 players, everyone draws a word, then each player looks at the drawing they receive for 10 seconds and copies it from memory, and only the last one guesses the word. Everyone gets 5 points for each turn.
 - **Brick Breaker** _(new game)_: a single-player game where you bounce a ball on the paddle to break all the bricks. It has 30 levels, three difficulties and six power-ups, longer paddle, triple ball, slow ball, fire ball, assisted aim and extra life, plus three traps to avoid, shorter paddle, fast ball and frozen paddle.
 - **Paddles** _(new game)_: a real-time duel for two, online, on the same device or against the CPU. Hit the ball with your paddle and send it past your opponent's, while it gets faster at every hit. Grab the power-ups in the middle of the field, longer paddle, shorter paddle for your opponent, fast ball and triple ball, and turn on the obstacles for a harder game.
 - **Tournament** _(new mode)_: an online knockout for 6 or 14 players, with any game for two. The winner earns 25 or 50 bonus points. While you wait, or once out, you can watch the other matches from the bracket. Tap **Tournament**, next to **Marathon**.
@@ -49,6 +51,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Paper Secrets**: **Edit answer** lets you change what you wrote until everyone has sent their answer. Enter no longer folds the sheet, only **End your turn** does.
 - **Board Rent**: offering or accepting a draw asks you to confirm, so a wrong tap no longer gives away a game you are winning.
 - **Solitaire**: the new, shorter name of Solitaire Challenge.
+- **Solitaire**: with **Auto-complete** the cards now fly to the foundations one by one, before the result appears.
+- **Air Hockey**: the table is livelier, with a trail behind the puck in the color of who hit it last, sparks at every hit, rails that light up and a burst on every goal, with the new score written in the style of the table, from a neon sign to the scoreboard of a stadium. Each table has its own sparks too, from blades of grass to drops of paint. If your device is set to reduce motion, the effects stay off.
+- **Air Hockey**: the table is bigger, above all on phones, where it fills the screen and is all in sight without scrolling. Against the CPU, the button to change the options is now on the line below the table.
 
 ### Fixed
 
@@ -63,6 +68,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Board Rent**: in the messages about rents and buildings, the drawing of each pawn is now in the middle of its circle.
 - **Game of the Goose and Board Rent**: online, the result shows as soon as the last move ends, without waiting for seconds on a still board.
 - **Ludo**: the result waits for the last pawn to reach home, instead of covering its last steps.
+- **Italian Checkers**: the result waits for the last capture to end, instead of covering the jumps.
+- **Spectator screen**: the result shows when the last move ends, instead of giving it away before.
+- **Scores and winners**: the score of games on one device and the highlighted winner no longer change before the last move ends, for example in Ludo, Game of the Goose, Habanero and Solitaire.
+- **Game catalogue**: the filter for 1 player now also shows the games you can play against the CPU, such as Chess and Farkle.
 
 ## [0.13.0] - 2026-12-21
 

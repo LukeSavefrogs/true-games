@@ -177,3 +177,37 @@ test('the result of Ludo waits for the last pawn to reach home', async ({ page }
   for (let i = 0; i < 10 && !(await end.isVisible()); i++) await page.clock.runFor(150);
   await expect(end).toBeVisible();
 });
+
+test('Solitaire alone: auto-complete sends the cards one by one, then shows the result', async ({ page }) => {
+  await page.addInitScript(() => {
+    // Suits: 0 hearts, 1 diamonds, 2 spades, 3 clubs. Down to the 9s, which are still in the stock.
+    const card = (rank: number, suit: number) => suit * 13 + rank - 1;
+    const run = (a: number, b: number) => ({
+      down: [],
+      up: [card(13, a), card(12, b), card(11, a), card(10, b)],
+    });
+    const empty = () => ({ down: [], up: [] });
+    const board = {
+      draw: 1,
+      stock: [0, 1, 2, 3].map((suit) => card(9, suit)),
+      waste: [],
+      foundations: [8, 8, 8, 8],
+      tableau: [run(0, 2), run(2, 0), run(1, 3), run(3, 1), empty(), empty(), empty()],
+      score: 300,
+      moves: 90,
+      idleDraws: 0,
+    };
+    localStorage.setItem('veroplay:solitaire-game', JSON.stringify({ board, seconds: 60 }));
+  });
+  await open(page, '/game/solitaire/solo');
+  await page.getByRole('button', { name: /Continua la partita/ }).click();
+  const inColumns = page.locator('.sol-column .sol-face');
+  await expect(inColumns).toHaveCount(16);
+  await page.getByRole('button', { name: 'Completamento automatico' }).click();
+  // Halfway: some cards are gone, the others still wait, and no result yet.
+  await expect.poll(() => inColumns.count(), { intervals: [50] }).toBeLessThan(12);
+  expect(await inColumns.count()).toBeGreaterThan(0);
+  await expect(page.locator('.end-screen')).toHaveCount(0);
+  await expect(page.locator('.end-screen')).toBeVisible();
+  await expect(inColumns).toHaveCount(0);
+});

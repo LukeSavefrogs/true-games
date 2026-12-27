@@ -31,9 +31,10 @@ The `TurnBasedGame` interface covers all of these. Look at the example game to s
 | Text written by the host | an option with `text`: `clean` tidies it up, `redact` says what the others see of it. It is never saved in the database | DrawPass |
 | Live changes, many a second | `stream` returns the small change to send instead of the whole room, `follow` applies it to the view | DrawPass (Sketch & Guess) |
 | No winner | list it in `NO_WINNER_GAMES` (`shared/src/registry.ts`) and return `winners: []` from `result`: everyone gets the points of a draw, and it stays out of marathons and win missions. If only some modes have no winner, add `hasWinner(options)` too | DrawPass, Paper Secrets |
+| Points that don't depend on the time | `points` returns what everyone gets, or null for the usual points | DrawPass (Macaron) |
 | Online only | set `localModes: []` and leave out `Local` in `client/src/games/index.ts` | DrawPass, Paper Secrets |
 
-Show the time left with `TimerChip` and `useCountdown` (`client/src/components/TimerChip.tsx`). A game can add a **Details** button to the end screen with `useEndDetails` (`client/src/components/endDetails.ts`), e.g. for the points of the last hand. The end screen waits for `onBusy(false)` when the table calls `onBusy(true)` to show the last move, as in the Game of the Goose.
+Show the time left with `TimerChip` and `useCountdown` (`client/src/components/TimerChip.tsx`). A game can add a **Details** button to the end screen with `useEndDetails` (`client/src/components/endDetails.ts`), e.g. for the points of the last hand. If the last move takes time to show, call `useReportBusy` in the table (`client/src/components/useEndShown.ts`): the end screen waits for it, as in the Game of the Goose.
 
 Show the players with `Seats` (`client/src/components/Seats.tsx`): it puts them in the bar of the game, or on the table where there is no room. Pass `keepGrid` if players are tapped or aimed at to play, and `info` for what is read once, such as the round: it goes below the list of the players. Open a window over the game with `Dialog` (`client/src/components/Dialog.tsx`), or with `PlayerDialog` for one about a player.
 

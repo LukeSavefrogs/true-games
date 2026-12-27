@@ -13,6 +13,8 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 - **DrawPass** _(nuevo juego)_: el teléfono escacharrado con dibujos, en línea de 2 a 10 jugadores. Escribe una frase (o deja que la genere el juego), dibuja la que recibes, adivina los dibujos de los demás y luego mirad juntos los álbumes para ver cómo cambió cada frase. En todos los modos, al final el anfitrión muestra a todos los dibujos, que se vuelven a dibujar solos, y luego un álbum de papel los reúne todos y cada uno puede guardar como imagen todo el álbum o un solo dibujo.
 
   En el modo **Sketch & Guess** un jugador dibuja una palabra mientras los demás la ven en directo y compiten por adivinarla en el chat. Cuanto más rápido, más puntos consigues. El anfitrión puede añadir sus propias palabras.
+
+  En el modo **Macaron**, de 3 a 10 jugadores, todos dibujan una palabra, luego cada uno mira durante 10 segundos el dibujo que recibe y lo copia de memoria, y solo el último adivina la palabra. Todos reciben 5 puntos por cada turno.
 - **Rompeladrillos** _(nuevo juego)_: un juego individual en el que haces rebotar una pelota en la pala para romper todos los ladrillos. Tiene 30 niveles, tres dificultades y seis potenciadores, pala larga, pelota triple, pelota lenta, bola de fuego, puntería asistida y vida extra, además de tres trampas que evitar, pala corta, pelota rápida y pala bloqueada.
 - **Raquetas** _(nuevo juego)_: un duelo para dos en tiempo real, en línea, en el mismo dispositivo o contra la CPU. Golpea la pelota con tu raqueta y hazla pasar más allá de la de tu rival, mientras acelera con cada golpe. Coge los potenciadores en medio del campo, raqueta más larga, raqueta del rival más corta, pelota rápida y triple pelota, y activa los obstáculos para una partida más difícil.
 - **Torneo** _(nuevo modo)_: una competición en línea por eliminación directa para 6 o 14 jugadores, con cualquier juego para dos. Quien gana consigue 25 o 50 puntos de bonus. Mientras esperas, o cuando estás fuera, puedes ver las otras partidas desde el cuadro. Toca **Torneo**, junto a **Maratón**.
@@ -49,6 +51,9 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 - **Secretos de papel**: con **Editar respuesta** puedes cambiar lo que escribiste hasta que todos envíen su respuesta. Intro ya no dobla la hoja, solo lo hace **Termina el turno**.
 - **Board Rent**: proponer o aceptar tablas pide confirmación, así un toque equivocado ya no regala una partida que vas ganando.
 - **Solitario**: el nuevo nombre, más corto, de Solitario Desafío.
+- **Solitario**: con **Completar automáticamente** ahora las cartas vuelan una a una a las bases, antes de que aparezca el resultado.
+- **Air Hockey**: la mesa tiene más vida, con una estela detrás del disco del color de quien lo golpeó por última vez, chispas en cada golpe, bandas que se iluminan y una explosión en cada gol, con el nuevo marcador al estilo de la mesa, del letrero de neón al marcador de un estadio. Cada mesa tiene también sus propias chispas, de briznas de hierba a gotas de pintura. Si tu dispositivo está configurado para reducir el movimiento, los efectos no aparecen.
+- **Air Hockey**: la mesa es más grande, sobre todo en el móvil, donde llena la pantalla y se ve entera sin desplazarse. Contra la CPU, el botón para cambiar las opciones está ahora en la línea de debajo de la mesa.
 
 ### Corregido
 
@@ -63,6 +68,10 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 - **Board Rent**: en los mensajes sobre alquileres y construcciones, el dibujo de cada ficha ahora está en el centro de su círculo.
 - **Juego de la Oca y Board Rent**: en línea, el resultado aparece en cuanto termina la última jugada, sin esperar varios segundos con el tablero parado.
 - **Ludo**: el resultado espera a que la última ficha llegue a casa, en lugar de tapar sus últimos pasos.
+- **Damas italianas**: el resultado espera a que termine la última captura, en lugar de tapar los saltos.
+- **Pantalla de espectador**: el resultado aparece cuando termina la última jugada, en lugar de revelarse antes.
+- **Marcadores y ganadores**: el marcador de las partidas en un mismo dispositivo y el ganador resaltado ya no cambian antes de que termine la última jugada, por ejemplo en Ludo, Juego de la Oca, Habanero y Solitario.
+- **Catálogo de juegos**: el filtro de 1 jugador ahora muestra también los juegos que puedes jugar contra la CPU, como Ajedrez y Farkle.
 
 ## [0.13.0] - 2026-12-21
 

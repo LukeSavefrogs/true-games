@@ -7,7 +7,7 @@ import {
   type SketchView,
 } from '@veroplay/shared';
 import { ChevronLeft, ChevronRight, Images, Medal, PartyPopper, SkipForward } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { playSound } from '../../audio';
 import { Button } from '../../components/ui/Button';
 import { SwitchTabs } from '../../components/ui/SwitchTabs';
@@ -27,12 +27,14 @@ function Step({
   album,
   step,
   name,
+  macaron = false,
   replay = false,
 }: {
   entry: DrawPassEntry;
   album: number;
   step: number;
   name: Name;
+  macaron?: boolean;
   /** The drawing draws itself again. */
   replay?: boolean;
 }) {
@@ -43,12 +45,16 @@ function Step({
     <figure className="dp-step">
       <figcaption>
         {entry.author === null
-          ? t`Sentence to draw`
+          ? macaron
+            ? t`Word to draw`
+            : t`Sentence to draw`
           : step === 0
             ? t`${ph({ author })} wrote`
             : entry.kind === 'text'
               ? t`${ph({ author })} understood`
-              : t`${ph({ author })} drew`}
+              : macaron && step > 1
+                ? t`${ph({ author })} copied`
+                : t`${ph({ author })} drew`}
       </figcaption>
       {missing ? (
         <p className="dp-missing">{t`Time ran out: there's nothing here.`}</p>
@@ -148,7 +154,7 @@ export function DrawPassReveal({ view, name, sendMove }: { view: DrawPassView; n
         ) : null
       }
     >
-      <Step key={page} entry={entry} album={album} step={step} name={name} replay />
+      <Step key={page} entry={entry} album={album} step={step} name={name} macaron={view.mode === 'macaron'} replay />
     </RevealPage>
   );
 }
@@ -184,7 +190,8 @@ export function SketchReveal({ view, name, sendMove }: { view: SketchView; name:
 export function DrawPassSummary({ view, name }: { view: DrawPassView; name: Name }) {
   const [open, setOpen] = useState<number | 'gallery'>(Math.max(0, view.me));
   const albums = view.albums!;
-  const pictures = useMemo(() => drawPassPictures(albums), [albums]);
+  const macaron = view.mode === 'macaron';
+  const pictures = useMemo(() => drawPassPictures(albums, macaron), [albums, macaron]);
   // A spectator screen shows the albums one after the other: the drawings are already there.
   const watching = view.me < 0;
   const album = open === 'gallery' ? 0 : open;
@@ -212,7 +219,12 @@ export function DrawPassSummary({ view, name }: { view: DrawPassView; name: Name
     ),
   };
   return (
-    <div className="card stack dp-summary" ref={card}>
+    <div
+      className="card stack dp-summary"
+      ref={card}
+      // In Macaron everyone but who guesses draws on each chain.
+      style={{ '--drawings': view.players.length - 1 } as CSSProperties}
+    >
       <h2>{open === 'gallery' ? t`All the drawings` : t`${ph({ owner })}'s album`}</h2>
       <SwitchTabs<number | 'gallery'>
         label={t`All the albums`}
@@ -229,7 +241,7 @@ export function DrawPassSummary({ view, name }: { view: DrawPassView; name: Name
         ) : (
           <div className="dp-page dp-album">
             {albums[open].map((entry, step) => (
-              <Step key={`${open}/${step}`} entry={entry} album={open} step={step} name={name} />
+              <Step key={`${open}/${step}`} entry={entry} album={open} step={step} name={name} macaron={macaron} />
             ))}
           </div>
         )}

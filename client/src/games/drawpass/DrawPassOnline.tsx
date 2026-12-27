@@ -103,7 +103,9 @@ function Waiting({ view, name }: { view: DrawPassView; name: (i: number) => stri
               ? t`Everyone is writing a sentence…`
               : view.kind === 'text'
                 ? t`Everyone is guessing…`
-                : t`Everyone is drawing…`}
+                : view.looking
+                  ? t`Everyone is memorizing a drawing…`
+                  : t`Everyone is drawing…`}
         </h2>
         <TimerChip seconds={seconds} label={t`Time left`} />
       </div>

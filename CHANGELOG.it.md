@@ -13,6 +13,8 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 - **DrawPass** _(nuovo gioco)_: il telefono senza fili con i disegni, online da 2 a 10 giocatori. Scrivi una frase (o falla generare al gioco), disegna quella che ricevi, indovina i disegni degli altri, poi sfogliate insieme gli album per scoprire com'è cambiata ogni frase. In tutte le modalità, alla fine l'host mostra a tutti i disegni, che si ridisegnano da soli, poi un album di carta li raccoglie tutti e ognuno può salvare come immagine tutto l'album o un solo disegno.
 
   Nella modalità **Sketch & Guess** un giocatore disegna una parola mentre gli altri la guardano in diretta e fanno a gara per indovinarla in chat. Più sei veloce, più punti ottieni. L'host può aggiungere parole sue.
+
+  Nella modalità **Macaron**, da 3 a 10 giocatori, tutti disegnano una parola, poi ognuno guarda per 10 secondi il disegno che riceve e lo copia a memoria, e solo l'ultimo indovina la parola. Tutti ricevono 5 punti per ogni turno.
 - **Spaccamattoni** _(nuovo gioco)_: un gioco in singolo in cui fai rimbalzare una pallina sulla racchetta per rompere tutti i mattoni. Ha 30 livelli, tre difficoltà e sei potenziamenti, racchetta lunga, pallina tripla, pallina lenta, palla di fuoco, mira assistita e vita extra, più tre trappole da evitare, racchetta corta, pallina veloce e racchetta bloccata.
 - **Racchette** _(nuovo gioco)_: una sfida a due in tempo reale, online, sullo stesso dispositivo o contro la CPU. Colpisci la pallina con la racchetta e falla passare oltre quella dell'avversario, mentre accelera a ogni colpo. Prendi i potenziamenti in mezzo al campo, racchetta più lunga, racchetta dell'avversario più corta, pallina veloce e tripla pallina, e attiva gli ostacoli per una partita più difficile.
 - **Torneo** _(nuova modalità)_: una sfida online a eliminazione diretta per 6 o 14 giocatori, con qualsiasi gioco per due. Chi vince guadagna 25 o 50 punti bonus. Mentre aspetti, o quando sei fuori, puoi guardare le altre partite dal tabellone. Tocca **Torneo**, accanto a **Maratona**.
@@ -49,6 +51,9 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 - **Segreti di carta**: con **Modifica risposta** puoi cambiare quello che hai scritto finché tutti non hanno inviato la loro risposta. Invio non piega più il foglio, lo fa solo **Finisci il turno**.
 - **Board Rent**: proporre o accettare la patta chiede conferma, così un tocco sbagliato non regala più una partita che stai vincendo.
 - **Solitario**: il nuovo nome, più corto, di Solitario Sfida.
+- **Solitario**: con **Completamento automatico** ora le carte volano una alla volta sulle basi, prima che compaia il risultato.
+- **Air Hockey**: il tavolo è più vivo, con una scia dietro al disco del colore di chi l'ha colpito per ultimo, scintille a ogni colpo, sponde che si illuminano e un'esplosione a ogni gol, con il nuovo punteggio nello stile del tavolo, dall'insegna al neon al tabellone dello stadio. Ogni tavolo ha anche le sue scintille, dai fili d'erba alle gocce di colore. Se il tuo dispositivo è impostato per ridurre i movimenti, gli effetti non compaiono.
+- **Air Hockey**: il tavolo è più grande, soprattutto sul telefono, dove riempie lo schermo e si vede tutto senza scorrere. Contro la CPU, il pulsante per cambiare le opzioni è ora nella riga sotto il tavolo.
 
 ### Corretto
 
@@ -63,6 +68,10 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 - **Board Rent**: nei messaggi su affitti e costruzioni, il disegno di ogni pedina ora è al centro del suo cerchio.
 - **Gioco dell'Oca e Board Rent**: online, il risultato compare appena finisce l'ultima mossa, senza aspettare per secondi davanti al tabellone fermo.
 - **Ludo**: il risultato aspetta che l'ultima pedina arrivi a casa, invece di coprirne gli ultimi passi.
+- **Dama Italiana**: il risultato aspetta la fine dell'ultima presa, invece di coprirne i salti.
+- **Schermo spettatore**: il risultato compare quando finisce l'ultima mossa, invece di svelarlo prima.
+- **Punteggi e vincitori**: il punteggio delle partite sullo stesso dispositivo e il vincitore evidenziato non cambiano più prima che finisca l'ultima mossa, ad esempio in Ludo, Gioco dell'Oca, Habanero e Solitario.
+- **Catalogo dei giochi**: il filtro per 1 giocatore ora mostra anche i giochi che puoi fare contro la CPU, come Scacchi e Farkle.
 
 ## [0.13.0] - 2026-12-21
 

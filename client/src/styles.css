@@ -2143,8 +2143,7 @@ main:has(.reactions):not(:has(.game-bar)) {
 }
 .choice-cards > div {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
-  gap: 10px;
+  gap: 8px;
 }
 .choice-card {
   display: grid;
@@ -2183,13 +2182,12 @@ main:has(.reactions):not(:has(.game-bar)) {
 }
 .choice-card li {
   display: grid;
-  grid-template-columns: 1.7rem 1fr;
-  gap: 8px;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
   align-items: start;
 }
 .choice-card li svg {
-  width: 1.7rem;
-  height: 1.7rem;
+  color: var(--accent);
 }
 .check.round {
   border-radius: 50%;

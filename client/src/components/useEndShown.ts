@@ -31,3 +31,22 @@ export function useEndShown(over: boolean, delayMs = 0) {
   }, [over, busy, delayMs]);
   return { shown: over && shown, busy, onBusy };
 }
+
+/** For a table: tells `onBusy` whether the last move is still being shown. */
+export function useReportBusy(busy: boolean, onBusy?: (busy: boolean) => void) {
+  useEffect(() => {
+    onBusy?.(busy);
+    // Leaving halfway (e.g. for the next game): nothing is being shown any more.
+    return () => onBusy?.(false);
+  }, [busy, onBusy]);
+}
+
+/**
+ * `value` as it was before `held`, for as long as it lasts: e.g. a score that
+ * must not give the result away while the last move is being shown.
+ */
+export function useHeld<T>(value: T, held: boolean): T {
+  const [kept, setKept] = useState(() => value);
+  if (!held && kept !== value) setKept(() => value);
+  return held ? kept : value;
+}

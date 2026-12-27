@@ -5,6 +5,7 @@ import { useEffect, type ReactNode } from 'react';
 import { playSound } from '../../audio';
 import { Seats } from '../../components/Seats';
 import { TurnBanner } from '../../components/TurnBanner';
+import { useReportBusy } from '../../components/useEndShown';
 import { DieFace, useTumble } from '../../components/dice';
 import { GooseBoard, gooseSquareLabel, useGooseAnimation } from './GooseBoard';
 import { Button } from '../../components/ui/Button';
@@ -35,11 +36,7 @@ function effectText(e: GooseEffect, name: (i: number) => string): string {
 export function GooseTable({ state, name, controls, you, onMove, onBusy }: Props) {
   const { rolling, walking, shown } = useGooseAnimation(state);
   const busy = rolling || walking;
-  useEffect(() => {
-    onBusy?.(busy);
-    // Leaving halfway (e.g. for the next game): nothing is being shown any more.
-    return () => onBusy?.(false);
-  }, [busy, onBusy]);
+  useReportBusy(busy, onBusy);
   const tumble = useTumble(rolling, 2);
   useEffect(() => {
     if (rolling) playSound('dice');
@@ -98,7 +95,7 @@ export function GooseTable({ state, name, controls, you, onMove, onBusy }: Props
           id,
           color: colorOf(id),
           active: i === state.turn && state.winner === null,
-          won: i === state.winner,
+          won: i === state.winner && !busy,
           value: (
             <>
               {shown[i]}
