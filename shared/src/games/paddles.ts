@@ -26,7 +26,7 @@ export const PD_TICK_MS = 33;
  * Online, a point waits this long after the ball gets to a paddle: the player
  * may have hit it on their screen, and the news is still on its way.
  */
-export const PD_GRACE_MS = 250;
+export const PD_GRACE_MS = 350;
 
 /** Speed of a serve (units per second), what each paddle adds, and the most they reach. */
 export const PD_SERVE_SPEED = 0.8;
