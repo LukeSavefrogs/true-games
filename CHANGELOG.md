@@ -49,8 +49,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Board Rent**: offering or accepting a draw asks you to confirm, so a wrong tap no longer gives away a game you are winning.
 - **Solitaire**: the new, shorter name of Solitaire Challenge.
 - **Solitaire**: with **Auto-complete** the cards now fly to the foundations one by one, before the result appears.
-- **Air Hockey**: the table is livelier, with a trail behind the puck in the color of who hit it last, sparks at every hit, rails that light up and a burst on every goal. Each table has its own, from blades of grass to drops of paint. If your device is set to reduce motion, they stay off.
-- **Air Hockey**: the table is bigger, above all on phones, where it fills the screen and is all in sight without scrolling. Against the CPU, the button to change the options is now on the line above the table.
+- **Air Hockey**: the table is livelier, with a trail behind the puck in the color of who hit it last, sparks at every hit, rails that light up and a burst on every goal, with the new score in the middle of the table. Each table has its own, from blades of grass to drops of paint. If your device is set to reduce motion, they stay off.
+- **Air Hockey**: the table is bigger, above all on phones, where it fills the screen and is all in sight without scrolling. Against the CPU, the button to change the options is now on the line below the table.
 
 ### Fixed
 
