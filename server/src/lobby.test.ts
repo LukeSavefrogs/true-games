@@ -1106,6 +1106,13 @@ describe('drawpass', () => {
     lobby.move('host', { nav: 'skip' });
     expect(room.result).toEqual({ winners: [] });
     expect(room.awarded).toEqual({ host: 15, b: 15, c: 15 });
+    // Too few for Macaron, but the two left can go back and pick another mode.
+    lobby.leave('c');
+    for (const p of ['host', 'b']) expect(lobby.rematch(p, true)).toBeNull();
+    expect(room.status).toBe('lobby');
+    expect(lobby.start('host')).toMatch(/at least 3/);
+    lobby.setOptions('host', { mode: 'classic' });
+    expect(lobby.start('host')).toBeNull();
   });
 
   it.each(['classic', 'guess'])('goes on when someone leaves during the final show (%s)', (mode) => {
