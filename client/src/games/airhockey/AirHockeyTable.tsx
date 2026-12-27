@@ -25,7 +25,7 @@ interface Props {
   tools?: ReactNode;
 }
 
-/** Scoreboard, table and the "Goal!" with the new score that flashes on every goal. */
+/** Scoreboard, table and the new score that flashes on every goal. */
 export function AirHockeyTable(props: Props) {
   const { frame, me, table, players = ['0', '1'], names, score, target, onAim, notice, info, tools } = props;
   const seat = me === 1 ? 1 : 0;
@@ -57,8 +57,8 @@ export function AirHockeyTable(props: Props) {
           </div>
         )}
         {flash && (
-          <div key={flash.key} className={`ah-flash ${flash.seat === me || me < 0 ? 'good' : 'bad'}`} role="status">
-            <span>{goalText}</span>
+          <div key={flash.key} className="ah-flash" role="status">
+            <span className="sr-only">{goalText}</span>
             <span className="ah-score">
               {/* In the same order as the players at the top. */}
               {[1 - seat, seat].map((i) => (

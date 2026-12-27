@@ -50,7 +50,7 @@
 
 .ah-stage {
   position: relative;
-  /* The goal and the score are sized on it. */
+  /* The score is sized on it. */
   container-type: inline-size;
   /* As big as the screen lets it: the table is 1 × 1.6, inside its rail. */
   width: min(
@@ -152,24 +152,16 @@
   inset: 0;
   display: grid;
   place-content: center;
-  justify-items: center;
-  gap: 0.4rem;
-  text-align: center;
   pointer-events: none;
   font-family: "Shantell Sans", var(--font, inherit);
   font-size: clamp(1.2rem, 9.5cqw, 3.2rem);
   font-weight: 800;
-  color: var(--ink);
-  text-shadow:
-    0 0 12px #fff,
-    0 0 4px #fff;
   animation: ah-flash 1.45s ease-out forwards;
 }
 /* The score, like the flaps of a scoreboard: the number of who scored turns to the new one. */
 .ah-score {
   display: flex;
   gap: 0.5rem;
-  text-shadow: none;
 }
 .ah-score > span {
   position: relative;
@@ -215,12 +207,6 @@
     opacity: 1;
     transform: translateY(-110%);
   }
-}
-.ah-flash.good {
-  color: #2b9864;
-}
-.ah-flash.bad {
-  color: #d14343;
 }
 
 @keyframes ah-flash {
