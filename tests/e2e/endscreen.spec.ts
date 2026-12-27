@@ -1,5 +1,14 @@
 import { expect, test, type Browser, type Page, type WebSocketRoute } from '@playwright/test';
-import type { BoardRentView, CheckersCell, CheckersView, GooseState, LudoState, RoomView } from '@veroplay/shared';
+import type {
+  BoardRentView,
+  CheckersCell,
+  CheckersView,
+  GooseState,
+  HabaneroView,
+  LudoState,
+  RoomView,
+  SolitaireView,
+} from '@veroplay/shared';
 import { open } from './helpers';
 import { openRoom } from './room';
 
@@ -78,6 +87,13 @@ async function endAfter(page: Page, max: number, end = page.locator('.end-screen
   throw new Error(`No end screen after ${max} ms`);
 }
 
+/** The seat of the winner isn't highlighted while the last move is being shown. */
+async function noWinnerYet(page: Page) {
+  await page.waitForTimeout(300);
+  await expect(page.locator('.seat').first()).toBeAttached();
+  await expect(page.locator('.seat.won')).toHaveCount(0);
+}
+
 /** The last roll of the Game of the Goose, square by square to the finish. */
 const gooseWin =
   (from: number, dice: [number, number]) =>
@@ -108,6 +124,7 @@ test('Game of the Goose online: the result waits for a long last move', async ({
   const { page, finish } = await startOnline<GooseState>(browser, 'goose');
   // Dice, then 11 more squares: no fixed wait suits both this move and the short one.
   finish(gooseWin(51, [6, 6]));
+  await noWinnerYet(page);
   const ms = await endAfter(page, 8000);
   expect(ms).toBeGreaterThanOrEqual(3950);
   expect(ms).toBeLessThan(7000);
@@ -146,6 +163,53 @@ test('Ludo online: the result waits for the last pawn', async ({ browser }) => {
   const ms = await endAfter(page, 5000);
   expect(ms).toBeGreaterThanOrEqual(720);
   expect(ms).toBeLessThan(2500);
+});
+
+test('Habanero online: the winner waits for the last Habanero', async ({ browser }) => {
+  const { page, finish } = await startOnline<HabaneroView>(browser, 'habanero');
+  finish((s) => ({
+    phase: 'over',
+    winner: 0,
+    actor: null,
+    alive: [true, false],
+    events: [
+      { kind: 'draw', player: 1, card: { id: 999, kind: 'habanero' } },
+      { kind: 'out', player: 1 },
+    ] as HabaneroView['events'],
+    seq: s.seq + 1,
+  }));
+  await noWinnerYet(page);
+  await expect(page.locator('.status.steady')).not.toHaveClass(/done/);
+  await endAfter(page, 5000);
+  await expect(page.locator('.seat.won')).not.toHaveCount(0);
+});
+
+test('Solitaire online: the result waits for the cards of auto-complete', async ({ browser }) => {
+  const { page, show, finish } = await startOnline<SolitaireView>(browser, 'solitaire');
+  // Suits: 0 hearts, 1 diamonds, 2 spades, 3 clubs. The kings are left, one per column.
+  const column = (up: number[]) => ({ down: [], up });
+  const board = (s: SolitaireView, kings: number[], autoPlayed?: number) => ({
+    ...s.board!,
+    stock: [],
+    waste: [],
+    foundations: Array(4).fill(kings.length ? 12 : 13) as [number, number, number, number],
+    tableau: Array.from({ length: 7 }, (_, i) => column(i in kings ? [kings[i]] : [])),
+    autoPlayed,
+  });
+  show((s) => ({ board: board(s, [12, 25, 38, 51]) }));
+  await page.waitForTimeout(300);
+  await expect(page.locator('.sol-column .sol-face')).toHaveCount(4);
+  finish((s) => ({
+    board: board(s, [], 4),
+    progress: s.progress.map((p, i) => (i === 0 ? { ...p, foundations: 52 } : p)),
+    winners: [0],
+  }));
+  await noWinnerYet(page);
+  // 4 cards, one after the other, then the flight of the last one.
+  const ms = await endAfter(page, 5000);
+  expect(ms).toBeGreaterThanOrEqual(700);
+  expect(ms).toBeLessThan(2500);
+  await expect(page.locator('.seat.won')).not.toHaveCount(0);
 });
 
 /** White captures three pieces in a row, the last ones: b1, d3, f5, h7. */
