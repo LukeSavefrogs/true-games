@@ -32,7 +32,7 @@ interface Props<T> {
   onChange?: (value: T) => void;
 }
 
-/** Pick one of a few options that need an explanation, each on its card. */
+/** Pick one of a few options, each on its card: the chosen one explains itself. */
 export function ChoiceCards<T extends string>({ label, options, value, onChange }: Props<T>) {
   return (
     <fieldset className="choice-cards">
@@ -50,19 +50,21 @@ export function ChoiceCards<T extends string>({ label, options, value, onChange 
               </Radio.Root>
             </span>
             {o.tagline && <em>{o.tagline}</em>}
-            <ol>
-              {o.steps.map((step, i) => {
-                const Picture = PICTURES[step.icon];
-                return (
-                  <li key={i}>
-                    <span aria-hidden>
-                      <Picture />
-                    </span>
-                    <span>{step.text}</span>
-                  </li>
-                );
-              })}
-            </ol>
+            {o.value === value && (
+              <ol>
+                {o.steps.map((step, i) => {
+                  const Picture = PICTURES[step.icon];
+                  return (
+                    <li key={i}>
+                      <span aria-hidden>
+                        <Picture />
+                      </span>
+                      <span>{step.text}</span>
+                    </li>
+                  );
+                })}
+              </ol>
+            )}
           </label>
         ))}
       </RadioGroup>
