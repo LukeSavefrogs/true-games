@@ -6954,12 +6954,12 @@ msgid "Goals"
 msgstr "Goles"
 
 #: src/games/airhockey/AirHockeyTable.tsx
-msgid "first to {n}"
-msgstr "a {n} goles"
-
-#: src/games/airhockey/AirHockeyTable.tsx
 msgid "Air hockey table"
 msgstr "Mesa de air hockey"
+
+#: src/games/airhockey/AirHockeyTable.tsx
+msgid "first to {n}"
+msgstr "a {n} goles"
 
 #: src/games/battleship/BattleshipLocal.tsx
 #: src/games/checkers/CheckersLocal.tsx

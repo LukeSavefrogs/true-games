@@ -20,12 +20,12 @@ interface Props {
   onAim?: (x: number, y: number) => void;
   /** Shown over the table while the game stands still (e.g. a player is away). */
   notice?: string;
-  /** On the line above the table: before the target, and at its end. */
+  /** On the line below the table: before the target, and at its end. */
   info?: ReactNode;
   tools?: ReactNode;
 }
 
-/** Scoreboard, table and the "Gol!" that flashes on every goal. */
+/** Scoreboard, table and the "Goal!" with the new score that flashes on every goal. */
 export function AirHockeyTable(props: Props) {
   const { frame, me, table, players = ['0', '1'], names, score, target, onAim, notice, info, tools } = props;
   const seat = me === 1 ? 1 : 0;
@@ -49,13 +49,6 @@ export function AirHockeyTable(props: Props) {
         name={(id) => names[players.indexOf(id)]}
         you={me >= 0 ? players[me] : null}
       />
-      <div className="ah-head">
-        <div className="ah-info">
-          {info}
-          <span>{t`first to ${ph({ n: target })}`}</span>
-        </div>
-        {tools}
-      </div>
       <div className="ah-stage">
         <AirHockeyBoard frame={frame} seat={seat} table={table} onAim={onAim} label={t`Air hockey table`} />
         {notice && (
@@ -65,9 +58,29 @@ export function AirHockeyTable(props: Props) {
         )}
         {flash && (
           <div key={flash.key} className={`ah-flash ${flash.seat === me || me < 0 ? 'good' : 'bad'}`} role="status">
-            {goalText}
+            <span>{goalText}</span>
+            <span className="ah-score">
+              {/* In the same order as the players at the top. */}
+              {[1 - seat, seat].map((i) => (
+                <span key={i} className={i === flash.seat ? 'up' : ''} style={{ borderColor: look.mallets[i] }}>
+                  {i === flash.seat && (
+                    <span className="before" aria-hidden>
+                      {score[i] - 1}
+                    </span>
+                  )}
+                  <b>{score[i]}</b>
+                </span>
+              ))}
+            </span>
           </div>
         )}
+      </div>
+      <div className="ah-foot">
+        <div className="ah-info">
+          {info}
+          <span>{t`first to ${ph({ n: target })}`}</span>
+        </div>
+        {tools}
       </div>
     </div>
   );
@@ -85,7 +98,7 @@ function useGoalFlash(score: [number, number]) {
     if (seat === null) return;
     playSound('goal');
     setFlash({ seat, key: a + b });
-    const timer = setTimeout(() => setFlash(null), 1300);
+    const timer = setTimeout(() => setFlash(null), 1450);
     return () => clearTimeout(timer);
   }, [a, b]);
   return flash;
