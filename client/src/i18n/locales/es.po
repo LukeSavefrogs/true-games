@@ -7024,17 +7024,16 @@ msgid "Online games award leaderboard points. Those against the computer are jus
 msgstr "Las partidas en línea suman puntos en la clasificación. Las de contra el ordenador son solo entrenamiento."
 
 #: src/games/airhockey/AirHockeyTable.tsx
-#: src/games/paddles/PaddlesTable.tsx
-msgid "{name} scores!"
-msgstr "¡Gol de {name}!"
-
-#: src/games/airhockey/AirHockeyTable.tsx
 msgid "Goal!"
 msgstr "¡Gol!"
 
 #: src/games/airhockey/AirHockeyTable.tsx
 msgid "Goal conceded!"
 msgstr "¡Gol en contra!"
+
+#: src/games/airhockey/AirHockeyTable.tsx
+msgid "{name} scores!"
+msgstr "¡Gol de {name}!"
 
 #: src/games/airhockey/AirHockeyTable.tsx
 msgid "Goals"
@@ -14323,6 +14322,10 @@ msgstr "En el mismo dispositivo cada uno mueve la raqueta de su lado: con el ded
 #: src/games/paddles/PaddlesRules.tsx
 msgid "The first to reach the chosen number of points wins."
 msgstr "Gana quien llega primero a los puntos elegidos."
+
+#: src/games/paddles/PaddlesTable.tsx
+msgid "Point for {name}!"
+msgstr "¡Punto de {name}!"
 
 #: src/games/paddles/PaddlesTable.tsx
 msgid "Point!"

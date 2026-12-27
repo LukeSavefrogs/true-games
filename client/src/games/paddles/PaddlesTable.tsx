@@ -41,7 +41,7 @@ export function PaddlesTable(props: Props) {
   const { holder, touch } = useField(props);
   let text = '';
   if (flash) {
-    if (me === null) text = t`${ph({ name: names[flash.seat] })} scores!`;
+    if (me === null) text = t`Point for ${ph({ name: names[flash.seat] })}!`;
     else text = flash.seat === me ? t`Point!` : t`Point lost!`;
   }
 
