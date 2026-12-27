@@ -60,7 +60,7 @@ export function AirHockeyTable(props: Props) {
         {flash && (
           <div key={flash.key} className="ah-flash" role="status">
             <span className="sr-only">{goalText}</span>
-            <AirHockeyScore table={table} seat={seat} score={score} scorer={flash.seat} />
+            <AirHockeyScore table={table} seat={seat} score={flash.score} scorer={flash.seat} />
           </div>
         )}
       </div>
@@ -75,18 +75,19 @@ export function AirHockeyTable(props: Props) {
   );
 }
 
-/** Who just scored, for a moment after each goal. */
+/** Who just scored and the score it made, for a moment after each goal. */
 function useGoalFlash(score: [number, number]) {
-  const [flash, setFlash] = useState<{ seat: number; key: number } | null>(null);
+  const [flash, setFlash] = useState<{ seat: number; key: number; score: [number, number] } | null>(null);
   const last = useRef(score);
   const [a, b] = score;
   useEffect(() => {
     const [pa, pb] = last.current;
     last.current = [a, b];
     const seat = a > pa ? 0 : b > pb ? 1 : null;
-    if (seat === null) return;
+    // A new game started, maybe while the last goal was still showing.
+    if (seat === null) return setFlash(null);
     playSound('goal');
-    setFlash({ seat, key: a + b });
+    setFlash({ seat, key: a + b, score: [a, b] });
     const timer = setTimeout(() => setFlash(null), 1450);
     return () => clearTimeout(timer);
   }, [a, b]);
