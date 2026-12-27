@@ -64,6 +64,8 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 - **Gioco dell'Oca e Board Rent**: online, il risultato compare appena finisce l'ultima mossa, senza aspettare per secondi davanti al tabellone fermo.
 - **Ludo**: il risultato aspetta che l'ultima pedina arrivi a casa, invece di coprirne gli ultimi passi.
 - **Dama Italiana**: il risultato aspetta la fine dell'ultima presa, invece di coprirne i salti.
+- **Schermo spettatore**: il risultato compare quando finisce l'ultima mossa, invece di svelarlo prima.
+- **Punteggi e vincitori**: il punteggio delle partite sullo stesso dispositivo e il vincitore evidenziato non cambiano più prima che finisca l'ultima mossa, ad esempio in Ludo, Gioco dell'Oca, Habanero e Solitario.
 - **Catalogo dei giochi**: il filtro per 1 giocatore ora mostra anche i giochi che puoi fare contro la CPU, come Scacchi e Farkle.
 
 ## [0.13.0] - 2026-12-21

@@ -8,7 +8,7 @@ import { SaveScope, useSaved } from '../saveLocal';
 import { useMarathon } from '../../marathon/context';
 import { SetupButton } from '../../marathon/SetupButton';
 import { LocalEnd } from '../../components/EndScreen';
-import { useEndShown } from '../../components/useEndShown';
+import { useEndShown, useHeld } from '../../components/useEndShown';
 import { tr } from '../../i18n';
 import { LudoTable } from './LudoTable';
 import { COLOR_NAMES } from './geometry';
@@ -80,12 +80,14 @@ function LudoLocalGame({ ids, vsCpu, onChange }: { ids: PlayerId[]; vsCpu: boole
   }, [state, current, vsCpu]);
 
   const { shown: done, onBusy } = useEndShown(state.winner !== null);
+  // The score waits too: it would give the result away.
+  const shownScore = useHeld(score, state.winner !== null && !done);
   return (
     <div className="game-area ludo-area">
       <div className="scoreline">
         {ids.map((id) => (
           <span key={id}>
-            {name(id)}: <b>{score[id] ?? 0}</b>
+            {name(id)}: <b>{shownScore[id] ?? 0}</b>
           </span>
         ))}
       </div>

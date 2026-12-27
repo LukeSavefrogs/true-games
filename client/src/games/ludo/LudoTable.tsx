@@ -5,7 +5,6 @@ import type { ReactNode } from 'react';
 import { Seats } from '../../components/Seats';
 import { TurnBanner } from '../../components/TurnBanner';
 import { useReportBusy } from '../../components/useEndShown';
-
 import { useRolling } from '../../components/dice';
 import { LudoBoard, LudoDice, useSteppedTokens } from './LudoBoard';
 
@@ -27,6 +26,8 @@ export function LudoTable({ state, name, controls, you, onMove, onBusy }: Props)
   const { tokens, moving } = useSteppedTokens(state.tokens);
   const busy = rolling || moving;
   useReportBusy(busy, onBusy);
+  // The winner is told once the last pawn is home.
+  const ending = state.winner !== null && busy;
   const current = state.winner === null ? state.players[state.turn] : null;
   const mine = current !== null && controls(current);
   const movable = mine && !rolling ? ludoLegalTokens(state) : [];
@@ -35,7 +36,7 @@ export function LudoTable({ state, name, controls, you, onMove, onBusy }: Props)
 
   let note: ReactNode = '';
   const last = state.last;
-  if (last && !rolling) {
+  if (last && !rolling && !ending) {
     const p = { name: name(state.players[last.player]), value: last.value };
     const you2 = isYou(last.player);
     switch (last.event) {
@@ -81,7 +82,7 @@ export function LudoTable({ state, name, controls, you, onMove, onBusy }: Props)
   }
 
   let status: ReactNode;
-  if (state.winner !== null) {
+  if (state.winner !== null && !ending) {
     status = (
       <>
         {isYou(state.winner) ? t`You won!` : t`${ph({ name: name(state.players[state.winner]) })} wins!`}{' '}
@@ -90,6 +91,8 @@ export function LudoTable({ state, name, controls, you, onMove, onBusy }: Props)
     );
   } else if (rolling) {
     status = t`The die is rolling…`;
+  } else if (ending) {
+    status = isYou(state.turn) ? t`Your turn` : t`${ph({ name: name(state.players[state.turn]) })}'s turn…`;
   } else {
     const turn = state.turn;
     const action = state.dice === null ? t`roll the die` : t`choose a pawn`;
@@ -114,15 +117,15 @@ export function LudoTable({ state, name, controls, you, onMove, onBusy }: Props)
           id,
           color: colorOf(id),
           active: i === state.turn && state.winner === null,
-          won: i === state.winner,
-          value: `${state.tokens[i].filter((p) => p === 56).length}/4`,
+          won: i === state.winner && !ending,
+          value: `${tokens[i].filter((p) => p === 56).length}/4`,
           valueLabel: t`Pawns home`,
         }))}
         name={name}
         you={you}
       />
       <div className="ludo-play">
-        <p className={`status with-icon ${state.winner !== null ? 'done' : ''}`}>{status}</p>
+        <p className={`status with-icon ${state.winner !== null && !ending ? 'done' : ''}`}>{status}</p>
         <p className="ludo-note with-icon">{note}</p>
         <div className="turn-halo" style={{ ['--turn-color' as string]: current ? colorOf(current) : undefined }}>
           <LudoBoard
