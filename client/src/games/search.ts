@@ -81,6 +81,8 @@ export const SEARCH_ALIASES: Record<CatalogGameId, readonly string[]> = {
     'Pictionary',
     'Draw and guess',
     'Dibuja y adivina',
+    'Macaron',
+    'Sandwich',
   ],
   sudoku: ['Number Place'],
   mole: [
