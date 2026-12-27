@@ -5,7 +5,7 @@ export interface GameResult {
   winners: PlayerId[];
 }
 
-/** A step of how to play, with its picture. */
+/** A step of how to play, with its icon. */
 export interface OptionStep {
   icon: 'write' | 'draw' | 'copy' | 'reveal' | 'guess' | 'win';
   text: string;

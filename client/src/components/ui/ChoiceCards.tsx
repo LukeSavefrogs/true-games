@@ -1,21 +1,15 @@
 import { Radio } from '@base-ui/react/radio';
 import { RadioGroup } from '@base-ui/react/radio-group';
 import type { OptionStep } from '@veroplay/shared';
-import { Check } from 'lucide-react';
-import type { ComponentType, ReactNode } from 'react';
-import Palette from '~icons/noto/artist-palette';
-import Copy from '~icons/noto/counterclockwise-arrows-button';
-import OpenBook from '~icons/noto/open-book';
-import Speech from '~icons/noto/speech-balloon';
-import Trophy from '~icons/noto/trophy';
-import Writing from '~icons/noto/writing-hand';
+import { BookOpen, Brush, Check, Copy, type LucideIcon, MessageCircle, PenLine, Trophy } from 'lucide-react';
+import type { ReactNode } from 'react';
 
-const PICTURES: Record<OptionStep['icon'], ComponentType> = {
-  write: Writing,
-  draw: Palette,
+const ICONS: Record<OptionStep['icon'], LucideIcon> = {
+  write: PenLine,
+  draw: Brush,
   copy: Copy,
-  reveal: OpenBook,
-  guess: Speech,
+  reveal: BookOpen,
+  guess: MessageCircle,
   win: Trophy,
 };
 
@@ -53,12 +47,10 @@ export function ChoiceCards<T extends string>({ label, options, value, onChange 
             {o.value === value && (
               <ol>
                 {o.steps.map((step, i) => {
-                  const Picture = PICTURES[step.icon];
+                  const Icon = ICONS[step.icon];
                   return (
                     <li key={i}>
-                      <span aria-hidden>
-                        <Picture />
-                      </span>
+                      <Icon size={20} aria-hidden />
                       <span>{step.text}</span>
                     </li>
                   );
