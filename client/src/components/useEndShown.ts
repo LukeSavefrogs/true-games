@@ -40,3 +40,13 @@ export function useReportBusy(busy: boolean, onBusy?: (busy: boolean) => void) {
     return () => onBusy?.(false);
   }, [busy, onBusy]);
 }
+
+/**
+ * `value` as it was before `held`, for as long as it lasts: e.g. a score that
+ * must not give the result away while the last move is being shown.
+ */
+export function useHeld<T>(value: T, held: boolean): T {
+  const [kept, setKept] = useState(() => value);
+  if (!held && kept !== value) setKept(() => value);
+  return held ? kept : value;
+}

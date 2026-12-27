@@ -23,6 +23,7 @@ import { CPU_THINK_MS, varyCpuPause } from '../cpuTiming';
 import { SaveScope, useCountOnce, useSaved } from '../saveLocal';
 import type { LocalMode } from '..';
 import { LocalEnd } from '../../components/EndScreen';
+import { useHeld } from '../../components/useEndShown';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { tr } from '../../i18n';
 import { HabaneroTable } from './HabaneroTable';
@@ -120,6 +121,8 @@ function HabaneroCpuGame({ ids, level, options }: GameProps) {
     const timer = setTimeout(() => setEnded(true), HABANERO.shoutMs);
     return () => clearTimeout(timer);
   }, [!!result]);
+  // The score waits too: it would give the result away.
+  const shownScore = useHeld(score, !!result && !ended);
 
   // Time limits: the time to answer with a Spit, and the move timer.
   useEffect(() => {
@@ -197,10 +200,10 @@ function HabaneroCpuGame({ ids, level, options }: GameProps) {
     <div className="game-area hb-area">
       <div className="scoreline">
         <span>
-          {t`Won:`} <b>{score.win}</b>
+          {t`Won:`} <b>{shownScore.win}</b>
         </span>
         <span>
-          {t`Lost:`} <b>{score.loss}</b>
+          {t`Lost:`} <b>{shownScore.loss}</b>
         </span>
         <span>{t`Difficulty: ${ph({ level: tr(LEVELS[level]) })}`}</span>
       </div>

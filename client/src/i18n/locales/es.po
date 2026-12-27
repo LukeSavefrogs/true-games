@@ -6135,6 +6135,7 @@ msgstr "Tema: oscuro"
 #: src/games/domino/DominoTable.tsx
 #: src/games/drawpass/SketchGuess.tsx
 #: src/games/line4/Line4Table.tsx
+#: src/games/ludo/LudoTable.tsx
 #: src/games/memory/MemoryTable.tsx
 #: src/games/rubamazzo/RubamazzoTable.tsx
 #: src/games/scartino/ScartinoTable.tsx

@@ -62,8 +62,10 @@ export function CheckersTable({
     () => (canPlay && !over ? checkersMoves(view.board, view.turn, view) : []),
     [canPlay, over, view],
   );
+  // The captured pieces count until the capture has been replayed.
+  const pieces = [...view.board, ...((busy && view.last?.taken) || [])];
   const counts = [0, 1].map(
-    (side) => view.board.filter((p) => p && (side === 0 ? p === 'w' || p === 'W' : p === 'b' || p === 'B')).length,
+    (side) => pieces.filter((p) => p && (side === 0 ? p === 'w' || p === 'W' : p === 'b' || p === 'B')).length,
   );
   // Seen from the side of who plays on this device.
   const mySide = you ? view.players.indexOf(you) : -1;
@@ -77,7 +79,8 @@ export function CheckersTable({
   }
   if (!over && view.last?.promoted) notices.push(t`Man crowned king!`);
   if (!over && legal.some((m) => m.captured.length) && view.capture === 'forced') notices.push(t`You must capture`);
-  if (over) {
+  // Why the game ended, once the last move has been replayed.
+  if (over && !busy) {
     const end = {
       pieces: t`No pieces left`,
       blocked: t`No moves left`,

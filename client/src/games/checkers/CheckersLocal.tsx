@@ -18,7 +18,7 @@ import type { LocalMode } from '..';
 import { CPU_DRAW_ANSWER_MS, CPU_THINK_MS, varyCpuPause } from '../cpuTiming';
 import { SaveScope, useSaved } from '../saveLocal';
 import { LocalEnd } from '../../components/EndScreen';
-import { useEndShown } from '../../components/useEndShown';
+import { useEndShown, useHeld } from '../../components/useEndShown';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { tr } from '../../i18n';
 import { useMarathon } from '../../marathon/context';
@@ -98,6 +98,8 @@ function CheckersGame({ vsCpu, options, difficulty, onChange }: GameProps) {
   const view = useMemo(() => checkersView(state), [state]);
   const result = checkers.result(state);
   const { shown: ended, onBusy } = useEndShown(result !== null);
+  // The score waits too: it would give the result away.
+  const shownScore = useHeld(score, result !== null && !ended);
   const current = checkers.currentPlayer(state);
   const cpuSide = state.players.indexOf('cpu') as CheckersSide | -1;
 
@@ -173,11 +175,11 @@ function CheckersGame({ vsCpu, options, difficulty, onChange }: GameProps) {
           <div className="scoreline">
             {ids.map((id) => (
               <span key={id}>
-                {names[id]}: <b>{score[id] ?? 0}</b>
+                {names[id]}: <b>{shownScore[id] ?? 0}</b>
               </span>
             ))}
             <span>
-              {t`Draws`}: <b>{score.draw ?? 0}</b>
+              {t`Draws`}: <b>{shownScore.draw ?? 0}</b>
             </span>
           </div>
         }
