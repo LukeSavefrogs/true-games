@@ -5,7 +5,8 @@ import { useMemo, type ReactNode } from 'react';
 import { Seats } from '../../components/Seats';
 import { TimerChip, useCountdown } from '../../components/TimerChip';
 import { SLOW_IDLE, TurnBanner } from '../../components/TurnBanner';
-import { CheckersBoard, PieceIcon, sideColor } from './CheckersBoard';
+import { useReportBusy } from '../../components/useEndShown';
+import { CheckersBoard, PieceIcon, sideColor, useCheckersReplay } from './CheckersBoard';
 import { Button } from '../../components/ui/Button';
 import './checkers.css';
 
@@ -29,12 +30,28 @@ interface Props {
   cpu?: PlayerId;
   /** Changes with every new state, to restart the countdowns. */
   tick: unknown;
+  /** Called with true while the last move is being replayed. */
+  onBusy?: (busy: boolean) => void;
   /** Extra line under the players (e.g. the score of local games). */
   extra?: ReactNode;
 }
 
 /** Players with their clocks and pieces, the turn, the board, draw offers and the notices of the last move. */
-export function CheckersTable({ view, name, you, tagYou = false, canPlay, onPlay, onDraw, cpu, tick, extra }: Props) {
+export function CheckersTable({
+  view,
+  name,
+  you,
+  tagYou = false,
+  canPlay,
+  onPlay,
+  onDraw,
+  cpu,
+  tick,
+  onBusy,
+  extra,
+}: Props) {
+  const busy = useCheckersReplay(view);
+  useReportBusy(busy, onBusy);
   const over = view.winners !== null;
   const current = over ? null : view.players[view.turn];
   const turnLeft = useCountdown(view.turnLeft, tick);

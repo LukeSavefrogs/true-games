@@ -13,7 +13,7 @@ import {
   type CheckersState,
 } from '@veroplay/shared';
 import { Crown } from 'lucide-react';
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { playSound, useOnIncrease } from '../../audio';
 import { tr } from '../../i18n';
 import { Button } from '../../components/ui/Button';
@@ -31,6 +31,19 @@ const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)'
 /** How long the last move takes to replay on the board (no replay with reduced motion). */
 export const checkersReplayMs = (last: CheckersState['last']) =>
   last && !reducedMotion() ? (last.path.length - 1) * CHECKERS_STEP_MS : 0;
+
+/** true while the board replays a new move. */
+export function useCheckersReplay({ moves, last }: Pick<CheckersState, 'moves' | 'last'>) {
+  const [seen, setSeen] = useState(moves);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `last` changes only with a new move
+  useEffect(() => {
+    if (seen === moves) return;
+    // Fewer moves than before is a new game: nothing to replay.
+    const id = setTimeout(() => setSeen(moves), moves > seen ? checkersReplayMs(last) : 0);
+    return () => clearTimeout(id);
+  }, [moves, seen]);
+  return moves > seen;
+}
 
 /** Name of a cell as on a real board: column a–h, row 1–8 from white's side. */
 export const cellName = (cell: number) => `${String.fromCharCode(97 + checkersCol(cell))}${checkersRow(cell) + 1}`;

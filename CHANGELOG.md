@@ -65,6 +65,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Board Rent**: in the messages about rents and buildings, the drawing of each pawn is now in the middle of its circle.
 - **Game of the Goose and Board Rent**: online, the result shows as soon as the last move ends, without waiting for seconds on a still board.
 - **Ludo**: the result waits for the last pawn to reach home, instead of covering its last steps.
+- **Italian Checkers**: the result waits for the last capture to end, instead of covering the jumps.
+- **Game catalogue**: the filter for 1 player now also shows the games you can play against the CPU, such as Chess and Farkle.
 
 ## [0.13.0] - 2026-12-21
 

@@ -1,9 +1,10 @@
 import { t, ph } from '@lingui/core/macro';
 import { ludoLegalTokens, type LudoMove, type LudoState, type PlayerId } from '@veroplay/shared';
 import { CircleDot, House, PartyPopper, Swords } from 'lucide-react';
-import { useEffect, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { Seats } from '../../components/Seats';
 import { TurnBanner } from '../../components/TurnBanner';
+import { useReportBusy } from '../../components/useEndShown';
 
 import { useRolling } from '../../components/dice';
 import { LudoBoard, LudoDice, useSteppedTokens } from './LudoBoard';
@@ -25,11 +26,7 @@ export function LudoTable({ state, name, controls, you, onMove, onBusy }: Props)
   const rolling = useRolling(state.rolls);
   const { tokens, moving } = useSteppedTokens(state.tokens);
   const busy = rolling || moving;
-  useEffect(() => {
-    onBusy?.(busy);
-    // Leaving halfway (e.g. for the next game): nothing is being shown any more.
-    return () => onBusy?.(false);
-  }, [busy, onBusy]);
+  useReportBusy(busy, onBusy);
   const current = state.winner === null ? state.players[state.turn] : null;
   const mine = current !== null && controls(current);
   const movable = mine && !rolling ? ludoLegalTokens(state) : [];
