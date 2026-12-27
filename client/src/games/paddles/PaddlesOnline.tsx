@@ -65,6 +65,14 @@ export function PaddlesOnline({ room, me, sendMove, streamMove }: OnlineGameProp
     const now = Date.now();
     let next = paddlesFromView(view, now);
     const prev = sim.current;
+    // Your own paddle stays where you are pointing: the server's lags behind.
+    if (prev && seat >= 0) next = paddlesAim(next, seat, prev.paddles[seat].x);
+    // Before the offsets, which would count your hits as corrections.
+    for (const [id, hit] of hits.current) {
+      const ball = next.balls.find((b) => b.id === id);
+      if (!ball || ball.hits >= hit.count) hits.current.delete(id);
+      else next = paddlesLateHit(next, seat, hit.x, hit.at);
+    }
     if (prev) {
       const k = fading(offsets.current, now);
       const balls: Offsets['balls'] = new Map();
@@ -78,13 +86,6 @@ export function PaddlesOnline({ room, me, sendMove, streamMove }: OnlineGameProp
       }
       const paddle = prev.paddles[other].x + offsets.current.paddle * k - next.paddles[other].x;
       offsets.current = { balls, paddle, at: now };
-      // Your own paddle stays where you are pointing: the server's lags behind.
-      if (seat >= 0) next = paddlesAim(next, seat, prev.paddles[seat].x);
-    }
-    for (const [id, hit] of hits.current) {
-      const ball = next.balls.find((b) => b.id === id);
-      if (!ball || ball.hits >= hit.count) hits.current.delete(id);
-      else next = paddlesLateHit(next, seat, hit.x, hit.at);
     }
     sim.current = next;
   }, [view, seat, other]);
