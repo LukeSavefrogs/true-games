@@ -76,43 +76,43 @@ export const DRAWPASS_OPTIONS: readonly GameOption[] = [
       {
         value: 'classic',
         label: msg('Classic mode'),
-        tagline: msg('The drawing chain'),
+        tagline: msg('Write, draw, guess'),
         steps: [
-          { icon: 'write', text: msg('Everyone writes a secret sentence, and whoever receives it draws it.') },
+          { icon: 'write', text: msg('Write a secret sentence.') },
           {
             icon: 'draw',
-            text: msg('The next player tries to guess the drawing, and the one after draws what they understood.'),
+            text: msg('Players take turns drawing it and guessing it.'),
           },
-          { icon: 'reveal', text: msg('At the end, the funny chain of drawings and sentences is revealed!') },
+          { icon: 'reveal', text: msg('At the end, see how it changed.') },
         ],
       },
       {
         value: 'guess',
         label: 'Sketch & Guess',
-        tagline: msg('A race to guess first'),
+        tagline: msg('Guess before the others'),
         steps: [
-          { icon: 'draw', text: msg('In turn, a player picks 1 word out of 3 and draws it.') },
+          { icon: 'draw', text: msg('In turn, one player draws a word.') },
           {
             icon: 'guess',
-            text: msg('Everyone else watches the drawing live and tries to guess it in the chat.'),
+            text: msg('The others guess it in the chat.'),
           },
           {
             icon: 'win',
-            text: msg('The faster you guess, or the more people guess your drawing, the more points you get!'),
+            text: msg('The sooner you guess, the more points you get.'),
           },
         ],
       },
       {
         value: 'macaron',
         label: 'Macaron',
-        tagline: msg('Copy the drawing… and guess at the end!'),
+        tagline: msg('Copy from memory'),
         steps: [
-          { icon: 'draw', text: msg('Everyone starts by drawing the word they get.') },
+          { icon: 'draw', text: msg('Draw the word you get.') },
           {
             icon: 'copy',
-            text: msg('Each turn you look at the drawing you receive for 10 seconds, then copy it from memory.'),
+            text: msg('Look at a drawing for 10 seconds, then copy it from memory.'),
           },
-          { icon: 'guess', text: msg('Only in the last turn, you guess the word from the last drawing of the chain.') },
+          { icon: 'guess', text: msg('In the last turn, guess the word.') },
         ],
       },
     ],

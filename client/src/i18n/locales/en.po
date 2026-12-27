@@ -3642,63 +3642,63 @@ msgstr "Classic mode"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/drawpass.ts
-msgid "The drawing chain"
-msgstr "The drawing chain"
+msgid "Write, draw, guess"
+msgstr "Write, draw, guess"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/drawpass.ts
-msgid "Everyone writes a secret sentence, and whoever receives it draws it."
-msgstr "Everyone writes a secret sentence, and whoever receives it draws it."
+msgid "Write a secret sentence."
+msgstr "Write a secret sentence."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/drawpass.ts
-msgid "The next player tries to guess the drawing, and the one after draws what they understood."
-msgstr "The next player tries to guess the drawing, and the one after draws what they understood."
+msgid "Players take turns drawing it and guessing it."
+msgstr "Players take turns drawing it and guessing it."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/drawpass.ts
-msgid "At the end, the funny chain of drawings and sentences is revealed!"
-msgstr "At the end, the funny chain of drawings and sentences is revealed!"
+msgid "At the end, see how it changed."
+msgstr "At the end, see how it changed."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/drawpass.ts
-msgid "A race to guess first"
-msgstr "A race to guess first"
+msgid "Guess before the others"
+msgstr "Guess before the others"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/drawpass.ts
-msgid "In turn, a player picks 1 word out of 3 and draws it."
-msgstr "In turn, a player picks 1 word out of 3 and draws it."
+msgid "In turn, one player draws a word."
+msgstr "In turn, one player draws a word."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/drawpass.ts
-msgid "Everyone else watches the drawing live and tries to guess it in the chat."
-msgstr "Everyone else watches the drawing live and tries to guess it in the chat."
+msgid "The others guess it in the chat."
+msgstr "The others guess it in the chat."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/drawpass.ts
-msgid "The faster you guess, or the more people guess your drawing, the more points you get!"
-msgstr "The faster you guess, or the more people guess your drawing, the more points you get!"
+msgid "The sooner you guess, the more points you get."
+msgstr "The sooner you guess, the more points you get."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/drawpass.ts
-msgid "Copy the drawing… and guess at the end!"
-msgstr "Copy the drawing… and guess at the end!"
+msgid "Copy from memory"
+msgstr "Copy from memory"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/drawpass.ts
-msgid "Everyone starts by drawing the word they get."
-msgstr "Everyone starts by drawing the word they get."
+msgid "Draw the word you get."
+msgstr "Draw the word you get."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/drawpass.ts
-msgid "Each turn you look at the drawing you receive for 10 seconds, then copy it from memory."
-msgstr "Each turn you look at the drawing you receive for 10 seconds, then copy it from memory."
+msgid "Look at a drawing for 10 seconds, then copy it from memory."
+msgstr "Look at a drawing for 10 seconds, then copy it from memory."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/drawpass.ts
-msgid "Only in the last turn, you guess the word from the last drawing of the chain."
-msgstr "Only in the last turn, you guess the word from the last drawing of the chain."
+msgid "In the last turn, guess the word."
+msgstr "In the last turn, guess the word."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/drawpass.ts

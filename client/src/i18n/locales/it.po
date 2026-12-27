@@ -3641,63 +3641,63 @@ msgstr "Classica"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/drawpass.ts
-msgid "The drawing chain"
-msgstr "Il disegno a catena"
+msgid "Write, draw, guess"
+msgstr "Scrivi, disegna, indovina"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/drawpass.ts
-msgid "Everyone writes a secret sentence, and whoever receives it draws it."
-msgstr "Ognuno scrive una frase segreta, e chi la riceve la disegna."
+msgid "Write a secret sentence."
+msgstr "Scrivi una frase segreta."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/drawpass.ts
-msgid "The next player tries to guess the drawing, and the one after draws what they understood."
-msgstr "Il giocatore dopo prova a indovinare il disegno, e quello dopo ancora ridisegna ciò che ha capito."
+msgid "Players take turns drawing it and guessing it."
+msgstr "A turno la si disegna e la si indovina."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/drawpass.ts
-msgid "At the end, the funny chain of drawings and sentences is revealed!"
-msgstr "Alla fine si svela la buffa catena di disegni e frasi!"
+msgid "At the end, see how it changed."
+msgstr "Alla fine si scopre com'è cambiata."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/drawpass.ts
-msgid "A race to guess first"
-msgstr "Sfida di velocità e indovinelli"
+msgid "Guess before the others"
+msgstr "Indovina prima degli altri"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/drawpass.ts
-msgid "In turn, a player picks 1 word out of 3 and draws it."
-msgstr "A turno, un giocatore sceglie 1 parola tra 3 e la disegna."
+msgid "In turn, one player draws a word."
+msgstr "A turno, uno disegna una parola."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/drawpass.ts
-msgid "Everyone else watches the drawing live and tries to guess it in the chat."
-msgstr "Tutti gli altri guardano il disegno in diretta e cercano di indovinarlo in chat."
+msgid "The others guess it in the chat."
+msgstr "Gli altri la indovinano in chat."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/drawpass.ts
-msgid "The faster you guess, or the more people guess your drawing, the more points you get!"
-msgstr "Più sei veloce a indovinare, o più persone indovinano il tuo disegno, più punti ottieni!"
+msgid "The sooner you guess, the more points you get."
+msgstr "Prima indovini, più punti fai."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/drawpass.ts
-msgid "Copy the drawing… and guess at the end!"
-msgstr "Copia il disegno… e indovina alla fine!"
+msgid "Copy from memory"
+msgstr "Copia a memoria"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/drawpass.ts
-msgid "Everyone starts by drawing the word they get."
-msgstr "Tutti partono disegnando la parola che ricevono."
+msgid "Draw the word you get."
+msgstr "Disegna la parola che ricevi."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/drawpass.ts
-msgid "Each turn you look at the drawing you receive for 10 seconds, then copy it from memory."
-msgstr "A ogni turno guardi per 10 secondi il disegno che ricevi, poi lo copi a memoria."
+msgid "Look at a drawing for 10 seconds, then copy it from memory."
+msgstr "Guarda un disegno per 10 secondi e copialo a memoria."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/drawpass.ts
-msgid "Only in the last turn, you guess the word from the last drawing of the chain."
-msgstr "Solo all'ultimo turno si prova a indovinare la parola, guardando l'ultimo disegno della catena."
+msgid "In the last turn, guess the word."
+msgstr "All'ultimo turno indovina la parola."
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/drawpass.ts

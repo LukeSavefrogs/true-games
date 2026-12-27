@@ -308,7 +308,7 @@ test('Macaron: copy the drawings, then guess the word', async ({ browser }) => {
   test.setTimeout(120_000);
   const pages = await roomOf(browser, 'Anna', 'Bruno');
   const [anna, bruno] = pages;
-  await anna.getByText('Copia il disegno… e indovina alla fine!').click();
+  await anna.getByText('Copia a memoria').click();
   await expect(bruno.getByRole('radio', { name: /^Macaron/ })).toBeChecked();
   // With two players there would be nothing to copy.
   await expect(anna.getByText('Per Macaron servono almeno 3 giocatori')).toBeVisible();
@@ -419,10 +419,10 @@ test('Sketch & Guess: guess the drawing while it is made', async ({ browser }) =
   // The host picks the mode from its card: the others see it, but can't change it.
   const mode = (page: Page, name: RegExp) => page.getByRole('radio', { name });
   await expect(mode(anna, /^Classica/)).toBeChecked();
-  await anna.getByText('Sfida di velocità e indovinelli').click();
+  await anna.getByText('Indovina prima degli altri').click();
   await expect(mode(bruno, /^Sketch & Guess/)).toBeChecked();
-  await expect(bruno.getByText('Più sei veloce a indovinare')).toBeVisible();
-  await bruno.getByText('Il disegno a catena').click();
+  await expect(bruno.getByText('Prima indovini, più punti fai.')).toBeVisible();
+  await bruno.getByText('Scrivi, disegna, indovina').click();
   await expect(mode(bruno, /^Sketch & Guess/)).toBeChecked();
   await expect(anna.getByRole('combobox', { name: /^Frasi da disegnare/ })).toHaveCount(0);
   await anna.getByRole('combobox', { name: /^Numero di giri/ }).click();
