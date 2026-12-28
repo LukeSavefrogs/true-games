@@ -1,5 +1,5 @@
 import type { BoardRentEvent } from '@veroplay/shared';
-import { playSound, type SoundName } from '../../audio';
+import { loadSounds, playSound, type SoundName } from '../../audio';
 
 /** One of the sounds of the site, at a `volume` that is only lower (0 to 1). */
 interface Sound {
@@ -70,6 +70,9 @@ export function eventMoment(event: BoardRentEvent): BoardRentMoment | undefined 
   if (event.kind === 'freed') return event.how === 'fee' ? 'pay' : undefined;
   return EVENT_MOMENTS[event.kind];
 }
+
+/** Downloads the sounds of the theme in use. */
+export const loadThemeSounds = (sounds: BoardRentSounds) => loadSounds(Object.values(sounds).map(({ name }) => name));
 
 /** Plays a sound of the theme; `scale` lowers its volume further. */
 export const playThemeSound = ({ name, volume = 1 }: Sound, delayMs = 0, scale = 1) =>

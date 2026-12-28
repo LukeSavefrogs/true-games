@@ -23,8 +23,7 @@ export interface Account {
   email: string;
   /** Chosen avatar id, null for the default (the initial). */
   avatar: string | null;
-  /** Equipped title and avatar frame ids (see rewards.ts), null for none. */
-  title: string | null;
+  /** Equipped avatar frame id (see rewards.ts), null for none. */
   frame: string | null;
   /** Language of the site, null until chosen. */
   lang: Lang | null;
@@ -40,14 +39,13 @@ export interface PlayerInfo {
   name: string;
   /** Avatar id of accounts, null for guests and the default. */
   avatar: string | null;
-  /** Equipped title and frame of accounts, null for guests and none. */
-  title: string | null;
+  /** Equipped frame of accounts, null for guests and none. */
   frame: string | null;
   connected: boolean;
 }
 
-/** How a player looks in rooms: avatar, equipped title and frame. */
-export type PlayerLook = Pick<PlayerInfo, 'avatar' | 'title' | 'frame'>;
+/** How a player looks in rooms: avatar and equipped frame. */
+export type PlayerLook = Pick<PlayerInfo, 'avatar' | 'frame'>;
 
 export type RoomStatus = 'lobby' | 'playing' | 'finished';
 
@@ -130,7 +128,6 @@ export interface LeaderboardRow extends StatLine {
   playerId: PlayerId;
   name: string;
   avatar: string | null;
-  title: string | null;
   frame: string | null;
   /** Level from the player's total points (all games, even in a game's ranking). */
   level: number;
@@ -147,7 +144,6 @@ export interface RecordRow {
   playerId: PlayerId;
   name: string;
   avatar: string | null;
-  title: string | null;
   frame: string | null;
   /** Level from the player's total points, as in LeaderboardRow (not the game's difficulty). */
   level: number;
@@ -176,8 +172,7 @@ export interface PlayerStats {
 
 /** An account's public page (`/user/<username>`): what anyone can see, so no email, recent games or status. */
 export interface PublicProfile extends UserCard {
-  /** Equipped title and avatar frame ids, null for none. */
-  title: string | null;
+  /** Equipped avatar frame id, null for none. */
   frame: string | null;
   /** Registration date, `YYYY-MM-DD HH:MM:SS` UTC. */
   createdAt: string;
@@ -414,6 +409,8 @@ export interface ServerToClient {
   'room:reaction': (p: { code: string; playerId: PlayerId; reaction: Reaction }) => void;
   /** The player finished a game (online or single-player): their missions may have moved on (`completed` were just completed). */
   'missions:changed': (p: { completed: string[] }) => void;
+  /** You levelled up and now wear the frame just unlocked. */
+  'rewards:equipped': (p: Pick<PlayerLook, 'frame'>) => void;
   /** The connection was made as a guest because the database was down: the identity is checked again later. */
   'session:fallback': () => void;
   /** After a fallback, the token turned out to be a guest's indeed, or the checks are over: stay as you are. */

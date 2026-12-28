@@ -63,6 +63,7 @@ import {
   initDb,
   isUsername,
   notifiable,
+  onRewardsEquipped,
   hiddenPlace,
   leaderboard,
   recordLocal,
@@ -227,6 +228,12 @@ const lobby = new Lobby({
   },
 });
 
+// Levelled up: the player's tabs and who is in a room with them see the new frame.
+onRewardsEquipped((id, rewards) => {
+  lobby.setLook(id, rewards);
+  io.to(personal(id)).emit('rewards:equipped', rewards);
+});
+
 // --- Restarts (deploys) ---
 // A server shutting down saves its rooms (see shutdown below); the next one
 // restores them, at start and, since during a deploy it starts before the old
@@ -351,8 +358,8 @@ io.on('connection', (socket) => {
     try {
       const account = await accountById(playerId);
       if (account) {
-        const { avatar, title, frame } = account;
-        return { ok: true, name: account.username, look: { avatar, title, frame } };
+        const { avatar, frame } = account;
+        return { ok: true, name: account.username, look: { avatar, frame } };
       }
       const name = cleanName(raw);
       if (await isUsername(name)) {

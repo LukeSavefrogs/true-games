@@ -18,11 +18,11 @@ In DrawPass in modalità Macaron, tutti ricevono 5 punti per ogni turno, qualunq
 
 Se nessuno muove per 2 minuti, il tempo smette di contare fino alla mossa successiva.
 
-## Livelli, titoli e cornici
+## Livelli e cornici
 
 I punti fanno salire di livello. Il livello 2 chiede 25 punti, il 5 ne chiede 400, il 10 ne chiede 2025.
 
-I livelli 5, 10, 25, 50, 100, 250, 500, 1000, 2500 e 5000 sbloccano ciascuno un titolo e una cornice per l'avatar. Scegli quali usare nel profilo, in **Titoli e cornici**. Gli altri li vedono in classifica e nelle stanze.
+I livelli 5, 10, 25, 50, 100, 250, 500, 1000, 2500 e 5000 sbloccano ciascuno una cornice per l'avatar. La indossi appena la sblocchi, e puoi passare a qualsiasi altra già sbloccata nel profilo, in **Cornici**. Gli altri la vedono in classifica e nelle stanze.
 
 ## Missioni
 

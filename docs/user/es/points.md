@@ -18,11 +18,11 @@ En DrawPass en modo Macaron, todos reciben 5 puntos por cada turno, dure lo que 
 
 Si nadie mueve durante 2 minutos, el tiempo deja de contar hasta el siguiente movimiento.
 
-## Niveles, títulos y marcos
+## Niveles y marcos
 
 Los puntos te suben de nivel. El nivel 2 pide 25 puntos, el 5 pide 400, el 10 pide 2025.
 
-Los niveles 5, 10, 25, 50, 100, 250, 500, 1000, 2500 y 5000 desbloquean cada uno un título y un marco para tu avatar. Elígelos en tu perfil, en **Títulos y marcos**. Los demás los ven en la clasificación y en las salas.
+Los niveles 5, 10, 25, 50, 100, 250, 500, 1000, 2500 y 5000 desbloquean cada uno un marco para tu avatar. Lo llevas puesto en cuanto lo desbloqueas, y puedes cambiar a cualquier otro ya desbloqueado en tu perfil, en **Marcos**. Los demás lo ven en la clasificación y en las salas.
 
 ## Misiones
 

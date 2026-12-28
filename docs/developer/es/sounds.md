@@ -15,7 +15,7 @@ La [skill `game-sounds`](../../../.claude/skills/game-sounds/SKILL.md) enumera t
    ```
 
 3. Añade su línea en `CREDITS.md`.
-4. Añádelo a `SOUNDS` en `client/src/audio/sfx.ts` y reprodúcelo con `playSound('nombre')`.
+4. Añádelo a `SOUNDS` en `client/src/audio/sfx.ts` y reprodúcelo con `playSound('nombre')`. Un sonido de un solo tema de Board Rent va en cambio en `THEME_SOUNDS`, con el nombre del tema al principio del archivo (`italy-jump.mp3`): solo lo descarga quien juega con ese tema.
 5. Ejecuta la comprobación:
 
    ```sh

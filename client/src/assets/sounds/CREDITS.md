@@ -19,3 +19,5 @@ Every sound here is in the public domain ([CC0 1.0](https://creativecommons.org/
 | `thump-1.mp3` … `thump-3.mp3` | [Thwack Sounds](https://opengameart.org/content/thwack-sounds) (`thwack-02`, `thwack-03`, `thwack-05`) |
 | `coin-1.mp3` … `coin-3.mp3` | [12 Coin Sound Effects](https://opengameart.org/content/12-coin-sound-effects) by StarNinjas (`coin.1`, `coin.3`, `coin.5`) |
 | `hammer.mp3` | [100 CC0 metal and wood SFX](https://opengameart.org/content/100-cc0-metal-and-wood-sfx) by rubberduck (`wood_hammer_02`) |
+| `arcade-trade.mp3` | [Poker Chips](https://bigsoundbank.com/s0942.html) by Clarisse, BigSoundBank (`0942`, shortened) |
+| `arcade-bankrupt.mp3` | [Falling sheet steel bar #1](https://bigsoundbank.com/s1771.html) by Joseph Sardin, BigSoundBank (`1771`, shortened) |

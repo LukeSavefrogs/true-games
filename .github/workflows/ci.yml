@@ -53,6 +53,7 @@ jobs:
   # The built app and server in a real browser (tests/e2e/, Playwright),
   # with the tests split over jobs that run at the same time.
   e2e:
+    name: e2e (shard-${{ matrix.shard }})
     runs-on: ubuntu-latest
     strategy:
       # A failure in one part still shows what fails in the others.

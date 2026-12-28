@@ -38,16 +38,7 @@ describe('public profile', () => {
 
   it('gives away nothing private', async () => {
     const profile = await db.publicProfile('Anna_1');
-    expect(Object.keys(profile!).sort()).toEqual([
-      'avatar',
-      'createdAt',
-      'frame',
-      'id',
-      'name',
-      'perGame',
-      'title',
-      'total',
-    ]);
+    expect(Object.keys(profile!).sort()).toEqual(['avatar', 'createdAt', 'frame', 'id', 'name', 'perGame', 'total']);
   });
 
   it('hides the page of an account that is not public, except to its owner', async () => {

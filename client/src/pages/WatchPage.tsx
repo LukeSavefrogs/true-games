@@ -5,7 +5,6 @@ import { ArrowLeft, Crown, Eye, Maximize, Minimize, PartyPopper } from 'lucide-r
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import { Avatar } from '../components/Avatar';
-import { PlayerTitle } from '../components/PlayerTitle';
 import { ReactionBubble } from '../components/Reactions';
 import { useEndShown, useHeld } from '../components/useEndShown';
 import { JoinQr } from '../components/JoinQr';
@@ -197,7 +196,6 @@ function Players({
         <li key={p.id} className={p.connected ? '' : 'offline'}>
           <Avatar id={p.avatar} name={p.name} size={36} frame={p.frame} />
           {p.name}
-          <PlayerTitle id={p.title} />
           {p.id === room.hostId && <Crown size={16} className="crown" aria-label={t`Host`} />}
           {reactions[p.id] && <ReactionBubble key={reactions[p.id].key} reaction={reactions[p.id].reaction} />}
         </li>
