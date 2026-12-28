@@ -384,6 +384,7 @@ test('an unavailable player is left alone until they close the site', async ({ p
   // A game on the device works, and doesn't show.
   await open(page, '/game/tictactoe/cpu');
   await expect(row.getByText('Non disponibile')).toBeVisible();
+  await expect(row.locator('.presence-game')).toHaveCount(0);
 
   // Losing the connection doesn't turn it off.
   const context = page.context();
@@ -401,6 +402,52 @@ test('an unavailable player is left alone until they close the site', async ({ p
   await open(back, '/account');
   await expect(back.getByRole('switch', { name: 'Non disponibile' })).not.toBeChecked();
   await expect(row.getByText('Online')).toBeVisible();
+});
+
+test('friends see the name of the game you are playing', async ({ page, browser }) => {
+  const nora = unique('nora');
+  const ugo = unique('ugo');
+  const friend = await (await browser.newContext()).newPage();
+  await register(page, nora, `${nora}@example.com`, 'password-nora');
+  await register(friend, ugo, `${ugo}@example.com`, 'password-ugo');
+  await open(page, `/user/${ugo}`);
+  await page.getByRole('button', { name: 'Aggiungi agli amici' }).click();
+  await expect(page.getByText('Richiesta inviata')).toBeVisible();
+  await open(friend, `/user/${nora}`);
+  await friend.getByRole('button', { name: 'Accetta richiesta' }).click();
+  await expect(friend.locator('.profile-actions').getByText('Amici', { exact: true })).toBeVisible();
+  await open(friend, '/friends');
+  const row = friend.locator('.person').filter({ hasText: nora });
+  const game = row.locator('.presence-game');
+  await expect(row.getByText('Online')).toBeVisible();
+  await expect(game).toHaveCount(0);
+
+  // On the device, then another game.
+  await open(page, '/game/tictactoe/cpu');
+  await expect(row.getByText('In partita')).toBeVisible();
+  await expect(game).toHaveText('Tris');
+  await open(page, '/game/chess/cpu');
+  await expect(game).toHaveText('Scacchi');
+  // Also for a list loaded during the game.
+  await friend.reload();
+  await expect(game).toHaveText('Scacchi');
+  await open(page, '/games');
+  await expect(row.getByText('Online')).toBeVisible();
+  await expect(game).toHaveCount(0);
+
+  // In an online room.
+  await open(page, '/game/tictactoe');
+  await page.getByRole('button', { name: 'Crea una stanza' }).click();
+  await expect(page).toHaveURL(/\/room\/\w{4}$/);
+  const other = await (await browser.newContext()).newPage();
+  await open(other, page.url());
+  await other.getByRole('textbox').fill('Bruno');
+  await other.getByRole('button', { name: 'Entra nella stanza' }).click();
+  await expect(page.getByText('Bruno')).toBeVisible();
+  await expect(game).toHaveCount(0);
+  await page.getByRole('button', { name: 'Inizia la partita' }).click();
+  await expect(row.getByText('In partita')).toBeVisible();
+  await expect(game).toHaveText('Tris');
 });
 
 test('a friend accepts the invite while the host is on another page', async ({ page, browser }) => {

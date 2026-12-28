@@ -19,6 +19,7 @@ import type { LocalMode } from '..';
 import { SaveScope, useCountOnce, useSaved } from '../saveLocal';
 import { LocalEnd } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
+import { useEndShown, useHeld } from '../../components/useEndShown';
 import { tr } from '../../i18n';
 import { SolitaireSolo } from './SolitaireSolo';
 import { SolitaireTable } from './SolitaireTable';
@@ -78,6 +79,10 @@ function SolitaireCpuGame({ options, level, onChange }: GameProps) {
   const [score, setScore] = useSaved('score', { win: 0, loss: 0, draw: 0 });
   const view = useMemo(() => solitaireView(state, 'you'), [state]);
   const result = solitaire.result(state);
+  // The cards of your auto-complete reach the foundations first.
+  const { shown: showEnd, onBusy } = useEndShown(result !== null);
+  // The score waits too: it would give the result away.
+  const shownScore = useHeld(score, result !== null && !showEnd);
   const names: Record<string, string> = { you: t`You`, cpu: 'CPU' };
 
   const [error, setError] = useState<string | null>(null);
@@ -135,22 +140,23 @@ function SolitaireCpuGame({ options, level, onChange }: GameProps) {
         disabled={result !== null}
         onMove={play}
         tick={state}
+        onBusy={onBusy}
         extra={
           <div className="scoreline">
             <span>
-              {t`Won`}: <b>{score.win}</b>
+              {t`Won`}: <b>{shownScore.win}</b>
             </span>
             <span>
-              {t`Lost`}: <b>{score.loss}</b>
+              {t`Lost`}: <b>{shownScore.loss}</b>
             </span>
             <span>
-              {t`Draws`}: <b>{score.draw}</b>
+              {t`Draws`}: <b>{shownScore.draw}</b>
             </span>
           </div>
         }
       />
       {error && !result && <p className="error">{tr(error)}</p>}
-      {result && <LocalEnd result={result} name={(id) => names[id]} you="you" onRematch={rematch} />}
+      {result && showEnd && <LocalEnd result={result} name={(id) => names[id]} you="you" onRematch={rematch} />}
       <Button className="btn" onClick={onChange}>
         {t`Change options`}
       </Button>

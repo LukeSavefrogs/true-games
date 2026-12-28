@@ -31,9 +31,10 @@ L'interfaccia `TurnBasedGame` li copre tutti. Guarda il gioco di esempio per ved
 | Testo scritto dall'host | un'opzione con `text`: `clean` lo mette in ordine, `redact` dice che cosa ne vedono gli altri. Non viene mai salvato nel database | DrawPass |
 | Modifiche in diretta, molte al secondo | `stream` restituisce la piccola modifica da inviare al posto di tutta la stanza, `follow` la applica alla vista | DrawPass (Sketch & Guess) |
 | Nessun vincitore | elencalo in `NO_WINNER_GAMES` (`shared/src/registry.ts`) e restituisci `winners: []` da `result`: tutti ricevono i punti di un pareggio, e resta fuori dalle maratone e dalle missioni sulle vittorie. Se solo alcune modalità non hanno un vincitore, aggiungi anche `hasWinner(options)` | DrawPass, Segreti di carta |
+| Punti che non dipendono dal tempo | `points` restituisce quanti ne riceve ognuno, o null per i punti di sempre | DrawPass (Macaron) |
 | Solo online | imposta `localModes: []` e non mettere `Local` in `client/src/games/index.ts` | DrawPass, Segreti di carta |
 
-Mostra il tempo rimasto con `TimerChip` e `useCountdown` (`client/src/components/TimerChip.tsx`). Un gioco può aggiungere un pulsante **Dettagli** alla schermata finale con `useEndDetails` (`client/src/components/endDetails.ts`), ad esempio per i punti dell'ultima mano.
+Mostra il tempo rimasto con `TimerChip` e `useCountdown` (`client/src/components/TimerChip.tsx`). Un gioco può aggiungere un pulsante **Dettagli** alla schermata finale con `useEndDetails` (`client/src/components/endDetails.ts`), ad esempio per i punti dell'ultima mano. Se l'ultima mossa richiede tempo per essere mostrata, chiama `useReportBusy` nel tavolo (`client/src/components/useEndShown.ts`): la schermata finale la aspetta, come nel Gioco dell'Oca.
 
 Mostra i giocatori con `Seats` (`client/src/components/Seats.tsx`): li mette nella barra della partita, o sul tavolo dove non c'è spazio. Passa `keepGrid` se per giocare si toccano o si prendono di mira i giocatori, e `info` per ciò che si legge una volta, come il numero del turno: va sotto l'elenco dei giocatori. Apri una finestra sopra il gioco con `Dialog` (`client/src/components/Dialog.tsx`), o con `PlayerDialog` se riguarda un giocatore.
 

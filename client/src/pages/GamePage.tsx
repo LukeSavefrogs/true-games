@@ -2,7 +2,7 @@ import type { MessageDescriptor } from '@lingui/core';
 import { t, ph, msg } from '@lingui/core/macro';
 import { Bot, Play, User, Users, type LucideIcon } from 'lucide-react';
 import { useEffect } from 'react';
-import { CATEGORY, defaultOptions, getGame, hasWinner, POINTS, type GameId } from '@veroplay/shared';
+import { CATEGORY, defaultOptions, getGame, hasWinner, POINTS, TURN_POINTS, type GameId } from '@veroplay/shared';
 import { Link, useParams } from 'react-router';
 import { ErrorState, GamesLink } from '../components/ErrorState';
 import { RulesButton } from '../components/RulesButton';
@@ -117,6 +117,9 @@ export function GamePage() {
                 : getGame(game.id).hasWinner
                   ? t`In the modes without a winner everyone gets from ${ph({ drawMin: POINTS.draw.min })} to ${ph({ drawMax: POINTS.draw.max })} points, depending on the length. In the others: a win from ${ph({ winMin: POINTS.win.min })} to ${ph({ winMax: POINTS.win.max })}, a loss up to ${ph({ lossMax: POINTS.loss.max })}.`
                   : t`There's no winner here: everyone gets ${ph({ drawMin: POINTS.draw.min })} to ${ph({ drawMax: POINTS.draw.max })} points, depending on how long the game lasts.`}
+              {getGame(game.id).points && (
+                <> {t`In some modes everyone gets ${ph({ points: TURN_POINTS })} points for each turn instead.`}</>
+              )}
             </p>
           </OnlinePlay>
         )}

@@ -19,7 +19,7 @@ export function LocalPage() {
   const { gameId, mode } = useParams();
   const game = findGame(gameId);
   const navigate = useNavigate();
-  usePlayingHere();
+  usePlayingHere(game?.id ?? null);
   // Leaving (the arrow or the browser's back) throws the game away: ask first.
   const midGame = useMidGame();
   const [confirmLeave, setConfirmLeave] = useState(false);

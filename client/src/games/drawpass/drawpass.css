@@ -607,6 +607,49 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+/* Macaron: a row for each chain, that scrolls sideways up to the edges of the page. */
+.dp-chains {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.6rem;
+}
+.dp-chains h3 {
+  margin: 0;
+  font-family: "Shantell Sans", system-ui, sans-serif;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.dp-chain {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: 7.4rem;
+  justify-content: start;
+  gap: 0.6rem;
+  margin-inline: -0.9rem;
+  padding: 0.7rem 0.9rem 0.5rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #a98d5b transparent;
+}
+@media (hover: none) {
+  .dp-chain {
+    scrollbar-width: none;
+  }
+}
+/* On a computer the page widens until the whole chain is in sight, if there is room. */
+@media (min-width: 60rem) {
+  .dp-summary:has(.dp-chains) {
+    max-width: max(560px, var(--drawings) * 8rem + 5.5rem);
+  }
+}
+/* It fades on the side where there is more, like the dividers. */
+@supports (animation-timeline: scroll()) {
+  .dp-chain {
+    mask-image: linear-gradient(90deg, transparent, #000 var(--fade-left) calc(100% - var(--fade-right)), transparent);
+    animation: dp-tabs-fade linear;
+    animation-timeline: scroll(self inline);
+  }
+}
 .dp-save {
   align-self: center;
   display: flex;
@@ -638,6 +681,12 @@
 }
 .dp-export .dp-gallery {
   grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+}
+.dp-export .dp-chain {
+  grid-auto-flow: row;
+  overflow: visible;
+  mask-image: none;
+  animation: none;
 }
 .dp-export :is(b, small) {
   display: block;

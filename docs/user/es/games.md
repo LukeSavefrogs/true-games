@@ -6,7 +6,7 @@ El sitio se abre en la elección de a qué jugar: **Todos los juegos**, **Tabler
 
 - Toca la estrella de un juego para marcarlo como favorito: los favoritos quedan arriba, salvo en los dos órdenes **Más jugados**.
 - El botón con dos flechas muestra el orden de los demás juegos. Tócalo para elegir **Más recientes**, **Orden alfabético**, **Más jugados por ti** o **Más jugados por todos**: tu elección se guarda en este dispositivo.
-- Busca un juego por nombre, o por otro nombre con el que se conoce. **Filtros** muestra solo los juegos para cierto número de jugadores o de una categoría (cartas, tablero, dados, estrategia, rompecabezas, palabras, arcade, rápidos, fiesta). La búsqueda y los filtros quedan a la vista mientras te desplazas.
+- Busca un juego por nombre, o por otro nombre con el que se conoce. **Filtros** muestra solo los juegos para cierto número de jugadores o de una categoría (cartas, tablero, dados, estrategia, rompecabezas, palabras, arcade, rápidos, fiesta). El filtro de 1 jugador incluye los juegos contra la CPU. La búsqueda y los filtros quedan a la vista mientras te desplazas.
 
 Cada juego tiene sus **Reglas**, antes de la partida y durante ella.
 
@@ -15,7 +15,7 @@ Cada juego tiene sus **Reglas**, antes de la partida y durante ella.
 - **En línea**: crea una sala y comparte el enlace, o invita a tus amigos. Las partidas en línea dan puntos.
 - **Contra el ordenador**: en tu dispositivo, al nivel que elijas.
 - **En el mismo dispositivo**: dos jugadores por turnos en una sola pantalla.
-- **Solo**: juegos individuales como Snake, Sudoku, 2048, Gioco del 15, Atrapa el topo, Lluvia de bloques y Puzle de bloques.
+- **Solo**: juegos individuales como Snake, Sudoku, 2048, Gioco del 15, Atrapa el topo, Lluvia de bloques, Puzle de bloques y Rompeladrillos.
 
 Solo puede quedar a medias una partida individual. Si empiezas otra partida, la app pregunta antes y luego cierra la que estaba a medias como perdida.
 

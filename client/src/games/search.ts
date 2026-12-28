@@ -62,6 +62,7 @@ export const SEARCH_ALIASES: Record<CatalogGameId, readonly string[]> = {
   ],
   memory: ['Memory', 'Concentration', 'Trova le coppie', 'Coppie', 'Pairs', 'Matching Pairs', 'Parejas', 'Memorama'],
   battleship: ['Battleship', 'Affonda la flotta', 'Sea Battle', 'Batalla naval', 'Hundir la flota', 'Flotta', 'Flota'],
+  paddles: ['Pong', 'Ping pong', 'Ping', 'Tennis', 'Table tennis', 'Paletas'],
   airhockey: ['Hockey', 'Disco hockey', 'Hockey de mesa'],
   farkle: ['Diecimila', '10000', '10.000', 'Ten Thousand', 'Diez mil', 'Zilch', 'Zonk', 'Dadi', 'Dados'],
   solitaire: ['Klondike', 'Solitaire', 'Patience'],
@@ -81,6 +82,8 @@ export const SEARCH_ALIASES: Record<CatalogGameId, readonly string[]> = {
     'Pictionary',
     'Draw and guess',
     'Dibuja y adivina',
+    'Macaron',
+    'Sandwich',
   ],
   sudoku: ['Number Place'],
   mole: [
@@ -120,6 +123,7 @@ export const SEARCH_ALIASES: Record<CatalogGameId, readonly string[]> = {
     'Puzle del 15',
   ],
   blocks: ['Tetris', 'Tetramini', 'Tetromino', 'Falling Blocks', 'Block Rain'],
+  brickbreaker: ['Breakout', 'Arkanoid', 'Bricks', 'Mattoncini', 'Rompiladrillos'],
   blockpuzzle: ['Block Blast', 'Blast', 'Woodoku', 'Blockudoku', '1010', 'Wood Puzzle', 'Puzzle di legno'],
 };
 

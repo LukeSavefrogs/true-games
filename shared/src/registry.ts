@@ -20,6 +20,7 @@ import { goose } from './games/goose';
 import { rps } from './games/rps';
 import { rubamazzo } from './games/rubamazzo';
 import { scopa } from './games/scopa';
+import { paddles } from './games/paddles';
 import { papersecrets } from './games/papersecrets';
 import { solitaire } from './games/solitaire';
 import { sudoku } from './games/sudoku';
@@ -55,6 +56,7 @@ export const games = {
   drawpass,
   boardrent,
   papersecrets,
+  paddles,
 } satisfies Record<string, TurnBasedGame<any, any>>;
 import { scartino } from './games/scartino';
 
@@ -68,7 +70,7 @@ export const getGame = (id: GameId) => games[id] as unknown as TurnBasedGame<unk
  * Single-player games, played only on the device (e.g. Snake): they have no
  * rooms, results or points, so they aren't in `games`.
  */
-export const SOLO_GAMES = ['snake', '2048', 'fifteen', 'blocks', 'blockpuzzle'] as const;
+export const SOLO_GAMES = ['snake', '2048', 'fifteen', 'blocks', 'blockpuzzle', 'brickbreaker'] as const;
 export type SoloGameId = (typeof SOLO_GAMES)[number];
 
 /**
@@ -133,9 +135,11 @@ export const ADDED_AT: Record<GameId | SoloGameId, string> = {
   blocks: '2026-12-18T13:36:55+01:00',
   habanero: '2026-12-18T13:59:50+01:00',
   blockpuzzle: '2026-12-18T16:50:25+01:00',
+  brickbreaker: '2026-12-26T18:34:53+01:00',
   drawpass: '2026-12-23T15:20:05+01:00',
   boardrent: '2026-12-19T15:04:20+01:00',
   papersecrets: '2026-12-21T11:51:47+01:00',
+  paddles: '2026-12-27T18:59:59+01:00',
 };
 
 /** Kinds of games, to browse the catalog by category. */
@@ -183,8 +187,10 @@ export const CATEGORY: Record<GameId | SoloGameId, readonly [GameCategory, ...Ga
   drawpass: ['party', 'words'],
   papersecrets: ['party'],
   snake: ['arcade'],
+  brickbreaker: ['arcade'],
   mole: ['arcade', 'quick'],
   airhockey: ['arcade', 'quick'],
+  paddles: ['arcade', 'quick'],
   rps: ['quick'],
 };
 
@@ -197,15 +203,10 @@ export const ONLINE_SINCE: Partial<Record<GameId, string>> = {
   sudoku: '2026-12-15T13:01:41+01:00',
 };
 
-/**
- * How many players can play a game (sorted), e.g. `[2, 4]` for Briscola or
- * `[1, 2]` for Sudoku: 1 for single-player games and modes, then the online
- * counts its rules accept.
- */
-export function playerCounts(id: GameId | SoloGameId): number[] {
-  if (!isGameId(id)) return [1];
+/** How many players the rules of an online game accept (sorted), e.g. `[2, 4]` for Briscola. */
+export function onlinePlayerCounts(id: GameId): number[] {
   const game = getGame(id);
-  const counts: number[] = (SOLO_MODE_GAMES as readonly GameId[]).includes(id) ? [1] : [];
+  const counts: number[] = [];
   for (let n = game.minPlayers; n <= game.maxPlayers; n++) if (!game.checkPlayers?.(n)) counts.push(n);
   return counts;
 }

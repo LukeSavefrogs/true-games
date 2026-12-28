@@ -7,6 +7,7 @@ import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import { Avatar } from '../components/Avatar';
 import { PlayerTitle } from '../components/PlayerTitle';
 import { ReactionBubble } from '../components/Reactions';
+import { useEndShown, useHeld } from '../components/useEndShown';
 import { JoinQr } from '../components/JoinQr';
 import { findOnlineGame } from '../games';
 import { listNames, tr } from '../i18n';
@@ -33,8 +34,12 @@ export function WatchPage() {
   const from: string | undefined = useLocation().state?.back;
   const match = room?.match;
   const back = from ?? (match && `/watch/${match.tournament}`);
+  // The result waits for the last move to be shown.
+  const finished = !!room?.result || !!match?.winner;
+  const { shown: ended, onBusy } = useEndShown(finished, findOnlineGame(room?.gameId)?.endDelayMs);
+  const marathon = useHeld(room?.marathon, finished && !ended);
   // Once the match is decided, on to the bracket: after a look at the result, or at once if everyone left.
-  const over = !!match?.winner;
+  const over = !!match?.winner && ended;
   useEffect(() => {
     if (!back || (!over && !closed)) return;
     const timer = setTimeout(() => navigate(back, { replace: true }), closed ? 0 : RESULT_MS);
@@ -101,11 +106,11 @@ export function WatchPage() {
     const w = room.result?.winners ?? [];
     body = (
       <div className="watch-game">
-        {game && <game.Online room={room} me={null} sendMove={() => {}} />}
+        {game && <game.Online room={room} me={null} sendMove={() => {}} onBusy={onBusy} />}
         <aside className="watch-side">
-          {room.marathon && <MarathonBanner room={{ ...room, marathon: room.marathon }} />}
+          {marathon && <MarathonBanner room={{ ...room, marathon }} />}
           {match && <MatchBanner match={match} />}
-          {match?.winner ? (
+          {ended && match?.winner ? (
             <p className="watch-result with-icon">
               {match.round === match.rounds - 1
                 ? t`${ph({ name: name(match.winner) })} wins the tournament!`
@@ -113,6 +118,7 @@ export function WatchPage() {
               <PartyPopper />
             </p>
           ) : (
+            ended &&
             room.result && (
               <p className="watch-result with-icon">
                 {w.length === 0 ? (

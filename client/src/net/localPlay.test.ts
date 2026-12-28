@@ -4,6 +4,7 @@ const fake = vi.hoisted(() => ({
   handlers: {} as Record<string, () => void>,
   connected: true,
   sent: [] as boolean[],
+  games: [] as (string | null)[],
 }));
 
 vi.mock('./socket', () => ({
@@ -12,11 +13,14 @@ vi.mock('./socket', () => ({
       return fake.connected;
     },
     on: (event: string, handler: () => void) => (fake.handlers[event] = handler),
-    emit: (_event: string, p: { playing: boolean }) => fake.sent.push(p.playing),
+    emit: (_event: string, p: { playing: boolean; gameId: string | null }) => {
+      fake.sent.push(p.playing);
+      fake.games.push(p.gameId);
+    },
   },
 }));
 
-const { isMidGame, showGameOver, showTable, startPlaying } = await import('./localPlay');
+const { isMidGame, setGameHere, showGameOver, showTable, startPlaying } = await import('./localPlay');
 
 it('reports a game on the device until its end screen or leaving the page', () => {
   const leave = startPlaying();
@@ -41,6 +45,21 @@ it('reports it again on a new connection, and nothing while offline', () => {
   expect(fake.sent).toEqual([true]);
   leave();
   expect(fake.sent).toEqual([true, false]);
+});
+
+it('tells which game it is, and when it changes', () => {
+  fake.sent.length = fake.games.length = 0;
+  setGameHere('chess');
+  expect(fake.sent).toEqual([]);
+  const leave = startPlaying();
+  setGameHere('chess');
+  setGameHere('scopa');
+  setGameHere(null);
+  leave();
+  setGameHere('snake');
+  expect(fake.games).toEqual(['chess', 'scopa', null, null]);
+  expect(fake.sent).toEqual([true, true, true, false]);
+  setGameHere(null);
 });
 
 it('is mid-game while a table is on screen and its game is not over', () => {

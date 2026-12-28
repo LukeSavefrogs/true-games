@@ -2,26 +2,31 @@ import { ph, plural, t } from '@lingui/core/macro';
 import {
   solAutoTarget,
   solCanMove,
+  solFinishSteps,
   SOL_CARDS,
   type PlayerId,
   type SolBoard,
   type SolCard,
+  type SolFinishStep,
   type SolitaireView,
   type SolMove,
   type SolPile,
 } from '@veroplay/shared';
 import { Flag, RotateCcw, Undo2, WandSparkles } from 'lucide-react';
 import {
+  useCallback,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   type CSSProperties,
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from 'react';
-import { playSound } from '../../audio';
+import { playSound, reducedMotion } from '../../audio';
 import { Seats } from '../../components/Seats';
 import { TimerChip, useCountdown } from '../../components/TimerChip';
+import { useEndShown, useHeld, useReportBusy } from '../../components/useEndShown';
 import { CardBack, CardFace, SUITS } from './SolitaireCard';
 import { Button } from '../../components/ui/Button';
 import './solitaire.css';
@@ -40,6 +45,8 @@ interface Props {
   extra?: ReactNode;
   /** Extra buttons next to "Undo move" while playing (e.g. "Give up" alone). */
   actions?: ReactNode;
+  /** Called with true while auto-complete sends the cards to the foundations. */
+  onBusy?: (busy: boolean) => void;
 }
 
 /** Cards picked up: `count` cards from the top of `from`. */
@@ -69,6 +76,78 @@ const cardsOf = (b: SolBoard, { from, count }: Pick): SolCard[] => {
   return [suit * 13 + b.foundations[suit] - 1];
 };
 
+/** Auto-complete: how long a card takes to fly to its foundation. */
+const FINISH_FLIGHT_MS = 350;
+/** Auto-complete: the pause between two cards, shorter when they are many. */
+const finishStaggerMs = (cards: number) => Math.min(110, 3000 / cards);
+
+/** Auto-complete being shown, one card at a time. */
+interface Finish {
+  start: SolBoard;
+  steps: SolFinishStep[];
+  /** Cards already sent to the foundations. */
+  done: number;
+}
+
+/** Cards drawn on each foundation while auto-complete runs: those still flying must not disappear. */
+const FLYING_CARDS = 8;
+
+/**
+ * Shows auto-complete: the board it leaves comes at once, already complete,
+ * so its cards are played again from the board before.
+ */
+function useFinish(board: SolBoard) {
+  const table = useRef<HTMLDivElement>(null);
+  const [seen, setSeen] = useState(board);
+  const [finish, setFinish] = useState<Finish | null>(null);
+  // While rendering, not in an effect: the complete board must never flash.
+  if (board !== seen) {
+    setSeen(board);
+    if (!board.autoPlayed) setFinish(null);
+    else if (!seen.autoPlayed && !reducedMotion()) setFinish({ start: seen, steps: solFinishSteps(seen), done: 0 });
+  }
+
+  const startedAt = useRef(0);
+  /** Where the card leaving now was. */
+  const origin = useRef<DOMRect | null>(null);
+  useEffect(() => {
+    if (!finish) return;
+    const { steps, done } = finish;
+    if (done === 0) startedAt.current = performance.now();
+    if (done === steps.length) {
+      const timer = setTimeout(() => setFinish(null), FINISH_FLIGHT_MS);
+      return () => clearTimeout(timer);
+    }
+    // From the start, so that the delays of the timers don't add up.
+    const at = startedAt.current + (done + 1) * finishStaggerMs(steps.length);
+    const timer = setTimeout(() => {
+      const { card, from } = steps[done];
+      const el =
+        table.current?.querySelector(`[data-card="${card}"]`) ?? table.current?.querySelector(`[data-pile="${from}"]`);
+      origin.current = el?.getBoundingClientRect() ?? null;
+      playSound('card', 0, 0.5);
+      setFinish({ ...finish, done: done + 1 });
+    }, at - performance.now());
+    return () => clearTimeout(timer);
+  }, [finish]);
+
+  useLayoutEffect(() => {
+    if (!finish?.done || !origin.current) return;
+    const el = table.current?.querySelector(`[data-card="${finish.steps[finish.done - 1].card}"]`);
+    if (!el) return;
+    const to = el.getBoundingClientRect();
+    const { left, top } = origin.current;
+    origin.current = null;
+    el.animate([{ transform: `translate(${left - to.left}px, ${top - to.top}px)` }, { transform: 'none' }], {
+      duration: FINISH_FLIGHT_MS,
+      easing: 'cubic-bezier(0.3, 0.7, 0.3, 1)',
+    });
+  }, [finish]);
+
+  const shown = !finish ? board : finish.done === 0 ? finish.start : finish.steps[finish.done - 1].board;
+  return { table, finish, shown };
+}
+
 /** The pile under the pointer (the dragged cards don't catch it). */
 function pileAt(x: number, y: number): SolPile | null {
   for (const el of document.elementsFromPoint(x, y)) {
@@ -79,23 +158,34 @@ function pileAt(x: number, y: number): SolPile | null {
 }
 
 /** The race at the top, then your board (spectators see only the race: the boards would give the deal away). */
-export function SolitaireTable({ view, name, tagYou = false, disabled, onMove, tick, extra, actions }: Props) {
+export function SolitaireTable({ view, name, tagYou = false, disabled, onMove, tick, extra, actions, onBusy }: Props) {
   const timeLeft = useCountdown(view.timeLeft, tick);
   const me = Math.max(0, view.me);
   const other = 1 - me;
   // Alone (single-player mode) there's no race, only your progress.
   const alone = view.progress.length === 1;
-  const mine = view.progress[me];
+  // The race waits for the cards of auto-complete, like the end screen.
+  const { shown: ended, onBusy: onBoardBusy } = useEndShown(view.winners !== null);
+  const progress = useHeld(view.progress, view.winners !== null && !ended);
+  // Passed on at once, not from a state: the end screen would show before.
+  const reportBusy = useCallback(
+    (busy: boolean) => {
+      onBoardBusy(busy);
+      onBusy?.(busy);
+    },
+    [onBoardBusy, onBusy],
+  );
+  const mine = progress[me];
   return (
     <div className="sol-area">
       {!alone && (
         <Seats
           seats={[me, other].map((i) => {
-            const p = view.progress[i];
+            const p = progress[i];
             return {
               id: view.players[i],
               color: i === 0 ? 'var(--x)' : 'var(--o)',
-              won: view.winners?.includes(i),
+              won: ended && view.winners?.includes(i),
               value: (
                 <>
                   {p.stuck && <Flag size={14} aria-label={t`No moves`} />}
@@ -136,6 +226,7 @@ export function SolitaireTable({ view, name, tagYou = false, disabled, onMove, t
           disabled={disabled}
           onMove={onMove}
           actions={actions}
+          onBusy={reportBusy}
         />
       ) : (
         <p className="sol-notice">{t`Players' cards stay hidden from spectators: follow the race with the bars.`}</p>
@@ -151,10 +242,14 @@ interface BoardProps {
   disabled: boolean;
   onMove: (move: SolMove) => void;
   actions?: ReactNode;
+  onBusy?: (busy: boolean) => void;
 }
 
 /** Your board (stock, waste, foundations, tableau) and the quick commands. */
-function SolitaireBoard({ view, board: b, name, disabled, onMove, actions }: BoardProps) {
+function SolitaireBoard({ view, board, name, disabled, onMove, actions, onBusy }: BoardProps) {
+  const { table, finish, shown: b } = useFinish(board);
+  const busy = finish !== null;
+  useReportBusy(busy, onBusy);
   const [picked, setPicked] = useState<Pick | null>(null);
   const [drag, setDrag] = useState<Drag | null>(null);
   const press = useRef<
@@ -171,7 +266,7 @@ function SolitaireBoard({ view, board: b, name, disabled, onMove, actions }: Boa
   function send(move: SolMove) {
     if (locked) return;
     if (move.type === 'draw') playSound('flip');
-    else if (move.type === 'finish') playSound('match');
+    else if (move.type === 'finish' && reducedMotion()) playSound('match');
     else if (move.type === 'move' || move.type === 'undo') playSound('card');
     setPicked(null);
     lastTap.current = null;
@@ -293,7 +388,7 @@ function SolitaireBoard({ view, board: b, name, disabled, onMove, actions }: Boa
 
   return (
     <>
-      <div className={`sol-table ${locked ? 'locked' : ''}`}>
+      <div ref={table} className={`sol-table ${locked ? 'locked' : ''} ${finish ? 'finishing' : ''}`}>
         <div className="sol-top">
           <Button
             className="sol-slot sol-stock"
@@ -314,6 +409,7 @@ function SolitaireBoard({ view, board: b, name, disabled, onMove, actions }: Boa
                 <CardFace
                   key={c}
                   card={c}
+                  data-card={c}
                   className={`${top ? 'grab' : ''} ${top && isPicked('w', 0, 1) ? 'picked' : ''} ${top && dragging('w', 0, 1) ? 'lifted' : ''}`}
                   style={{ '--i': i } as CSSProperties}
                   {...(top ? grab('w', 1) : {})}
@@ -323,6 +419,7 @@ function SolitaireBoard({ view, board: b, name, disabled, onMove, actions }: Boa
           </div>
           {b.foundations.map((n, suit) => {
             const pile = `f${suit}`;
+            const drawn = Math.min(n, finish ? FLYING_CARDS : 2);
             return (
               <div
                 key={suit}
@@ -330,18 +427,28 @@ function SolitaireBoard({ view, board: b, name, disabled, onMove, actions }: Boa
                 data-pile={pile}
                 onClick={() => n === 0 && tapPile(pile)}
               >
-                {n > 1 && <CardFace card={suit * 13 + n - 2} />}
-                {n > 0 ? (
-                  <CardFace
-                    card={suit * 13 + n - 1}
-                    className={`grab ${isPicked(pile, 0, 1) ? 'picked' : ''} ${dragging(pile, 0, 1) ? 'lifted' : ''}`}
-                    {...grab(pile, 1)}
-                  />
-                ) : (
+                {n === 0 && (
                   <span className="sol-card sol-empty" aria-label={t`Empty foundation`}>
                     {SUITS[suit]}
                   </span>
                 )}
+                {Array.from({ length: drawn }, (_, i) => {
+                  const rank = n - drawn + i;
+                  const c = suit * 13 + rank;
+                  // Above the other piles while it flies, and the last to leave above the others.
+                  const style = finish ? { zIndex: rank + 1 } : undefined;
+                  if (rank < n - 1) return <CardFace key={c} card={c} data-card={c} style={style} />;
+                  return (
+                    <CardFace
+                      key={c}
+                      card={c}
+                      data-card={c}
+                      className={`grab ${isPicked(pile, 0, 1) ? 'picked' : ''} ${dragging(pile, 0, 1) ? 'lifted' : ''}`}
+                      style={style}
+                      {...grab(pile, 1)}
+                    />
+                  );
+                })}
               </div>
             );
           })}
@@ -351,7 +458,9 @@ function SolitaireBoard({ view, board: b, name, disabled, onMove, actions }: Boa
           {b.tableau.map((col, i) => {
             const pile = `t${i}`;
             const gap = upGap(col.up.length);
-            const height = col.down.length * 0.14 + Math.max(0, col.up.length - 1) * gap;
+            // Auto-complete empties the columns, but the table keeps its height until the end.
+            const tall = finish?.start.tableau[i] ?? col;
+            const height = tall.down.length * 0.14 + Math.max(0, tall.up.length - 1) * upGap(tall.up.length);
             return (
               <div
                 key={i}
@@ -370,6 +479,7 @@ function SolitaireBoard({ view, board: b, name, disabled, onMove, actions }: Boa
                     <CardFace
                       key={c}
                       card={c}
+                      data-card={c}
                       className={`grab ${isPicked(pile, j, col.up.length) ? 'picked' : ''} ${dragging(pile, j, col.up.length) ? 'lifted' : ''}`}
                       style={{ '--y': col.down.length * 0.14 + j * gap } as CSSProperties}
                       {...grab(pile, count)}

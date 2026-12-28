@@ -14,6 +14,7 @@ import { GameOptionsForm } from '../components/GameOptionsForm';
 import { LeaveGameDialog } from '../components/LeaveGameDialog';
 import { NameForm } from '../components/NameForm';
 import { EndScreen } from '../components/EndScreen';
+import { useEndShown } from '../components/useEndShown';
 import { RematchStatus } from '../components/RematchStatus';
 import { ErrorState } from '../components/ErrorState';
 import { RoomInvites } from '../components/RoomInvites';
@@ -161,7 +162,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   // Hides the others' reactions until turned back on (one's own still show).
   const [muted, setMuted] = useState(false);
   // Some games show the last move first (e.g. a reveal), then the end screen.
-  const ended = useHeld(!!room?.result, findOnlineGame(room?.gameId)?.endDelayMs ?? 0);
+  const { shown: ended, onBusy } = useEndShown(!!room?.result, findOnlineGame(room?.gameId)?.endDelayMs);
 
   function exit() {
     setConfirmLeave(false);
@@ -225,7 +226,9 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   const isHost = room.hostId === me;
   const enough = room.players.length >= room.minPlayers;
   // Player count the game doesn't allow (e.g. Scopa with 3).
-  const invalidPlayers = enough ? (getGame(room.gameId).checkPlayers?.(room.players.length) ?? null) : null;
+  const invalidPlayers = enough
+    ? (getGame(room.gameId).checkPlayers?.(room.players.length, room.options) ?? null)
+    : null;
   const optionsForm = (
     <GameOptionsForm
       defs={getGame(room.gameId).options ?? []}
@@ -275,8 +278,10 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
     const asked = room.rematch.includes(me);
     const goneNames = listNames(room.gone.map((p) => p.name));
     const winnable = roomHasWinner(room.gameId, room.options);
-    const blocked = invalidPlayers
-      ? tr(invalidPlayers)
+    // Without the options: back in the lobby the host can still pick a mode for the players left.
+    const unplayable = enough ? getGame(room.gameId).checkPlayers?.(room.players.length) : null;
+    const blocked = unplayable
+      ? tr(unplayable)
       : enough
         ? null
         : room.gone.length > 0
@@ -434,6 +439,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
                 me={me}
                 sendMove={sendMove}
                 streamMove={streamMove}
+                onBusy={onBusy}
               />
             </div>
           </WindowLock>
@@ -497,18 +503,4 @@ function OtherCode() {
       <Button type="submit" className="btn" disabled={code.trim().length < 4}>{t`Join`}</Button>
     </Form>
   );
-}
-
-/** `on`, turning true only `ms` after it does (false again at once). */
-function useHeld(on: boolean, ms: number) {
-  const [held, setHeld] = useState(on);
-  useEffect(() => {
-    if (!on || ms <= 0) {
-      setHeld(on);
-      return;
-    }
-    const timer = setTimeout(() => setHeld(true), ms);
-    return () => clearTimeout(timer);
-  }, [on, ms]);
-  return on && (held || ms <= 0);
 }

@@ -54,6 +54,9 @@ export function Buildings({ level }: { level: number }) {
   );
 }
 
+/** Turns for the light of the scene to go from the start of the day (0) to its end (1). */
+const DAY_TURNS = 80;
+
 /** What a square says to who can't see it. */
 function squareLabel(
   { squareName, words }: BoardRentSkin,
@@ -110,7 +113,7 @@ export function BoardRentBoard({ view, pos, name, focus, built, onOpen, children
         const content = (
           <>
             {sq.kind === 'street' && (
-              <span className={`br-strip g-${sq.group}`}>
+              <span className={`br-strip g-${sq.group} ${skin.motif?.(at) ?? ''}`}>
                 <Buildings level={view.level[at]} />
               </span>
             )}
@@ -142,7 +145,7 @@ export function BoardRentBoard({ view, pos, name, focus, built, onOpen, children
           </div>
         );
       })}
-      <div className="br-middle">
+      <div className="br-middle" style={{ '--day': Math.min((view.turns ?? 0) / DAY_TURNS, 1) } as CSSProperties}>
         {skin.scene}
         {children}
       </div>

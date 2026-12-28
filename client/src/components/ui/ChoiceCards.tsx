@@ -1,19 +1,15 @@
 import { Radio } from '@base-ui/react/radio';
 import { RadioGroup } from '@base-ui/react/radio-group';
 import type { OptionStep } from '@veroplay/shared';
-import { Check } from 'lucide-react';
-import type { ComponentType, ReactNode } from 'react';
-import Palette from '~icons/noto/artist-palette';
-import OpenBook from '~icons/noto/open-book';
-import Speech from '~icons/noto/speech-balloon';
-import Trophy from '~icons/noto/trophy';
-import Writing from '~icons/noto/writing-hand';
+import { BookOpen, Brush, Check, Copy, type LucideIcon, MessageCircle, PenLine, Trophy } from 'lucide-react';
+import type { ReactNode } from 'react';
 
-const PICTURES: Record<OptionStep['icon'], ComponentType> = {
-  write: Writing,
-  draw: Palette,
-  reveal: OpenBook,
-  guess: Speech,
+const ICONS: Record<OptionStep['icon'], LucideIcon> = {
+  write: PenLine,
+  draw: Brush,
+  copy: Copy,
+  reveal: BookOpen,
+  guess: MessageCircle,
   win: Trophy,
 };
 
@@ -30,7 +26,7 @@ interface Props<T> {
   onChange?: (value: T) => void;
 }
 
-/** Pick one of a few options that need an explanation, each on its card. */
+/** Pick one of a few options, each on its card: the chosen one explains itself. */
 export function ChoiceCards<T extends string>({ label, options, value, onChange }: Props<T>) {
   return (
     <fieldset className="choice-cards">
@@ -48,19 +44,19 @@ export function ChoiceCards<T extends string>({ label, options, value, onChange 
               </Radio.Root>
             </span>
             {o.tagline && <em>{o.tagline}</em>}
-            <ol>
-              {o.steps.map((step, i) => {
-                const Picture = PICTURES[step.icon];
-                return (
-                  <li key={i}>
-                    <span aria-hidden>
-                      <Picture />
-                    </span>
-                    <span>{step.text}</span>
-                  </li>
-                );
-              })}
-            </ol>
+            {o.value === value && (
+              <ol>
+                {o.steps.map((step, i) => {
+                  const Icon = ICONS[step.icon];
+                  return (
+                    <li key={i}>
+                      <Icon size={20} aria-hidden />
+                      <span>{step.text}</span>
+                    </li>
+                  );
+                })}
+              </ol>
+            )}
           </label>
         ))}
       </RadioGroup>

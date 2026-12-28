@@ -22,6 +22,7 @@ import { tr } from '../../i18n';
 import { reportSolo } from '../../net/solo';
 import { SuspendedGuard } from '../../components/SuspendedGuard';
 import { dialogOpen } from '../../components/dialogOpen';
+import { useEndShown } from '../../components/useEndShown';
 import { addStats, readSaved, readStats, SAVED_KEY, store, type Saved } from './saved';
 import { SolitaireTable } from './SolitaireTable';
 import { Button } from '../../components/ui/Button';
@@ -119,6 +120,8 @@ function SolitaireSoloGame({ draw, resume, onChange }: GameProps) {
   const seconds = useRef(resume?.seconds ?? 0);
   const view = useMemo(() => solSoloView(state, 'you'), [state]);
   const over = state.over;
+  // The cards of auto-complete reach the foundations first.
+  const { shown: showEnd, onBusy } = useEndShown(over !== null);
 
   const latest = useRef(state);
   latest.current = state;
@@ -224,6 +227,7 @@ function SolitaireSoloGame({ draw, resume, onChange }: GameProps) {
         disabled={over !== null}
         onMove={play}
         tick={state}
+        onBusy={onBusy}
         actions={
           <Button className="btn" onClick={() => setConfirmGiveUp(true)}>
             <Flag size={18} /> {t`Give up`}
@@ -231,7 +235,7 @@ function SolitaireSoloGame({ draw, resume, onChange }: GameProps) {
         }
       />
       {error && !over && <p className="error">{tr(error)}</p>}
-      {over && (
+      {over && showEnd && (
         <EndScreen
           outcome={over === 'won' ? 'win' : 'loss'}
           title={

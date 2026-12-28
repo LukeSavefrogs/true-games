@@ -5,18 +5,18 @@ describe('presence', () => {
   it('reports online, in a game and offline, only on changes', () => {
     const playing = new Set<string>();
     const changed = vi.fn();
-    const presence = new Presence((id) => playing.has(id), changed);
+    const presence = new Presence((id) => (playing.has(id) ? 'chess' : null), changed);
 
     expect(presence.status('a')).toBe('offline');
     presence.connect('a', 's1');
     presence.connect('a', 's2');
-    expect(changed.mock.calls).toEqual([['a', 'online']]);
+    expect(changed.mock.calls).toEqual([['a', 'online', null]]);
 
     playing.add('a');
     presence.refresh('a');
     presence.refresh('a');
     expect(presence.status('a')).toBe('playing');
-    expect(changed).toHaveBeenLastCalledWith('a', 'playing');
+    expect(changed).toHaveBeenLastCalledWith('a', 'playing', 'chess');
 
     // Still connected from another tab.
     presence.disconnect('a', 's1');
@@ -24,9 +24,9 @@ describe('presence', () => {
     presence.disconnect('a', 's2');
     expect(presence.status('a')).toBe('offline');
     expect(changed.mock.calls).toEqual([
-      ['a', 'online'],
-      ['a', 'playing'],
-      ['a', 'offline'],
+      ['a', 'online', null],
+      ['a', 'playing', 'chess'],
+      ['a', 'offline', null],
     ]);
   });
 });
@@ -34,7 +34,7 @@ describe('presence', () => {
 describe('presence of games on the device', () => {
   it('is in a game while a tab plays one, until it stops or closes', () => {
     const changed = vi.fn();
-    const presence = new Presence(() => false, changed);
+    const presence = new Presence(() => null, changed);
     presence.connect('a', 's1');
     presence.connect('a', 's2');
 
@@ -50,16 +50,16 @@ describe('presence of games on the device', () => {
     presence.disconnect('a', 's2');
     expect(presence.status('a')).toBe('online');
     expect(changed.mock.calls).toEqual([
-      ['a', 'online'],
-      ['a', 'playingLocal'],
-      ['a', 'online'],
-      ['a', 'playingLocal'],
-      ['a', 'online'],
+      ['a', 'online', null],
+      ['a', 'playingLocal', null],
+      ['a', 'online', null],
+      ['a', 'playingLocal', null],
+      ['a', 'online', null],
     ]);
   });
 
   it("ignores sockets that aren't the player's", () => {
-    const presence = new Presence(() => false, vi.fn());
+    const presence = new Presence(() => null, vi.fn());
     presence.connect('a', 's1');
     presence.setLocal('a', 'other', true);
     expect(presence.status('a')).toBe('online');
@@ -67,7 +67,7 @@ describe('presence of games on the device', () => {
 
   it('shows an online room over a game on the device', () => {
     const playing = new Set<string>();
-    const presence = new Presence((id) => playing.has(id), vi.fn());
+    const presence = new Presence((id) => (playing.has(id) ? 'chess' : null), vi.fn());
     presence.connect('a', 's1');
     presence.setLocal('a', 's1', true);
     playing.add('a');
@@ -76,10 +76,56 @@ describe('presence of games on the device', () => {
   });
 });
 
+describe('the game friends see', () => {
+  it('follows the room, also when its game changes', () => {
+    let game: 'chess' | 'scopa' | null = null;
+    const changed = vi.fn();
+    const presence = new Presence(() => game, changed);
+    presence.connect('a', 's1');
+    for (const next of ['chess', 'scopa', 'scopa', null] as const) {
+      game = next;
+      presence.refresh('a');
+      expect(presence.gameId('a')).toBe(next);
+    }
+    expect(changed.mock.calls).toEqual([
+      ['a', 'online', null],
+      ['a', 'playing', 'chess'],
+      ['a', 'playing', 'scopa'],
+      ['a', 'online', null],
+    ]);
+  });
+
+  it('is the one on the device, until it stops', () => {
+    const presence = new Presence(() => null, vi.fn());
+    presence.connect('a', 's1');
+    presence.connect('a', 's2');
+    presence.setLocal('a', 's1', true);
+    expect(presence.status('a')).toBe('playingLocal');
+    expect(presence.gameId('a')).toBe(null);
+    presence.setLocal('a', 's2', true, 'snake');
+    expect(presence.gameId('a')).toBe('snake');
+    presence.setLocal('a', 's2', false);
+    presence.setLocal('a', 's1', false);
+    expect(presence.gameId('a')).toBe(null);
+  });
+
+  it('is hidden while unavailable', () => {
+    const changed = vi.fn();
+    const presence = new Presence(() => null, changed);
+    presence.connect('a', 's1');
+    presence.setUnavailable('a', true);
+    presence.setLocal('a', 's1', true, 'snake');
+    expect(presence.gameId('a')).toBe(null);
+    expect(changed).toHaveBeenLastCalledWith('a', 'unavailable', null);
+    presence.setUnavailable('a', false);
+    expect(changed).toHaveBeenLastCalledWith('a', 'playingLocal', 'snake');
+  });
+});
+
 describe('presence list', () => {
   it('lists the players online with their status', () => {
     const presence = new Presence(
-      (id) => id === 'b',
+      (id) => (id === 'b' ? 'chess' : null),
       () => {},
     );
     presence.connect('a', 's1');
@@ -98,7 +144,7 @@ describe('unavailable', () => {
   it('hides what the player does from friends, not from the counts', () => {
     const playing = new Set<string>();
     const changed = vi.fn();
-    const presence = new Presence((id) => playing.has(id), changed);
+    const presence = new Presence((id) => (playing.has(id) ? 'chess' : null), changed);
     presence.connect('a', 's1');
     presence.setUnavailable('a', true);
     playing.add('a');
@@ -109,14 +155,14 @@ describe('unavailable', () => {
 
     presence.setUnavailable('a', false);
     expect(changed.mock.calls).toEqual([
-      ['a', 'online'],
-      ['a', 'unavailable'],
-      ['a', 'playing'],
+      ['a', 'online', null],
+      ['a', 'unavailable', null],
+      ['a', 'playing', 'chess'],
     ]);
   });
 
   it('ends when the last tab closes', () => {
-    const presence = new Presence(() => false, vi.fn());
+    const presence = new Presence(() => null, vi.fn());
     presence.connect('a', 's1');
     presence.connect('a', 's2');
     presence.setUnavailable('a', true);
@@ -130,13 +176,13 @@ describe('unavailable', () => {
 
   it('comes back with a tab that lost the connection, never shown as online', () => {
     const changed = vi.fn();
-    const presence = new Presence(() => false, changed);
+    const presence = new Presence(() => null, changed);
     presence.connect('a', 's1', true);
-    expect(changed.mock.calls).toEqual([['a', 'unavailable']]);
+    expect(changed.mock.calls).toEqual([['a', 'unavailable', null]]);
   });
 
   it('is not turned on again by a tab that missed the change', () => {
-    const presence = new Presence(() => false, vi.fn());
+    const presence = new Presence(() => null, vi.fn());
     presence.connect('a', 's1');
     presence.connect('a', 's2', true);
     expect(presence.isUnavailable('a')).toBe(false);
@@ -148,7 +194,7 @@ describe('unavailable', () => {
     afterEach(() => void vi.useRealTimers());
 
     const lose = () => {
-      const presence = new Presence(() => false, vi.fn(), HOLD);
+      const presence = new Presence(() => null, vi.fn(), HOLD);
       presence.connect('a', 's1', false, 'phone');
       presence.setUnavailable('a', true);
       presence.disconnect('a', 's1', true);
@@ -185,7 +231,7 @@ describe('unavailable', () => {
       ['after', [true, false]],
       ['before', [false, true]],
     ])('ends when the tab closes %s its old connection times out', (_, order) => {
-      const presence = new Presence(() => false, vi.fn(), HOLD);
+      const presence = new Presence(() => null, vi.fn(), HOLD);
       presence.connect('a', 's1', false, 'phone');
       presence.setUnavailable('a', true);
       presence.connect('a', 's2', true, 'phone');
@@ -205,7 +251,7 @@ describe('unavailable', () => {
   });
 
   it('is ignored for players not connected', () => {
-    const presence = new Presence(() => false, vi.fn());
+    const presence = new Presence(() => null, vi.fn());
     presence.setUnavailable('a', true);
     expect(presence.status('a')).toBe('offline');
   });

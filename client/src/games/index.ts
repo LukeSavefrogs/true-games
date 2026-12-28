@@ -13,6 +13,7 @@ import {
 import {
   Bird,
   Blocks,
+  BrickWall,
   Brain,
   Brush,
   ScrollText,
@@ -36,6 +37,7 @@ import {
   LayoutGrid,
   PencilLine,
   Puzzle,
+  RectangleHorizontal,
   Scissors,
   Ship,
   Hash,
@@ -49,7 +51,9 @@ import g2048Art from '../assets/games/2048.webp';
 import fifteenArt from '../assets/games/fifteen.webp';
 import blocksArt from '../assets/games/blocks.webp';
 import blockPuzzleArt from '../assets/games/blockpuzzle.webp';
+import brickBreakerArt from '../assets/games/brickbreaker.webp';
 import airhockeyArt from '../assets/games/airhockey.webp';
+import paddlesArt from '../assets/games/paddles.webp';
 import battleshipArt from '../assets/games/battleship.webp';
 import boardrentArt from '../assets/games/boardrent.webp';
 import briscolaArt from '../assets/games/briscola.webp';
@@ -79,8 +83,7 @@ import sudokuArt from '../assets/games/sudoku.webp';
 import ticTacToeArt from '../assets/games/tictactoe.webp';
 import { lazyGame } from './lazyGame';
 import { HABANERO } from '../components/cards/timing';
-import { BOARD_RENT_MOVE_MS } from './boardrent/timing';
-import { GOOSE_MOVE_MS } from './goose/timing';
+import { GOOSE_STEP_MS } from './goose/timing';
 
 // Game screens are downloaded only when opened (see lazyGame).
 const Local2048 = lazyGame(() => import('./2048/Local2048').then((m) => m.Local2048));
@@ -89,6 +92,8 @@ const LocalFifteen = lazyGame(() => import('./fifteen/LocalFifteen').then((m) =>
 const RulesFifteen = lazyGame(() => import('./fifteen/RulesFifteen').then((m) => m.RulesFifteen));
 const BlocksLocal = lazyGame(() => import('./blocks/BlocksLocal').then((m) => m.BlocksLocal));
 const BlocksRules = lazyGame(() => import('./blocks/BlocksRules').then((m) => m.BlocksRules));
+const BrickBreakerLocal = lazyGame(() => import('./brickbreaker/BrickBreakerLocal').then((m) => m.BrickBreakerLocal));
+const BrickBreakerRules = lazyGame(() => import('./brickbreaker/BrickBreakerRules').then((m) => m.BrickBreakerRules));
 const BlockPuzzleLocal = lazyGame(() => import('./blockpuzzle/BlockPuzzleLocal').then((m) => m.BlockPuzzleLocal));
 const BlockPuzzleRules = lazyGame(() => import('./blockpuzzle/BlockPuzzleRules').then((m) => m.BlockPuzzleRules));
 const LocalMole = lazyGame(() => import('./mole/LocalMole').then((m) => m.LocalMole));
@@ -117,6 +122,9 @@ const DominoOnline = lazyGame(() => import('./domino/DominoOnline').then((m) => 
 const DominoRules = lazyGame(() => import('./domino/DominoRules').then((m) => m.DominoRules));
 const DrawPassOnline = lazyGame(() => import('./drawpass/DrawPassOnline').then((m) => m.DrawPassOnline));
 const DrawPassRules = lazyGame(() => import('./drawpass/DrawPassRules').then((m) => m.DrawPassRules));
+const PaddlesLocal = lazyGame(() => import('./paddles/PaddlesLocal').then((m) => m.PaddlesLocal));
+const PaddlesOnline = lazyGame(() => import('./paddles/PaddlesOnline').then((m) => m.PaddlesOnline));
+const PaddlesRules = lazyGame(() => import('./paddles/PaddlesRules').then((m) => m.PaddlesRules));
 const PaperSecretsOnline = lazyGame(() =>
   import('./papersecrets/PaperSecretsOnline').then((m) => m.PaperSecretsOnline),
 );
@@ -185,6 +193,8 @@ export interface OnlineGameProps {
   sendMove: (move: unknown) => void;
   /** Sends moves of real-time games, many a second, without waiting for replies. */
   streamMove?: (move: unknown) => void;
+  /** Called with true while the last move is being shown: the end screen waits for it. */
+  onBusy?: (busy: boolean) => void;
 }
 
 /** `name`, `tagline` and `players` are English keys: show them with `t()`. */
@@ -215,7 +225,8 @@ export interface OnlineGameUi extends BaseGameUi {
   Online: ComponentType<OnlineGameProps>;
   /**
    * How long the online end screen waits after the last move, so the game can
-   * show it first (e.g. the reveal of the last round).
+   * show it first (e.g. the reveal of the last round). For moves of different
+   * lengths call `onBusy` instead.
    */
   endDelayMs?: number;
   /** How long the game lasted (ms), from its final state: shown on the end screen. */
@@ -394,6 +405,18 @@ const games: Entry<GameUi>[] = [
     Rules: AirHockeyRules,
   },
   {
+    id: 'paddles',
+    name: msg`Paddles`,
+    icon: RectangleHorizontal,
+    art: paddlesArt,
+    tagline: msg`Two paddles, a ball that gets faster and faster, and power-ups to grab.`,
+    players: msg`2 players`,
+    localModes: ['local', 'cpu'],
+    Local: PaddlesLocal,
+    Online: PaddlesOnline,
+    Rules: PaddlesRules,
+  },
+  {
     id: 'farkle',
     name: msg`Farkle`,
     icon: Dice5,
@@ -490,7 +513,8 @@ const games: Entry<GameUi>[] = [
     Online: GooseOnline,
     Rules: GooseRules,
     // The winning pawn walks to the goal before the end screen.
-    endDelayMs: GOOSE_MOVE_MS,
+    // The pawn glides onto the finish.
+    endDelayMs: GOOSE_STEP_MS,
   },
   {
     id: 'boardrent',
@@ -504,7 +528,6 @@ const games: Entry<GameUi>[] = [
     Online: BoardRentOnline,
     Rules: BoardRentRules,
     // The last roll is shown before the end screen.
-    endDelayMs: BOARD_RENT_MOVE_MS,
     playedMs: (state) => (state as BoardRentView).playedMs,
   },
   {
@@ -578,6 +601,18 @@ const games: Entry<GameUi>[] = [
     localModes: ['solo'],
     Local: BlockPuzzleLocal,
     Rules: BlockPuzzleRules,
+  },
+  {
+    id: 'brickbreaker',
+    solo: true,
+    name: msg`Brick Breaker`,
+    icon: BrickWall,
+    art: brickBreakerArt,
+    tagline: msg`Bounce the ball, break every brick and catch the power-ups.`,
+    players: msg`1 player`,
+    localModes: ['solo'],
+    Local: BrickBreakerLocal,
+    Rules: BrickBreakerRules,
   },
   {
     id: 'mole',

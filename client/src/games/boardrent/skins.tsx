@@ -7,6 +7,7 @@ import {
   type BoardRentThemeId,
 } from '@veroplay/shared';
 import {
+  Amphora,
   Armchair,
   Bike,
   Bird,
@@ -34,13 +35,16 @@ import {
   Headphones,
   Hotel,
   House,
+  IceCreamCone,
   Joystick,
   Landmark,
   Lightbulb,
+  Luggage,
   MapPinOff,
   MonitorX,
   Motorbike,
   Orbit,
+  Pizza,
   Plane,
   Rabbit,
   ReceiptText,
@@ -50,6 +54,7 @@ import {
   ScrollText,
   Server,
   Shield,
+  Ship,
   ShoppingCart,
   Signpost,
   Siren,
@@ -57,7 +62,10 @@ import {
   Squirrel,
   Star,
   Ticket,
+  TrafficCone,
   TrainFront,
+  TrainFrontTunnel,
+  TramFront,
   Truck,
   Turtle,
   Wheat,
@@ -87,6 +95,23 @@ import {
   WaterWheel,
   WoodenBridge,
 } from './ForestIcons';
+import {
+  Aqueduct,
+  Espresso,
+  LiraCoin,
+  Gondola,
+  Lemon,
+  Mandolin,
+  Moka,
+  Palazzo,
+  Postcard,
+  RomanArch,
+  Scooter,
+  TollGate,
+  TrafficLight,
+  Trattoria,
+} from './ItalyIcons';
+import { AperitivoScene, FountainScene, HillsScene, TownStamp, TrafficScene } from './ItalyScene';
 import { CakeCastle, CandyArch, ChocolateCoin, CocoaCup, GlassCase } from './SweetArt';
 import { CreamPuff, Cupcake, Macaron, RollingPin, Teaspoon, WeddingCake, Whisk } from './SweetIcons';
 import {
@@ -161,6 +186,10 @@ interface Look {
   jail?: GameIcon;
   /** Behind the decks and the dice, in the middle of the board. */
   scene?: ReactNode;
+  /** Class of the drawing on the coloured strip of a street. */
+  motif?: (at: number) => string | undefined;
+  /** Stamp on the contract of a property. */
+  stamp?: (name: string) => ReactNode;
   /** An amount of money, in a text. */
   money: (amount: number) => string;
   /** The same where there is little room: the squares and the list of the players. */
@@ -624,7 +653,113 @@ const forest = skin('forest', {
   },
 });
 
-const SKINS: Readonly<Record<BoardRentThemeId, BoardRentSkin>> = { classic, sweets, arcade, japan, forest };
+const ITALY_SQUARES: Partial<Record<number, GameIcon>> = {
+  0: FountainScene,
+  4: Luggage,
+  5: TrainFront,
+  10: TrafficScene,
+  12: Aqueduct,
+  15: TrainFrontTunnel,
+  20: AperitivoScene,
+  25: TramFront,
+  28: Amphora,
+  30: TrafficCone,
+  35: Ship,
+  38: TollGate,
+};
+
+/** Where each street is: by the sea, on the hills, in a city of art or in the north. */
+const ITALY_PLACES = {
+  sea: [11, 26, 27, 29, 34],
+  hills: [1, 6, 8, 9, 31],
+  art: [3, 13, 14, 16, 19, 23, 24, 32, 37, 39],
+  alps: [18, 21],
+};
+const ITALY_MOTIFS = new Map(
+  Object.entries(ITALY_PLACES).flatMap(([place, squares]) => squares.map((at) => [at, `it-${place}`] as const)),
+);
+
+const italy = skin('italy', {
+  className: 'italy',
+  pawns: [
+    { icon: Moka, name: () => t`Moka pot` },
+    { icon: Scooter, name: () => t`Vintage scooter` },
+    { icon: Gondola, name: () => t`Gondola` },
+    { icon: Espresso, name: () => t`Espresso cup` },
+    { icon: Pizza, name: () => t`Slice of pizza` },
+    { icon: RomanArch, name: () => t`Roman arch` },
+    { icon: Lemon, name: () => t`Lemon` },
+    { icon: Mandolin, name: () => t`Mandolin` },
+    { icon: IceCreamCone, name: () => t`Ice cream cone` },
+  ],
+  house: Trattoria,
+  hotel: Palazzo,
+  decks: { chance: TrainFront, chest: Postcard },
+  square: (at) => ITALY_SQUARES[at] ?? null,
+  scene: <HillsScene />,
+  motif: (at) => ITALY_MOTIFS.get(at),
+  stamp: (name) => <TownStamp name={name} />,
+  jail: TrafficLight,
+  money: (amount) => plural(amount, { one: '# Lira', other: '# Lire' }),
+  price: (amount) => (
+    <span className="br-drops">
+      {amount}
+      <LiraCoin />
+    </span>
+  ),
+  coin: <LiraCoin size={18} />,
+  // "Stuck in Traffic" is the name of a place, as on the board: it fits players of any gender.
+  words: {
+    level: (level) =>
+      level === BOARD_RENT_HOTEL
+        ? t`Historic Palace`
+        : plural(level, { 0: 'no Trattorias', one: '# Trattoria', other: '# Trattorias' }),
+    hotel: () => t`Historic Palace`,
+    houses: (n) => t`Trattorias: ${n}`,
+    withHouses: (n) => plural(n, { one: 'With # Trattoria', other: 'With # Trattorias' }),
+    withHotel: () => t`With Historic Palace`,
+    withStations: (n) => plural(n, { one: 'With # Transport', other: 'With # Transports' }),
+    buildCost: (amount) => t`Cost of a Trattoria / Historic Palace: ${amount} each`,
+    eachBuilding: (amount) => t`Each Trattoria or Historic Palace: ${amount}`,
+    buildEvenly: () =>
+      t`Build evenly: first one Trattoria on every property of the group, then the second. After 4 Trattorias comes the Historic Palace. Selling gives back half of the cost.`,
+    buildWhereStopped: () =>
+      t`You can build only on the property where you have just stopped, if you own the whole group. After 4 Trattorias comes the Historic Palace. Selling gives back half of the cost.`,
+    raiseHint: () =>
+      t`Choose the Trattorias to sell and the properties to mortgage: it all happens together. To mortgage a group, first sell all of its Trattorias.`,
+    keepHouse: (name) => t`Keep the Trattoria on ${name}`,
+    housesSold: (n) => plural(n, { one: '# Trattoria sold', other: '# Trattorias sold' }),
+    debtHint: (missing, worth) =>
+      t`You are ${missing} short: sell Trattorias or mortgage. You can raise ${worth} in all.`,
+    salary: (name, amount) => t`${name}: passing Piazza Grande, +${amount}`,
+    inJail: () => t`Stuck in Traffic`,
+    youInJail: () => t`You are Stuck in Traffic`,
+    ownerInJail: () => t`owner Stuck in Traffic: no rent`,
+    noRent: () => t`Stuck in Traffic, no rent to pay`,
+    spared: (name, square, owner) => t`${name}: no rent for ${square}, ${owner} Stuck in Traffic`,
+    jailed: (name) => t`${name}: Stuck in Traffic`,
+    stuck: (name, [a, b]) => t`${name}: dice ${a}+${b}, still Stuck in Traffic`,
+    freed: (name, how) =>
+      how === 'double'
+        ? t`${name}: out of the Traffic with a double`
+        : how === 'fee'
+          ? t`${name}: out of the Traffic by paying`
+          : t`${name}: out of the Traffic with the card`,
+    jailFee: () => t`Leaving the Traffic`,
+    freeCards: () => t`City Centre Passes`,
+    freeCardsCount: (cards) => t`City Centre Passes: ${cards}`,
+    freeCardsOf: (title) => t`${title}: City Centre Passes`,
+  },
+  errors: {
+    'Sell the houses of the group first': () => t`First sell the Trattorias of the group`,
+    'There are no houses to sell': () => t`There are no Trattorias to sell`,
+    "There's already a hotel": () => t`There is already a Historic Palace`,
+    "You don't have enough money": () => t`You don't have enough Lire`,
+    "There isn't enough money for the trade": () => t`There aren't enough Lire for the trade`,
+  },
+});
+
+const SKINS: Readonly<Record<BoardRentThemeId, BoardRentSkin>> = { classic, sweets, arcade, japan, forest, italy };
 
 /** Games started before the themes have none. */
 export const skinOf = (theme: BoardRentThemeId | undefined) => SKINS[theme ?? 'classic'];

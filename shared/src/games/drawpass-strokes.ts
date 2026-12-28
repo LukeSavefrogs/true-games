@@ -37,6 +37,8 @@ export interface DrawPassPicture {
   author: number;
   text: string | null;
   strokes: DrawPassStroke[];
+  /** Macaron: 0 for the drawing its chain starts from, then the number of the copy. */
+  copy?: number;
 }
 
 /** Drops the points too close to the one before, always keeping the first and, with `end`, the last. */

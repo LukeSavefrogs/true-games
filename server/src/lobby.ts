@@ -116,11 +116,16 @@ export class GameClock {
   }
 }
 
-/** Who won, drew or lost, and the points for a game played for `seconds`. */
-export function awards(result: GameResult, participants: PlayerId[], seconds: number): Award[] {
+/** Who won, drew or lost, and the points for a game played for `seconds` (or `fixed`, the same for everyone). */
+export function awards(
+  result: GameResult,
+  participants: PlayerId[],
+  seconds: number,
+  fixed: number | null = null,
+): Award[] {
   return participants.map((playerId) => {
     const outcome: Outcome = result.winners.length === 0 ? 'draw' : result.winners.includes(playerId) ? 'win' : 'loss';
-    return { playerId, outcome, points: pointsFor(outcome, seconds) };
+    return { playerId, outcome, points: fixed ?? pointsFor(outcome, seconds) };
   });
 }
 
@@ -810,7 +815,8 @@ export class Lobby {
       this.hooks.changed(room);
       return null;
     }
-    const error = this.unplayable(room);
+    // Back in the lobby the host can still pick a mode for the players left.
+    const error = this.unplayable(room, undefined);
     if (error) return error;
     room.rematch.add(playerId);
     if (room.players.every((p) => room.rematch.has(p.id))) this.interrupt(room);
@@ -818,17 +824,17 @@ export class Lobby {
     return null;
   }
 
-  /** Why the room's players can't start a game, or null. */
-  private unplayable(room: Room): string | null {
+  /** Why the room's players can't start a game with `options` (undefined: with any), or null. */
+  private unplayable(room: Room, options: GameOptions | undefined): string | null {
     if (room.players.length < room.minPlayers) {
       // Every game starts with 2 players: a generic message for any other minimum.
       return room.minPlayers === 2 ? msg('At least 2 players are needed') : msg('Not enough players');
     }
-    return room.game.checkPlayers?.(room.players.length) ?? null;
+    return room.game.checkPlayers?.(room.players.length, options) ?? null;
   }
 
   private begin(room: Room): string | null {
-    const invalid = this.unplayable(room);
+    const invalid = this.unplayable(room, room.options);
     if (invalid) return invalid;
     // Each rematch changes who starts.
     const ids = room.players.map((p) => p.id);
@@ -899,7 +905,7 @@ export class Lobby {
     if (room.result) {
       room.status = 'finished';
       const seconds = room.clock.seconds;
-      const list = awards(room.result, room.game.participants(room.state), seconds);
+      const list = awards(room.result, room.game.participants(room.state), seconds, room.game.points?.(room.state));
       room.awarded = Object.fromEntries(list.map((a) => [a.playerId, a.points]));
       this.hooks.finished(room, list, seconds);
       if (room.marathon) this.marathonGameOver(room, room.marathon, list, seconds);

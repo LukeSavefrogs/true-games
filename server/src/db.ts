@@ -690,6 +690,7 @@ export async function syncMissions(
       won: soloResults.won,
       score: soloResults.score,
       seconds: soloResults.seconds,
+      cleared: soloResults.cleared,
       playedAt: soloResults.playedAt,
     })
     .from(soloResults)
