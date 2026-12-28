@@ -116,11 +116,6 @@ msgstr "You need to log in to customize your profile"
 
 #. js-lingui-explicit-id
 #: ../server/src/auth.ts
-msgid "Unknown title"
-msgstr "Unknown title"
-
-#. js-lingui-explicit-id
-#: ../server/src/auth.ts
 msgid "Unknown frame"
 msgstr "Unknown frame"
 
@@ -4982,56 +4977,6 @@ msgstr "Game over"
 
 #. js-lingui-explicit-id
 #: ../shared/src/rewards.ts
-msgid "Apprentice"
-msgstr "Apprentice"
-
-#. js-lingui-explicit-id
-#: ../shared/src/rewards.ts
-msgid "Challenger"
-msgstr "Challenger"
-
-#. js-lingui-explicit-id
-#: ../shared/src/rewards.ts
-msgid "Veteran"
-msgstr "Veteran"
-
-#. js-lingui-explicit-id
-#: ../shared/src/rewards.ts
-msgid "Strategist"
-msgstr "Strategist"
-
-#. js-lingui-explicit-id
-#: ../shared/src/rewards.ts
-msgid "Champion"
-msgstr "Champion"
-
-#. js-lingui-explicit-id
-#: ../shared/src/rewards.ts
-msgid "Maestro"
-msgstr "Maestro"
-
-#. js-lingui-explicit-id
-#: ../shared/src/rewards.ts
-msgid "Grandmaster"
-msgstr "Grandmaster"
-
-#. js-lingui-explicit-id
-#: ../shared/src/rewards.ts
-msgid "Legend"
-msgstr "Legend"
-
-#. js-lingui-explicit-id
-#: ../shared/src/rewards.ts
-msgid "Myth"
-msgstr "Myth"
-
-#. js-lingui-explicit-id
-#: ../shared/src/rewards.ts
-msgid "Immortal"
-msgstr "Immortal"
-
-#. js-lingui-explicit-id
-#: ../shared/src/rewards.ts
 msgid "Wood"
 msgstr "Wood"
 
@@ -5977,32 +5922,20 @@ msgid "Left the room"
 msgstr "Left the room"
 
 #: src/components/RewardPicker.tsx
-msgid "Titles and frames"
-msgstr "Titles and frames"
+msgid "Frames"
+msgstr "Frames"
 
 #: src/components/RewardPicker.tsx
 msgid "You unlocked everything: you're a legend!"
 msgstr "You unlocked everything: you're a legend!"
 
 #: src/components/RewardPicker.tsx
-msgid "Level up to unlock a title and a frame at each milestone: mix and match them as you like."
-msgstr "Level up to unlock a title and a frame at each milestone: mix and match them as you like."
+msgid "Level up to unlock a new frame for your avatar at each milestone."
+msgstr "Level up to unlock a new frame for your avatar at each milestone."
 
 #: src/components/RewardPicker.tsx
 msgid "The next one at level {level}."
 msgstr "The next one at level {level}."
-
-#: src/components/RewardPicker.tsx
-msgid "Title"
-msgstr "Title"
-
-#: src/components/RewardPicker.tsx
-msgid "None"
-msgstr "None"
-
-#: src/components/RewardPicker.tsx
-msgid "Frame"
-msgstr "Frame"
 
 #: src/components/RewardPicker.tsx
 msgctxt "feminine"

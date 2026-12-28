@@ -6,13 +6,11 @@ import { findGame } from '../games';
 import { tr } from '../i18n';
 import { Avatar } from './Avatar';
 import { LevelBar } from './Level';
-import { PlayerTitle } from './PlayerTitle';
 import { ShareProfile } from './ShareProfile';
 
 interface Props {
   name: string;
   avatar: string | null;
-  title: string | null;
   frame: string | null;
   /** null while loading. */
   total: PlayerStats['total'] | null;
@@ -32,7 +30,6 @@ interface Props {
 export function ProfileCard({
   name,
   avatar,
-  title,
   frame,
   total,
   unranked,
@@ -51,7 +48,6 @@ export function ProfileCard({
           {name}
           {nameAction}
         </h1>
-        <PlayerTitle id={title} className="profile-title" />
         <p className="muted">
           {!total
             ? '\u00a0'
