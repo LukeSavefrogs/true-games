@@ -3,7 +3,7 @@ import { installAudio } from './engine';
 import { installMusic } from './music';
 import { playSound } from './sfx';
 
-export { playSound, type SoundName } from './sfx';
+export { loadSounds, playSound, type SoundName } from './sfx';
 export { setAudioSettings, useAudioSettings, type AudioSettings } from './settings';
 
 /** Buttons that tick when pressed. */

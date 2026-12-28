@@ -104,7 +104,6 @@ function Profile({ account }: { account: Account }) {
         <ProfileCard
           name={account.username}
           avatar={account.avatar}
-          title={account.title}
           frame={account.frame}
           total={stats?.total ?? null}
           unranked={

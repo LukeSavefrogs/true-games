@@ -167,8 +167,8 @@ interface RoomMatch {
   forfeit: boolean;
 }
 
-/** Guests: no avatar, title or frame. */
-const NO_LOOK: PlayerLook = { avatar: null, title: null, frame: null };
+/** Guests: no avatar or frame. */
+const NO_LOOK: PlayerLook = { avatar: null, frame: null };
 
 /**
  * A room saved when the server shuts down (e.g. a deploy), to be restored
@@ -311,7 +311,7 @@ export class Room {
       code: this.code,
       gameId: this.gameId,
       hostId: this.hostId,
-      players: this.players.map(({ id, name, avatar, title, frame, tab }) => ({ id, name, avatar, title, frame, tab })),
+      players: this.players.map(({ id, name, avatar, frame, tab }) => ({ id, name, avatar, frame, tab })),
       status: this.status,
       state: this.state,
       result: this.result,
@@ -340,7 +340,6 @@ export class Room {
         id: p.id,
         name: p.name,
         avatar: p.avatar,
-        title: p.title,
         frame: p.frame,
         connected: p.socketId !== null,
       })),
@@ -639,6 +638,17 @@ export class Lobby {
     this.leave(playerId);
     this.addPlayer(room, playerId, socketId, name, look, tab);
     return ok(room);
+  }
+
+  /** Changes how a player looks in their room and in the tournaments they entered. */
+  setLook(playerId: PlayerId, look: Partial<PlayerLook>) {
+    for (const room of this.rooms.values()) {
+      const shown = [room.player(playerId), room.tournament?.entrants.find((p) => p.id === playerId)];
+      const seen = shown.filter((p) => p !== undefined);
+      if (seen.length === 0) continue;
+      for (const p of seen) Object.assign(p, look);
+      this.hooks.changed(room);
+    }
   }
 
   watch(socketId: string, code: unknown): Result<Room> {
@@ -958,7 +968,7 @@ export class Lobby {
     if (room.hostId !== playerId) return msg('Only the host can start the tournament');
     if (room.players.length < t.size) return msg("The tournament isn't full yet");
     const players = shuffle(room.players);
-    t.entrants = players.map(({ id, name, avatar, title, frame }) => ({ id, name, avatar, title, frame }));
+    t.entrants = players.map(({ id, name, avatar, frame }) => ({ id, name, avatar, frame }));
     t.bracket = newBracket(players.map((p) => p.id));
     room.players = [];
     room.status = 'playing';
@@ -1296,7 +1306,7 @@ export class Lobby {
     room.rematch.clear();
     // Only who played the game: someone who joined after it and left again isn't listed.
     if ((room.status === 'finished' || out) && !room.marathon && room.game.participants(room.state).includes(id)) {
-      room.gone.push({ id, name: p.name, avatar: p.avatar, title: p.title, frame: p.frame });
+      room.gone.push({ id, name: p.name, avatar: p.avatar, frame: p.frame });
     }
     room.partners = room.partners.filter((pair) => !pair.includes(id));
     this.playerRoom.delete(id);

@@ -4,7 +4,6 @@ import { Crown, WifiOff } from 'lucide-react';
 import type { CSSProperties, ReactNode } from 'react';
 import { Avatar } from './Avatar';
 import { Dialog } from './Dialog';
-import { PlayerTitle } from './PlayerTitle';
 import './playerDialog.css';
 
 export interface ShownPlayer extends Partial<Omit<PlayerInfo, 'name'>> {
@@ -42,7 +41,6 @@ export function PlayerDialog({
               {player.you && player.name !== t`You` && <small> {t`(you)`}</small>}
               {player.host && <Crown size={16} className="crown" aria-label={t`Host`} />}
             </h2>
-            <PlayerTitle id={player.title} />
             {player.connected === false && (
               <span className="muted with-icon">
                 <WifiOff size={14} /> {t`Disconnected`}

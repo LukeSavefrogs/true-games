@@ -65,11 +65,11 @@ I giochi in singolo (Snake, 2048, Gioco del 15) girano solo sul dispositivo: nie
 - Per missioni e record aggiungi il gioco a `SOLO_RULES` (`shared/src/solo.ts`), `SOLO_MISSIONS` (`shared/src/missions.ts`), `SOLO_TEXTS` (`client/src/components/missionRules.ts`) e `client/src/games/soloRecords.ts`. Il typecheck fallisce se ne manca uno.
 - Un gioco che si può lasciare a metà va elencato in `client/src/games/suspended.ts`, così viene chiuso quando il giocatore inizia un'altra partita.
 
-## Avatar, titoli e cornici
+## Avatar e cornici
 
 - **Avatar**: aggiungi una riga in `shared/src/avatars.ts`, poi in `client/src/components/Avatar.tsx` importa il disegno (`~icons/noto/<nome>`, nomi su [Iconify](https://icon-sets.iconify.design/noto/)) e aggiungilo a `LOOKS`.
-- **Titoli e cornici**: sono in `shared/src/rewards.ts`, uno per ogni traguardo di livello.
+- **Cornici**: sono in `shared/src/rewards.ts`, una per ogni traguardo di livello.
 
 ## Cose da non cambiare
 
-Gli id salvati nel database non vanno mai rinominati né riusati: id dei giochi, delle missioni, degli avatar, dei titoli e delle cornici.
+Gli id salvati nel database non vanno mai rinominati né riusati: id dei giochi, delle missioni, degli avatar e delle cornici.

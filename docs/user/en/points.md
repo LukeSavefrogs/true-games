@@ -18,11 +18,11 @@ In DrawPass in Macaron mode, everyone gets 5 points for each turn, however long 
 
 If nobody moves for 2 minutes, the time stops counting until the next move.
 
-## Levels, titles and frames
+## Levels and frames
 
 Points raise your level. Level 2 needs 25 points, level 5 needs 400, level 10 needs 2025.
 
-Levels 5, 10, 25, 50, 100, 250, 500, 1000, 2500 and 5000 each unlock a title and a frame for your avatar. Choose them in your profile, under **Titles and frames**. Others see them in the leaderboard and in rooms.
+Levels 5, 10, 25, 50, 100, 250, 500, 1000, 2500 and 5000 each unlock a frame for your avatar. You wear the new one as soon as you unlock it, and you can switch to any other you unlocked in your profile, under **Frames**. Others see it in the leaderboard and in rooms.
 
 ## Missions
 
@@ -45,4 +45,4 @@ Choose your avatar in the profile. Five are free; the others unlock by playing o
 
 ## Leaderboard
 
-The **Leaderboard** ranks the players with an account, overall or by game, except those with an [invisible profile](account.md#profile-visibility). The **Friends** tab shows only you and your friends. The **Record** tab shows the best single-player results, by game and level.
+The **Leaderboard** ranks the players with an account, overall or by game. The **Friends** tab shows only you and your friends. The **Record** tab shows the best single-player results, by game and level.

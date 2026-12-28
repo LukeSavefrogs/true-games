@@ -137,7 +137,7 @@ export function LeaderboardPage() {
                     <tr key={r.playerId} className={r.playerId === stats?.playerId ? 'me' : ''}>
                       <td>{i < 3 ? <Medal size={20} className={`medal medal-${i + 1}`} /> : i + 1}</td>
                       <td>
-                        <PlayerCell name={r.name} avatar={r.avatar} frame={r.frame} level={r.level} title={r.title} />
+                        <PlayerCell name={r.name} avatar={r.avatar} frame={r.frame} level={r.level} />
                       </td>
                       <td>
                         <b>{r.points}</b>

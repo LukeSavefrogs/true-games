@@ -151,7 +151,7 @@ export function RecordsBoard() {
                 <tr key={r.playerId} className={r.name === account?.username ? 'me' : ''}>
                   <td>{place <= 3 ? <Medal size={20} className={`medal medal-${place}`} /> : place}</td>
                   <td>
-                    <PlayerCell name={r.name} avatar={r.avatar} frame={r.frame} level={r.level} title={r.title} />
+                    <PlayerCell name={r.name} avatar={r.avatar} frame={r.frame} level={r.level} />
                   </td>
                   <td>
                     <b>{formatRecord(gameId, r.value)}</b>

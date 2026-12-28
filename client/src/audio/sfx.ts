@@ -64,10 +64,18 @@ const SOUNDS = {
   /** Board Rent: money paid or received, a house or hotel built. */
   coin: files('coin-1', 'coin-2', 'coin-3'),
   hammer: files('hammer'),
-  /** Board Rent, arcade theme: a trade made, a player bankrupt. */
+} satisfies Record<string, string[]>;
+
+/**
+ * Sounds of the Board Rent themes, downloaded only when a game needs them (see
+ * `loadSounds`). Their files start with the name of the theme: `vite.config.ts`
+ * uses it to leave them out of the first download.
+ */
+const THEME_SOUNDS = {
+  /** Arcade: a trade made, a player bankrupt. */
   arcadeTrade: files('arcade-trade'),
   arcadeBankrupt: files('arcade-bankrupt'),
-  /** Board Rent, Italy theme: a jump, a building, a trade, bankrupt, the salary, Stuck in Traffic. */
+  /** Italy: a jump, a building, a trade, bankrupt, the salary, Stuck in Traffic. */
   italyJump: files('italy-jump'),
   italyBuild: files('italy-build'),
   italyTrade: files('italy-trade'),
@@ -76,7 +84,12 @@ const SOUNDS = {
   italyJailed: files('italy-jailed'),
 } satisfies Record<string, string[]>;
 
-export type SoundName = keyof typeof SOUNDS;
+const ALL_SOUNDS = { ...SOUNDS, ...THEME_SOUNDS };
+
+export type SoundName = keyof typeof ALL_SOUNDS;
+
+/** Files to download: the common ones, then those a game asks for. */
+const wanted = new Set<string>(Object.values(SOUNDS).flat());
 
 const buffers = new Map<string, AudioBuffer>();
 /** Downloads in progress: a failed one is tried again later. */
@@ -90,7 +103,7 @@ const loading = new Set<string>();
 function preload() {
   const e = running();
   if (!e) return;
-  for (const url of new Set(Object.values(SOUNDS).flat())) {
+  for (const url of wanted) {
     if (buffers.has(url) || loading.has(url)) continue;
     loading.add(url);
     void loadBuffer(e.ctx, url)
@@ -100,6 +113,12 @@ function preload() {
   }
 }
 onAudioState(preload);
+
+/** Downloads sounds that aren't loaded at the start, now or as soon as the audio is unlocked. */
+export function loadSounds(names: Iterable<SoundName>) {
+  for (const name of names) for (const url of ALL_SOUNDS[name]) wanted.add(url);
+  preload();
+}
 
 /** Repeated sounds: a slightly different pitch every time, so they don't sound mechanical. */
 const VARIED = new Set<SoundName>(['card', 'step', 'puck', 'eat', 'wood', 'coin', 'hammer']);
@@ -118,10 +137,10 @@ export function playSound(name: SoundName, delayMs = 0, volume = 1) {
   const e = running();
   const s = getAudioSettings();
   if (!e || s.muted || !s.sfx || s.sfxVolume === 0) return;
-  const takes = SOUNDS[name];
+  const takes = ALL_SOUNDS[name];
   const buffer = buffers.get(randomItem(takes));
   if (!buffer) {
-    preload();
+    loadSounds([name]);
     return;
   }
   const t = e.ctx.currentTime + Math.max(0, delayMs) / 1000 + 0.005;

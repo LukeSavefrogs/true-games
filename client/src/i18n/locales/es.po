@@ -116,11 +116,6 @@ msgstr "Tienes que iniciar sesión para personalizar el perfil"
 
 #. js-lingui-explicit-id
 #: ../server/src/auth.ts
-msgid "Unknown title"
-msgstr "Título desconocido"
-
-#. js-lingui-explicit-id
-#: ../server/src/auth.ts
 msgid "Unknown frame"
 msgstr "Marco desconocido"
 
@@ -4982,56 +4977,6 @@ msgstr "Fin de la partida"
 
 #. js-lingui-explicit-id
 #: ../shared/src/rewards.ts
-msgid "Apprentice"
-msgstr "Aprendiz"
-
-#. js-lingui-explicit-id
-#: ../shared/src/rewards.ts
-msgid "Challenger"
-msgstr "Retador"
-
-#. js-lingui-explicit-id
-#: ../shared/src/rewards.ts
-msgid "Veteran"
-msgstr "Veterano"
-
-#. js-lingui-explicit-id
-#: ../shared/src/rewards.ts
-msgid "Strategist"
-msgstr "Estratega"
-
-#. js-lingui-explicit-id
-#: ../shared/src/rewards.ts
-msgid "Champion"
-msgstr "Campeón"
-
-#. js-lingui-explicit-id
-#: ../shared/src/rewards.ts
-msgid "Maestro"
-msgstr "Maestro"
-
-#. js-lingui-explicit-id
-#: ../shared/src/rewards.ts
-msgid "Grandmaster"
-msgstr "Gran Maestro"
-
-#. js-lingui-explicit-id
-#: ../shared/src/rewards.ts
-msgid "Legend"
-msgstr "Leyenda"
-
-#. js-lingui-explicit-id
-#: ../shared/src/rewards.ts
-msgid "Myth"
-msgstr "Mito"
-
-#. js-lingui-explicit-id
-#: ../shared/src/rewards.ts
-msgid "Immortal"
-msgstr "Inmortal"
-
-#. js-lingui-explicit-id
-#: ../shared/src/rewards.ts
 msgid "Wood"
 msgstr "Madera"
 
@@ -5977,32 +5922,20 @@ msgid "Left the room"
 msgstr "Ha salido de la sala"
 
 #: src/components/RewardPicker.tsx
-msgid "Titles and frames"
-msgstr "Títulos y marcos"
+msgid "Frames"
+msgstr "Marcos"
 
 #: src/components/RewardPicker.tsx
 msgid "You unlocked everything: you're a legend!"
 msgstr "Lo has desbloqueado todo: ¡eres una leyenda!"
 
 #: src/components/RewardPicker.tsx
-msgid "Level up to unlock a title and a frame at each milestone: mix and match them as you like."
-msgstr "Al subir de nivel desbloqueas un título y un marco en cada meta: combínalos como quieras."
+msgid "Level up to unlock a new frame for your avatar at each milestone."
+msgstr "Al subir de nivel desbloqueas un marco nuevo para tu avatar en cada meta."
 
 #: src/components/RewardPicker.tsx
 msgid "The next one at level {level}."
 msgstr "El siguiente en el nivel {level}."
-
-#: src/components/RewardPicker.tsx
-msgid "Title"
-msgstr "Título"
-
-#: src/components/RewardPicker.tsx
-msgid "None"
-msgstr "Ninguno"
-
-#: src/components/RewardPicker.tsx
-msgid "Frame"
-msgstr "Marco"
 
 #: src/components/RewardPicker.tsx
 msgctxt "feminine"

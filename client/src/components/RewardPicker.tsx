@@ -1,13 +1,12 @@
 import { ph, t } from '@lingui/core/macro';
-import { FRAMES, TITLES, isRewardUnlocked, nextRewardLevel, type Account } from '@veroplay/shared';
+import { FRAMES, isRewardUnlocked, nextRewardLevel, type Account } from '@veroplay/shared';
 import { Check, Lock } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { Choice, type ChoiceOption } from './ui/Choice';
 import { tError, tr } from '../i18n';
-import { changeReward } from '../net/account';
+import { changeFrame } from '../net/account';
 import { Avatar } from './Avatar';
 import { CollapsibleCard } from './CollapsibleCard';
-import { PlayerTitle } from './PlayerTitle';
 
 interface Props {
   account: Account;
@@ -15,19 +14,19 @@ interface Props {
   level: number | null;
 }
 
-/** Titles and frames unlocked by level: wear any title with any frame. */
+/** Avatar frames unlocked by level. */
 export function RewardPicker({ account, level }: Props) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const lv = level ?? 0;
-  const unlocked = TITLES.filter((r) => isRewardUnlocked(r, lv)).length;
+  const unlocked = FRAMES.filter((r) => isRewardUnlocked(r, lv)).length;
   const next = level === null ? null : nextRewardLevel(level);
 
-  async function wear(kind: 'title' | 'frame', id: string | null) {
-    if (id === account[kind]) return;
+  async function wear(id: string | null) {
+    if (id === account.frame) return;
     setBusy(true);
     setError(null);
-    const res = await changeReward(kind, id);
+    const res = await changeFrame(id);
     setBusy(false);
     if (!res.ok) setError(tError(res));
   }
@@ -37,49 +36,25 @@ export function RewardPicker({ account, level }: Props) {
   return (
     <CollapsibleCard
       id="rewards"
-      className="avatar-section reward-section"
+      className="avatar-section"
       title={
         <>
-          {t`Titles and frames`}{' '}
-          <small className="muted">{t`${ph({ n: unlocked })}/${ph({ total: TITLES.length })} unlocked`}</small>
+          {t`Frames`}{' '}
+          <small className="muted">{t`${ph({ n: unlocked })}/${ph({ total: FRAMES.length })} unlocked`}</small>
         </>
       }
     >
       <p className="hint">
         {next === null && level !== null
           ? t`You unlocked everything: you're a legend!`
-          : t`Level up to unlock a title and a frame at each milestone: mix and match them as you like.`}
+          : t`Level up to unlock a new frame for your avatar at each milestone.`}
         {next !== null && ` ${t`The next one at level ${ph({ level: next })}.`}`}
       </p>
       {error && <p className="error">{error}</p>}
 
-      <h3 className="reward-heading">{t`Title`}</h3>
-      <Choice
-        className="avatar-picker title-picker"
-        label={t`Title`}
-        disabled={busy}
-        options={[
-          option(null, account.title === null, false, <span className="player-title">{t`None`}</span>),
-          ...TITLES.map((r) =>
-            option(
-              r.id,
-              account.title === r.id,
-              !isRewardUnlocked(r, lv),
-              <>
-                <PlayerTitle id={r.id} />
-                <small>{lockedHint(r.level)}</small>
-              </>,
-            ),
-          ),
-        ]}
-        value={account.title ?? ''}
-        onChange={(id) => void wear('title', id || null)}
-      />
-
-      <h3 className="reward-heading">{t`Frame`}</h3>
       <Choice
         className="avatar-picker"
-        label={t`Frame`}
+        label={t`Frames`}
         disabled={busy}
         options={[
           option(
@@ -105,13 +80,13 @@ export function RewardPicker({ account, level }: Props) {
           ),
         ]}
         value={account.frame ?? ''}
-        onChange={(id) => void wear('frame', id || null)}
+        onChange={(id) => void wear(id || null)}
       />
     </CollapsibleCard>
   );
 }
 
-/** A title or a frame to pick, with its mark; null for none. */
+/** A frame to pick, with its mark; null for none. */
 function option(id: string | null, selected: boolean, locked: boolean, content: ReactNode): ChoiceOption<string> {
   return {
     value: id ?? '',

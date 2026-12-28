@@ -23,7 +23,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Board Rent**: new theme, **Retro Arcade**, a dark board with neon lights where you buy the rooms of an arcade, pay in Tokens and build Cabinets and Arcades. The host picks it with **Choose a theme** before the game, and the rules stay the same. Trades and bankruptcies have their own sounds.
 - **Board Rent**: new theme, **Enchanted Forest**, where you walk trails and bridges, pay in Golden Acorns and build Mushroom Cottages and Tree Houses. The host picks it with **Choose a theme** before the game, and the rules stay the same. In the middle of the board stands an old oak, with fireflies around it.
 - **Board Rent**: new theme, **Italy**, where you travel from Village Lane to the Colosseum, pay with Lire and build Trattorias and Historic Palaces. The host picks it with **Choose a theme** before the game, and the rules stay the same. The board shows a village on the hills, where the sun goes down as the turns go by, and the cards look like old train tickets and postcards. The streets have old enamelled signs, and the contracts look like stamped deeds. You hear train whistles, church bells and car horns.
-- **Profile visibility**: choose who can find you, in the profile. **Private** hides you from the search and hides your page, **Invisible** also takes you out of every leaderboard, where only you see the place you would have. Profiles stay **Public** until you change it.
+- **Profile visibility**: choose who can find you, in the profile. **Private** hides you from the search and hides your page, but you stay in the leaderboard. Profiles stay **Public** until you change it.
 - **Unavailable**: a new switch in the profile, to play without being disturbed. Your friends see **Unavailable** in red instead of whether you're online or in a game, and nobody can send you invites or friend requests. It turns off when you close the site.
 - **Friends**: when a friend is **In a game**, the name of the game is next to their status in the list.
 - **Change host**: whoever hosts a room can pass the role to another player, who then chooses the rules and starts the game. While you wait for the game, tap the crown next to their name.
@@ -54,6 +54,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Solitaire**: with **Auto-complete** the cards now fly to the foundations one by one, before the result appears.
 - **Air Hockey**: the table is livelier, with a trail behind the puck in the color of who hit it last, sparks at every hit, rails that light up and a burst on every goal, with the new score written in the style of the table, from a neon sign to the scoreboard of a stadium. Each table has its own sparks too, from blades of grass to drops of paint. If your device is set to reduce motion, the effects stay off.
 - **Air Hockey**: the table is bigger, above all on phones, where it fills the screen and is all in sight without scrolling. Against the CPU, the button to change the options is now on the line below the table.
+- **Frames**: when you level up and unlock a new one, you wear it right away, even if you had chosen another. You can still change it in the profile.
+
+### Removed
+
+- **Titles**: players no longer have a title next to their name, because it said the same as the level. The ones you unlocked are gone, while your level and frames stay.
 
 ### Fixed
 
@@ -72,6 +77,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Spectator screen**: the result shows when the last move ends, instead of giving it away before.
 - **Scores and winners**: the score of games on one device and the highlighted winner no longer change before the last move ends, for example in Ludo, Game of the Goose, Habanero and Solitaire.
 - **Game catalogue**: the filter for 1 player now also shows the games you can play against the CPU, such as Chess and Farkle.
+- **Board Rent**: when a player goes to prison you hear only the sound of the prison, no longer on top of the pawn's.
 
 ## [0.13.0] - 2026-12-21
 

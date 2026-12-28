@@ -15,7 +15,7 @@ The [`game-sounds` skill](../../../.claude/skills/game-sounds/SKILL.md) lists ev
    ```
 
 3. Add its line to `CREDITS.md`.
-4. Add it to `SOUNDS` in `client/src/audio/sfx.ts` and play it with `playSound('name')`.
+4. Add it to `SOUNDS` in `client/src/audio/sfx.ts` and play it with `playSound('name')`. A sound of a single Board Rent theme goes in `THEME_SOUNDS` instead, with the theme's name at the start of the file (`italy-jump.mp3`): it's downloaded only by who plays with that theme.
 5. Run the check:
 
    ```sh

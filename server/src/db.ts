@@ -14,6 +14,7 @@ import {
   dayOf,
   evaluateMissions,
   fitSoloBudget,
+  frameGained,
   isDailyId,
   levelFor,
   msg,
@@ -33,6 +34,7 @@ import {
   type MissionStatus,
   type Outcome,
   type PlayerId,
+  type PlayerLook,
   type PlayerStats,
   type SoloResult,
   type Progress,
@@ -293,16 +295,20 @@ export async function recordGame(
     .insert(players)
     .values(outcomes.map(({ playerId, name }) => ({ id: playerId, name, createdAt: playedAt })))
     .onConflictDoNothing({ target: players.id });
-  await db.insert(results).values(
-    outcomes.map(({ playerId, outcome, points }) => ({
-      gameId,
-      playerId,
-      outcome,
-      points,
-      seconds,
-      playedAt,
-      options: rules,
-    })),
+  await equippingRewards(
+    outcomes.map((o) => o.playerId),
+    () =>
+      db.insert(results).values(
+        outcomes.map(({ playerId, outcome, points }) => ({
+          gameId,
+          playerId,
+          outcome,
+          points,
+          seconds,
+          playedAt,
+          options: rules,
+        })),
+      ),
   );
   return playedAt;
 }
@@ -318,7 +324,9 @@ export async function recordBonus(playerId: PlayerId, name: string, id: string, 
     .insert(players)
     .values({ id: playerId, name, createdAt: completedAt })
     .onConflictDoNothing({ target: players.id });
-  await db.insert(missionRewards).values({ playerId, missionId: id, points, completedAt }).onConflictDoNothing();
+  await equippingRewards([playerId], () =>
+    db.insert(missionRewards).values({ playerId, missionId: id, points, completedAt }).onConflictDoNothing(),
+  );
 }
 
 /** Total points of some players: their games plus their missions' bonus. */
@@ -339,6 +347,43 @@ async function totalPoints(ids: PlayerId[]): Promise<Map<PlayerId, number>> {
   return totals;
 }
 
+type Rewards = Pick<PlayerLook, 'frame'>;
+
+let rewardsEquipped: (id: PlayerId, rewards: Rewards) => void = () => {};
+/** Calls `listener` when an account levels up and wears what it just unlocked. */
+export function onRewardsEquipped(listener: typeof rewardsEquipped) {
+  rewardsEquipped = listener;
+}
+
+/**
+ * Runs `award`, which gives points to these players, then equips the frame of
+ * the milestone it made each account reach, over the one they chose.
+ * The levels are read around the write, so of two awards at the same time at
+ * least one sees the milestone. The points matter more: a failure here is only
+ * logged.
+ */
+async function equippingRewards(ids: PlayerId[], award: () => PromiseLike<unknown>) {
+  const failed = (e: unknown) => {
+    console.error('Equipping rewards failed', e);
+    return null;
+  };
+  const before = await totalPoints(ids).catch(failed);
+  await award();
+  if (!before) return;
+  try {
+    const after = await totalPoints(ids);
+    for (const id of ids) {
+      const frame = frameGained(levelFor(before.get(id) ?? 0), levelFor(after.get(id) ?? 0));
+      if (!frame) continue;
+      // Guests have no row here: they wear nothing.
+      const worn = await db.update(users).set({ frame }).where(eq(users.id, id)).returning({ id: users.id });
+      if (worn.length > 0) rewardsEquipped(id, { frame });
+    }
+  } catch (e) {
+    failed(e);
+  }
+}
+
 /**
  * Ranking of registered players only: guests' results are kept but not ranked.
  * The overall one adds the missions' bonus; a game's one counts that game only.
@@ -356,7 +401,6 @@ export async function leaderboard(gameId: string | null, limit = 50, only?: stri
       playerId: users.id,
       name: users.username,
       avatar: users.avatar,
-      title: users.title,
       frame: users.frame,
       ...s,
       points,
@@ -371,7 +415,7 @@ export async function leaderboard(gameId: string | null, limit = 50, only?: stri
         only ? inArray(users.id, only) : undefined,
       ),
     )
-    .groupBy(users.id, users.username, users.avatar, users.title, users.frame)
+    .groupBy(users.id, users.username, users.avatar, users.frame)
     .orderBy(desc(points), desc(s.wins), asc(users.username))
     .limit(limit);
   if (only) {
@@ -379,7 +423,7 @@ export async function leaderboard(gameId: string | null, limit = 50, only?: stri
     const missing = only.filter((id) => !ranked.has(id));
     const unranked = missing.length
       ? await db
-          .select({ id: users.id, name: users.username, avatar: users.avatar, title: users.title, frame: users.frame })
+          .select({ id: users.id, name: users.username, avatar: users.avatar, frame: users.frame })
           .from(users)
           .where(and(inRankings(), inArray(users.id, missing)))
       : [];
@@ -389,7 +433,6 @@ export async function leaderboard(gameId: string | null, limit = 50, only?: stri
         playerId: u.id,
         name: u.name,
         avatar: u.avatar,
-        title: u.title,
         frame: u.frame,
         points: 0,
         wins: 0,
@@ -443,7 +486,6 @@ export async function soloRecords(
         playerId: users.id,
         name: users.username,
         avatar: users.avatar,
-        title: users.title,
         frame: users.frame,
         value: best.value,
         playedAt: firstAt,
@@ -453,7 +495,7 @@ export async function soloRecords(
       // The games that reached the record, for when it was first reached.
       .innerJoin(soloResults, and(eq(soloResults.playerId, best.playerId), games, sql`${column} = ${best.value}`))
       .where(and(inRankings(), only ? inArray(users.id, only) : undefined))
-      .groupBy(users.id, users.username, users.avatar, users.title, users.frame, sql`${best.value}`)
+      .groupBy(users.id, users.username, users.avatar, users.frame, sql`${best.value}`)
       .orderBy(byScore ? desc(best.value) : asc(best.value), asc(firstAt), asc(users.username))
       .limit(limit);
     rows = rows.map((r) => ({ ...r, value: Number(r.value) }));
@@ -577,7 +619,6 @@ export async function publicProfile(username: string, viewer?: PlayerId): Promis
       id: users.id,
       name: users.username,
       avatar: users.avatar,
-      title: users.title,
       frame: users.frame,
       createdAt: users.createdAt,
     })
@@ -707,11 +748,13 @@ export async function syncMissions(
   const fresh = missions.filter((m) => m.done && !recorded.has(m.id));
   if (fresh.length > 0) {
     const completedAt = now();
-    await db
-      .insert(missionRewards)
-      .values(fresh.map((m) => ({ playerId: id, missionId: m.id, points: m.reward, completedAt })))
-      // Another sync may have just recorded them: each is rewarded once.
-      .onConflictDoNothing();
+    await equippingRewards([id], () =>
+      db
+        .insert(missionRewards)
+        .values(fresh.map((m) => ({ playerId: id, missionId: m.id, points: m.reward, completedAt })))
+        // Another sync may have just recorded them: each is rewarded once.
+        .onConflictDoNothing(),
+    );
   }
   return { missions, completed: fresh.map((m) => m.id) };
 }
@@ -951,7 +994,6 @@ const accountColumns = {
   username: users.username,
   email: users.email,
   avatar: users.avatar,
-  title: users.title,
   frame: users.frame,
   lang: users.lang,
   visibility: users.visibility,
@@ -1008,7 +1050,7 @@ export async function accountTaken(username: string, email: string) {
 
 /** Creates the account and logs this device in. */
 export async function createAccount(
-  account: Omit<AccountRecord, 'avatar' | 'title' | 'frame' | 'visibility' | 'createdAt' | 'emailVerified'>,
+  account: Omit<AccountRecord, 'avatar' | 'frame' | 'visibility' | 'createdAt' | 'emailVerified'>,
   tokenHash: string,
 ): Promise<Account> {
   const createdAt = now();
@@ -1033,7 +1075,6 @@ export async function createAccount(
     username: account.username,
     email: account.email,
     avatar: null,
-    title: null,
     frame: null,
     lang: account.lang,
     visibility: 'public',
@@ -1065,12 +1106,9 @@ export async function setAvatar(id: string, avatar: string | null) {
   await db.update(users).set({ avatar }).where(eq(users.id, id));
 }
 
-/** Equips a title or a frame (null for none); the caller checks it is unlocked. */
-export async function setReward(id: string, kind: 'title' | 'frame', reward: string | null) {
-  await db
-    .update(users)
-    .set({ [kind]: reward })
-    .where(eq(users.id, id));
+/** Equips a frame (null for none); the caller checks it is unlocked. */
+export async function setFrame(id: string, frame: string | null) {
+  await db.update(users).set({ frame }).where(eq(users.id, id));
 }
 
 export async function addSession(tokenHash: string, userId: string) {
