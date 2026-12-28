@@ -31,3 +31,11 @@ Every sound here is in the public domain ([CC0 1.0](https://creativecommons.org/
 | `italy-bankrupt.mp3` | [1 church bell](https://bigsoundbank.com/s0830.html) by Joseph Sardin (shortened) |
 | `italy-salary.mp3` | [4 church bells](https://bigsoundbank.com/s0829.html) by Joseph Sardin (shortened) |
 | `italy-jailed.mp3` | [Car Honking at 90 km/h #3](https://bigsoundbank.com/s3438.html) by Joseph Sardin & Axeline T. (shortened) |
+| `forest-web.mp3` | [Miscanthus sinensis #1](https://bigsoundbank.com/s1811.html) by Joseph Sardin (shortened) |
+| `forest-water.mp3` | [Water blop #1](https://bigsoundbank.com/s3427.html) by Joseph Sardin & Axeline T. (shortened) |
+| `forest-nail.mp3` | [Nail and hammer #1](https://bigsoundbank.com/s0005.html) by Joseph Sardin (two strikes cut from it) |
+| `forest-bird.mp3` | [Flight Bird #1](https://bigsoundbank.com/s2891.html) by Joseph Sardin (shortened) |
+| `forest-leaves.mp3` | [Feet in Leaves #1](https://bigsoundbank.com/s0137.html) by Joseph Sardin (shortened) |
+| `forest-nut.mp3` | [Nutcracker](https://bigsoundbank.com/s0050.html) by Joseph Sardin (shortened) |
+| `forest-bag.mp3` | [Canvas bag on floor](https://bigsoundbank.com/s0576.html) by Joseph Sardin (two drops cut from it) |
+| `forest-crows.mp3` | [Crows #1](https://bigsoundbank.com/s0754.html) by Joseph Sardin (two caws cut from it) |

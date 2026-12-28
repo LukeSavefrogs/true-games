@@ -87,6 +87,15 @@ const THEME_SOUNDS = {
   italyBankrupt: files('italy-bankrupt'),
   italySalary: files('italy-salary'),
   italyJailed: files('italy-jailed'),
+  /** Forest: caught in the web, salary, build, a jump, a purchase, a payment, a trade, bankruptcy. */
+  forestWeb: files('forest-web'),
+  forestWater: files('forest-water'),
+  forestNail: files('forest-nail'),
+  forestBird: files('forest-bird'),
+  forestLeaves: files('forest-leaves'),
+  forestNut: files('forest-nut'),
+  forestBag: files('forest-bag'),
+  forestCrows: files('forest-crows'),
 } satisfies Record<string, string[]>;
 
 const ALL_SOUNDS = { ...SOUNDS, ...THEME_SOUNDS };
@@ -126,7 +135,7 @@ export function loadSounds(names: Iterable<SoundName>) {
 }
 
 /** Repeated sounds: a slightly different pitch every time, so they don't sound mechanical. */
-const VARIED = new Set<SoundName>(['card', 'step', 'puck', 'eat', 'wood', 'coin', 'hammer']);
+const VARIED = new Set<SoundName>(['card', 'step', 'puck', 'eat', 'wood', 'coin', 'hammer', 'forestNail', 'forestNut']);
 
 /** Last time each sound started: the same one twice within MIN_GAP plays once. */
 const lastAt = new Map<SoundName, number>();

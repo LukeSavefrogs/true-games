@@ -602,6 +602,17 @@ const forest = skin('forest', {
   square: (at) => FOREST_SQUARES[at] ?? null,
   jail: Cobweb,
   scene: <ForestScene />,
+  sounds: {
+    jump: { name: 'forestBird' },
+    buy: { name: 'forestLeaves' },
+    salary: { name: 'forestWater' },
+    pay: { name: 'forestNut' },
+    jailed: { name: 'forestWeb' },
+    build: { name: 'forestNail' },
+    sell: { name: 'forestNail' },
+    trade: { name: 'forestBag' },
+    bankrupt: { name: 'forestCrows' },
+  },
   money: (amount) => plural(amount, { one: '# Acorn', other: '# Acorns' }),
   price: (amount) => (
     <span className="br-drops">
