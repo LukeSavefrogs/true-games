@@ -36,7 +36,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 - **Gioco dell'Oca**: l'elenco dei giocatori mostra la casella raggiunta da ognuno. Su computer, o con il telefono in orizzontale, i dadi sono accanto al tabellone, sempre in vista.
 - **Ludo**: su computer, o con il telefono in orizzontale, il dado è accanto al tabellone, sempre in vista.
 - **Change!**: ogni gruppo di carte ha sull'angolo l'avatar del suo giocatore.
-- **Habanero e Scartino**: da 3 giocatori in su il tavolo mostra l'ordine dei turni, a partire da chi sta giocando. In Scartino si inverte quando cambia il senso di gioco. In Habanero, quando apri **Assaggia tu**, leggi a chi passano i turni.
+- **Habanero e Scartino**: da 3 giocatori in su i giocatori sono disposti ad anello: le frecce mostrano l'ordine dei turni e **Dopo** segna chi gioca dopo quello di turno. In Scartino le frecce si girano quando cambia il senso di gioco. In Habanero, quando apri **Assaggia tu**, leggi a chi passano i turni.
 - **Scopa, Domino e Rubamazzo**: il tavolo è come negli altri giochi di carte, con i giocatori sopra e di chi è il turno in alto.
 - **Tastiera e lettori di schermo**: finestre, menu, elenchi e impostazioni si usano tutti senza mouse e senza tocco, e chiudendo una finestra torni dove eri.
 - **Regole dei giochi e impostazioni**: quello che attivi e disattivi ora è un interruttore, e gli elenchi sono uguali su ogni dispositivo.
