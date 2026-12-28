@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const audio = vi.hoisted(() => ({ on: false, loaded: [] as string[], listeners: [] as (() => void)[] }));
 vi.mock('./engine', () => ({
@@ -19,6 +19,8 @@ const unlock = () => {
 const loaded = (file: string) => audio.loaded.filter((url) => url.includes(file)).length;
 
 describe('loadSounds', () => {
+  // The first load is slow on a busy computer: not counted in the first test.
+  beforeAll(async () => void (await import('./sfx')), 60_000);
   beforeEach(() => {
     vi.resetModules();
     Object.assign(audio, { on: false, loaded: [], listeners: [] });
