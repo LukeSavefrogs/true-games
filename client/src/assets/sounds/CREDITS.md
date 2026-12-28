@@ -20,6 +20,6 @@ Every sound here is in the public domain ([CC0 1.0](https://creativecommons.org/
 | `coin-1.mp3` … `coin-3.mp3` | [12 Coin Sound Effects](https://opengameart.org/content/12-coin-sound-effects) by StarNinjas (`coin.1`, `coin.3`, `coin.5`) |
 | `hammer.mp3` | [100 CC0 metal and wood SFX](https://opengameart.org/content/100-cc0-metal-and-wood-sfx) by rubberduck (`wood_hammer_02`) |
 | `japan-buy.mp3` | [Finger Cymbals #1](https://bigsoundbank.com/s2274.html) by Joseph Sardin (`2274`, shortened) |
-| `japan-salary.mp3` | [Train horn #1](https://bigsoundbank.com/s0277.html) by Joseph Sardin (`0277`, shortened) |
+| `japan-salary.mp3` | [Train horn #1](https://bigsoundbank.com/s0277.html) by DenisChardonnet (`0277`, shortened) |
 | `japan-jump.mp3` | [Train passes #2](https://bigsoundbank.com/s1063.html) by Joseph Sardin (`1063`, shortened) |
 | `japan-bankrupt.mp3` | [Gong, very strong](https://bigsoundbank.com/s1485.html) by Joseph Sardin (`1485`, shortened) |
