@@ -86,6 +86,11 @@ globalThis.window?.addEventListener('storage', (e) => {
 // Connected as a guest while the database was down: the server found the account again.
 socket.on('session:stale', reconnect);
 
+// Levelled up: the server equipped the title and frame just unlocked.
+socket.on('rewards:equipped', (rewards) => {
+  if (state.status === 'ready' && state.account) set({ status: 'ready', account: { ...state.account, ...rewards } });
+});
+
 // The password was reset elsewhere: this connection's session is gone.
 socket.on('session:revoked', () => {
   // Another tab of this browser may have already saved the new session

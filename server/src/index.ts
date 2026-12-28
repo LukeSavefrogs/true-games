@@ -63,6 +63,7 @@ import {
   initDb,
   isUsername,
   notifiable,
+  onRewardsEquipped,
   hiddenPlace,
   leaderboard,
   recordLocal,
@@ -225,6 +226,12 @@ const lobby = new Lobby({
   matchReady: (id, room, tournament) => {
     io.to(personal(id)).emit('tournament:match', { code: room.code, tournament: tournament.code });
   },
+});
+
+// Levelled up: the player's tabs and who is in a room with them see the new title and frame.
+onRewardsEquipped((id, rewards) => {
+  lobby.setLook(id, rewards);
+  io.to(personal(id)).emit('rewards:equipped', rewards);
 });
 
 // --- Restarts (deploys) ---

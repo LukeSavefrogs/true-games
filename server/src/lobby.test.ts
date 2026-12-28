@@ -77,6 +77,18 @@ describe('rooms', () => {
     expect(room.view(null).players[1]).toMatchObject({ title: null, frame: 'silver', connected: true });
   });
 
+  it('shows a new title and frame right away', () => {
+    const { lobby, hooks } = setup();
+    const room = created(lobby);
+    lobby.join('anna', 's-anna', 'Anna', { avatar: 'cat', title: null, frame: null }, room.code);
+    hooks.changed.mockClear();
+    lobby.setLook('anna', { title: 'apprentice', frame: 'wood' });
+    expect(room.view(null).players[1]).toMatchObject({ avatar: 'cat', title: 'apprentice', frame: 'wood' });
+    expect(hooks.changed).toHaveBeenCalledExactlyOnceWith(room);
+    lobby.setLook('nobody', { title: 'apprentice', frame: 'wood' });
+    expect(hooks.changed).toHaveBeenCalledTimes(1);
+  });
+
   it('refuses players when full', () => {
     const { lobby } = setup();
     const room = created(lobby);

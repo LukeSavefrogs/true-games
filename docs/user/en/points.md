@@ -22,7 +22,7 @@ If nobody moves for 2 minutes, the time stops counting until the next move.
 
 Points raise your level. Level 2 needs 25 points, level 5 needs 400, level 10 needs 2025.
 
-Levels 5, 10, 25, 50, 100, 250, 500, 1000, 2500 and 5000 each unlock a title and a frame for your avatar. Choose them in your profile, under **Titles and frames**. Others see them in the leaderboard and in rooms.
+Levels 5, 10, 25, 50, 100, 250, 500, 1000, 2500 and 5000 each unlock a title and a frame for your avatar. You wear the new ones as soon as you unlock them, and you can switch to any other you unlocked in your profile, under **Titles and frames**. Others see them in the leaderboard and in rooms.
 
 ## Missions
 

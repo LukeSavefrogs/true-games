@@ -22,7 +22,7 @@ Se nessuno muove per 2 minuti, il tempo smette di contare fino alla mossa succes
 
 I punti fanno salire di livello. Il livello 2 chiede 25 punti, il 5 ne chiede 400, il 10 ne chiede 2025.
 
-I livelli 5, 10, 25, 50, 100, 250, 500, 1000, 2500 e 5000 sbloccano ciascuno un titolo e una cornice per l'avatar. Scegli quali usare nel profilo, in **Titoli e cornici**. Gli altri li vedono in classifica e nelle stanze.
+I livelli 5, 10, 25, 50, 100, 250, 500, 1000, 2500 e 5000 sbloccano ciascuno un titolo e una cornice per l'avatar. Li indossi appena li sblocchi, e puoi passare a qualsiasi altro già sbloccato nel profilo, in **Titoli e cornici**. Gli altri li vedono in classifica e nelle stanze.
 
 ## Missioni
 

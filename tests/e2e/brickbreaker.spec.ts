@@ -10,11 +10,14 @@ async function start(page: Page) {
 
 const points = async (page: Page) => Number(await page.locator('.bb-bar b').first().textContent());
 
+/** Without a graphics card there are few frames per second, and the ball slows down with them. */
+const firstPoints = (page: Page) => expect.poll(() => points(page), { timeout: 20_000 }).toBeGreaterThan(0);
+
 test('Brick Breaker: the ball breaks bricks, and a reload keeps the points', async ({ page }) => {
   await start(page);
   await page.keyboard.press('Space');
   await expect(page.locator('.bb-launch')).toHaveCount(0);
-  await expect.poll(() => points(page)).toBeGreaterThan(0);
+  await firstPoints(page);
   await page.getByRole('button', { name: 'Pausa' }).click();
   const before = await points(page);
   await page.reload();
@@ -32,7 +35,7 @@ test('Brick Breaker: the pause stops the ball until the game goes on', async ({ 
   await page.waitForTimeout(2500);
   expect(await points(page)).toBe(0);
   await page.getByRole('button', { name: 'Riprendi' }).click();
-  await expect.poll(() => points(page)).toBeGreaterThan(0);
+  await firstPoints(page);
 });
 
 test('Brick Breaker: the game ends with the last life and starts again', async ({ page }) => {

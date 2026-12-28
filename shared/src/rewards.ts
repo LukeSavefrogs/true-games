@@ -54,6 +54,14 @@ export const getFrame = (id: string | null | undefined) => FRAMES.find((f) => f.
 /** True once `level` reaches the reward's milestone. */
 export const isRewardUnlocked = (reward: RewardDef, level: number) => level >= reward.level;
 
+/** The title and frame of the highest milestone passed going from level `before` to `after`, null if none. */
+export function rewardsGained(before: number, after: number): { title: TitleId; frame: FrameId } | null {
+  const tier = rewardTier(after);
+  const title = TITLES[tier - 1];
+  const frame = FRAMES[tier - 1];
+  return title && frame && tier > rewardTier(before) ? { title: title.id, frame: frame.id } : null;
+}
+
 /** Next milestone after `level`, null past the last one. */
 export const nextRewardLevel = (level: number): number | null => REWARD_LEVELS.find((l) => l > level) ?? null;
 

@@ -62,7 +62,7 @@ import {
 import { BoardRentNotice } from './BoardRentNotice';
 import { eventText, rentsText, timesText } from './log';
 import { SkinContext, skinOf, useSkin } from './skins';
-import { eventMoment, playThemeSound, type BoardRentSounds } from './sounds';
+import { eventMoment, loadThemeSounds, playThemeSound, type BoardRentSounds } from './sounds';
 import { BOARD_RENT_BUILT_MS, BOARD_RENT_PAID_MS, BOARD_RENT_RENTS_MS } from './timing';
 import { useMoveAnimation } from './useMoveAnimation';
 import { Button } from '../../components/ui/Button';
@@ -225,6 +225,7 @@ export function BoardRentTable({
   const { money, price, squareName, deckName, cardText, decks, words, sounds, jail: Jail } = skin;
   const { rolling, busy, settled, pos, notice, dismiss } = useMoveAnimation(view, sounds);
   useReportBusy(busy, onBusy);
+  useEffect(() => loadThemeSounds(sounds), [sounds]);
   useEventSounds(settled, sounds);
   const built = useBuilt(settled);
   const news = useNews(settled);

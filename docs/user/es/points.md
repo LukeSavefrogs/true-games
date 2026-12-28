@@ -22,7 +22,7 @@ Si nadie mueve durante 2 minutos, el tiempo deja de contar hasta el siguiente mo
 
 Los puntos te suben de nivel. El nivel 2 pide 25 puntos, el 5 pide 400, el 10 pide 2025.
 
-Los niveles 5, 10, 25, 50, 100, 250, 500, 1000, 2500 y 5000 desbloquean cada uno un título y un marco para tu avatar. Elígelos en tu perfil, en **Títulos y marcos**. Los demás los ven en la clasificación y en las salas.
+Los niveles 5, 10, 25, 50, 100, 250, 500, 1000, 2500 y 5000 desbloquean cada uno un título y un marco para tu avatar. Los llevas puestos en cuanto los desbloqueas, y puedes cambiar a cualquier otro ya desbloqueado en tu perfil, en **Títulos y marcos**. Los demás los ven en la clasificación y en las salas.
 
 ## Misiones
 
