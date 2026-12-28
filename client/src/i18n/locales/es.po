@@ -6039,6 +6039,11 @@ msgstr "Cómo se juega"
 msgid "How to win"
 msgstr "Cómo se gana"
 
+#: src/components/Seats.tsx
+msgctxt "player"
+msgid "Next"
+msgstr "Sigue"
+
 #: src/components/ShareProfile.tsx
 msgid "{name}'s profile"
 msgstr "El perfil de {name}"
@@ -6150,10 +6155,6 @@ msgstr "Le toca a {name}"
 #: src/games/boardrent/BoardRentNotice.tsx
 msgid "Tap to close"
 msgstr "Toca para cerrar"
-
-#: src/components/TurnOrder.tsx
-msgid "Turn order"
-msgstr "Orden de los turnos"
 
 #: src/components/UnavailableSwitch.tsx
 msgid "Friends don't see whether you're online or in a game, and nobody can send you invites or friend requests. It turns off when you close the site."

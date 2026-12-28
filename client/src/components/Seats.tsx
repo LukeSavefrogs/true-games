@@ -1,6 +1,6 @@
 import { t } from '@lingui/core/macro';
 import type { PlayerId, RoomView } from '@veroplay/shared';
-import { Crown, LogOut, WifiOff } from 'lucide-react';
+import { ArrowRight, Crown, LogOut, Minus, WifiOff } from 'lucide-react';
 import {
   createContext,
   useContext,
@@ -15,6 +15,7 @@ import { createPortal } from 'react-dom';
 import type { ShownReactions } from '../net/useReactions';
 import { Avatar } from './Avatar';
 import { ReactionBubble } from './Reactions';
+import { turnRing, type RingLink } from './turnRing';
 import { Button } from './ui/Button';
 import './seats.css';
 
@@ -141,6 +142,16 @@ export function seatsClosed(count: number, shape: BarShape, keepGrid: boolean) {
   return shape === 'thin' ? count <= MAX_THIN : shape === 'row' && count <= (keepGrid ? MAX_ROW_GRID : MAX_ROW);
 }
 
+/** Who plays after whom, where it matters to know: shown from three players. */
+export interface SeatOrder {
+  /** Whose turn it is. */
+  turn: number;
+  /** -1 when the turns go backwards. */
+  direction?: 1 | -1;
+  /** The game has ended: the players keep their places, without arrows. */
+  over?: boolean;
+}
+
 interface Props {
   seats: PlayerSeat[];
   name: (id: PlayerId) => string;
@@ -150,6 +161,8 @@ interface Props {
   onTable?: boolean;
   /** The players are tapped or aimed at to play: from three, on a phone, they stay in the grid. */
   keepGrid?: boolean;
+  /** Puts the players in a ring with the arrows of the turns (it keeps the grid too), and marks who is next. */
+  order?: SeatOrder;
   /** Tapping a player opens something about them. */
   onSelect?: (seat: number) => void;
   /** About the match, to read once: below the players in their list. */
@@ -161,11 +174,21 @@ interface Props {
  * game, or here where the bar has no room for them (or there is no bar: spectator
  * screens).
  */
-export function Seats({ seats, name, you, onTable = false, keepGrid = false, onSelect, info }: Props) {
+export function Seats({ seats, name, you, onTable = false, keepGrid: aimed = false, order, onSelect, info }: Props) {
   const bar = useContext(BarContext);
   const setCount = bar?.setCount;
   const setKeepGrid = bar?.setKeepGrid;
   const count = seats.length;
+  const ordered = !!order && count > 2;
+  const keepGrid = aimed || ordered;
+  const ring = ordered
+    ? turnRing(
+        seats.map((s) => !s.out),
+        order.turn,
+        order.direction ?? 1,
+      )
+    : null;
+  const over = !!order?.over;
   useLayoutEffect(() => {
     if (!setCount || !setKeepGrid) return;
     setCount(count);
@@ -187,6 +210,14 @@ export function Seats({ seats, name, you, onTable = false, keepGrid = false, onS
         name={name(s.id)}
         you={s.id === you}
         bar={bar}
+        next={!over && ring?.next === i}
+        area={look === 'cell' ? ring?.areas[i] : undefined}
+        // In the list each arrow leads to the row below: there is none after the last one.
+        link={
+          look === 'row' && !over && ring && i < count - 1
+            ? { ...ring.links[i], way: order?.direction === -1 ? 'up' : 'down' }
+            : undefined
+        }
         // In the closed bar a tap opens the list.
         onSelect={
           onSelect && (look === 'cell' || look === 'row')
@@ -199,8 +230,15 @@ export function Seats({ seats, name, you, onTable = false, keepGrid = false, onS
       />
     ));
   const grid = !closed && bar?.shape !== 'wide' && !onTable && (
-    <div className="seats" data-count={count} role="group" aria-label={t`Players`}>
+    <div
+      className={`seats ${ring ? 'ring' : ''}`}
+      style={ring ? ({ '--columns': ring.columns - 1 } as CSSProperties) : undefined}
+      data-count={count}
+      role="group"
+      aria-label={t`Players`}
+    >
       {draw('cell')}
+      {!over && ring?.links.map((l, i) => <SeatLink key={i} link={l} />)}
     </div>
   );
   const about = info && <p className="seats-info">{info}</p>;
@@ -235,6 +273,9 @@ function SeatView({
   name,
   you,
   bar,
+  next,
+  area,
+  link,
   onSelect,
 }: {
   seat: PlayerSeat;
@@ -243,6 +284,12 @@ function SeatView({
   name: string;
   you: boolean;
   bar: Bar | null;
+  /** They play after the player of this turn. */
+  next: boolean;
+  /** Their place in the grid. */
+  area?: string;
+  /** The arrow to the player below. */
+  link?: RingLink;
   onSelect?: (seat: number) => void;
 }) {
   const player = bar?.room?.players.find((p) => p.id === seat.id);
@@ -253,6 +300,7 @@ function SeatView({
     'seat',
     look,
     seat.active && 'active',
+    next && 'next',
     seat.alert && 'alert',
     seat.out && 'out',
     seat.won && 'won',
@@ -275,6 +323,7 @@ function SeatView({
         offline && <WifiOff size={14} aria-label={t`Disconnected`} />
       )}
       {seat.tag && <span className="seat-tag">{seat.tag}</span>}
+      {next && <span className="seat-next">{t({ message: 'Next', context: 'player' })}</span>}
       {seat.value !== undefined && seat.value !== null && (
         <b className="seat-value" title={seat.valueLabel}>
           {seat.value}
@@ -286,11 +335,12 @@ function SeatView({
         </span>
       )}
       {reaction && <ReactionBubble key={reaction.key} reaction={reaction.reaction} />}
+      {link && <SeatLink link={link} />}
     </>
   );
   const props = {
     className,
-    style: { '--seat': seat.color } as CSSProperties,
+    style: { '--seat': seat.color, gridArea: area } as CSSProperties,
     'data-seat': index,
     'data-spot': seat.spot,
   };
@@ -302,6 +352,16 @@ function SeatView({
     // React sends the taps on a portal to its parent here, not to the button of the bar around it.
     <span {...props} onClick={look === 'chip' ? () => bar?.setOpen(!bar.open) : undefined}>
       {content}
+    </span>
+  );
+}
+
+/** The arrow from a player to the next one. */
+function SeatLink({ link }: { link: RingLink }) {
+  const Icon = link.through ? Minus : ArrowRight;
+  return (
+    <span className={`seat-link ${link.way} ${link.now ? 'now' : ''}`} style={{ gridArea: link.area }} aria-hidden>
+      <Icon size={16} />
     </span>
   );
 }

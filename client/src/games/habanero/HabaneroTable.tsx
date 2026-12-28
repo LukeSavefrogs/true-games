@@ -39,7 +39,6 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode }
 import { CardMotion, type ExtraFlight } from '../../components/cards/CardMotion';
 import { playSound } from '../../audio';
 import { TurnBanner } from '../../components/TurnBanner';
-import { TurnOrder } from '../../components/TurnOrder';
 import { useEndShown } from '../../components/useEndShown';
 import { useCountdown } from '../../components/TimerChip';
 import { listNames, tr } from '../../i18n';
@@ -677,6 +676,7 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
         name={name}
         you={you}
         keepGrid
+        order={{ turn: v.turn, over: v.phase === 'over' }}
       />
 
       <p className={`status with-icon steady ${ended ? 'done' : ''}`}>
@@ -695,14 +695,6 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
         className={`hb-table turn-halo ${droppable ? 'dragging' : ''} ${handDrag.drag?.target?.kind === 'table' ? 'drop' : ''}`}
         style={{ ['--turn-color' as string]: current ? seatColor(v.actor!) : undefined }}
       >
-        <TurnOrder
-          players={v.players}
-          turn={v.turn}
-          name={who}
-          color={seatColor}
-          alive={v.alive}
-          over={v.phase === 'over'}
-        />
         <div className="hb-center">
           <Button
             className="hb-pile hb-deck"

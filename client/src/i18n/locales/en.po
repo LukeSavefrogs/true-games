@@ -6039,6 +6039,11 @@ msgstr "How to play"
 msgid "How to win"
 msgstr "How to win"
 
+#: src/components/Seats.tsx
+msgctxt "player"
+msgid "Next"
+msgstr "Next"
+
 #: src/components/ShareProfile.tsx
 msgid "{name}'s profile"
 msgstr "{name}'s profile"
@@ -6150,10 +6155,6 @@ msgstr "{name}'s turn"
 #: src/games/boardrent/BoardRentNotice.tsx
 msgid "Tap to close"
 msgstr "Tap to close"
-
-#: src/components/TurnOrder.tsx
-msgid "Turn order"
-msgstr "Turn order"
 
 #: src/components/UnavailableSwitch.tsx
 msgid "Friends don't see whether you're online or in a game, and nobody can send you invites or friend requests. It turns off when you close the site."

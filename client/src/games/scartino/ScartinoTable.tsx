@@ -16,7 +16,6 @@ import { FLIGHT, SCARTINO, TURN_GAP_MS } from '../../components/cards/timing';
 import { useTurnGap } from '../../components/cards/useTurnGap';
 import { CardMotion, type ExtraFlight } from '../../components/cards/CardMotion';
 import { TurnBanner } from '../../components/TurnBanner';
-import { TurnOrder } from '../../components/TurnOrder';
 import { tr } from '../../i18n';
 import { CardBack, CardFace, cardName, COLOR_NAMES, ColorShape } from './ScartinoCard';
 import { Button } from '../../components/ui/Button';
@@ -248,6 +247,7 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
         }))}
         name={name}
         you={you}
+        order={{ turn: v.turn, direction: v.direction, over: v.winner !== null }}
       />
 
       {rules.length > 0 && <p className="sc-rules">{t`Rules: ${ph({ rules: rules.join(' · ') })}`}</p>}
@@ -258,15 +258,6 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
         className="sc-table turn-halo"
         style={{ ['--turn-color' as string]: current ? seatColor(v.turn) : undefined }}
       >
-        <TurnOrder
-          players={v.players}
-          turn={v.turn}
-          name={who}
-          color={seatColor}
-          direction={v.direction}
-          icon={<Spin size={16} />}
-          over={v.winner !== null}
-        />
         <Button
           className="sc-deck"
           data-spot="deck"
