@@ -331,6 +331,16 @@ const sweets = skin('sweets', {
   square: (at) => SWEETS_SQUARES[at] ?? null,
   jail: GlassCase,
   scene: <CakeCastle />,
+  sounds: {
+    buy: { name: 'sweetsBell' },
+    salary: { name: 'sweetsOven' },
+    pay: { name: 'sweetsCereal' },
+    jailed: { name: 'sweetsFridge' },
+    build: { name: 'sweetsMixer' },
+    sell: { name: 'sweetsMixer' },
+    trade: { name: 'sweetsCork' },
+    bankrupt: { name: 'sweetsPlate' },
+  },
   money: (amount) => plural(amount, { one: '# Drop', other: '# Drops' }),
   price: (amount) => (
     <span className="br-drops">
