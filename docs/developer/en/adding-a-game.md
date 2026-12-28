@@ -65,11 +65,11 @@ Single-player games (Snake, 2048, Gioco del 15) run only on the device: no rooms
 - For missions and records add the game to `SOLO_RULES` (`shared/src/solo.ts`), `SOLO_MISSIONS` (`shared/src/missions.ts`), `SOLO_TEXTS` (`client/src/components/missionRules.ts`) and `client/src/games/soloRecords.ts`. The typecheck fails if one is missing.
 - A game left halfway must be listed in `client/src/games/suspended.ts`, so it is closed when the player starts another game.
 
-## Avatars, titles and frames
+## Avatars and frames
 
 - **Avatar**: add a line in `shared/src/avatars.ts`, then in `client/src/components/Avatar.tsx` import its drawing (`~icons/noto/<name>`, names on [Iconify](https://icon-sets.iconify.design/noto/)) and add it to `LOOKS`.
-- **Titles and frames**: they are in `shared/src/rewards.ts`, one per level milestone.
+- **Frames**: they are in `shared/src/rewards.ts`, one per level milestone.
 
 ## Things to keep stable
 
-Ids saved in the database must never be renamed or reused: game ids, mission ids, avatar ids, title and frame ids.
+Ids saved in the database must never be renamed or reused: game ids, mission ids, avatar ids, frame ids.

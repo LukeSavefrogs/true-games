@@ -85,7 +85,7 @@ export const usernameBody = z.object({ username });
 export const langBody = z.object({ lang: z.enum(LANGS) });
 export const visibilityBody = z.object({ visibility: z.enum(VISIBILITY_CHOICES) });
 
-/** An item id to equip (avatar, title, frame), or null for none. */
+/** An item id to equip (avatar, frame), or null for none. */
 export const equippedItem = z.string().max(64).nullable();
 
 // --- Socket payloads ---

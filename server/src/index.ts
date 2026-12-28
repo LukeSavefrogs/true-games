@@ -228,7 +228,7 @@ const lobby = new Lobby({
   },
 });
 
-// Levelled up: the player's tabs and who is in a room with them see the new title and frame.
+// Levelled up: the player's tabs and who is in a room with them see the new frame.
 onRewardsEquipped((id, rewards) => {
   lobby.setLook(id, rewards);
   io.to(personal(id)).emit('rewards:equipped', rewards);
@@ -358,8 +358,8 @@ io.on('connection', (socket) => {
     try {
       const account = await accountById(playerId);
       if (account) {
-        const { avatar, title, frame } = account;
-        return { ok: true, name: account.username, look: { avatar, title, frame } };
+        const { avatar, frame } = account;
+        return { ok: true, name: account.username, look: { avatar, frame } };
       }
       const name = cleanName(raw);
       if (await isUsername(name)) {

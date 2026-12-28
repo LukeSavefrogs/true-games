@@ -65,27 +65,27 @@ describe('rooms', () => {
     expect(lobby.join('x', 's', 'X', null, 12)).toEqual({ ok: false, error: 'Invalid code' });
   });
 
-  it("shows players' avatar, title and frame, updated when they come back", () => {
+  it("shows players' avatar and frame, updated when they come back", () => {
     const { lobby } = setup();
     const room = created(lobby);
-    lobby.join('anna', 's-anna', 'Anna', { avatar: 'cat', title: 'veteran', frame: 'gold' }, room.code);
-    expect(room.view(null).players.map(({ avatar, title, frame }) => ({ avatar, title, frame }))).toEqual([
-      { avatar: null, title: null, frame: null },
-      { avatar: 'cat', title: 'veteran', frame: 'gold' },
+    lobby.join('anna', 's-anna', 'Anna', { avatar: 'cat', frame: 'gold' }, room.code);
+    expect(room.view(null).players.map(({ avatar, frame }) => ({ avatar, frame }))).toEqual([
+      { avatar: null, frame: null },
+      { avatar: 'cat', frame: 'gold' },
     ]);
-    lobby.join('anna', 's-anna2', 'Anna', { avatar: 'cat', title: null, frame: 'silver' }, room.code);
-    expect(room.view(null).players[1]).toMatchObject({ title: null, frame: 'silver', connected: true });
+    lobby.join('anna', 's-anna2', 'Anna', { avatar: 'cat', frame: 'silver' }, room.code);
+    expect(room.view(null).players[1]).toMatchObject({ frame: 'silver', connected: true });
   });
 
-  it('shows a new title and frame right away', () => {
+  it('shows a new frame right away', () => {
     const { lobby, hooks } = setup();
     const room = created(lobby);
-    lobby.join('anna', 's-anna', 'Anna', { avatar: 'cat', title: null, frame: null }, room.code);
+    lobby.join('anna', 's-anna', 'Anna', { avatar: 'cat', frame: null }, room.code);
     hooks.changed.mockClear();
-    lobby.setLook('anna', { title: 'apprentice', frame: 'wood' });
-    expect(room.view(null).players[1]).toMatchObject({ avatar: 'cat', title: 'apprentice', frame: 'wood' });
+    lobby.setLook('anna', { frame: 'wood' });
+    expect(room.view(null).players[1]).toMatchObject({ avatar: 'cat', frame: 'wood' });
     expect(hooks.changed).toHaveBeenCalledExactlyOnceWith(room);
-    lobby.setLook('nobody', { title: 'apprentice', frame: 'wood' });
+    lobby.setLook('nobody', { frame: 'wood' });
     expect(hooks.changed).toHaveBeenCalledTimes(1);
   });
 
