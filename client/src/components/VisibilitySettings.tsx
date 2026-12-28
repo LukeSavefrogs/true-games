@@ -1,5 +1,5 @@
 import { t } from '@lingui/core/macro';
-import { VISIBILITIES, type Account, type Visibility } from '@veroplay/shared';
+import { VISIBILITY_CHOICES, type Account, type Visibility } from '@veroplay/shared';
 import { Ghost, Globe, Lock, type LucideIcon } from 'lucide-react';
 import { useState } from 'react';
 import { tError } from '../i18n';
@@ -37,7 +37,7 @@ export function VisibilitySection({ account }: { account: Account }) {
       <h2>{t`Profile visibility`}</h2>
       <Choice
         label={t`Profile visibility`}
-        options={VISIBILITIES.map((v) => {
+        options={VISIBILITY_CHOICES.map((v: Visibility) => {
           const Icon = ICONS[v];
           return {
             value: v,

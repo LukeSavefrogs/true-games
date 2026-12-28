@@ -17,6 +17,12 @@ export type Ack<T extends object = object> = ({ ok: true } & T) | { ok: false; e
 export const VISIBILITIES = ['public', 'private', 'invisible'] as const;
 export type Visibility = (typeof VISIBILITIES)[number];
 
+/**
+ * The ones a player can pick. `invisible` waits for admins and moderators;
+ * accounts that already have it keep it.
+ */
+export const VISIBILITY_CHOICES = ['public', 'private'] as const satisfies readonly Visibility[];
+
 /** Registered account, as the client sees it. */
 export interface Account {
   username: string;
