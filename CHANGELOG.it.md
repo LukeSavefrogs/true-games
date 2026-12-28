@@ -54,7 +54,11 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 - **Solitario**: con **Completamento automatico** ora le carte volano una alla volta sulle basi, prima che compaia il risultato.
 - **Air Hockey**: il tavolo è più vivo, con una scia dietro al disco del colore di chi l'ha colpito per ultimo, scintille a ogni colpo, sponde che si illuminano e un'esplosione a ogni gol, con il nuovo punteggio nello stile del tavolo, dall'insegna al neon al tabellone dello stadio. Ogni tavolo ha anche le sue scintille, dai fili d'erba alle gocce di colore. Se il tuo dispositivo è impostato per ridurre i movimenti, gli effetti non compaiono.
 - **Air Hockey**: il tavolo è più grande, soprattutto sul telefono, dove riempie lo schermo e si vede tutto senza scorrere. Contro la CPU, il pulsante per cambiare le opzioni è ora nella riga sotto il tavolo.
-- **Cornici**: quando sali di livello e ne sblocchi una nuova, la indossi subito, anche se ne avevi scelta un'altra. Puoi sempre cambiarla nel profilo. I titoli non ci sono più, perché dicevano la stessa cosa del livello.
+- **Cornici**: quando sali di livello e ne sblocchi una nuova, la indossi subito, anche se ne avevi scelta un'altra. Puoi sempre cambiarla nel profilo.
+
+### Rimosso
+
+- **Titoli**: i giocatori non hanno più un titolo accanto al nome, perché diceva la stessa cosa del livello. Quelli che avevi sbloccato non ci sono più, mentre livello e cornici restano.
 
 ### Corretto
 
