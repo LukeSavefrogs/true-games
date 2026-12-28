@@ -49,7 +49,7 @@ docker compose run --rm e2e papersecrets  # solo los archivos con este nombre
 Los resultados de las pruebas que fallan (`test-results/`) se quedan en un volumen de Docker. Para copiarlos a `data/test-results/`:
 
 ```sh
-docker compose run --rm --entrypoint "cp -r test-results data/" e2e
+docker compose run --rm --entrypoint "sh -c 'rm -rf data/test-results && mkdir -p data && cp -r test-results data/'" e2e
 ```
 
 O fuera de Docker:
