@@ -58,7 +58,7 @@ services:
       deps: { condition: service_completed_successfully }
       server: { condition: service_started }
 
-  # End-to-end tests: `docker compose run --rm e2e`, or `docker compose run --rm e2e chess` for some of them.
+  # End-to-end tests: `docker compose run --rm e2e`, or `docker compose run --rm e2e papersecrets` for some of them.
   e2e:
     profiles: [e2e]
     # The same version as @playwright/test in package-lock.json, or it doesn't find its browser.
