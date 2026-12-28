@@ -54,6 +54,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 - **Air Hockey**: la mesa tiene más vida, con una estela detrás del disco del color de quien lo golpeó por última vez, chispas en cada golpe, bandas que se iluminan y una explosión en cada gol, con el nuevo marcador al estilo de la mesa, del letrero de neón al marcador de un estadio. Cada mesa tiene también sus propias chispas, de briznas de hierba a gotas de pintura. Si tu dispositivo está configurado para reducir el movimiento, los efectos no aparecen.
 - **Air Hockey**: la mesa es más grande, sobre todo en el móvil, donde llena la pantalla y se ve entera sin desplazarse. Contra la CPU, el botón para cambiar las opciones está ahora en la línea de debajo de la mesa.
 - **Marcos**: cuando subes de nivel y desbloqueas uno nuevo, lo llevas puesto enseguida, aunque hubieras elegido otro. Puedes cambiarlo cuando quieras en el perfil.
+- **Ajedrez**: el botón para abandonar la partida ahora se llama **Rendirse**, y **Ofrecer tablas** está siempre al lado, encendido cuando puedes usarlo.
 
 ### Eliminado
 
