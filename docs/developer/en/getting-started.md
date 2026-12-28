@@ -46,6 +46,8 @@ npx playwright install chromium   # once
 npm run e2e                       # builds, starts a server on an empty database, runs the tests
 ```
 
+Tests that wait for a time limit use a second server, where some limits are shorter (`SHORT_TIMERS` in `tests/e2e/server.mjs`).
+
 On GitHub, CI runs the typecheck, the lint, the tests, the builds and the end-to-end tests on every pull request, except those that change only docs (`.md` files, but not the changelogs) or Claude's skills (`.claude/skills/`). The sound check and the workflow check run only when those files change.
 
 ## Playing with bots
