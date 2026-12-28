@@ -191,6 +191,7 @@ test('a private profile is hidden from everyone but its owner', async ({ page, b
   await register(page, lea, `${lea}@example.com`, 'password-lea');
   await open(page, '/account');
   await expect(page.getByRole('button', { name: 'Pubblico' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('button', { name: 'Invisibile' })).toHaveCount(0);
   await page.getByRole('button', { name: 'Privato' }).click();
   await expect(page.getByRole('button', { name: 'Privato' })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByRole('button', { name: 'Condividi profilo' })).toHaveCount(0);
@@ -211,7 +212,11 @@ test('a private profile is hidden from everyone but its owner', async ({ page, b
   await expect(guest.getByRole('heading', { name: lea })).toBeVisible();
 });
 
-test('an invisible player is not in the search, at their link or in the leaderboards', async ({ page, browser }) => {
+// Skipped while nobody can pick Invisible (see VISIBILITY_CHOICES), like the one on the records.
+test.skip('an invisible player is not in the search, at their link or in the leaderboards', async ({
+  page,
+  browser,
+}) => {
   test.slow(); // four players and many pages
   const nico = unique('nico');
   const olga = unique('olga');
@@ -301,7 +306,7 @@ test('an invisible player is not in the search, at their link or in the leaderbo
   }
 });
 
-test('an invisible player is not in the records, but sees their own place', async ({ page, browser }) => {
+test.skip('an invisible player is not in the records, but sees their own place', async ({ page, browser }) => {
   const rita = unique('rita');
   const sara = unique('sara');
   const other = await (await browser.newContext()).newPage();
