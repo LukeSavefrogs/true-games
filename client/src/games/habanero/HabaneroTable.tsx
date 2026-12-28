@@ -4,6 +4,7 @@ import {
   habaneroCanSpit,
   habaneroFlameDraws,
   habaneroFlameTargets,
+  habaneroNext,
   habaneroWaitingFor,
   HABANERO_FLAME_DRAWS,
   HABANERO_SPIT_MS,
@@ -38,6 +39,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode }
 import { CardMotion, type ExtraFlight } from '../../components/cards/CardMotion';
 import { playSound } from '../../audio';
 import { TurnBanner } from '../../components/TurnBanner';
+import { TurnOrder } from '../../components/TurnOrder';
 import { useEndShown } from '../../components/useEndShown';
 import { useCountdown } from '../../components/TimerChip';
 import { listNames, tr } from '../../i18n';
@@ -693,6 +695,14 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
         className={`hb-table turn-halo ${droppable ? 'dragging' : ''} ${handDrag.drag?.target?.kind === 'table' ? 'drop' : ''}`}
         style={{ ['--turn-color' as string]: current ? seatColor(v.actor!) : undefined }}
       >
+        <TurnOrder
+          players={v.players}
+          turn={v.turn}
+          name={who}
+          color={seatColor}
+          alive={v.alive}
+          over={v.phase === 'over'}
+        />
         <div className="hb-center">
           <Button
             className="hb-pile hb-deck"
@@ -899,6 +909,9 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
             )}
             {selCard.kind === 'spit' && !canSpit && !discarding && (
               <span className="hint">{t`Played when an opponent plays a card, even outside your turn`}</span>
+            )}
+            {selCard.kind === 'taste' && playing && (
+              <span className="hint">{t`The turns go to ${ph({ name: name(v.players[habaneroNext(v, me)]) })}, who plays after you`}</span>
             )}
             {selCard.kind === 'milk' && !discarding && (
               <span className="hint">{t`Used automatically if you draw a Habanero`}</span>

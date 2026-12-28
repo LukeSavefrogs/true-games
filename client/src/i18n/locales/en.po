@@ -6151,6 +6151,10 @@ msgstr "{name}'s turn"
 msgid "Tap to close"
 msgstr "Tap to close"
 
+#: src/components/TurnOrder.tsx
+msgid "Turn order"
+msgstr "Turn order"
+
 #: src/components/UnavailableSwitch.tsx
 msgid "Friends don't see whether you're online or in a game, and nobody can send you invites or friend requests. It turns off when you close the site."
 msgstr "Friends don't see whether you're online or in a game, and nobody can send you invites or friend requests. It turns off when you close the site."
@@ -12695,6 +12699,10 @@ msgid "Played when an opponent plays a card, even outside your turn"
 msgstr "Played when an opponent plays a card, even outside your turn"
 
 #: src/games/habanero/HabaneroTable.tsx
+msgid "The turns go to {name}, who plays after you"
+msgstr "The turns go to {name}, who plays after you"
+
+#: src/games/habanero/HabaneroTable.tsx
 msgid "Used automatically if you draw a Habanero"
 msgstr "Used automatically if you draw a Habanero"
 
@@ -14952,18 +14960,6 @@ msgstr "Draw {n}"
 #: src/games/scartino/ScartinoTable.tsx
 msgid "Stacking: {n} cards"
 msgstr "Stacking: {n} cards"
-
-#: src/games/scartino/ScartinoTable.tsx
-msgid "Direction of play"
-msgstr "Direction of play"
-
-#: src/games/scartino/ScartinoTable.tsx
-msgid "clockwise"
-msgstr "clockwise"
-
-#: src/games/scartino/ScartinoTable.tsx
-msgid "anticlockwise"
-msgstr "anticlockwise"
 
 #: src/games/scartino/ScartinoTable.tsx
 msgid "Catch {name}!"

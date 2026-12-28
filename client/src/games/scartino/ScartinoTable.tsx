@@ -16,6 +16,7 @@ import { FLIGHT, SCARTINO, TURN_GAP_MS } from '../../components/cards/timing';
 import { useTurnGap } from '../../components/cards/useTurnGap';
 import { CardMotion, type ExtraFlight } from '../../components/cards/CardMotion';
 import { TurnBanner } from '../../components/TurnBanner';
+import { TurnOrder } from '../../components/TurnOrder';
 import { tr } from '../../i18n';
 import { CardBack, CardFace, cardName, COLOR_NAMES, ColorShape } from './ScartinoCard';
 import { Button } from '../../components/ui/Button';
@@ -257,6 +258,15 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
         className="sc-table turn-halo"
         style={{ ['--turn-color' as string]: current ? seatColor(v.turn) : undefined }}
       >
+        <TurnOrder
+          players={v.players}
+          turn={v.turn}
+          name={who}
+          color={seatColor}
+          direction={v.direction}
+          icon={<Spin size={16} />}
+          over={v.winner !== null}
+        />
         <Button
           className="sc-deck"
           data-spot="deck"
@@ -279,10 +289,6 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
           <span className={`sc-pile-label sc-active k${v.color}`}>
             <ColorShape color={v.color} /> {tr(COLOR_NAMES[v.color])}
           </span>
-        </div>
-        <div className={`sc-direction ${v.direction === 1 ? 'cw' : 'ccw'}`} title={t`Direction of play`}>
-          <Spin size={22} />
-          <span>{v.direction === 1 ? t`clockwise` : t`anticlockwise`}</span>
         </div>
       </div>
 
