@@ -5714,7 +5714,6 @@ msgstr "Mostra password"
 #: src/games/rubamazzo/RubamazzoLocal.tsx
 #: src/games/rubamazzo/RubamazzoTable.tsx
 #: src/games/scartino/ScartinoLocal.tsx
-#: src/games/scartino/ScartinoTable.tsx
 #: src/games/scopa/ScopaLocal.tsx
 #: src/games/solitaire/SolitaireLocal.tsx
 #: src/games/solitaire/SolitaireSolo.tsx
@@ -6134,7 +6133,6 @@ msgstr "Tema: notte"
 #: src/games/ludo/LudoTable.tsx
 #: src/games/memory/MemoryTable.tsx
 #: src/games/rubamazzo/RubamazzoTable.tsx
-#: src/games/scartino/ScartinoTable.tsx
 #: src/games/scopa/ScopaTable.tsx
 #: src/games/tictactoe/TicTacToeLocal.tsx
 #: src/games/tictactoe/TicTacToeOnline.tsx
@@ -8090,11 +8088,9 @@ msgstr "Scegli cosa vendere o ipotecare"
 #: src/games/farkle/FarkleTable.tsx
 #: src/games/fivedice/FiveDiceTable.tsx
 #: src/games/goose/GooseTable.tsx
-#: src/games/habanero/HabaneroTable.tsx
 #: src/games/kaboo/KabooTable.tsx
 #: src/games/ludo/LudoTable.tsx
 #: src/games/rubamazzo/RubamazzoTable.tsx
-#: src/games/scartino/ScartinoTable.tsx
 #: src/games/scopa/ScopaTable.tsx
 #: src/games/tictactoe/TicTacToeOnline.tsx
 msgid "{name}'s turn…"
@@ -14913,20 +14909,20 @@ msgid "a +4"
 msgstr "un +4"
 
 #: src/games/scartino/ScartinoTable.tsx
-msgid "{lead}: answer with {card} or draw {n}"
-msgstr "{lead}: rispondi con {card} o pesca {n}"
+msgid "Answer with {card} or draw {n}"
+msgstr "Rispondi con {card} o pesca {n}"
 
 #: src/games/scartino/ScartinoTable.tsx
-msgid "{lead}: play the card you drew or pass"
-msgstr "{lead}: gioca la carta pescata o passa"
+msgid "Play the card you drew or pass"
+msgstr "Gioca la carta pescata o passa"
 
 #: src/games/scartino/ScartinoTable.tsx
-msgid "{lead}: discard a card"
-msgstr "{lead}: scarta una carta"
+msgid "Discard a card"
+msgstr "Scarta una carta"
 
 #: src/games/scartino/ScartinoTable.tsx
-msgid "{lead}: draw a card"
-msgstr "{lead}: pesca una carta"
+msgid "Draw a card"
+msgstr "Pesca una carta"
 
 #: src/games/scartino/ScartinoTable.tsx
 msgid "Free draw"

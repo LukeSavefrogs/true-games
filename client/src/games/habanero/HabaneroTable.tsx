@@ -469,7 +469,8 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
 
   const turnsNote = v.turnsLeft > 1 ? t`(turns to play: ${ph({ n: v.turnsLeft })})` : '';
   const inserting = mine && v.phase === 'insert' && v.actor === me;
-  let status: ReactNode;
+  // Whose turn it is, the players say: here only what happens and what you can do.
+  let status: ReactNode = null;
   if (v.phase === 'over') {
     status = !ended ? null : v.winner !== null && isYou(v.winner) ? (
       <>
@@ -511,8 +512,6 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
     status = `${t`Play the cards you want, then draw`} ${turnsNote}`;
   } else if (me >= 0 && canAct && !v.alive[me]) {
     status = t`You're out: watch how it ends`;
-  } else {
-    status = `${t`${ph({ name: who(v.actor ?? v.turn) })}'s turn…`} ${turnsNote}`;
   }
 
   const current = v.actor === null ? null : v.players[v.actor];

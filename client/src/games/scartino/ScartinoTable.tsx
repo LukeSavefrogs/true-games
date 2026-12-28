@@ -70,7 +70,6 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
   const canDraw = mine && !settling && scartinoCanDraw(v);
   const current = v.winner === null ? v.players[v.turn] : null;
   const isYou = (i: number) => you != null && v.players[i] === you;
-  const who = (i: number) => (isYou(i) ? t`You` : name(v.players[i]));
   /** Second-person text for "you", third-person (with `{name}`) for the others. */
   const say = (
     i: number,
@@ -163,7 +162,8 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
     }
   }
 
-  let status: ReactNode;
+  // Whose turn it is, the players say: here only what you can do.
+  let status: ReactNode = null;
   if (v.winner !== null) {
     status = (
       <>
@@ -171,19 +171,15 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
       </>
     );
   } else if (myTurn) {
-    const lead = isYou(me) ? t`Your turn` : name(v.players[me]);
     const card = v.top.face === 'draw2' ? t`a Draw 2` : t`a +4`;
     status =
       v.pending > 0
-        ? t`${lead}: answer with ${card} or draw ${ph({ n: v.pending })}`
+        ? t`Answer with ${ph({ card })} or draw ${ph({ n: v.pending })}`
         : v.drawn !== null
-          ? t`${lead}: play the card you drew or pass`
+          ? t`Play the card you drew or pass`
           : playable.length
-            ? t`${lead}: discard a card`
-            : t`${lead}: draw a card`;
-  } else {
-    // Also your own turn during the pause before it.
-    status = isYou(v.turn) ? t`Your turn` : t`${ph({ name: who(v.turn) })}'s turn…`;
+            ? t`Discard a card`
+            : t`Draw a card`;
   }
 
   const hand = [...shownHand].sort((a, b) => sortKey(a) - sortKey(b));
