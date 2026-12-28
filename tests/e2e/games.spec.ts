@@ -23,9 +23,10 @@ for (let part = 1; part <= PARTS; part++) {
       ]);
     expect(games.length).toBeGreaterThan(20);
 
-    let opened = 0;
     // In an order that is the same for every part, so that no game is left out.
-    for (const game of games.sort().filter((_, i) => i % PARTS === part - 1)) {
+    const own = games.sort().filter((_, i) => i % PARTS === part - 1);
+    let opened = 0;
+    for (const game of own) {
       await page.goto(game);
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
       const modes = await page
@@ -39,7 +40,8 @@ for (let part = 1; part <= PARTS; part++) {
         opened++;
       }
     }
-    expect(opened).toBeGreaterThan(0);
+    // Most games have more than one mode: fewer means that some links are missing.
+    expect(opened).toBeGreaterThanOrEqual(own.length);
     expect(errors).toEqual([]);
   });
 }
