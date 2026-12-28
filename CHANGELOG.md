@@ -77,6 +77,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Scores and winners**: the score of games on one device and the highlighted winner no longer change before the last move ends, for example in Ludo, Game of the Goose, Habanero and Solitaire.
 - **Game catalogue**: the filter for 1 player now also shows the games you can play against the CPU, such as Chess and Farkle.
 - **Board Rent**: when a player goes to prison you hear only the sound of the prison, no longer on top of the pawn's.
+- **Notifications**: the suggestion to turn them on no longer appears when they are already on and the server is slow to answer.
 
 ## [0.13.0] - 2026-12-21
 

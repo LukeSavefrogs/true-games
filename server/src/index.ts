@@ -787,6 +787,8 @@ io.on('connection', (socket) => {
       ack,
       msg('Notifications not available'),
       async () => {
+        // The database was down: the account behind this connection isn't known.
+        if (socket.data.fallback) return { ok: false, error: msg('Notifications not available') };
         const endpoint = endpointOf(p);
         const subscribed = !!pushPublicKey && !!endpoint && (await hasPushSubscription(playerId, endpoint));
         return { ok: true, publicKey: pushPublicKey, subscribed, off: await pushKindsOff(playerId) };

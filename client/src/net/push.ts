@@ -2,7 +2,7 @@ import { t } from '@lingui/core/macro';
 import type { PushKind, PushSubscriptionJSON } from '@veroplay/shared';
 import { useSyncExternalStore } from 'react';
 import { tError } from '../i18n';
-import { request } from './socket';
+import { request, socket } from './socket';
 
 /*
  * Push notifications of the account on this device (invites, friend
@@ -95,6 +95,18 @@ async function forget(sub: PushSubscription) {
 const send = (sub: PushSubscription) =>
   request((s) => s.emitWithAck('push:subscribe', { subscription: sub.toJSON() as PushSubscriptionJSON }));
 
+// The last check got no answer (e.g. the server is waking up): nothing is known
+// yet, which is not "off". Checked again once the server answers.
+let unanswered = false;
+const retry = () => {
+  if (unanswered) void refreshPush();
+};
+socket.on('connect', retry);
+socket.on('session:confirmed', retry);
+globalThis.document?.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') retry();
+});
+
 /** Checks whether this device gets the account's notifications. */
 export async function refreshPush() {
   try {
@@ -110,7 +122,8 @@ async function refresh() {
   if (!reg) return set('unsupported');
   let sub = await reg.pushManager.getSubscription();
   const res = await request((s) => s.emitWithAck('push:status', { endpoint: sub?.endpoint ?? null }));
-  if (!res.ok) return set('off');
+  unanswered = !res.ok;
+  if (!res.ok) return;
   kindsOff = res.off;
   if (!res.publicKey) return set('unavailable');
   if (Notification.permission === 'denied') return set('denied');
