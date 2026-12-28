@@ -50,9 +50,15 @@ jobs:
       - run: npm run build -w client
       - run: npm run build -w server
 
-  # The built app and server in a real browser (tests/e2e/, Playwright).
+  # The built app and server in a real browser (tests/e2e/, Playwright),
+  # with the tests split over jobs that run at the same time.
   e2e:
     runs-on: ubuntu-latest
+    strategy:
+      # A failure in one part still shows what fails in the others.
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -61,11 +67,11 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - run: npm run e2e
+      - run: npm run e2e -- --shard=${{ matrix.shard }}/${{ strategy.job-total }}
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
-          name: playwright-report
+          name: playwright-report-${{ matrix.shard }}
           path: |
             playwright-report/
             test-results/
