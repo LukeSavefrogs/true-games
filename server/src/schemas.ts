@@ -10,7 +10,7 @@ import {
   PUSH_KINDS,
   SOLO_BATCH,
   SOLO_RESULT_GAMES,
-  VISIBILITIES,
+  VISIBILITY_CHOICES,
   type GameId,
   type SoloGameId,
 } from '@veroplay/shared';
@@ -83,7 +83,7 @@ export const tokenBody = z.object({ token: emailedToken });
 export const passwordBody = z.object({ password: newPassword });
 export const usernameBody = z.object({ username });
 export const langBody = z.object({ lang: z.enum(LANGS) });
-export const visibilityBody = z.object({ visibility: z.enum(VISIBILITIES) });
+export const visibilityBody = z.object({ visibility: z.enum(VISIBILITY_CHOICES) });
 
 /** An item id to equip (avatar, title, frame), or null for none. */
 export const equippedItem = z.string().max(64).nullable();
