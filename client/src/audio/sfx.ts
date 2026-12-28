@@ -75,6 +75,11 @@ const THEME_SOUNDS = {
   /** Arcade: a trade made, a player bankrupt. */
   arcadeTrade: files('arcade-trade'),
   arcadeBankrupt: files('arcade-bankrupt'),
+  /** Japan: a property bought, the salary, a pawn sent to a square, a bankruptcy. */
+  japanBuy: files('japan-buy'),
+  japanSalary: files('japan-salary'),
+  japanJump: files('japan-jump'),
+  japanBankrupt: files('japan-bankrupt'),
 } satisfies Record<string, string[]>;
 
 const ALL_SOUNDS = { ...SOUNDS, ...THEME_SOUNDS };
