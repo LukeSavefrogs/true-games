@@ -1,6 +1,6 @@
-import { ph, plural, t } from '@lingui/core/macro';
-import { hasWinner, type GameId, type HiddenPlace, type LeaderboardRow, type PlayerStats } from '@veroplay/shared';
-import { Ghost, Medal, Trophy } from 'lucide-react';
+import { t } from '@lingui/core/macro';
+import { hasWinner, type GameId, type LeaderboardRow, type PlayerStats } from '@veroplay/shared';
+import { Medal, Trophy } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { SwitchTabs } from '../components/ui/SwitchTabs';
@@ -22,14 +22,10 @@ export function LeaderboardPage() {
   const [tab, setTab] = useState<Tab>('global');
   const [gameId, setGameId] = useState<string | null>(null);
   const [rows, setRows] = useState<LeaderboardRow[] | null>(null);
-  // Your place when invisible: apart, as the others don't see you.
-  const [mine, setMine] = useState<HiddenPlace | null>(null);
   const [stats, setStats] = useState<PlayerStats | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
   const friends = tab === 'friends';
-  const invisible = account?.visibility === 'invisible';
-  const place = invisible && (tab === 'global' || friends) ? mine : null;
 
   useEffect(() => {
     if (tab === 'record') return;
@@ -42,7 +38,6 @@ export function LeaderboardPage() {
       if (!alive) return;
       setError(!lb.ok ? tError(lb) : !me.ok ? tError(me) : null);
       setRows(lb.ok ? lb.rows : []);
-      setMine((lb.ok && lb.mine) || null);
       setStats(me.ok ? me.stats : null);
     })();
     return () => {
@@ -77,13 +72,7 @@ export function LeaderboardPage() {
           </p>
         )}
 
-        {invisible && tab !== 'personal' && !place && (
-          <p className="muted">
-            {t`Your profile is invisible: you don't appear in the leaderboards.`} <Link to="/account">{t`Change`}</Link>
-          </p>
-        )}
-
-        {tab === 'friends' && account && rows?.length === (invisible ? 0 : 1) && (
+        {tab === 'friends' && account && rows?.length === 1 && (
           <p className="muted">
             {t`Here you compare yourself with your friends only.`} <Link to="/friends">{t`Add friends`}</Link>
           </p>
@@ -110,18 +99,7 @@ export function LeaderboardPage() {
               value={gameId ?? ''}
               onChange={(id) => setGameId(id || null)}
             />
-            {rows && rows.length === 0 && !friends && !place && (
-              <p className="muted">{t`No online games yet. Be the first!`}</p>
-            )}
-            {place && (
-              <section className="card records-mine hidden-place">
-                <Ghost size={22} aria-hidden />
-                <span>
-                  {t`Your place: #${ph({ rank: place.rank })} · ${plural(place.points, { one: '# point', other: '# points' })}`}
-                  <small className="muted only-you">{t`Only visible to you`}</small>
-                </span>
-              </section>
-            )}
+            {rows && rows.length === 0 && !friends && <p className="muted">{t`No online games yet. Be the first!`}</p>}
             {rows && rows.length > 0 && (
               <table className="board">
                 <thead>

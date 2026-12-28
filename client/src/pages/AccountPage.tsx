@@ -15,7 +15,6 @@ import { FavoriteGame, ProfileCard } from '../components/ProfileCard';
 import { RewardPicker } from '../components/RewardPicker';
 import { useSignInConfirm } from '../components/SignInConfirm';
 import { UnavailableSwitch } from '../components/UnavailableSwitch';
-import { VisibilitySection } from '../components/VisibilitySettings';
 import { PasswordInput } from '../components/PasswordInput';
 import { formatDate, tError } from '../i18n';
 import {
@@ -106,13 +105,7 @@ function Profile({ account }: { account: Account }) {
           avatar={account.avatar}
           frame={account.frame}
           total={stats?.total ?? null}
-          unranked={
-            account.visibility === 'invisible'
-              ? t`Invisible profile: you're not in the leaderboard`
-              : t`Play an online game to join the leaderboard`
-          }
-          shareable={account.visibility === 'public'}
-          invisible={account.visibility === 'invisible'}
+          unranked={t`Play an online game to join the leaderboard`}
           nameAction={
             <Button className="icon-btn" aria-label={t`Change username`} onClick={() => setEditing(true)}>
               <Pencil size={16} />
@@ -134,8 +127,6 @@ function Profile({ account }: { account: Account }) {
         <RewardPicker account={account} level={stats ? levelFor(stats.total.points) : null} />
       </div>
       <div className="profile-settings">
-        <VisibilitySection account={account} />
-
         <LanguageSection />
 
         <AudioSection />

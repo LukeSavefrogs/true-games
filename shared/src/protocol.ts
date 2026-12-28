@@ -10,19 +10,6 @@ import type { GameId, SoloGameId } from './registry';
 
 export type Ack<T extends object = object> = ({ ok: true } & T) | { ok: false; error: string; params?: MsgParams };
 
-/**
- * Who can find an account: `public` anyone; `private` nobody finds its page or
- * its name in the search; `invisible` it is out of every ranking too.
- */
-export const VISIBILITIES = ['public', 'private', 'invisible'] as const;
-export type Visibility = (typeof VISIBILITIES)[number];
-
-/**
- * The ones a player can pick. `invisible` waits for admins and moderators;
- * accounts that already have it keep it.
- */
-export const VISIBILITY_CHOICES = ['public', 'private'] as const satisfies readonly Visibility[];
-
 /** Registered account, as the client sees it. */
 export interface Account {
   username: string;
@@ -33,7 +20,6 @@ export interface Account {
   frame: string | null;
   /** Language of the site, null until chosen. */
   lang: Lang | null;
-  visibility: Visibility;
   /** Registration date, `YYYY-MM-DD HH:MM:SS` UTC. */
   createdAt: string;
   /** Whether the email was confirmed with the link sent at registration. */
@@ -137,12 +123,6 @@ export interface LeaderboardRow extends StatLine {
   frame: string | null;
   /** Level from the player's total points (all games, even in a game's ranking). */
   level: number;
-}
-
-/** The place an invisible player would have in a ranking: only they get it. */
-export interface HiddenPlace {
-  rank: number;
-  points: number;
 }
 
 /** A player's best single-player game at one level (see SOLO_RULES' `record`). */
@@ -317,7 +297,7 @@ export interface ClientToServer {
   /** With `friends`, only the player and their friends. */
   'stats:leaderboard': (
     p: { gameId: string | null; friends?: boolean },
-    ack: (r: Ack<{ rows: LeaderboardRow[]; mine?: HiddenPlace | null }>) => void,
+    ack: (r: Ack<{ rows: LeaderboardRow[] }>) => void,
   ) => void;
   /**
    * Best single-player results of one game at one level (`level` null for
@@ -330,11 +310,7 @@ export interface ClientToServer {
   ) => void;
   'stats:me': (ack: (r: Ack<{ stats: PlayerStats }>) => void) => void;
   /** Public page of an account, by username (any case); null if there is none. Guests can ask too. */
-  /** `profile` is null if nobody has the username, or if `hidden`: its owner doesn't show the page. */
-  'profile:get': (
-    p: { username: string },
-    ack: (r: Ack<{ profile: PublicProfile | null; hidden?: boolean }>) => void,
-  ) => void;
+  'profile:get': (p: { username: string }, ack: (r: Ack<{ profile: PublicProfile | null }>) => void) => void;
   /** Today's daily missions and the long-term ones, with their progress. */
   'missions:me': (ack: (r: Ack<{ missions: MissionStatus[] }>) => void) => void;
   /**

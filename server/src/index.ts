@@ -64,7 +64,6 @@ import {
   isUsername,
   notifiable,
   onRewardsEquipped,
-  hiddenPlace,
   leaderboard,
   recordLocal,
   soloRecords,
@@ -521,10 +520,9 @@ io.on('connection', (socket) => {
       if (friends) {
         // Guests have no friends: an empty ranking.
         const only = (await accountById(playerId)) ? [playerId, ...(await friendIds(playerId))] : [];
-        const rows = await leaderboard(gameId, 50, only);
-        return reply(ack, { ok: true, rows, mine: await hiddenPlace(playerId, gameId, only) });
+        return reply(ack, { ok: true, rows: await leaderboard(gameId, 50, only) });
       }
-      reply(ack, { ok: true, rows: await leaderboard(gameId), mine: await hiddenPlace(playerId, gameId) });
+      reply(ack, { ok: true, rows: await leaderboard(gameId) });
     } catch (e) {
       console.error('Leaderboard unavailable', e);
       reply(ack, { ok: false, error: msg('Leaderboard unavailable') });
@@ -566,8 +564,7 @@ io.on('connection', (socket) => {
     // Not a possible username: nobody has it.
     if (!input) return reply(ack, { ok: true, profile: null });
     try {
-      const profile = await publicProfile(input.username, playerId);
-      reply(ack, profile === 'hidden' ? { ok: true, profile: null, hidden: true } : { ok: true, profile });
+      reply(ack, { ok: true, profile: await publicProfile(input.username) });
     } catch (e) {
       console.error('Profile unavailable', e);
       reply(ack, { ok: false, error: msg('Profile unavailable') });
