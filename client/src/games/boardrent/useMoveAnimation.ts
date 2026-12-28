@@ -1,4 +1,4 @@
-import { BOARD_RENT_SQUARES, type BoardRentEvent, type BoardRentView } from '@veroplay/shared';
+import { BOARD_RENT_JAIL, BOARD_RENT_SQUARES, type BoardRentEvent, type BoardRentView } from '@veroplay/shared';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { DICE_ROLL_MS } from '../../components/dice';
 import { walkPath } from './geometry';
@@ -86,10 +86,12 @@ export function useMoveAnimation(view: BoardRentView, sounds: BoardRentSounds) {
   const step = !fresh && seen.step < steps.length ? steps[seen.step] : null;
   useEffect(() => {
     if (!step || 'notice' in step) return;
-    const { jump } = step;
+    const { jump, to } = step;
     const id = setTimeout(
       () => {
-        playThemeSound(jump ? sounds.jump : sounds.step);
+        // Sent to the prison: its own sound comes right now, with the news.
+        if (!jump) playThemeSound(sounds.step);
+        else if (to !== BOARD_RENT_JAIL) playThemeSound(sounds.jump);
         setSeen((s) => ({ ...s, step: s.step + 1 }));
       },
       jump ? BOARD_RENT_JUMP_MS : BOARD_RENT_STEP_MS,

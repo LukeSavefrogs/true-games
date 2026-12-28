@@ -72,6 +72,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 - **Schermo spettatore**: il risultato compare quando finisce l'ultima mossa, invece di svelarlo prima.
 - **Punteggi e vincitori**: il punteggio delle partite sullo stesso dispositivo e il vincitore evidenziato non cambiano più prima che finisca l'ultima mossa, ad esempio in Ludo, Gioco dell'Oca, Habanero e Solitario.
 - **Catalogo dei giochi**: il filtro per 1 giocatore ora mostra anche i giochi che puoi fare contro la CPU, come Scacchi e Farkle.
+- **Board Rent**: quando un giocatore va in prigione si sente solo il suono della prigione, non più sopra quello della pedina.
 
 ## [0.13.0] - 2026-12-21
 
