@@ -21,6 +21,10 @@ Every sound here is in the public domain ([CC0 1.0](https://creativecommons.org/
 | `hammer.mp3` | [100 CC0 metal and wood SFX](https://opengameart.org/content/100-cc0-metal-and-wood-sfx) by rubberduck (`wood_hammer_02`) |
 | `arcade-trade.mp3` | [Poker Chips](https://bigsoundbank.com/s0942.html) by Clarisse, BigSoundBank (`0942`, shortened) |
 | `arcade-bankrupt.mp3` | [Falling sheet steel bar #1](https://bigsoundbank.com/s1771.html) by Joseph Sardin, BigSoundBank (`1771`, shortened) |
+| `japan-buy.mp3` | [Finger Cymbals #1](https://bigsoundbank.com/s2274.html) by Joseph Sardin, BigSoundBank (`2274`, shortened) |
+| `japan-salary.mp3` | [Train horn #1](https://bigsoundbank.com/s0277.html) by DenisChardonnet, BigSoundBank (`0277`, shortened) |
+| `japan-jump.mp3` | [Train passes #2](https://bigsoundbank.com/s1063.html) by Joseph Sardin, BigSoundBank (`1063`, shortened) |
+| `japan-bankrupt.mp3` | [Gong, very strong](https://bigsoundbank.com/s1485.html) by Joseph Sardin, BigSoundBank (`1485`, shortened) |
 | `italy-jump.mp3` | [Train whistle, foley #1](https://bigsoundbank.com/s3315.html) by Joseph Sardin & Axeline T. (shortened) |
 | `italy-build.mp3` | [Manual roller shutter, opening out. #1](https://bigsoundbank.com/s2470.html) by Joseph Sardin (shortened) |
 | `italy-trade.mp3` | [Clink of glass, Toast #1](https://bigsoundbank.com/s2886.html) by Joseph Sardin (shortened) |

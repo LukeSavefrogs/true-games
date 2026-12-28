@@ -75,6 +75,11 @@ const THEME_SOUNDS = {
   /** Arcade: a trade made, a player bankrupt. */
   arcadeTrade: files('arcade-trade'),
   arcadeBankrupt: files('arcade-bankrupt'),
+  /** Japan: a property bought, the salary, a pawn sent to a square, a bankruptcy. */
+  japanBuy: files('japan-buy'),
+  japanSalary: files('japan-salary'),
+  japanJump: files('japan-jump'),
+  japanBankrupt: files('japan-bankrupt'),
   /** Italy: a jump, a building, a trade, bankrupt, the salary, Stuck in Traffic. */
   italyJump: files('italy-jump'),
   italyBuild: files('italy-build'),
