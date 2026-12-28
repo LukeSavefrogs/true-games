@@ -118,7 +118,26 @@ export async function loadAccount() {
 const retryAccount = () => {
   if (failed) void loadAccount();
 };
-socket.on('connect', retryAccount);
+
+/**
+ * Asks again who this browser is: after a reconnection the session may be gone
+ * (e.g. another database), and the server would treat the account as a guest.
+ */
+async function recheckAccount() {
+  const before = state;
+  const res = await api<{ account: Account | null }>('me');
+  // No answer: keep the account. State changed meanwhile (e.g. a login): the answer is old.
+  if (!res.ok || state !== before) return;
+  if (before.status === 'ready' && JSON.stringify(before.account) === JSON.stringify(res.account)) return;
+  set({ status: 'ready', account: res.account });
+}
+
+let connectedBefore = false;
+socket.on('connect', () => {
+  if (failed) void loadAccount();
+  else if (connectedBefore && state.status === 'ready') void recheckAccount();
+  connectedBefore = true;
+});
 socket.on('session:confirmed', retryAccount);
 socket.on('session:stale', retryAccount);
 document.addEventListener('visibilitychange', () => {
