@@ -41,7 +41,15 @@ export default defineConfig({
         // Card pictures, fonts and sounds too, so the games work offline.
         globPatterns: ['**/*.{js,css,html,svg,png,ico,webp,woff2,mp3}'],
         // The background music is big and off by default: downloaded only when turned on.
-        globIgnores: ['**/music-*.mp3'],
+        // The sounds of the Board Rent themes too: downloaded with the first game that uses them, then kept.
+        globIgnores: ['**/music-*.mp3', '**/{sweets,arcade,forest,japan,italy}-*.mp3'],
+        runtimeCaching: [
+          {
+            urlPattern: /\/assets\/(sweets|arcade|forest|japan|italy)-[^/]*\.mp3$/,
+            handler: 'CacheFirst',
+            options: { cacheName: 'theme-sounds', expiration: { maxEntries: 60 } },
+          },
+        ],
         // Server routes and licenses: a link or a typed address must reach the server, not the app.
         navigateFallbackDenylist: [/^\/socket\.io/, /^\/health/, /^\/api(\/|$)/, /^\/licenses/],
         // Push notifications: shown and opened by public/push-sw.js.
