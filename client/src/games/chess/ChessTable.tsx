@@ -111,7 +111,7 @@ export function ChessTable({
       time: t`Time's up!`,
       timeDraw: t`Time's up, but the opponent can't checkmate: draw`,
       agreement: t`Draw by agreement`,
-      resign: t`${ph({ name: name(view.players[view.winners![0] === 0 ? 1 : 0]) })} gives up`,
+      resign: t`${ph({ name: name(view.players[view.winners![0] === 0 ? 1 : 0]) })} resigns`,
     } as const;
     notices.push(end[view.end]);
   }
@@ -126,6 +126,8 @@ export function ChessTable({
     view.offeredAt[view.turn] !== view.moves &&
     view.players[view.turn] !== cpu &&
     (shared || mySide === view.turn);
+  // Always in sight for who plays, but usable only when an offer is possible.
+  const showOffer = !!onDraw && !over && (shared || mySide >= 0);
   const canAnswer =
     !!onDraw && !over && responder !== null && view.players[responder] !== cpu && (shared || mySide === responder);
   // On a shared device whoever is on turn can resign; online only your side.
@@ -213,16 +215,16 @@ export function ChessTable({
         halo={current ? sideColor(view.turn) : undefined}
         onIllegal={() => setWrong(view.moves)}
       />
-      {(canOffer && canPlay) || resignSide !== null ? (
+      {showOffer || resignSide !== null ? (
         <div className="row chess-actions">
-          {canOffer && canPlay && (
-            <Button className="btn small" onClick={() => onDraw!('offer', view.turn)}>
+          {showOffer && (
+            <Button className="btn small" disabled={!canOffer || !canPlay} onClick={() => onDraw!('offer', view.turn)}>
               <Handshake size={16} aria-hidden /> {t`Offer a draw`}
             </Button>
           )}
           {resignSide !== null && (
             <Button className="btn small" onClick={() => setResigning(resignSide)}>
-              <Flag size={16} aria-hidden /> {t`Give up`}
+              <Flag size={16} aria-hidden /> {t`Resign`}
             </Button>
           )}
         </div>
@@ -246,9 +248,9 @@ export function ChessTable({
           if (resigning !== null) onResign!(resigning);
           setResigning(null);
         }}
-        message={resigning === null ? '' : t`If you give up, ${ph({ name: name(view.players[1 - resigning]) })} wins.`}
+        message={resigning === null ? '' : t`If you resign, ${ph({ name: name(view.players[1 - resigning]) })} wins.`}
         hint={null}
-        leaveLabel={t`Give up`}
+        leaveLabel={t`Resign`}
       />
       <TurnBanner
         idle={SLOW_IDLE}

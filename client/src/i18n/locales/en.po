@@ -10559,8 +10559,8 @@ msgid "Checkmate: the rook attacks the king, which has no free square."
 msgstr "Checkmate: the rook attacks the king, which has no free square."
 
 #: src/games/chess/ChessRules.tsx
-msgid "You also win if the opponent gives up («Give up») or runs out of time."
-msgstr "You also win if the opponent gives up («Give up») or runs out of time."
+msgid "You also win if the opponent resigns («Resign») or runs out of time."
+msgstr "You also win if the opponent resigns («Resign») or runs out of time."
 
 #: src/games/chess/ChessRules.tsx
 msgid "The game ends in a draw:"
@@ -10627,26 +10627,24 @@ msgid "Time's up, but the opponent can't checkmate: draw"
 msgstr "Time's up, but the opponent can't checkmate: draw"
 
 #: src/games/chess/ChessTable.tsx
-msgid "{name} gives up"
-msgstr "{name} gives up"
+msgid "{name} resigns"
+msgstr "{name} resigns"
 
 #: src/games/chess/ChessTable.tsx
 msgid "Captured pieces"
 msgstr "Captured pieces"
 
 #: src/games/chess/ChessTable.tsx
-#: src/games/solitaire/SolitaireSolo.tsx
-#: src/marathon/SetupButton.tsx
-msgid "Give up"
-msgstr "Give up"
+msgid "Resign"
+msgstr "Resign"
 
 #: src/games/chess/ChessTable.tsx
 msgid "Moves played ({n})"
 msgstr "Moves played ({n})"
 
 #: src/games/chess/ChessTable.tsx
-msgid "If you give up, {name} wins."
-msgstr "If you give up, {name} wins."
+msgid "If you resign, {name} wins."
+msgstr "If you resign, {name} wins."
 
 #: src/games/chess/pieces.tsx
 msgid "white king"
@@ -15633,6 +15631,11 @@ msgstr "Harder: only the top card of the three drawn can be played."
 #: src/games/solitaire/SolitaireSolo.tsx
 msgid "No time limit. Single-player games give no leaderboard points and count only for the single-player missions."
 msgstr "No time limit. Single-player games give no leaderboard points and count only for the single-player missions."
+
+#: src/games/solitaire/SolitaireSolo.tsx
+#: src/marathon/SetupButton.tsx
+msgid "Give up"
+msgstr "Give up"
 
 #: src/games/solitaire/SolitaireSolo.tsx
 msgid "Solitaire completed!"

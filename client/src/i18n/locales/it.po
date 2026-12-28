@@ -10558,8 +10558,8 @@ msgid "Checkmate: the rook attacks the king, which has no free square."
 msgstr "Scacco matto: la torre attacca il re, che non ha caselle libere."
 
 #: src/games/chess/ChessRules.tsx
-msgid "You also win if the opponent gives up («Give up») or runs out of time."
-msgstr "Si vince anche se l'avversario abbandona («Abbandona») o finisce il tempo."
+msgid "You also win if the opponent resigns («Resign») or runs out of time."
+msgstr "Si vince anche se l'avversario si arrende («Arrenditi») o finisce il tempo."
 
 #: src/games/chess/ChessRules.tsx
 msgid "The game ends in a draw:"
@@ -10626,26 +10626,24 @@ msgid "Time's up, but the opponent can't checkmate: draw"
 msgstr "Tempo scaduto, ma l'avversario non può dare scacco matto: patta"
 
 #: src/games/chess/ChessTable.tsx
-msgid "{name} gives up"
-msgstr "{name} abbandona"
+msgid "{name} resigns"
+msgstr "{name} si arrende"
 
 #: src/games/chess/ChessTable.tsx
 msgid "Captured pieces"
 msgstr "Pezzi catturati"
 
 #: src/games/chess/ChessTable.tsx
-#: src/games/solitaire/SolitaireSolo.tsx
-#: src/marathon/SetupButton.tsx
-msgid "Give up"
-msgstr "Abbandona"
+msgid "Resign"
+msgstr "Arrenditi"
 
 #: src/games/chess/ChessTable.tsx
 msgid "Moves played ({n})"
 msgstr "Mosse giocate ({n})"
 
 #: src/games/chess/ChessTable.tsx
-msgid "If you give up, {name} wins."
-msgstr "Abbandonando, la vittoria va a {name}."
+msgid "If you resign, {name} wins."
+msgstr "Se ti arrendi, la vittoria va a {name}."
 
 #: src/games/chess/pieces.tsx
 msgid "white king"
@@ -15632,6 +15630,11 @@ msgstr "Più difficile: si gioca solo la carta in cima alle tre pescate."
 #: src/games/solitaire/SolitaireSolo.tsx
 msgid "No time limit. Single-player games give no leaderboard points and count only for the single-player missions."
 msgstr "Nessun limite di tempo. Le partite in singolo non danno punti in classifica e contano solo per le missioni in singolo."
+
+#: src/games/solitaire/SolitaireSolo.tsx
+#: src/marathon/SetupButton.tsx
+msgid "Give up"
+msgstr "Abbandona"
 
 #: src/games/solitaire/SolitaireSolo.tsx
 msgid "Solitaire completed!"
