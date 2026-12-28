@@ -64,6 +64,11 @@ const SOUNDS = {
   /** Board Rent: money paid or received, a house or hotel built. */
   coin: files('coin-1', 'coin-2', 'coin-3'),
   hammer: files('hammer'),
+  /** Board Rent, Japan theme: a property bought, the salary, a pawn sent to a square, a bankruptcy. */
+  japanBuy: files('japan-buy'),
+  japanSalary: files('japan-salary'),
+  japanJump: files('japan-jump'),
+  japanBankrupt: files('japan-bankrupt'),
 } satisfies Record<string, string[]>;
 
 export type SoundName = keyof typeof SOUNDS;

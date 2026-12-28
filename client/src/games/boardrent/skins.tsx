@@ -503,6 +503,12 @@ const japan = skin('japan', {
   square: (at) => JAPAN_SQUARES[at] ?? (BOARD_RENT_SQUARES[at].kind === 'station' ? BulletTrain : null),
   scene: <FujiScene />,
   jail: MapPinOff,
+  sounds: {
+    buy: { name: 'japanBuy' },
+    salary: { name: 'japanSalary' },
+    jump: { name: 'japanJump' },
+    bankrupt: { name: 'japanBankrupt' },
+  },
   money: (amount) => t`${amount} yen`,
   price: (amount) => (
     <span className="br-drops">
