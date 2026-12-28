@@ -65,11 +65,11 @@ Los juegos individuales (Snake, 2048, Gioco del 15) se ejecutan solo en el dispo
 - Para misiones y récords añade el juego a `SOLO_RULES` (`shared/src/solo.ts`), `SOLO_MISSIONS` (`shared/src/missions.ts`), `SOLO_TEXTS` (`client/src/components/missionRules.ts`) y `client/src/games/soloRecords.ts`. El typecheck falla si falta uno.
 - Un juego que se puede dejar a medias va en `client/src/games/suspended.ts`, para que se cierre cuando el jugador empieza otra partida.
 
-## Avatares, títulos y marcos
+## Avatares y marcos
 
 - **Avatar**: añade una línea en `shared/src/avatars.ts`, luego en `client/src/components/Avatar.tsx` importa su dibujo (`~icons/noto/<nombre>`, nombres en [Iconify](https://icon-sets.iconify.design/noto/)) y añádelo a `LOOKS`.
-- **Títulos y marcos**: están en `shared/src/rewards.ts`, uno por cada hito de nivel.
+- **Marcos**: están en `shared/src/rewards.ts`, uno por cada hito de nivel.
 
 ## Lo que no se cambia
 
-Los ids guardados en la base de datos nunca se renombran ni se reutilizan: ids de juegos, misiones, avatares, títulos y marcos.
+Los ids guardados en la base de datos nunca se renombran ni se reutilizan: ids de juegos, misiones, avatares y marcos.
