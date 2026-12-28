@@ -39,7 +39,20 @@ Las pruebas están junto al código (`*.test.ts`) y usan [Vitest](https://vitest
 
 [Biome](https://biomejs.dev) busca los errores más comunes en el código, como hooks llamados bajo una condición o listas de React sin claves (reglas en `biome.json`). Los errores paran la CI; los avisos (por ejemplo las dependencias de los hooks) no, pero conviene corregirlos. `npm run lint:fix` corrige solo lo que puede. Biome también formatea el código (espacios, comillas, saltos de línea): ejecuta `npm run format` antes de hacer commit, o deja que lo haga tu editor con la extensión de Biome. La CI falla con los archivos sin formatear. Claude Code formatea solo cada archivo que modifica (hook en `.claude/settings.json`).
 
-Las pruebas end-to-end (`tests/e2e/`) abren la app compilada en un navegador real con [Playwright](https://playwright.dev): todas las páginas de los juegos, partidas contra el ordenador y en solitario, salas online con dos jugadores y un espectador, las cuentas con sus emails (recogidos por un buzón falso), los idiomas y el juego sin conexión. Se ejecutan en tu ordenador, fuera de Docker:
+Las pruebas end-to-end (`tests/e2e/`) abren la app compilada en un navegador real con [Playwright](https://playwright.dev): todas las páginas de los juegos, partidas contra el ordenador y en solitario, salas online con dos jugadores y un espectador, las cuentas con sus emails (recogidos por un buzón falso), los idiomas y el juego sin conexión. Para ejecutarlas en Docker:
+
+```sh
+docker compose run --rm e2e               # todas
+docker compose run --rm e2e papersecrets  # solo los archivos con este nombre
+```
+
+Los resultados de las pruebas que fallan (`test-results/`) se quedan en un volumen de Docker. Para copiarlos a `data/test-results/`:
+
+```sh
+docker compose run --rm --entrypoint "sh -c 'rm -rf data/test-results && mkdir -p data && cp -r test-results data/'" e2e
+```
+
+O fuera de Docker:
 
 ```sh
 npx playwright install chromium   # una vez
