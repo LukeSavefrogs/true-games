@@ -39,3 +39,10 @@ Every sound here is in the public domain ([CC0 1.0](https://creativecommons.org/
 | `forest-nut.mp3` | [Nutcracker](https://bigsoundbank.com/s0050.html) by Joseph Sardin (shortened) |
 | `forest-bag.mp3` | [Canvas bag on floor](https://bigsoundbank.com/s0576.html) by Joseph Sardin (two drops cut from it) |
 | `forest-crows.mp3` | [Crows #1](https://bigsoundbank.com/s0754.html) by Joseph Sardin (two caws cut from it) |
+| `sweets-bell.mp3` | [Counter bell #6](https://bigsoundbank.com/s2534.html) by Joseph Sardin, BigSoundBank (shortened) |
+| `sweets-oven.mp3` | [Microwave bell](https://bigsoundbank.com/s1631.html) by Joseph Sardin, BigSoundBank (shortened) |
+| `sweets-fridge.mp3` | [Freezer closure](https://bigsoundbank.com/s0446.html) by Joseph Sardin, BigSoundBank (the first of its slams) |
+| `sweets-mixer.mp3` | [Electric hand mixer #1](https://bigsoundbank.com/s1752.html) by Joseph Sardin, BigSoundBank (shortened) |
+| `sweets-cork.mp3` | [Champagne cork #1](https://bigsoundbank.com/s0211.html) by Joseph Sardin, BigSoundBank (the second pop) |
+| `sweets-plate.mp3` | [Broken plate #1](https://bigsoundbank.com/s1643.html) by Joseph Sardin, BigSoundBank (shortened) |
+| `sweets-cereal.mp3` | [Cereal in bowl #1](https://bigsoundbank.com/s2071.html) by Joseph Sardin, BigSoundBank (a short cut) |

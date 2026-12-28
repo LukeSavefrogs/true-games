@@ -96,6 +96,14 @@ const THEME_SOUNDS = {
   forestNut: files('forest-nut'),
   forestBag: files('forest-bag'),
   forestCrows: files('forest-crows'),
+  /** Sweets: buying, the oven at the start, the fridge, building, trades, bankruptcy, money. */
+  sweetsBell: files('sweets-bell'),
+  sweetsOven: files('sweets-oven'),
+  sweetsFridge: files('sweets-fridge'),
+  sweetsMixer: files('sweets-mixer'),
+  sweetsCork: files('sweets-cork'),
+  sweetsPlate: files('sweets-plate'),
+  sweetsCereal: files('sweets-cereal'),
 } satisfies Record<string, string[]>;
 
 const ALL_SOUNDS = { ...SOUNDS, ...THEME_SOUNDS };
@@ -135,7 +143,18 @@ export function loadSounds(names: Iterable<SoundName>) {
 }
 
 /** Repeated sounds: a slightly different pitch every time, so they don't sound mechanical. */
-const VARIED = new Set<SoundName>(['card', 'step', 'puck', 'eat', 'wood', 'coin', 'hammer', 'forestNail', 'forestNut']);
+const VARIED = new Set<SoundName>([
+  'card',
+  'step',
+  'puck',
+  'eat',
+  'wood',
+  'coin',
+  'hammer',
+  'forestNail',
+  'forestNut',
+  'sweetsCereal',
+]);
 
 /** Last time each sound started: the same one twice within MIN_GAP plays once. */
 const lastAt = new Map<SoundName, number>();
