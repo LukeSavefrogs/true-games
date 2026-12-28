@@ -42,11 +42,12 @@ type Result = { ok: true } | { ok: false; error: string; params?: MsgParams };
 async function api<T>(
   path: string,
   body?: object,
+  token = getToken(),
 ): Promise<({ ok: true } & T) | { ok: false; error: string; params?: MsgParams }> {
   try {
     const res = await fetch(`/api/auth/${path}`, {
       method: body ? 'POST' : 'GET',
-      headers: { authorization: `Bearer ${getToken()}`, 'content-type': 'application/json' },
+      headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },
       body: body ? JSON.stringify(body) : undefined,
     });
     return await res.json();
@@ -118,8 +119,35 @@ export async function loadAccount() {
 const retryAccount = () => {
   if (failed) void loadAccount();
 };
-socket.on('connect', retryAccount);
-socket.on('session:confirmed', retryAccount);
+
+/**
+ * Asks again who is connected: after a reconnection the session may be gone
+ * (e.g. another database), and the server would treat the account as a guest.
+ * With the socket's token: another tab may have saved a different one.
+ */
+async function recheckAccount() {
+  const before = state;
+  const { token } = socket.auth as { token?: string };
+  const res = await api<{ account: Account | null }>('me', undefined, token);
+  // No answer: keep the account. State changed meanwhile (e.g. a login): the answer is old.
+  if (!res.ok || state !== before) return;
+  if (before.status === 'ready' && JSON.stringify(before.account) === JSON.stringify(res.account)) return;
+  set({ status: 'ready', account: res.account });
+}
+
+const refreshAccount = () => {
+  if (failed) void loadAccount();
+  else if (state.status === 'ready') void recheckAccount();
+};
+
+let connectedBefore = false;
+socket.on('connect', () => {
+  if (connectedBefore) refreshAccount();
+  else retryAccount();
+  connectedBefore = true;
+});
+// The database is back and this is a guest: the check on `connect` may have failed.
+socket.on('session:confirmed', refreshAccount);
 socket.on('session:stale', retryAccount);
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible') retryAccount();
