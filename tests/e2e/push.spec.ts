@@ -38,7 +38,9 @@ test('the notifications banner stays hidden when they are on, even if the server
   test.slow(); // it waits for requests to time out
   await fakePush(page);
   const name = `piero${Math.random().toString(36).slice(2, 7)}`;
-  await page.setExtraHTTPHeaders({ 'x-forwarded-for': '10.20.30.40' });
+  // Sign-ups are limited per IP: each run comes from its own address.
+  const ip = Array.from({ length: 4 }, () => 1 + Math.floor(Math.random() * 250)).join('.');
+  await page.setExtraHTTPHeaders({ 'x-forwarded-for': ip });
   await open(page, '/account');
   await page.getByRole('tab', { name: 'Registrati' }).click();
   await page.locator('#username').fill(name);

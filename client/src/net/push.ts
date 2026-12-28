@@ -2,6 +2,7 @@ import { t } from '@lingui/core/macro';
 import type { PushKind, PushSubscriptionJSON } from '@veroplay/shared';
 import { useSyncExternalStore } from 'react';
 import { tError } from '../i18n';
+import { beforeSwitchingPlayer } from './account';
 import { request, socket } from './socket';
 
 /*
@@ -101,6 +102,26 @@ let unanswered = false;
 const retry = () => {
   if (unanswered) void refreshPush();
 };
+/** Also while connected (e.g. the database failed): a few more times, as no event follows. */
+const RETRY_MS = 10_000;
+const MAX_RETRIES = 5;
+let retries = 0;
+let timer: ReturnType<typeof setTimeout> | undefined;
+function answered(ok: boolean) {
+  unanswered = !ok;
+  clearTimeout(timer);
+  if (ok) retries = 0;
+  else if (socket.connected && retries < MAX_RETRIES) {
+    retries++;
+    timer = setTimeout(retry, RETRY_MS);
+  }
+}
+// What is known is about the account that was signed in.
+beforeSwitchingPlayer(() => {
+  answered(true);
+  kindsOff = [];
+  set('loading');
+});
 socket.on('connect', retry);
 socket.on('session:confirmed', retry);
 globalThis.document?.addEventListener('visibilitychange', () => {
@@ -122,7 +143,7 @@ async function refresh() {
   if (!reg) return set('unsupported');
   let sub = await reg.pushManager.getSubscription();
   const res = await request((s) => s.emitWithAck('push:status', { endpoint: sub?.endpoint ?? null }));
-  unanswered = !res.ok;
+  answered(res.ok);
   if (!res.ok) return;
   kindsOff = res.off;
   if (!res.publicKey) return set('unavailable');
