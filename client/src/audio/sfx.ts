@@ -64,6 +64,9 @@ const SOUNDS = {
   /** Board Rent: money paid or received, a house or hotel built. */
   coin: files('coin-1', 'coin-2', 'coin-3'),
   hammer: files('hammer'),
+  /** Board Rent, arcade theme: a trade made, a player bankrupt. */
+  arcadeTrade: files('arcade-trade'),
+  arcadeBankrupt: files('arcade-bankrupt'),
   /** Board Rent, Japan theme: a property bought, the salary, a pawn sent to a square, a bankruptcy. */
   japanBuy: files('japan-buy'),
   japanSalary: files('japan-salary'),

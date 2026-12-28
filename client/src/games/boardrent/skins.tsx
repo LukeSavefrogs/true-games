@@ -424,6 +424,7 @@ const arcade = skin('arcade', {
     </span>
   ),
   coin: <Token size={16} />,
+  sounds: { trade: { name: 'arcadeTrade' }, bankrupt: { name: 'arcadeBankrupt' } },
   words: {
     level: (level) =>
       level === BOARD_RENT_HOTEL
