@@ -80,6 +80,13 @@ const THEME_SOUNDS = {
   japanSalary: files('japan-salary'),
   japanJump: files('japan-jump'),
   japanBankrupt: files('japan-bankrupt'),
+  /** Italy: a jump, a building, a trade, bankrupt, the salary, Stuck in Traffic. */
+  italyJump: files('italy-jump'),
+  italyBuild: files('italy-build'),
+  italyTrade: files('italy-trade'),
+  italyBankrupt: files('italy-bankrupt'),
+  italySalary: files('italy-salary'),
+  italyJailed: files('italy-jailed'),
 } satisfies Record<string, string[]>;
 
 const ALL_SOUNDS = { ...SOUNDS, ...THEME_SOUNDS };

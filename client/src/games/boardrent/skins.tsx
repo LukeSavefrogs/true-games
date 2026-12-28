@@ -764,6 +764,15 @@ const italy = skin('italy', {
     "You don't have enough money": () => t`You don't have enough Lire`,
     "There isn't enough money for the trade": () => t`There aren't enough Lire for the trade`,
   },
+  sounds: {
+    jump: { name: 'italyJump', volume: 0.7 },
+    build: { name: 'italyBuild' },
+    sell: { name: 'italyBuild' },
+    trade: { name: 'italyTrade' },
+    bankrupt: { name: 'italyBankrupt' },
+    salary: { name: 'italySalary' },
+    jailed: { name: 'italyJailed' },
+  },
 });
 
 const SKINS: Readonly<Record<BoardRentThemeId, BoardRentSkin>> = { classic, sweets, arcade, japan, forest, italy };

@@ -25,3 +25,9 @@ Every sound here is in the public domain ([CC0 1.0](https://creativecommons.org/
 | `japan-salary.mp3` | [Train horn #1](https://bigsoundbank.com/s0277.html) by DenisChardonnet, BigSoundBank (`0277`, shortened) |
 | `japan-jump.mp3` | [Train passes #2](https://bigsoundbank.com/s1063.html) by Joseph Sardin, BigSoundBank (`1063`, shortened) |
 | `japan-bankrupt.mp3` | [Gong, very strong](https://bigsoundbank.com/s1485.html) by Joseph Sardin, BigSoundBank (`1485`, shortened) |
+| `italy-jump.mp3` | [Train whistle, foley #1](https://bigsoundbank.com/s3315.html) by Joseph Sardin & Axeline T. (shortened) |
+| `italy-build.mp3` | [Manual roller shutter, opening out. #1](https://bigsoundbank.com/s2470.html) by Joseph Sardin (shortened) |
+| `italy-trade.mp3` | [Clink of glass, Toast #1](https://bigsoundbank.com/s2886.html) by Joseph Sardin (shortened) |
+| `italy-bankrupt.mp3` | [1 church bell](https://bigsoundbank.com/s0830.html) by Joseph Sardin (shortened) |
+| `italy-salary.mp3` | [4 church bells](https://bigsoundbank.com/s0829.html) by Joseph Sardin (shortened) |
+| `italy-jailed.mp3` | [Car Honking at 90 km/h #3](https://bigsoundbank.com/s3438.html) by Joseph Sardin & Axeline T. (shortened) |
