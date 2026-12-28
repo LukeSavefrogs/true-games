@@ -8,6 +8,7 @@ import {
   isRewardUnlocked,
   nextRewardLevel,
   rewardTier,
+  rewardsGained,
 } from './rewards';
 
 describe('level rewards', () => {
@@ -34,6 +35,14 @@ describe('level rewards', () => {
     expect(nextRewardLevel(5)).toBe(10);
     expect(nextRewardLevel(4999)).toBe(5000);
     expect(nextRewardLevel(5000)).toBeNull();
+  });
+
+  it('gives the rewards of the highest milestone just passed', () => {
+    expect(rewardsGained(4, 5)).toEqual({ title: 'apprentice', frame: 'wood' });
+    expect(rewardsGained(4, 30)).toEqual({ title: 'veteran', frame: 'silver' });
+    expect(rewardsGained(1, 4)).toBeNull();
+    expect(rewardsGained(5, 9)).toBeNull();
+    expect(rewardsGained(6000, 7000)).toBeNull();
   });
 
   it('counts the milestones reached', () => {
