@@ -11,7 +11,6 @@ import {
   registerBody,
   tokenBody,
   usernameBody,
-  visibilityBody,
 } from './schemas';
 import {
   accountById,
@@ -32,7 +31,6 @@ import {
   setFrame,
   playerLevel,
   setLang,
-  setVisibility,
   verifyEmail,
   sessionUser,
 } from './db';
@@ -251,11 +249,11 @@ authRouter.post('/login', async (req, res) => {
   const guest = await guestOf(req);
   await addSession(sha256(token), account.id);
   if (guest) guestReplaced(guest);
-  const { username, email, avatar, frame, lang, visibility, createdAt, emailVerified } = account;
+  const { username, email, avatar, frame, lang, createdAt, emailVerified } = account;
   res.json({
     ok: true,
     token,
-    account: { username, email, avatar, frame, lang, visibility, createdAt, emailVerified } satisfies Account,
+    account: { username, email, avatar, frame, lang, createdAt, emailVerified } satisfies Account,
   });
 });
 
@@ -477,19 +475,6 @@ authRouter.post('/lang', async (req, res) => {
   const { lang } = input.data;
   await setLang(userId, lang);
   res.json({ ok: true, account: { ...account, lang } satisfies Account });
-});
-
-/** Chooses who can find the account. */
-authRouter.post('/visibility', async (req, res) => {
-  const token = bearer(req);
-  const userId = token ? await sessionUser(sha256(token)) : null;
-  const account = userId ? await accountById(userId) : null;
-  if (!userId || !account) return fail(res, 401, msg('You must log in to change the visibility'));
-  const input = parse(visibilityBody, req.body);
-  if (!input.ok) return fail(res, 400, msg('Unknown visibility'));
-  const { visibility } = input.data;
-  await setVisibility(userId, visibility);
-  res.json({ ok: true, account: { ...account, visibility } satisfies Account });
 });
 
 /** Logs this browser out; the client then switches to a new guest token. */

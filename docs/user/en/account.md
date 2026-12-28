@@ -14,18 +14,9 @@ Tap **Log in** to sign up with a username, email and password. Points you made a
 
 Every account has a page at `/user/` followed by the username, e.g. `/user/anna`. To send the link, tap the share icon (**Share profile**) at the top right of the profile.
 
-Anyone with the link can open it, even without an account, unless you [hide it](#profile-visibility). It shows your avatar, level, place in the leaderboard, the day you signed up and your results in each online game. Your email and your latest games are not shown. Only your friends see whether you're online.
+Anyone with the link can open it, even without an account. It shows your avatar, level, place in the leaderboard, the day you signed up and your results in each online game. Your email and your latest games are not shown. Only your friends see whether you're online.
 
 With an account you can tap **Add friend** on another player's page. You also get there by tapping a name in the leaderboard or in **Friends**.
-
-## Profile visibility
-
-In the profile, under **Profile visibility**, choose who can find you. Every account starts as **Public**.
-
-- **Public**: anyone can search for you by name and open your page.
-- **Private**: you don't show up in the search, and your page says the profile is hidden. You stay in the leaderboard.
-
-This applies to your friends too. You stay in their list, and you can still play together.
 
 ## Unavailable
 

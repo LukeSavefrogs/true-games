@@ -135,16 +135,6 @@ msgstr "Lingua non supportata"
 
 #. js-lingui-explicit-id
 #: ../server/src/auth.ts
-msgid "You must log in to change the visibility"
-msgstr "Devi accedere per cambiare la visibilità"
-
-#. js-lingui-explicit-id
-#: ../server/src/auth.ts
-msgid "Unknown visibility"
-msgstr "Visibilità sconosciuta"
-
-#. js-lingui-explicit-id
-#: ../server/src/auth.ts
 msgid "Service unavailable, try again"
 msgstr "Servizio non disponibile, riprova"
 
@@ -5774,11 +5764,6 @@ msgid "#{rank} on the leaderboard · {0, plural, one {# point} other {# points}}
 msgstr "#{rank} in classifica · {0, plural, one {# punto} other {# punti}}"
 
 #: src/components/ProfileCard.tsx
-#: src/pages/LeaderboardPage.tsx
-msgid "Only visible to you"
-msgstr "Visibile solo a te"
-
-#: src/components/ProfileCard.tsx
 msgid "games"
 msgstr "partite"
 
@@ -6168,34 +6153,6 @@ msgstr "Tocca per chiudere"
 #: src/components/UnavailableSwitch.tsx
 msgid "Friends don't see whether you're online or in a game, and nobody can send you invites or friend requests. It turns off when you close the site."
 msgstr "Gli amici non vedono se sei online o in partita, e nessuno può mandarti inviti o richieste di amicizia. Si disattiva quando chiudi il sito."
-
-#: src/components/VisibilitySettings.tsx
-msgid "Public"
-msgstr "Pubblico"
-
-#: src/components/VisibilitySettings.tsx
-msgid "Private"
-msgstr "Privato"
-
-#: src/components/VisibilitySettings.tsx
-msgid "Invisible"
-msgstr "Invisibile"
-
-#: src/components/VisibilitySettings.tsx
-msgid "Anyone can search for you by name and open your page."
-msgstr "Chiunque può cercarti per nome e aprire la tua pagina."
-
-#: src/components/VisibilitySettings.tsx
-msgid "Nobody can search for you by name or open your page, not even your friends. You stay in the leaderboard."
-msgstr "Nessuno può cercarti per nome o aprire la tua pagina, nemmeno i tuoi amici. Resti in classifica."
-
-#: src/components/VisibilitySettings.tsx
-msgid "Like private, and you don't appear in any leaderboard, not even your friends'."
-msgstr "Come privato, e non compari in nessuna classifica, nemmeno in quella degli amici."
-
-#: src/components/VisibilitySettings.tsx
-msgid "Profile visibility"
-msgstr "Visibilità del profilo"
 
 #: src/components/cards/match.tsx
 msgid "Hand {round} · best of 3"
@@ -16199,11 +16156,6 @@ msgid "Sign up"
 msgstr "Registrati"
 
 #: src/pages/AccountPage.tsx
-#: src/pages/UserPage.tsx
-msgid "Invisible profile: you're not in the leaderboard"
-msgstr "Profilo invisibile: non sei in classifica"
-
-#: src/pages/AccountPage.tsx
 msgid "Play an online game to join the leaderboard"
 msgstr "Gioca una partita online per entrare in classifica"
 
@@ -16549,14 +16501,6 @@ msgid "to join it: the points you already scored on this device stay yours."
 msgstr "per entrarci: i punti che hai già fatto su questo dispositivo restano tuoi."
 
 #: src/pages/LeaderboardPage.tsx
-msgid "Your profile is invisible: you don't appear in the leaderboards."
-msgstr "Il tuo profilo è invisibile: non compari nelle classifiche."
-
-#: src/pages/LeaderboardPage.tsx
-msgid "Change"
-msgstr "Cambia"
-
-#: src/pages/LeaderboardPage.tsx
 #: src/pages/RecordsBoard.tsx
 msgid "Here you compare yourself with your friends only."
 msgstr "Qui ti confronti solo con i tuoi amici."
@@ -16564,11 +16508,6 @@ msgstr "Qui ti confronti solo con i tuoi amici."
 #: src/pages/LeaderboardPage.tsx
 msgid "No online games yet. Be the first!"
 msgstr "Nessuna partita online ancora. Sii il primo!"
-
-#. placeholder {0}: place.points
-#: src/pages/LeaderboardPage.tsx
-msgid "Your place: #{rank} · {0, plural, one {# point} other {# points}}"
-msgstr "La tua posizione: #{rank} · {0, plural, one {# punto} other {# punti}}"
 
 #: src/pages/LeaderboardPage.tsx
 msgid "Wins / Draws / Losses"
@@ -16627,10 +16566,6 @@ msgstr "Il punteggio più alto in una partita."
 #: src/pages/RecordsBoard.tsx
 msgid "Your record"
 msgstr "Il tuo record"
-
-#: src/pages/RecordsBoard.tsx
-msgid "Place only visible to you"
-msgstr "Posizione visibile solo a te"
 
 #: src/pages/RecordsBoard.tsx
 msgid "No records here yet: play a game and be the first!"
@@ -16760,14 +16695,6 @@ msgid "If you leave, the others go on without you."
 msgstr "Se esci, gli altri continuano senza di te."
 
 #: src/pages/UserPage.tsx
-msgid "Hidden profile"
-msgstr "Profilo nascosto"
-
-#: src/pages/UserPage.tsx
-msgid "This player chose not to show their profile."
-msgstr "Questo giocatore ha scelto di non mostrare il suo profilo."
-
-#: src/pages/UserPage.tsx
 msgid "Player not found"
 msgstr "Giocatore non trovato"
 
@@ -16778,10 +16705,6 @@ msgstr "Il link potrebbe essere sbagliato, o il giocatore ha cambiato nome utent
 #: src/pages/UserPage.tsx
 msgid "Not in the leaderboard yet"
 msgstr "Non ancora in classifica"
-
-#: src/pages/UserPage.tsx
-msgid "Only you can see this page: your profile isn't public."
-msgstr "Solo tu vedi questa pagina: il tuo profilo non è pubblico."
 
 #: src/pages/UserPage.tsx
 msgid "On TRUESAVE since {date}"

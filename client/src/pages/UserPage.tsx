@@ -1,10 +1,9 @@
 import { ph, t } from '@lingui/core/macro';
-import type { Account, PublicProfile } from '@veroplay/shared';
+import type { PublicProfile } from '@veroplay/shared';
 import { Check, Pencil, UserCheck, UserPlus, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import Compass from '~icons/noto/compass';
-import Locked from '~icons/noto/locked';
 import { BackButton, ErrorState, GamesLink } from '../components/ErrorState';
 import { GameStats } from '../components/GameStats';
 import { PresenceTag } from '../components/PresenceTag';
@@ -24,10 +23,8 @@ export function UserPage() {
 }
 
 function Profile({ username }: { username: string }) {
-  const account = useAccount();
-  // undefined while loading, null if nobody has this username or it is hidden.
+  // undefined while loading, null if nobody has this username.
   const [profile, setProfile] = useState<PublicProfile | null>();
-  const [hidden, setHidden] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
 
@@ -37,9 +34,7 @@ function Profile({ username }: { username: string }) {
     void loadProfile(username).then((res) => {
       if (!alive) return;
       setError(res.ok ? null : tError(res));
-      if (!res.ok) return;
-      setHidden(res.hidden ?? false);
-      setProfile(res.profile);
+      if (res.ok) setProfile(res.profile);
     });
     return () => {
       alive = false;
@@ -48,14 +43,6 @@ function Profile({ username }: { username: string }) {
 
   if (error) return <RetryError error={error} onRetry={() => setAttempt((n) => n + 1)} />;
   if (profile === undefined) return <p className="muted">{t`Loading…`}</p>;
-  if (profile === null && hidden) {
-    return (
-      <ErrorState icon={<Locked />} title={t`Hidden profile`} message={t`This player chose not to show their profile.`}>
-        <GamesLink />
-        <BackButton />
-      </ErrorState>
-    );
-  }
   if (profile === null) {
     return (
       <ErrorState
@@ -69,11 +56,6 @@ function Profile({ username }: { username: string }) {
     );
   }
 
-  // Yours, seen by you alone if it isn't public.
-  const mine = isAccount(account, profile);
-  const secret = mine && account?.visibility !== 'public';
-  const invisible = mine && account?.visibility === 'invisible';
-
   return (
     <div className="profile-page">
       <div className="profile-summary">
@@ -82,13 +64,10 @@ function Profile({ username }: { username: string }) {
           avatar={profile.avatar}
           frame={profile.frame}
           total={profile.total}
-          unranked={invisible ? t`Invisible profile: you're not in the leaderboard` : t`Not in the leaderboard yet`}
-          shareable={!secret}
-          invisible={invisible}
+          unranked={t`Not in the leaderboard yet`}
         >
           <FriendActions user={profile} />
         </ProfileCard>
-        {secret && <p className="notice">{t`Only you can see this page: your profile isn't public.`}</p>}
         <FavoriteGame perGame={profile.perGame} />
         <p className="hint profile-meta">{t`On TRUESAVE since ${ph({ date: formatDate(profile.createdAt) })}`}</p>
       </div>
@@ -106,10 +85,6 @@ function Profile({ username }: { username: string }) {
   );
 }
 
-/** Whether the page is of the logged-in account. */
-const isAccount = (account: Account | null | undefined, user: PublicProfile) =>
-  account?.username.toLowerCase() === user.name.toLowerCase();
-
 /** What you can do with this player: it follows your friends list, which updates in real time. */
 function FriendActions({ user }: { user: PublicProfile }) {
   const account = useAccount();
@@ -125,7 +100,7 @@ function FriendActions({ user }: { user: PublicProfile }) {
       </Link>
     );
   }
-  if (isAccount(account, user)) {
+  if (account.username.toLowerCase() === user.name.toLowerCase()) {
     return (
       <Link to="/account" className="btn small">
         <Pencil size={16} /> {t`Edit profile`}

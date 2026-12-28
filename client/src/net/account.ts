@@ -1,5 +1,5 @@
 import { t } from '@lingui/core/macro';
-import type { Account, Lang, MsgParams, Visibility } from '@veroplay/shared';
+import type { Account, Lang, MsgParams } from '@veroplay/shared';
 import { useSyncExternalStore } from 'react';
 import { getLang, setLang } from '../i18n';
 import { socket, socketAuth } from './socket';
@@ -206,14 +206,6 @@ export async function changeAvatar(avatar: string | null): Promise<Result> {
 /** Wears an unlocked frame (null for none). */
 export async function changeFrame(frame: string | null): Promise<Result> {
   const res = await api<{ account: Account }>('frame', { frame });
-  if (!res.ok) return res;
-  set({ status: 'ready', account: res.account });
-  return { ok: true };
-}
-
-/** Chooses who can find the account. */
-export async function changeVisibility(visibility: Visibility): Promise<Result> {
-  const res = await api<{ account: Account }>('visibility', { visibility });
   if (!res.ok) return res;
   set({ status: 'ready', account: res.account });
   return { ok: true };

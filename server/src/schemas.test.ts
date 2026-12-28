@@ -13,19 +13,11 @@ import {
   soloPayload,
   subscribePayload,
   tokenBody,
-  visibilityBody,
 } from './schemas';
 
 const TOKEN = 'a'.repeat(43);
 
 describe('account bodies', () => {
-  it('accepts only the visibilities a player can pick', () => {
-    const ok = (visibility: string) => parse(visibilityBody, { visibility }).ok;
-    expect(ok('public')).toBe(true);
-    expect(ok('private')).toBe(true);
-    expect(ok('invisible')).toBe(false);
-  });
-
   it('cleans a registration', () => {
     const r = parse(registerBody, {
       username: ' Anna_1 ',
