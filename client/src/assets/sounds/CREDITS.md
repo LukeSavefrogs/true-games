@@ -19,9 +19,9 @@ Every sound here is in the public domain ([CC0 1.0](https://creativecommons.org/
 | `thump-1.mp3` … `thump-3.mp3` | [Thwack Sounds](https://opengameart.org/content/thwack-sounds) (`thwack-02`, `thwack-03`, `thwack-05`) |
 | `coin-1.mp3` … `coin-3.mp3` | [12 Coin Sound Effects](https://opengameart.org/content/12-coin-sound-effects) by StarNinjas (`coin.1`, `coin.3`, `coin.5`) |
 | `hammer.mp3` | [100 CC0 metal and wood SFX](https://opengameart.org/content/100-cc0-metal-and-wood-sfx) by rubberduck (`wood_hammer_02`) |
-| `italy-jump.mp3` | [Train whistle, foley #1](https://bigsoundbank.com/s3315.html) by Joseph Sardin (shortened) |
+| `italy-jump.mp3` | [Train whistle, foley #1](https://bigsoundbank.com/s3315.html) by Joseph Sardin & Axeline T. (shortened) |
 | `italy-build.mp3` | [Manual roller shutter, opening out. #1](https://bigsoundbank.com/s2470.html) by Joseph Sardin (shortened) |
 | `italy-trade.mp3` | [Clink of glass, Toast #1](https://bigsoundbank.com/s2886.html) by Joseph Sardin (shortened) |
 | `italy-bankrupt.mp3` | [1 church bell](https://bigsoundbank.com/s0830.html) by Joseph Sardin (shortened) |
 | `italy-salary.mp3` | [4 church bells](https://bigsoundbank.com/s0829.html) by Joseph Sardin (shortened) |
-| `italy-jailed.mp3` | [Car Honking at 90 km/h #3](https://bigsoundbank.com/s3438.html) by Joseph Sardin (shortened) |
+| `italy-jailed.mp3` | [Car Honking at 90 km/h #3](https://bigsoundbank.com/s3438.html) by Joseph Sardin & Axeline T. (shortened) |
