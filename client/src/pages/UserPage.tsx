@@ -80,7 +80,6 @@ function Profile({ username }: { username: string }) {
         <ProfileCard
           name={profile.name}
           avatar={profile.avatar}
-          title={profile.title}
           frame={profile.frame}
           total={profile.total}
           unranked={invisible ? t`Invisible profile: you're not in the leaderboard` : t`Not in the leaderboard yet`}

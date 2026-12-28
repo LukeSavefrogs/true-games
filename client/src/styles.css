@@ -2991,19 +2991,8 @@ main:has(.reactions):not(:has(.game-bar)) {
   }
 }
 
-/* Titles next to the name, and the level badge from the first milestone on:
-   a filled pill whose colour follows the milestone (1-10), showier as it grows. */
-.player-title {
-  display: inline-block;
-  padding: 0.08rem 0.5rem;
-  border-radius: 999px;
-  white-space: nowrap;
-  font-size: 0.75rem;
-  font-weight: 700;
-  line-height: 1.4;
-  color: var(--muted);
-  border: 1px solid var(--line);
-}
+/* The level badge from the first milestone on: a filled pill whose colour
+   follows the milestone (1-10), showier as it grows. */
 .tier-1 {
   --tier-bg: #f7b98a;
   --tier-ink: #5a2d0c;
@@ -3044,7 +3033,6 @@ main:has(.reactions):not(:has(.game-bar)) {
   --tier-bg: linear-gradient(90deg, #f472b6, #a78bfa, #5eead4);
   --tier-ink: #fff;
 }
-.player-title[class*="tier-"],
 .level-badge[class*="tier-"] {
   background: var(--tier-bg);
   color: var(--tier-ink);
@@ -3053,9 +3041,6 @@ main:has(.reactions):not(:has(.game-bar)) {
 .tier-9,
 .tier-10 {
   text-shadow: 0 1px 1px rgb(0 0 0 / 0.25);
-}
-.player-title.tier-10 {
-  box-shadow: 0 0 8px rgb(244 114 182 / 0.5);
 }
 /* Collapsible cards */
 .collapse-toggle {
@@ -3143,20 +3128,8 @@ main:has(.reactions):not(:has(.game-bar)) {
   background: var(--accent);
   color: var(--on-accent);
 }
-.avatar-option.locked .player-title,
 .avatar-option.locked .avatar-frame::after {
   opacity: 0.5;
-}
-.reward-heading {
-  font-size: 0.95rem;
-  margin: 0.9rem 0 0.5rem;
-}
-.title-picker {
-  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
-}
-.title-picker .avatar-option {
-  justify-content: center;
-  min-height: 4.2rem;
 }
 .avatar-progress {
   width: 100%;

@@ -86,7 +86,7 @@ globalThis.window?.addEventListener('storage', (e) => {
 // Connected as a guest while the database was down: the server found the account again.
 socket.on('session:stale', reconnect);
 
-// Levelled up: the server equipped the title and frame just unlocked.
+// Levelled up: the server equipped the frame just unlocked.
 socket.on('rewards:equipped', (rewards) => {
   if (state.status === 'ready' && state.account) set({ status: 'ready', account: { ...state.account, ...rewards } });
 });
@@ -203,9 +203,9 @@ export async function changeAvatar(avatar: string | null): Promise<Result> {
   return { ok: true };
 }
 
-/** Wears an unlocked title or frame (null for none). */
-export async function changeReward(kind: 'title' | 'frame', id: string | null): Promise<Result> {
-  const res = await api<{ account: Account }>(kind, { [kind]: id });
+/** Wears an unlocked frame (null for none). */
+export async function changeFrame(frame: string | null): Promise<Result> {
+  const res = await api<{ account: Account }>('frame', { frame });
   if (!res.ok) return res;
   set({ status: 'ready', account: res.account });
   return { ok: true };

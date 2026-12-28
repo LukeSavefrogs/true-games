@@ -115,11 +115,6 @@ msgstr "Devi accedere per personalizzare il profilo"
 
 #. js-lingui-explicit-id
 #: ../server/src/auth.ts
-msgid "Unknown title"
-msgstr "Titolo sconosciuto"
-
-#. js-lingui-explicit-id
-#: ../server/src/auth.ts
 msgid "Unknown frame"
 msgstr "Cornice sconosciuta"
 
@@ -4981,56 +4976,6 @@ msgstr "Fine partita"
 
 #. js-lingui-explicit-id
 #: ../shared/src/rewards.ts
-msgid "Apprentice"
-msgstr "Apprendista"
-
-#. js-lingui-explicit-id
-#: ../shared/src/rewards.ts
-msgid "Challenger"
-msgstr "Sfidante"
-
-#. js-lingui-explicit-id
-#: ../shared/src/rewards.ts
-msgid "Veteran"
-msgstr "Veterano"
-
-#. js-lingui-explicit-id
-#: ../shared/src/rewards.ts
-msgid "Strategist"
-msgstr "Stratega"
-
-#. js-lingui-explicit-id
-#: ../shared/src/rewards.ts
-msgid "Champion"
-msgstr "Campione"
-
-#. js-lingui-explicit-id
-#: ../shared/src/rewards.ts
-msgid "Maestro"
-msgstr "Maestro"
-
-#. js-lingui-explicit-id
-#: ../shared/src/rewards.ts
-msgid "Grandmaster"
-msgstr "Gran Maestro"
-
-#. js-lingui-explicit-id
-#: ../shared/src/rewards.ts
-msgid "Legend"
-msgstr "Leggenda"
-
-#. js-lingui-explicit-id
-#: ../shared/src/rewards.ts
-msgid "Myth"
-msgstr "Mito"
-
-#. js-lingui-explicit-id
-#: ../shared/src/rewards.ts
-msgid "Immortal"
-msgstr "Immortale"
-
-#. js-lingui-explicit-id
-#: ../shared/src/rewards.ts
 msgid "Wood"
 msgstr "Legno"
 
@@ -5976,32 +5921,20 @@ msgid "Left the room"
 msgstr "Ha lasciato la stanza"
 
 #: src/components/RewardPicker.tsx
-msgid "Titles and frames"
-msgstr "Titoli e cornici"
+msgid "Frames"
+msgstr "Cornici"
 
 #: src/components/RewardPicker.tsx
 msgid "You unlocked everything: you're a legend!"
 msgstr "Hai sbloccato tutto: sei una leggenda!"
 
 #: src/components/RewardPicker.tsx
-msgid "Level up to unlock a title and a frame at each milestone: mix and match them as you like."
-msgstr "Salendo di livello sblocchi un titolo e una cornice ogni traguardo: puoi abbinarli come vuoi."
+msgid "Level up to unlock a new frame for your avatar at each milestone."
+msgstr "Salendo di livello sblocchi una nuova cornice per l'avatar a ogni traguardo."
 
 #: src/components/RewardPicker.tsx
 msgid "The next one at level {level}."
 msgstr "Il prossimo al livello {level}."
-
-#: src/components/RewardPicker.tsx
-msgid "Title"
-msgstr "Titolo"
-
-#: src/components/RewardPicker.tsx
-msgid "None"
-msgstr "Nessuno"
-
-#: src/components/RewardPicker.tsx
-msgid "Frame"
-msgstr "Cornice"
 
 #: src/components/RewardPicker.tsx
 msgctxt "feminine"

@@ -5,7 +5,6 @@ import { useEffect, useState } from 'react';
 import type { ShownReactions } from '../net/useReactions';
 import { Avatar } from './Avatar';
 import { ConfirmDialog } from './ConfirmDialog';
-import { PlayerTitle } from './PlayerTitle';
 import { ReactionBubble } from './Reactions';
 import { Button } from './ui/Button';
 
@@ -35,7 +34,6 @@ export function RoomPlayers({
         <li key={p.id} className={p.connected ? '' : 'offline'}>
           <Avatar id={p.avatar} name={p.name} size={26} frame={p.frame} />
           {p.name}
-          <PlayerTitle id={p.title} />
           {p.id === me && ` (${t`you`})`}
           {p.id === room.hostId && <Crown size={14} className="crown" aria-label={t`Host`} />}
           {onHost && p.id !== me && p.connected && (

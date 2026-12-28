@@ -14,7 +14,6 @@ import {
 import { createPortal } from 'react-dom';
 import type { ShownReactions } from '../net/useReactions';
 import { Avatar } from './Avatar';
-import { PlayerTitle } from './PlayerTitle';
 import { ReactionBubble } from './Reactions';
 import { Button } from './ui/Button';
 import './seats.css';
@@ -269,12 +268,7 @@ function SeatView({
         {name}
         {you && name !== t`You` && <small> {t`(you)`}</small>}
       </span>
-      {look === 'row' && (
-        <>
-          <PlayerTitle id={player?.title} />
-          {seat.id === bar?.room?.hostId && <Crown size={14} className="crown" aria-label={t`Host`} />}
-        </>
-      )}
+      {look === 'row' && seat.id === bar?.room?.hostId && <Crown size={14} className="crown" aria-label={t`Host`} />}
       {gone ? (
         <LogOut size={14} aria-label={t`Left the room`} />
       ) : (
