@@ -6,7 +6,7 @@ const fake = vi.hoisted(() => ({ handlers: {} as Record<string, () => void> }));
 
 vi.mock('../i18n', () => ({ getLang: () => 'it', setLang: vi.fn() }));
 vi.mock('./socket', () => ({
-  socket: { on: (event: string, h: () => void) => (fake.handlers[event] = h) },
+  socket: { auth: { token: 'socket-token' }, on: (event: string, h: () => void) => (fake.handlers[event] = h) },
   socketAuth: () => ({}),
 }));
 vi.mock('./storage', () => ({
@@ -61,4 +61,21 @@ it('ignores an answer older than a change of the account', async () => {
   reply(answer(null));
   await new Promise((resolve) => setTimeout(resolve));
   expect(net.currentAccount()).toEqual(bob);
+});
+
+it('checks again once the database is back', async () => {
+  fetchMock.mockRejectedValueOnce(new Error('database down'));
+  fake.handlers.connect();
+  await new Promise((resolve) => setTimeout(resolve));
+  expect(net.currentAccount()).toEqual(anna);
+  fetchMock.mockResolvedValueOnce(answer(null));
+  fake.handlers['session:confirmed']();
+  await vi.waitFor(() => expect(net.currentAccount()).toBeNull());
+});
+
+it('asks about the player of the socket, even if another tab saved another token', async () => {
+  fetchMock.mockResolvedValueOnce(answer(anna));
+  fake.handlers.connect();
+  await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
+  expect(fetchMock.mock.calls[1][1].headers.authorization).toBe('Bearer socket-token');
 });
