@@ -641,6 +641,17 @@ export class Lobby {
     return ok(room);
   }
 
+  /** Changes how a player looks in their room and in the tournaments they entered. */
+  setLook(playerId: PlayerId, look: Partial<PlayerLook>) {
+    for (const room of this.rooms.values()) {
+      const shown = [room.player(playerId), room.tournament?.entrants.find((p) => p.id === playerId)];
+      const seen = shown.filter((p) => p !== undefined);
+      if (seen.length === 0) continue;
+      for (const p of seen) Object.assign(p, look);
+      this.hooks.changed(room);
+    }
+  }
+
   watch(socketId: string, code: unknown): Result<Room> {
     if (typeof code !== 'string') return fail(msg('Invalid code'));
     const room = this.rooms.get(code.trim().toUpperCase());

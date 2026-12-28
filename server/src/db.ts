@@ -19,6 +19,7 @@ import {
   msg,
   ONLINE_ADDED_AT,
   PUSH_KINDS,
+  rewardsGained,
   SOLO_MAX_SECONDS,
   SOLO_RULES,
   type Account,
@@ -33,6 +34,7 @@ import {
   type MissionStatus,
   type Outcome,
   type PlayerId,
+  type PlayerLook,
   type PlayerStats,
   type SoloResult,
   type Progress,
@@ -293,16 +295,20 @@ export async function recordGame(
     .insert(players)
     .values(outcomes.map(({ playerId, name }) => ({ id: playerId, name, createdAt: playedAt })))
     .onConflictDoNothing({ target: players.id });
-  await db.insert(results).values(
-    outcomes.map(({ playerId, outcome, points }) => ({
-      gameId,
-      playerId,
-      outcome,
-      points,
-      seconds,
-      playedAt,
-      options: rules,
-    })),
+  await equippingRewards(
+    outcomes.map((o) => o.playerId),
+    () =>
+      db.insert(results).values(
+        outcomes.map(({ playerId, outcome, points }) => ({
+          gameId,
+          playerId,
+          outcome,
+          points,
+          seconds,
+          playedAt,
+          options: rules,
+        })),
+      ),
   );
   return playedAt;
 }
@@ -318,7 +324,9 @@ export async function recordBonus(playerId: PlayerId, name: string, id: string, 
     .insert(players)
     .values({ id: playerId, name, createdAt: completedAt })
     .onConflictDoNothing({ target: players.id });
-  await db.insert(missionRewards).values({ playerId, missionId: id, points, completedAt }).onConflictDoNothing();
+  await equippingRewards([playerId], () =>
+    db.insert(missionRewards).values({ playerId, missionId: id, points, completedAt }).onConflictDoNothing(),
+  );
 }
 
 /** Total points of some players: their games plus their missions' bonus. */
@@ -337,6 +345,43 @@ async function totalPoints(ids: PlayerId[]): Promise<Map<PlayerId, number>> {
   const totals = new Map(games.map((r) => [r.playerId, r.points]));
   for (const r of bonus) totals.set(r.playerId, (totals.get(r.playerId) ?? 0) + r.points);
   return totals;
+}
+
+type Rewards = Pick<PlayerLook, 'title' | 'frame'>;
+
+let rewardsEquipped: (id: PlayerId, rewards: Rewards) => void = () => {};
+/** Calls `listener` when an account levels up and wears what it just unlocked. */
+export function onRewardsEquipped(listener: typeof rewardsEquipped) {
+  rewardsEquipped = listener;
+}
+
+/**
+ * Runs `award`, which gives points to these players, then equips the title and
+ * frame of the milestone it made each account reach, over the ones they chose.
+ * The levels are read around the write, so of two awards at the same time at
+ * least one sees the milestone. The points matter more: a failure here is only
+ * logged.
+ */
+async function equippingRewards(ids: PlayerId[], award: () => PromiseLike<unknown>) {
+  const failed = (e: unknown) => {
+    console.error('Equipping rewards failed', e);
+    return null;
+  };
+  const before = await totalPoints(ids).catch(failed);
+  await award();
+  if (!before) return;
+  try {
+    const after = await totalPoints(ids);
+    for (const id of ids) {
+      const rewards = rewardsGained(levelFor(before.get(id) ?? 0), levelFor(after.get(id) ?? 0));
+      if (!rewards) continue;
+      // Guests have no row here: they wear nothing.
+      const worn = await db.update(users).set(rewards).where(eq(users.id, id)).returning({ id: users.id });
+      if (worn.length > 0) rewardsEquipped(id, rewards);
+    }
+  } catch (e) {
+    failed(e);
+  }
 }
 
 /**
@@ -707,11 +752,13 @@ export async function syncMissions(
   const fresh = missions.filter((m) => m.done && !recorded.has(m.id));
   if (fresh.length > 0) {
     const completedAt = now();
-    await db
-      .insert(missionRewards)
-      .values(fresh.map((m) => ({ playerId: id, missionId: m.id, points: m.reward, completedAt })))
-      // Another sync may have just recorded them: each is rewarded once.
-      .onConflictDoNothing();
+    await equippingRewards([id], () =>
+      db
+        .insert(missionRewards)
+        .values(fresh.map((m) => ({ playerId: id, missionId: m.id, points: m.reward, completedAt })))
+        // Another sync may have just recorded them: each is rewarded once.
+        .onConflictDoNothing(),
+    );
   }
   return { missions, completed: fresh.map((m) => m.id) };
 }
