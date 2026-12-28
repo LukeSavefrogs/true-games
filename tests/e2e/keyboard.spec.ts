@@ -128,7 +128,7 @@ test.describe('without connection', () => {
     await expect(anna.getByText('Bruno')).toBeVisible();
     await anna.getByRole('button', { name: 'Inizia la partita' }).click();
 
-    await anna.getByRole('button', { name: /Abbandona/ }).click();
+    await anna.getByRole('button', { name: /Arrenditi/ }).click();
     const window = anna.getByRole('alertdialog');
     await expect(window).toBeVisible();
     await expect(window.locator('[inert]')).toHaveCount(0);

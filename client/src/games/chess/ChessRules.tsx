@@ -194,7 +194,7 @@ export function ChessRules() {
           <RulesExample caption={t`Checkmate: the rook attacks the king, which has no free square.`}>
             <MiniBoard rows={['R....k', '....pp', '......']} marks={['.....+', '......', '......']} />
           </RulesExample>
-          <p>{t`You also win if the opponent gives up («Give up») or runs out of time.`}</p>
+          <p>{t`You also win if the opponent resigns («Resign») or runs out of time.`}</p>
           <p>{t`The game ends in a draw:`}</p>
           <ul>
             <li>{t`by stalemate: the player to move is not in check but has no legal move;`}</li>

@@ -54,6 +54,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 - **Air Hockey**: il tavolo è più vivo, con una scia dietro al disco del colore di chi l'ha colpito per ultimo, scintille a ogni colpo, sponde che si illuminano e un'esplosione a ogni gol, con il nuovo punteggio nello stile del tavolo, dall'insegna al neon al tabellone dello stadio. Ogni tavolo ha anche le sue scintille, dai fili d'erba alle gocce di colore. Se il tuo dispositivo è impostato per ridurre i movimenti, gli effetti non compaiono.
 - **Air Hockey**: il tavolo è più grande, soprattutto sul telefono, dove riempie lo schermo e si vede tutto senza scorrere. Contro la CPU, il pulsante per cambiare le opzioni è ora nella riga sotto il tavolo.
 - **Cornici**: quando sali di livello e ne sblocchi una nuova, la indossi subito, anche se ne avevi scelta un'altra. Puoi sempre cambiarla nel profilo.
+- **Scacchi**: il pulsante per abbandonare la partita ora si chiama **Arrenditi**, e **Proponi la patta** è sempre lì accanto, acceso quando puoi usarlo.
 
 ### Rimosso
 

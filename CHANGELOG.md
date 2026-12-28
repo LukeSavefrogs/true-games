@@ -54,6 +54,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Air Hockey**: the table is livelier, with a trail behind the puck in the color of who hit it last, sparks at every hit, rails that light up and a burst on every goal, with the new score written in the style of the table, from a neon sign to the scoreboard of a stadium. Each table has its own sparks too, from blades of grass to drops of paint. If your device is set to reduce motion, the effects stay off.
 - **Air Hockey**: the table is bigger, above all on phones, where it fills the screen and is all in sight without scrolling. Against the CPU, the button to change the options is now on the line below the table.
 - **Frames**: when you level up and unlock a new one, you wear it right away, even if you had chosen another. You can still change it in the profile.
+- **Chess**: the button to give up the game is now called **Resign**, and **Offer a draw** is always next to it, lit up when you can use it.
 
 ### Removed
 
