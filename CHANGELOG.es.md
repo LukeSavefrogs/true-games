@@ -20,7 +20,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 - **Torneo** _(nuevo modo)_: una competición en línea por eliminación directa para 6 o 14 jugadores, con cualquier juego para dos. Quien gana consigue 25 o 50 puntos de bonus. Mientras esperas, o cuando estás fuera, puedes ver las otras partidas desde el cuadro. Toca **Torneo**, junto a **Maratón**.
 - **Board Rent**: nuevo tema, **Viaje a Japón**, donde viajas en el Tren Bala, pagas en yenes y construyes Puestos de Ramen y Rascacielos de Neón. Lo elige el anfitrión con **Elige el tema** antes de la partida, y las reglas son las mismas. En el tablero hay un monte Fuji al atardecer, pétalos de cerezo que caen, puestos humeantes y rascacielos iluminados, y las cartas parecen billetes de metro y postales.
 - **Board Rent**: nuevo tema, **Reino de los Dulces**, donde compras pastelerías, pagas con Gotas de chocolate y construyes Cupcakes y Tartas nupciales de 3 pisos. Lo elige el anfitrión con **Elige el tema** antes de la partida, y las reglas son las mismas.
-- **Board Rent**: nuevo tema, **Arcade Retro**, un tablero oscuro con luces de neón donde compras las zonas de un salón recreativo, pagas en Fichas y construyes Máquinas y Salones Recreativos. Lo elige quien crea la partida con **Elige el tema**, y las reglas son las mismas.
+- **Board Rent**: nuevo tema, **Arcade Retro**, un tablero oscuro con luces de neón donde compras las zonas de un salón recreativo, pagas en Fichas y construyes Máquinas y Salones Recreativos. Lo elige quien crea la partida con **Elige el tema**, y las reglas son las mismas. Los intercambios y las bancarrotas tienen sonidos propios.
 - **Board Rent**: nuevo tema, **Bosque Encantado**, donde recorres senderos y puentes, pagas con Bellotas de oro y construyes Setas Casita y Casas del Árbol. Lo elige el anfitrión con **Elige el tema** antes de la partida, y las reglas son las mismas. En el centro del tablero hay un viejo roble, rodeado de luciérnagas.
 - **Board Rent**: nuevo tema, **Italia**, donde viajas del Callejón del Pueblo al Coliseo, pagas con Liras y construyes Trattorias y Palacios de Época. Lo elige el anfitrión con **Elige el tema** antes de la partida, y las reglas son las mismas. En el tablero hay un pueblo en las colinas, donde el sol baja a medida que pasan los turnos, y las cartas parecen viejos billetes de tren y postales. Las calles tienen antiguas placas esmaltadas, y los contratos parecen escrituras selladas del ayuntamiento.
 - **Visibilidad del perfil**: elige quién puede encontrarte, en el perfil. **Privado** te quita de la búsqueda y oculta tu página, **Invisible** también te quita de todas las clasificaciones, donde solo tú ves el puesto que tendrías. Los perfiles siguen siendo **Públicos** hasta que lo cambies.
@@ -54,6 +54,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 - **Solitario**: con **Completar automáticamente** ahora las cartas vuelan una a una a las bases, antes de que aparezca el resultado.
 - **Air Hockey**: la mesa tiene más vida, con una estela detrás del disco del color de quien lo golpeó por última vez, chispas en cada golpe, bandas que se iluminan y una explosión en cada gol, con el nuevo marcador al estilo de la mesa, del letrero de neón al marcador de un estadio. Cada mesa tiene también sus propias chispas, de briznas de hierba a gotas de pintura. Si tu dispositivo está configurado para reducir el movimiento, los efectos no aparecen.
 - **Air Hockey**: la mesa es más grande, sobre todo en el móvil, donde llena la pantalla y se ve entera sin desplazarse. Contra la CPU, el botón para cambiar las opciones está ahora en la línea de debajo de la mesa.
+- **Títulos y marcos**: cuando subes de nivel y desbloqueas otros nuevos, los llevas puestos enseguida, aunque hubieras elegido otros. Puedes cambiarlos cuando quieras en el perfil.
 
 ### Corregido
 
@@ -72,6 +73,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 - **Pantalla de espectador**: el resultado aparece cuando termina la última jugada, en lugar de revelarse antes.
 - **Marcadores y ganadores**: el marcador de las partidas en un mismo dispositivo y el ganador resaltado ya no cambian antes de que termine la última jugada, por ejemplo en Ludo, Juego de la Oca, Habanero y Solitario.
 - **Catálogo de juegos**: el filtro de 1 jugador ahora muestra también los juegos que puedes jugar contra la CPU, como Ajedrez y Farkle.
+- **Board Rent**: cuando un jugador va a la cárcel se oye solo el sonido de la cárcel, ya no encima del de la ficha.
 
 ## [0.13.0] - 2026-12-21
 

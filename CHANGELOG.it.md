@@ -20,7 +20,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 - **Torneo** _(nuova modalità)_: una sfida online a eliminazione diretta per 6 o 14 giocatori, con qualsiasi gioco per due. Chi vince guadagna 25 o 50 punti bonus. Mentre aspetti, o quando sei fuori, puoi guardare le altre partite dal tabellone. Tocca **Torneo**, accanto a **Maratona**.
 - **Board Rent**: nuovo tema, **Viaggio in Giappone**, dove viaggi sul Treno Proiettile, paghi in yen e costruisci Chioschi di Ramen e Grattacieli Neon. Lo sceglie l'host con **Scegli tema** prima della partita, e le regole restano le stesse. Sul tabellone ci sono il Monte Fuji al tramonto, petali di ciliegio che cadono, chioschi fumanti e grattacieli illuminati, e le carte sembrano biglietti della metro e cartoline.
 - **Board Rent**: nuovo tema, **Regno dei Dolci**, dove compri pasticcerie, paghi in Gocce di cioccolato e costruisci Cupcake e Torte nuziali a 3 piani. Lo sceglie l'host con **Scegli tema** prima della partita, e le regole restano le stesse.
-- **Board Rent**: nuovo tema, **Arcade Retrogame**, un tabellone scuro con luci al neon dove compri le zone di una sala giochi, paghi in Gettoni e costruisci Cabinati e Sale Giochi. Lo sceglie chi crea la partita con **Scegli tema**, e le regole restano le stesse.
+- **Board Rent**: nuovo tema, **Arcade Retrogame**, un tabellone scuro con luci al neon dove compri le zone di una sala giochi, paghi in Gettoni e costruisci Cabinati e Sale Giochi. Lo sceglie chi crea la partita con **Scegli tema**, e le regole restano le stesse. Scambi e bancarotte hanno suoni propri.
 - **Board Rent**: nuovo tema, **Bosco Incantato**, dove percorri sentieri e ponti, paghi in Ghiande d'oro e costruisci Funghi Casette e Case sull'Albero. Lo sceglie l'host con **Scegli tema** prima della partita, e le regole restano le stesse. Al centro del tabellone c'è una vecchia quercia, circondata dalle lucciole.
 - **Board Rent**: nuovo tema, **Italia**, dove viaggi dal Vicolo del Borgo al Colosseo, paghi in Lire e costruisci Trattorie e Palazzi d'Epoca. Lo sceglie l'host con **Scegli tema** prima della partita, e le regole restano le stesse. Sul tabellone c'è un borgo sulle colline, dove il sole cala con il passare dei turni, e le carte sembrano vecchi biglietti del treno e cartoline. Le vie hanno vecchie targhe smaltate, e i contratti sembrano atti comunali timbrati.
 - **Visibilità del profilo**: scegli chi può trovarti, nel profilo. **Privato** ti toglie dalla ricerca e nasconde la tua pagina, **Invisibile** ti toglie anche da tutte le classifiche, dove solo tu vedi la posizione che avresti. I profili restano **Pubblici** finché non lo cambi.
@@ -54,6 +54,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 - **Solitario**: con **Completamento automatico** ora le carte volano una alla volta sulle basi, prima che compaia il risultato.
 - **Air Hockey**: il tavolo è più vivo, con una scia dietro al disco del colore di chi l'ha colpito per ultimo, scintille a ogni colpo, sponde che si illuminano e un'esplosione a ogni gol, con il nuovo punteggio nello stile del tavolo, dall'insegna al neon al tabellone dello stadio. Ogni tavolo ha anche le sue scintille, dai fili d'erba alle gocce di colore. Se il tuo dispositivo è impostato per ridurre i movimenti, gli effetti non compaiono.
 - **Air Hockey**: il tavolo è più grande, soprattutto sul telefono, dove riempie lo schermo e si vede tutto senza scorrere. Contro la CPU, il pulsante per cambiare le opzioni è ora nella riga sotto il tavolo.
+- **Titoli e cornici**: quando sali di livello e ne sblocchi di nuovi, li indossi subito, anche se ne avevi scelti altri. Puoi sempre cambiarli nel profilo.
 
 ### Corretto
 
@@ -72,6 +73,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 - **Schermo spettatore**: il risultato compare quando finisce l'ultima mossa, invece di svelarlo prima.
 - **Punteggi e vincitori**: il punteggio delle partite sullo stesso dispositivo e il vincitore evidenziato non cambiano più prima che finisca l'ultima mossa, ad esempio in Ludo, Gioco dell'Oca, Habanero e Solitario.
 - **Catalogo dei giochi**: il filtro per 1 giocatore ora mostra anche i giochi che puoi fare contro la CPU, come Scacchi e Farkle.
+- **Board Rent**: quando un giocatore va in prigione si sente solo il suono della prigione, non più sopra quello della pedina.
 
 ## [0.13.0] - 2026-12-21
 
