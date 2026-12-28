@@ -79,6 +79,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 - **Board Rent**: cuando un jugador va a la cárcel se oye solo el sonido de la cárcel, ya no encima del de la ficha.
 - **Notificaciones**: la sugerencia de activarlas ya no aparece cuando ya están activadas y el servidor tarda en responder.
 - **Cuenta**: si al volver la conexión ya no tienes la sesión iniciada, el sitio lo muestra enseguida, en lugar de seguir mostrando tu cuenta y luego no dejarte crear una sala.
+- **Salas**: si inicias sesión desde otra pestaña durante una partida jugada como invitado, ya no vuelves a entrar en la sala con tu cuenta.
 
 ## [0.13.0] - 2026-12-21
 
