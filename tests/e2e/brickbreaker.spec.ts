@@ -54,6 +54,19 @@ test('Brick Breaker: the game ends with the last life and starts again', async (
   expect(await points(page)).toBe(0);
 });
 
+test('Brick Breaker: the theme chosen is remembered, and is the one of the field', async ({ page }) => {
+  await open(page, '/game/brickbreaker/solo');
+  const site = page.getByRole('button', { name: 'Cantiere' });
+  await site.click();
+  await page.reload();
+  await ready(page);
+  await expect(site).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('button', { name: 'Inizia' }).click();
+  await expect(page.locator('.bb-frame')).toHaveAttribute('data-look', 'site');
+  await page.keyboard.press('Space');
+  await firstPoints(page);
+});
+
 for (const [width, height] of [
   [360, 640],
   [740, 360],
