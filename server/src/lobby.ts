@@ -474,17 +474,19 @@ export class Lobby {
 
   /**
    * Brings back a room saved by a previous server. Its players are away
-   * until they reconnect, as after a disconnection. Refused (false) if it was
-   * saved in another format (see SNAPSHOT_VERSION), or if the
-   * code is already in use here, or one of its players is in a game here.
+   * until they reconnect, as after a disconnection. Refused for now (false)
+   * if the code is already in use here, or one of its players is in a game here.
+   * Throws if it can never be restored: saved in another format (see
+   * SNAPSHOT_VERSION), or with something the rules no longer understand.
    * A player only waiting in another room (e.g. opened during the deploy)
    * leaves it: the game in progress comes first.
    */
   restore(s: RoomSnapshot, now = Date.now()): boolean {
-    if (s.version !== SNAPSHOT_VERSION) return false;
+    if (s.version !== SNAPSHOT_VERSION) throw new Error(`saved in format ${s.version ?? 1}, not ${SNAPSHOT_VERSION}`);
+    if (!isGameId(s.gameId)) throw new Error(`unknown game ${s.gameId}`);
     // A started tournament has no players of its own: they play their matches in other rooms.
     const hub = s.tournament?.bracket && !s.tournament.outcome;
-    if (this.frozen || !isGameId(s.gameId) || (s.players.length === 0 && !hub) || this.rooms.has(s.code)) return false;
+    if (this.frozen || (s.players.length === 0 && !hub) || this.rooms.has(s.code)) return false;
     if (s.players.some((p) => this.playerRoom.get(p.id)?.status === 'playing')) return false;
     const room = new Room(s.code, s.gameId, s.hostId);
     room.players = s.players.map((p) => ({ ...p, tab: p.tab ?? null, socketId: null }));
@@ -501,12 +503,7 @@ export class Lobby {
     room.lastMoves = new Map(s.lastMoves ?? []);
     room.rematch = new Set(s.rematch ?? []);
     room.gone = s.gone ?? [];
-    try {
-      // A state the rules no longer understand (they changed in the update): drop it.
-      if (room.state !== null) room.game.result(room.state);
-    } catch {
-      return false;
-    }
+    this.tryOut(room);
     for (const p of s.players) this.leave(p.id);
     room.clock.resume(s.activeMs, now);
     room.movedAt = now;
@@ -523,6 +520,20 @@ export class Lobby {
     if (room.tournament?.bracket) setTimeout(() => this.launch(room), RESUME_GRACE_MS);
     if (room.match && !room.match.winner && room.status === 'finished') this.replay(room);
     return true;
+  }
+
+  /**
+   * Does what comes next in a restored room by itself, without keeping it: a state the rules can't
+   * read throws here, alone, and not later from a timer, when it would stop the server.
+   */
+  private tryOut(room: Room) {
+    for (const p of room.players) room.view(p.id);
+    room.view(null);
+    if (room.state === null) return;
+    const { result, deadline, expire } = room.game;
+    result(room.state);
+    const at = room.status === 'playing' ? deadline?.(room.state) : null;
+    if (at != null) expire?.(structuredClone(room.state), at);
   }
 
   /** Refuses to pull a player out of a game they are playing. */
