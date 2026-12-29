@@ -33,7 +33,10 @@ test('Paddles: two players on the same device play to the end and start again', 
   await open(page, '/game/paddles/local');
   await page.getByRole('combobox', { name: 'Punti per vincere' }).click();
   await page.getByRole('option', { name: /5 punti/ }).click();
+  await page.getByRole('combobox', { name: 'Stile del campo' }).click();
+  await page.getByRole('option', { name: 'Classico' }).click();
   await page.getByRole('button', { name: 'Inizia' }).click();
+  await expect(page.locator('.pd-frame.pd-classic canvas')).toHaveCount(1);
   // Both in the same corner.
   await page.keyboard.down('ArrowLeft');
   await page.keyboard.down('a');
