@@ -1217,6 +1217,7 @@ export class Lobby {
     if (this.frozen || !room || !p || p.socketId !== socketId) return;
     p.socketId = null;
     this.away(room, p);
+    this.leadGame(room);
     this.hooks.changed(room);
   }
 
@@ -1260,6 +1261,18 @@ export class Lobby {
     p.socketId = socketId;
     // Someone is here again: who is still away doesn't hold their seat for long.
     if (back) for (const other of room.players) if (other.waiting) this.away(room, other);
+    this.leadGame(room);
+  }
+
+  /**
+   * What only the host does during a game (e.g. turning the pages in DrawPass)
+   * passes to someone connected while they are away, and comes back with them.
+   */
+  private leadGame(room: Room) {
+    if (room.status !== 'playing' || room.state === null || !room.game.setHost) return;
+    const here = room.players.filter((p) => p.socketId !== null);
+    const leader = here.find((p) => p.id === room.hostId) ?? here.at(0);
+    if (leader) room.state = room.game.setHost(room.state, leader.id);
   }
 
   private addPlayer(
@@ -1332,6 +1345,7 @@ export class Lobby {
       room.resetMarathon();
       this.interrupt(room);
     }
+    this.leadGame(room);
     this.seat(room);
     this.hooks.changed(room);
   }
