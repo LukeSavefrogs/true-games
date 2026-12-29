@@ -49,3 +49,16 @@ test('Air Hockey: a rematch right after the last goal starts from 0', async ({ p
   await expect(canvas).toHaveCount(1);
   expect(errors).toEqual([]);
 });
+
+test('Air Hockey: the menu of the bar pauses the match', async ({ page }) => {
+  await open(page, '/game/airhockey/cpu');
+  await page.getByRole('button', { name: 'Inizia' }).click();
+  await page.locator('.game-bar .bar-avatars').click();
+  await expect(page.locator('.bar-list.open')).toBeVisible();
+  const frame = () => page.locator('.ah-field canvas').screenshot();
+  // The puck, about to be served, stays where it is.
+  await page.waitForTimeout(500);
+  const before = await frame();
+  await page.waitForTimeout(4000);
+  expect((await frame()).equals(before)).toBe(true);
+});
