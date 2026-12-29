@@ -356,7 +356,8 @@ const crt: Look = {
         [30, 30, 8, 38],
         [0, 60, 38, 8],
       ].forEach(([x, y, w, h], i) => {
-        if (BARS[d][i] === '1') ctx.rect(x, y, w, h);
+        // A one is only its right side: in the middle, alone.
+        if (BARS[d][i] === '1') ctx.rect(d === 1 ? x - 15 : x, y, w, h);
       });
       ctx.fill();
       ctx.translate(50, 0);
@@ -435,7 +436,8 @@ const classic: Look = {
     ctx.fillStyle = '#000';
     ctx.fillRect(0, 0, w, h);
     ctx.fillStyle = '#fff';
-    for (let x = 5; x < w; x += 18) ctx.fillRect(x, h / 2 - 2, 9, 4);
+    // None in the middle, where the ball waits for the serve.
+    for (let x = 13.5; x < w; x += 18) if (x !== (w - 9) / 2) ctx.fillRect(x, h / 2 - 2, 9, 4);
   },
 
   scoreAt: [
