@@ -32,7 +32,7 @@ import {
 } from '@veroplay/shared';
 import { AUTO, Game, type GameObjects, Math as PhaserMath, Physics, Scale, Scene } from 'phaser';
 import { playSound } from '../../audio';
-import { drawBall, drawBrick, drawDrop, drawFireBall, drawPaddle } from './look';
+import type { Look } from './look';
 
 const DROP_W = 30;
 const DROP_H = 16;
@@ -45,8 +45,7 @@ const NEXT_LEVEL_MS = 900;
 const RESIZE_MS = 280;
 /** Between two sparks behind a ball on fire. */
 const SPARK_MS = 35;
-/** The dots of the assisted aim. */
-const AIM_COLOR = 0x8f6fd0;
+/** Between the dots of the assisted aim. */
 const AIM_GAP = 11;
 /** Balls going round without touching a brick or the paddle for this long are turned a little. */
 const STUCK_MS = 6000;
@@ -101,6 +100,7 @@ class BrickScene extends Scene {
   constructor(
     private state: BrickBreakerState,
     private readonly events_: BrickEvents,
+    private readonly look: Look,
     /** Canvas pixels for each unit of the field. */
     private readonly ratio: number,
     private readonly calm: boolean,
@@ -110,15 +110,16 @@ class BrickScene extends Scene {
 
   create() {
     this.cameras.main.setOrigin(0, 0).setZoom(this.ratio);
+    const { look } = this;
     for (const s of SIZES) {
-      this.draw(`paddle-${s}`, bbPaddleWidth(this.state.difficulty, s), BB_PADDLE_H, drawPaddle);
+      this.draw(`paddle-${s}`, bbPaddleWidth(this.state.difficulty, s), BB_PADDLE_H, look.paddle);
     }
-    this.draw('ball', BB_BALL_R * 2, BB_BALL_R * 2, drawBall);
-    this.draw('ball-fire', BB_BALL_R * 2, BB_BALL_R * 2, drawFireBall);
+    this.draw('ball', BB_BALL_R * 2, BB_BALL_R * 2, look.ball);
+    this.draw('ball-fire', BB_BALL_R * 2, BB_BALL_R * 2, look.fireBall);
     for (const left of [1, 2, 3, BB_STEEL]) {
-      this.draw(`brick-${left}`, BB_BRICK_W, BB_BRICK_H, (ctx, w, h) => drawBrick(ctx, w, h, left));
+      this.draw(`brick-${left}`, BB_BRICK_W, BB_BRICK_H, (ctx, w, h) => look.brick(ctx, w, h, left));
     }
-    for (const d of DROPS) this.draw(`drop-${d}`, DROP_W, DROP_H, (ctx, w, h) => drawDrop(ctx, w, h, d));
+    for (const d of DROPS) this.draw(`drop-${d}`, DROP_W, DROP_H, (ctx, w, h) => look.drop(ctx, w, h, d));
 
     // Open at the bottom, where the balls are lost.
     this.physics.world.setBounds(0, 0, BB_W, BB_H, true, true, true, false);
@@ -357,11 +358,11 @@ class BrickScene extends Scene {
     const up = bbPath(this.state.bricks, land, bbBounce(offset / this.halfPaddle), fire);
     this.dots(up.points, 2.2, 0.9);
     const end = up.points[up.points.length - 1];
-    this.aimDots.lineStyle(1.6, AIM_COLOR, 0.9).strokeCircle(end.x, end.y, BB_BALL_R);
+    this.aimDots.lineStyle(1.6, this.look.aim, 0.9).strokeCircle(end.x, end.y, BB_BALL_R);
   }
 
   private dots(points: { x: number; y: number }[], radius: number, alpha: number) {
-    this.aimDots.fillStyle(AIM_COLOR, alpha);
+    this.aimDots.fillStyle(this.look.aim, alpha);
     for (let i = AIM_GAP; i < points.length; i += AIM_GAP) this.aimDots.fillCircle(points[i].x, points[i].y, radius);
   }
 
@@ -529,11 +530,16 @@ export type BrickField = Pick<BrickScene, 'aim' | 'steer' | 'launch' | 'setPause
 };
 
 /** Puts the field in `parent`, sharp for the size it has on the screen. */
-export function createField(parent: HTMLElement, state: BrickBreakerState, events: BrickEvents): BrickField {
+export function createField(
+  parent: HTMLElement,
+  state: BrickBreakerState,
+  events: BrickEvents,
+  look: Look,
+): BrickField {
   const pixels = (parent.clientWidth || BB_W) * (window.devicePixelRatio || 1);
   const ratio = PhaserMath.Clamp(Math.ceil(pixels / BB_W), 2, 4);
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const scene = new BrickScene(state, events, ratio, calm);
+  const scene = new BrickScene(state, events, look, ratio, calm);
   const game = new Game({
     type: AUTO,
     parent,
