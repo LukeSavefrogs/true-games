@@ -18,6 +18,7 @@ import { Button } from '../../components/ui/Button';
 import { Choice } from '../../components/ui/Choice';
 import { tr } from '../../i18n';
 import { reportSolo } from '../../net/solo';
+import { useTableHere } from '../../net/localPlay';
 import { SaveScope, useSaved } from '../saveLocal';
 import { createField, type BrickField } from './BrickScene';
 import './brickbreaker.css';
@@ -111,6 +112,7 @@ interface GameProps {
 
 function BrickBreakerGame({ difficulty, record, onScore, onChange }: GameProps) {
   const [state, setState] = useSaved<BrickBreakerState>('state', () => bbSetup(difficulty));
+  useTableHere(!state.over);
   const current = useRef(state);
   const [waiting, setWaiting] = useState(false);
   const [paused, setPaused] = useState(false);

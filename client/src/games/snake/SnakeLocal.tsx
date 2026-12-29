@@ -25,6 +25,7 @@ import { EndScreen } from '../../components/EndScreen';
 import { dialogOpen } from '../../components/dialogOpen';
 import { listNames, tr } from '../../i18n';
 import { reportSolo } from '../../net/solo';
+import { useTableHere } from '../../net/localPlay';
 import {
   addSnakeGame,
   newlyDone,
@@ -198,6 +199,7 @@ function SnakeGame({ speed, record: initialRecord, controls, skin, onControls, o
   const [started, setStarted] = useState(false);
   const startedRef = useRef(started);
   startedRef.current = started;
+  useTableHere(started && !state.over);
   // Each speed has its own record: a fast game never beats a slow one's.
   const [record, setRecord] = useState(initialRecord);
   const recordRef = useRef(record);
