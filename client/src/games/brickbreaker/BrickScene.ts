@@ -32,7 +32,7 @@ import {
 } from '@veroplay/shared';
 import { AUTO, Game, type GameObjects, Math as PhaserMath, Physics, Scale, Scene } from 'phaser';
 import { playSound } from '../../audio';
-import type { Look } from './look';
+import { drawShard, type Look, SHARDS } from './look';
 
 const DROP_W = 30;
 const DROP_H = 16;
@@ -43,6 +43,10 @@ const KEY_SPEED = 460;
 const NEXT_LEVEL_MS = 900;
 /** How long the paddle takes to stretch or shrink. */
 const RESIZE_MS = 280;
+/** A broken brick in pieces: how long they take to fall, how far, and the size of a puff of dust. */
+const CRUMBLE_MS = 620;
+const CRUMBLE_FALL = 85;
+const DUST_SIZE = 16;
 /** Between two sparks behind a ball on fire. */
 const SPARK_MS = 35;
 /** Between the dots of the assisted aim. */
@@ -76,6 +80,8 @@ class BrickScene extends Scene {
   private balls!: Physics.Arcade.Group;
   private bricks!: Physics.Arcade.StaticGroup;
   private drops!: Physics.Arcade.Group;
+  /** What is left of the bricks just broken. */
+  private debris!: GameObjects.Group;
   private byIndex: (Sprite | undefined)[] = [];
   private waiting = false;
   /** Between a level and the next, nothing moves. */
@@ -119,6 +125,20 @@ class BrickScene extends Scene {
     for (const left of [1, 2, 3, BB_STEEL]) {
       this.draw(`brick-${left}`, BB_BRICK_W, BB_BRICK_H, (ctx, w, h) => look.brick(ctx, w, h, left));
     }
+    if (look.dust) {
+      for (const left of [1, 2, 3]) {
+        SHARDS.forEach((_, i) => {
+          this.draw(`shard-${left}-${i}`, BB_BRICK_W, BB_BRICK_H, (ctx, w, h) => drawShard(ctx, w, h, look, left, i));
+        });
+      }
+      this.draw('dust', DUST_SIZE, DUST_SIZE, (ctx, size) => {
+        const puff = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+        puff.addColorStop(0, look.dust!);
+        puff.addColorStop(1, `${look.dust}00`);
+        ctx.fillStyle = puff;
+        ctx.fillRect(0, 0, size, size);
+      });
+    }
     for (const d of DROPS) this.draw(`drop-${d}`, DROP_W, DROP_H, (ctx, w, h) => look.drop(ctx, w, h, d));
 
     // Open at the bottom, where the balls are lost.
@@ -126,6 +146,7 @@ class BrickScene extends Scene {
     this.bricks = this.physics.add.staticGroup();
     this.balls = this.physics.add.group();
     this.drops = this.physics.add.group();
+    this.debris = this.add.group();
     this.paddle = this.add.image(BB_W / 2, BB_PADDLE_Y + BB_PADDLE_H / 2, 'paddle-normal').setScale(1 / this.ratio);
     this.aimDots = this.add.graphics();
     this.physics.add.collider(
@@ -161,6 +182,7 @@ class BrickScene extends Scene {
     this.balls.clear(true, true);
     this.drops.clear(true, true);
     this.bricks.clear(true, true);
+    this.debris.clear(true, true);
     this.byIndex = [];
     this.state.bricks.forEach((left, i) => {
       if (left === 0) return;
@@ -251,7 +273,11 @@ class BrickScene extends Scene {
 
   private addBall(x: number, y: number) {
     const ball = this.balls.create(x, y, this.ballLook) as Sprite;
-    ball.setScale(1 / this.ratio).setBounce(1);
+    // Over the drops and the pieces of the bricks.
+    ball
+      .setScale(1 / this.ratio)
+      .setBounce(1)
+      .setDepth(2);
     // The radius is in pixels of the texture.
     ball.setCircle(BB_BALL_R * this.ratio);
     ball.setCollideWorldBounds(true);
@@ -316,16 +342,21 @@ class BrickScene extends Scene {
       drop
         .setScale(1 / this.ratio)
         .setData('kind', kind)
+        .setDepth(1)
         .setVelocityY(FALL_SPEED);
     }
   }
 
-  /** The brick leaves the field at once, and its picture fades out. */
+  /** The brick leaves the field at once, and its picture fades out or falls to pieces. */
   private vanish(brick: Sprite) {
     const { x, y } = brick;
     const key = brick.texture.key;
     brick.destroy();
     if (this.calm) return;
+    if (this.look.dust) {
+      this.crumble(x, y, key.replace('brick', 'shard'));
+      return;
+    }
     const ghost = this.add.image(x, y, key).setScale(1 / this.ratio);
     this.tweens.add({
       targets: ghost,
@@ -333,6 +364,45 @@ class BrickScene extends Scene {
       scale: 1.35 / this.ratio,
       duration: 180,
       onComplete: () => ghost.destroy(),
+    });
+  }
+
+  /** The pieces of a brick hop and fall, in a cloud of dust. */
+  private crumble(x: number, y: number, key: string) {
+    const { FloatBetween } = PhaserMath;
+    const scale = 1 / this.ratio;
+    for (let i = 0; i < 3; i++) {
+      const puff = this.add.image(x + (i - 1) * 11, y + FloatBetween(-3, 3), 'dust').setScale(scale);
+      this.debris.add(puff.setAlpha(0.8));
+      this.tweens.add({
+        targets: puff,
+        y: puff.y - 6,
+        alpha: 0,
+        scale: scale * FloatBetween(2, 2.8),
+        duration: CRUMBLE_MS * 0.75,
+        ease: 'Quad.easeOut',
+        onComplete: () => puff.destroy(),
+      });
+    }
+    SHARDS.forEach((corners, i) => {
+      // It turns around its own middle.
+      const cx = corners.reduce((sum, c) => sum + c[0], 0) / corners.length;
+      const cy = corners.reduce((sum, c) => sum + c[1], 0) / corners.length;
+      const shard = this.add
+        .image(x + (cx - 0.5) * BB_BRICK_W, y + (cy - 0.5) * BB_BRICK_H, `${key}-${i}`)
+        .setOrigin(cx, cy)
+        .setScale(scale);
+      this.debris.add(shard);
+      this.tweens.add({
+        targets: shard,
+        x: shard.x + (cx - 0.5) * 50 + FloatBetween(-8, 8),
+        // Up a little before it falls.
+        y: { value: shard.y + CRUMBLE_FALL * FloatBetween(0.7, 1.2), ease: (t: number) => t * (1.6 * t - 0.6) },
+        angle: FloatBetween(-200, 200),
+        alpha: { value: 0, ease: 'Quart.easeIn' },
+        duration: CRUMBLE_MS * FloatBetween(0.85, 1.2),
+        onComplete: () => shard.destroy(),
+      });
     });
   }
 

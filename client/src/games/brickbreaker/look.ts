@@ -24,6 +24,52 @@ export interface Look {
   drop: (ctx: Ctx, w: number, h: number, drop: BrickDrop) => void;
   /** The dots of the assisted aim. */
   aim: number;
+  /** A broken brick falls to pieces (see SHARDS) in a cloud of this colour, instead of fading out. */
+  dust?: string;
+}
+
+/** The pieces of a broken brick: their corners, as shares of its width and height. */
+export const SHARDS: readonly (readonly (readonly [number, number])[])[] = (() => {
+  // Where the cracks meet: at the sides, and inside.
+  const [left, right] = [
+    [0, 0.6],
+    [1, 0.4],
+  ] as const;
+  const [top1, top2] = [
+    [0.3, 0],
+    [0.68, 0],
+  ] as const;
+  const [low1, low2] = [
+    [0.22, 1],
+    [0.57, 1],
+  ] as const;
+  const [in1, in2] = [
+    [0.35, 0.47],
+    [0.7, 0.6],
+  ] as const;
+  return [
+    [[0, 0], top1, in1, left],
+    [left, in1, low1, [0, 1]],
+    [top1, top2, in2, in1],
+    [in1, in2, low2, low1],
+    [top2, [1, 0], right, in2],
+    [in2, right, [1, 1], low2],
+  ];
+})();
+
+/** One piece of a brick, where it is in the whole one. */
+export function drawShard(ctx: Ctx, w: number, h: number, look: Look, left: number, shard: number) {
+  ctx.save();
+  const edge = new Path2D();
+  for (const [x, y] of SHARDS[shard]) edge.lineTo(x * w, y * h);
+  edge.closePath();
+  ctx.clip(edge);
+  look.brick(ctx, w, h, left);
+  // The broken edge.
+  ctx.strokeStyle = 'rgba(50, 14, 6, 0.55)';
+  ctx.lineWidth = 1.6;
+  ctx.stroke(edge);
+  ctx.restore();
 }
 
 /* ---- Watercolor: soft washes with a darker rim, on the light and the dark paper ---- */
@@ -334,6 +380,7 @@ const site: Look = {
   fireBall: (ctx, size) => sphere(ctx, size, '#fff3b0', '#ff8a2b', '#c22a12'),
   drop: capsule('#ffd23f', '#3a2a08', '#3a2a08'),
   aim: 0x2b2f33,
+  dust: '#b9693f',
 };
 
 /* ---- Arcade: flat blocks on black, as in the first cabinets ---- */
