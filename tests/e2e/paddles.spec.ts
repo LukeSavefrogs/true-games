@@ -11,7 +11,7 @@ async function start(page: Page, mode: 'cpu' | 'local') {
 const points = async (page: Page) =>
   (await page.locator('.game-bar .seat-value').allTextContents()).reduce((sum, text) => sum + Number(text), 0);
 
-test('Paddles: points come against the CPU, and a reload keeps them', async ({ page }) => {
+test('Tennis: points come against the CPU, and a reload keeps them', async ({ page }) => {
   await start(page, 'cpu');
   // Kept in a corner, the paddle misses the ball sooner or later.
   await page.keyboard.down('ArrowLeft');
@@ -28,7 +28,7 @@ test('Paddles: points come against the CPU, and a reload keeps them', async ({ p
   expect(await points(page)).toBe(before);
 });
 
-test('Paddles: two players on the same device play to the end and start again', async ({ page }) => {
+test('Tennis: two players on the same device play to the end and start again', async ({ page }) => {
   test.setTimeout(120_000);
   await open(page, '/game/paddles/local');
   await page.getByRole('combobox', { name: 'Punti per vincere' }).click();
@@ -64,7 +64,7 @@ async function room(browser: Browser) {
   return { anna, bruno };
 }
 
-test('Paddles online: both see the same points', async ({ browser }) => {
+test('Tennis online: both see the same points', async ({ browser }) => {
   const { anna, bruno } = await room(browser);
   for (const page of [anna, bruno]) {
     await expect(page.locator('.pd-field canvas')).toHaveCount(1);
@@ -84,7 +84,7 @@ for (const [width, height] of [
   [740, 360],
   [568, 320],
 ]) {
-  test(`Paddles: the field fits in ${width}x${height}`, async ({ page }) => {
+  test(`Tennis: the field fits in ${width}x${height}`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await start(page, 'cpu');
     for (const part of ['.pd-frame', '.pd-stop']) await expect(page.locator(part)).toBeInViewport({ ratio: 1 });

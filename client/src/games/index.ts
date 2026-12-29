@@ -406,7 +406,7 @@ const games: Entry<GameUi>[] = [
   },
   {
     id: 'paddles',
-    name: msg`Paddles`,
+    name: msg`Tennis`,
     icon: RectangleHorizontal,
     art: paddlesArt,
     tagline: msg`Two paddles, a ball that gets faster and faster, and power-ups to grab.`,

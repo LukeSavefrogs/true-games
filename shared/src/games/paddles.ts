@@ -3,7 +3,7 @@ import { msg } from '../i18n';
 import { randomItem, type Rng } from '../random';
 
 /*
- * Paddles, played in real time. The field is PD_W × PD_H units, y going
+ * Tennis, played in real time. The field is PD_W × PD_H units, y going
  * down: seat 0 defends the bottom, seat 1 the top. The rules simulate in
  * fixed steps up to the time given to `expire`; moves only place a paddle.
  */

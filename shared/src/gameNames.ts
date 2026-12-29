@@ -19,7 +19,7 @@ export const GAME_NAMES: Record<GameId | SoloGameId, string> = {
   battleship: 'Battleship',
   memory: 'At a Glance',
   airhockey: 'Air Hockey',
-  paddles: 'Paddles',
+  paddles: 'Tennis',
   farkle: 'Farkle',
   solitaire: 'Solitaire',
   checkers: 'Italian Checkers',

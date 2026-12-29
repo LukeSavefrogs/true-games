@@ -13121,8 +13121,8 @@ msgid "A lightning real-time duel: shoot hard and guard your goal."
 msgstr "A lightning real-time duel: shoot hard and guard your goal."
 
 #: src/games/index.ts
-msgid "Paddles"
-msgstr "Paddles"
+msgid "Tennis"
+msgstr "Tennis"
 
 #: src/games/index.ts
 msgid "Two paddles, a ball that gets faster and faster, and power-ups to grab."

@@ -1,4 +1,4 @@
-/* Paddles: the field and the pieces are drawn by Phaser, in the style the players chose. */
+/* Tennis: the field and the pieces are drawn by Phaser, in the style the players chose. */
 .pd-setup {
   width: min(94vw, 460px);
 }
