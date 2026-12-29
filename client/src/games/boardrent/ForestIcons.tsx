@@ -26,11 +26,11 @@ export const Acorn = icon(
   path('M12 4c0-1 .5-2 1.5-2'),
 );
 
-export const Mushroom = icon(
-  'mushroom',
-  path('M3 13c0-6 4-10 9-10s9 4 9 10z'),
-  path('M9 13c0 3-1 5-1 6 0 1.5 1.5 2 4 2s4-.5 4-2c0-1-1-3-1-6'),
-  path('M8 9h.01M12 6.5h.01M16 9h.01'),
+export const Porcini = icon(
+  'porcini',
+  path('M2.5 11C2.5 6.5 7 3 12 3s9.5 3.5 9.5 8c0 1.5-1.3 2.3-3 2.3h-13c-1.7 0-3-.8-3-2.3z'),
+  path('M8.7 13.5C8.5 16 6.3 17 6.3 19.2c0 1.8 2.5 2.3 5.7 2.3s5.7-.5 5.7-2.3c0-2.2-2.2-3.2-2.4-5.7'),
+  path('M6.5 9c.7-1.5 2-2.5 3.5-3'),
 );
 
 export const Lantern = icon(
@@ -40,17 +40,21 @@ export const Lantern = icon(
   path('M12 10c1.5 2 2 2.8 2 4a2 2 0 0 1-4 0c0-1.2.5-2 2-4z'),
 );
 
-export const MapleLeaf = icon(
-  'maple-leaf',
-  path('m12 2 2 4 3-1-1 5 5-2-1 3 2 1.5-5 4 .5 2-5.5-1-5.5 1 .5-2-5-4L4 11 3 8l5 2-1-5 3 1z'),
-  path('M12 11v11'),
+export const OakLeaf = icon(
+  'oak-leaf',
+  path(
+    'M12 1.5c2.2 0 3.2 1.7 2.6 3.7 2.1-.5 3.7.5 3.7 2.4s-1.3 2.6-2.1 2.8c2.1 0 3.8 1.1 3.8 3s-1.7 2.9-3.8 2.7c-1 1.7-2.6 2.3-4.2 2.3s-3.2-.6-4.2-2.3c-2.1.2-3.8-.8-3.8-2.7s1.7-3 3.8-3c-.8-.2-2.1-.9-2.1-2.8s1.6-2.9 3.7-2.4C8.8 3.2 9.8 1.5 12 1.5z',
+  ),
+  path('M12 6v16.5M12 10l2.3-1.7M12 10 9.7 8.3M12 15l3-1.8M12 15l-3-1.8'),
 );
 
-export const Wand = icon(
-  'wand-of-wood',
-  path('M3 21c2-4 4-5 6-7s3-4 5-5'),
-  path('M9 14c-2 0-3-1-3-2.5'),
-  path('m18 2 1 3 3 1-3 1-1 3-1-3-3-1 3-1z'),
+/** An old key: a trefoil, a collar and its teeth. */
+export const AntiqueKey = icon(
+  'antique-key',
+  ['circle', { cx: 12, cy: 4, r: 2.4 }],
+  ['circle', { cx: 8.3, cy: 7.8, r: 2.4 }],
+  ['circle', { cx: 15.7, cy: 7.8, r: 2.4 }],
+  path('M12 7v15M9.7 12h4.6M12 16h4.5v5H14v-1.5h-2'),
 );
 
 export const Hedgehog = icon(
@@ -59,21 +63,31 @@ export const Hedgehog = icon(
   path('M17 13h.01M7 18v2M14 18v2'),
 );
 
-/** The house: a mushroom with a door and a chimney, whose smoke moves (boardrent.css). */
+/** The pale edge around a building, so it stands out on every colour. */
+const HALO = { fill: '#fff6de', stroke: '#fff6de', strokeWidth: 5 };
+
+/** The house: a cottage under the cap of a mushroom, with a chimney whose smoke moves (boardrent.css). */
 export const MushroomHouse = icon(
   'mushroom-house',
-  path('M2 12c0-6 5-9 10-9s10 3 10 9z'),
-  path('M6 12v9h12v-9'),
-  path('M10 21v-4a2 2 0 0 1 4 0v4M16.5 4.5V1.5h3V7'),
+  ['path', { d: 'M1.5 13C1.5 7 6 3 12 3s10.5 4 10.5 10zM5 13v9h14v-9M16.5 5V1h3v6', ...HALO }],
+  ['path', { d: 'M16.5 6V1.5h3V8', fill: '#8f6a45', strokeWidth: 1.4 }],
+  ['path', { d: 'M5 12.5V22h14v-9.5z', fill: '#f1dcb0', strokeWidth: 1.4 }],
+  ['path', { d: 'M1.5 13C1.5 7 6 3 12 3s10.5 4 10.5 10z', fill: '#b84a39', strokeWidth: 1.4 }],
+  ['path', { d: 'M7 9.5h.01M12.5 6.5h.01M17 10h.01', stroke: '#fff6de', strokeWidth: 3 }],
+  ['path', { d: 'M9.5 22v-4a2.5 2.5 0 0 1 5 0v4z', fill: '#6b4a2f', strokeWidth: 1.2 }],
   ['path', { d: 'M18 0c-2-1.5 2-2.5 0-4', className: 'br-smoke' }],
 );
 
-/** The hotel: a cabin in the branches. */
+/** The hotel: an inn on a tree, with its windows lit. */
 export const TreeHouse = icon(
   'tree-house',
-  path('m4 9 8-7 8 7'),
-  path('M6 8v7h12V8M3 15h18'),
-  path('M10.5 15v-4h3v4M10 15v7M14 15v7'),
+  ['path', { d: 'M12 1 3 8.5h2V16H2.5v1.5H10L8 23h8l-2-5.5h7.5V16H19V8.5h2z', ...HALO }],
+  ['path', { d: 'M10 16c0 3-.5 5-2.5 7h9c-2-2-2.5-4-2.5-7z', fill: '#7d5a3a', strokeWidth: 1.2 }],
+  ['path', { d: 'M5 8h14v8.5H5z', fill: '#a57f56', strokeWidth: 1.2 }],
+  ['path', { d: 'M2.5 9 12 1l9.5 8z', fill: '#1e3a2f', strokeWidth: 1.2 }],
+  ['path', { d: 'M2 17h20', strokeWidth: 2 }],
+  ['path', { d: 'M7 10.8h3v3.7H7zM14 10.8h3v3.7h-3z', fill: '#ffd06a', stroke: '#d99b38', strokeWidth: 1 }],
+  ['path', { d: 'M12 5.5h.01', stroke: '#ffd06a', strokeWidth: 2.4 }],
 );
 
 export const Cobweb = icon(

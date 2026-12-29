@@ -75,9 +75,10 @@ import {
 import { createContext, useContext, type ReactNode } from 'react';
 import { tr } from '../../i18n';
 import { ArcadeCabinet, ArcadeHall, Handheld, PixelMushroom, Token } from './ArcadeIcons';
-import { AcornCoin, BrambleWeb, ForestScene, Glade, LanternArch, SpellWand } from './ForestArt';
+import { AcornCoin, BrambleWeb, ForestScene, Glade, LanternArch, SpellWand, WaxSeal } from './ForestArt';
 import {
   Acorn,
+  AntiqueKey,
   Beehive,
   Cobweb,
   Firefly,
@@ -86,12 +87,11 @@ import {
   Hedgehog,
   IvyArch,
   Lantern as ForestLantern,
-  MapleLeaf,
-  Mushroom,
   MushroomHouse,
+  OakLeaf,
   Owl,
+  Porcini,
   TreeHouse,
-  Wand,
   WaterWheel,
   WoodenBridge,
 } from './ForestIcons';
@@ -594,16 +594,28 @@ const FOREST_SQUARES: Partial<Record<number, GameIcon>> = {
   38: Shield,
 };
 
+/** What grows around each group: undergrowth, damp glades, meadows, old woods or high trails. */
+const FOREST_MOTIFS: Readonly<Record<string, string>> = {
+  brown: 'fo-berries',
+  sky: 'fo-fern',
+  pink: 'fo-petals',
+  orange: 'fo-fern',
+  red: 'fo-oak',
+  yellow: 'fo-petals',
+  green: 'fo-pine',
+  blue: 'fo-oak',
+};
+
 const forest = skin('forest', {
   className: 'forest',
   pawns: [
     { icon: Owl, name: () => t`Owl` },
     { icon: Fox, name: () => t`Fox` },
     { icon: Acorn, name: () => t`Acorn` },
-    { icon: Mushroom, name: () => t`Red mushroom` },
+    { icon: Porcini, name: () => t`Porcini mushroom` },
     { icon: ForestLantern, name: () => t`Lantern` },
-    { icon: MapleLeaf, name: () => t`Maple leaf` },
-    { icon: Wand, name: () => t`Wooden wand` },
+    { icon: OakLeaf, name: () => t`Oak leaf` },
+    { icon: AntiqueKey, name: () => t`Antique key` },
     { icon: Hedgehog, name: () => t`Hedgehog` },
   ],
   house: MushroomHouse,
@@ -612,6 +624,11 @@ const forest = skin('forest', {
   square: (at) => FOREST_SQUARES[at] ?? null,
   jail: Cobweb,
   scene: <ForestScene />,
+  motif: (at) => {
+    const sq = BOARD_RENT_SQUARES[at];
+    return sq.kind === 'street' ? FOREST_MOTIFS[sq.group] : undefined;
+  },
+  stamp: () => <WaxSeal />,
   sounds: {
     jump: { name: 'forestBird' },
     buy: { name: 'forestLeaves' },

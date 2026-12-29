@@ -9069,20 +9069,20 @@ msgid "Acorn"
 msgstr "Bellota"
 
 #: src/games/boardrent/skins.tsx
-msgid "Red mushroom"
-msgstr "Seta roja"
+msgid "Porcini mushroom"
+msgstr "Boleto"
 
 #: src/games/boardrent/skins.tsx
 msgid "Lantern"
 msgstr "Farol"
 
 #: src/games/boardrent/skins.tsx
-msgid "Maple leaf"
-msgstr "Hoja de arce"
+msgid "Oak leaf"
+msgstr "Hoja de roble"
 
 #: src/games/boardrent/skins.tsx
-msgid "Wooden wand"
-msgstr "Varita de madera"
+msgid "Antique key"
+msgstr "Llave antigua"
 
 #: src/games/boardrent/skins.tsx
 msgid "Hedgehog"
