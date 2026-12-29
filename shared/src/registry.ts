@@ -20,7 +20,7 @@ import { goose } from './games/goose';
 import { rps } from './games/rps';
 import { rubamazzo } from './games/rubamazzo';
 import { scopa } from './games/scopa';
-import { paddles } from './games/paddles';
+import { tennis } from './games/tennis';
 import { papersecrets } from './games/papersecrets';
 import { solitaire } from './games/solitaire';
 import { sudoku } from './games/sudoku';
@@ -56,7 +56,7 @@ export const games = {
   drawpass,
   boardrent,
   papersecrets,
-  paddles,
+  tennis,
 } satisfies Record<string, TurnBasedGame<any, any>>;
 import { scartino } from './games/scartino';
 
@@ -139,7 +139,7 @@ export const ADDED_AT: Record<GameId | SoloGameId, string> = {
   drawpass: '2026-12-23T15:20:05+01:00',
   boardrent: '2026-12-19T15:04:20+01:00',
   papersecrets: '2026-12-21T11:51:47+01:00',
-  paddles: '2026-12-27T18:59:59+01:00',
+  tennis: '2026-12-27T18:59:59+01:00',
 };
 
 /** Kinds of games, to browse the catalog by category. */
@@ -190,7 +190,7 @@ export const CATEGORY: Record<GameId | SoloGameId, readonly [GameCategory, ...Ga
   brickbreaker: ['arcade'],
   mole: ['arcade', 'quick'],
   airhockey: ['arcade', 'quick'],
-  paddles: ['arcade', 'quick'],
+  tennis: ['arcade', 'quick'],
   rps: ['quick'],
 };
 

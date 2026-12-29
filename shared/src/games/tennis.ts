@@ -3,38 +3,38 @@ import { msg } from '../i18n';
 import { randomItem, type Rng } from '../random';
 
 /*
- * Tennis, played in real time. The field is PD_W × PD_H units, y going
+ * Tennis, played in real time. The field is TN_W × TN_H units, y going
  * down: seat 0 defends the bottom, seat 1 the top. The rules simulate in
  * fixed steps up to the time given to `expire`; moves only place a paddle.
  */
 
-export const PD_W = 1;
-export const PD_H = 1.5;
-export const PD_BALL_R = 0.022;
-export const PD_PADDLE_H = 0.034;
+export const TN_W = 1;
+export const TN_H = 1.5;
+export const TN_BALL_R = 0.022;
+export const TN_PADDLE_H = 0.034;
 /** From each end of the field to the middle of its paddle. */
-export const PD_PADDLE_GAP = 0.08;
-export const PD_POWER_R = 0.05;
+export const TN_PADDLE_GAP = 0.08;
+export const TN_POWER_R = 0.05;
 /** Pause before every serve, at the start and after each point. */
-export const PD_SERVE_MS = 1300;
+export const TN_SERVE_MS = 1300;
 /** How long a wider or narrower paddle lasts. */
-export const PD_SIZE_MS = 10_000;
-export const PD_MAX_BALLS = 3;
+export const TN_SIZE_MS = 10_000;
+export const TN_MAX_BALLS = 3;
 /** How often the server sends the field to the players. */
-export const PD_TICK_MS = 33;
+export const TN_TICK_MS = 33;
 /**
  * Online, a point waits this long after the ball gets to a paddle: the player
  * may have hit it on their screen, and the news is still on its way.
  */
-export const PD_GRACE_MS = 350;
+export const TN_GRACE_MS = 350;
 
 /** Speed of a serve (units per second), what each paddle adds, and the most they reach. */
-export const PD_SERVE_SPEED = 0.8;
-export const PD_SPEED_UP = 1.05;
-export const PD_RALLY_SPEED = 1.7;
+export const TN_SERVE_SPEED = 0.8;
+export const TN_SPEED_UP = 1.05;
+export const TN_RALLY_SPEED = 1.7;
 /** The fast ball can go over the speed of the rallies, up to this. */
-export const PD_FAST = 1.35;
-export const PD_MAX_SPEED = 2;
+export const TN_FAST = 1.35;
+export const TN_MAX_SPEED = 2;
 
 const STEP_MS = 1000 / 240;
 /** Longest stretch simulated at once: a late tick skips the rest. */
@@ -50,17 +50,17 @@ const POWER_EVERY_MS = 5000;
 const POWER_STAYS_MS = 10_000;
 
 export type PaddleWidth = 'normal' | 'wide' | 'narrow';
-export const PD_WIDTHS: Record<PaddleWidth, number> = { normal: 0.2, wide: 0.3, narrow: 0.13 };
+export const TN_WIDTHS: Record<PaddleWidth, number> = { normal: 0.2, wide: 0.3, narrow: 0.13 };
 
 /** `narrow` is for the opponent's paddle, the others help who takes them. */
-export type PaddlesPower = 'wide' | 'narrow' | 'fast' | 'multi';
-export const PD_POWERS: readonly PaddlesPower[] = ['wide', 'narrow', 'fast', 'multi'];
+export type TennisPower = 'wide' | 'narrow' | 'fast' | 'multi';
+export const TN_POWERS: readonly TennisPower[] = ['wide', 'narrow', 'fast', 'multi'];
 
 /** How the field looks. */
-export type PaddlesTheme = 'clay' | 'crt' | 'classic';
-export const PD_THEMES: readonly PaddlesTheme[] = ['clay', 'crt', 'classic'];
+export type TennisTheme = 'clay' | 'crt' | 'classic';
+export const TN_THEMES: readonly TennisTheme[] = ['clay', 'crt', 'classic'];
 
-export const PADDLES_OPTIONS: readonly GameOption[] = [
+export const TENNIS_OPTIONS: readonly GameOption[] = [
   {
     id: 'points',
     label: msg('Points to win'),
@@ -96,7 +96,7 @@ export const PADDLES_OPTIONS: readonly GameOption[] = [
 ];
 
 /** A block in the middle of the field: its centre and its size. */
-export interface PaddlesBlock {
+export interface TennisBlock {
   x: number;
   y: number;
   w: number;
@@ -107,7 +107,7 @@ export interface PaddlesBlock {
  * The same seen from both ends, and with the centre free for the serve. No
  * two blocks are one above the other, or a ball could bounce between them forever.
  */
-export const PD_LAYOUTS: readonly (readonly PaddlesBlock[])[] = [
+export const TN_LAYOUTS: readonly (readonly TennisBlock[])[] = [
   [
     { x: 0.24, y: 0.6, w: 0.22, h: 0.05 },
     { x: 0.76, y: 0.9, w: 0.22, h: 0.05 },
@@ -128,12 +128,12 @@ export const PD_LAYOUTS: readonly (readonly PaddlesBlock[])[] = [
   ],
 ];
 
-export interface PaddlesPoint {
+export interface TennisPoint {
   x: number;
   y: number;
 }
 
-export interface PaddlesBall extends PaddlesPoint {
+export interface TennisBall extends TennisPoint {
   id: number;
   vx: number;
   vy: number;
@@ -143,10 +143,10 @@ export interface PaddlesBall extends PaddlesPoint {
   hits: number;
   hitAt?: number;
   /** It got to a seat's paddle, which wasn't there: when, and how it was moving. */
-  miss?: PaddlesPoint & { seat: number; at: number; vx: number; vy: number };
+  miss?: TennisPoint & { seat: number; at: number; vx: number; vy: number };
 }
 
-export interface PaddlesPaddle {
+export interface TennisPaddle {
   x: number;
   width: PaddleWidth;
   /** When it goes back to normal. */
@@ -157,20 +157,20 @@ export interface PaddlesPaddle {
  * Every time but `at` is counted on the clock of the game (`t`), so it stays
  * right on devices whose clocks differ from the server's.
  */
-export interface PaddlesState {
+export interface TennisState {
   players: PlayerId[];
   target: number;
-  theme: PaddlesTheme;
+  theme: TennisTheme;
   powers: boolean;
   obstacles: boolean;
   score: [number, number];
-  balls: PaddlesBall[];
-  paddles: [PaddlesPaddle, PaddlesPaddle];
-  blocks: readonly PaddlesBlock[];
-  power: (PaddlesPoint & { kind: PaddlesPower; until: number }) | null;
+  balls: TennisBall[];
+  paddles: [TennisPaddle, TennisPaddle];
+  blocks: readonly TennisBlock[];
+  power: (TennisPoint & { kind: TennisPower; until: number }) | null;
   nextPowerAt: number;
   /** The last power-up taken, by whom and when (for the animation). */
-  taken: { kind: PaddlesPower; seat: number; at: number } | null;
+  taken: { kind: TennisPower; seat: number; at: number } | null;
   /** Time simulated so far: on the wall clock (ms since the epoch) and on the game's. */
   at: number;
   t: number;
@@ -183,7 +183,7 @@ export interface PaddlesState {
   winner: number | null;
 }
 
-export interface PaddlesMove {
+export interface TennisMove {
   x: number;
   /** The player saw their paddle hit a ball there, at this time on the clock of the game. */
   hitAt?: number;
@@ -195,25 +195,25 @@ const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v
 const endOf = (seat: number) => (seat === 0 ? 1 : -1);
 
 /** Height of the middle of a seat's paddle. */
-export const pdPaddleY = (seat: number) => (seat === 0 ? PD_H - PD_PADDLE_GAP : PD_PADDLE_GAP);
+export const tnPaddleY = (seat: number) => (seat === 0 ? TN_H - TN_PADDLE_GAP : TN_PADDLE_GAP);
 
-const keepIn = (x: number, width: PaddleWidth) => clamp(x, PD_WIDTHS[width] / 2, PD_W - PD_WIDTHS[width] / 2);
+const keepIn = (x: number, width: PaddleWidth) => clamp(x, TN_WIDTHS[width] / 2, TN_W - TN_WIDTHS[width] / 2);
 
-const paddle = (): PaddlesPaddle => ({ x: PD_W / 2, width: 'normal', until: 0 });
+const paddle = (): TennisPaddle => ({ x: TN_W / 2, width: 'normal', until: 0 });
 
 /** A ball at the centre, on its way to a seat in a moment. */
-function newServe(s: PaddlesState, to: number, rng: Rng) {
+function newServe(s: TennisState, to: number, rng: Rng) {
   const angle = (rng() * 2 - 1) * (Math.PI / 6);
-  s.serve = { vx: Math.sin(angle) * PD_SERVE_SPEED, vy: Math.cos(angle) * PD_SERVE_SPEED * endOf(to) };
-  s.balls = [{ id: s.nextBall++, x: PD_W / 2, y: PD_H / 2, vx: 0, vy: 0, last: null, hits: 0 }];
-  s.serveAt = s.t + PD_SERVE_MS;
+  s.serve = { vx: Math.sin(angle) * TN_SERVE_SPEED, vy: Math.cos(angle) * TN_SERVE_SPEED * endOf(to) };
+  s.balls = [{ id: s.nextBall++, x: TN_W / 2, y: TN_H / 2, vx: 0, vy: 0, last: null, hits: 0 }];
+  s.serveAt = s.t + TN_SERVE_MS;
   s.power = null;
   s.nextPowerAt = s.serveAt + POWER_FIRST_MS;
-  if (s.obstacles) s.blocks = randomItem(PD_LAYOUTS, rng);
+  if (s.obstacles) s.blocks = randomItem(TN_LAYOUTS, rng);
 }
 
 /** Copy that the simulation can change in place. */
-const clone = (s: PaddlesState): PaddlesState => ({
+const clone = (s: TennisState): TennisState => ({
   ...s,
   score: [s.score[0], s.score[1]],
   balls: s.balls.map((b) => ({ ...b })),
@@ -221,7 +221,7 @@ const clone = (s: PaddlesState): PaddlesState => ({
 });
 
 /** Sets the speed, and never lets the ball go almost sideways. */
-function steady(b: PaddlesBall, speed: number, forward = Math.sign(b.vy) || 1) {
+function steady(b: TennisBall, speed: number, forward = Math.sign(b.vy) || 1) {
   const now = Math.hypot(b.vx, b.vy) || 1;
   const up = Math.max(Math.abs(b.vy) / now, MIN_FORWARD);
   b.vy = forward * up * speed;
@@ -229,24 +229,24 @@ function steady(b: PaddlesBall, speed: number, forward = Math.sign(b.vy) || 1) {
 }
 
 /** Where on the paddle the ball lands (-1 to 1) decides where it goes. */
-function hitPaddle(b: PaddlesBall, seat: number, p: PaddlesPaddle, t: number): boolean {
+function hitPaddle(b: TennisBall, seat: number, p: TennisPaddle, t: number): boolean {
   const end = endOf(seat);
   if (b.vy * end <= 0) return false;
   // How far the ball is past the front of the paddle.
-  const depth = (b.y - pdPaddleY(seat)) * end + PD_PADDLE_H / 2;
-  if (depth + PD_BALL_R < 0 || depth > PD_PADDLE_H) return false;
-  const half = PD_WIDTHS[p.width] / 2;
-  if (Math.abs(b.x - p.x) > half + PD_BALL_R * 0.8) {
+  const depth = (b.y - tnPaddleY(seat)) * end + TN_PADDLE_H / 2;
+  if (depth + TN_BALL_R < 0 || depth > TN_PADDLE_H) return false;
+  const half = TN_WIDTHS[p.width] / 2;
+  if (Math.abs(b.x - p.x) > half + TN_BALL_R * 0.8) {
     b.miss ??= { seat, at: t, x: b.x, y: b.y, vx: b.vx, vy: b.vy };
     return false;
   }
   const speed = Math.hypot(b.vx, b.vy);
   // A fast ball keeps its speed.
-  const next = Math.max(speed, Math.min(speed * PD_SPEED_UP, PD_RALLY_SPEED));
+  const next = Math.max(speed, Math.min(speed * TN_SPEED_UP, TN_RALLY_SPEED));
   const angle = clamp((b.x - p.x) / half, -1, 1) * MAX_ANGLE;
   b.vx = Math.sin(angle) * next;
   b.vy = -Math.cos(angle) * next * end;
-  b.y = pdPaddleY(seat) - end * (PD_PADDLE_H / 2 + PD_BALL_R);
+  b.y = tnPaddleY(seat) - end * (TN_PADDLE_H / 2 + TN_BALL_R);
   b.last = seat;
   b.hits++;
   b.hitAt = t;
@@ -254,18 +254,18 @@ function hitPaddle(b: PaddlesBall, seat: number, p: PaddlesPaddle, t: number): b
   return true;
 }
 
-function hitBlock(b: PaddlesBall, k: PaddlesBlock) {
+function hitBlock(b: TennisBall, k: TennisBlock) {
   const px = clamp(b.x, k.x - k.w / 2, k.x + k.w / 2);
   const py = clamp(b.y, k.y - k.h / 2, k.y + k.h / 2);
   const dx = b.x - px;
   const dy = b.y - py;
   const dist = Math.hypot(dx, dy);
-  if (dist >= PD_BALL_R) return;
+  if (dist >= TN_BALL_R) return;
   // Right inside (it never gets there on its own): out from above or below.
   const [nx, ny] = dist > 1e-9 ? [dx / dist, dy / dist] : [0, b.y < k.y ? -1 : 1];
   const speed = Math.hypot(b.vx, b.vy);
-  b.x = px + nx * PD_BALL_R;
-  b.y = (dist > 1e-9 ? py : k.y + (ny * k.h) / 2) + ny * PD_BALL_R;
+  b.x = px + nx * TN_BALL_R;
+  b.y = (dist > 1e-9 ? py : k.y + (ny * k.h) / 2) + ny * TN_BALL_R;
   const into = b.vx * nx + b.vy * ny;
   if (into >= 0) return;
   b.vx -= 2 * into * nx;
@@ -274,49 +274,49 @@ function hitBlock(b: PaddlesBall, k: PaddlesBlock) {
 }
 
 /** Moves a ball for `dt` seconds, off the side walls and the blocks. */
-function fly(b: PaddlesBall, blocks: readonly PaddlesBlock[], dt: number) {
+function fly(b: TennisBall, blocks: readonly TennisBlock[], dt: number) {
   b.x += b.vx * dt;
   b.y += b.vy * dt;
-  if (b.x < PD_BALL_R) {
-    b.x = PD_BALL_R;
+  if (b.x < TN_BALL_R) {
+    b.x = TN_BALL_R;
     b.vx = Math.abs(b.vx);
-  } else if (b.x > PD_W - PD_BALL_R) {
-    b.x = PD_W - PD_BALL_R;
+  } else if (b.x > TN_W - TN_BALL_R) {
+    b.x = TN_W - TN_BALL_R;
     b.vx = -Math.abs(b.vx);
   }
   for (const k of blocks) hitBlock(b, k);
 }
 
 /** A free spot in the middle of the field, null if none was found. */
-function freeSpot(blocks: readonly PaddlesBlock[], rng: Rng): PaddlesPoint | null {
-  const gap = PD_POWER_R + 0.02;
+function freeSpot(blocks: readonly TennisBlock[], rng: Rng): TennisPoint | null {
+  const gap = TN_POWER_R + 0.02;
   for (let i = 0; i < 20; i++) {
-    const x = 0.12 + rng() * (PD_W - 0.24);
-    const y = PD_H / 2 + (rng() - 0.5) * 0.36;
+    const x = 0.12 + rng() * (TN_W - 0.24);
+    const y = TN_H / 2 + (rng() - 0.5) * 0.36;
     if (blocks.every((k) => Math.abs(x - k.x) > k.w / 2 + gap || Math.abs(y - k.y) > k.h / 2 + gap)) return { x, y };
   }
   return null;
 }
 
-function setWidth(s: PaddlesState, seat: number, width: PaddleWidth) {
+function setWidth(s: TennisState, seat: number, width: PaddleWidth) {
   const p = s.paddles[seat];
   p.width = width;
-  p.until = s.t + PD_SIZE_MS;
+  p.until = s.t + TN_SIZE_MS;
   p.x = keepIn(p.x, width);
 }
 
-function take(s: PaddlesState, b: PaddlesBall, seat: number, kind: PaddlesPower) {
+function take(s: TennisState, b: TennisBall, seat: number, kind: TennisPower) {
   s.taken = { kind, seat, at: s.t };
   s.power = null;
   s.nextPowerAt = s.t + POWER_EVERY_MS;
   if (kind === 'wide') setWidth(s, seat, 'wide');
   else if (kind === 'narrow') setWidth(s, 1 - seat, 'narrow');
-  else if (kind === 'fast') steady(b, Math.min(Math.hypot(b.vx, b.vy) * PD_FAST, PD_MAX_SPEED));
+  else if (kind === 'fast') steady(b, Math.min(Math.hypot(b.vx, b.vy) * TN_FAST, TN_MAX_SPEED));
   else {
     const speed = Math.hypot(b.vx, b.vy);
     const angle = Math.atan2(b.vy, b.vx);
     for (const turn of [-0.35, 0.35]) {
-      if (s.balls.length >= PD_MAX_BALLS) return;
+      if (s.balls.length >= TN_MAX_BALLS) return;
       const extra = { ...b, id: s.nextBall++, vx: Math.cos(angle + turn) * speed, vy: Math.sin(angle + turn) * speed };
       steady(extra, speed, Math.sign(b.vy));
       s.balls.push(extra);
@@ -324,19 +324,19 @@ function take(s: PaddlesState, b: PaddlesBall, seat: number, kind: PaddlesPower)
   }
 }
 
-function powers(s: PaddlesState, rng: Rng) {
+function powers(s: TennisState, rng: Rng) {
   if (s.power && s.t >= s.power.until) {
     s.power = null;
     s.nextPowerAt = s.t + POWER_EVERY_MS;
   }
   if (!s.power && s.t >= s.nextPowerAt) {
     const spot = freeSpot(s.blocks, rng);
-    if (spot) s.power = { ...spot, kind: randomItem(PD_POWERS, rng), until: s.t + POWER_STAYS_MS };
+    if (spot) s.power = { ...spot, kind: randomItem(TN_POWERS, rng), until: s.t + POWER_STAYS_MS };
     else s.nextPowerAt = s.t + POWER_EVERY_MS;
   }
   for (const b of s.balls) {
     const p = s.power;
-    if (!p || b.last === null || Math.hypot(b.x - p.x, b.y - p.y) > PD_POWER_R + PD_BALL_R) continue;
+    if (!p || b.last === null || Math.hypot(b.x - p.x, b.y - p.y) > TN_POWER_R + TN_BALL_R) continue;
     take(s, b, b.last, p.kind);
     // One a step: `take` may have added balls.
     return;
@@ -344,7 +344,7 @@ function powers(s: PaddlesState, rng: Rng) {
 }
 
 /** A ball went past a paddle: a point, and a new serve when it was the last one. */
-function score(s: PaddlesState, b: PaddlesBall, seat: number, rng: Rng) {
+function score(s: TennisState, b: TennisBall, seat: number, rng: Rng) {
   s.score[seat]++;
   s.balls = s.balls.filter((other) => other !== b);
   if (s.score[seat] >= s.target) {
@@ -361,7 +361,7 @@ function score(s: PaddlesState, b: PaddlesBall, seat: number, rng: Rng) {
 }
 
 /** One fixed step of the simulation. */
-function step(s: PaddlesState, live: boolean, rng: Rng, grace: number) {
+function step(s: TennisState, live: boolean, rng: Rng, grace: number) {
   s.at += STEP_MS;
   s.t += STEP_MS;
   for (const p of s.paddles) if (p.width !== 'normal' && s.t >= p.until) p.width = 'normal';
@@ -373,12 +373,12 @@ function step(s: PaddlesState, live: boolean, rng: Rng, grace: number) {
   for (const b of s.balls.slice()) {
     fly(b, s.blocks, STEP_MS / 1000);
     for (const seat of [0, 1]) hitPaddle(b, seat, s.paddles[seat], s.t);
-    const out = b.y <= -PD_BALL_R ? 0 : b.y >= PD_H + PD_BALL_R ? 1 : null;
+    const out = b.y <= -TN_BALL_R ? 0 : b.y >= TN_H + TN_BALL_R ? 1 : null;
     if (out === null) continue;
     if (live && (!b.miss || s.t - b.miss.at >= grace)) score(s, b, out, rng);
     else {
       // It waits outside, for the server or for a late hit.
-      b.y = clamp(b.y, -PD_BALL_R, PD_H + PD_BALL_R);
+      b.y = clamp(b.y, -TN_BALL_R, TN_H + TN_BALL_R);
       b.vx = 0;
       b.vy = 0;
     }
@@ -390,15 +390,15 @@ function step(s: PaddlesState, live: boolean, rng: Rng, grace: number) {
 /**
  * Advances the game to `now`. When not `live` (the clients' prediction while
  * waiting for the server) nobody scores or takes power-ups. With a `grace`,
- * points wait that long for `paddlesLateHit`.
+ * points wait that long for `tennisLateHit`.
  */
-export function paddlesAdvance(
-  s: PaddlesState,
+export function tennisAdvance(
+  s: TennisState,
   now: number,
   live = true,
   rng: Rng = Math.random,
   grace = 0,
-): PaddlesState {
+): TennisState {
   if (s.winner !== null || now - s.at < STEP_MS) return s;
   const next = clone(s);
   if (now - next.at > MAX_CATCH_UP_MS) next.at = now - MAX_CATCH_UP_MS;
@@ -407,8 +407,8 @@ export function paddlesAdvance(
 }
 
 /** Puts the middle of a seat's paddle at `x`, kept inside the field. */
-export function paddlesAim(s: PaddlesState, seat: number, x: number): PaddlesState {
-  const paddles = s.paddles.slice() as PaddlesState['paddles'];
+export function tennisAim(s: TennisState, seat: number, x: number): TennisState {
+  const paddles = s.paddles.slice() as TennisState['paddles'];
   paddles[seat] = { ...paddles[seat], x: keepIn(x, paddles[seat].width) };
   return { ...s, paddles };
 }
@@ -418,11 +418,11 @@ export function paddlesAim(s: PaddlesState, seat: number, x: number): PaddlesSta
  * their paddle got here late: the ball goes back to that moment and bounces.
  * Nothing changes if it wasn't there to hit.
  */
-export function paddlesLateHit(s: PaddlesState, seat: number, x: number, hitAt: number): PaddlesState {
+export function tennisLateHit(s: TennisState, seat: number, x: number, hitAt: number): TennisState {
   for (const missed of s.balls) {
     const { miss } = missed;
     if (miss?.seat !== seat || hitAt > s.t) continue;
-    const b: PaddlesBall = { ...missed, x: miss.x, y: miss.y, vx: miss.vx, vy: miss.vy };
+    const b: TennisBall = { ...missed, x: miss.x, y: miss.y, vx: miss.vx, vy: miss.vy };
     let t = miss.at;
     // Half a step of room: the two clocks add up the same steps from different points.
     for (; t < hitAt - STEP_MS / 2; t += STEP_MS) fly(b, s.blocks, STEP_MS / 1000);
@@ -433,21 +433,21 @@ export function paddlesLateHit(s: PaddlesState, seat: number, x: number, hitAt: 
   return s;
 }
 
-const fail = (error: string): MoveCheck<PaddlesMove> => ({ ok: false, error });
+const fail = (error: string): MoveCheck<TennisMove> => ({ ok: false, error });
 
-export const paddles: TurnBasedGame<PaddlesState, PaddlesMove> = {
-  id: 'paddles',
+export const tennis: TurnBasedGame<TennisState, TennisMove> = {
+  id: 'tennis',
   minPlayers: 2,
   maxPlayers: 2,
-  options: PADDLES_OPTIONS,
+  options: TENNIS_OPTIONS,
   realtime: true,
 
   setup(players, options?: GameOptions) {
     const points = Number(options?.points);
-    const s: PaddlesState = {
+    const s: TennisState = {
       players: players.slice(0, 2),
       target: [5, 7, 11].includes(points) ? points : 7,
-      theme: PD_THEMES.find((theme) => theme === options?.theme) ?? 'clay',
+      theme: TN_THEMES.find((theme) => theme === options?.theme) ?? 'clay',
       powers: options?.powers !== false,
       obstacles: options?.obstacles === true,
       score: [0, 0],
@@ -484,19 +484,19 @@ export const paddles: TurnBasedGame<PaddlesState, PaddlesMove> = {
 
   applyMove(s, { x, hitAt }, player) {
     const seat = s.players.indexOf(player);
-    const next = paddlesAim(s, seat, x);
-    return hitAt === undefined ? next : paddlesLateHit(next, seat, next.paddles[seat].x, hitAt);
+    const next = tennisAim(s, seat, x);
+    return hitAt === undefined ? next : tennisLateHit(next, seat, next.paddles[seat].x, hitAt);
   },
 
   result: (s): GameResult | null => (s.winner === null ? null : { winners: [s.players[s.winner]] }),
 
   participants: (s) => s.players,
 
-  playerView: (s, viewer): PaddlesView => ({ ...s, me: viewer === null ? -1 : s.players.indexOf(viewer) }),
+  playerView: (s, viewer): TennisView => ({ ...s, me: viewer === null ? -1 : s.players.indexOf(viewer) }),
 
-  deadline: (s) => (s.winner === null ? s.at + PD_TICK_MS : null),
+  deadline: (s) => (s.winner === null ? s.at + TN_TICK_MS : null),
 
-  expire: (s, now) => paddlesAdvance(s, now, true, Math.random, PD_GRACE_MS),
+  expire: (s, now) => tennisAdvance(s, now, true, Math.random, TN_GRACE_MS),
 
   // Back at the centre, ready to serve once everyone is back.
   pause(s, now) {
@@ -507,19 +507,19 @@ export const paddles: TurnBasedGame<PaddlesState, PaddlesMove> = {
   },
 };
 
-export interface PaddlesView extends PaddlesState {
+export interface TennisView extends TennisState {
   /** The viewer's seat, -1 for spectators. */
   me: number;
 }
 
 /** Rebuilds a state from a view, on the receiver's clock (`now`). */
-export function paddlesFromView({ me: _me, ...s }: PaddlesView, now: number): PaddlesState {
+export function tennisFromView({ me: _me, ...s }: TennisView, now: number): TennisState {
   return { ...s, at: now };
 }
 
 /* ---- Computer player ---- */
 
-export type PaddlesLevel = 'easy' | 'medium' | 'hard';
+export type TennisLevel = 'easy' | 'medium' | 'hard';
 
 interface CpuLevel {
   /** How fast it moves its paddle (units per second). */
@@ -532,14 +532,14 @@ interface CpuLevel {
   predict: boolean;
 }
 
-export const PD_CPU_LEVELS: Record<PaddlesLevel, CpuLevel> = {
+export const TN_CPU_LEVELS: Record<TennisLevel, CpuLevel> = {
   easy: { speed: 0.6, reactMs: 220, error: 0.2, predict: false },
   medium: { speed: 0.9, reactMs: 130, error: 0.18, predict: true },
   hard: { speed: 1.5, reactMs: 60, error: 0.145, predict: true },
 };
 
 /** What the computer remembers between frames. */
-export interface PaddlesCpu {
+export interface TennisCpu {
   /** Where it decided to go, and when it'll think again. */
   goal: number;
   nextAt: number;
@@ -548,13 +548,13 @@ export interface PaddlesCpu {
   error: number;
 }
 
-export const paddlesCpuInit = (): PaddlesCpu => ({ goal: PD_W / 2, nextAt: 0, shot: '', error: 0 });
+export const tennisCpuInit = (): TennisCpu => ({ goal: TN_W / 2, nextAt: 0, shot: '', error: 0 });
 
 /** Where a ball reaches a seat's paddle, after its bounces; null if it turns back or takes too long. */
-export function paddlesLanding(s: PaddlesState, ball: PaddlesBall, seat: number): number | null {
+export function tennisLanding(s: TennisState, ball: TennisBall, seat: number): number | null {
   const b = { ...ball };
   const end = endOf(seat);
-  const y = pdPaddleY(seat) - end * (PD_PADDLE_H / 2 + PD_BALL_R);
+  const y = tnPaddleY(seat) - end * (TN_PADDLE_H / 2 + TN_BALL_R);
   for (let i = 0; i < 360; i++) {
     if (b.vy * end <= 0) return null;
     if ((b.y - y) * end >= 0) return b.x;
@@ -567,31 +567,31 @@ export function paddlesLanding(s: PaddlesState, ball: PaddlesBall, seat: number)
  * Moves the computer's paddle for a frame of `dt` seconds: it changes its
  * mind every `reactMs` and its hand is only so fast.
  */
-export function paddlesCpuAim(
-  s: PaddlesState,
+export function tennisCpuAim(
+  s: TennisState,
   seat: number,
-  level: PaddlesLevel,
-  cpu: PaddlesCpu,
+  level: TennisLevel,
+  cpu: TennisCpu,
   dt: number,
   rng: Rng = Math.random,
-): PaddlesState {
-  const lv = PD_CPU_LEVELS[level];
+): TennisState {
+  const lv = TN_CPU_LEVELS[level];
   if (s.t >= cpu.nextAt) {
     cpu.nextAt = s.t + lv.reactMs;
     const end = endOf(seat);
-    const left = (b: PaddlesBall) => ((pdPaddleY(seat) - b.y) * end) / Math.abs(b.vy);
+    const left = (b: TennisBall) => ((tnPaddleY(seat) - b.y) * end) / Math.abs(b.vy);
     // The first ball to arrive, not one already past.
     const coming = s.balls.filter((b) => b.vy * end > 0 && left(b) > 0).sort((a, b) => left(a) - left(b))[0];
     if (coming) {
       const shot = `${coming.id}:${coming.hits}`;
       if (shot !== cpu.shot) {
         cpu.shot = shot;
-        cpu.error = (rng() * 2 - 1) * lv.error * (Math.hypot(coming.vx, coming.vy) / PD_RALLY_SPEED);
+        cpu.error = (rng() * 2 - 1) * lv.error * (Math.hypot(coming.vx, coming.vy) / TN_RALLY_SPEED);
       }
-      cpu.goal = (lv.predict ? (paddlesLanding(s, coming, seat) ?? coming.x) : coming.x) + cpu.error;
-    } else cpu.goal = PD_W / 2;
+      cpu.goal = (lv.predict ? (tennisLanding(s, coming, seat) ?? coming.x) : coming.x) + cpu.error;
+    } else cpu.goal = TN_W / 2;
   }
   const { x } = s.paddles[seat];
   const reach = lv.speed * dt;
-  return paddlesAim(s, seat, x + clamp(cpu.goal - x, -reach, reach));
+  return tennisAim(s, seat, x + clamp(cpu.goal - x, -reach, reach));
 }

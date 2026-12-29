@@ -2,9 +2,9 @@ import { type Browser, expect, type Page, test } from '@playwright/test';
 import { open, ready } from './helpers';
 
 async function start(page: Page, mode: 'cpu' | 'local') {
-  await open(page, `/game/paddles/${mode}`);
+  await open(page, `/game/tennis/${mode}`);
   await page.getByRole('button', { name: 'Inizia' }).click();
-  await expect(page.locator('.pd-field canvas')).toHaveCount(1);
+  await expect(page.locator('.tn-field canvas')).toHaveCount(1);
 }
 
 /** The points of both players, added up. */
@@ -24,19 +24,19 @@ test('Tennis: points come against the CPU, and a reload keeps them', async ({ pa
   expect(await points(page)).toBe(before);
   await page.reload();
   await ready(page);
-  await expect(page.locator('.pd-field canvas')).toHaveCount(1);
+  await expect(page.locator('.tn-field canvas')).toHaveCount(1);
   expect(await points(page)).toBe(before);
 });
 
 test('Tennis: two players on the same device play to the end and start again', async ({ page }) => {
   test.setTimeout(120_000);
-  await open(page, '/game/paddles/local');
+  await open(page, '/game/tennis/local');
   await page.getByRole('combobox', { name: 'Punti per vincere' }).click();
   await page.getByRole('option', { name: /5 punti/ }).click();
   await page.getByRole('combobox', { name: 'Stile del campo' }).click();
   await page.getByRole('option', { name: 'Classico' }).click();
   await page.getByRole('button', { name: 'Inizia' }).click();
-  await expect(page.locator('.pd-frame.pd-classic canvas')).toHaveCount(1);
+  await expect(page.locator('.tn-frame.tn-classic canvas')).toHaveCount(1);
   // Both in the same corner.
   await page.keyboard.down('ArrowLeft');
   await page.keyboard.down('a');
@@ -50,12 +50,12 @@ test('Tennis: two players on the same device play to the end and start again', a
 async function room(browser: Browser) {
   const anna = await (await browser.newContext()).newPage();
   const bruno = await (await browser.newContext()).newPage();
-  await open(anna, '/game/paddles');
+  await open(anna, '/game/tennis');
   await anna.getByLabel('Il tuo nome').fill('Anna');
   await anna.getByRole('button', { name: 'Crea una stanza' }).click();
   await expect(anna).toHaveURL(/\/room\/\w{4}$/);
   const code = anna.url().split('/').pop()!;
-  await open(bruno, '/game/paddles');
+  await open(bruno, '/game/tennis');
   await bruno.getByLabel('Il tuo nome').fill('Bruno');
   await bruno.getByPlaceholder('CODICE').fill(code);
   await bruno.getByRole('button', { name: 'Entra', exact: true }).click();
@@ -67,7 +67,7 @@ async function room(browser: Browser) {
 test('Tennis online: both see the same points', async ({ browser }) => {
   const { anna, bruno } = await room(browser);
   for (const page of [anna, bruno]) {
-    await expect(page.locator('.pd-field canvas')).toHaveCount(1);
+    await expect(page.locator('.tn-field canvas')).toHaveCount(1);
     await page.keyboard.down('ArrowLeft');
   }
   await expect.poll(() => points(anna), { timeout: 40_000 }).toBeGreaterThan(0);
@@ -87,6 +87,6 @@ for (const [width, height] of [
   test(`Tennis: the field fits in ${width}x${height}`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await start(page, 'cpu');
-    for (const part of ['.pd-frame', '.pd-stop']) await expect(page.locator(part)).toBeInViewport({ ratio: 1 });
+    for (const part of ['.tn-frame', '.tn-stop']) await expect(page.locator(part)).toBeInViewport({ ratio: 1 });
   });
 }

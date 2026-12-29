@@ -53,7 +53,7 @@ import blocksArt from '../assets/games/blocks.webp';
 import blockPuzzleArt from '../assets/games/blockpuzzle.webp';
 import brickBreakerArt from '../assets/games/brickbreaker.webp';
 import airhockeyArt from '../assets/games/airhockey.webp';
-import paddlesArt from '../assets/games/paddles.webp';
+import tennisArt from '../assets/games/tennis.webp';
 import battleshipArt from '../assets/games/battleship.webp';
 import boardrentArt from '../assets/games/boardrent.webp';
 import briscolaArt from '../assets/games/briscola.webp';
@@ -122,9 +122,9 @@ const DominoOnline = lazyGame(() => import('./domino/DominoOnline').then((m) => 
 const DominoRules = lazyGame(() => import('./domino/DominoRules').then((m) => m.DominoRules));
 const DrawPassOnline = lazyGame(() => import('./drawpass/DrawPassOnline').then((m) => m.DrawPassOnline));
 const DrawPassRules = lazyGame(() => import('./drawpass/DrawPassRules').then((m) => m.DrawPassRules));
-const PaddlesLocal = lazyGame(() => import('./paddles/PaddlesLocal').then((m) => m.PaddlesLocal));
-const PaddlesOnline = lazyGame(() => import('./paddles/PaddlesOnline').then((m) => m.PaddlesOnline));
-const PaddlesRules = lazyGame(() => import('./paddles/PaddlesRules').then((m) => m.PaddlesRules));
+const TennisLocal = lazyGame(() => import('./tennis/TennisLocal').then((m) => m.TennisLocal));
+const TennisOnline = lazyGame(() => import('./tennis/TennisOnline').then((m) => m.TennisOnline));
+const TennisRules = lazyGame(() => import('./tennis/TennisRules').then((m) => m.TennisRules));
 const PaperSecretsOnline = lazyGame(() =>
   import('./papersecrets/PaperSecretsOnline').then((m) => m.PaperSecretsOnline),
 );
@@ -405,16 +405,16 @@ const games: Entry<GameUi>[] = [
     Rules: AirHockeyRules,
   },
   {
-    id: 'paddles',
+    id: 'tennis',
     name: msg`Tennis`,
     icon: RectangleHorizontal,
-    art: paddlesArt,
+    art: tennisArt,
     tagline: msg`Two paddles, a ball that gets faster and faster, and power-ups to grab.`,
     players: msg`2 players`,
     localModes: ['local', 'cpu'],
-    Local: PaddlesLocal,
-    Online: PaddlesOnline,
-    Rules: PaddlesRules,
+    Local: TennisLocal,
+    Online: TennisOnline,
+    Rules: TennisRules,
   },
   {
     id: 'farkle',
