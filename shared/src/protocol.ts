@@ -94,6 +94,8 @@ export interface TournamentView {
   bracket: Bracket | null;
   /** Set once the final is decided: `bonus` goes to the winner (0 for lightning games). */
   outcome: { winner: PlayerId; bonus: number } | null;
+  /** Who left it on purpose: they lose their next match. */
+  quit: PlayerId[];
 }
 
 /** The room of a tournament's match: where it belongs in the bracket. */
