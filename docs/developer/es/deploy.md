@@ -47,6 +47,8 @@ Antes de desplegar, el workflow pregunta al sitio cuántos jugadores están en u
 
 Las partidas sobreviven igualmente a un despliegue: el servidor viejo guarda las salas y el nuevo las recupera. Los jugadores solo ven una breve pausa ("Actualización del servidor").
 
+Si un cambio hace ilegibles las salas guardadas (p. ej. renombras un juego o una carta), aumenta `SNAPSHOT_VERSION` en `server/src/lobby.ts`. Las salas del servidor viejo se descartan y sus jugadores encuentran **Sala no encontrada**.
+
 `GET /api/online` da estos números a cualquiera, sin nombres:
 
 ```json

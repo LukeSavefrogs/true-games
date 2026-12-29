@@ -47,6 +47,8 @@ Prima del deploy, il workflow chiede al sito quanti giocatori sono in una partit
 
 Le partite sopravvivono comunque a un deploy: il vecchio server salva le stanze e il nuovo le ripristina. I giocatori vedono solo una breve pausa ("Aggiornamento del server").
 
+Se una modifica rende illeggibili le stanze salvate (es. rinomini un gioco o una carta), aumenta `SNAPSHOT_VERSION` in `server/src/lobby.ts`. Le stanze del vecchio server vengono così scartate e i loro giocatori trovano **Stanza non trovata**.
+
 `GET /api/online` dà questi numeri a chiunque, senza nomi:
 
 ```json

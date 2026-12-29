@@ -47,6 +47,8 @@ Before deploying, the workflow asks the site how many players are in an online g
 
 Games survive a deploy anyway: the old server saves the rooms and the new one restores them. Players only see a short pause ("Server update").
 
+If a change makes the saved rooms unreadable (e.g. you rename a game or a card), raise `SNAPSHOT_VERSION` in `server/src/lobby.ts`. The rooms of the old server are then dropped, and their players find **Room not found**.
+
 `GET /api/online` gives these numbers to anyone, with no names:
 
 ```json

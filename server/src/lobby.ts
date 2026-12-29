@@ -171,10 +171,19 @@ interface RoomMatch {
 const NO_LOOK: PlayerLook = { avatar: null, frame: null };
 
 /**
+ * Format of the saved rooms. Raise it when an update changes what is inside them in a way the new
+ * rules can't read (e.g. a renamed game or card): the rooms of the old server are then dropped.
+ * 2: English internal names.
+ */
+export const SNAPSHOT_VERSION = 2;
+
+/**
  * A room saved when the server shuts down (e.g. a deploy), to be restored
  * by the next one. Plain JSON: game states are plain data.
  */
 export interface RoomSnapshot {
+  /** SNAPSHOT_VERSION of the server that saved it; missing before version 2. */
+  version?: number;
   code: string;
   gameId: GameId;
   hostId: PlayerId;
@@ -308,6 +317,7 @@ export class Room {
 
   snapshot(): RoomSnapshot {
     return {
+      version: SNAPSHOT_VERSION,
       code: this.code,
       gameId: this.gameId,
       hostId: this.hostId,
@@ -464,12 +474,14 @@ export class Lobby {
 
   /**
    * Brings back a room saved by a previous server. Its players are away
-   * until they reconnect, as after a disconnection. Refused (false) if the
+   * until they reconnect, as after a disconnection. Refused (false) if it was
+   * saved in another format (see SNAPSHOT_VERSION), or if the
    * code is already in use here, or one of its players is in a game here.
    * A player only waiting in another room (e.g. opened during the deploy)
    * leaves it: the game in progress comes first.
    */
   restore(s: RoomSnapshot, now = Date.now()): boolean {
+    if (s.version !== SNAPSHOT_VERSION) return false;
     // A started tournament has no players of its own: they play their matches in other rooms.
     const hub = s.tournament?.bracket && !s.tournament.outcome;
     if (this.frozen || !isGameId(s.gameId) || (s.players.length === 0 && !hub) || this.rooms.has(s.code)) return false;

@@ -1051,6 +1051,19 @@ describe('restart', () => {
     expect(taken.lobby.restore({ ...saved, players: [{ ...saved.players[0], id: 'z' }], code: 'ABCD' })).toBe(false);
   });
 
+  it('refuses rooms saved in another format, whose names the rules no longer know', () => {
+    const { lobby } = setup();
+    const room = created(lobby, 'habanero');
+    join(lobby, room, 'b');
+    lobby.start('host');
+    const [{ version, ...old }] = lobby.freeze();
+    const next = setup().lobby;
+    expect(next.restore(old)).toBe(false);
+    expect(next.restore({ ...old, version: version! + 1 })).toBe(false);
+    expect(next.roomOf('host')).toBeUndefined();
+    expect(next.restore({ ...old, version })).toBe(true);
+  });
+
   it('takes a player waiting in another room back to their game', () => {
     const { lobby } = setup();
     const room = created(lobby);
