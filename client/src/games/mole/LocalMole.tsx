@@ -23,7 +23,7 @@ import { reportSolo } from '../../net/solo';
 import { formatClock } from '../soloRecords';
 import { MoleBoard, type MoleFloat } from './MoleBoard';
 import type { LocalMode } from '..';
-import { dialogOpen } from '../../components/dialogOpen';
+import { gameCovered } from '../../components/dialogOpen';
 import { KEY_HOLES } from './keys';
 import { LocalDuel } from './LocalDuel';
 import { Legend } from './Legend';
@@ -215,7 +215,7 @@ function MoleGame({ level, record, onRecord, onChange }: GameProps) {
       last = now;
       const s = current.current;
       if (s.over) return;
-      if (!document.hidden && !dialogOpen()) {
+      if (!document.hidden && !gameCovered()) {
         const { state: next, events } = moleAdvance(s, dt);
         for (const e of events) reactRef.current(e);
         show(next);
@@ -238,7 +238,7 @@ function MoleGame({ level, record, onRecord, onChange }: GameProps) {
 
   const whack = (hole: number) => {
     const s = current.current;
-    if (s.over || document.hidden || dialogOpen()) return;
+    if (s.over || document.hidden || gameCovered()) return;
     const { state: next, event } = moleWhack(s, hole);
     if (!event) return;
     reactRef.current(event);
@@ -250,7 +250,7 @@ function MoleGame({ level, record, onRecord, onChange }: GameProps) {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || dialogOpen()) return;
+      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || gameCovered()) return;
       const hole = KEY_HOLES[e.code];
       if (hole === undefined) return;
       e.preventDefault();

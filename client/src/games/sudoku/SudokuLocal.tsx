@@ -24,7 +24,7 @@ import { playSound } from '../../audio';
 import { EndScreen } from '../../components/EndScreen';
 import { tr } from '../../i18n';
 import { SuspendedGuard } from '../../components/SuspendedGuard';
-import { dialogOpen } from '../../components/dialogOpen';
+import { gameCovered } from '../../components/dialogOpen';
 import { reportSolo } from '../../net/solo';
 import { readSaved, SAVED_KEY, sudokuFound, store, type Saved } from './saved';
 import { soloGrid, SudokuBoard } from './SudokuBoard';
@@ -152,7 +152,7 @@ function SudokuGame({ level, resume, onChange }: GameProps) {
   useEffect(() => {
     if (!state || over) return;
     const timer = setInterval(() => {
-      if (!document.hidden && !dialogOpen()) setSeconds((s) => s + 1);
+      if (!document.hidden && !gameCovered()) setSeconds((s) => s + 1);
     }, 1000);
     return () => clearInterval(timer);
   }, [!!state, over]);
@@ -247,7 +247,7 @@ function SudokuGame({ level, resume, onChange }: GameProps) {
   // Bound again at every render, so the handlers see the current clock.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.ctrlKey || e.metaKey || e.altKey || dialogOpen() || !latest.current.state) return;
+      if (e.ctrlKey || e.metaKey || e.altKey || gameCovered() || !latest.current.state) return;
       const digit = /^(?:Digit|Numpad)([1-9])$/.exec(e.code)?.[1];
       const cell = latest.current.selected;
       const moves: Record<string, [number, number]> = {

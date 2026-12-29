@@ -21,7 +21,7 @@ import { LeaveGameDialog } from '../../components/LeaveGameDialog';
 import { tr } from '../../i18n';
 import { reportSolo } from '../../net/solo';
 import { SuspendedGuard } from '../../components/SuspendedGuard';
-import { dialogOpen } from '../../components/dialogOpen';
+import { gameCovered } from '../../components/dialogOpen';
 import { useEndShown } from '../../components/useEndShown';
 import { addStats, readSaved, readStats, SAVED_KEY, store, type Saved } from './saved';
 import { SolitaireTable } from './SolitaireTable';
@@ -130,7 +130,7 @@ function SolitaireSoloGame({ draw, resume, onChange }: GameProps) {
   useEffect(() => {
     if (over) return;
     const timer = setInterval(() => {
-      if (!document.hidden && !dialogOpen()) seconds.current++;
+      if (!document.hidden && !gameCovered()) seconds.current++;
     }, 1000);
     return () => clearInterval(timer);
   }, [over]);
