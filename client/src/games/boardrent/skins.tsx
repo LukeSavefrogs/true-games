@@ -186,7 +186,7 @@ interface Look {
   jail?: GameIcon;
   /** Behind the decks and the dice, in the middle of the board. */
   scene?: ReactNode;
-  /** Class of the drawing on the coloured strip of a street. */
+  /** Class of the drawing under the name of a street, on its contract. */
   motif?: (at: number) => string | undefined;
   /** Stamp on the contract of a property. */
   stamp?: (name: string) => ReactNode;
