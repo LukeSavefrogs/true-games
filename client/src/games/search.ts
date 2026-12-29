@@ -62,7 +62,7 @@ export const SEARCH_ALIASES: Record<CatalogGameId, readonly string[]> = {
   ],
   memory: ['Memory', 'Concentration', 'Trova le coppie', 'Coppie', 'Pairs', 'Matching Pairs', 'Parejas', 'Memorama'],
   battleship: ['Battleship', 'Affonda la flotta', 'Sea Battle', 'Batalla naval', 'Hundir la flota', 'Flotta', 'Flota'],
-  paddles: ['Pong', 'Ping pong', 'Ping', 'Tennis', 'Table tennis', 'Paletas'],
+  tennis: ['Pong', 'Ping pong', 'Ping', 'Table tennis', 'Paddles', 'Racchette', 'Raquetas', 'Paletas'],
   airhockey: ['Hockey', 'Disco hockey', 'Hockey de mesa'],
   farkle: ['Diecimila', '10000', '10.000', 'Ten Thousand', 'Diez mil', 'Zilch', 'Zonk', 'Dadi', 'Dados'],
   solitaire: ['Klondike', 'Solitaire', 'Patience'],

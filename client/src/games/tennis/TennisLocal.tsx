@@ -2,15 +2,15 @@ import type { MessageDescriptor } from '@lingui/core';
 import { msg, ph, t } from '@lingui/core/macro';
 import {
   defaultOptions,
-  PADDLES_OPTIONS,
-  paddles,
-  paddlesAdvance,
-  paddlesAim,
-  paddlesCpuAim,
-  paddlesCpuInit,
+  TENNIS_OPTIONS,
+  tennis,
+  tennisAdvance,
+  tennisAim,
+  tennisCpuAim,
+  tennisCpuInit,
   type GameOptions,
-  type PaddlesLevel,
-  type PaddlesState,
+  type TennisLevel,
+  type TennisState,
   type PlayerId,
 } from '@veroplay/shared';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -24,18 +24,18 @@ import { tr } from '../../i18n';
 import { useMarathon } from '../../marathon/context';
 import { SetupButton } from '../../marathon/SetupButton';
 import { SaveScope, useSaved } from '../saveLocal';
-import { PaddlesTable } from './PaddlesTable';
-import './paddles.css';
+import { TennisTable } from './TennisTable';
+import './tennis.css';
 
-const LEVELS: Record<PaddlesLevel, MessageDescriptor> = {
+const LEVELS: Record<TennisLevel, MessageDescriptor> = {
   easy: msg`Easy`,
   medium: msg`Medium`,
   hard: msg`Hard`,
 };
 
-export function PaddlesLocal({ mode }: { mode: LocalMode }) {
-  const [options, setOptions] = useSaved<GameOptions>('options', () => defaultOptions(PADDLES_OPTIONS));
-  const [level, setLevel] = useSaved<PaddlesLevel>('level', 'easy');
+export function TennisLocal({ mode }: { mode: LocalMode }) {
+  const [options, setOptions] = useSaved<GameOptions>('options', () => defaultOptions(TENNIS_OPTIONS));
+  const [level, setLevel] = useSaved<TennisLevel>('level', 'easy');
   // In a marathon: standard rules, straight to the game.
   const [playing, setPlaying] = useSaved('playing', !!useMarathon());
   const vsCpu = mode === 'cpu';
@@ -43,23 +43,23 @@ export function PaddlesLocal({ mode }: { mode: LocalMode }) {
   if (!playing) {
     return (
       <div className="game-area">
-        <div className="card stack center pd-setup">
+        <div className="card stack center tn-setup">
           <h2>{vsCpu ? t`Practice against the computer` : t`Two players on the same device`}</h2>
           {vsCpu && (
             <Choice
               label={t`Difficulty`}
-              options={(Object.keys(LEVELS) as PaddlesLevel[]).map((l) => ({ value: l, label: tr(LEVELS[l]) }))}
+              options={(Object.keys(LEVELS) as TennisLevel[]).map((l) => ({ value: l, label: tr(LEVELS[l]) }))}
               value={level}
               onChange={setLevel}
             />
           )}
-          <GameOptionsForm defs={PADDLES_OPTIONS} values={options} onChange={setOptions} />
-          <p className="hint pd-touch-hint">
+          <GameOptionsForm defs={TENNIS_OPTIONS} values={options} onChange={setOptions} />
+          <p className="hint tn-touch-hint">
             {vsCpu
               ? t`Drag on the field to move your paddle`
               : t`Sit at the two ends of the device: each one drags on their half of the field`}
           </p>
-          <p className="hint pd-keys-hint">
+          <p className="hint tn-keys-hint">
             {vsCpu
               ? t`Mouse or arrows to move your paddle, P to pause`
               : t`At the bottom: mouse or arrows. At the top: A and D. P to pause`}
@@ -73,7 +73,7 @@ export function PaddlesLocal({ mode }: { mode: LocalMode }) {
   }
   return (
     <SaveScope name="game">
-      <PaddlesGame vsCpu={vsCpu} options={options} level={level} onChange={() => setPlaying(false)} />
+      <TennisGame vsCpu={vsCpu} options={options} level={level} onChange={() => setPlaying(false)} />
     </SaveScope>
   );
 }
@@ -81,11 +81,11 @@ export function PaddlesLocal({ mode }: { mode: LocalMode }) {
 interface GameProps {
   vsCpu: boolean;
   options: GameOptions;
-  level: PaddlesLevel;
+  level: TennisLevel;
   onChange: () => void;
 }
 
-function PaddlesGame({ vsCpu, options, level, onChange }: GameProps) {
+function TennisGame({ vsCpu, options, level, onChange }: GameProps) {
   const seats = useMarathon()?.seats;
   // The first one is always at the bottom, wherever they sit in the rules.
   const [near, far] = vsCpu ? ['you', 'cpu'] : ['p1', 'p2'];
@@ -96,15 +96,15 @@ function PaddlesGame({ vsCpu, options, level, onChange }: GameProps) {
   const [round, setRound] = useSaved('round', 0);
   const [wins, setWins] = useSaved<Record<string, number>>('wins', {});
   // Saved at every point: after a reload the game goes on with a new serve.
-  const [shown, setShown] = useSaved<PaddlesState>('state', () => paddles.setup(seats ?? [near, far], options));
-  const sim = useRef<PaddlesState>(null!);
-  sim.current ??= paddles.pause!(shown, Date.now());
-  const cpu = useRef(paddlesCpuInit());
+  const [shown, setShown] = useSaved<TennisState>('state', () => tennis.setup(seats ?? [near, far], options));
+  const sim = useRef<TennisState>(null!);
+  sim.current ??= tennis.pause!(shown, Date.now());
+  const cpu = useRef(tennisCpuInit());
   const [paused, setPaused] = useState(false);
   const pausedRef = useRef(paused);
   pausedRef.current = paused;
 
-  const result = paddles.result(shown);
+  const result = tennis.result(shown);
   const seat = shown.players.indexOf(near);
 
   const frame = useCallback(
@@ -115,8 +115,8 @@ function PaddlesGame({ vsCpu, options, level, onChange }: GameProps) {
         return sim.current;
       }
       const dt = Math.min(0.1, Math.max(0, (now - prev.at) / 1000));
-      const aimed = vsCpu ? paddlesCpuAim(prev, prev.players.indexOf('cpu'), level, cpu.current, dt) : prev;
-      const next = paddlesAdvance(aimed, now);
+      const aimed = vsCpu ? tennisCpuAim(prev, prev.players.indexOf('cpu'), level, cpu.current, dt) : prev;
+      const next = tennisAdvance(aimed, now);
       sim.current = next;
       if (next.score[0] !== prev.score[0] || next.score[1] !== prev.score[1]) {
         setShown(next);
@@ -131,7 +131,7 @@ function PaddlesGame({ vsCpu, options, level, onChange }: GameProps) {
   );
 
   const aim = useCallback((mine: number, x: number) => {
-    if (!pausedRef.current) sim.current = paddlesAim(sim.current, mine, x);
+    if (!pausedRef.current) sim.current = tennisAim(sim.current, mine, x);
   }, []);
 
   // Leaving the tab or opening the rules (or any window) pauses the game.
@@ -150,15 +150,15 @@ function PaddlesGame({ vsCpu, options, level, onChange }: GameProps) {
     const r = round + 1;
     setRound(r);
     // The first serve goes to the other one.
-    sim.current = paddles.setup(r % 2 ? [far, near] : [near, far], options);
-    cpu.current = paddlesCpuInit();
+    sim.current = tennis.setup(r % 2 ? [far, near] : [near, far], options);
+    cpu.current = tennisCpuInit();
     setPaused(false);
     setShown(sim.current);
   }
 
   return (
-    <div className="game-area pd-area">
-      <PaddlesTable
+    <div className="game-area tn-area">
+      <TennisTable
         frame={frame}
         seat={seat}
         me={vsCpu ? seat : null}

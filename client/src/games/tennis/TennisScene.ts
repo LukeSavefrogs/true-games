@@ -1,18 +1,18 @@
 import {
-  PD_BALL_R,
-  PD_H,
-  PD_LAYOUTS,
-  PD_PADDLE_H,
-  PD_POWERS,
-  PD_POWER_R,
-  PD_RALLY_SPEED,
-  PD_W,
-  PD_WIDTHS,
-  pdPaddleY,
+  TN_BALL_R,
+  TN_H,
+  TN_LAYOUTS,
+  TN_PADDLE_H,
+  TN_POWERS,
+  TN_POWER_R,
+  TN_RALLY_SPEED,
+  TN_W,
+  TN_WIDTHS,
+  tnPaddleY,
   type PaddleWidth,
-  type PaddlesBlock,
-  type PaddlesState,
-  type PaddlesTheme,
+  type TennisBlock,
+  type TennisState,
+  type TennisTheme,
 } from '@veroplay/shared';
 import { AUTO, BlendModes, Game, type GameObjects, Math as PhaserMath, Renderer, Scale, Scene } from 'phaser';
 import { playSound } from '../../audio';
@@ -53,20 +53,20 @@ interface Ball {
   shadow: Image | null;
 }
 
-export interface PaddlesFieldProps {
-  theme: PaddlesTheme;
+export interface TennisFieldProps {
+  theme: TennisTheme;
   /** The game as it is at `now`. Called at every frame. */
-  frame: (now: number) => PaddlesState;
+  frame: (now: number) => TennisState;
   /** The seat drawn at the bottom. */
   seat: () => number;
 }
 
 /** Draws the game, with its effects and sounds: the rules in @veroplay/shared move everything. */
-class PaddlesScene extends Scene {
+class TennisScene extends Scene {
   private paddles: { image: Image; width: PaddleWidth }[] = [];
   private balls = new Map<number, Ball>();
   private blocks: Image[] = [];
-  private layout: readonly PaddlesBlock[] = [];
+  private layout: readonly TennisBlock[] = [];
   private power: { image: Image; key: string } | null = null;
   private lines!: GameObjects.Graphics;
   private trail: Emitter | null = null;
@@ -88,32 +88,32 @@ class PaddlesScene extends Scene {
   private flip = false;
 
   constructor(
-    private readonly props: PaddlesFieldProps,
+    private readonly props: TennisFieldProps,
     /** Canvas pixels for each unit of the drawing. */
     private readonly ratio: number,
     private readonly calm: boolean,
   ) {
-    super('paddles');
+    super('tennis');
     this.look = lookOf(props.theme);
   }
 
   create() {
     this.cameras.main.setOrigin(0, 0).setZoom(this.ratio);
     const { look } = this;
-    this.draw('field', PD_W, PD_H, look.field);
+    this.draw('field', TN_W, TN_H, look.field);
     this.sprite('field').setOrigin(0, 0).setDepth(DEPTH.field);
     for (const end of [0, 1]) {
-      for (const [width, w] of Object.entries(PD_WIDTHS)) {
-        this.draw(`paddle-${end}-${width}`, w, PD_PADDLE_H, (ctx, w, h) => look.paddle(ctx, w, h, end), PAD);
+      for (const [width, w] of Object.entries(TN_WIDTHS)) {
+        this.draw(`paddle-${end}-${width}`, w, TN_PADDLE_H, (ctx, w, h) => look.paddle(ctx, w, h, end), PAD);
       }
     }
-    const ball = PD_BALL_R * 2;
+    const ball = TN_BALL_R * 2;
     this.draw('ball', ball, ball, (ctx, w) => look.ball(ctx, w, false), PAD);
     this.draw('ball-fast', ball, ball, (ctx, w) => look.ball(ctx, w, true), PAD);
-    for (const kind of PD_POWERS) {
-      this.draw(`power-${kind}`, PD_POWER_R * 2, PD_POWER_R * 2, (ctx, w) => look.power(ctx, w, kind), PAD);
+    for (const kind of TN_POWERS) {
+      this.draw(`power-${kind}`, TN_POWER_R * 2, TN_POWER_R * 2, (ctx, w) => look.power(ctx, w, kind), PAD);
     }
-    for (const { w, h } of PD_LAYOUTS.flat()) {
+    for (const { w, h } of TN_LAYOUTS.flat()) {
       if (!this.textures.exists(`block-${w}-${h}`)) this.draw(`block-${w}-${h}`, w, h, look.block, PAD);
     }
     this.lines = this.add.graphics().setDepth(DEPTH.serve);
@@ -136,7 +136,7 @@ class PaddlesScene extends Scene {
   private createClay() {
     const scale = 1 / this.ratio;
     const unit = 1 / K;
-    this.draw('shadow', PD_BALL_R * 2, PD_BALL_R * 2, (ctx, w) => {
+    this.draw('shadow', TN_BALL_R * 2, TN_BALL_R * 2, (ctx, w) => {
       ctx.fillStyle = 'rgba(74, 18, 32, 0.5)';
       ctx.beginPath();
       ctx.ellipse(w / 2, w / 2, w / 2, w * 0.42, 0.6, 0, Math.PI * 2);
@@ -160,7 +160,7 @@ class PaddlesScene extends Scene {
       ctx.fillStyle = dust;
       ctx.fillRect(0, 0, w, w);
     });
-    this.draw('slide', PD_WIDTHS.normal * 0.9, PD_PADDLE_H, (ctx, w, h) => {
+    this.draw('slide', TN_WIDTHS.normal * 0.9, TN_PADDLE_H, (ctx, w, h) => {
       ctx.fillStyle = 'rgba(232, 140, 98, 1)';
       for (let i = 0; i < 5; i++) ctx.fillRect(0, (i * h) / 5, w, h / 9);
     });
@@ -193,18 +193,18 @@ class PaddlesScene extends Scene {
         scale: { start: scale * 0.3, end: scale * 0.1 },
       })
       .setDepth(DEPTH.trail);
-    this.draw('snow', PD_W, PD_H, (ctx, w, h) => {
+    this.draw('snow', TN_W, TN_H, (ctx, w, h) => {
       for (let i = 0; i < 900; i++) {
         ctx.fillStyle = `rgba(255, 255, 255, ${PhaserMath.FloatBetween(0.1, 0.7)})`;
         ctx.fillRect(Math.random() * w, Math.random() * h, PhaserMath.Between(3, 14), 2);
       }
     });
-    this.snow = this.sprite('snow', K / 2, (PD_H * K) / 2)
+    this.snow = this.sprite('snow', K / 2, (TN_H * K) / 2)
       .setDepth(DEPTH.ball)
       .setVisible(false);
-    this.draw('film', PD_W, PD_H, film!);
+    this.draw('film', TN_W, TN_H, film!);
     this.sprite('film').setOrigin(0, 0).setDepth(DEPTH.glass).setBlendMode(BlendModes.MULTIPLY);
-    this.draw('glass', PD_W, PD_H, glass!);
+    this.draw('glass', TN_W, TN_H, glass!);
     this.sprite('glass').setOrigin(0, 0).setDepth(DEPTH.glass);
   }
 
@@ -258,8 +258,8 @@ class PaddlesScene extends Scene {
 
   private sprite = (key: string, x = 0, y = 0) => this.add.image(x, y, key).setScale(1 / this.ratio);
 
-  private x = (x: number) => (this.flip ? PD_W - x : x) * K;
-  private y = (y: number) => (this.flip ? PD_H - y : y) * K;
+  private x = (x: number) => (this.flip ? TN_W - x : x) * K;
+  private y = (y: number) => (this.flip ? TN_H - y : y) * K;
 
   update() {
     const s = this.props.frame(Date.now());
@@ -272,7 +272,7 @@ class PaddlesScene extends Scene {
     this.drawBalls(s);
   }
 
-  private drawScores(s: PaddlesState) {
+  private drawScores(s: TennisState) {
     const now = this.time.now;
     const seat = s.score.findIndex((n, i) => n > this.score[i]);
     this.score = [...s.score];
@@ -297,7 +297,7 @@ class PaddlesScene extends Scene {
     if (left > 0) this.snow.setAlpha(left).setFlip(Math.random() < 0.5, Math.random() < 0.5);
   }
 
-  private drawServe(s: PaddlesState) {
+  private drawServe(s: TennisState) {
     const g = this.lines.clear();
     if (s.serveAt === null || s.winner !== null) return;
     const color = this.look.serve;
@@ -306,10 +306,10 @@ class PaddlesScene extends Scene {
       round ? g.fillCircle(x, y, r) : g.fillRect(x - r, y - r, r * 2, r * 2);
     // Where the ball is about to go.
     const pulse = this.calm ? 0.5 : 0.5 + 0.5 * Math.sin(s.t / 90);
-    const x = this.x(PD_W / 2);
-    const y = this.y(PD_H / 2);
+    const x = this.x(TN_W / 2);
+    const y = this.y(TN_H / 2);
     const way = (this.flip ? -1 : 1) / Math.hypot(s.serve.vx, s.serve.vy);
-    const r = PD_BALL_R * K + 4 + 3 * pulse;
+    const r = TN_BALL_R * K + 4 + 3 * pulse;
     g.lineStyle(1.5, color, 0.5 + 0.4 * pulse);
     if (round) g.strokeCircle(x, y, r);
     else g.strokeRect(x - r, y - r, r * 2, r * 2);
@@ -320,7 +320,7 @@ class PaddlesScene extends Scene {
     }
   }
 
-  private drawBlocks(s: PaddlesState) {
+  private drawBlocks(s: TennisState) {
     // The state may be a copy from the server: compared by where they are.
     if (JSON.stringify(s.blocks) !== JSON.stringify(this.layout)) {
       this.layout = s.blocks;
@@ -331,7 +331,7 @@ class PaddlesScene extends Scene {
     this.blocks.forEach((b, i) => b.setPosition(this.x(s.blocks[i].x), this.y(s.blocks[i].y)));
   }
 
-  private drawPaddles(s: PaddlesState) {
+  private drawPaddles(s: TennisState) {
     s.paddles.forEach((p, seat) => {
       const mine = this.paddles[seat];
       if (p.width !== mine.width) this.resize(mine, seat, p.width);
@@ -340,7 +340,7 @@ class PaddlesScene extends Scene {
         mine.image.setTexture(this.paddleKey(seat, p.width));
       }
       const x = this.x(p.x);
-      const y = this.y(pdPaddleY(seat));
+      const y = this.y(tnPaddleY(seat));
       mine.image.setPosition(x, y);
       if (this.slides && !this.calm && Math.abs(x - this.slidAt[seat]) > SLIDE) {
         this.slidAt[seat] = x;
@@ -367,7 +367,7 @@ class PaddlesScene extends Scene {
     });
   }
 
-  private drawPower(s: PaddlesState) {
+  private drawPower(s: TennisState) {
     const key = s.power ? `${s.power.kind}:${s.power.until}` : null;
     if (this.power && this.power.key !== key) {
       const { image } = this.power;
@@ -398,7 +398,7 @@ class PaddlesScene extends Scene {
   }
 
   /** A power-up goes to the paddle it changes, or to who took it. */
-  private flyTo(image: Image, seat: number, s: PaddlesState) {
+  private flyTo(image: Image, seat: number, s: TennisState) {
     this.tweens.killTweensOf(image);
     if (this.calm) {
       image.destroy();
@@ -407,7 +407,7 @@ class PaddlesScene extends Scene {
     this.tweens.add({
       targets: image,
       x: this.x(s.paddles[seat].x),
-      y: this.y(pdPaddleY(seat)),
+      y: this.y(tnPaddleY(seat)),
       alpha: 0.2,
       scale: 0.4 / this.ratio,
       duration: TAKEN_MS,
@@ -416,7 +416,7 @@ class PaddlesScene extends Scene {
     });
   }
 
-  private drawBalls(s: PaddlesState) {
+  private drawBalls(s: TennisState) {
     const now = this.time.now;
     const trail = this.trail && !this.calm && now >= this.nextTrail;
     if (trail) this.nextTrail = now + TRAIL_MS;
@@ -429,10 +429,10 @@ class PaddlesScene extends Scene {
         this.balls.set(b.id, ball);
       }
       const { image, shadow } = ball;
-      image.setPosition(x, y).setTexture(Math.hypot(b.vx, b.vy) > PD_RALLY_SPEED * 1.02 ? 'ball-fast' : 'ball');
+      image.setPosition(x, y).setTexture(Math.hypot(b.vx, b.vy) > TN_RALLY_SPEED * 1.02 ? 'ball-fast' : 'ball');
       if (shadow) {
         // As if it flew over the net: its shadow gets further, and it looks nearer.
-        const high = Math.sin(PhaserMath.Clamp(b.y / PD_H, 0, 1) * Math.PI);
+        const high = Math.sin(PhaserMath.Clamp(b.y / TN_H, 0, 1) * Math.PI);
         image.setScale((1 + 0.22 * high) / this.ratio);
         if (!this.calm) image.rotation += ((this.flip ? -b.vx : b.vx) * this.game.loop.delta) / 90;
         shadow.setPosition(x + 4 + 15 * high, y + 3 + 11 * high);
@@ -474,22 +474,22 @@ class PaddlesScene extends Scene {
 }
 
 /** Puts the field in `parent`, sharp for the size it has on the screen. Returns how to remove it. */
-export function createField(parent: HTMLElement, props: PaddlesFieldProps): () => void {
+export function createField(parent: HTMLElement, props: TennisFieldProps): () => void {
   const pixels = (parent.clientWidth || K) * (window.devicePixelRatio || 1);
   const ratio = PhaserMath.Clamp(Math.ceil(pixels / K), 2, 4);
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const game = new Game({
     type: AUTO,
     parent,
-    width: K * PD_W * ratio,
-    height: K * PD_H * ratio,
+    width: K * TN_W * ratio,
+    height: K * TN_H * ratio,
     scale: { mode: Scale.NONE },
     transparent: true,
     banner: false,
     // Sounds and controls are the site's own.
     audio: { noAudio: true },
     input: { keyboard: false, mouse: false, touch: false, gamepad: false },
-    scene: new PaddlesScene(props, ratio, calm),
+    scene: new TennisScene(props, ratio, calm),
   });
   return () => game.destroy(true);
 }

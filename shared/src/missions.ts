@@ -99,7 +99,7 @@ export const GAME_PACE: Record<
   tictactoe: { typicalSeconds: 60, fastSeconds: 30 },
   rps: { typicalSeconds: 60, fastSeconds: 35, challengeRules: { length: ['5', '7'] } },
   airhockey: { typicalSeconds: 4 * 60, fastSeconds: 150, challengeRules: { goals: ['7', '10'] } },
-  paddles: { typicalSeconds: 150, fastSeconds: 90, challengeRules: { points: ['7', '11'] } },
+  tennis: { typicalSeconds: 150, fastSeconds: 90, challengeRules: { points: ['7', '11'] } },
   hangman: { typicalSeconds: 3 * 60, fastSeconds: 90 },
   kaboo: { typicalSeconds: 5 * 60, fastSeconds: 3 * 60 },
   line4: { typicalSeconds: 4 * 60, fastSeconds: 2 * 60 },

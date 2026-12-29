@@ -1,4 +1,4 @@
-import type { PaddlesPower, PaddlesTheme } from '@veroplay/shared';
+import type { TennisPower, TennisTheme } from '@veroplay/shared';
 import { drawSign } from '../brickbreaker/look';
 
 /*
@@ -14,7 +14,7 @@ export const PAD = 14;
 export const SCORE = { w: 130, h: 84 };
 
 export interface Look {
-  id: PaddlesTheme;
+  id: TennisTheme;
   /** The colour of each player next to their name: the near one, then the far one. */
   colors: [string, string];
   /** Where the ball is about to go. */
@@ -31,7 +31,7 @@ export interface Look {
   paddle: (ctx: Ctx, w: number, h: number, end: number) => void;
   ball: (ctx: Ctx, size: number, fast: boolean) => void;
   block: (ctx: Ctx, w: number, h: number) => void;
-  power: (ctx: Ctx, size: number, kind: PaddlesPower) => void;
+  power: (ctx: Ctx, size: number, kind: TennisPower) => void;
 }
 
 /** The same grains every time: a fixed pseudo-random number from 0 to 1. */
@@ -246,7 +246,7 @@ function net(ctx: Ctx, w: number, y: number) {
 }
 
 /** The sign of a power-up, in the middle of its box. */
-function sign(ctx: Ctx, size: number, kind: PaddlesPower, color: string, scale: number) {
+function sign(ctx: Ctx, size: number, kind: TennisPower, color: string, scale: number) {
   ctx.save();
   ctx.translate(size / 2, size / 2);
   ctx.scale((size / 30) * scale, (size / 30) * scale);
@@ -410,7 +410,7 @@ const DIGITS = [
 ];
 
 /** 8 x 8 squares for each power-up. */
-const ICONS: Record<PaddlesPower, string> = {
+const ICONS: Record<TennisPower, string> = {
   wide: '0000000000100100010000101111111111111111010000100010010000000000',
   narrow: '0000000001000010001001001110011111100111001001000100001000000000',
   fast: '0000000010001000010001000010001000100010010001001000100000000000',
@@ -473,7 +473,7 @@ const classic: Look = {
   },
 };
 
-const LOOKS: Record<PaddlesTheme, Look> = { clay, crt, classic };
+const LOOKS: Record<TennisTheme, Look> = { clay, crt, classic };
 
 /** Games started before the themes have none. */
-export const lookOf = (theme: PaddlesTheme): Look => LOOKS[theme] ?? clay;
+export const lookOf = (theme: TennisTheme): Look => LOOKS[theme] ?? clay;
