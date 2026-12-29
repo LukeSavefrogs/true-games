@@ -150,12 +150,15 @@ export function PaddlesOnline({ room, me, sendMove, streamMove }: OnlineGameProp
   return (
     <div className="game-area">
       <PaddlesTable
+        // The host may change it before a rematch.
+        key={view.theme}
         frame={frame}
         seat={seat === 1 ? 1 : 0}
         me={seat < 0 ? null : seat}
         players={view.players}
         names={view.players.map(name)}
         score={view.score}
+        theme={view.theme}
         target={view.target}
         onAim={playing ? aim : undefined}
         notice={away && view.winner === null ? t`Waiting for ${ph({ name: away.name })}…` : undefined}

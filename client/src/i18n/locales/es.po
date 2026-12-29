@@ -1222,6 +1222,7 @@ msgstr "Vuelve a Vicolo Corto, sin pasar por la ¡Salida!"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
+#: ../shared/src/games/paddles.ts
 msgid "Classic"
 msgstr "Clásico"
 
@@ -4343,6 +4344,21 @@ msgstr "Clásica: gana quien llega antes a 7 puntos"
 #: ../shared/src/games/paddles.ts
 msgid "Long match: first to 11 points"
 msgstr "Partida larga: gana quien llega antes a 11 puntos"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/paddles.ts
+msgid "Field style"
+msgstr "Estilo del campo"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/paddles.ts
+msgid "Clay court"
+msgstr "Tierra batida"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/paddles.ts
+msgid "Old TV"
+msgstr "Tele antigua"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/paddles.ts
@@ -14194,6 +14210,10 @@ msgstr "La pelota se divide en tres: cada una que pasa una raqueta vale un punto
 #: src/games/paddles/PaddlesRules.tsx
 msgid "<0>Points to win</0>: 5, 7 or 11."
 msgstr "<0>Puntos para ganar</0>: 5, 7 u 11."
+
+#: src/games/paddles/PaddlesRules.tsx
+msgid "<0>Field style</0>: clay court, old TV or classic. Only the look changes."
+msgstr "<0>Estilo del campo</0>: tierra batida, tele antigua o clásico. Solo cambia el aspecto."
 
 #: src/games/paddles/PaddlesRules.tsx
 msgid "<0>Power-ups</0>: turn them off to play the classic game."

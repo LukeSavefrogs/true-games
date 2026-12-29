@@ -166,6 +166,7 @@ function PaddlesGame({ vsCpu, options, level, onChange }: GameProps) {
         players={shown.players}
         names={shown.players.map((id) => names[id])}
         score={shown.score}
+        theme={shown.theme}
         target={shown.target}
         onAim={result ? undefined : aim}
         pause={result ? undefined : { on: paused, set: setPaused }}

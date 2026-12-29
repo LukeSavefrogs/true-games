@@ -3,10 +3,11 @@ import { Trans } from '@lingui/react/macro';
 import type { PaddlesPower } from '@veroplay/shared';
 import { useEffect, useRef } from 'react';
 import { RulesExample, RulesSections } from '../../components/RulesLayout';
-import { drawPower, PADDLE_COLORS } from './look';
+import { lookOf } from './look';
 import './paddles.css';
 
 const SIZE = 30;
+const LOOK = lookOf('clay');
 
 function PowerIcon({ kind }: { kind: PaddlesPower }) {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -14,7 +15,7 @@ function PowerIcon({ kind }: { kind: PaddlesPower }) {
     const ctx = canvas.current!.getContext('2d')!;
     ctx.setTransform(3, 0, 0, 3, 0, 0);
     ctx.clearRect(0, 0, SIZE, SIZE);
-    drawPower(ctx, SIZE, kind);
+    LOOK.power(ctx, SIZE, kind);
   }, [kind]);
   return (
     <canvas
@@ -51,18 +52,9 @@ function Angles() {
         [80, 8],
         [148, 30],
       ].map(([x, y]) => (
-        <circle key={x} cx={x} cy={y} r="5" fill="#f7cf6b" stroke="#4b4164" strokeOpacity="0.55" />
+        <circle key={x} cx={x} cy={y} r="5" fill="#dcf046" stroke="#4a3c0a" strokeOpacity="0.6" />
       ))}
-      <rect
-        x="45"
-        y="62"
-        width="70"
-        height="11"
-        rx="5.5"
-        fill={PADDLE_COLORS[0]}
-        stroke="#4b4164"
-        strokeOpacity="0.55"
-      />
+      <rect x="45" y="62" width="70" height="11" rx="5.5" fill={LOOK.colors[0]} stroke="#4a1220" />
     </svg>
   );
 }
@@ -104,6 +96,11 @@ export function PaddlesRules() {
             <li>
               <Trans>
                 <b>Points to win</b>: 5, 7 or 11.
+              </Trans>
+            </li>
+            <li>
+              <Trans>
+                <b>Field style</b>: clay court, old TV or classic. Only the look changes.
               </Trans>
             </li>
             <li>

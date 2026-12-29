@@ -1,12 +1,12 @@
 import { ph, t } from '@lingui/core/macro';
-import { PD_W, type PaddlesState } from '@veroplay/shared';
+import { PD_W, type PaddlesState, type PaddlesTheme } from '@veroplay/shared';
 import { Pause, Play } from 'lucide-react';
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { playSound } from '../../audio';
 import { dialogOpen } from '../../components/dialogOpen';
 import { Seats } from '../../components/Seats';
 import { Button } from '../../components/ui/Button';
-import { PADDLE_COLORS } from './look';
+import { lookOf } from './look';
 import { createField } from './PaddlesScene';
 import './paddles.css';
 
@@ -24,6 +24,7 @@ interface Props {
   names: string[];
   score: [number, number];
   target: number;
+  theme: PaddlesTheme;
   /** Moves a seat's paddle; missing when there's nothing to move. */
   onAim?: (seat: number, x: number) => void;
   /** Both paddles are played on this device: each one from its half of the field. */
@@ -36,7 +37,7 @@ interface Props {
 
 /** The players, the field and who scores each point. */
 export function PaddlesTable(props: Props) {
-  const { seat, me, players, names, score, target, onAim, both = false, notice, pause } = props;
+  const { seat, me, players, names, score, target, theme, onAim, both = false, notice, pause } = props;
   const flash = usePointFlash(score, me);
   const { holder, touch } = useField(props);
   let text = '';
@@ -51,7 +52,7 @@ export function PaddlesTable(props: Props) {
         // Your side is the near one, so you come last.
         seats={[1 - seat, seat].map((i) => ({
           id: players[i],
-          color: PADDLE_COLORS[i],
+          color: lookOf(theme).colors[i === seat ? 0 : 1],
           value: score[i],
           valueLabel: t`Points`,
         }))}
@@ -75,7 +76,7 @@ export function PaddlesTable(props: Props) {
         )}
       </div>
       <div className="pd-stage">
-        <div className={`pd-frame${onAim ? ' playable' : ''}${both ? ' both' : ''}`} {...touch}>
+        <div className={`pd-frame pd-${lookOf(theme).id}${onAim ? ' playable' : ''}${both ? ' both' : ''}`} {...touch}>
           <div ref={holder} className="pd-field" role="img" aria-label={t`Game field`} />
           {flash && (
             <div
@@ -131,6 +132,7 @@ function useField(props: Props) {
     holder.current!.closest('.pd-wrap')!.scrollIntoView({ block: 'nearest' });
 
     const remove = createField(holder.current!, {
+      theme: latest.current.theme,
       seat: () => latest.current.seat,
       frame: (now) => {
         const { frame, onAim, seat } = latest.current;
