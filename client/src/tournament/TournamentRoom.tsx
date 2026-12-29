@@ -112,7 +112,7 @@ export function TournamentBoard({ room, me }: { room: Hub; me: PlayerId | null }
   if (outcome) {
     const name = entrants.find((p) => p.id === outcome.winner)?.name ?? '?';
     status = outcome.winner === me ? t`You won the tournament!` : t`${ph({ name })} wins the tournament!`;
-  } else if (me && eliminated(bracket).includes(me)) {
+  } else if (me && (eliminated(bracket).includes(me) || tournament.quit.includes(me))) {
     status = t`You're out of the tournament: you can follow the bracket from here.`;
   } else if (me && entrants.some((p) => p.id === me)) {
     status = t`Waiting for your next match: it opens by itself.`;

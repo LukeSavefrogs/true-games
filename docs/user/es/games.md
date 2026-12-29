@@ -50,6 +50,6 @@ Una competición en línea por eliminación directa para 6 o 14 jugadores, todos
 
 - En caso de empate se vuelve a jugar. Tras 3 empates decide la suerte.
 - Si dejas un duelo, o no llegas en 3 minutos, lo pierdes. Lo mismo si es tu turno y no mueves en 5 minutos.
-- Mientras sigas en el torneo no puedes entrar en otras partidas en línea.
+- Mientras sigas en el torneo no puedes entrar en otras partidas en línea. Para retirarte entre dos duelos toca **Salir** en el cuadro, y pierdes el siguiente.
 
 Cada partida da sus puntos habituales. Quien gana el torneo recibe un bonus de 25 puntos (6 jugadores) o 50 puntos (14 jugadores), si sus partidas duraron de media al menos un minuto.
