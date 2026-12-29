@@ -56,6 +56,10 @@ export const PD_WIDTHS: Record<PaddleWidth, number> = { normal: 0.2, wide: 0.3, 
 export type PaddlesPower = 'wide' | 'narrow' | 'fast' | 'multi';
 export const PD_POWERS: readonly PaddlesPower[] = ['wide', 'narrow', 'fast', 'multi'];
 
+/** How the field looks. */
+export type PaddlesTheme = 'clay' | 'crt' | 'classic';
+export const PD_THEMES: readonly PaddlesTheme[] = ['clay', 'crt', 'classic'];
+
 export const PADDLES_OPTIONS: readonly GameOption[] = [
   {
     id: 'points',
@@ -65,6 +69,16 @@ export const PADDLES_OPTIONS: readonly GameOption[] = [
       { value: '5', label: msg('Quick: first to 5 points') },
       { value: '7', label: msg('Classic: first to 7 points') },
       { value: '11', label: msg('Long match: first to 11 points') },
+    ],
+  },
+  {
+    id: 'theme',
+    label: msg('Field style'),
+    default: 'clay',
+    choices: [
+      { value: 'clay', label: msg('Clay court') },
+      { value: 'crt', label: msg('Old TV') },
+      { value: 'classic', label: msg('Classic') },
     ],
   },
   {
@@ -146,6 +160,7 @@ export interface PaddlesPaddle {
 export interface PaddlesState {
   players: PlayerId[];
   target: number;
+  theme: PaddlesTheme;
   powers: boolean;
   obstacles: boolean;
   score: [number, number];
@@ -432,6 +447,7 @@ export const paddles: TurnBasedGame<PaddlesState, PaddlesMove> = {
     const s: PaddlesState = {
       players: players.slice(0, 2),
       target: [5, 7, 11].includes(points) ? points : 7,
+      theme: PD_THEMES.find((theme) => theme === options?.theme) ?? 'clay',
       powers: options?.powers !== false,
       obstacles: options?.obstacles === true,
       score: [0, 0],

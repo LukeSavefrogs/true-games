@@ -13,6 +13,7 @@ import {
   PD_SERVE_MS,
   PD_SERVE_SPEED,
   PD_SIZE_MS,
+  PD_THEMES,
   PD_W,
   PD_WIDTHS,
   paddles,
@@ -64,6 +65,11 @@ describe('paddles', () => {
     expect(start().blocks).toEqual([]);
     expect(PD_LAYOUTS).toContain(start({ obstacles: true }).blocks);
     expect(paddles.setup(['a', 'b']).powers).toBe(true);
+    expect(start().theme).toBe('clay');
+    expect(start({ theme: 'x' }).theme).toBe('clay');
+    const themes = paddles.options!.find((o) => o.id === 'theme')!.choices!.map((c) => c.value);
+    expect(themes).toEqual(PD_THEMES);
+    expect(themes.map((theme) => start({ theme }).theme)).toEqual(themes);
   });
 
   it('serves to the first player after a pause', () => {
