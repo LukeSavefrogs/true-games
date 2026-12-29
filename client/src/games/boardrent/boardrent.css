@@ -2149,6 +2149,8 @@ button.br-dice:focus-visible {
   --br-thread: light-dark(#7d7f86, #c3c6cf);
   --wash: linear-gradient(120deg, var(--sage), #ecdcb0 55%, var(--amber));
   /* The oak in the middle, soft enough to read over it. */
+  --oak-mist: light-dark(#dde2c8, #22372c);
+  --oak-hill: light-dark(#d3dab8, #263c2f);
   --oak-far: light-dark(#c3cfae, #2a4235);
   --oak-grass: light-dark(#c2cda2, #2b4332);
   --oak-path: light-dark(#ecd49b, #7d6a3f);
@@ -2165,6 +2167,24 @@ button.br-dice:focus-visible {
   /* A seal of gold leaf, and a pressed sprig. */
   --seal: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2l5 3 6-1 2 6 5 4-2 6 2 6-5 4-2 6-6-1-5 3-5-3-6 1-2-6-5-4 2-6-2-6 5-4 2-6 6 1z' fill='%23d99b38' stroke='%238a5a17' stroke-width='1.5'/%3E%3Cpath d='M12 28C11 17 18 11 29 11c0 11-6 18-17 17zM12 28l11-11' fill='%23f3cf83' stroke='%238a5a17' stroke-width='1.5'/%3E%3C/svg%3E");
   --sprig: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='%235f8060' stroke='%235f8060'%3E%3Cpath d='M4 4c10 6 18 14 24 28' fill='none'/%3E%3Cpath d='M10 8q1-6 8-6-1 7-8 6zM9 8q-6 1-6 8 7-1 6-8zM17 15q1-6 8-6-1 7-8 6zM15 15q-6 1-6 8 7-1 6-8zM23 23q2-6 8-5-1 6-8 5zM21 23q-6 1-6 8 7-1 6-8z' stroke='none'/%3E%3C/svg%3E");
+  /* The carved edge of a wooden trail sign. */
+  --sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Cpath d='M9 2h12q0 7 7 7v12q-7 0-7 7H9q0-7-7-7V9q7 0 7-7z' fill='none' stroke='%238f6a45' stroke-width='3'/%3E%3C/svg%3E");
+  /* What grows around each group (skins.tsx). */
+  & .fo-berries {
+    --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M12 3v6M12 9q-5 0-6 5M12 9q5 0 6 5' fill='none' stroke='%23000' stroke-opacity='.32' stroke-width='1.5'/%3E%3Cpath d='M12 5q4-5 8-2-3 5-8 2z' fill-opacity='.24'/%3E%3Cg fill-opacity='.32'%3E%3Ccircle cx='6' cy='17' r='3.4'/%3E%3Ccircle cx='18' cy='17' r='3.4'/%3E%3Ccircle cx='12' cy='13' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  & .fo-fern {
+    --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M12 24V1' stroke='%23000' stroke-opacity='.32' stroke-width='1.3'/%3E%3Cpath d='M12 7q-1-4-6-4 1 5 6 4zM12 7q1-4 6-4-1 5-6 4zM12 14q-2-5-9-4 2 6 9 4zM12 14q2-5 9-4-2 6-9 4zM12 21q-2-5-10-4 3 6 10 4zM12 21q2-5 10-4-3 6-10 4z' fill-opacity='.28'/%3E%3C/svg%3E");
+  }
+  & .fo-petals {
+    --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg fill-opacity='.24'%3E%3Cellipse cx='12' cy='6.5' rx='3' ry='4.5'/%3E%3Cellipse cx='12' cy='6.5' rx='3' ry='4.5' transform='rotate(72 12 12)'/%3E%3Cellipse cx='12' cy='6.5' rx='3' ry='4.5' transform='rotate(144 12 12)'/%3E%3Cellipse cx='12' cy='6.5' rx='3' ry='4.5' transform='rotate(216 12 12)'/%3E%3Cellipse cx='12' cy='6.5' rx='3' ry='4.5' transform='rotate(288 12 12)'/%3E%3C/g%3E%3Ccircle cx='12' cy='12' r='2' fill-opacity='.4'/%3E%3C/svg%3E");
+  }
+  & .fo-oak {
+    --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5c2.2 0 3.2 1.7 2.6 3.7 2.1-.5 3.7.5 3.7 2.4s-1.3 2.6-2.1 2.8c2.1 0 3.8 1.1 3.8 3s-1.7 2.9-3.8 2.7c-1 1.7-2.6 2.3-4.2 2.3s-3.2-.6-4.2-2.3c-2.1.2-3.8-.8-3.8-2.7s1.7-3 3.8-3c-.8-.2-2.1-.9-2.1-2.8s1.6-2.9 3.7-2.4C8.8 3.2 9.8 1.5 12 1.5z' fill-opacity='.3'/%3E%3Cpath d='M12 6v17' stroke='%23000' stroke-opacity='.4' stroke-width='1.3'/%3E%3C/svg%3E");
+  }
+  & .fo-pine {
+    --motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M12 23V2M12 8 6 3M12 8l6-5M12 14 4 8M12 14l8-6M12 20l-9-6M12 20l9-6M12 11 5 5.5M12 11l7-5.5M12 17l-9-6M12 17l9-6' fill='none' stroke='%23000' stroke-opacity='.34' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E");
+  }
   color: var(--text);
 
   & .g-brown {
@@ -2224,9 +2244,25 @@ button.br-dice:focus-visible {
   & .br-face {
     gap: 0.2cqw;
   }
-  /* Watercolour washes: uneven, stronger in a corner. */
-  & :is(.br-strip, .br-mini-strip):is(.g-sky, .g-pink, .g-orange, .g-yellow) {
-    background-image: radial-gradient(120% 90% at 15% 10%, rgb(255 255 255 / 0.3), transparent 60%);
+  /* The strip of a group: its plants under a watercolour wash, over a thin edge of wood. */
+  & .br-strip {
+    background-image: radial-gradient(120% 90% at 15% 10%, rgb(255 255 255 / 0.28), transparent 60%), var(--motif);
+    background-repeat: no-repeat, round;
+    background-size:
+      auto,
+      2.6cqw 2.6cqw;
+  }
+  & .br-square:is(.bottom, .top) .br-strip {
+    border-block: 0.25cqw solid #8f6a45;
+  }
+  & .br-square:is(.left, .right) .br-strip {
+    border-inline: 0.25cqw solid #8f6a45;
+  }
+  & .k-street .br-name {
+    max-width: calc(100% - 0.4cqw);
+    padding: 0.1cqw;
+    border: 0.55cqw solid transparent;
+    border-image: var(--sign) 10 / 0.55cqw stretch;
   }
   & :is(.br-square.chance, .br-drawn) {
     background-color: var(--br-chance);
@@ -2320,8 +2356,15 @@ button.br-dice:focus-visible {
     height: 100%;
   }
   & .corner .br-icon {
-    width: 7.5cqw;
-    height: 7.5cqw;
+    width: 8.5cqw;
+    height: 8.5cqw;
+  }
+  /* Room for the names. */
+  @container (min-width: 580px) {
+    & .corner .br-icon {
+      width: 6.6cqw;
+      height: 6.6cqw;
+    }
   }
   /* Fireflies, still where the motion is reduced. */
   & .br-scene i {
@@ -2389,19 +2432,25 @@ button.br-dice:focus-visible {
   & :is(.br-icon, .br-deck svg, .br-big-icon).lucide {
     fill: color-mix(in srgb, var(--amber) 35%, transparent);
   }
-  /* Red caps: the green of the houses is also that of the money received. */
-  & .br-buildings:not(.hotel) {
-    color: light-dark(#a63f2f, #f0a08f);
+  /* Buildings with their own colours and shape, without a tile. */
+  & .br-buildings,
+  & .br-strip .br-buildings {
+    color: #3a2418;
+  }
+  & .br-buildings svg {
+    overflow: visible;
   }
   & .br-strip .br-buildings {
-    color: #a63f2f;
-  }
-  & .br-strip .br-buildings.hotel {
-    color: #7a4f12;
+    gap: 0.12cqw;
   }
   & .br-strip .br-buildings svg {
-    overflow: visible;
-    stroke-width: 2.4;
+    width: 1.8cqw;
+    height: 1.8cqw;
+    background: none;
+  }
+  & .br-strip .br-buildings.hotel svg {
+    width: 2.9cqw;
+    height: 2.9cqw;
   }
   & .br-smoke {
     fill: none;
@@ -2427,7 +2476,83 @@ button.br-dice:focus-visible {
   & .br-strip .br-buildings.hotel::before {
     inset: -55%;
   }
-  /* Whose turn it is. */
+  /* Dice of pale wood, with the pips burnt in. */
+  & .die {
+    --die-edge: #a67c4a;
+    background:
+      radial-gradient(circle at 30% 25%, rgb(255 246 222 / 0.75), transparent 60%),
+      var(--wood) center / 90px,
+      #e8cb9a;
+  }
+  & .die > .pip {
+    background: radial-gradient(circle at 35% 30%, #57442f, var(--ink) 60%);
+    box-shadow:
+      inset 0 1px 1px rgb(0 0 0 / 0.5),
+      0 1px 0 rgb(255 246 222 / 0.7);
+  }
+  /* Pawns as carved medals: a burnished bronze edge, and the drawing cut in the colour of the player. */
+  & .br-pawn {
+    border-color: transparent;
+    background:
+      radial-gradient(circle at 30% 22%, rgb(255 226 170 / 0.4), transparent 50%) padding-box,
+      linear-gradient(145deg, transparent 45%, rgb(43 33 24 / 0.45)) padding-box,
+      linear-gradient(var(--c) 0 0) padding-box,
+      linear-gradient(145deg, #edc98a, #9a6a30 45%, #4f3216) border-box;
+    color: #fff3d6;
+  }
+  & .br-pawn svg {
+    fill: rgb(255 243 214 / 0.28);
+    filter: drop-shadow(0 1px 0 rgb(43 33 24 / 0.6));
+  }
+  /* Contracts are deeds of the guild of the forest: parchment by night too. */
+  & .br-deed {
+    --text: var(--ink);
+    --br-paper: #f4f0e4;
+    --br-line: var(--sage);
+    position: relative;
+    border: 2px solid var(--sage);
+    border-radius: 4px;
+    outline: 1px solid var(--sage);
+    outline-offset: -7px;
+    background: var(--paper), var(--br-paper);
+    color: var(--text);
+  }
+  & .br-deed header {
+    --motif-size: 1.3rem;
+    padding-bottom: calc(0.6rem + var(--motif-size));
+    border-bottom: 2px solid var(--amber);
+    background:
+      var(--motif, none) 0 100% / var(--motif-size) var(--motif-size) repeat-x,
+      linear-gradient(var(--g) 0 0) 0 100% / 100% var(--motif-size) no-repeat,
+      var(--fir);
+    color: var(--br-paper);
+  }
+  & .br-deed td {
+    white-space: nowrap;
+  }
+  & .br-deed :is(th, td) {
+    padding-inline: 1.1rem;
+  }
+  & .br-deed footer {
+    display: grid;
+    align-content: center;
+    min-height: 5.6rem;
+    padding: 0.6rem 6rem 0.8rem 3.6rem;
+    background: var(--sprig) 0.7rem calc(100% - 0.7rem) / 2.6rem no-repeat;
+    text-align: start;
+  }
+  & .fo-seal {
+    position: absolute;
+    right: 0.9rem;
+    bottom: 0.8rem;
+    width: 4.4rem;
+    filter: drop-shadow(0 2px 2px rgb(43 33 24 / 0.45));
+    rotate: -10deg;
+  }
+  /* Whose turn it is, with a round light. */
+  & .br-pawn-at {
+    display: grid;
+  }
   & .br-pawn-at.active .br-pawn {
     outline-color: var(--amber);
   }
@@ -2448,8 +2573,45 @@ button.br-dice:focus-visible {
     repeating-radial-gradient(circle at 0 0, transparent 0 1.1cqw, rgb(125 127 134 / 0.6) 1.1cqw 1.3cqw),
     repeating-conic-gradient(from 90deg at 0 0, rgb(125 127 134 / 0.6) 0 1.2deg, transparent 1.2deg 18deg);
 }
+/* The top of a window: fir, over the parchment. */
+.modal.br-dialog.forest .rules-head {
+  margin: -1.2rem -1.2rem 0.8rem;
+  padding: 0.7rem 1.2rem;
+  border-bottom: 2px solid var(--amber);
+  background: var(--fir);
+  color: #f4f0e4;
+}
+.modal.br-dialog.forest .rules-head h2 {
+  margin: 0;
+  color: inherit;
+}
 @media (prefers-reduced-motion: no-preference) {
   .forest {
+    /* The board of wood is lifted from its deck. */
+    & .br-big-card.chance {
+      animation: fo-lift 0.6s ease-out;
+    }
+    /* The herbarium opens on its page: the cover turns on the left edge. */
+    & .br-big-card.chest {
+      position: relative;
+      animation: fo-open 0.3s ease-out;
+    }
+    & .br-big-card.chest::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      z-index: 1;
+      border: 2px solid var(--br-line);
+      border-radius: inherit;
+      background:
+        var(--seal) center / 4.5rem no-repeat,
+        var(--paper),
+        light-dark(#efe2b8, #55563a);
+      transform-origin: left;
+      opacity: 0;
+      pointer-events: none;
+      animation: fo-page 0.75s ease-in-out;
+    }
     & .br-scene i {
       animation: br-firefly var(--t) ease-in-out var(--d) infinite alternate;
     }
@@ -2465,6 +2627,36 @@ button.br-dice:focus-visible {
     & .br-pawn-at.active::before {
       animation: br-lantern 1.2s ease-in-out infinite alternate;
     }
+  }
+}
+@keyframes fo-lift {
+  from {
+    opacity: 0;
+    transform: perspective(700px) translateY(-45%) rotateX(-70deg) rotateZ(-5deg) scale(0.5);
+  }
+  50% {
+    opacity: 1;
+    transform: perspective(700px) translateY(-14%) rotateX(-25deg) rotateZ(-3deg) scale(0.85);
+  }
+}
+@keyframes fo-open {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+}
+@keyframes fo-page {
+  0%,
+  30% {
+    opacity: 1;
+    transform: perspective(900px) rotateY(0);
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: perspective(900px) rotateY(-115deg);
   }
 }
 @keyframes br-firefly {
