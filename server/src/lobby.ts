@@ -505,7 +505,7 @@ export class Lobby {
       this.playerRoom.set(p.id, room);
       this.away(room, p);
     }
-    this.arm(room);
+    this.contain(room, () => this.arm(room));
     this.watchStall(room);
     // Once its matches are restored too: a missing one is opened again.
     if (room.tournament?.bracket) setTimeout(() => this.launch(room), RESUME_GRACE_MS);
@@ -615,7 +615,7 @@ export class Lobby {
       Object.assign(existing, look ?? NO_LOOK);
       existing.tab = tab;
       this.attach(room, existing, socketId);
-      this.hooks.changed(room);
+      this.changed(room);
       this.beginMatch(room);
       return ok(room);
     }
@@ -626,7 +626,7 @@ export class Lobby {
       this.unwatch(socketId);
       room.spectators.add(socketId);
       this.spectatorRoom.set(socketId, room);
-      this.hooks.changed(room);
+      this.changed(room);
       return ok(room);
     }
     if (room.match) return fail(msg('This match is between two other players'));
@@ -647,7 +647,7 @@ export class Lobby {
       const seen = shown.filter((p) => p !== undefined);
       if (seen.length === 0) continue;
       for (const p of seen) Object.assign(p, look);
-      this.hooks.changed(room);
+      this.changed(room);
     }
   }
 
@@ -658,7 +658,7 @@ export class Lobby {
     this.unwatch(socketId);
     room.spectators.add(socketId);
     this.spectatorRoom.set(socketId, room);
-    this.hooks.changed(room);
+    this.changed(room);
     return ok(room);
   }
 
@@ -667,7 +667,7 @@ export class Lobby {
     if (!room) return;
     room.spectators.delete(socketId);
     this.spectatorRoom.delete(socketId);
-    this.hooks.changed(room);
+    this.changed(room);
   }
 
   /**
@@ -724,7 +724,7 @@ export class Lobby {
     room.options = cleanOptions(room.game.options, raw);
     // The variants can turn the teams on or off (e.g. Domino in 4).
     this.seat(room);
-    this.hooks.changed(room);
+    this.changed(room);
     return null;
   }
 
@@ -743,7 +743,7 @@ export class Lobby {
     if (!heir) return msg('This player is no longer in the room');
     if (!heir.socketId) return msg('This player is disconnected');
     room.passHost(heir.id);
-    this.hooks.changed(room);
+    this.changed(room);
     return null;
   }
 
@@ -773,7 +773,7 @@ export class Lobby {
     // Games with words default to the marathon's language.
     const rules = cleanOptions(defs, { ...defaultOptions(defs), ...(m.lang ? { lang: m.lang } : {}), ...raw });
     room.marathon = { ...m, picks: next.picks, options: [...m.options, rules] };
-    this.hooks.changed(room);
+    this.changed(room);
     return null;
   }
 
@@ -793,7 +793,7 @@ export class Lobby {
         room.state = null;
         room.result = null;
         room.awarded = null;
-        this.hooks.changed(room);
+        this.changed(room);
         return null;
       }
       const next = marathonNext(m);
@@ -822,7 +822,7 @@ export class Lobby {
     if (room.status !== 'finished' || room.marathon || room.match) return msg('No finished game');
     if (want !== true) {
       room.rematch.delete(playerId);
-      this.hooks.changed(room);
+      this.changed(room);
       return null;
     }
     // Back in the lobby the host can still pick a mode for the players left.
@@ -830,7 +830,7 @@ export class Lobby {
     if (error) return error;
     room.rematch.add(playerId);
     if (room.players.every((p) => room.rematch.has(p.id))) this.interrupt(room);
-    this.hooks.changed(room);
+    this.changed(room);
     return null;
   }
 
@@ -866,7 +866,7 @@ export class Lobby {
     room.awarded = null;
     room.rematch.clear();
     room.gone = [];
-    this.settle(room);
+    this.contain(room, () => this.settle(room));
     this.watchStall(room);
     return null;
   }
@@ -875,25 +875,36 @@ export class Lobby {
     if (this.frozen) return UPDATING;
     const room = this.playerRoom.get(playerId);
     if (!room || room.status !== 'playing') return msg('No game in progress');
-    const check = room.game.checkMove(room.state, move, playerId);
-    if (!check.ok) return check.error;
     const before = room.state;
-    room.state = room.game.applyMove(before, check.move, playerId);
+    const invalid = { ok: false as const, error: msg('Invalid move') };
+    // A move the rules fail on is refused: the game goes on from where it was.
+    const check = this.attempt(
+      room,
+      () => {
+        const checked = room.game.checkMove(before, move, playerId);
+        return checked.ok ? { ...checked, state: room.game.applyMove(before, checked.move, playerId) } : checked;
+      },
+      invalid,
+    );
+    if (!check.ok) return check.error;
+    room.state = check.state;
     if (!room.game.isStatus?.(check.move)) {
       room.clock.tick();
       room.movedAt = Date.now();
       room.turnAt = room.movedAt;
       room.lastMoves.set(playerId, room.movedAt);
     }
-    // Live changes go alone, not with the whole room.
-    const change = room.game.stream?.(before, room.state, check.move);
-    if (change !== undefined) {
-      if (change !== null) this.hooks.streamed?.(room, change);
-      return null;
-    }
-    // Real time: the next tick sends the move along with the rest.
-    if (room.game.realtime && !room.game.result(room.state)) return null;
-    this.settle(room);
+    this.contain(room, () => {
+      // Live changes go alone, not with the whole room.
+      const change = room.game.stream?.(before, room.state, check.move);
+      if (change !== undefined) {
+        if (change !== null) this.hooks.streamed?.(room, change);
+        return;
+      }
+      // Real time: the next tick sends the move along with the rest.
+      if (room.game.realtime && !room.game.result(room.state)) return;
+      this.settle(room);
+    });
     return null;
   }
 
@@ -921,7 +932,7 @@ export class Lobby {
       if (room.marathon) this.marathonGameOver(room, room.marathon, list, seconds);
       if (room.match) this.matchGameOver(room, room.match, list, seconds);
     }
-    this.hooks.changed(room);
+    this.changed(room);
     this.arm(room);
   }
 
@@ -944,7 +955,7 @@ export class Lobby {
     if (room.tournament.bracket) return msg('The tournament has already started');
     if (!isGameId(gameId) || !tournamentGames().includes(gameId)) return msg("This game can't be picked");
     room.useGame(gameId, defaultOptions(getGame(gameId).options));
-    this.hooks.changed(room);
+    this.changed(room);
     return null;
   }
 
@@ -982,7 +993,7 @@ export class Lobby {
       this.hooks.left?.(p.id);
     }
     this.launch(room);
-    this.hooks.changed(room);
+    this.changed(room);
     return null;
   }
 
@@ -1023,7 +1034,7 @@ export class Lobby {
         this.playerRoom.set(id, room);
         this.away(room, p);
       }
-      this.hooks.changed(room);
+      this.changed(room);
       for (const id of pair) this.hooks.matchReady?.(id, room, hub);
     }
   }
@@ -1047,7 +1058,7 @@ export class Lobby {
       return this.matchWon(room, m, pair[randomInt(pair.length)]);
     }
     this.replay(room);
-    this.hooks.changed(hub);
+    this.changed(hub);
   }
 
   /** After a draw, the next game of a tournament match starts by itself. */
@@ -1088,7 +1099,7 @@ export class Lobby {
       // A moment to see the result before being called to the next match.
       setTimeout(() => this.launch(hub), forfeit ? 0 : NEXT_MATCH_MS);
     }
-    this.hooks.changed(hub);
+    this.changed(hub);
   }
 
   private closeTournament(hub: Room) {
@@ -1096,6 +1107,36 @@ export class Lobby {
     this.rooms.delete(hub.code);
     for (const s of hub.spectators) this.spectatorRoom.delete(s);
     this.hooks.closed(hub);
+  }
+
+  /** Runs `step`, where the rules of a game may fail: it is logged, and gives `fallback`. */
+  private attempt<T>(room: Room, step: () => T, fallback: T): T {
+    try {
+      return step();
+    } catch (e) {
+      console.error(`${room.gameId} failed in room ${room.code}`, e);
+      return fallback;
+    }
+  }
+
+  /**
+   * Runs `step` of the game in `room`: if the rules fail, only this game ends, without a result,
+   * instead of the server for everyone. A tournament match can't wait: it's decided by lot.
+   */
+  private contain(room: Room, step: () => void) {
+    if (this.attempt(room, () => (step(), true), false)) return;
+    // A started tournament has no game of its own to end.
+    if (room.tournament) return;
+    this.interrupt(room);
+    const m = room.match;
+    if (m && !m.winner && room.players.length > 0)
+      this.matchWon(room, m, room.players[randomInt(room.players.length)].id, true);
+    this.attempt(room, () => this.hooks.changed(room), undefined);
+  }
+
+  /** The room changed: tells everyone in it. */
+  private changed(room: Room) {
+    this.contain(room, () => this.hooks.changed(room));
   }
 
   private arm(room: Room) {
@@ -1111,12 +1152,14 @@ export class Lobby {
       () => {
         room.deadline = undefined;
         if (this.frozen || room.status !== 'playing' || !this.rooms.has(room.code)) return;
-        const now = Date.now();
-        if (room.game.realtime && this.idle(room, now)) return;
-        const turn = room.game.currentPlayer(room.state);
-        room.state = expire(room.state, now);
-        if (room.game.currentPlayer(room.state) !== turn) room.turnAt = now;
-        this.settle(room);
+        this.contain(room, () => {
+          const now = Date.now();
+          if (room.game.realtime && this.idle(room, now)) return;
+          const turn = room.game.currentPlayer(room.state);
+          room.state = expire(room.state, now);
+          if (room.game.currentPlayer(room.state) !== turn) room.turnAt = now;
+          this.settle(room);
+        });
       },
       Math.max(0, at - Date.now(), room.resumeAt - Date.now()),
     );
@@ -1130,7 +1173,7 @@ export class Lobby {
     // Tournament matches go on until `watchStall` decides them.
     if (!room.match && now - room.movedAt > IDLE_SECONDS * 1000) {
       this.interrupt(room);
-      this.hooks.changed(room);
+      this.changed(room);
       return true;
     }
     const away = room.players.some((p) => p.socketId === null);
@@ -1140,7 +1183,7 @@ export class Lobby {
     }
     room.state = room.game.pause(room.state, now);
     // Sent once when it stops, then quiet until the player is back.
-    if (!room.paused) this.hooks.changed(room);
+    if (!room.paused) this.changed(room);
     room.paused = true;
     this.arm(room);
     return true;
@@ -1164,7 +1207,7 @@ export class Lobby {
         if (!winner) return;
         this.interrupt(room);
         this.matchWon(room, m, winner.id, true);
-        this.hooks.changed(room);
+        this.changed(room);
       },
       Math.max(0, at - Date.now()),
     );
@@ -1172,7 +1215,7 @@ export class Lobby {
 
   /** Who is holding up a match: whose turn it is or, if they move together, who is away or moved last longer ago. */
   private idler(room: Room): PlayerId {
-    const turn = room.game.currentPlayer(room.state);
+    const turn = this.attempt(room, () => room.game.currentPlayer(room.state), null);
     if (turn !== null && room.player(turn)) return turn;
     const last = (p: Player) => (p.socketId === null ? -1 : (room.lastMoves.get(p.id) ?? 0));
     return shuffle(room.players).sort((a, b) => last(a) - last(b))[0].id;
@@ -1205,7 +1248,7 @@ export class Lobby {
     const p = room?.player(playerId);
     if (!room || !p || p.tab !== tab) return undefined;
     this.attach(room, p, socketId);
-    this.hooks.changed(room);
+    this.changed(room);
     // Also from another page: the match doesn't wait for them to come back to it.
     this.beginMatch(room);
     return room;
@@ -1217,7 +1260,7 @@ export class Lobby {
     if (this.frozen || !room || !p || p.socketId !== socketId) return;
     p.socketId = null;
     this.away(room, p);
-    this.hooks.changed(room);
+    this.changed(room);
   }
 
   /** A game is on. A marathon under way counts too: leaving would wipe it out. */
@@ -1279,7 +1322,7 @@ export class Lobby {
     room.invites.delete(id);
     if (invite?.team && room.player(invite.from)) room.partners.push([invite.from, id]);
     this.seat(room);
-    this.hooks.changed(room);
+    this.changed(room);
   }
 
   /** In team games, seats partners in the same team (before the game starts). */
@@ -1300,12 +1343,13 @@ export class Lobby {
     clearTimeout(p.timer);
     room.players = room.players.filter((x) => x !== p);
     // Who is already out of the game (e.g. bankrupt) doesn't stop the others.
-    const out = room.status === 'playing' && !!room.game.isOut?.(room.state, id);
+    const out = room.status === 'playing' && this.attempt(room, () => !!room.game.isOut?.(room.state, id), false);
     // The others stay on the result, with their name on the table; whoever
     // asked for the rematch asked to play with them.
     room.rematch.clear();
     // Only who played the game: someone who joined after it and left again isn't listed.
-    if ((room.status === 'finished' || out) && !room.marathon && room.game.participants(room.state).includes(id)) {
+    const played = () => room.game.participants(room.state).includes(id);
+    if ((room.status === 'finished' || out) && !room.marathon && this.attempt(room, played, false)) {
       room.gone.push({ id, name: p.name, avatar: p.avatar, frame: p.frame });
     }
     room.partners = room.partners.filter((pair) => !pair.includes(id));
@@ -1333,7 +1377,7 @@ export class Lobby {
       this.interrupt(room);
     }
     this.seat(room);
-    this.hooks.changed(room);
+    this.changed(room);
   }
 
   private newCode() {
