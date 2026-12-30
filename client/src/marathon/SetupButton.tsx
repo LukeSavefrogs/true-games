@@ -10,13 +10,29 @@ import { Button } from '../components/ui/Button';
  * Shown with the table, so it also marks the game as in progress (leaving asks first);
  * mid-game, it asks before throwing the game away too.
  */
-export function SetupButton({ onClick, children }: { onClick: () => void; children: ReactNode }) {
+export function SetupButton({
+  onClick,
+  label,
+  className = '',
+  children,
+}: {
+  onClick: () => void;
+  /** Where `children` is an icon. */
+  label?: string;
+  className?: string;
+  children: ReactNode;
+}) {
   useTableHere();
   const [confirm, setConfirm] = useState(false);
   if (useMarathon()) return null;
   return (
     <>
-      <Button className="btn" onClick={() => (isMidGame() ? setConfirm(true) : onClick())}>
+      <Button
+        className={`btn ${className}`.trim()}
+        aria-label={label}
+        title={label}
+        onClick={() => (isMidGame() ? setConfirm(true) : onClick())}
+      >
         {children}
       </Button>
       <LeaveGameDialog

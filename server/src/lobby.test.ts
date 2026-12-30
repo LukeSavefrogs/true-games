@@ -1045,10 +1045,37 @@ describe('restart', () => {
     join(next.lobby, busy, 'c');
     next.lobby.start('host');
     expect(next.lobby.restore(saved)).toBe(false);
-    expect(setup().lobby.restore({ ...saved, gameId: 'go' as never })).toBe(false);
+    expect(() => setup().lobby.restore({ ...saved, gameId: 'go' as never })).toThrow(/unknown game/);
     const taken = setup();
     taken.lobby.restore({ ...saved, code: 'ABCD' });
     expect(taken.lobby.restore({ ...saved, players: [{ ...saved.players[0], id: 'z' }], code: 'ABCD' })).toBe(false);
+  });
+
+  it('refuses rooms saved in another format, whose names the rules no longer know', () => {
+    const { lobby } = setup();
+    const room = created(lobby, 'habanero');
+    join(lobby, room, 'b');
+    lobby.start('host');
+    const [{ version, ...old }] = lobby.freeze();
+    const next = setup().lobby;
+    expect(() => next.restore(old)).toThrow(/format 1/);
+    expect(() => next.restore({ ...old, version: version! + 1 })).toThrow(/format/);
+    expect(next.roomOf('host')).toBeUndefined();
+    expect(next.restore({ ...old, version })).toBe(true);
+  });
+
+  it('refuses a game the rules can not go on with, instead of failing at its next time limit', () => {
+    const { lobby } = setup();
+    const room = created(lobby, 'habanero');
+    join(lobby, room, 'b');
+    lobby.start('host');
+    const [saved] = lobby.freeze();
+    // A card just played, saved without what the rules look for.
+    const state = { ...(saved.state as object), phase: 'pending', pending: { player: 0, card: null }, deadline: 1 };
+    const next = setup().lobby;
+    expect(() => next.restore({ ...saved, state })).toThrow();
+    expect(next.has(room.code)).toBe(false);
+    expect(next.roomOf('host')).toBeUndefined();
   });
 
   it('takes a player waiting in another room back to their game', () => {
@@ -1150,8 +1177,16 @@ describe('drawpass', () => {
     lobby.leave('b');
     expect([room.status, phase()]).toEqual(['playing', 'reveal']);
     expect(room.view('c').gone).toEqual([expect.objectContaining({ id: 'b', name: 'b' })]);
-    // Even without the host the end comes, by itself.
+    // The host away, or gone for good: someone else turns the pages.
+    const next = mode === 'classic' ? { nav: 'next' } : { nav: 'next', at: 0 };
+    expect(lobby.move('c', next)).toMatch(/Only the host/);
+    lobby.disconnect('host', 's-host');
+    expect(room.view('c').state).toMatchObject({ host: 2 });
+    lobby.join('host', 's-host', 'host', null, room.code);
+    expect(room.view('c').state).toMatchObject({ host: 0 });
     lobby.leave('host');
+    expect(room.view('c').state).toMatchObject({ host: 2 });
+    if (mode === 'classic') expect(lobby.move('c', next)).toBeNull();
     expect(room.status).toBe('playing');
     vi.advanceTimersByTime(4 * 60_000);
     expect(room.status).toBe('finished');
@@ -1328,6 +1363,33 @@ describe('tournaments', () => {
     expect(match).toMatchObject({ winner: match.a === quitter ? match.b : match.a, forfeit: true });
     expect(hooks.matchReady).not.toHaveBeenCalledWith(quitter, expect.anything(), hub);
     expect(hub.tournament!.bracket![1].filter((m) => m !== match).every((m) => m.a && m.b && m.code)).toBe(true);
+  });
+
+  it('lets who leaves the bracket go to other games, and lose the next match', () => {
+    const { lobby, hub, hooks } = tournament();
+    const other = created(lobby);
+    lobby.start('p0');
+    const bye = hub.tournament!.entrants.find((p) => !lobby.roomOf(p.id))!.id;
+    const [first] = open(lobby, hub);
+    const playing = first.players[0].id;
+    // Only from the bracket: other pages and rooms don't count.
+    lobby.leave(bye, 'tab');
+    lobby.leave(bye, 'tab', other.code);
+    expect(lobby.atStake(bye)).toBe(true);
+    hooks.changed.mockClear();
+    lobby.leave(bye, 'tab', hub.code);
+    expect(hooks.changed).toHaveBeenCalledWith(hub);
+    expect(hub.view(bye).tournament!.quit).toEqual([bye]);
+    expect(join(lobby, other, bye).ok).toBe(true);
+    // With a match open, it's that one that is lost.
+    lobby.leave(playing, 'tab', hub.code);
+    expect(first.match).toMatchObject({ winner: first.players[0].id, forfeit: true });
+    for (const room of open(lobby, hub)) lobby.leave(room.players[0].id);
+    vi.advanceTimersByTime(10_000);
+    const match = hub.tournament!.bracket![1].find((m) => m.a === bye || m.b === bye)!;
+    expect(match).toMatchObject({ forfeit: true });
+    expect(match.winner).not.toBe(bye);
+    expect(lobby.roomOf(bye)).toBe(other);
   });
 
   it('gives up the match being played', () => {

@@ -17,7 +17,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { LocalMode } from '..';
 import { LocalEnd } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
-import { dialogOpen } from '../../components/dialogOpen';
+import { gameCovered } from '../../components/dialogOpen';
 import { Button } from '../../components/ui/Button';
 import { Choice } from '../../components/ui/Choice';
 import { tr } from '../../i18n';
@@ -139,7 +139,7 @@ function TennisGame({ vsCpu, options, level, onChange }: GameProps) {
     if (result) return;
     const onHide = () => document.hidden && setPaused(true);
     document.addEventListener('visibilitychange', onHide);
-    const watch = setInterval(() => dialogOpen() && setPaused(true), 100);
+    const watch = setInterval(() => gameCovered() && setPaused(true), 100);
     return () => {
       document.removeEventListener('visibilitychange', onHide);
       clearInterval(watch);

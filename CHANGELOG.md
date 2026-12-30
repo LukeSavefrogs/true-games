@@ -70,6 +70,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Block Rain**: the outline that shows where the piece lands now has the color of the piece.
 - **Rooms**: a room waiting for its players stays open while you look at the rest of the site, so friends who accept your invite no longer find **Room not found**. **Back to the room**, at the top of every page, takes you back.
 - **Account**: logging in during a game, marathon or tournament played as a guest, even from another tab, leaves it, after asking you first, so the notice of the game in progress no longer stays there, blocking the invites of your friends.
+- **Leaving a game**: Snake, Block Rain, Catch the Mole and Air Hockey against the CPU now ask you to confirm before leaving halfway, like the other games.
 - **Board Rent**: in the messages about rents and buildings, the drawing of each pawn is now in the middle of its circle.
 - **Game of the Goose and Board Rent**: online, the result shows as soon as the last move ends, without waiting for seconds on a still board.
 - **Ludo**: the result waits for the last pawn to reach home, instead of covering its last steps.
@@ -77,8 +78,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Spectator screen**: the result shows when the last move ends, instead of giving it away before.
 - **Scores and winners**: the score of games on one device and the highlighted winner no longer change before the last move ends, for example in Ludo, Game of the Goose, Habanero and Solitaire.
 - **Game catalogue**: the filter for 1 player now also shows the games you can play against the CPU, such as Chess and Farkle.
+- **Marathon**: an update of the site no longer reloads the page during a marathon on the same device, which lost it.
 - **Board Rent**: when a player goes to prison you hear only the sound of the prison, no longer on top of the pawn's.
 - **Notifications**: the suggestion to turn them on no longer appears when they are already on and the server is slow to answer.
+- **Air Hockey**: against the CPU, opening the rules or a menu now pauses the match, instead of letting the CPU score meanwhile.
 - **Account**: if you are no longer logged in when the connection comes back, the site shows it right away, instead of still showing your account and then not letting you create a room.
 - **Rooms**: logging in from another tab during a game played as a guest no longer brings you back into the room with your account.
 

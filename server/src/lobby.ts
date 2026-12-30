@@ -38,7 +38,7 @@ import {
   champion,
   decide,
   drawn,
-  eliminated,
+  stillIn,
   isTournamentSize,
   newBracket,
   readyMatches,
@@ -152,7 +152,7 @@ interface RoomTournament {
   /** Games played and their active time, by player: the bonus needs enough of it. */
   played: Record<PlayerId, { games: number; seconds: number }>;
   outcome: { winner: PlayerId; bonus: number } | null;
-  /** Entrants who can't come back: they lose their next match without playing it. */
+  /** Entrants who left or can't come back: they lose their next match without playing it. */
   quit?: PlayerId[];
 }
 
@@ -171,10 +171,19 @@ interface RoomMatch {
 const NO_LOOK: PlayerLook = { avatar: null, frame: null };
 
 /**
+ * Format of the saved rooms. Raise it when an update changes what is inside them in a way the new
+ * rules can't read (e.g. a renamed game or card): the rooms of the old server are then dropped.
+ * 2: English internal names.
+ */
+export const SNAPSHOT_VERSION = 2;
+
+/**
  * A room saved when the server shuts down (e.g. a deploy), to be restored
  * by the next one. Plain JSON: game states are plain data.
  */
 export interface RoomSnapshot {
+  /** SNAPSHOT_VERSION of the server that saved it; missing before version 2. */
+  version?: number;
   code: string;
   gameId: GameId;
   hostId: PlayerId;
@@ -308,6 +317,7 @@ export class Room {
 
   snapshot(): RoomSnapshot {
     return {
+      version: SNAPSHOT_VERSION,
       code: this.code,
       gameId: this.gameId,
       hostId: this.hostId,
@@ -366,6 +376,7 @@ export class Room {
         entrants: this.tournament.entrants.map((p) => ({ ...p, connected: true })),
         bracket: this.tournament.bracket,
         outcome: this.tournament.outcome,
+        quit: this.tournament.quit ?? [],
       },
       match: this.match && {
         tournament: this.match.tournament,
@@ -464,15 +475,19 @@ export class Lobby {
 
   /**
    * Brings back a room saved by a previous server. Its players are away
-   * until they reconnect, as after a disconnection. Refused (false) if the
-   * code is already in use here, or one of its players is in a game here.
+   * until they reconnect, as after a disconnection. Refused for now (false)
+   * if the code is already in use here, or one of its players is in a game here.
+   * Throws if it can never be restored: saved in another format (see
+   * SNAPSHOT_VERSION), or with something the rules no longer understand.
    * A player only waiting in another room (e.g. opened during the deploy)
    * leaves it: the game in progress comes first.
    */
   restore(s: RoomSnapshot, now = Date.now()): boolean {
+    if (s.version !== SNAPSHOT_VERSION) throw new Error(`saved in format ${s.version ?? 1}, not ${SNAPSHOT_VERSION}`);
+    if (!isGameId(s.gameId)) throw new Error(`unknown game ${s.gameId}`);
     // A started tournament has no players of its own: they play their matches in other rooms.
     const hub = s.tournament?.bracket && !s.tournament.outcome;
-    if (this.frozen || !isGameId(s.gameId) || (s.players.length === 0 && !hub) || this.rooms.has(s.code)) return false;
+    if (this.frozen || (s.players.length === 0 && !hub) || this.rooms.has(s.code)) return false;
     if (s.players.some((p) => this.playerRoom.get(p.id)?.status === 'playing')) return false;
     const room = new Room(s.code, s.gameId, s.hostId);
     room.players = s.players.map((p) => ({ ...p, tab: p.tab ?? null, socketId: null }));
@@ -489,12 +504,7 @@ export class Lobby {
     room.lastMoves = new Map(s.lastMoves ?? []);
     room.rematch = new Set(s.rematch ?? []);
     room.gone = s.gone ?? [];
-    try {
-      // A state the rules no longer understand (they changed in the update): drop it.
-      if (room.state !== null) room.game.result(room.state);
-    } catch {
-      return false;
-    }
+    this.tryOut(room);
     for (const p of s.players) this.leave(p.id);
     room.clock.resume(s.activeMs, now);
     room.movedAt = now;
@@ -513,6 +523,20 @@ export class Lobby {
     return true;
   }
 
+  /**
+   * Does what comes next in a restored room by itself, without keeping it: a state the rules can't
+   * read throws here, alone, and not later from a timer, when it would stop the server.
+   */
+  private tryOut(room: Room) {
+    for (const p of room.players) room.view(p.id);
+    room.view(null);
+    if (room.state === null) return;
+    const { result, deadline, expire } = room.game;
+    result(room.state);
+    const at = room.status === 'playing' ? deadline?.(room.state) : null;
+    if (at != null) expire?.(structuredClone(room.state), at);
+  }
+
   /** Refuses to pull a player out of a game they are playing. */
   private busy(playerId: PlayerId, code?: string): string | null {
     const current = this.playerRoom.get(playerId);
@@ -526,8 +550,7 @@ export class Lobby {
   /** The tournament under way that the player is still in. */
   private tournamentOf(playerId: PlayerId): RoomTournament | null {
     for (const { tournament: t } of this.rooms.values()) {
-      if (!t?.bracket || t.outcome || !t.entrants.some((p) => p.id === playerId)) continue;
-      if (!eliminated(t.bracket).includes(playerId)) return t;
+      if (t && stillIn(t, playerId)) return t;
     }
     return null;
   }
@@ -541,7 +564,7 @@ export class Lobby {
   atStake(playerId: PlayerId): boolean {
     const room = this.playerRoom.get(playerId);
     const t = this.tournamentOf(playerId);
-    return (!!room && this.underWay(room)) || (!!t && !t.quit?.includes(playerId));
+    return (!!room && this.underWay(room)) || !!t;
   }
 
   /** The player can't come back (e.g. a guest who logged in): frees their seat, and forfeits their tournament. */
@@ -674,15 +697,27 @@ export class Lobby {
    * With `tab`, only if that tab holds the seat: the player's other tabs and
    * devices, open on other pages, don't take them out of their room. With
    * the room's `code` (untrusted) they leave it on purpose, from any tab: the
-   * only way out of a tournament match, since it means losing it.
+   * only way out of a tournament match, since it means losing it. The code of
+   * a started tournament is the way out of all of it.
    */
   leave(playerId: PlayerId, tab?: string | null, code?: unknown) {
     if (this.frozen) return;
+    const hub = typeof code === 'string' ? this.rooms.get(code) : undefined;
+    if (hub?.tournament && stillIn(hub.tournament, playerId)) return this.withdraw(hub, playerId);
     const room = this.playerRoom.get(playerId);
     if (!room) return;
     const undecided = !!room.match && !room.match.winner;
     if (tab !== undefined && room.code !== code && (undecided || room.player(playerId)?.tab !== tab)) return;
     this.removePlayer(room, playerId);
+  }
+
+  /** Leaves a started tournament on purpose, from its bracket: their match, or the next one, is lost. */
+  private withdraw(hub: Room, playerId: PlayerId) {
+    const t = hub.tournament!;
+    const room = this.playerRoom.get(playerId);
+    t.quit = [...(t.quit ?? []), playerId];
+    if (room?.match?.tournament === hub.code) this.removePlayer(room, playerId);
+    this.changed(hub);
   }
 
   /**
@@ -990,8 +1025,10 @@ export class Lobby {
         room.spectators.add(p.socketId);
         this.spectatorRoom.set(p.socketId, room);
       }
-      this.hooks.left?.(p.id);
     }
+    // They hear that it started before losing their seat: it isn't over for them.
+    this.changed(room);
+    for (const p of players) this.hooks.left?.(p.id);
     this.launch(room);
     this.changed(room);
     return null;
@@ -1260,6 +1297,7 @@ export class Lobby {
     if (this.frozen || !room || !p || p.socketId !== socketId) return;
     p.socketId = null;
     this.away(room, p);
+    this.leadGame(room);
     this.changed(room);
   }
 
@@ -1303,6 +1341,18 @@ export class Lobby {
     p.socketId = socketId;
     // Someone is here again: who is still away doesn't hold their seat for long.
     if (back) for (const other of room.players) if (other.waiting) this.away(room, other);
+    this.leadGame(room);
+  }
+
+  /**
+   * What only the host does during a game (e.g. turning the pages in DrawPass)
+   * passes to someone connected while they are away, and comes back with them.
+   */
+  private leadGame(room: Room) {
+    if (room.status !== 'playing' || room.state === null || !room.game.setHost) return;
+    const here = room.players.filter((p) => p.socketId !== null);
+    const leader = here.find((p) => p.id === room.hostId) ?? here.at(0);
+    if (leader) room.state = this.attempt(room, () => room.game.setHost!(room.state, leader.id), room.state);
   }
 
   private addPlayer(
@@ -1376,6 +1426,7 @@ export class Lobby {
       room.resetMarathon();
       this.interrupt(room);
     }
+    this.leadGame(room);
     this.seat(room);
     this.changed(room);
   }

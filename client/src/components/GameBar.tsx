@@ -6,6 +6,7 @@ import { Link } from 'react-router';
 import { AccountMenu } from './AccountMenu';
 import { MuteButton } from './AudioSettings';
 import { Avatar } from './Avatar';
+import { MENU_ATTR } from './dialogOpen';
 import { ReactionContent } from './Reactions';
 import { RoomPlayers, RoomSpectators } from './RoomPlayers';
 import { seatsClosed, useSeatsBar } from './Seats';
@@ -118,7 +119,12 @@ export function GameBar({ title, onExit, me = '', lobby = false, onHost, links, 
           <span className="sr-only">{label}</span>
           <ChevronDown size={14} className="bar-chevron" />
         </Button>
-        <div id={listId} className={open ? 'bar-list open' : 'bar-list'}>
+        <div
+          id={listId}
+          className={open ? 'bar-list open' : 'bar-list'}
+          // On a wide screen the list is always there, beside the game.
+          {...(open && bar.shape !== 'wide' && { [MENU_ATTR]: '' })}
+        >
           {count !== null ? (
             <div key="seats" className="bar-seats" ref={bar.setList} />
           ) : (

@@ -70,6 +70,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 - **Pioggia di blocchi**: il contorno che mostra dove si ferma il pezzo ora ha il colore del pezzo.
 - **Stanze**: una stanza che aspetta i giocatori resta aperta mentre guardi il resto del sito, quindi gli amici che accettano il tuo invito non trovano più **Stanza non trovata**. **Torna alla stanza**, in cima a ogni pagina, ti riporta lì.
 - **Account**: accedere durante una partita, una maratona o un torneo giocati come ospite, anche da un'altra scheda, ora te ne fa uscire, dopo averti chiesto conferma, quindi l'avviso della partita in corso non resta più lì a bloccare gli inviti dei tuoi amici.
+- **Uscita dalla partita**: Snake, Pioggia di blocchi, Acchiappa la talpa e Air Hockey contro la CPU ora chiedono conferma prima di uscire a metà, come gli altri giochi.
 - **Board Rent**: nei messaggi su affitti e costruzioni, il disegno di ogni pedina ora è al centro del suo cerchio.
 - **Gioco dell'Oca e Board Rent**: online, il risultato compare appena finisce l'ultima mossa, senza aspettare per secondi davanti al tabellone fermo.
 - **Ludo**: il risultato aspetta che l'ultima pedina arrivi a casa, invece di coprirne gli ultimi passi.
@@ -77,8 +78,10 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 - **Schermo spettatore**: il risultato compare quando finisce l'ultima mossa, invece di svelarlo prima.
 - **Punteggi e vincitori**: il punteggio delle partite sullo stesso dispositivo e il vincitore evidenziato non cambiano più prima che finisca l'ultima mossa, ad esempio in Ludo, Gioco dell'Oca, Habanero e Solitario.
 - **Catalogo dei giochi**: il filtro per 1 giocatore ora mostra anche i giochi che puoi fare contro la CPU, come Scacchi e Farkle.
+- **Maratona**: un aggiornamento del sito non ricarica più la pagina durante una maratona sullo stesso dispositivo, facendola perdere.
 - **Board Rent**: quando un giocatore va in prigione si sente solo il suono della prigione, non più sopra quello della pedina.
 - **Notifiche**: il suggerimento di attivarle non compare più quando sono già attive e il server è lento a rispondere.
+- **Air Hockey**: contro la CPU, aprire le regole o un menu ora mette in pausa la partita, invece di lasciar segnare la CPU nel frattempo.
 - **Account**: se al ritorno della connessione non hai più l'accesso, il sito lo mostra subito, invece di far vedere ancora il tuo account e poi non lasciarti creare una stanza.
 - **Stanze**: se accedi da un'altra scheda durante una partita giocata come ospite, non rientri più nella stanza con il tuo account.
 

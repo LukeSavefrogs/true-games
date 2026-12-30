@@ -70,6 +70,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 - **Lluvia de bloques**: el contorno que muestra dónde se detiene la pieza ahora tiene el color de la pieza.
 - **Salas**: una sala que espera a sus jugadores sigue abierta mientras miras el resto del sitio, así que los amigos que aceptan tu invitación ya no encuentran **Sala no encontrada**. **Volver a la sala**, arriba en cada página, te lleva de vuelta.
 - **Cuenta**: iniciar sesión durante una partida, un maratón o un torneo jugados como invitado, incluso desde otra pestaña, ahora te saca de ahí, tras pedirte confirmación, así que el aviso de la partida en curso ya no se queda ahí bloqueando las invitaciones de tus amigos.
+- **Salir de la partida**: Snake, Lluvia de bloques, Atrapa el topo y Air Hockey contra la CPU ahora piden confirmación antes de salir a medias, como los demás juegos.
 - **Board Rent**: en los mensajes sobre alquileres y construcciones, el dibujo de cada ficha ahora está en el centro de su círculo.
 - **Juego de la Oca y Board Rent**: en línea, el resultado aparece en cuanto termina la última jugada, sin esperar varios segundos con el tablero parado.
 - **Ludo**: el resultado espera a que la última ficha llegue a casa, en lugar de tapar sus últimos pasos.
@@ -77,8 +78,10 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 - **Pantalla de espectador**: el resultado aparece cuando termina la última jugada, en lugar de revelarse antes.
 - **Marcadores y ganadores**: el marcador de las partidas en un mismo dispositivo y el ganador resaltado ya no cambian antes de que termine la última jugada, por ejemplo en Ludo, Juego de la Oca, Habanero y Solitario.
 - **Catálogo de juegos**: el filtro de 1 jugador ahora muestra también los juegos que puedes jugar contra la CPU, como Ajedrez y Farkle.
+- **Maratón**: una actualización del sitio ya no recarga la página durante un maratón en el mismo dispositivo, lo que hacía perderlo.
 - **Board Rent**: cuando un jugador va a la cárcel se oye solo el sonido de la cárcel, ya no encima del de la ficha.
 - **Notificaciones**: la sugerencia de activarlas ya no aparece cuando ya están activadas y el servidor tarda en responder.
+- **Air Hockey**: contra la CPU, abrir las reglas o un menú ahora pausa la partida, en lugar de dejar que la CPU marque mientras tanto.
 - **Cuenta**: si al volver la conexión ya no tienes la sesión iniciada, el sitio lo muestra enseguida, en lugar de seguir mostrando tu cuenta y luego no dejarte crear una sala.
 - **Salas**: si inicias sesión desde otra pestaña durante una partida jugada como invitado, ya no vuelves a entrar en la sala con tu cuenta.
 

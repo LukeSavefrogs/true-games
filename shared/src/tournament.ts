@@ -117,3 +117,22 @@ export function eliminated(bracket: Bracket): PlayerId[] {
     r.flatMap((m) => (m.winner === null ? [] : [m.a, m.b].filter((p): p is PlayerId => p !== null && p !== m.winner))),
   );
 }
+
+/** Whether `player` still has matches to play in a tournament under way: not out, and not gone on purpose. */
+export function stillIn(
+  t: {
+    entrants: { id: PlayerId }[];
+    bracket: Bracket | null;
+    outcome: object | null;
+    quit?: PlayerId[];
+  },
+  player: PlayerId,
+): boolean {
+  return (
+    !!t.bracket &&
+    !t.outcome &&
+    t.entrants.some((p) => p.id === player) &&
+    !t.quit?.includes(player) &&
+    !eliminated(t.bracket).includes(player)
+  );
+}

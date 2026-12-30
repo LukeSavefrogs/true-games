@@ -5088,6 +5088,10 @@ msgid "Theme"
 msgstr "Tema"
 
 #: src/components/ActiveGameBanner.tsx
+msgid "You're still in a tournament."
+msgstr "Sei ancora in gara in un torneo."
+
+#: src/components/ActiveGameBanner.tsx
 msgid "You have an open room for {game}."
 msgstr "Hai una stanza aperta di {game}."
 
@@ -5110,6 +5114,11 @@ msgstr "Hai una partita di {game} in corso."
 #: src/components/ActiveGameBanner.tsx
 msgid "You have a game in progress."
 msgstr "Hai una partita in corso."
+
+#: src/components/ActiveGameBanner.tsx
+#: src/tournament/TournamentRoom.tsx
+msgid "Go to the bracket"
+msgstr "Vai al tabellone"
 
 #: src/components/ActiveGameBanner.tsx
 msgid "Back to the room"
@@ -16715,6 +16724,10 @@ msgid "If you leave, you lose the match and you're out of the tournament."
 msgstr "Se esci, perdi la sfida e sei fuori dal torneo."
 
 #: src/pages/RoomPage.tsx
+msgid "If you leave, you lose your next match and you're out of the tournament."
+msgstr "Se esci, perdi la prossima sfida e sei fuori dal torneo."
+
+#: src/pages/RoomPage.tsx
 msgid "If you leave, the others go on without you."
 msgstr "Se esci, gli altri continuano senza di te."
 
@@ -16937,10 +16950,6 @@ msgstr "Niente bonus: chi vince deve aver giocato, in media almeno un minuto a p
 #: src/tournament/TournamentRoom.tsx
 msgid "Tap a match in progress to watch it."
 msgstr "Tocca una partita in corso per guardarla."
-
-#: src/tournament/TournamentRoom.tsx
-msgid "Go to the bracket"
-msgstr "Vai al tabellone"
 
 #: src/tournament/TournamentRoom.tsx
 msgid "Your opponent isn't here: you win the match."
