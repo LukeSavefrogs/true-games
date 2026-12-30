@@ -162,9 +162,14 @@ export function MatchLobby({ match, me }: { match: MatchView; me: PlayerId }) {
       {match.winner ? (
         <>
           <p>
-            {match.winner === me
-              ? t`Your opponent isn't here: you win the match.`
-              : t`You didn't move for 5 minutes: you lost the match.`}
+            {!match.forfeit
+              ? // Without a game nor a forfeit: the game failed, and the server drew lots.
+                match.winner === me
+                ? t`The game had a problem and the match was decided at random: you win.`
+                : t`The game had a problem and the match was decided at random: you lose.`
+              : match.winner === me
+                ? t`Your opponent isn't here: you win the match.`
+                : t`You didn't move for 5 minutes: you lost the match.`}
           </p>
           <BracketLink match={match} />
         </>

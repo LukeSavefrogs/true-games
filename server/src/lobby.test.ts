@@ -1558,6 +1558,108 @@ describe('tournaments', () => {
   });
 });
 
+describe('a game whose rules fail', () => {
+  const broken = () => {
+    throw new Error('broken rules');
+  };
+  /** A started game, with rules of its own. */
+  const failing = (lobby: Lobby, rules: object, gameId = 'tictactoe') => {
+    const room = created(lobby, gameId);
+    join(lobby, room, 'b');
+    lobby.start('host');
+    return withRules(room, rules);
+  };
+  const withRules = (room: Room, rules: object) => {
+    Object.defineProperty(room, 'game', { value: { ...room.game, ...rules }, configurable: true });
+    return room;
+  };
+  beforeEach(() => void vi.spyOn(console, 'error').mockImplementation(() => {}));
+  afterEach(() => void vi.mocked(console.error).mockRestore());
+
+  it.each(['checkMove', 'applyMove'])('refuses a move that breaks %s, and goes on', (rule) => {
+    const { lobby } = setup();
+    const room = failing(lobby, { [rule]: broken });
+    const { players, turn } = room.state as TicTacToeState;
+    const before = room.state;
+    expect(lobby.move(players[turn], { cell: 0 })).toBe('Invalid move');
+    expect([room.status, room.state]).toEqual(['playing', before]);
+    expect(console.error).toHaveBeenCalledOnce();
+  });
+
+  it.each(['result', 'expire'])('goes back to the lobby, without points, if %s fails', (rule) => {
+    const { hooks, lobby } = setup();
+    const room = failing(lobby, { deadline: () => Date.now() + 1_000, expire: (s: unknown) => s, [rule]: broken });
+    const { players, turn } = room.state as TicTacToeState;
+    const other = lobby.create('x', 's-x', 'X', null, 'tictactoe');
+    lobby.move(players[turn], { cell: 0 });
+    vi.advanceTimersByTime(2_000);
+    expect([room.status, room.state]).toEqual(['lobby', null]);
+    expect(hooks.finished).not.toHaveBeenCalled();
+    // The others don't notice, and here they can play again.
+    expect(other.ok && lobby.has(other.value.code)).toBe(true);
+    delete (room as { game?: unknown }).game;
+    expect(lobby.start('host')).toBeNull();
+  });
+
+  it('ends the game if it can not be shown, e.g. to who comes back', () => {
+    const { hooks, lobby } = setup();
+    const room = failing(lobby, { playerView: broken });
+    hooks.changed.mockImplementation((r: Room) => void r.view('b'));
+    expect(join(lobby, room, 'b').ok).toBe(true);
+    expect(room.status).toBe('lobby');
+    expect(() => room.view('b')).not.toThrow();
+  });
+
+  it('lets players leave', () => {
+    const { lobby } = setup();
+    const room = failing(lobby, { isOut: broken, participants: broken });
+    lobby.leave('b');
+    expect([room.status, room.players.length]).toEqual(['lobby', 1]);
+  });
+
+  it('saves no points for a result that can not be shown', () => {
+    const { hooks, lobby } = setup();
+    const room = failing(lobby, {
+      playerView: (s: TicTacToeState) => (room.result ? broken() : s),
+      result: () => ({ winners: ['b'] }),
+    });
+    const { players, turn } = room.state as TicTacToeState;
+    lobby.move(players[turn], { cell: 0 });
+    expect(room.status).toBe('lobby');
+    expect(hooks.finished).not.toHaveBeenCalled();
+  });
+
+  it('logs only the first bad moves of a room', () => {
+    const { lobby } = setup();
+    const room = failing(lobby, { checkMove: broken, isOut: broken });
+    for (let i = 0; i < 50; i++) lobby.move('host', { cell: 0 });
+    expect(console.error).toHaveBeenCalledTimes(10);
+    // The other errors are never left out.
+    lobby.leave(room.players[1].id);
+    expect(vi.mocked(console.error).mock.calls.length).toBeGreaterThan(10);
+  });
+
+  it.each(['result', 'setup'])('decides a tournament match by lot if %s fails, so the others go on', (rule) => {
+    const { lobby } = setup();
+    const res = lobby.create('p0', 's-p0', 'p0', null, 'tictactoe', undefined, null, { size: 6 });
+    if (!res.ok) throw new Error(res.error);
+    for (let i = 1; i < 6; i++) join(lobby, res.value, `p${i}`);
+    lobby.start('p0');
+    const room = res.value.tournament!.entrants.map((p) => lobby.roomOf(p.id)).find((r) => r)!;
+    if (rule === 'setup') withRules(room, { setup: broken });
+    for (const p of [...room.players]) join(lobby, room, p.id);
+    if (rule === 'result') {
+      withRules(room, { result: broken });
+      const { players, turn } = room.state as TicTacToeState;
+      lobby.move(players[turn], { cell: 0 });
+    }
+    const winner = room.match!.winner;
+    expect(room.match).toMatchObject({ winner: expect.any(String), forfeit: false });
+    // The winner has a place in the next round.
+    expect(res.value.tournament!.bracket![1].some((m) => m.a === winner || m.b === winner)).toBe(true);
+  });
+});
+
 describe('sketch & guess', () => {
   const start = () => {
     const hooks = { changed: vi.fn(), streamed: vi.fn(), finished: vi.fn(), closed: vi.fn(), reacted: vi.fn() };

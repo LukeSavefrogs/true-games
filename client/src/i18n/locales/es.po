@@ -477,6 +477,40 @@ msgstr "No hay ninguna partida en curso"
 
 #. js-lingui-explicit-id
 #: ../server/src/lobby.ts
+#: ../shared/src/games/airhockey.ts
+#: ../shared/src/games/battleship.ts
+#: ../shared/src/games/boardrent.ts
+#: ../shared/src/games/briscola.ts
+#: ../shared/src/games/burraco.ts
+#: ../shared/src/games/checkers.ts
+#: ../shared/src/games/chess.ts
+#: ../shared/src/games/domino.ts
+#: ../shared/src/games/drawpass-guess.ts
+#: ../shared/src/games/drawpass.ts
+#: ../shared/src/games/farkle.ts
+#: ../shared/src/games/fivedice.ts
+#: ../shared/src/games/goose.ts
+#: ../shared/src/games/habanero.ts
+#: ../shared/src/games/hangman.ts
+#: ../shared/src/games/kaboo.ts
+#: ../shared/src/games/line4.ts
+#: ../shared/src/games/ludo.ts
+#: ../shared/src/games/memory.ts
+#: ../shared/src/games/mole.ts
+#: ../shared/src/games/papersecrets.ts
+#: ../shared/src/games/rps.ts
+#: ../shared/src/games/rubamazzo.ts
+#: ../shared/src/games/scartino.ts
+#: ../shared/src/games/scopa.ts
+#: ../shared/src/games/solitaire.ts
+#: ../shared/src/games/sudoku.ts
+#: ../shared/src/games/tennis.ts
+#: ../shared/src/games/tictactoe.ts
+msgid "Invalid move"
+msgstr "Jugada no válida"
+
+#. js-lingui-explicit-id
+#: ../server/src/lobby.ts
 msgid "Invalid reaction"
 msgstr "Reacción no válida"
 
@@ -836,39 +870,6 @@ msgstr "La partida ha terminado"
 #: ../shared/src/games/tennis.ts
 msgid "You're not in this game"
 msgstr "No estás en esta partida"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/airhockey.ts
-#: ../shared/src/games/battleship.ts
-#: ../shared/src/games/boardrent.ts
-#: ../shared/src/games/briscola.ts
-#: ../shared/src/games/burraco.ts
-#: ../shared/src/games/checkers.ts
-#: ../shared/src/games/chess.ts
-#: ../shared/src/games/domino.ts
-#: ../shared/src/games/drawpass-guess.ts
-#: ../shared/src/games/drawpass.ts
-#: ../shared/src/games/farkle.ts
-#: ../shared/src/games/fivedice.ts
-#: ../shared/src/games/goose.ts
-#: ../shared/src/games/habanero.ts
-#: ../shared/src/games/hangman.ts
-#: ../shared/src/games/kaboo.ts
-#: ../shared/src/games/line4.ts
-#: ../shared/src/games/ludo.ts
-#: ../shared/src/games/memory.ts
-#: ../shared/src/games/mole.ts
-#: ../shared/src/games/papersecrets.ts
-#: ../shared/src/games/rps.ts
-#: ../shared/src/games/rubamazzo.ts
-#: ../shared/src/games/scartino.ts
-#: ../shared/src/games/scopa.ts
-#: ../shared/src/games/solitaire.ts
-#: ../shared/src/games/sudoku.ts
-#: ../shared/src/games/tennis.ts
-#: ../shared/src/games/tictactoe.ts
-msgid "Invalid move"
-msgstr "Jugada no válida"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/battleship.ts
@@ -16950,6 +16951,14 @@ msgstr "Sin bonus: quien gana debe haber jugado, de media al menos un minuto por
 #: src/tournament/TournamentRoom.tsx
 msgid "Tap a match in progress to watch it."
 msgstr "Toca una partida en curso para verla."
+
+#: src/tournament/TournamentRoom.tsx
+msgid "The game had a problem and the match was decided at random: you win."
+msgstr "La partida tuvo un problema y el duelo se decidió por sorteo: has ganado."
+
+#: src/tournament/TournamentRoom.tsx
+msgid "The game had a problem and the match was decided at random: you lose."
+msgstr "La partida tuvo un problema y el duelo se decidió por sorteo: has perdido."
 
 #: src/tournament/TournamentRoom.tsx
 msgid "Your opponent isn't here: you win the match."
