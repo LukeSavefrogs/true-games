@@ -1,7 +1,7 @@
 import { expect, type Page } from '@playwright/test';
 import { localUrl, SERVERS } from './servers';
 
-/** The server with shorter time limits (SHORT_TIMERS in server.mjs): use it as `baseURL`. */
+/** The server with shorter time limits (SHORT_TIMERS in server.ts): use it as `baseURL`. */
 export const SHORT_TIMERS_URL = localUrl(SERVERS.shortTimers.port);
 
 /**
