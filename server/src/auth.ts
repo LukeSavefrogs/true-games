@@ -183,19 +183,18 @@ const fail = (res: Response, status: number, error: string, params?: MsgParams) 
 
 export const authRouter = express.Router();
 
-// A cap on everything an address sends, on top of the limits above: they don't
-// count what succeeds, e.g. a login, which still costs a scrypt. Reading the
-// account is left out: every page load does it, also from a shared network.
-authRouter.use(
-  rateLimit({
-    windowMs: 15 * MINUTE,
-    limit: 100,
-    // Like ipKey.
-    ipv6Subnet: 64,
-    skip: (req) => req.method === 'GET',
-    handler: (_req, res) => void fail(res, 429, msg('Too many requests: try again in a few minutes')),
-  }),
-);
+/**
+ * A cap on what an address sends to the routes that cost a scrypt or an email,
+ * on top of the limits above, which don't count what succeeds (e.g. a login).
+ * The other routes are left out: players sharing an address would use it up.
+ */
+const cap = rateLimit({
+  windowMs: 15 * MINUTE,
+  limit: 100,
+  // Like ipKey.
+  ipv6Subnet: 64,
+  handler: (_req, res) => void fail(res, 429, msg('Too many requests: try again in a few minutes')),
+});
 authRouter.use(express.json({ limit: '10kb' }));
 
 /** Current account (null for guests). */
@@ -211,7 +210,7 @@ authRouter.get('/me', async (req, res) => {
 });
 
 /** Turns the current guest (and its points) into an account. */
-authRouter.post('/register', async (req, res) => {
+authRouter.post('/register', cap, async (req, res) => {
   const token = bearer(req);
   if (!token) return fail(res, 401, msg('Missing token'));
   const parsed = parse(registerBody, req.body);
@@ -255,7 +254,7 @@ authRouter.post('/register', async (req, res) => {
 });
 
 /** Logs in with username or email; returns a new token for this browser. */
-authRouter.post('/login', async (req, res) => {
+authRouter.post('/login', cap, async (req, res) => {
   const input = parse(loginBody, req.body, msg('Enter your username or email and password'));
   if (!input.ok) return fail(res, 400, input.error);
   const { login, password } = input.data;
@@ -323,7 +322,7 @@ function appUrl(req: Request) {
  * answers ok, so it doesn't reveal which accounts exist; the email is sent
  * after answering, so the response time doesn't either.
  */
-authRouter.post('/forgot', async (req, res) => {
+authRouter.post('/forgot', cap, async (req, res) => {
   const input = parse(forgotBody, req.body, msg('Enter your username or email'));
   if (!input.ok) return fail(res, 400, input.error);
   const { login } = input.data;
@@ -361,7 +360,7 @@ authRouter.post('/reset/check', async (req, res) => {
 });
 
 /** Sets a new password with an emailed token and logs this browser in. */
-authRouter.post('/reset', async (req, res) => {
+authRouter.post('/reset', cap, async (req, res) => {
   const link = parse(tokenBody, req.body);
   if (!link.ok) return fail(res, 400, msg('Invalid or expired link: ask for a new one'));
   const input = parse(passwordBody, req.body);
@@ -417,7 +416,7 @@ async function sendConfirmation(req: Request, userId: string, account: Account, 
 }
 
 /** Confirms the email with the emailed token (no login needed: the link may open on another device). */
-authRouter.post('/verify', async (req, res) => {
+authRouter.post('/verify', cap, async (req, res) => {
   const input = parse(tokenBody, req.body);
   const ip = ipKey(req.ip ?? '');
   if (resetFailures.blocked(ip)) return fail(res, 429, msg('Too many attempts: try again in a few minutes'));

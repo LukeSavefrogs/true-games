@@ -81,13 +81,13 @@ describe('auth limits', () => {
     expect(await login('2001:db8:1:3::1', 'nobody', 'wrong-password')).toBe(401);
   });
 
-  it('caps all the requests of an address, except reading the account', async () => {
+  it('caps the logins of an address, but not its other requests', async () => {
     const ip = '203.0.113.7';
     // Refused before any of the other limits.
     const statuses = await times(101, () => post('login', ip, {}));
     expect(count(statuses, 400)).toBe(100);
     expect(count(statuses, 429)).toBe(1);
-    const headers = { 'x-forwarded-for': ip, authorization: `Bearer ${'a'.repeat(64)}` };
-    expect((await fetch(`${url}/me`, { headers })).status).toBe(200);
+    // Or the session would outlive a logout the player believes done.
+    expect(await post('logout', ip, {})).toBe(200);
   });
 });
