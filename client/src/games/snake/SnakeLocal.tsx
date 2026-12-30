@@ -22,7 +22,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type TouchEv
 import { Choice } from '../../components/ui/Choice';
 import { playSound } from '../../audio';
 import { EndScreen } from '../../components/EndScreen';
-import { dialogOpen } from '../../components/dialogOpen';
+import { gameCovered } from '../../components/dialogOpen';
 import { listNames, tr } from '../../i18n';
 import { reportSolo } from '../../net/solo';
 import {
@@ -278,7 +278,7 @@ function SnakeGame({ speed, record: initialRecord, controls, skin, onControls, o
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const dir = KEYS[e.key.length === 1 ? e.key.toLowerCase() : e.key];
-      if (!isSnakeDir(dir) || e.ctrlKey || e.metaKey || e.altKey || dialogOpen()) return;
+      if (!isSnakeDir(dir) || e.ctrlKey || e.metaKey || e.altKey || gameCovered()) return;
       e.preventDefault();
       turn(dir);
     };
@@ -334,7 +334,7 @@ function SnakeGame({ speed, record: initialRecord, controls, skin, onControls, o
 
   const tick = () => {
     // Stands still while the rules are open or the tab is hidden.
-    if (document.hidden || dialogOpen()) {
+    if (document.hidden || gameCovered()) {
       // A turn right after the pause waits for the clock: the pause isn't play time.
       lastStep.current = null;
       clock.current = setTimeout(() => tickRef.current(), stepMsRef.current);

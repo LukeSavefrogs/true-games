@@ -13,7 +13,7 @@ import { Heart, Pause, Play, Trophy } from 'lucide-react';
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { playSound } from '../../audio';
 import { EndScreen } from '../../components/EndScreen';
-import { dialogOpen } from '../../components/dialogOpen';
+import { gameCovered } from '../../components/dialogOpen';
 import { Button } from '../../components/ui/Button';
 import { Choice } from '../../components/ui/Choice';
 import { tr } from '../../i18n';
@@ -193,7 +193,7 @@ function BrickBreakerGame({ difficulty, record, onScore, onChange }: GameProps) 
     const onHide = () => document.hidden && pauseRef.current();
     document.addEventListener('visibilitychange', onHide);
     // Opening the rules (or any window) pauses the game.
-    const watch = setInterval(() => dialogOpen() && pauseRef.current(), 100);
+    const watch = setInterval(() => gameCovered() && pauseRef.current(), 100);
     return () => {
       document.removeEventListener('visibilitychange', onHide);
       clearInterval(watch);
@@ -228,7 +228,7 @@ function BrickBreakerGame({ difficulty, record, onScore, onChange }: GameProps) 
       key === 'ArrowLeft' || key === 'a' ? -1 : key === 'ArrowRight' || key === 'd' ? 1 : 0;
     const name = (e: KeyboardEvent) => (e.key.length === 1 ? e.key.toLowerCase() : e.key);
     const onKey = (e: KeyboardEvent) => {
-      if (e.ctrlKey || e.metaKey || e.altKey || dialogOpen()) return;
+      if (e.ctrlKey || e.metaKey || e.altKey || gameCovered()) return;
       const key = name(e);
       if (key === 'p' || key === 'Escape') {
         if (pausedRef.current) resumeRef.current();

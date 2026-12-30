@@ -27,7 +27,7 @@ import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPoi
 import { Choice } from '../../components/ui/Choice';
 import { playSound } from '../../audio';
 import { EndScreen } from '../../components/EndScreen';
-import { dialogOpen } from '../../components/dialogOpen';
+import { gameCovered } from '../../components/dialogOpen';
 import { tr } from '../../i18n';
 import { reportSolo } from '../../net/solo';
 import { SaveScope, useSaved } from '../saveLocal';
@@ -288,7 +288,7 @@ function BlocksGame({ level, record, controls, onControls, onScore, onChange }: 
     const s = current.current;
     if (s.over || pausedRef.current || clearingRef.current) return;
     // The rules or another tab pause the game.
-    if (document.hidden || dialogOpen()) {
+    if (document.hidden || gameCovered()) {
       pauseRef.current();
       return;
     }
@@ -438,7 +438,7 @@ function BlocksGame({ level, record, controls, onControls, onScore, onChange }: 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
-      const plain = !(e.ctrlKey || e.metaKey || e.altKey || dialogOpen());
+      const plain = !(e.ctrlKey || e.metaKey || e.altKey || gameCovered());
       if (key === 'Shift') shift.current = plain && (shift.current || !e.repeat);
       else if (!plain || !KEYS[key]) shift.current = false;
       if (!plain) return;
@@ -460,7 +460,7 @@ function BlocksGame({ level, record, controls, onControls, onScore, onChange }: 
     const onKeyUp = (e: KeyboardEvent) => {
       // On release, when it's sure that Shift was pressed for itself.
       if (e.key === 'Shift') {
-        if (shift.current && !dialogOpen()) act('hold');
+        if (shift.current && !gameCovered()) act('hold');
         shift.current = false;
       }
       const a = KEYS[e.key.length === 1 ? e.key.toLowerCase() : e.key];
@@ -498,7 +498,7 @@ function BlocksGame({ level, record, controls, onControls, onScore, onChange }: 
       const box = zone.current?.getBoundingClientRect();
       const y = e.touches[0]?.clientY ?? -1;
       // An open dialog (the rules) scrolls as usual.
-      inZone = !!box && !dialogOpen() && y >= box.top && y <= box.bottom;
+      inZone = !!box && !gameCovered() && y >= box.top && y <= box.bottom;
     };
     const onMove = (e: TouchEvent) => {
       if (inZone && e.cancelable) e.preventDefault();
