@@ -1177,8 +1177,16 @@ describe('drawpass', () => {
     lobby.leave('b');
     expect([room.status, phase()]).toEqual(['playing', 'reveal']);
     expect(room.view('c').gone).toEqual([expect.objectContaining({ id: 'b', name: 'b' })]);
-    // Even without the host the end comes, by itself.
+    // The host away, or gone for good: someone else turns the pages.
+    const next = mode === 'classic' ? { nav: 'next' } : { nav: 'next', at: 0 };
+    expect(lobby.move('c', next)).toMatch(/Only the host/);
+    lobby.disconnect('host', 's-host');
+    expect(room.view('c').state).toMatchObject({ host: 2 });
+    lobby.join('host', 's-host', 'host', null, room.code);
+    expect(room.view('c').state).toMatchObject({ host: 0 });
     lobby.leave('host');
+    expect(room.view('c').state).toMatchObject({ host: 2 });
+    if (mode === 'classic') expect(lobby.move('c', next)).toBeNull();
     expect(room.status).toBe('playing');
     vi.advanceTimersByTime(4 * 60_000);
     expect(room.status).toBe('finished');

@@ -107,6 +107,8 @@ export interface TurnBasedGame<S, M> {
    * player who leads the room, for games where they have a role of their own.
    */
   setup(players: PlayerId[], options?: GameOptions, host?: PlayerId): S;
+  /** The role of `host` in `setup` passes to another player during the game (e.g. the host left). */
+  setHost?(state: S, host: PlayerId): S;
   currentPlayer(state: S): PlayerId | null;
   /** Validates a move from outside (untrusted). */
   checkMove(state: S, move: unknown, player: PlayerId): MoveCheck<M>;
