@@ -1361,7 +1361,15 @@ button.br-dice:focus-visible {
       --awning: 30px;
       --stripe: 20px;
       gap: 0.4rem;
-      padding: 2.4rem 1.4rem 1.1rem;
+      padding: 2.3rem 1.2rem 1rem;
+    }
+    & .br-big-icon {
+      width: 2.2rem;
+      height: 2.2rem;
+    }
+    & .br-big-text {
+      font-size: 1rem;
+      line-height: 1.25;
     }
   }
   /* The dashed line of a coupon, inside the card. */
