@@ -12444,6 +12444,14 @@ msgid "No opponent has cards to discard"
 msgstr "No opponent has cards to discard"
 
 #: src/games/habanero/HabaneroTable.tsx
+msgid "Time's up: you discard the {card}"
+msgstr "Time's up: you discard the {card}"
+
+#: src/games/habanero/HabaneroTable.tsx
+msgid "Time's up: {name} discards the {card}"
+msgstr "Time's up: {name} discards the {card}"
+
+#: src/games/habanero/HabaneroTable.tsx
 msgid "You spit: the card is cancelled!"
 msgstr "You spit: the card is cancelled!"
 
