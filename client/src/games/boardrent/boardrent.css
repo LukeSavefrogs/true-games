@@ -1430,6 +1430,12 @@ button.br-dice:focus-visible {
   /* Contracts are cards of the shop, with a thin scalloped edge: cream by night too. */
   & .br-deed {
     color-scheme: light;
+    /* Set again here: the build turns light-dark() into values that a new color-scheme doesn't change. */
+    --text: var(--ink);
+    --br-paper: #fff8f0;
+    --br-line: var(--caramel);
+    --br-house: #357a53;
+    --br-hotel: #b0486a;
     position: relative;
     padding: 9px;
     border: 0;
