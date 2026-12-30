@@ -1600,9 +1600,12 @@ describe('a game whose rules fail', () => {
 
   it('logs only the first bad moves of a room', () => {
     const { lobby } = setup();
-    failing(lobby, { checkMove: broken });
+    const room = failing(lobby, { checkMove: broken, isOut: broken });
     for (let i = 0; i < 50; i++) lobby.move('host', { cell: 0 });
     expect(console.error).toHaveBeenCalledTimes(10);
+    // The other errors are never left out.
+    lobby.leave(room.players[1].id);
+    expect(vi.mocked(console.error).mock.calls.length).toBeGreaterThan(10);
   });
 
   it.each(['result', 'setup'])('decides a tournament match by lot if %s fails, so the others go on', (rule) => {

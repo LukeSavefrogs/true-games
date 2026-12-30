@@ -221,8 +221,8 @@ interface Player extends PlayerLook {
   reactedAt?: number;
 }
 
-/** Errors of the rules logged for each room. */
-const MAX_LOGGED_FAILURES = 10;
+/** Moves that break the rules logged for each room: a player can send the same one over and over. */
+const MAX_LOGGED_MOVES = 10;
 
 export class Room {
   players: Player[] = [];
@@ -233,8 +233,8 @@ export class Room {
   /** Points of the last finished game, by player. */
   awarded: Record<PlayerId, number> | null = null;
   round = 0;
-  /** How many times its rules failed. */
-  failures = 0;
+  /** How many moves its rules failed on. */
+  badMoves = 0;
   /** Active time of the current game, for points and play time. */
   clock = new GameClock();
   /** Pending game deadline (e.g. a turn time limit). */
@@ -939,7 +939,9 @@ export class Lobby {
         return { ...checked, state, isStatus: !!room.game.isStatus?.(checked.move) };
       },
       invalid,
+      room.badMoves >= MAX_LOGGED_MOVES,
     );
+    if (check === invalid) room.badMoves++;
     if (!check.ok) return check.error;
     room.state = check.state;
     if (!check.isStatus) {
@@ -1168,12 +1170,11 @@ export class Lobby {
   }
 
   /** Runs `step`, where the rules of a game may fail: it is logged, and gives `fallback`. */
-  private attempt<T>(room: Room, step: () => T, fallback: T): T {
+  private attempt<T>(room: Room, step: () => T, fallback: T, quiet = false): T {
     try {
       return step();
     } catch (e) {
-      // A player can send the same bad move over and over.
-      if (++room.failures <= MAX_LOGGED_FAILURES) console.error(`${room.gameId} failed in room ${room.code}`, e);
+      if (!quiet) console.error(`${room.gameId} failed in room ${room.code}`, e);
       return fallback;
     }
   }
