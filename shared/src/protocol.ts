@@ -279,6 +279,8 @@ export interface ClientToServer {
    * purpose: from any tab. Without, the player's seat in another tab is kept.
    */
   'room:leave': (p?: { code: string }) => void;
+  /** Leaves the started tournament of room `code` for good, on purpose: the next match is lost. */
+  'tournament:leave': (p: { code: string }, ack: (r: Ack) => void) => void;
   /** Whether the player would lose something by giving up their seats: a game, a marathon or a tournament under way. */
   'room:stake': (ack: (r: Ack<{ atStake: boolean }>) => void) => void;
   /** The host changes the rule variants (not during the game). */
@@ -366,6 +368,8 @@ export interface ClientToServer {
 export interface AwayGame {
   code: string;
   gameId: GameId | null;
+  /** Between two matches of a tournament the player is still in: `code` is the one of its bracket. */
+  tournament?: true;
 }
 
 export interface ServerToClient {

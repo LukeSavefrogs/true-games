@@ -2,7 +2,8 @@ import { stillIn, type AwayGame, type GameId, type PlayerId, type RoomView } fro
 import { useSyncExternalStore } from 'react';
 import { accountFailed, beforeSwitchingPlayer, currentAccount, subscribeAccount } from './account';
 import { setPlaying } from './friends';
-import { connectOnce, leaveRoom, request, socket } from './socket';
+import { tError } from '../i18n';
+import { connectOnce, leaveRoom, quitTournament, request, socket } from './socket';
 
 /*
  * The online room you are in, kept while you look at other pages (e.g. the
@@ -54,7 +55,12 @@ function subscribe(listener: () => void) {
 export const currentActiveGame = () => state;
 export const useActiveGame = () => useSyncExternalStore(subscribe, () => state);
 
+/** Your game with no tab open on it (e.g. you closed it), as told by the server. */
+let away: AwayGame | null = null;
+
 export function setActiveGame(next: ActiveGame | null) {
+  // Out of a tournament match, there is still its bracket to go back to.
+  if (!next && away?.tournament && you) next = { code: away.code, gameId: away.gameId, me: you, tournament: true };
   if (JSON.stringify(state) === JSON.stringify(next)) return;
   state = next;
   if (next) sessionStorage.setItem(KEY, JSON.stringify(next));
@@ -128,8 +134,6 @@ export function forgetLostSeat(code: string) {
   if (state?.code === code) setActiveGame(null);
 }
 
-/** Your game with no tab open on it (e.g. you closed it), as told by the server. */
-let away: AwayGame | null = null;
 export const currentAwayGame = () => away;
 export const useAwayGame = () => useSyncExternalStore(subscribe, () => away);
 
@@ -139,18 +143,48 @@ function setAway(next: AwayGame | null) {
   for (const l of listeners) l();
 }
 // On connecting the server says it again, if there is one.
-socket.on('connect', () => setAway(null));
-socket.on('game:away', setAway);
+let connecting = false;
+socket.on('connect', () => {
+  connecting = true;
+  setAway(null);
+});
+socket.on('game:away', (game) => {
+  setAway(game);
+  // Remembered like a room you are in: there is no seat, but still a bracket to go back to.
+  if (game?.tournament && (!state || state.tournament)) setActiveGame(null);
+  else if (!game && state?.tournament && !fallback) {
+    // Just updated, the server may not have the tournament yet: it says so once it does.
+    const wait = connecting ? updatedAt + UPDATE_MS - Date.now() : 0;
+    if (wait > 0) setTimeout(forgetBracket, wait);
+    else forgetBracket();
+  }
+  connecting = false;
+});
+
+/** Out of the tournament, even if this tab missed the news. */
+function forgetBracket() {
+  if (!away && state?.tournament && !fallback) setActiveGame(null);
+}
 
 /** Leaves your room on purpose, even in the middle of a game. */
 export function leaveGame(code: string) {
-  setActiveGame(null);
+  // After a tournament match, the bracket is still there to go back to.
+  if (state?.code === code) setActiveGame(null);
   leaveRoom(code);
+}
+
+/** Leaves a started tournament for good. Returns an error if the server didn't hear it: you are still in. */
+export async function leaveTournament(code: string): Promise<string | null> {
+  const res = await request((s) => s.emitWithAck('tournament:leave', { code }));
+  if (!res.ok) return tError(res);
+  if (away?.tournament) setAway(null);
+  if (state?.code === code) setActiveGame(null);
+  return null;
 }
 
 /** Drops what this tab holds in a room it isn't in anymore (e.g. as a spectator); your own room is kept. */
 export function leaveIdleRoom() {
-  if (!state) leaveRoom();
+  if (!state || state.tournament) leaveRoom();
 }
 
 /** Whether you are a guest: signing in replaces you for good. */
@@ -169,6 +203,13 @@ export async function signInEndsGame(): Promise<boolean> {
 
 // Signing out keeps a game, to go back to it by signing in again; a waiting room isn't worth a taken seat.
 beforeSwitchingPlayer(() => {
-  if (state && ((isGuest() && state.me === you) || !underWay())) leaveGame(state.code);
+  if (state && ((isGuest() && state.me === you) || !underWay())) {
+    // Sent right away: after the switch it would be someone else leaving.
+    if (state.tournament) {
+      quitTournament(state.code);
+      setAway(null);
+    }
+    leaveGame(state.code);
+  }
   you = null;
 });

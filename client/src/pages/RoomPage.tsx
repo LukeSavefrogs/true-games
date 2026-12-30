@@ -35,6 +35,7 @@ import {
   forgetLostSeat,
   leaveGame,
   leaveIdleRoom,
+  leaveTournament,
   setActiveGame,
 } from '../net/activeGame';
 import { shareRoom } from '../net/share';
@@ -115,7 +116,9 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   // Leaving a tournament match before it's decided loses it, also between its games.
   // Leaving the bracket while still in the tournament loses the next one.
   const competing = !!me && !!room?.tournament && stillIn(room.tournament, me);
-  const binding = playing || competing || (!!me && !!room?.match && !room.match.winner);
+  // Until the page changes: once out, the guard would go back by itself, over the way out.
+  const [leaving, setLeaving] = useState(false);
+  const binding = leaving || playing || competing || (!!me && !!room?.match && !room.match.winner);
   // Kept while you look at other pages, to come back here; dropped once you
   // are no longer in the room (or can't get back in).
   const gameId = room?.gameId;
@@ -168,8 +171,19 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   // Some games show the last move first (e.g. a reveal), then the end screen.
   const { shown: ended, onBusy } = useEndShown(!!room?.result, findOnlineGame(room?.gameId)?.endDelayMs);
 
-  function exit() {
+  const [leaveError, setLeaveError] = useState<string | null>(null);
+
+  async function exit() {
     setConfirmLeave(false);
+    setLeaveError(null);
+    if (competing) {
+      setLeaving(true);
+      const failed = await leaveTournament(code);
+      if (failed) {
+        setLeaving(false);
+        return setLeaveError(failed);
+      }
+    }
     // Not in this room (e.g. it wasn't found): don't leave a game elsewhere.
     if (me) leaveGame(code);
     else leaveIdleRoom();
@@ -451,7 +465,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
 
         {end}
 
-        {error && <p className="error">{error}</p>}
+        {(error ?? leaveError) && <p className="error">{error ?? leaveError}</p>}
 
         <LeaveGameDialog
           open={confirmLeave && binding}

@@ -558,29 +558,29 @@ export class Lobby {
   }
 
   /** The tournament under way that the player is still in. */
-  private tournamentOf(playerId: PlayerId): RoomTournament | null {
-    for (const { tournament: t } of this.rooms.values()) {
-      if (t && stillIn(t, playerId)) return t;
+  private hubOf(playerId: PlayerId): Room | null {
+    for (const room of this.rooms.values()) {
+      if (room.tournament && stillIn(room.tournament, playerId)) return room;
     }
     return null;
   }
 
   /** Refuses another game to who is still in a tournament: their next match would pull them out of it. */
   private competing(playerId: PlayerId): string | null {
-    return this.tournamentOf(playerId) ? msg("You're still in a tournament") : null;
+    return this.hubOf(playerId) ? msg("You're still in a tournament") : null;
   }
 
   /** Whether `giveUp` would lose the player something. */
   atStake(playerId: PlayerId): boolean {
     const room = this.playerRoom.get(playerId);
-    const t = this.tournamentOf(playerId);
+    const t = this.hubOf(playerId)?.tournament;
     return (!!room && this.underWay(room)) || !!t;
   }
 
   /** The player can't come back (e.g. a guest who logged in): frees their seat, and forfeits their tournament. */
   giveUp(playerId: PlayerId) {
     this.leave(playerId);
-    const t = this.tournamentOf(playerId);
+    const t = this.hubOf(playerId)?.tournament;
     if (t) t.quit = [...(t.quit ?? []), playerId];
   }
 
@@ -707,13 +707,10 @@ export class Lobby {
    * With `tab`, only if that tab holds the seat: the player's other tabs and
    * devices, open on other pages, don't take them out of their room. With
    * the room's `code` (untrusted) they leave it on purpose, from any tab: the
-   * only way out of a tournament match, since it means losing it. The code of
-   * a started tournament is the way out of all of it.
+   * only way out of a tournament match, since it means losing it.
    */
   leave(playerId: PlayerId, tab?: string | null, code?: unknown) {
     if (this.frozen) return;
-    const hub = typeof code === 'string' ? this.rooms.get(code) : undefined;
-    if (hub?.tournament && stillIn(hub.tournament, playerId)) return this.withdraw(hub, playerId);
     const room = this.playerRoom.get(playerId);
     if (!room) return;
     const undecided = !!room.match && !room.match.winner;
@@ -722,12 +719,17 @@ export class Lobby {
   }
 
   /** Leaves a started tournament on purpose, from its bracket: their match, or the next one, is lost. */
-  private withdraw(hub: Room, playerId: PlayerId) {
-    const t = hub.tournament!;
+  withdraw(playerId: PlayerId, code: unknown): string | null {
+    if (this.frozen) return UPDATING;
+    const hub = typeof code === 'string' ? this.rooms.get(code) : undefined;
+    const t = hub?.tournament;
+    // Out already: nothing to lose.
+    if (!t || !stillIn(t, playerId)) return null;
     const room = this.playerRoom.get(playerId);
     t.quit = [...(t.quit ?? []), playerId];
     if (room?.match?.tournament === hub.code) this.removePlayer(room, playerId);
     this.changed(hub);
+    return null;
   }
 
   /**
@@ -1149,7 +1151,9 @@ export class Lobby {
     const w = champion(t.bracket);
     if (w) {
       const played = t.played[w] ?? { games: 0, seconds: 0 };
-      t.outcome = { winner: w, bonus: tournamentBonus(t.size, played.games, played.seconds) };
+      // Both finalists may have left: one still wins, but for nothing.
+      const bonus = t.quit?.includes(w) ? 0 : tournamentBonus(t.size, played.games, played.seconds);
+      t.outcome = { winner: w, bonus };
       hub.status = 'finished';
       const name = t.entrants.find((p) => p.id === w)?.name ?? 'Player';
       if (t.outcome.bonus > 0) this.hooks.tournamentWon?.(hub, w, name, t.outcome.bonus);
@@ -1335,10 +1339,17 @@ export class Lobby {
     );
   }
 
-  /** The game a player can go back to: under way, with none of their tabs in it. */
+  /**
+   * The game a player can go back to: under way, with none of their tabs in it. Between two matches
+   * of a tournament, its bracket.
+   */
   awayGame(playerId: PlayerId): AwayGame | null {
     const room = this.playerRoom.get(playerId);
-    if (!room || room.player(playerId)?.socketId !== null || !this.underWay(room)) return null;
+    if (!room || !this.underWay(room)) {
+      const hub = this.hubOf(playerId);
+      return hub && { code: hub.code, gameId: hub.gameId, tournament: true };
+    }
+    if (room.player(playerId)?.socketId !== null) return null;
     return { code: room.code, gameId: room.status === 'playing' ? room.gameId : null };
   }
 

@@ -24,9 +24,11 @@ vi.mock('./socket', () => ({
     },
   },
   leaveRoom: (code?: string) => fake.left.push(code),
+  quitTournament: (code: string) => fake.left.push(`tournament ${code}`),
   connectOnce: () => fake.connects++,
   request: async () => (fake.stake === null ? { ok: false, error: '' } : { ok: true, atStake: fake.stake }),
 }));
+vi.mock('../i18n', () => ({ tError: (res: { error: string }) => res.error }));
 vi.mock('./account', () => ({
   beforeSwitchingPlayer: (listener: () => void) => (fake.switchPlayer = listener),
   currentAccount: () => fake.account,
@@ -262,4 +264,73 @@ it('keeps the bracket of a tournament you are still in, also without a seat', ()
   expect(fake.playing).toBe(true);
   update({ status: 'playing', players: [], tournament: { ...tournament, quit: ['me'] } });
   expect(game.currentActiveGame()).toBeNull();
+});
+
+const bracket = { code: 'HUBB', gameId: 'tictactoe', tournament: true };
+
+it('goes back to the bracket after a won match, until the server says you are out', () => {
+  seat('ABCD');
+  game.setActiveGame(playing);
+  update({ status: 'finished', match: { winner: 'me' } as RoomView['match'] });
+  fake.handlers['game:away'](bracket);
+  // First its result, then the bracket.
+  expect(game.currentActiveGame()).toMatchObject({ code: 'ABCD', over: true });
+  game.setActiveGame(null);
+  expect(game.currentActiveGame()).toEqual({ ...bracket, me: 'me' });
+  expect(fake.playing).toBe(true);
+  // Leaving the page of the match keeps the bracket.
+  game.leaveGame('ABCD');
+  expect(game.currentActiveGame()).toMatchObject({ code: 'HUBB' });
+  // Out while this tab wasn't connected.
+  fake.handlers.connect(undefined);
+  seat(null);
+  fake.handlers['game:away'](null);
+  expect(game.currentActiveGame()).toBeNull();
+  expect(fake.playing).toBe(false);
+});
+
+it('leaves a tournament only once the server knows', async () => {
+  seat(null);
+  fake.handlers['game:away'](bracket);
+  expect(await game.leaveTournament('HUBB')).not.toBeNull();
+  expect(game.currentActiveGame()).toMatchObject({ code: 'HUBB' });
+  fake.stake = true;
+  expect(await game.leaveTournament('HUBB')).toBeNull();
+  expect(game.currentActiveGame()).toBeNull();
+});
+
+it('a guest who signs in leaves the tournament', () => {
+  seat(null, 'me');
+  fake.handlers['game:away'](bracket);
+  fake.switchPlayer();
+  expect(fake.left).toContain('tournament HUBB');
+  expect(game.currentActiveGame()).toBeNull();
+});
+
+it('after an update waits for the tournament to be back, but believes who says you are out', () => {
+  vi.useFakeTimers();
+  const reconnect = () => {
+    fake.handlers['server:restarting'](undefined);
+    fake.handlers.connect(undefined);
+    seat(null);
+    fake.handlers['game:away'](null);
+  };
+  seat(null);
+  fake.handlers['game:away'](bracket);
+  reconnect();
+  expect(game.currentActiveGame()).toMatchObject({ code: 'HUBB' });
+  // Back in time: it stays, until you are out.
+  fake.handlers['game:away'](bracket);
+  vi.advanceTimersByTime(3 * 60_000);
+  expect(game.currentActiveGame()).toMatchObject({ code: 'HUBB' });
+  reconnect();
+  fake.handlers['game:away'](bracket);
+  fake.handlers['game:away'](null);
+  expect(game.currentActiveGame()).toBeNull();
+  // Never back.
+  fake.handlers['game:away'](bracket);
+  reconnect();
+  vi.advanceTimersByTime(3 * 60_000);
+  expect(game.currentActiveGame()).toBeNull();
+  vi.useRealTimers();
 });

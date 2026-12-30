@@ -1377,12 +1377,14 @@ describe('tournaments', () => {
     lobby.leave(bye, 'tab', other.code);
     expect(lobby.atStake(bye)).toBe(true);
     hooks.changed.mockClear();
-    lobby.leave(bye, 'tab', hub.code);
+    expect(lobby.awayGame(bye)).toMatchObject({ code: hub.code, tournament: true });
+    expect(lobby.withdraw(bye, hub.code)).toBeNull();
+    expect(lobby.awayGame(bye)).toBeNull();
     expect(hooks.changed).toHaveBeenCalledWith(hub);
     expect(hub.view(bye).tournament!.quit).toEqual([bye]);
     expect(join(lobby, other, bye).ok).toBe(true);
     // With a match open, it's that one that is lost.
-    lobby.leave(playing, 'tab', hub.code);
+    lobby.withdraw(playing, hub.code);
     expect(first.match).toMatchObject({ winner: first.players[0].id, forfeit: true });
     for (const room of open(lobby, hub)) lobby.leave(room.players[0].id);
     vi.advanceTimersByTime(10_000);
@@ -1390,6 +1392,35 @@ describe('tournaments', () => {
     expect(match).toMatchObject({ forfeit: true });
     expect(match.winner).not.toBe(bye);
     expect(lobby.roomOf(bye)).toBe(other);
+  });
+
+  it('leads back to the bracket after a match, and pays nobody if both finalists leave', () => {
+    const { lobby, hub, hooks } = tournament();
+    lobby.start('p0');
+    const playRound = () =>
+      open(lobby, hub).map((room) => {
+        arrive(lobby, room);
+        expect(lobby.awayGame(room.players[0].id)).toBeNull();
+        playTicTacToe(lobby, room);
+        return room.match!.winner!;
+      });
+    playRound();
+    vi.advanceTimersByTime(10_000);
+    const winners = playRound();
+    expect(winners).toHaveLength(2);
+    expect(lobby.awayGame(winners[0])).toMatchObject({ code: hub.code, tournament: true });
+    for (const w of winners) expect(lobby.withdraw(w, hub.code)).toBeNull();
+    vi.advanceTimersByTime(10_000);
+    expect(hub.tournament!.outcome).toMatchObject({ bonus: 0 });
+    expect(hooks.tournamentWon).not.toHaveBeenCalled();
+  });
+
+  it('says that nobody left while the server is being updated', () => {
+    const { lobby, hub } = tournament();
+    lobby.start('p0');
+    lobby.freeze();
+    expect(lobby.withdraw('p0', hub.code)).not.toBeNull();
+    expect(hub.tournament!.quit ?? []).toEqual([]);
   });
 
   it('gives up the match being played', () => {
