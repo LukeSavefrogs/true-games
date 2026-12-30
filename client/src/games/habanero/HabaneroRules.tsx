@@ -80,7 +80,7 @@ export function HabaneroRules() {
                 <span>
                   <b>{tr(CARDS[kind].name)}</b>: {tr(CARDS[kind].text)}
                   {kind === 'flame' &&
-                    ` ${t`Whoever gets it can draw, cancel it with a Spit or raise with another High Flame: they choose another player, who has to draw 2 more cards. If the raise is cancelled, the flame goes back to whoever raised.`}`}
+                    ` ${t`If you had turns left from one of these cards, they add up. Then play goes on from the player you chose.`}`}
                   {kind === 'hand' && ` ${t`If they don't have it, nothing happens.`}`}
                   {kind === 'garlic' && ` ${t`The discarded cards have no effect.`}`}
                 </span>

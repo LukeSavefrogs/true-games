@@ -3896,11 +3896,6 @@ msgstr "You don't have to discard a card"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/habanero.ts
-msgid "Choose an opponent who is still in the game"
-msgstr "Choose an opponent who is still in the game"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/habanero.ts
 msgid "Wait for the card played to take effect"
 msgstr "Wait for the card played to take effect"
 
@@ -3908,6 +3903,11 @@ msgstr "Wait for the card played to take effect"
 #: ../shared/src/games/habanero.ts
 msgid "This card isn't played like that"
 msgstr "This card isn't played like that"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/habanero.ts
+msgid "Choose an opponent who is still in the game"
+msgstr "Choose an opponent who is still in the game"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/habanero.ts
@@ -11686,7 +11686,6 @@ msgid "You need at least {entry} points in one turn to get on the board"
 msgstr "You need at least {entry} points in one turn to get on the board"
 
 #: src/games/farkle/FarkleTable.tsx
-#: src/games/habanero/HabaneroTable.tsx
 msgid "Roll again"
 msgstr "Roll again"
 
@@ -12279,8 +12278,8 @@ msgid "High Flame"
 msgstr "High Flame"
 
 #: src/games/habanero/HabaneroCard.tsx
-msgid "Make a player of your choice draw 2 cards."
-msgstr "Make a player of your choice draw 2 cards."
+msgid "End your turn. A player of your choice plays 2 turns."
+msgstr "End your turn. A player of your choice plays 2 turns."
 
 #: src/games/habanero/HabaneroCard.tsx
 msgid "Hand in the Pot"
@@ -12328,8 +12327,8 @@ msgid "Change opponent"
 msgstr "Change opponent"
 
 #: src/games/habanero/HabaneroPick.tsx
-msgid "Who has to draw {n} cards?"
-msgstr "Who has to draw {n} cards?"
+msgid "Who do you pass the turns to?"
+msgstr "Who do you pass the turns to?"
 
 #: src/games/habanero/HabaneroPick.tsx
 msgid "Who do you ask for a card?"
@@ -12372,8 +12371,8 @@ msgid "With <0>{many} players or more</0> the deck is bigger and also has three 
 msgstr "With <0>{many} players or more</0> the deck is bigger and also has three new cards:"
 
 #: src/games/habanero/HabaneroRules.tsx
-msgid "Whoever gets it can draw, cancel it with a Spit or raise with another High Flame: they choose another player, who has to draw 2 more cards. If the raise is cancelled, the flame goes back to whoever raised."
-msgstr "Whoever gets it can draw, cancel it with a Spit or raise with another High Flame: they choose another player, who has to draw 2 more cards. If the raise is cancelled, the flame goes back to whoever raised."
+msgid "If you had turns left from one of these cards, they add up. Then play goes on from the player you chose."
+msgstr "If you had turns left from one of these cards, they add up. Then play goes on from the player you chose."
 
 #: src/games/habanero/HabaneroRules.tsx
 msgid "If they don't have it, nothing happens."
@@ -12406,18 +12405,6 @@ msgstr "You play {card} against {target}"
 #: src/games/habanero/HabaneroTable.tsx
 msgid "{name} plays {card} against {target}"
 msgstr "{name} plays {card} against {target}"
-
-#: src/games/habanero/HabaneroTable.tsx
-msgid "{name} raises the High Flame against you: {n} cards"
-msgstr "{name} raises the High Flame against you: {n} cards"
-
-#: src/games/habanero/HabaneroTable.tsx
-msgid "You raise the High Flame against {target}: {n} cards"
-msgstr "You raise the High Flame against {target}: {n} cards"
-
-#: src/games/habanero/HabaneroTable.tsx
-msgid "{name} raises the High Flame against {target}: {n} cards"
-msgstr "{name} raises the High Flame against {target}: {n} cards"
 
 #: src/games/habanero/HabaneroTable.tsx
 msgid "You steal {card} from {target}"
@@ -12480,12 +12467,12 @@ msgid "{name} fasts: no drawing"
 msgstr "{name} fasts: no drawing"
 
 #: src/games/habanero/HabaneroTable.tsx
-msgid "You Taste It! Now you must play {n} turns"
-msgstr "You Taste It! Now you must play {n} turns"
+msgid "{card}! Now you must play {n} turns"
+msgstr "{card}! Now you must play {n} turns"
 
 #: src/games/habanero/HabaneroTable.tsx
-msgid "You Taste It! {name} must play {n} turns"
-msgstr "You Taste It! {name} must play {n} turns"
+msgid "{card}! {name} must play {n} turns"
+msgstr "{card}! {name} must play {n} turns"
 
 #: src/games/habanero/HabaneroTable.tsx
 msgid "You look at the top cards of the deck to reorder them"
@@ -12548,10 +12535,6 @@ msgid "You draw: {card}"
 msgstr "You draw: {card}"
 
 #: src/games/habanero/HabaneroTable.tsx
-msgid "{name} draws {n} cards"
-msgstr "{name} draws {n} cards"
-
-#: src/games/habanero/HabaneroTable.tsx
 #: src/games/scartino/ScartinoTable.tsx
 msgid "{name} draws a card"
 msgstr "{name} draws a card"
@@ -12601,14 +12584,6 @@ msgstr "{name}: {card}. You have no Spit: let it pass"
 #: src/games/habanero/HabaneroTable.tsx
 msgid "{card} is about to take effect: waiting for {names}"
 msgstr "{card} is about to take effect: waiting for {names}"
-
-#: src/games/habanero/HabaneroTable.tsx
-msgid "High Flame! You have to draw {n} cards, unless you answer"
-msgstr "High Flame! You have to draw {n} cards, unless you answer"
-
-#: src/games/habanero/HabaneroTable.tsx
-msgid "High Flame: {name} has to draw {n} cards or answer…"
-msgstr "High Flame: {name} has to draw {n} cards or answer…"
 
 #: src/games/habanero/HabaneroTable.tsx
 msgid "Garlic Clove! Choose a card to discard: it will have no effect"
@@ -12739,14 +12714,6 @@ msgstr "Spit!"
 #: src/games/habanero/HabaneroTable.tsx
 msgid "Let it pass"
 msgstr "Let it pass"
-
-#: src/games/habanero/HabaneroTable.tsx
-msgid "Draw {n} cards"
-msgstr "Draw {n} cards"
-
-#: src/games/habanero/HabaneroTable.tsx
-msgid "Raise (+{n})"
-msgstr "Raise (+{n})"
 
 #: src/games/habanero/HabaneroTable.tsx
 msgid "Draw and end your turn"

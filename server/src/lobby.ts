@@ -173,9 +173,9 @@ const NO_LOOK: PlayerLook = { avatar: null, frame: null };
 /**
  * Format of the saved rooms. Raise it when an update changes what is inside them in a way the new
  * rules can't read (e.g. a renamed game or card): the rooms of the old server are then dropped.
- * 2: English internal names.
+ * 2: English internal names. 3: Habanero without the phase of the High Flame.
  */
-export const SNAPSHOT_VERSION = 2;
+export const SNAPSHOT_VERSION = 3;
 
 /**
  * A room saved when the server shuts down (e.g. a deploy), to be restored

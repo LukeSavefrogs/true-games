@@ -3895,11 +3895,6 @@ msgstr "Non devi scartare nessuna carta"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/habanero.ts
-msgid "Choose an opponent who is still in the game"
-msgstr "Scegli un avversario ancora in gioco"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/habanero.ts
 msgid "Wait for the card played to take effect"
 msgstr "Aspetta che la carta giocata faccia effetto"
 
@@ -3907,6 +3902,11 @@ msgstr "Aspetta che la carta giocata faccia effetto"
 #: ../shared/src/games/habanero.ts
 msgid "This card isn't played like that"
 msgstr "Questa carta non si gioca così"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/habanero.ts
+msgid "Choose an opponent who is still in the game"
+msgstr "Scegli un avversario ancora in gioco"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/habanero.ts
@@ -11685,7 +11685,6 @@ msgid "You need at least {entry} points in one turn to get on the board"
 msgstr "Per entrare in gioco servono almeno {entry} punti in un turno"
 
 #: src/games/farkle/FarkleTable.tsx
-#: src/games/habanero/HabaneroTable.tsx
 msgid "Roll again"
 msgstr "Rilancia"
 
@@ -12278,8 +12277,8 @@ msgid "High Flame"
 msgstr "Fiamma Alta"
 
 #: src/games/habanero/HabaneroCard.tsx
-msgid "Make a player of your choice draw 2 cards."
-msgstr "Fai pescare 2 carte a un giocatore a tua scelta."
+msgid "End your turn. A player of your choice plays 2 turns."
+msgstr "Chiudi il turno. Un giocatore a tua scelta gioca 2 turni."
 
 #: src/games/habanero/HabaneroCard.tsx
 msgid "Hand in the Pot"
@@ -12327,8 +12326,8 @@ msgid "Change opponent"
 msgstr "Cambia avversario"
 
 #: src/games/habanero/HabaneroPick.tsx
-msgid "Who has to draw {n} cards?"
-msgstr "Chi deve pescare {n} carte?"
+msgid "Who do you pass the turns to?"
+msgstr "A chi passi i turni?"
 
 #: src/games/habanero/HabaneroPick.tsx
 msgid "Who do you ask for a card?"
@@ -12371,8 +12370,8 @@ msgid "With <0>{many} players or more</0> the deck is bigger and also has three 
 msgstr "Da <0>{many} giocatori in su</0> il mazzo è più grande e ha anche tre carte nuove:"
 
 #: src/games/habanero/HabaneroRules.tsx
-msgid "Whoever gets it can draw, cancel it with a Spit or raise with another High Flame: they choose another player, who has to draw 2 more cards. If the raise is cancelled, the flame goes back to whoever raised."
-msgstr "Chi la riceve può pescare, annullarla con uno Sputa o rilanciare con un’altra Fiamma Alta: sceglie un altro giocatore, che deve pescare 2 carte in più. Se il rilancio viene annullato, la fiamma torna a chi ha rilanciato."
+msgid "If you had turns left from one of these cards, they add up. Then play goes on from the player you chose."
+msgstr "Se ti restavano turni da una di queste carte, si sommano. Poi si continua dal giocatore scelto."
 
 #: src/games/habanero/HabaneroRules.tsx
 msgid "If they don't have it, nothing happens."
@@ -12405,18 +12404,6 @@ msgstr "Tu giochi {card} contro {target}"
 #: src/games/habanero/HabaneroTable.tsx
 msgid "{name} plays {card} against {target}"
 msgstr "{name} gioca {card} contro {target}"
-
-#: src/games/habanero/HabaneroTable.tsx
-msgid "{name} raises the High Flame against you: {n} cards"
-msgstr "{name} rilancia la Fiamma Alta contro di te: {n} carte"
-
-#: src/games/habanero/HabaneroTable.tsx
-msgid "You raise the High Flame against {target}: {n} cards"
-msgstr "Tu rilanci la Fiamma Alta contro {target}: {n} carte"
-
-#: src/games/habanero/HabaneroTable.tsx
-msgid "{name} raises the High Flame against {target}: {n} cards"
-msgstr "{name} rilancia la Fiamma Alta contro {target}: {n} carte"
 
 #: src/games/habanero/HabaneroTable.tsx
 msgid "You steal {card} from {target}"
@@ -12479,12 +12466,12 @@ msgid "{name} fasts: no drawing"
 msgstr "{name} digiuna: niente pesca"
 
 #: src/games/habanero/HabaneroTable.tsx
-msgid "You Taste It! Now you must play {n} turns"
-msgstr "Assaggia tu! Ora devi giocare {n} turni"
+msgid "{card}! Now you must play {n} turns"
+msgstr "{card}! Ora devi giocare {n} turni"
 
 #: src/games/habanero/HabaneroTable.tsx
-msgid "You Taste It! {name} must play {n} turns"
-msgstr "Assaggia tu! {name} deve giocare {n} turni"
+msgid "{card}! {name} must play {n} turns"
+msgstr "{card}! {name} deve giocare {n} turni"
 
 #: src/games/habanero/HabaneroTable.tsx
 msgid "You look at the top cards of the deck to reorder them"
@@ -12547,10 +12534,6 @@ msgid "You draw: {card}"
 msgstr "Peschi: {card}"
 
 #: src/games/habanero/HabaneroTable.tsx
-msgid "{name} draws {n} cards"
-msgstr "{name} pesca {n} carte"
-
-#: src/games/habanero/HabaneroTable.tsx
 #: src/games/scartino/ScartinoTable.tsx
 msgid "{name} draws a card"
 msgstr "{name} pesca una carta"
@@ -12600,14 +12583,6 @@ msgstr "{name}: {card}. Non hai uno Sputa: lasciala passare"
 #: src/games/habanero/HabaneroTable.tsx
 msgid "{card} is about to take effect: waiting for {names}"
 msgstr "{card} sta per fare effetto: aspetta {names}"
-
-#: src/games/habanero/HabaneroTable.tsx
-msgid "High Flame! You have to draw {n} cards, unless you answer"
-msgstr "Fiamma Alta! Devi pescare {n} carte, se non rispondi"
-
-#: src/games/habanero/HabaneroTable.tsx
-msgid "High Flame: {name} has to draw {n} cards or answer…"
-msgstr "Fiamma Alta: {name} deve pescare {n} carte o rispondere…"
 
 #: src/games/habanero/HabaneroTable.tsx
 msgid "Garlic Clove! Choose a card to discard: it will have no effect"
@@ -12738,14 +12713,6 @@ msgstr "Sputa!"
 #: src/games/habanero/HabaneroTable.tsx
 msgid "Let it pass"
 msgstr "Lascia passare"
-
-#: src/games/habanero/HabaneroTable.tsx
-msgid "Draw {n} cards"
-msgstr "Pesca {n} carte"
-
-#: src/games/habanero/HabaneroTable.tsx
-msgid "Raise (+{n})"
-msgstr "Rilancia (+{n})"
 
 #: src/games/habanero/HabaneroTable.tsx
 msgid "Draw and end your turn"
