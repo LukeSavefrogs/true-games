@@ -1,4 +1,4 @@
-import type { AwayGame, GameId, PlayerId, RoomView } from '@veroplay/shared';
+import { stillIn, type AwayGame, type GameId, type PlayerId, type RoomView } from '@veroplay/shared';
 import { useSyncExternalStore } from 'react';
 import { accountFailed, beforeSwitchingPlayer, currentAccount, subscribeAccount } from './account';
 import { setPlaying } from './friends';
@@ -23,6 +23,8 @@ export interface ActiveGame {
   waiting?: boolean;
   /** A marathon is under way: leaving would wipe it out, also between its games. */
   marathon?: boolean;
+  /** The bracket of a tournament you are still in, between two matches. */
+  tournament?: boolean;
 }
 
 const KEY = 'veroplay:active-game';
@@ -63,6 +65,8 @@ export function setActiveGame(next: ActiveGame | null) {
 
 /** What to go back to in `room`, if anything; `seen` is whether you have seen its result, if the game is over. */
 export function activeIn(room: RoomView, me: PlayerId, seen: boolean): ActiveGame | null {
+  if (room.tournament && stillIn(room.tournament, me))
+    return { code: room.code, gameId: room.gameId, me, tournament: true };
   if (!room.players.some((p) => p.id === me)) return null;
   const { code, status, match } = room;
   // Before a marathon's games there is only the draft.
@@ -110,7 +114,8 @@ socket.on('room:seat', ({ id, code }) => {
   dropOthers();
   // Of another player: you signed out during a game, and may sign in again to go back to it.
   if (!state || id !== state.me) return;
-  if (state.code === code) lost = null;
+  // Between two matches of a tournament there is no seat to lose.
+  if (state.code === code || state.tournament) lost = null;
   else if (Date.now() - updatedAt < UPDATE_MS) return;
   else if (location.pathname.toUpperCase() === `/ROOM/${state.code}`) lost = state.code;
   else setActiveGame(null);

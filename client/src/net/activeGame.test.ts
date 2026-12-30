@@ -246,3 +246,20 @@ it('keeps the game while connected as a guest because the database is down', () 
   seat(null, 'fallback');
   expect(game.currentActiveGame()).toEqual(playing);
 });
+
+it('keeps the bracket of a tournament you are still in, also without a seat', () => {
+  const tournament = {
+    size: 6,
+    entrants: [{ id: 'me' }, { id: 'b' }],
+    bracket: [[{ a: 'me', b: 'b', winner: null }]],
+    outcome: null,
+    quit: [] as string[],
+  } as unknown as NonNullable<RoomView['tournament']>;
+  game.setActiveGame(waiting);
+  update({ status: 'playing', players: [], tournament });
+  seat(null);
+  expect(game.currentActiveGame()).toMatchObject({ code: 'ABCD', tournament: true });
+  expect(fake.playing).toBe(true);
+  update({ status: 'playing', players: [], tournament: { ...tournament, quit: ['me'] } });
+  expect(game.currentActiveGame()).toBeNull();
+});

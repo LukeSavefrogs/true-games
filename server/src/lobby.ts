@@ -38,7 +38,7 @@ import {
   champion,
   decide,
   drawn,
-  eliminated,
+  stillIn,
   isTournamentSize,
   newBracket,
   readyMatches,
@@ -152,7 +152,7 @@ interface RoomTournament {
   /** Games played and their active time, by player: the bonus needs enough of it. */
   played: Record<PlayerId, { games: number; seconds: number }>;
   outcome: { winner: PlayerId; bonus: number } | null;
-  /** Entrants who can't come back: they lose their next match without playing it. */
+  /** Entrants who left or can't come back: they lose their next match without playing it. */
   quit?: PlayerId[];
 }
 
@@ -376,6 +376,7 @@ export class Room {
         entrants: this.tournament.entrants.map((p) => ({ ...p, connected: true })),
         bracket: this.tournament.bracket,
         outcome: this.tournament.outcome,
+        quit: this.tournament.quit ?? [],
       },
       match: this.match && {
         tournament: this.match.tournament,
@@ -549,8 +550,7 @@ export class Lobby {
   /** The tournament under way that the player is still in. */
   private tournamentOf(playerId: PlayerId): RoomTournament | null {
     for (const { tournament: t } of this.rooms.values()) {
-      if (!t?.bracket || t.outcome || !t.entrants.some((p) => p.id === playerId)) continue;
-      if (!eliminated(t.bracket).includes(playerId)) return t;
+      if (t && stillIn(t, playerId)) return t;
     }
     return null;
   }
@@ -564,7 +564,7 @@ export class Lobby {
   atStake(playerId: PlayerId): boolean {
     const room = this.playerRoom.get(playerId);
     const t = this.tournamentOf(playerId);
-    return (!!room && this.underWay(room)) || (!!t && !t.quit?.includes(playerId));
+    return (!!room && this.underWay(room)) || !!t;
   }
 
   /** The player can't come back (e.g. a guest who logged in): frees their seat, and forfeits their tournament. */
@@ -697,15 +697,27 @@ export class Lobby {
    * With `tab`, only if that tab holds the seat: the player's other tabs and
    * devices, open on other pages, don't take them out of their room. With
    * the room's `code` (untrusted) they leave it on purpose, from any tab: the
-   * only way out of a tournament match, since it means losing it.
+   * only way out of a tournament match, since it means losing it. The code of
+   * a started tournament is the way out of all of it.
    */
   leave(playerId: PlayerId, tab?: string | null, code?: unknown) {
     if (this.frozen) return;
+    const hub = typeof code === 'string' ? this.rooms.get(code) : undefined;
+    if (hub?.tournament && stillIn(hub.tournament, playerId)) return this.withdraw(hub, playerId);
     const room = this.playerRoom.get(playerId);
     if (!room) return;
     const undecided = !!room.match && !room.match.winner;
     if (tab !== undefined && room.code !== code && (undecided || room.player(playerId)?.tab !== tab)) return;
     this.removePlayer(room, playerId);
+  }
+
+  /** Leaves a started tournament on purpose, from its bracket: their match, or the next one, is lost. */
+  private withdraw(hub: Room, playerId: PlayerId) {
+    const t = hub.tournament!;
+    const room = this.playerRoom.get(playerId);
+    t.quit = [...(t.quit ?? []), playerId];
+    if (room?.match?.tournament === hub.code) this.removePlayer(room, playerId);
+    this.hooks.changed(hub);
   }
 
   /**
@@ -1002,8 +1014,10 @@ export class Lobby {
         room.spectators.add(p.socketId);
         this.spectatorRoom.set(p.socketId, room);
       }
-      this.hooks.left?.(p.id);
     }
+    // They hear that it started before losing their seat: it isn't over for them.
+    this.hooks.changed(room);
+    for (const p of players) this.hooks.left?.(p.id);
     this.launch(room);
     this.hooks.changed(room);
     return null;

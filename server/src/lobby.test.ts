@@ -1365,6 +1365,33 @@ describe('tournaments', () => {
     expect(hub.tournament!.bracket![1].filter((m) => m !== match).every((m) => m.a && m.b && m.code)).toBe(true);
   });
 
+  it('lets who leaves the bracket go to other games, and lose the next match', () => {
+    const { lobby, hub, hooks } = tournament();
+    const other = created(lobby);
+    lobby.start('p0');
+    const bye = hub.tournament!.entrants.find((p) => !lobby.roomOf(p.id))!.id;
+    const [first] = open(lobby, hub);
+    const playing = first.players[0].id;
+    // Only from the bracket: other pages and rooms don't count.
+    lobby.leave(bye, 'tab');
+    lobby.leave(bye, 'tab', other.code);
+    expect(lobby.atStake(bye)).toBe(true);
+    hooks.changed.mockClear();
+    lobby.leave(bye, 'tab', hub.code);
+    expect(hooks.changed).toHaveBeenCalledWith(hub);
+    expect(hub.view(bye).tournament!.quit).toEqual([bye]);
+    expect(join(lobby, other, bye).ok).toBe(true);
+    // With a match open, it's that one that is lost.
+    lobby.leave(playing, 'tab', hub.code);
+    expect(first.match).toMatchObject({ winner: first.players[0].id, forfeit: true });
+    for (const room of open(lobby, hub)) lobby.leave(room.players[0].id);
+    vi.advanceTimersByTime(10_000);
+    const match = hub.tournament!.bracket![1].find((m) => m.a === bye || m.b === bye)!;
+    expect(match).toMatchObject({ forfeit: true });
+    expect(match.winner).not.toBe(bye);
+    expect(lobby.roomOf(bye)).toBe(other);
+  });
+
   it('gives up the match being played', () => {
     const { lobby, hub } = tournament();
     lobby.start('p0');

@@ -1,7 +1,7 @@
 import { Form } from '@base-ui/react/form';
 import { Trans } from '@lingui/react/macro';
 import { t, plural, ph } from '@lingui/core/macro';
-import { getGame, roomHasWinner } from '@veroplay/shared';
+import { getGame, roomHasWinner, stillIn } from '@veroplay/shared';
 import { ArrowLeft, Check, Share2, Tv } from 'lucide-react';
 import { useEffect, useLayoutEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
@@ -113,7 +113,9 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   const [copied, setCopied] = useState(false);
   const playing = !!me && room?.status === 'playing' && room.players.some((p) => p.id === me);
   // Leaving a tournament match before it's decided loses it, also between its games.
-  const binding = playing || (!!me && !!room?.match && !room.match.winner);
+  // Leaving the bracket while still in the tournament loses the next one.
+  const competing = !!me && !!room?.tournament && stillIn(room.tournament, me);
+  const binding = playing || competing || (!!me && !!room?.match && !room.match.winner);
   // Kept while you look at other pages, to come back here; dropped once you
   // are no longer in the room (or can't get back in).
   const gameId = room?.gameId;
@@ -122,11 +124,13 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   const activeGameId = active?.gameId ?? null;
   const waiting = active?.waiting;
   const inMarathon = active?.marathon;
+  const inTournament = active?.tournament;
   const settled = !!error || (!!room && !!me);
   useEffect(() => {
-    if (seated && me) setActiveGame({ code, gameId: activeGameId, me, waiting, marathon: inMarathon });
+    if (seated && me)
+      setActiveGame({ code, gameId: activeGameId, me, waiting, marathon: inMarathon, tournament: inTournament });
     else if (settled && currentActiveGame()?.code === code) setActiveGame(null);
-  }, [seated, settled, code, activeGameId, me, waiting, inMarathon]);
+  }, [seated, settled, code, activeGameId, me, waiting, inMarathon, inTournament]);
   useEffect(() => () => forgetLostSeat(code), [code]);
   // Logged in from another tab: out of the room, as the one who logs in is told.
   useEffect(() => beforeSwitchingPlayer(() => void navigate('/games')), [navigate]);
@@ -456,9 +460,11 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
           message={
             match
               ? t`If you leave, you lose the match and you're out of the tournament.`
-              : out
-                ? t`If you leave, the others go on without you.`
-                : undefined
+              : competing
+                ? t`If you leave, you lose your next match and you're out of the tournament.`
+                : out
+                  ? t`If you leave, the others go on without you.`
+                  : undefined
           }
         />
       </div>
