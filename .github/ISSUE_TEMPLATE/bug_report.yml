@@ -35,25 +35,8 @@ body:
       label: What should happen
     validations:
       required: true
-  - type: dropdown
-    id: mode
-    attributes:
-      label: How were you playing?
-      description: Leave it empty if the bug isn't in a game.
-      multiple: true
-      options:
-        - Online
-        - Against the CPU
-        - On the same device
-        - Alone
   - type: input
     id: device
     attributes:
       label: Device and browser
       placeholder: iPhone 15, Safari
-  - type: input
-    id: version
-    attributes:
-      label: Site version
-      description: The number in the account menu.
-      placeholder: v0.12.0

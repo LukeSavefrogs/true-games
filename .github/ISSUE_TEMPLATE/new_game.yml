@@ -52,7 +52,7 @@ body:
     id: rules
     attributes:
       label: Rules
-      description: Setup, what a player does in a turn, special cases. A link to the rules is fine, but list what should differ.
+      description: Setup, what a player does in a turn, special cases, variants the host can choose. A link to the rules is fine, but list what should differ.
     validations:
       required: true
   - type: textarea
@@ -62,18 +62,3 @@ body:
       description: When it ends, who wins and what happens with a draw.
     validations:
       required: true
-  - type: textarea
-    id: options
-    attributes:
-      label: Options and variants
-      description: What the host can choose before the game.
-  - type: textarea
-    id: look
-    attributes:
-      label: Look and sounds
-      description: Ideas, sketches or reference images.
-  - type: textarea
-    id: scope
-    attributes:
-      label: First version
-      description: For a big game, what is needed at once and what can come later.
