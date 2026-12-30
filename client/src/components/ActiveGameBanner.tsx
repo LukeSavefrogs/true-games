@@ -13,6 +13,8 @@ export function ActiveGameBanner() {
   const active = (here?.tournament && away ? null : here) ?? (away && { ...away, over: false, waiting: false });
   const { pathname } = useLocation();
   if (!active || pathname.toUpperCase() === `/ROOM/${active.code}`) return null;
+  // A room of the tournament has its own link to the bracket.
+  if ('tournament' in active && active.tournament && pathname.startsWith('/room/')) return null;
   const game = findGame(active.gameId ?? undefined);
   const Icon = game?.icon ?? Play;
   const name = game && tr(game.name);

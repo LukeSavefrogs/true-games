@@ -35,6 +35,7 @@ import {
   forgetLostSeat,
   leaveGame,
   leaveIdleRoom,
+  leaveTournament,
   setActiveGame,
 } from '../net/activeGame';
 import { shareRoom } from '../net/share';
@@ -168,8 +169,15 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   // Some games show the last move first (e.g. a reveal), then the end screen.
   const { shown: ended, onBusy } = useEndShown(!!room?.result, findOnlineGame(room?.gameId)?.endDelayMs);
 
-  function exit() {
+  const [leaveError, setLeaveError] = useState<string | null>(null);
+
+  async function exit() {
     setConfirmLeave(false);
+    setLeaveError(null);
+    if (competing) {
+      const failed = await leaveTournament(code);
+      if (failed) return setLeaveError(failed);
+    }
     // Not in this room (e.g. it wasn't found): don't leave a game elsewhere.
     if (me) leaveGame(code);
     else leaveIdleRoom();
@@ -451,7 +459,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
 
         {end}
 
-        {error && <p className="error">{error}</p>}
+        {(error ?? leaveError) && <p className="error">{error ?? leaveError}</p>}
 
         <LeaveGameDialog
           open={confirmLeave && binding}

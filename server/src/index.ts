@@ -149,11 +149,12 @@ const presence = new Presence(
 );
 
 /** Players told that they have a game to go back to. */
-const toldAway = new Set<string>();
+const toldAway = new Map<string, string>();
 const refreshAway = (id: string) => {
   const game = lobby.awayGame(id);
-  if (!!game === toldAway.has(id)) return;
-  if (game) toldAway.add(id);
+  // From a match to the bracket and back, the code changes.
+  if (game?.code === toldAway.get(id)) return;
+  if (game) toldAway.set(id, game.code);
   else toldAway.delete(id);
   io.to(personal(id)).emit('game:away', game);
 };
@@ -170,6 +171,8 @@ const lobby = new Lobby({
       presence.refresh(p.id);
       refreshAway(p.id);
     }
+    // Between two matches they have no seat here, but a bracket to go back to.
+    for (const p of room.tournament?.entrants ?? []) refreshAway(p.id);
     const publicView = room.view(null);
     for (const s of room.spectators) io.to(s).emit('room:update', publicView);
   },
@@ -419,10 +422,9 @@ io.on('connection', (socket) => {
   tellSeat(playerId);
   // Their tabs already open know: tell this one too.
   const awayGame = lobby.awayGame(playerId);
-  if (awayGame) {
-    toldAway.add(playerId);
-    socket.emit('game:away', awayGame);
-  }
+  if (awayGame) toldAway.set(playerId, awayGame.code);
+  // Also if there is none: a tab may remember a tournament they are out of by now.
+  socket.emit('game:away', awayGame);
 
   socket.on('room:create', async (p, ack) => {
     const named = await playerName(p?.name);
@@ -470,6 +472,11 @@ io.on('connection', (socket) => {
     lobby.unwatch(socket.id);
     lobby.leave(playerId, tab, p?.code);
     presence.refresh(playerId);
+  });
+
+  socket.on('tournament:leave', (p, ack) => {
+    const error = lobby.withdraw(playerId, p?.code);
+    reply<object>(ack, error ? { ok: false, error } : { ok: true });
   });
 
   socket.on('room:stake', (ack) => reply(ack, { ok: true, atStake: lobby.atStake(playerId) }));

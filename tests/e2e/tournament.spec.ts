@@ -2,7 +2,7 @@ import { expect, type Page, test } from '@playwright/test';
 import { open } from './helpers';
 
 test('tournament: a way back to the bracket, and leaving it lets you play elsewhere', async ({ browser }) => {
-  test.setTimeout(90_000);
+  test.setTimeout(120_000);
   const player = async (name: string, path: string) => {
     const page = await (await browser.newContext()).newPage();
     await open(page, path);
@@ -45,4 +45,33 @@ test('tournament: a way back to the bracket, and leaving it lets you play elsewh
   await open(page, '/game/tictactoe');
   await page.getByRole('button', { name: 'Crea una stanza' }).click();
   await expect(page).toHaveURL(/\/room\/\w{4}$/);
+
+  // One player of each match gives up: a winner has nobody to play in the semifinals, and waits for the final.
+  const matches = new Map(pages.filter((p) => p !== page && !p.url().endsWith(hub)).map((p) => [p.url(), p]));
+  expect(matches.size).toBe(2);
+  for (const quitter of matches.values()) {
+    await quitter.getByRole('button', { name: 'Esci', exact: true }).first().click();
+    await quitter.getByRole('alertdialog').getByRole('button', { name: 'Esci' }).click();
+  }
+  const quitters = [...matches.values()];
+  const others = pages.filter((p) => p !== page && !quitters.includes(p));
+  let winner: Page | undefined;
+  await expect
+    // The next match opens a few seconds after the last one.
+    .poll(
+      () => {
+        const alone = others.filter((p) => others.every((o) => o === p || o.url() !== p.url()));
+        if (alone.length === 1) winner = alone[0];
+        return alone.length;
+      },
+      { timeout: 20_000 },
+    )
+    .toBe(1);
+  await expect(winner!.getByText("Il tuo avversario non c'è")).toBeVisible();
+  // Closing the tab loses what it remembers: the server still knows of the bracket.
+  const reopened = await winner!.context().newPage();
+  await winner!.close();
+  await open(reopened, '/friends');
+  await reopened.getByRole('link', { name: 'Vai al tabellone' }).click();
+  await expect(reopened.getByText(waiting)).toBeVisible();
 });
