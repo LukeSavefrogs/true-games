@@ -77,6 +77,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Spectator screen**: the result shows when the last move ends, instead of giving it away before.
 - **Scores and winners**: the score of games on one device and the highlighted winner no longer change before the last move ends, for example in Ludo, Game of the Goose, Habanero and Solitaire.
 - **Game catalogue**: the filter for 1 player now also shows the games you can play against the CPU, such as Chess and Farkle.
+- **Marathon**: an update of the site no longer reloads the page during a marathon on the same device, which lost it.
 - **Board Rent**: when a player goes to prison you hear only the sound of the prison, no longer on top of the pawn's.
 - **Notifications**: the suggestion to turn them on no longer appears when they are already on and the server is slow to answer.
 - **Account**: if you are no longer logged in when the connection comes back, the site shows it right away, instead of still showing your account and then not letting you create a room.

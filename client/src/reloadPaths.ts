@@ -1,5 +1,6 @@
-/** Pages where a reload would interrupt a game: rooms, the TV screen and local games. */
-export const isBusy = (path: string) => /^\/(room|watch)\//.test(path) || /^\/game\/[^/]+\/[^/]+/.test(path);
+/** Pages where a reload would interrupt a game: rooms, the TV screen, local games and marathons. */
+export const isBusy = (path: string) =>
+  /^\/(room|watch|marathon\/local)\//.test(path) || /^\/game\/[^/]+\/[^/]+/.test(path);
 
 /**
  * False where the app must not reload by itself: in a game, and on the email
