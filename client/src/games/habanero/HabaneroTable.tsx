@@ -298,7 +298,7 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, info, tick, 
   /** Cards drawn from the top in this update (always by one player), Habaneros apart. */
   const draws = v.events.flatMap((e) => (e.kind === 'draw' && !e.bottom && e.card?.kind !== 'habanero' ? [e] : []));
   /** Sentence about an event, if it deserves one. */
-  function sentence(e: HabaneroEvent): ReactNode {
+  function sentence(e: HabaneroEvent, i: number): ReactNode {
     switch (e.kind) {
       case 'play': {
         const card = e.declared ? `${cardName(e.card.kind)} (${cardName(e.declared)})` : cardName(e.card.kind);
@@ -343,6 +343,19 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, info, tick, 
       case 'garlic':
         return e.players.length ? null : t`No opponent has cards to discard`;
       case 'discard':
+        // Thrown away by the game: one sentence says both things.
+        if (v.events[i - 1]?.kind === 'timeout')
+          return (
+            <>
+              <Timer size={16} />{' '}
+              {say(
+                e.player,
+                msg({ message: "Time's up: you discard the {card}" }),
+                msg({ message: "Time's up: {name} discards the {card}" }),
+                { card: cardName(e.card.kind) },
+              )}
+            </>
+          );
         return say(
           e.player,
           msg({ message: 'You discard the {card}' }),
@@ -459,6 +472,7 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, info, tick, 
           </>
         );
       case 'timeout':
+        if (v.events[i + 1]?.kind === 'discard') return null;
         return (
           <>
             <Timer size={16} /> {say(e.player, msg`Time's up`, msg({ message: "Time's up for {name}" }))}

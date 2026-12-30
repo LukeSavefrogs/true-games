@@ -18,6 +18,14 @@
   align-items: center;
   font-size: 0.9rem;
 }
+/* As text, so the icon stays with the words when they need two lines. */
+.card-notes p {
+  display: block;
+  text-wrap: balance;
+}
+.card-notes .lucide {
+  vertical-align: -0.15em;
+}
 .card-notes p:last-child {
   font-weight: 600;
 }
