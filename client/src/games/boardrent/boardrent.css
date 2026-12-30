@@ -1355,6 +1355,15 @@ button.br-dice:focus-visible {
     --stripe: 25px;
     padding: 3.7rem 1.9rem 1.7rem;
   }
+  /* On a phone the board is little taller than the card. */
+  @container (max-width: 579px) {
+    & .br-big-card:not(.chest, .payment) {
+      --awning: 30px;
+      --stripe: 20px;
+      gap: 0.4rem;
+      padding: 2.4rem 1.4rem 1.1rem;
+    }
+  }
   /* The dashed line of a coupon, inside the card. */
   & .br-big-card:not(.chest, .payment) .br-big-title {
     align-self: stretch;
