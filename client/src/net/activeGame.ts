@@ -143,14 +143,28 @@ function setAway(next: AwayGame | null) {
   for (const l of listeners) l();
 }
 // On connecting the server says it again, if there is one.
-socket.on('connect', () => setAway(null));
+let connecting = false;
+socket.on('connect', () => {
+  connecting = true;
+  setAway(null);
+});
 socket.on('game:away', (game) => {
   setAway(game);
   // Remembered like a room you are in: there is no seat, but still a bracket to go back to.
   if (game?.tournament && (!state || state.tournament)) setActiveGame(null);
-  // Out of the tournament, even if this tab missed the news.
-  else if (!game && state?.tournament && Date.now() - updatedAt >= UPDATE_MS) setActiveGame(null);
+  else if (!game && state?.tournament && !fallback) {
+    // Just updated, the server may not have the tournament yet: it says so once it does.
+    const wait = connecting ? updatedAt + UPDATE_MS - Date.now() : 0;
+    if (wait > 0) setTimeout(forgetBracket, wait);
+    else forgetBracket();
+  }
+  connecting = false;
 });
+
+/** Out of the tournament, even if this tab missed the news. */
+function forgetBracket() {
+  if (!away && state?.tournament && !fallback) setActiveGame(null);
+}
 
 /** Leaves your room on purpose, even in the middle of a game. */
 export function leaveGame(code: string) {
@@ -170,7 +184,7 @@ export async function leaveTournament(code: string): Promise<string | null> {
 
 /** Drops what this tab holds in a room it isn't in anymore (e.g. as a spectator); your own room is kept. */
 export function leaveIdleRoom() {
-  if (!state) leaveRoom();
+  if (!state || state.tournament) leaveRoom();
 }
 
 /** Whether you are a guest: signing in replaces you for good. */

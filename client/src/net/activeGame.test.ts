@@ -306,3 +306,31 @@ it('a guest who signs in leaves the tournament', () => {
   expect(fake.left).toContain('tournament HUBB');
   expect(game.currentActiveGame()).toBeNull();
 });
+
+it('after an update waits for the tournament to be back, but believes who says you are out', () => {
+  vi.useFakeTimers();
+  const reconnect = () => {
+    fake.handlers['server:restarting'](undefined);
+    fake.handlers.connect(undefined);
+    seat(null);
+    fake.handlers['game:away'](null);
+  };
+  seat(null);
+  fake.handlers['game:away'](bracket);
+  reconnect();
+  expect(game.currentActiveGame()).toMatchObject({ code: 'HUBB' });
+  // Back in time: it stays, until you are out.
+  fake.handlers['game:away'](bracket);
+  vi.advanceTimersByTime(3 * 60_000);
+  expect(game.currentActiveGame()).toMatchObject({ code: 'HUBB' });
+  reconnect();
+  fake.handlers['game:away'](bracket);
+  fake.handlers['game:away'](null);
+  expect(game.currentActiveGame()).toBeNull();
+  // Never back.
+  fake.handlers['game:away'](bracket);
+  reconnect();
+  vi.advanceTimersByTime(3 * 60_000);
+  expect(game.currentActiveGame()).toBeNull();
+  vi.useRealTimers();
+});

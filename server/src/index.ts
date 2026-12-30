@@ -257,8 +257,15 @@ function restoreSaved(): Promise<void> {
   if (restoring) return restoring;
   if (now - STARTED_AT > RESTORE_WINDOW_MS || now - restoreCheckedAt < RESTORE_EVERY_MS) return Promise.resolve();
   restoreCheckedAt = now;
-  restoring = takeRooms((room) => lobby.restore(room as RoomSnapshot))
+  const entrants: string[] = [];
+  restoring = takeRooms((room) => {
+    const restored = lobby.restore(room as RoomSnapshot);
+    if (restored) entrants.push(...((room as RoomSnapshot).tournament?.entrants ?? []).map((p) => p.id));
+    return restored;
+  })
     .then(({ restored, saved }) => {
+      // Who came back before their tournament did.
+      for (const id of entrants) if (lobby.awayGame(id)) refreshAway(id);
       if (saved > 0) console.log(`Restored ${restored} of ${saved} saved rooms`);
     })
     .catch((e) => console.error('Restoring rooms failed', e))

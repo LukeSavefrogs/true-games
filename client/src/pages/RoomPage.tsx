@@ -116,7 +116,9 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   // Leaving a tournament match before it's decided loses it, also between its games.
   // Leaving the bracket while still in the tournament loses the next one.
   const competing = !!me && !!room?.tournament && stillIn(room.tournament, me);
-  const binding = playing || competing || (!!me && !!room?.match && !room.match.winner);
+  // Until the page changes: once out, the guard would go back by itself, over the way out.
+  const [leaving, setLeaving] = useState(false);
+  const binding = leaving || playing || competing || (!!me && !!room?.match && !room.match.winner);
   // Kept while you look at other pages, to come back here; dropped once you
   // are no longer in the room (or can't get back in).
   const gameId = room?.gameId;
@@ -175,8 +177,12 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
     setConfirmLeave(false);
     setLeaveError(null);
     if (competing) {
+      setLeaving(true);
       const failed = await leaveTournament(code);
-      if (failed) return setLeaveError(failed);
+      if (failed) {
+        setLeaving(false);
+        return setLeaveError(failed);
+      }
     }
     // Not in this room (e.g. it wasn't found): don't leave a game elsewhere.
     if (me) leaveGame(code);
