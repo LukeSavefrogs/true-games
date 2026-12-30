@@ -253,11 +253,11 @@
   left: 0.75rem;
   height: 0.85rem;
 }
+/* On the edge, as in the cells: beside a long name it would push the value to another line. */
 .seat.row > .seat-next {
-  margin-left: auto;
-}
-.seat.row > .seat-next + .seat-value {
-  margin-left: 0;
+  position: absolute;
+  right: 0.5rem;
+  bottom: -0.7rem;
 }
 
 /* In the row at the top. */
