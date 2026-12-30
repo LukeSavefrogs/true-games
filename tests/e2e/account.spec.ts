@@ -186,6 +186,40 @@ test('an offline friend is invited with the link to the room', async ({ page, br
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(url);
 });
 
+test('a player with the site in the background shows as away, then offline', async ({ page, browser }) => {
+  const luca = unique('luca');
+  const vera = unique('vera');
+  const context = await browser.newContext();
+  const friend = await context.newPage();
+  await register(page, luca, `${luca}@example.com`, 'password-luca');
+  await register(friend, vera, `${vera}@example.com`, 'password-vera');
+  await open(page, `/user/${vera}`);
+  await page.getByRole('button', { name: 'Aggiungi agli amici' }).click();
+  await expect(page.getByText('Richiesta inviata')).toBeVisible();
+  await open(friend, `/user/${luca}`);
+  await friend.getByRole('button', { name: 'Accetta richiesta' }).click();
+  const status = friend.locator('.profile-actions .presence');
+  await expect(status).toHaveText('Online');
+
+  const show = (state: string) =>
+    page.evaluate((visibility) => {
+      Object.defineProperty(document, 'visibilityState', { value: visibility, configurable: true });
+      document.dispatchEvent(new Event('visibilitychange'));
+    }, state);
+  await show('hidden');
+  await expect(status).toHaveText('Assente');
+  // The connection comes back while still in the background.
+  await page.context().setOffline(true);
+  await friend.waitForTimeout(1000);
+  await page.context().setOffline(false);
+  await friend.waitForTimeout(3000);
+  await expect(status).toHaveText('Assente');
+  await expect(status).toHaveText('Offline', { timeout: 15_000 });
+  await show('visible');
+  await expect(status).toHaveText('Online');
+  await context.close();
+});
+
 test('an unavailable player is left alone until they close the site', async ({ page, browser }) => {
   test.setTimeout(120_000);
   const rita = unique('rita');

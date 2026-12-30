@@ -86,6 +86,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 - **Air Hockey**: contro la CPU, aprire le regole o un menu ora mette in pausa la partita, invece di lasciar segnare la CPU nel frattempo.
 - **Account**: se al ritorno della connessione non hai più l'accesso, il sito lo mostra subito, invece di far vedere ancora il tuo account e poi non lasciarti creare una stanza.
 - **Stanze**: se accedi da un'altra scheda durante una partita giocata come ospite, non rientri più nella stanza con il tuo account.
+- **Amici**: un amico che lascia il sito o l'app in background non risulta più **Online** per ore. Dopo 5 minuti risulta **Assente**, e puoi ancora invitarlo, dopo 30 minuti **Offline**, a meno che sia in una partita online.
 
 ## [0.13.0] - 2026-12-21
 

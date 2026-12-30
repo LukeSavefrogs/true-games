@@ -30,11 +30,12 @@ Vale su tutti i dispositivi su cui hai il sito aperto. Si disattiva quando chiud
 
 ## Amici
 
-Apri **Amici** per cercare i giocatori per nome e mandare richieste. Vedi se i tuoi amici sono online, in partita o [non disponibili](#non-disponibile). Accanto a **In partita** c'è il nome del gioco.
+Apri **Amici** per cercare i giocatori per nome e mandare richieste. Vedi se i tuoi amici sono online, in partita o [non disponibili](#non-disponibile). Accanto a **In partita** c'è il nome del gioco. Un amico che lascia il sito in background risulta **Assente** dopo un po' (di solito 5 minuti), poi offline (di solito dopo 30), a meno che sia in una partita online.
 
 - **Invita / Sfida**: scegli un gioco e le regole; il tuo amico riceve un invito.
 - In una stanza, **Invita amici** chiama altri amici. Nei giochi a squadre puoi metterli nella tua squadra. Se hai molti amici, cercali per nome.
 - **Condividi tramite link**, in alto nella stessa finestra, manda il link della stanza a chiunque con WhatsApp, Telegram o un'altra app. Dove la condivisione non è disponibile, il link viene copiato.
+- Puoi invitare un amico **Assente**: vede l'invito quando torna sul sito, o subito se ha la scritta **Notifiche attive**.
 - Puoi invitare un amico offline solo se ha la scritta **Notifiche attive**: riceve l'invito con una notifica. Agli altri manda il link.
 - Se un amico non ha visto o ha chiuso il tuo invito, dopo 30 secondi mandalo di nuovo con **Invita di nuovo**.
 

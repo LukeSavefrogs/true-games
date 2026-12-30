@@ -27,6 +27,8 @@ services:
       MAIL_FROM: noreply@truesave.localhost
       MAIL_APP_URL: http://localhost:5173
       UNAVAILABLE_HOLD_MINUTES: ${UNAVAILABLE_HOLD_MINUTES:-}
+      AWAY_AFTER_SECONDS: ${AWAY_AFTER_SECONDS:-}
+      OFFLINE_AFTER_SECONDS: ${OFFLINE_AFTER_SECONDS:-}
     volumes:
       - .:/app
       - node_modules:/app/node_modules
@@ -92,6 +94,8 @@ services:
     environment:
       TRUST_PROXY: 1 # behind the tunnel
       UNAVAILABLE_HOLD_MINUTES: ${UNAVAILABLE_HOLD_MINUTES:-}
+      AWAY_AFTER_SECONDS: ${AWAY_AFTER_SECONDS:-}
+      OFFLINE_AFTER_SECONDS: ${OFFLINE_AFTER_SECONDS:-}
     volumes:
       - ./data:/data
 

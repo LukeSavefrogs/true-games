@@ -169,8 +169,8 @@ export interface PublicProfile extends UserCard {
 }
 
 /** What a friend is doing: only confirmed friends can see it. */
-/** `playing` is an online room in play; `playingLocal` a game on the device (it can still be invited); `unavailable` hides them both. */
-export type Presence = 'online' | 'playing' | 'playingLocal' | 'unavailable' | 'offline';
+/** `playing` is an online room in play; `playingLocal` a game on the device (it can still be invited); `away` has the site in the background (it can be invited too); `unavailable` hides them all. */
+export type Presence = 'online' | 'playing' | 'playingLocal' | 'away' | 'unavailable' | 'offline';
 
 /** A registered player, as shown in the friends page. */
 export interface UserCard {
@@ -360,6 +360,8 @@ export interface ClientToServer {
   'push:unsubscribe': (p: { endpoint: string }, ack: (r: Ack) => void) => void;
   /** This tab started or stopped a game played on the device (CPU, alone, same screen): friends see you "in partita", and `gameId`. */
   'presence:local': (p: { playing: boolean; gameId: GameId | SoloGameId | null }) => void;
+  /** This tab went to the background or came back on screen. */
+  'presence:hidden': (p: { hidden: boolean }) => void;
   /** "Unavailable" on or off, for all the player's tabs and devices, until the last one closes. */
   'presence:unavailable': (p: { unavailable: boolean }, ack: (r: Ack) => void) => void;
 }

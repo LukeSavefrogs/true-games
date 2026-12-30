@@ -122,6 +122,90 @@ describe('the game friends see', () => {
   });
 });
 
+describe('in the background', () => {
+  const AWAY = 1000;
+  const OFFLINE = 5000;
+  beforeEach(() => void vi.useFakeTimers());
+  afterEach(() => void vi.useRealTimers());
+
+  const open = (playing: () => 'chess' | null = () => null) => {
+    const changed = vi.fn();
+    const presence = new Presence(playing, changed, 0, AWAY, OFFLINE);
+    presence.connect('a', 's1');
+    return { presence, changed };
+  };
+
+  it('shows as away, then offline, and online again when back', () => {
+    const { presence, changed } = open();
+    presence.setHidden('a', 's1', true);
+    vi.advanceTimersByTime(AWAY - 1);
+    // Told twice: the time still counts from the first.
+    presence.setHidden('a', 's1', true);
+    expect(presence.status('a')).toBe('online');
+    vi.advanceTimersByTime(1);
+    expect(presence.status('a')).toBe('away');
+    vi.advanceTimersByTime(OFFLINE - AWAY - 1);
+    expect(presence.status('a')).toBe('away');
+    vi.advanceTimersByTime(1);
+    expect(presence.status('a')).toBe('offline');
+    expect(presence.list()).toEqual([]);
+    presence.setHidden('a', 's1', false);
+    expect(changed.mock.calls).toEqual([
+      ['a', 'online', null],
+      ['a', 'away', null],
+      ['a', 'offline', null],
+      ['a', 'online', null],
+    ]);
+  });
+
+  it('stays online when back in time', () => {
+    const { presence } = open();
+    presence.setHidden('a', 's1', true);
+    vi.advanceTimersByTime(AWAY - 1);
+    presence.setHidden('a', 's1', false);
+    vi.advanceTimersByTime(OFFLINE * 2);
+    expect(presence.status('a')).toBe('online');
+  });
+
+  it('follows the tab seen last', () => {
+    const { presence } = open();
+    presence.connect('a', 's2');
+    presence.setHidden('a', 's1', true);
+    vi.advanceTimersByTime(OFFLINE);
+    expect(presence.status('a')).toBe('online');
+    presence.setHidden('a', 's2', true);
+    vi.advanceTimersByTime(AWAY);
+    expect(presence.status('a')).toBe('away');
+    presence.disconnect('a', 's2');
+    expect(presence.status('a')).toBe('offline');
+  });
+
+  it('stays in a game in an online room, until it ends', () => {
+    let game: 'chess' | null = 'chess';
+    const { presence } = open(() => game);
+    presence.setHidden('a', 's1', true);
+    vi.advanceTimersByTime(AWAY);
+    expect(presence.status('a')).toBe('playing');
+    game = null;
+    presence.refresh('a');
+    expect(presence.status('a')).toBe('away');
+  });
+
+  it('counts the time before a new connection, without showing online', () => {
+    const { presence, changed } = open();
+    presence.disconnect('a', 's1');
+    changed.mockClear();
+    presence.connect('a', 's2', false, 's2', OFFLINE - 1);
+    expect(changed.mock.calls).toEqual([['a', 'away', null]]);
+    vi.advanceTimersByTime(1);
+    expect(presence.status('a')).toBe('offline');
+    changed.mockClear();
+    presence.connect('b', 's3', false, 's3', OFFLINE);
+    expect(presence.status('b')).toBe('offline');
+    expect(changed).not.toHaveBeenCalled();
+  });
+});
+
 describe('presence list', () => {
   it('lists the players online with their status', () => {
     const presence = new Presence(
