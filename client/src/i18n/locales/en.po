@@ -16953,6 +16953,14 @@ msgid "Tap a match in progress to watch it."
 msgstr "Tap a match in progress to watch it."
 
 #: src/tournament/TournamentRoom.tsx
+msgid "The game had a problem and the match was decided at random: you win."
+msgstr "The game had a problem and the match was decided at random: you win."
+
+#: src/tournament/TournamentRoom.tsx
+msgid "The game had a problem and the match was decided at random: you lose."
+msgstr "The game had a problem and the match was decided at random: you lose."
+
+#: src/tournament/TournamentRoom.tsx
 msgid "Your opponent isn't here: you win the match."
 msgstr "Your opponent isn't here: you win the match."
 

@@ -221,6 +221,9 @@ interface Player extends PlayerLook {
   reactedAt?: number;
 }
 
+/** Errors of the rules logged for each room. */
+const MAX_LOGGED_FAILURES = 10;
+
 export class Room {
   players: Player[] = [];
   spectators = new Set<string>(); // socket id
@@ -230,6 +233,8 @@ export class Room {
   /** Points of the last finished game, by player. */
   awarded: Record<PlayerId, number> | null = null;
   round = 0;
+  /** How many times its rules failed. */
+  failures = 0;
   /** Active time of the current game, for points and play time. */
   clock = new GameClock();
   /** Pending game deadline (e.g. a turn time limit). */
@@ -528,13 +533,18 @@ export class Lobby {
    * read throws here, alone, and not later from a timer, when it would stop the server.
    */
   private tryOut(room: Room) {
-    for (const p of room.players) room.view(p.id);
-    room.view(null);
+    this.showAll(room);
     if (room.state === null) return;
     const { result, deadline, expire } = room.game;
     result(room.state);
     const at = room.status === 'playing' ? deadline?.(room.state) : null;
     if (at != null) expire?.(structuredClone(room.state), at);
+  }
+
+  /** What everyone sees, only to throw if the rules can't tell. */
+  private showAll(room: Room) {
+    for (const p of room.players) room.view(p.id);
+    room.view(null);
   }
 
   /** Refuses to pull a player out of a game they are playing. */
@@ -875,7 +885,7 @@ export class Lobby {
       // Every game starts with 2 players: a generic message for any other minimum.
       return room.minPlayers === 2 ? msg('At least 2 players are needed') : msg('Not enough players');
     }
-    return room.game.checkPlayers?.(room.players.length, options) ?? null;
+    return this.attempt(room, () => room.game.checkPlayers?.(room.players.length, options) ?? null, null);
   }
 
   private begin(room: Room): string | null {
@@ -887,6 +897,13 @@ export class Lobby {
     try {
       room.state = room.game.setup([...ids.slice(shift), ...ids.slice(0, shift)], room.options, room.hostId);
     } catch (e) {
+      // A tournament match can't wait for someone to change the rules.
+      if (room.match) {
+        this.contain(room, () => {
+          throw e;
+        });
+        return null;
+      }
       // The rules can refuse to start (e.g. a disallowed number of players).
       return e instanceof Error ? e.message : msg('Unable to start the game');
     }
@@ -917,13 +934,15 @@ export class Lobby {
       room,
       () => {
         const checked = room.game.checkMove(before, move, playerId);
-        return checked.ok ? { ...checked, state: room.game.applyMove(before, checked.move, playerId) } : checked;
+        if (!checked.ok) return checked;
+        const state = room.game.applyMove(before, checked.move, playerId);
+        return { ...checked, state, isStatus: !!room.game.isStatus?.(checked.move) };
       },
       invalid,
     );
     if (!check.ok) return check.error;
     room.state = check.state;
-    if (!room.game.isStatus?.(check.move)) {
+    if (!check.isStatus) {
       room.clock.tick();
       room.movedAt = Date.now();
       room.turnAt = room.movedAt;
@@ -963,6 +982,8 @@ export class Lobby {
       const seconds = room.clock.seconds;
       const list = awards(room.result, room.game.participants(room.state), seconds, room.game.points?.(room.state));
       room.awarded = Object.fromEntries(list.map((a) => [a.playerId, a.points]));
+      // A result that can't be shown fails before its points are saved.
+      this.showAll(room);
       this.hooks.finished(room, list, seconds);
       if (room.marathon) this.marathonGameOver(room, room.marathon, list, seconds);
       if (room.match) this.matchGameOver(room, room.match, list, seconds);
@@ -1151,7 +1172,8 @@ export class Lobby {
     try {
       return step();
     } catch (e) {
-      console.error(`${room.gameId} failed in room ${room.code}`, e);
+      // A player can send the same bad move over and over.
+      if (++room.failures <= MAX_LOGGED_FAILURES) console.error(`${room.gameId} failed in room ${room.code}`, e);
       return fallback;
     }
   }
@@ -1167,7 +1189,7 @@ export class Lobby {
     this.interrupt(room);
     const m = room.match;
     if (m && !m.winner && room.players.length > 0)
-      this.matchWon(room, m, room.players[randomInt(room.players.length)].id, true);
+      this.matchWon(room, m, room.players[randomInt(room.players.length)].id);
     this.attempt(room, () => this.hooks.changed(room), undefined);
   }
 
@@ -1377,7 +1399,7 @@ export class Lobby {
 
   /** In team games, seats partners in the same team (before the game starts). */
   private seat(room: Room) {
-    const pattern = room.game.teams?.(room.players.length, room.options);
+    const pattern = this.attempt(room, () => room.game.teams?.(room.players.length, room.options), undefined);
     if (!pattern || room.status === 'playing') return;
     const order = seatTeams(
       room.players.map((p) => p.id),

@@ -1586,18 +1586,43 @@ describe('a game whose rules fail', () => {
     expect([room.status, room.players.length]).toEqual(['lobby', 1]);
   });
 
-  it('decides a tournament match by lot, so the others go on', () => {
+  it('saves no points for a result that can not be shown', () => {
+    const { hooks, lobby } = setup();
+    const room = failing(lobby, {
+      playerView: (s: TicTacToeState) => (room.result ? broken() : s),
+      result: () => ({ winners: ['b'] }),
+    });
+    const { players, turn } = room.state as TicTacToeState;
+    lobby.move(players[turn], { cell: 0 });
+    expect(room.status).toBe('lobby');
+    expect(hooks.finished).not.toHaveBeenCalled();
+  });
+
+  it('logs only the first bad moves of a room', () => {
+    const { lobby } = setup();
+    failing(lobby, { checkMove: broken });
+    for (let i = 0; i < 50; i++) lobby.move('host', { cell: 0 });
+    expect(console.error).toHaveBeenCalledTimes(10);
+  });
+
+  it.each(['result', 'setup'])('decides a tournament match by lot if %s fails, so the others go on', (rule) => {
     const { lobby } = setup();
     const res = lobby.create('p0', 's-p0', 'p0', null, 'tictactoe', undefined, null, { size: 6 });
     if (!res.ok) throw new Error(res.error);
     for (let i = 1; i < 6; i++) join(lobby, res.value, `p${i}`);
     lobby.start('p0');
     const room = res.value.tournament!.entrants.map((p) => lobby.roomOf(p.id)).find((r) => r)!;
+    if (rule === 'setup') withRules(room, { setup: broken });
     for (const p of [...room.players]) join(lobby, room, p.id);
-    withRules(room, { result: broken });
-    const { players, turn } = room.state as TicTacToeState;
-    lobby.move(players[turn], { cell: 0 });
-    expect(room.match).toMatchObject({ winner: expect.any(String), forfeit: true });
+    if (rule === 'result') {
+      withRules(room, { result: broken });
+      const { players, turn } = room.state as TicTacToeState;
+      lobby.move(players[turn], { cell: 0 });
+    }
+    const winner = room.match!.winner;
+    expect(room.match).toMatchObject({ winner: expect.any(String), forfeit: false });
+    // The winner has a place in the next round.
+    expect(res.value.tournament!.bracket![1].some((m) => m.a === winner || m.b === winner)).toBe(true);
   });
 });
 

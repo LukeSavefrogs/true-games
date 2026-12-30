@@ -16953,6 +16953,14 @@ msgid "Tap a match in progress to watch it."
 msgstr "Toca una partida en curso para verla."
 
 #: src/tournament/TournamentRoom.tsx
+msgid "The game had a problem and the match was decided at random: you win."
+msgstr "La partida tuvo un problema y el duelo se decidió por sorteo: has ganado."
+
+#: src/tournament/TournamentRoom.tsx
+msgid "The game had a problem and the match was decided at random: you lose."
+msgstr "La partida tuvo un problema y el duelo se decidió por sorteo: has perdido."
+
+#: src/tournament/TournamentRoom.tsx
 msgid "Your opponent isn't here: you win the match."
 msgstr "Tu rival no está: ganas el duelo."
 
