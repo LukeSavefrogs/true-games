@@ -1,7 +1,7 @@
 import { expect, test, type Browser, type Page, type WebSocketRoute } from '@playwright/test';
 import type {
   BoardRentView,
-  CheckersCell,
+  CheckersState,
   CheckersView,
   GooseState,
   HabaneroView,
@@ -24,7 +24,7 @@ async function catchRoom(page: Page) {
     const server = ws.connectToServer();
     server.onMessage((message) => {
       const text = String(message);
-      if (text.startsWith('42["room:update",')) room = JSON.parse(text.slice(2))[1];
+      if (text.startsWith('42["room:update",')) [, room] = JSON.parse(text.slice(2)) as [string, RoomView];
       ws.send(message);
     });
   });
@@ -250,10 +250,8 @@ test('Italian Checkers on the device: the result waits for the last capture', as
   await cell('c4').click();
   await page.evaluate(({ path, captured }) => {
     const key = Object.keys(sessionStorage).find((k) => sessionStorage.getItem(k)?.includes('"board"'))!;
-    const state = JSON.parse(sessionStorage.getItem(key)!);
-    const board = state.board.map((_: CheckersCell, i: number) =>
-      i === path[0] ? 'w' : captured.includes(i) ? 'b' : null,
-    );
+    const state: CheckersState = JSON.parse(sessionStorage.getItem(key)!);
+    const board = state.board.map((_, i) => (i === path[0] ? 'w' : captured.includes(i) ? 'b' : null));
     sessionStorage.setItem(key, JSON.stringify({ ...state, board, turn: 0 }));
   }, LAST_CAPTURE);
   await page.clock.install();

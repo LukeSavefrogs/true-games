@@ -17,7 +17,7 @@ export default defineConfig({
   },
   projects: [{ name: 'phone', use: { ...devices['Pixel 7'] } }],
   webServer: Object.values(SERVERS).map((server) => ({
-    command: 'node tests/e2e/server.mjs',
+    command: 'node tests/e2e/server.ts',
     url: `${localUrl(server.port)}/health`,
     env: {
       PORT: String(server.port),

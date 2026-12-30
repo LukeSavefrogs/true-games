@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { AirHockeyState, BurracoState, HangmanState, TicTacToeState } from '@veroplay/shared';
 import { defaultOptions, games, getGame, type GameId } from '@veroplay/shared';
-import { cleanName, Lobby, type Room } from './lobby';
+import { cleanName, Lobby, type Room, type RoomSnapshot } from './lobby';
 
 const setup = () => {
   const hooks = { changed: vi.fn(), finished: vi.fn(), closed: vi.fn(), reacted: vi.fn() };
@@ -32,6 +32,9 @@ const finished = (lobby: Lobby) => {
   expect(room.status).toBe('finished');
   return room;
 };
+
+/** Rooms as they come back from the database, where they are kept as JSON. */
+const throughJson = <T extends RoomSnapshot | RoomSnapshot[]>(saved: T): T => JSON.parse(JSON.stringify(saved));
 
 beforeEach(() => vi.useFakeTimers());
 afterEach(() => vi.useRealTimers());
@@ -294,7 +297,7 @@ describe('rooms', () => {
     it('remembers the tab after a restart', () => {
       const { lobby, room } = onTab();
       const next = setup().lobby;
-      expect(next.restore(JSON.parse(JSON.stringify(room.snapshot())))).toBe(true);
+      expect(next.restore(throughJson(room.snapshot()))).toBe(true);
       next.leave('host', 'other');
       expect(next.connect('host', 's2', 'tab')?.code).toBe(room.code);
       expect(lobby.roomOf('host')).toBe(room);
@@ -941,7 +944,7 @@ describe('marathon', () => {
 describe('restart', () => {
   /** Freezes a lobby and restores its rooms, through JSON as in the database, in a new one. */
   const restart = (lobby: Lobby) => {
-    const saved = JSON.parse(JSON.stringify(lobby.freeze()));
+    const saved = throughJson(lobby.freeze());
     const next = setup();
     for (const s of saved) expect(next.lobby.restore(s)).toBe(true);
     return next;
@@ -1008,7 +1011,7 @@ describe('restart', () => {
     lobby.start('host');
     vi.advanceTimersByTime(15_000);
     // Down for 10 s: the 20 s limit has passed.
-    const saved = JSON.parse(JSON.stringify(lobby.freeze()));
+    const saved = throughJson(lobby.freeze());
     vi.advanceTimersByTime(10_000);
     const next = setup();
     next.lobby.restore(saved[0]);
@@ -1507,7 +1510,7 @@ describe('tournaments', () => {
     arrive(lobby, room);
     const active = room.players[0].id;
     lobby.move(active, { x: 0.5, y: 0.8 });
-    const saved = JSON.parse(JSON.stringify(lobby.freeze()));
+    const saved = throughJson(lobby.freeze());
     const next = setup().lobby;
     for (const s of saved) next.restore(s);
     const back = next.roomOf(active)!;
@@ -1534,7 +1537,7 @@ describe('tournaments', () => {
     lobby.setTournamentGame('p0', game);
     lobby.start('p0');
     for (const room of open(lobby, hub)) lobby.leave(room.players[0].id);
-    const saved = JSON.parse(JSON.stringify(lobby.freeze()));
+    const saved = throughJson(lobby.freeze());
     const next = setup().lobby;
     for (const s of saved) next.restore(s);
     vi.advanceTimersByTime(30_000);
@@ -1546,7 +1549,7 @@ describe('tournaments', () => {
     lobby.start('p0');
     const [room] = open(lobby, hub);
     arrive(lobby, room);
-    const saved = JSON.parse(JSON.stringify(lobby.freeze()));
+    const saved = throughJson(lobby.freeze());
     const next = setup().lobby;
     for (const s of saved) expect(next.restore(s)).toBe(true);
     const back = next.roomOf(room.players[0].id)!;

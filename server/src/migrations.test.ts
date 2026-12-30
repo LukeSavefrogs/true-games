@@ -13,12 +13,12 @@ interface Entry {
 }
 
 const folder = (dialect: string) => new URL(`../drizzle/${dialect}/`, import.meta.url);
-const json = (url: URL) => JSON.parse(readFileSync(url, 'utf8'));
+const json = <T>(url: URL): T => JSON.parse(readFileSync(url, 'utf8'));
 const prefix = (e: Entry) => e.tag.slice(0, e.tag.indexOf('_'));
 
 describe.each(['sqlite', 'pg'])('%s migrations', (dialect) => {
   const dir = folder(dialect);
-  const entries: Entry[] = json(new URL('meta/_journal.json', dir)).entries;
+  const { entries } = json<{ entries: Entry[] }>(new URL('meta/_journal.json', dir));
 
   it('are named by timestamp in order, each with its SQL file and snapshot', () => {
     entries.forEach((e, i) => {
@@ -40,7 +40,7 @@ describe.each(['sqlite', 'pg'])('%s migrations', (dialect) => {
   it('form one chain of snapshots (each generated on top of the previous)', () => {
     let prev = '00000000-0000-0000-0000-000000000000';
     for (const e of entries) {
-      const snap = json(new URL(`meta/${prefix(e)}_snapshot.json`, dir));
+      const snap = json<{ id: string; prevId: string }>(new URL(`meta/${prefix(e)}_snapshot.json`, dir));
       expect(snap.prevId, e.tag).toBe(prev);
       prev = snap.id;
     }

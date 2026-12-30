@@ -1,4 +1,5 @@
 import { expect, type Page, test } from '@playwright/test';
+import type { LudoState } from '@veroplay/shared';
 import { open } from './helpers';
 
 test('Tris against the computer: the computer answers your move', async ({ page }) => {
@@ -151,8 +152,8 @@ test('the result of Ludo waits for the last pawn to reach home', async ({ page }
   // Straight to the end: a 6 brings the last pawn home.
   await page.evaluate(() => {
     const key = Object.keys(sessionStorage).find((k) => sessionStorage.getItem(k)?.includes('"tokens"'))!;
-    const state = JSON.parse(sessionStorage.getItem(key)!);
-    const end = {
+    const state: LudoState = JSON.parse(sessionStorage.getItem(key)!);
+    const end: LudoState = {
       ...state,
       turn: 0,
       dice: 6,

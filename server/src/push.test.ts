@@ -25,6 +25,9 @@ process.env.MAIL_APP_URL = 'http://localhost:5173';
 const db = await import('./db');
 const { announceNewGames, notify, pushEndpoint, pushMessage } = await import('./push');
 
+/** The message in a notification, as the service worker reads it. */
+const message = (payload: string): Awaited<ReturnType<typeof pushMessage>> => JSON.parse(payload);
+
 const keys = { p256dh: 'key', auth: 'secret' };
 
 beforeAll(async () => {
@@ -88,7 +91,7 @@ describe('push notifications', () => {
     });
     expect(await notify('anna', { kind: 'friend-accepted', name: 'Bruno' })).toBe(1);
     expect(sent.map((s) => s.endpoint)).toEqual(['https://fcm.googleapis.com/fcm/send/phone']);
-    expect(JSON.parse(sent[0].payload).body).toBe('Bruno accepted your friend request');
+    expect(message(sent[0].payload).body).toBe('Bruno accepted your friend request');
     expect((await db.pushTargets('anna', 'invite')).targets.map((t) => t.endpoint)).toEqual([
       'https://fcm.googleapis.com/fcm/send/phone',
     ]);
@@ -166,10 +169,10 @@ describe('push notifications', () => {
     // The migration recorded the games up to v0.8.2: Block Rain and later ones are new.
     expect(await announceNewGames()).toBe(1);
     expect(sent.map((s) => s.endpoint)).toEqual(['https://fcm.googleapis.com/fcm/send/tablet']);
-    const message = JSON.parse(sent[0].payload);
-    expect(message.tag).toBe('new-game');
-    expect(message.body).toMatch(/^You can now play “Block Rain”/);
-    expect(message.body).not.toContain('Snake');
+    const { tag, body } = message(sent[0].payload);
+    expect(tag).toBe('new-game');
+    expect(body).toMatch(/^You can now play “Block Rain”/);
+    expect(body).not.toContain('Snake');
     expect(await announceNewGames()).toBe(0);
   });
 });
