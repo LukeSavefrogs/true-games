@@ -84,6 +84,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Air Hockey**: against the CPU, opening the rules or a menu now pauses the match, instead of letting the CPU score meanwhile.
 - **Account**: if you are no longer logged in when the connection comes back, the site shows it right away, instead of still showing your account and then not letting you create a room.
 - **Rooms**: logging in from another tab during a game played as a guest no longer brings you back into the room with your account.
+- **Account**: accounts are better protected from those who try to guess a password with many attempts at once.
 
 ## [0.13.0] - 2026-12-21
 
