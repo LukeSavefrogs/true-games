@@ -37,6 +37,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 - **Ludo**: su computer, o con il telefono in orizzontale, il dado è accanto al tabellone, sempre in vista.
 - **Change!**: ogni gruppo di carte ha sull'angolo l'avatar del suo giocatore.
 - **Habanero e Scartino**: da 3 giocatori in su i giocatori sono disposti ad anello: le frecce mostrano l'ordine dei turni e **Prossimo** segna chi gioca dopo quello di turno. Sul telefono le tue carte stanno più in alto: un solo spazio sopra il tavolo dice cosa puoi fare e cosa è appena successo, e il punteggio è nell'elenco dei giocatori. In Scartino le frecce si girano e si illuminano quando cambia il senso di gioco. In Habanero, quando apri **Assaggia tu**, leggi a chi passano i turni. Quando scade il tempo, una sola riga dice quale carta è stata scartata.
+- **Habanero**: "Fiamma Alta" non fa più pescare 2 carte. Ora funziona come "Assaggia tu", ma scegli tu a chi passano i turni. Chiudi il tuo turno senza pescare e quel giocatore gioca 2 turni, che si sommano a quelli che ti restavano.
 - **Scopa, Domino e Rubamazzo**: il tavolo è come negli altri giochi di carte, con i giocatori sopra e di chi è il turno in alto.
 - **Tastiera e lettori di schermo**: finestre, menu, elenchi e impostazioni si usano tutti senza mouse e senza tocco, e chiudendo una finestra torni dove eri.
 - **Regole dei giochi e impostazioni**: quello che attivi e disattivi ora è un interruttore, e gli elenchi sono uguali su ogni dispositivo.

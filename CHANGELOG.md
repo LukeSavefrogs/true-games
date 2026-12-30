@@ -37,6 +37,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Ludo**: on a computer, or with the phone on its side, the die is beside the board, always in sight.
 - **Change!**: each group of cards has the picture of its player on the corner.
 - **Habanero and Scartino**: from 3 players on, the players sit in a ring: the arrows show the turn order and **Next** marks who plays after the current player. Your hand sits higher on phones: one place above the table says what you can do and what has just happened, and the score is in the list of the players. In Scartino the arrows turn around and light up when the direction of play changes. In Habanero, when you open **You Taste It**, you read who gets the turns. When the time runs out, one line says which card was thrown away.
+- **Habanero**: "High Flame" no longer makes a player draw 2 cards. It now works like "You Taste It", but you choose who gets the turns. You end your turn without drawing and that player plays 2 turns, which add up if you had some left.
 - **Scopa, Dominoes and Rubamazzo**: the table looks like the other card games, with the players on it and whose turn it is at the top.
 - **Keyboard and screen readers**: every window, menu, list and setting can be used without a mouse or a touch, and closing a window takes you back to where you were.
 - **Game rules and settings**: what you turn on and off is now a switch, and the lists look the same on every device.
