@@ -7,7 +7,7 @@ import { playSound } from '../../audio';
 import { EndScreen } from '../../components/EndScreen';
 import { LeaveGameDialog } from '../../components/LeaveGameDialog';
 import { SuspendedGuard } from '../../components/SuspendedGuard';
-import { dialogOpen } from '../../components/dialogOpen';
+import { gameCovered } from '../../components/dialogOpen';
 import { locale } from '../../i18n';
 import { reportSolo } from '../../net/solo';
 import { Board2048, tilesAfter, tilesOf, type Tile } from './Board2048';
@@ -74,7 +74,7 @@ function Game2048() {
   useEffect(() => {
     const timer = setInterval(() => {
       const { state: s, prev: p, keepGoing: going } = latest.current;
-      if (s.over || document.hidden || dialogOpen() || Date.now() - lastMove.current > IDLE_MS) return;
+      if (s.over || document.hidden || gameCovered() || Date.now() - lastMove.current > IDLE_MS) return;
       seconds.current++;
       if (seconds.current % 5 === 0) save(s, p, going);
     }, 1000);
@@ -171,7 +171,7 @@ function Game2048() {
   // Keyboard: arrows or WASD to move, Z or Backspace to undo.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.ctrlKey || e.metaKey || e.altKey || dialogOpen()) return;
+      if (e.ctrlKey || e.metaKey || e.altKey || gameCovered()) return;
       const dir = KEYS[e.code] ?? KEYS[e.key];
       if (dir) play(dir);
       else if (e.code === 'KeyZ' || e.key === 'Backspace') undo();

@@ -7,7 +7,7 @@ import { playSound } from '../../audio';
 import { EndScreen } from '../../components/EndScreen';
 import { LeaveGameDialog } from '../../components/LeaveGameDialog';
 import { SuspendedGuard } from '../../components/SuspendedGuard';
-import { dialogOpen } from '../../components/dialogOpen';
+import { gameCovered } from '../../components/dialogOpen';
 import { reportSolo } from '../../net/solo';
 import { formatClock } from '../soloRecords';
 import { BoardFifteen } from './BoardFifteen';
@@ -65,7 +65,7 @@ function GameFifteen() {
   useEffect(() => {
     const timer = setInterval(() => {
       const { state: s, seconds: secs } = latest.current;
-      if (!moved.current || s.solved || document.hidden || dialogOpen()) return;
+      if (!moved.current || s.solved || document.hidden || gameCovered()) return;
       setSeconds(secs + 1);
       latest.current.seconds = secs + 1;
       if ((secs + 1) % 5 === 0) save(s, secs + 1);
@@ -141,7 +141,7 @@ function GameFifteen() {
   // Keyboard: arrows or WASD slide the tile next to the gap that way.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.ctrlKey || e.metaKey || e.altKey || dialogOpen()) return;
+      if (e.ctrlKey || e.metaKey || e.altKey || gameCovered()) return;
       const dir = KEYS[e.code] ?? KEYS[e.key];
       if (!dir) return;
       e.preventDefault();
