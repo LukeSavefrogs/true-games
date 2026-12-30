@@ -98,96 +98,36 @@ describe('habanero deck', () => {
 });
 
 describe('habanero Fiamma Alta', () => {
-  it('makes the victim draw two cards, then the turn goes on', () => {
+  it('ends the turn and makes the chosen player play two', () => {
     let s = game([['flame'], [], [], []], ['steal', 'fasting', 'spit']);
+    expect(habanero.checkMove(s, { type: 'play', card: s.hands[0][0].id }, 'p0').ok).toBe(false);
     expect(habanero.checkMove(s, { type: 'play', card: s.hands[0][0].id, target: 0 }, 'p0').ok).toBe(false);
     s = settle(play(s, 'p0', 'flame', 2));
-    expect(habanero.currentPlayer(s)).toBe('p2');
-    expect(habanero.checkMove(s, { type: 'draw' }, 'p0').ok).toBe(false);
-    expect(habanero.checkMove(s, { type: 'draw' }, 'p2').ok).toBe(false);
-    expect(habanero.checkMove(s, { type: 'take' }, 'p0').ok).toBe(false);
-    s = move(s, 'p2', { type: 'take' });
-    expect(kinds(s.hands[2])).toEqual(['steal', 'fasting']);
-    expect([s.turn, s.phase]).toEqual([0, 'play']);
-    // The others don't see the cards drawn.
-    const draws = (p: string) => habaneroView(s, p).events.flatMap((e) => (e.kind === 'draw' ? [e.card] : []));
-    expect(draws('p2')).toHaveLength(2);
-    expect(draws('p0')).toEqual([null, null]);
+    expect(s.events).toContainEqual(expect.objectContaining({ kind: 'attack', player: 0, target: 2, turns: 2 }));
+    expect([s.turn, s.turnsLeft, s.phase, s.deck.length]).toEqual([2, 2, 'play', 3]);
+    s = move(s, 'p2', { type: 'draw' });
+    expect([s.turn, s.turnsLeft]).toEqual([2, 1]);
+    s = move(s, 'p2', { type: 'draw' });
+    // The game goes on from the victim.
+    expect([s.turn, s.turnsLeft]).toEqual([3, 1]);
   });
 
-  it('adds up when raised, back to who started it too', () => {
-    let s = game(
-      [['flame'], ['flame'], ['flame'], []],
-      ['steal', 'steal', 'steal', 'steal', 'steal', 'steal', 'fasting'],
-    );
+  it('adds up with other High Flames and Assaggia tu', () => {
+    let s = game([['flame'], ['taste'], ['flame'], []], ['steal', 'steal']);
     s = settle(play(s, 'p0', 'flame', 1));
-    expect(habanero.checkMove(s, { type: 'raise', card: held(s, 'p1', 'flame'), target: 1 }, 'p1').ok).toBe(false);
-    s = settle(move(s, 'p1', { type: 'raise', card: held(s, 'p1', 'flame'), target: 2 }));
-    s = move(s, 'p2', { type: 'raise', card: held(s, 'p2', 'flame'), target: 0 });
-    expect(s.events).toContainEqual(expect.objectContaining({ kind: 'raise', draws: 6 }));
-    s = move(settle(s), 'p0', { type: 'take' });
-    expect(s.hands.map((h) => h.length)).toEqual([6, 0, 0, 0]);
-    // The forced draws don't end the turn.
-    expect([s.turn, s.phase, s.turnsLeft]).toEqual([0, 'play', 1]);
+    s = settle(play(s, 'p1', 'taste'));
+    expect([s.turn, s.turnsLeft]).toEqual([2, 4]);
+    s = settle(play(s, 'p2', 'flame', 0));
+    expect([s.turn, s.turnsLeft]).toEqual([0, 6]);
   });
 
   it('is cancelled by the Sputa of the victim, who can be answered', () => {
-    let s = game([['flame', 'spit'], ['spit'], [], []], ['steal', 'steal', 'steal']);
-    s = settle(play(s, 'p0', 'flame', 1));
-    const spat = spit(s, 'p1');
+    let s = game([['flame', 'spit'], [], ['spit'], []], ['steal', 'steal']);
+    const spat = spit(play(s, 'p0', 'flame', 2), 'p2');
     s = settle(spat);
-    expect([s.phase, s.turn, s.hands[1].length]).toEqual(['play', 0, 0]);
+    expect([s.turn, s.turnsLeft, s.phase]).toEqual([0, 1, 'play']);
     s = settle(spit(spat, 'p0'));
-    expect(habanero.currentPlayer(s)).toBe('p1');
-    s = move(s, 'p1', { type: 'take' });
-    expect(s.hands[1]).toHaveLength(2);
-  });
-
-  it('a cancelled raise goes back to who raised', () => {
-    let s = game([['flame'], ['flame'], ['spit'], []], ['steal', 'steal', 'steal']);
-    s = settle(play(s, 'p0', 'flame', 1));
-    s = settle(move(s, 'p1', { type: 'raise', card: held(s, 'p1', 'flame'), target: 2 }));
-    s = settle(spit(s, 'p2'));
-    expect(habanero.currentPlayer(s)).toBe('p1');
-    s = move(s, 'p1', { type: 'take' });
-    expect(s.hands[1]).toHaveLength(2);
-    expect(habanero.currentPlayer(s)).toBe('p0');
-  });
-
-  it('asks the victim at once when nobody else is left to answer', () => {
-    let s = game([['flame'], []], ['steal', 'steal']);
-    s = play(s, 'p0', 'flame', 1);
-    expect(s.phase).toBe('flame');
-    s = settle({ ...s, deadline: 1 });
-    expect(s.hands[1]).toHaveLength(2);
-  });
-
-  it('keeps drawing after a Habanero put back with the milk', () => {
-    let s = game([['flame'], ['milk'], [], []], ['habanero', 'steal', 'fasting']);
-    s = move(settle(play(s, 'p0', 'flame', 1)), 'p1', { type: 'take' });
-    expect(s.phase).toBe('insert');
-    expect(habanero.currentPlayer(s)).toBe('p1');
-    expect(habanero.checkMove(s, { type: 'insert', pos: 0 }, 'p0').ok).toBe(false);
-    s = move(s, 'p1', { type: 'insert', pos: 2 });
-    expect(kinds(s.hands[1])).toEqual(['steal']);
-    expect(habaneroView(s, 'p1').traps).toEqual([1]);
-    expect([s.turn, s.phase]).toEqual([0, 'play']);
-  });
-
-  it('can eliminate the victim without taking the turn away', () => {
-    let s = game([['flame'], ['steal'], [], []], ['habanero', 'steal', 'habanero', 'habanero']);
-    s = move(settle(play(s, 'p0', 'flame', 1)), 'p1', { type: 'take' });
-    expect(s.alive).toEqual([true, false, true, true]);
-    expect([s.turn, s.phase, s.deck.length]).toEqual([0, 'play', 3]);
-  });
-
-  it('passes the turn when it comes back and eliminates the current player', () => {
-    let s = game([['flame'], ['flame'], [], []], ['habanero', 'steal', 'habanero', 'habanero']);
-    s = settle(play(s, 'p0', 'flame', 1));
-    s = settle(move(s, 'p1', { type: 'raise', card: held(s, 'p1', 'flame'), target: 0 }));
-    s = move(s, 'p0', { type: 'take' });
-    expect(s.alive[0]).toBe(false);
-    expect([s.turn, s.phase]).toEqual([1, 'play']);
+    expect([s.turn, s.turnsLeft]).toEqual([2, 2]);
   });
 });
 
@@ -485,7 +425,9 @@ describe('habanero CPU', () => {
   it('makes someone else draw the Habanero on top', () => {
     let s = game([['peek', 'flame'], [], [], []], ['habanero', 'steal', 'steal', 'habanero', 'habanero']);
     s = settle(play(s, 'p0', 'peek'));
-    expect(habaneroCpuMove(s, 'p0', 'medium')).toMatchObject({ type: 'play', card: s.hands[0][0].id });
+    const m = habaneroCpuMove(s, 'p0', 'medium');
+    expect(m).toMatchObject({ type: 'play', card: s.hands[0][0].id });
+    expect(habanero.checkMove(s, m, 'p0').ok).toBe(true);
   });
 
   it('keeps the milk when it has to throw a card away', () => {
@@ -500,6 +442,12 @@ describe('habanero CPU', () => {
     let answered = 0;
     for (let i = 0; i < 50; i++) if (habaneroCpuSpit(s, 'p1', 'hard')) answered++;
     expect(answered).toBeGreaterThan(25);
+  });
+
+  it('spits on a Fiamma Alta only when it is the victim', () => {
+    const s = play(game([['flame'], ['spit'], ['spit'], []], ['steal']), 'p0', 'flame', 2);
+    expect(habaneroCpuSpit(s, 'p2', 'hard', true)).toMatchObject({ type: 'spit' });
+    expect(habaneroCpuSpit(s, 'p1', 'hard', true)).toBeNull();
   });
 
   it.each<[number, HabaneroLevel]>([

@@ -20,14 +20,12 @@ interface Props {
   targets: PickTarget[];
   /** Opponent already chosen (e.g. the card was dropped on them). */
   first: number | null;
-  /** Cards the chosen opponent will have to draw (High Flame). */
-  draws: number;
   onPick: (target: number, declared?: HabaneroKind) => void;
   onClose: () => void;
 }
 
 /** Popup to choose an opponent, then (Hand in the Pot) the card to ask for. */
-export function HabaneroPick({ kind, targets, first, draws, onPick, onClose }: Props) {
+export function HabaneroPick({ kind, targets, first, onPick, onClose }: Props) {
   const only = targets.length === 1 ? targets[0].seat : null;
   const [seat, setSeat] = useState<number | null>(kind === 'hand' ? (first ?? only) : null);
   const target = targets.find((p) => p.seat === seat);
@@ -63,7 +61,7 @@ export function HabaneroPick({ kind, targets, first, draws, onPick, onClose }: P
         </>
       ) : (
         <>
-          <h3>{kind === 'flame' ? t`Who has to draw ${ph({ n: draws })} cards?` : t`Who do you ask for a card?`}</h3>
+          <h3>{kind === 'flame' ? t`Who do you pass the turns to?` : t`Who do you ask for a card?`}</h3>
           <div className="hb-pick-players">
             {targets.map((p) => (
               <Button
