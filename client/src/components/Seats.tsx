@@ -6,6 +6,7 @@ import {
   useContext,
   useLayoutEffect,
   useMemo,
+  useRef,
   useState,
   useSyncExternalStore,
   type CSSProperties,
@@ -34,6 +35,8 @@ export interface PlayerSeat {
   icon?: ReactNode;
   /** A word more, where there is room for it. */
   tag?: ReactNode;
+  /** `tag` is only a figure: it fits on an avatar too. */
+  shortTag?: boolean;
   /** From 0 to 1, drawn as a thin bar. */
   progress?: number;
   /** `value` deserves attention (e.g. one card left). */
@@ -212,10 +215,11 @@ export function Seats({ seats, name, you, onTable = false, keepGrid: aimed = fal
         bar={bar}
         next={!over && ring?.next === i}
         area={look === 'cell' ? ring?.areas[i] : undefined}
+        direction={order?.direction ?? 1}
         // In the list each arrow leads to the row below: there is none after the last one.
         link={
           look === 'row' && !over && ring && i < count - 1
-            ? { ...ring.links[i], way: order?.direction === -1 ? 'up' : 'down' }
+            ? { ...ring.links[i], angle: order?.direction === -1 ? 270 : 90 }
             : undefined
         }
         // In the closed bar a tap opens the list.
@@ -238,7 +242,7 @@ export function Seats({ seats, name, you, onTable = false, keepGrid: aimed = fal
       aria-label={t`Players`}
     >
       {draw('cell')}
-      {!over && ring?.links.map((l, i) => <SeatLink key={i} link={l} />)}
+      {!over && ring?.links.map((l, i) => <SeatLink key={i} link={l} direction={order?.direction ?? 1} />)}
     </div>
   );
   const about = info && <p className="seats-info">{info}</p>;
@@ -276,6 +280,7 @@ function SeatView({
   next,
   area,
   link,
+  direction,
   onSelect,
 }: {
   seat: PlayerSeat;
@@ -290,6 +295,7 @@ function SeatView({
   area?: string;
   /** The arrow to the player below. */
   link?: RingLink;
+  direction: 1 | -1;
   onSelect?: (seat: number) => void;
 }) {
   const player = bar?.room?.players.find((p) => p.id === seat.id);
@@ -304,6 +310,7 @@ function SeatView({
     seat.alert && 'alert',
     seat.out && 'out',
     seat.won && 'won',
+    seat.shortTag && 'short-tag',
     offline && 'offline',
     seat.className,
   ]
@@ -335,7 +342,7 @@ function SeatView({
         </span>
       )}
       {reaction && <ReactionBubble key={reaction.key} reaction={reaction.reaction} />}
-      {link && <SeatLink link={link} />}
+      {link && <SeatLink link={link} direction={direction} />}
     </>
   );
   const props = {
@@ -357,11 +364,28 @@ function SeatView({
 }
 
 /** The arrow from a player to the next one. */
-function SeatLink({ link }: { link: RingLink }) {
+function SeatLink({ link, direction }: { link: RingLink; direction: 1 | -1 }) {
   const Icon = link.through ? Minus : ArrowRight;
+  const ref = useRef<HTMLSpanElement>(null);
+  const shown = useRef({ direction, angle: link.angle });
+  // When the turns go the other way, the arrows turn around and light up.
+  useLayoutEffect(() => {
+    const before = shown.current;
+    shown.current = { direction, angle: link.angle };
+    if (before.direction === direction || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    ref.current?.animate([{ color: 'var(--accent)' }, { color: 'var(--accent)', offset: 0.7 }, {}], 1000);
+    ref.current?.querySelector('svg')?.animate(
+      [
+        { rotate: `${before.angle}deg`, scale: 1 },
+        { scale: 1.5, offset: 0.5 },
+        { rotate: `${link.angle}deg`, scale: 1 },
+      ],
+      { duration: 600, easing: 'ease-in-out' },
+    );
+  }, [direction, link.angle]);
   return (
-    <span className={`seat-link ${link.way} ${link.now ? 'now' : ''}`} style={{ gridArea: link.area }} aria-hidden>
-      <Icon size={16} />
+    <span ref={ref} className={`seat-link ${link.now ? 'now' : ''}`} style={{ gridArea: link.area }} aria-hidden>
+      <Icon size={16} style={{ rotate: `${link.angle}deg` }} />
     </span>
   );
 }
