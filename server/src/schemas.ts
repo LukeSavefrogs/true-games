@@ -133,4 +133,7 @@ export const subscribePayload = z.object({
   subscription: z.object({ endpoint, keys: z.object({ p256dh: pushKey, auth: pushKey }) }),
 });
 export const presencePayload = z.object({ playing: flag, gameId: gameId.nullable().catch(null) });
+export const hiddenPayload = z.object({ hidden: flag });
+/** How long the tab that connects has been in the background, in ms: null when on screen, or from older clients. */
+export const hiddenAuth = z.object({ hiddenMs: z.number().min(0).nullable().catch(null) });
 export const unavailablePayload = z.object({ unavailable: z.boolean() });
