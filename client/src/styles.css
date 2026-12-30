@@ -625,14 +625,14 @@ h2,
 .section-card.mode {
   flex: 1;
   justify-content: center;
-  gap: 0.3rem;
-  padding: 0.7rem 0;
+  /* No padding: on a phone two of these must fit in the height of one section. */
+  gap: 0.2rem;
   background: light-dark(var(--ink), #443c5e);
   color: #fffdf9;
 }
 .section-card.mode svg {
-  width: 1.7rem;
-  height: 1.7rem;
+  width: 1.5rem;
+  height: 1.5rem;
   margin: 0 1rem;
   color: #f2d28a;
 }
