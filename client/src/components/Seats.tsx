@@ -277,7 +277,7 @@ function SeatView({
   name,
   you,
   bar,
-  next,
+  next: following,
   area,
   link,
   direction,
@@ -298,6 +298,8 @@ function SeatView({
   direction: 1 | -1;
   onSelect?: (seat: number) => void;
 }) {
+  // Whoever has to answer a card during someone else's turn is playing now, not next.
+  const next = following && !seat.active;
   const player = bar?.room?.players.find((p) => p.id === seat.id);
   const gone = !!bar?.room?.gone.some((p) => p.id === seat.id);
   const offline = gone || (!!player && !player.connected);
@@ -349,6 +351,7 @@ function SeatView({
     className,
     style: { '--seat': seat.color, gridArea: area } as CSSProperties,
     'data-seat': index,
+    'aria-current': seat.active || undefined,
     'data-spot': seat.spot,
   };
   return onSelect ? (
