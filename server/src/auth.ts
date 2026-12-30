@@ -184,9 +184,10 @@ const fail = (res: Response, status: number, error: string, params?: MsgParams) 
 export const authRouter = express.Router();
 
 /**
- * A cap on what an address sends to the routes that cost a scrypt or an email,
- * on top of the limits above, which don't count what succeeds (e.g. a login).
- * The other routes are left out: players sharing an address would use it up.
+ * A cap on what an address sends to the routes open to anyone, on top of the
+ * limits above: some don't count what succeeds (a login still costs a scrypt).
+ * What players do once logged in is left out, or those sharing an address
+ * would use it up; so is /reset/check, which only looks a link up.
  */
 const cap = rateLimit({
   windowMs: 15 * MINUTE,

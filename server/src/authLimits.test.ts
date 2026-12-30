@@ -3,7 +3,17 @@ import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import express from 'express';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+
+// As slow as a database over the network: the local file answers before parallel requests can overlap.
+vi.mock('./db', async (importOriginal) => {
+  const real = await importOriginal<typeof import('./db')>();
+  const accountTaken: typeof real.accountTaken = async (...args) => {
+    await new Promise((resolve) => setTimeout(resolve, 200));
+    return real.accountTaken(...args);
+  };
+  return { ...real, accountTaken };
+});
 
 // The database module connects when imported: point it to a temporary file first.
 const dir = mkdtempSync(join(tmpdir(), 'truesave-limits-'));
