@@ -1200,6 +1200,11 @@ button.br-dice:focus-visible {
   --wash: linear-gradient(120deg, var(--strawberry), #f6cfa4 50%, var(--mint));
   /* A light, warm grain, or the cream turns grey. */
   --paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.5' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .8 0 0 0 0 .6 0 0 0 0 .4 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* The paper lace under the castle. */
+  --lace: light-dark(rgb(255 255 255 / 0.75), rgb(255 248 240 / 0.12));
+  --lace-hole: light-dark(rgb(226 170 150 / 0.55), rgb(45 27 24 / 0.55));
+  /* A heart of sugar on a rosette. */
+  --heart: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='%23e88ca5'%3E%3Ccircle cx='20' cy='20' r='15.5'/%3E%3Ccircle cx='20' cy='20' r='15.5' fill='none' stroke='%23e88ca5' stroke-width='6' stroke-linecap='round' stroke-dasharray='0 6.087'/%3E%3C/g%3E%3Ccircle cx='20' cy='20' r='13' fill='none' stroke='%23fff8f0' stroke-width='1.2' stroke-dasharray='2 1.7'/%3E%3Cpath d='M20 28.5l-7.3-7.2a4.7 4.7 0 0 1 7.3-6 4.7 4.7 0 0 1 7.3 6z' fill='%23fff8f0'/%3E%3Cpath d='M15.2 18.5q.3-2 2-2.2' fill='none' stroke='%23e88ca5' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E");
   color: var(--text);
 
   & .g-brown {
@@ -1237,16 +1242,29 @@ button.br-dice:focus-visible {
   & .br-board {
     border-radius: 18px;
     box-shadow:
-      0 0 0 5px var(--chocolate),
-      0 0 0 7px var(--caramel),
+      0 0 0 max(5px, 0.95cqw) var(--chocolate),
+      0 0 0 max(6.5px, 1.2cqw) var(--caramel),
       0 8px 20px rgb(62 39 35 / 0.35);
   }
-  /* Faint dots, as on the paper of a pastry shop. */
+  /* A little vanilla icing on the corners of the frame, running down from the top ones. */
+  & .br-board-wrap::before {
+    content: "";
+    position: absolute;
+    inset: -1.1cqw -1.1cqw auto;
+    z-index: 1;
+    aspect-ratio: 1;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 102 102' fill='%23fff3df'%3E%3Cpath d='M9.5 .15H4.2A4 4 0 0 0 .15 4.2V9c0 .9 .8 .9 .8 0V6.6c0-.5.5-.5.5 0V8c0 .7.8.7.8 0V4.4C2 2.8 2.8 1.9 4.2 1.9c.6 0 .7-.6 1.3-.6s.5.6 1 .6 .5-.8 1-.8h2c.7 0 .7-1 0-1z'/%3E%3Cpath transform='matrix(-1 0 0 1 102 0)' d='M9.5 .15H4.2A4 4 0 0 0 .15 4.2V9c0 .9 .8 .9 .8 0V6.6c0-.5.5-.5.5 0V8c0 .7.8.7.8 0V4.4C2 2.8 2.8 1.9 4.2 1.9c.6 0 .7-.6 1.3-.6s.5.6 1 .6 .5-.8 1-.8h2c.7 0 .7-1 0-1z'/%3E%3Cpath d='M.15 94.5v3.3a4 4 0 0 0 4.05 4.05H8c.7 0 .7-.8 0-.8H5C2.8 101 1 99.2 1 97v-2.5c0-.7-.85-.7-.85 0z'/%3E%3Cpath transform='matrix(-1 0 0 1 102 0)' d='M.15 94.5v3.3a4 4 0 0 0 4.05 4.05H8c.7 0 .7-.8 0-.8H5C2.8 101 1 99.2 1 97v-2.5c0-.7-.85-.7-.85 0z'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+  /* Faint dots, as on the paper of a pastry shop, with a soft edge of matt icing. */
   & .br-square {
     background-image: radial-gradient(circle, rgb(232 140 165 / 0.16) 0.35cqw, transparent 0.4cqw), var(--paper);
     background-size:
       2.4cqw 2.4cqw,
       auto;
+    box-shadow:
+      inset 0 0.25cqw 0.2cqw rgb(255 255 255 / 0.35),
+      inset 0 0 1cqw rgb(217 155 67 / 0.28);
   }
   /* Longer names than the streets of the classic board. */
   & .br-square:not(.corner) .br-name {
@@ -1257,15 +1275,14 @@ button.br-dice:focus-visible {
   & .br-face {
     gap: 0.2cqw;
   }
-  /* Watercolour washes: uneven, stronger in a corner. */
-  & .br-strip,
-  & .br-deed header,
-  & .br-mini-strip {
-    background-image: radial-gradient(120% 90% at 15% 10%, rgb(255 255 255 / 0.3), transparent 60%);
+  /* The colour of a group is a label of the shop: plain, in an edge of caramel. */
+  & .br-square .br-strip {
+    margin: 0.2cqw;
+    border: 0.3cqw solid var(--caramel);
+    border-radius: 0.8cqw;
   }
-  & .br-deed header.k-station,
-  & .br-deed header:is(.g-brown, .g-red, .g-green, .g-blue) {
-    background-image: none;
+  & .br-mini-strip {
+    border-color: var(--caramel);
   }
   & :is(.br-square.chance, .br-drawn) {
     background-color: var(--br-chance);
@@ -1282,46 +1299,76 @@ button.br-dice:focus-visible {
   & .br-square.k-jail {
     background-color: light-dark(#e0f1f7, #34495a);
   }
-  /* A ticket of the shop: perforated sides, with a coloured band on each. */
+  /* A biscuit with a scalloped edge, under the awning of the shop. */
   & :is(.br-deck, .br-big-card):not(.chest, .payment) {
-    --tone: var(--br-chance);
-    --hole: 1cqw;
-    --band: 2.2cqw;
+    --tone: light-dark(#fdeaee, #57343e);
+    --bump: 0.9cqw;
+    --awning: 3.6cqw;
+    --stripe: 2.4cqw;
+    position: relative;
     border: 0;
     border-radius: 0;
-    background:
-      linear-gradient(90deg, var(--caramel) var(--band), transparent 0 calc(100% - var(--band)), var(--strawberry) 0),
-      var(--paper), var(--tone);
+    outline: 0;
+    background: var(--paper), var(--tone);
     mask:
-      radial-gradient(circle at 0 50%, transparent var(--hole), #000 calc(var(--hole) + 0.5px)) left / 51%
-      calc(var(--hole) * 2.6) repeat-y,
-      radial-gradient(circle at 100% 50%, transparent var(--hole), #000 calc(var(--hole) + 0.5px)) right / 51%
-      calc(var(--hole) * 2.6) repeat-y;
+      linear-gradient(#000 0 0) top / 100% calc(var(--awning) - var(--stripe) / 2) no-repeat,
+      linear-gradient(#000 0 0) center / calc(100% - 1.7 * var(--bump)) calc(100% - 1.7 * var(--bump)) no-repeat,
+      radial-gradient(closest-side, #000 calc(100% - 0.5px), transparent) 0 0 / calc(2 * var(--bump))
+      calc(2 * var(--bump)) round;
+  }
+  /* The awning: stripes, each ending in a half circle. */
+  & :is(.br-deck, .br-big-card):not(.chest, .payment)::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: var(--awning);
+    background: repeating-linear-gradient(
+      90deg,
+      var(--strawberry) 0 var(--stripe),
+      var(--caramel) 0 calc(2 * var(--stripe))
+    );
+    mask:
+      linear-gradient(#000 0 0) top / 100% calc(100% - var(--stripe) / 2) no-repeat,
+      radial-gradient(closest-side, #000 calc(100% - 0.5px), transparent) 0 100% / var(--stripe) var(--stripe) repeat-x;
+  }
+  & .br-deck.chance {
+    padding-top: 3cqw;
+  }
+  & .br-deck.chance svg {
+    width: 5cqw;
+    height: 5cqw;
   }
   & .br-big-card:not(.chest, .payment) {
-    --hole: 5px;
-    --band: 13px;
-    padding: 1.9rem;
-    outline: 2px dashed var(--caramel);
-    outline-offset: -19px;
+    --bump: 7px;
+    --awning: 44px;
+    --stripe: 25px;
+    padding: 3.7rem 1.9rem 1.7rem;
   }
-  /* A page of an old recipe book: zigzag frame and a heart as seal. */
+  /* The dashed line of a coupon, inside the card. */
+  & .br-big-card:not(.chest, .payment) .br-big-title {
+    align-self: stretch;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px dashed var(--caramel);
+  }
+  /* A page of an old recipe book: cream, with a thin double frame and a heart of sugar as seal. */
   & :is(.br-deck, .br-big-card).chest {
     --tone: light-dark(#fff8f0, #43322a);
-    --zigzag: 1.6cqw;
+    --seal: 4.2cqw;
+    --frame: 0.8cqw;
     position: relative;
-    border: var(--zigzag) solid transparent;
-    border-image:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30'%3E%3Cpath d='M5 5h5l2.5-2.5 5 5L20 5h5v5l2.5 2.5-5 5L25 20v5h-5l-2.5 2.5-5-5L10 25H5v-5l-2.5-2.5 5-5L5 10z' fill='none' stroke='%23d99b43' stroke-width='1.6'/%3E%3C/svg%3E")
-      10 / var(--zigzag) round;
-    border-radius: 6px;
+    border: 1.5px solid var(--caramel);
+    border-radius: 1cqw;
+    outline: 1px solid color-mix(in srgb, var(--caramel) 70%, transparent);
+    outline-offset: calc(-1.5px - var(--frame));
     background: var(--paper), var(--tone);
   }
-  & .br-deck.chest {
+  & .br-deck {
     gap: 0.4cqw;
     font-size: 2.7cqw;
     line-height: 1.1;
     text-align: center;
+  }
+  & .br-deck.chest {
     box-shadow:
       0.5cqw 0.5cqw 0 -1px var(--tone),
       0.5cqw 0.5cqw 0 0 var(--mint);
@@ -1331,32 +1378,72 @@ button.br-dice:focus-visible {
     height: 5cqw;
   }
   & .br-big-card.chest {
-    --zigzag: 14px;
-    padding: 0.7rem 0.9rem;
-    outline: 0;
+    --seal: 3rem;
+    --frame: 7px;
+    border-radius: 12px;
+    padding: 1.6rem 1.5rem;
   }
   & :is(.br-deck, .br-big-card).chest::after {
-    --seal: 3.6cqw;
     content: "";
     position: absolute;
-    top: calc(var(--zigzag) * -0.6);
-    right: calc(var(--zigzag) * -0.6);
+    right: calc(var(--seal) * -0.2);
+    bottom: calc(var(--seal) * -0.2);
     width: var(--seal);
     height: var(--seal);
-    border-radius: 50%;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 18l-5-5a3.3 3.3 0 0 1 5-4.3A3.3 3.3 0 0 1 17 13z' fill='%23fff8f0'/%3E%3C/svg%3E")
-      var(--strawberry);
-  }
-  & .br-big-card.chest::after {
-    --seal: 2.2rem;
-  }
-  & .br-deed td {
-    white-space: nowrap;
+    background: var(--heart);
+    rotate: -8deg;
   }
   & .br-big-card.payment {
     --tone: var(--br-paper);
     border-color: var(--chocolate);
     outline-color: var(--caramel);
+  }
+  /* Contracts are cards of the shop, with a thin scalloped edge: cream by night too. */
+  & .br-deed {
+    color-scheme: light;
+    position: relative;
+    padding: 9px;
+    border: 0;
+    border-radius: 0;
+    background:
+      linear-gradient(var(--br-paper) 0 0) center / calc(100% - 12px) calc(100% - 12px) no-repeat,
+      radial-gradient(
+        closest-side,
+        var(--br-paper) calc(100% - 2px),
+        var(--caramel) calc(100% - 1.5px) calc(100% - 0.5px),
+        transparent
+      )
+      0 0 / 12px 12px round;
+    color: var(--text);
+  }
+  /* The name on dark chocolate, with the plain colour of the group below it. */
+  & .br-deed header {
+    padding-bottom: 1.5rem;
+    border: 2px solid var(--caramel);
+    border-radius: 6px;
+    background:
+      linear-gradient(var(--caramel) 0 0) 0 calc(100% - 0.8rem) / 100% 2px no-repeat,
+      linear-gradient(var(--g) 0 0) 0 100% / 100% calc(0.8rem + 2px) no-repeat border-box,
+      var(--chocolate);
+    color: #fff8f0;
+  }
+  & .br-deed td {
+    white-space: nowrap;
+  }
+  & .br-deed footer {
+    display: grid;
+    align-content: center;
+    min-height: 5.4rem;
+    padding: 0.5rem 5.6rem 0.4rem 0.8rem;
+    text-align: start;
+  }
+  & .sw-stamp {
+    position: absolute;
+    right: 0.9rem;
+    bottom: 0.8rem;
+    width: 4.6rem;
+    opacity: 0.92;
+    rotate: -12deg;
   }
   & .br-middle {
     position: relative;
@@ -1368,41 +1455,97 @@ button.br-dice:focus-visible {
       radial-gradient(55% 50% at 80% 35%, light-dark(rgb(158 210 198 / 0.5), rgb(158 210 198 / 0.14)), transparent),
       radial-gradient(60% 50% at 55% 88%, light-dark(rgb(217 155 67 / 0.45), rgb(217 155 67 / 0.14)), transparent);
   }
-  & :is(.br-deed, .br-goods, .br-built) {
+  & :is(.br-goods, .br-built) {
     border-radius: 18px;
   }
   /* Soft drawings, coloured in. */
-  & :is(.br-icon, .br-deck svg, .br-big-icon) {
+  & :is(.br-icon, .br-deck svg, .br-big-icon).lucide {
     fill: color-mix(in srgb, var(--caramel) 45%, transparent);
   }
+  & .corner .br-icon {
+    width: 8.5cqw;
+    height: 8.5cqw;
+  }
+  /* Room for the names. */
+  @container (min-width: 580px) {
+    & .corner .br-icon {
+      width: 6.6cqw;
+      height: 6.6cqw;
+    }
+  }
+  & .br-rent .br-buildings.hotel svg {
+    width: 1.6rem;
+    height: 1.6rem;
+  }
+  & .br-drops svg {
+    width: 0.95em;
+    height: 0.95em;
+  }
+  /* Buildings with their own colours and shape, without a tile. */
+  & .br-buildings,
   & .br-strip .br-buildings {
-    position: relative;
-    overflow: hidden;
-    color: #96364f;
+    color: var(--chocolate);
   }
-  /* A glint on the icing of the houses, a glow of caramel behind the hotel. */
-  & .br-strip .br-buildings::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(110deg, transparent 35%, rgb(255 226 160 / 0.9) 50%, transparent 65%);
-    transform: translateX(-100%);
-    animation: br-glint 5s ease-in-out infinite;
-  }
-  & .br-strip .br-buildings.hotel::after {
-    inset: -0.9cqw;
-    z-index: -1;
-    background: radial-gradient(circle, #ffd98a 45%, transparent 72%);
-    transform: none;
-    animation: br-glow 2.4s ease-in-out infinite alternate;
-  }
-  & .br-strip .br-buildings.hotel {
-    isolation: isolate;
+  & .br-buildings svg {
     overflow: visible;
-    color: #7a4a1e;
+  }
+  & .br-strip .br-buildings {
+    gap: 0.12cqw;
   }
   & .br-strip .br-buildings svg {
-    stroke-width: 2.4;
+    width: 1.75cqw;
+    height: 1.75cqw;
+    background: none;
+  }
+  & .br-strip .br-buildings.hotel svg {
+    width: 2.8cqw;
+    height: 2.8cqw;
+  }
+  /* A glow of caramel around the wedding cakes. */
+  & .br-buildings.hotel {
+    position: relative;
+    isolation: isolate;
+  }
+  & .br-buildings.hotel::before {
+    content: "";
+    position: absolute;
+    inset: -20%;
+    z-index: -1;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, #ffd98a 45%, rgb(217 155 67 / 0.6) 65%, transparent);
+  }
+  & .br-strip .br-buildings.hotel::before {
+    inset: -45%;
+  }
+  /* Pawns of glazed porcelain: a rim of cream and gold, and a soft shine on the colour of the player. */
+  & .br-pawn {
+    border-color: transparent;
+    background:
+      radial-gradient(ellipse 60% 38% at 38% 18%, rgb(255 255 255 / 0.6), transparent) padding-box,
+      radial-gradient(circle at 50% 35%, transparent 55%, rgb(62 39 35 / 0.35)) padding-box,
+      linear-gradient(var(--c) 0 0) padding-box,
+      linear-gradient(145deg, #fff8f0 20%, #f0c987 45%, var(--caramel) 60%, #8a5a1f) border-box;
+    color: #fff8f0;
+  }
+  & .br-pawn svg {
+    fill: rgb(255 248 240 / 0.25);
+    filter: drop-shadow(0 1px 0 rgb(62 39 35 / 0.55));
+  }
+  /* Whose turn it is: strawberry and gold around the pawn. */
+  & .br-pawn-at {
+    display: grid;
+  }
+  & .br-pawn-at.active .br-pawn {
+    outline-color: var(--caramel);
+  }
+  & .br-pawn-at.active::before {
+    content: "";
+    position: absolute;
+    inset: -0.7cqw;
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 0.45cqw var(--strawberry),
+      0 0 1.6cqw 0.8cqw var(--caramel);
   }
 }
 /* In the fridge: ice instead of the bars. */
@@ -1426,7 +1569,7 @@ button.br-dice:focus-visible {
   inset: 0.5cqw;
   z-index: -1;
   overflow: hidden;
-  opacity: 0.6;
+  opacity: 0.8;
 }
 .br-scene svg {
   width: 100%;
@@ -1441,6 +1584,11 @@ button.br-dice:focus-visible {
   opacity: 0.55;
   animation: br-fall linear infinite;
 }
+.br-sprinkle.drop {
+  width: 1.2cqw;
+  height: 1.2cqw;
+  border-radius: 0 50% 50%;
+}
 @keyframes br-fall {
   from {
     transform: translateY(-4cqw) rotate(var(--tilt));
@@ -1449,42 +1597,88 @@ button.br-dice:focus-visible {
     transform: translateY(80cqw) rotate(calc(var(--tilt) + 180deg));
   }
 }
-@keyframes br-glint {
-  0%,
-  60% {
-    transform: translateX(-100%);
-  }
-  to {
-    transform: translateX(100%);
-  }
-}
-@keyframes br-glow {
-  from {
-    opacity: 0.35;
-  }
-}
-
-/* Whose turn it is: strawberry and gold around the pawn. */
-.sweets .br-pawn-at.active .br-pawn {
-  outline: 2px solid var(--strawberry);
-}
-.sweets .br-pawn-at.active::after {
-  content: "";
-  position: absolute;
-  inset: -2px;
-  border-radius: 50%;
-  box-shadow:
-    0 0 0 2px var(--caramel),
-    0 0 1.6cqw 0.6cqw var(--strawberry);
-  animation: br-glow 1.4s ease-in-out infinite alternate;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .br-sprinkle {
     display: none;
   }
-  .sweets :is(.br-strip .br-buildings, .br-pawn-at.active)::after {
-    animation: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sweets {
+    /* A card is lifted from its deck, face down, and turns over. */
+    & .br-big-card:is(.chance, .chest) {
+      position: relative;
+      animation: sw-flip 0.85s;
+    }
+    & .br-big-card:is(.chance, .chest)::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      border-radius: inherit;
+      background:
+        var(--heart) center / 5rem no-repeat,
+        radial-gradient(circle, rgb(255 248 240 / 0.75) 2px, transparent 2.5px) center / 18px 18px,
+        var(--caramel);
+      opacity: 0;
+      animation: sw-back 0.85s linear;
+    }
+    & .br-big-card.chest::before {
+      background-color: var(--mint);
+    }
+    /* Too small to see on a phone, and costly with many houses. */
+    @container (min-width: 580px) {
+      & .sw-glint {
+        animation: sw-glint 3.6s ease-in-out infinite;
+      }
+    }
+    & .br-buildings.hotel::before {
+      animation: sw-glow 2.4s ease-in-out infinite alternate;
+    }
+    & .br-pawn-at.active::before {
+      animation: sw-glow 1.4s ease-in-out infinite alternate;
+    }
+  }
+}
+@keyframes sw-flip {
+  from {
+    opacity: 0;
+    animation-timing-function: ease-in;
+    transform: perspective(900px) translateY(18%) rotateY(180deg) scale(0.55);
+  }
+  25% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 1;
+    transform: perspective(900px) translateY(-9%) rotateY(90deg) scale(0.85);
+    animation-timing-function: ease-out;
+  }
+}
+/* The back of the card, until it is on its edge. */
+@keyframes sw-back {
+  0%,
+  49.9% {
+    opacity: 1;
+  }
+  50%,
+  to {
+    opacity: 0;
+  }
+}
+@keyframes sw-glint {
+  0%,
+  55%,
+  to {
+    opacity: 0.45;
+  }
+  75% {
+    opacity: 1;
+    stroke-width: 2.6;
+  }
+}
+@keyframes sw-glow {
+  from {
+    opacity: 0.4;
   }
 }
 
