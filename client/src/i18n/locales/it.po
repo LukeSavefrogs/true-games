@@ -6040,7 +6040,7 @@ msgstr "Come si vince"
 #: src/components/Seats.tsx
 msgctxt "player"
 msgid "Next"
-msgstr "Dopo"
+msgstr "Prossimo"
 
 #: src/components/ShareProfile.tsx
 msgid "{name}'s profile"
