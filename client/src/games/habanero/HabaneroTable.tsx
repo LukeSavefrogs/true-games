@@ -683,19 +683,15 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, info, tick, 
       />
 
       <CardStatus
-        status={
-          (status || timed) && (
-            <>
-              {status}
-              {timed && (
-                <span
-                  className={`hb-timer ${counted! <= 5 ? 'urgent' : ''}`}
-                  aria-label={t`Time for the move: ${ph({ n: counted! })}s`}
-                >
-                  <Timer size={15} /> {counted}s
-                </span>
-              )}
-            </>
+        status={status}
+        timer={
+          timed && (
+            <span
+              className={`hb-timer ${counted! <= 5 ? 'urgent' : ''}`}
+              aria-label={t`Time for the move: ${ph({ n: counted! })}s`}
+            >
+              <Timer size={15} /> {counted}s
+            </span>
           )
         }
         notes={notes}
