@@ -1045,10 +1045,37 @@ describe('restart', () => {
     join(next.lobby, busy, 'c');
     next.lobby.start('host');
     expect(next.lobby.restore(saved)).toBe(false);
-    expect(setup().lobby.restore({ ...saved, gameId: 'go' as never })).toBe(false);
+    expect(() => setup().lobby.restore({ ...saved, gameId: 'go' as never })).toThrow(/unknown game/);
     const taken = setup();
     taken.lobby.restore({ ...saved, code: 'ABCD' });
     expect(taken.lobby.restore({ ...saved, players: [{ ...saved.players[0], id: 'z' }], code: 'ABCD' })).toBe(false);
+  });
+
+  it('refuses rooms saved in another format, whose names the rules no longer know', () => {
+    const { lobby } = setup();
+    const room = created(lobby, 'habanero');
+    join(lobby, room, 'b');
+    lobby.start('host');
+    const [{ version, ...old }] = lobby.freeze();
+    const next = setup().lobby;
+    expect(() => next.restore(old)).toThrow(/format 1/);
+    expect(() => next.restore({ ...old, version: version! + 1 })).toThrow(/format/);
+    expect(next.roomOf('host')).toBeUndefined();
+    expect(next.restore({ ...old, version })).toBe(true);
+  });
+
+  it('refuses a game the rules can not go on with, instead of failing at its next time limit', () => {
+    const { lobby } = setup();
+    const room = created(lobby, 'habanero');
+    join(lobby, room, 'b');
+    lobby.start('host');
+    const [saved] = lobby.freeze();
+    // A card just played, saved without what the rules look for.
+    const state = { ...(saved.state as object), phase: 'pending', pending: { player: 0, card: null }, deadline: 1 };
+    const next = setup().lobby;
+    expect(() => next.restore({ ...saved, state })).toThrow();
+    expect(next.has(room.code)).toBe(false);
+    expect(next.roomOf('host')).toBeUndefined();
   });
 
   it('takes a player waiting in another room back to their game', () => {
