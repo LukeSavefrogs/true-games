@@ -20,6 +20,7 @@ import { playSound } from '../../audio';
 import { EndScreen } from '../../components/EndScreen';
 import { tr } from '../../i18n';
 import { reportSolo } from '../../net/solo';
+import { useTableHere } from '../../net/localPlay';
 import { formatClock } from '../soloRecords';
 import { MoleBoard, type MoleFloat } from './MoleBoard';
 import type { LocalMode } from '..';
@@ -145,6 +146,7 @@ interface GameProps {
 
 function MoleGame({ level, record, onRecord, onChange }: GameProps) {
   const [state, setState] = useState<MoleState>(() => moleStart(level));
+  useTableHere(!state.over);
   const current = useRef(state);
   const [floats, setFloats] = useState<MoleFloat[]>([]);
   const floatId = useRef(0);

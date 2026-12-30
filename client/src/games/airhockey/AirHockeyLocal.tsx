@@ -19,6 +19,7 @@ import { gameCovered } from '../../components/dialogOpen';
 import { EndScreen } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { tr } from '../../i18n';
+import { SetupButton } from '../../marathon/SetupButton';
 import { AirHockeyTable } from './AirHockeyTable';
 import { Button } from '../../components/ui/Button';
 import './airhockey.css';
@@ -131,14 +132,9 @@ function CpuGame({ options, level, onChange }: { options: GameOptions; level: Ai
           </>
         }
         tools={
-          <Button
-            className="btn ah-options"
-            aria-label={t`Change options`}
-            title={t`Change options`}
-            onClick={onChange}
-          >
+          <SetupButton className="ah-options" label={t`Change options`} onClick={onChange}>
             <SlidersHorizontal size={18} />
-          </Button>
+          </SetupButton>
         }
       />
       {over && (

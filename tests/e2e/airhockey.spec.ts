@@ -13,6 +13,8 @@ test('Air Hockey: the table is drawn and the computer scores', async ({ page }) 
   await page.mouse.move(box.x + box.width * 0.1, box.y + box.height * 0.6);
   await expect(page.locator('.ah-flash')).toBeVisible({ timeout: 45_000 });
   await page.getByRole('button', { name: 'Cambia opzioni' }).click();
+  // It throws the match away: asks first.
+  await page.getByRole('button', { name: 'Abbandona', exact: true }).click();
   await expect(canvas).toHaveCount(0);
   expect(errors).toEqual([]);
 });

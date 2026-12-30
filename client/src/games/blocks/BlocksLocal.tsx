@@ -30,6 +30,7 @@ import { EndScreen } from '../../components/EndScreen';
 import { gameCovered } from '../../components/dialogOpen';
 import { tr } from '../../i18n';
 import { reportSolo } from '../../net/solo';
+import { useTableHere } from '../../net/localPlay';
 import { SaveScope, useSaved } from '../saveLocal';
 import { BlocksBoard, BlocksPieceView } from './BlocksBoard';
 import { Button } from '../../components/ui/Button';
@@ -192,6 +193,7 @@ function withPiece(s: BlocksState): BlocksState {
 
 function BlocksGame({ level, record, controls, onControls, onScore, onChange }: GameProps) {
   const [state, setState] = useSaved<BlocksState>('state', () => blocksSetup(level, newSeed()));
+  useTableHere(!state.over);
   const current = useRef(state);
   /** Full rows flashing, over the board as it was when the piece locked. */
   const [clearing, setClearing] = useState<{ shown: BlocksState; rows: number[] } | null>(null);
