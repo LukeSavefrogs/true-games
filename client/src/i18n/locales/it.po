@@ -12358,8 +12358,8 @@ msgid "Only you see them, in the same order ({peek} cards)."
 msgstr "Le vedi solo tu, nello stesso ordine ({peek} carte)."
 
 #: src/games/habanero/HabaneroRules.tsx
-msgid "If it was played on you, the turns add up: the next player plays 2 more."
-msgstr "Se l’avevi subito, i turni si sommano: chi segue ne gioca 2 in più."
+msgid "If you still had turns to play, they add up: the next player plays 2 more."
+msgstr "Se avevi ancora turni da giocare, si sommano: chi segue ne gioca 2 in più."
 
 #: src/games/habanero/HabaneroRules.tsx
 msgid "It's played outside your turn too, in the 3 seconds after the card: if all the others let it pass, it takes effect at once. A Spit also cancels another Spit and starts the 3 seconds again. It doesn't stop Habanero and Milk."
@@ -12370,8 +12370,8 @@ msgid "With <0>{many} players or more</0> the deck is bigger and also has three 
 msgstr "Da <0>{many} giocatori in su</0> il mazzo è più grande e ha anche tre carte nuove:"
 
 #: src/games/habanero/HabaneroRules.tsx
-msgid "If you had turns left from one of these cards, they add up. Then play goes on from the player you chose."
-msgstr "Se ti restavano turni da una di queste carte, si sommano. Poi si continua dal giocatore scelto."
+msgid "The turns add up with the ones you still had, from You Taste It too. Then play goes on from the player you chose."
+msgstr "I turni si sommano a quelli che ti restavano, anche da Assaggia tu. Poi si continua dal giocatore scelto."
 
 #: src/games/habanero/HabaneroRules.tsx
 msgid "If they don't have it, nothing happens."
