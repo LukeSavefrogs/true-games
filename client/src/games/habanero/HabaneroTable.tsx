@@ -4,6 +4,7 @@ import {
   habaneroCanSpit,
   habaneroFlameDraws,
   habaneroFlameTargets,
+  habaneroNext,
   habaneroWaitingFor,
   HABANERO_FLAME_DRAWS,
   HABANERO_SPIT_MS,
@@ -35,6 +36,7 @@ import {
   X,
 } from 'lucide-react';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { CardStatus } from '../../components/cards/CardStatus';
 import { CardMotion, type ExtraFlight } from '../../components/cards/CardMotion';
 import { playSound } from '../../audio';
 import { TurnBanner } from '../../components/TurnBanner';
@@ -68,6 +70,8 @@ interface Props {
   /** The "you" player, for second-person messages and the banner. */
   you?: PlayerId | null;
   onMove: (move: HabaneroMove) => void;
+  /** About the match, for the list of the players. */
+  info?: ReactNode;
   /** Changes with every update, to restart the countdown. */
   tick: unknown;
   /** Without a Spit you let the cards pass by yourself (games against the computer). */
@@ -94,7 +98,7 @@ interface Shout {
 }
 
 /** Habanero table: shared by online games and games against the computer. */
-export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPass = false }: Props) {
+export function HabaneroTable({ view: v, name, canAct, you, onMove, info, tick, autoPass = false }: Props) {
   const me = v.me;
   const mine = canAct && me >= 0 && v.alive[me];
   const isYou = (i: number) => you != null && v.players[i] === you;
@@ -462,13 +466,13 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
         );
     }
   }
-  const notes = v.events.map(sentence).filter(Boolean).slice(-3);
+  const notes = v.events.map(sentence).filter(Boolean);
   /** Cards to draw for the High Flame on the table. */
   const flameDraws = v.pending?.card.kind === 'flame' ? habaneroFlameDraws(v.pending) : 0;
 
-  const turnsNote = v.turnsLeft > 1 ? t`(turns to play: ${ph({ n: v.turnsLeft })})` : '';
   const inserting = mine && v.phase === 'insert' && v.actor === me;
-  let status: ReactNode;
+  // Whose turn it is, the players say: here only what happens and what you can do.
+  let status: ReactNode = null;
   if (v.phase === 'over') {
     status = !ended ? null : v.winner !== null && isYou(v.winner) ? (
       <>
@@ -507,11 +511,9 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
   } else if (robCard !== null) {
     status = t`Who do you steal from?`;
   } else if (playing) {
-    status = `${t`Play the cards you want, then draw`} ${turnsNote}`;
+    status = t`Play or draw`;
   } else if (me >= 0 && canAct && !v.alive[me]) {
     status = t`You're out: watch how it ends`;
-  } else {
-    status = `${t`${ph({ name: who(v.actor ?? v.turn) })}'s turn…`} ${turnsNote}`;
   }
 
   const current = v.actor === null ? null : v.players[v.actor];
@@ -665,6 +667,7 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
           valueLabel: v.alive[i] ? t`Cards in hand` : undefined,
           tag: i === v.turn && v.turnsLeft > 1 && v.phase !== 'over' ? `×${v.turnsLeft}` : undefined,
           spot: seatSpot(i),
+          shortTag: true,
           className:
             handDrag.drag?.target?.kind === 'seat' && handDrag.drag.target.seat === i
               ? 'drop'
@@ -675,19 +678,26 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
         name={name}
         you={you}
         keepGrid
+        info={info}
+        order={{ turn: v.turn, over: v.phase === 'over' }}
       />
 
-      <p className={`status with-icon steady ${ended ? 'done' : ''}`}>
-        {status}
-        {timed && (
-          <span
-            className={`hb-timer ${counted! <= 5 ? 'urgent' : ''}`}
-            aria-label={t`Time for the move: ${ph({ n: counted! })}s`}
-          >
-            <Timer size={15} /> {counted}s
-          </span>
-        )}
-      </p>
+      <CardStatus
+        status={status}
+        timer={
+          timed && (
+            <span
+              className={`hb-timer ${counted! <= 5 ? 'urgent' : ''}`}
+              aria-label={t`Time for the move: ${ph({ n: counted! })}s`}
+            >
+              <Timer size={15} /> {counted}s
+            </span>
+          )
+        }
+        notes={notes}
+        seq={v.seq}
+        done={ended}
+      />
 
       <div
         className={`hb-table turn-halo ${droppable ? 'dragging' : ''} ${handDrag.drag?.target?.kind === 'table' ? 'drop' : ''}`}
@@ -773,14 +783,6 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
             )}
           </div>
         )}
-      </div>
-
-      <div className="hb-notes" aria-live="polite">
-        {notes.map((n, i) => (
-          <p key={`${v.seq}-${i}`} className="with-icon">
-            {n}
-          </p>
-        ))}
       </div>
 
       {myTurn && v.phase === 'arrange' && v.arrange && (
@@ -899,6 +901,9 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, tick, autoPa
             )}
             {selCard.kind === 'spit' && !canSpit && !discarding && (
               <span className="hint">{t`Played when an opponent plays a card, even outside your turn`}</span>
+            )}
+            {selCard.kind === 'taste' && playing && (
+              <span className="hint">{t`The turns go to ${ph({ name: name(v.players[habaneroNext(v, me)]) })}, who plays after you`}</span>
             )}
             {selCard.kind === 'milk' && !discarding && (
               <span className="hint">{t`Used automatically if you draw a Habanero`}</span>

@@ -308,21 +308,6 @@ button.hb-pile:not(:disabled) {
   display: flex;
   gap: 0.35rem;
 }
-.hb-notes {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-height: 3.6em;
-  text-align: center;
-}
-.hb-notes p {
-  margin: 0.1rem 0;
-  justify-content: center;
-}
-.hb-notes p:last-child {
-  font-weight: 600;
-}
-
 /* Actions */
 .btn.hb-spit {
   font-size: 1.15rem;
@@ -349,6 +334,7 @@ button.hb-pile:not(:disabled) {
   flex-wrap: wrap;
   gap: 0.6rem;
   min-height: 3.4rem;
+  margin-top: 0.3rem;
 }
 /* Draw, raise or Spit: the three buttons on one line on a phone too. */
 .hb-bar.three {

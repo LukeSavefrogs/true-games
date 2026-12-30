@@ -5739,7 +5739,6 @@ msgstr "Mostra password"
 #: src/games/rubamazzo/RubamazzoLocal.tsx
 #: src/games/rubamazzo/RubamazzoTable.tsx
 #: src/games/scartino/ScartinoLocal.tsx
-#: src/games/scartino/ScartinoTable.tsx
 #: src/games/scopa/ScopaLocal.tsx
 #: src/games/solitaire/SolitaireLocal.tsx
 #: src/games/solitaire/SolitaireSolo.tsx
@@ -6064,6 +6063,11 @@ msgstr "Come si gioca"
 msgid "How to win"
 msgstr "Come si vince"
 
+#: src/components/Seats.tsx
+msgctxt "player"
+msgid "Next"
+msgstr "Prossimo"
+
 #: src/components/ShareProfile.tsx
 msgid "{name}'s profile"
 msgstr "Il profilo di {name}"
@@ -6155,7 +6159,6 @@ msgstr "Tema: notte"
 #: src/games/ludo/LudoTable.tsx
 #: src/games/memory/MemoryTable.tsx
 #: src/games/rubamazzo/RubamazzoTable.tsx
-#: src/games/scartino/ScartinoTable.tsx
 #: src/games/scopa/ScopaTable.tsx
 #: src/games/tictactoe/TicTacToeLocal.tsx
 #: src/games/tictactoe/TicTacToeOnline.tsx
@@ -8111,11 +8114,9 @@ msgstr "Scegli cosa vendere o ipotecare"
 #: src/games/farkle/FarkleTable.tsx
 #: src/games/fivedice/FiveDiceTable.tsx
 #: src/games/goose/GooseTable.tsx
-#: src/games/habanero/HabaneroTable.tsx
 #: src/games/kaboo/KabooTable.tsx
 #: src/games/ludo/LudoTable.tsx
 #: src/games/rubamazzo/RubamazzoTable.tsx
-#: src/games/scartino/ScartinoTable.tsx
 #: src/games/scopa/ScopaTable.tsx
 #: src/games/tictactoe/TicTacToeOnline.tsx
 msgid "{name}'s turn…"
@@ -10732,6 +10733,7 @@ msgid "Match your tiles to the numbers on the open ends. Whoever runs out of til
 msgstr "Attacca le tessere con lo stesso numero delle estremità libere. Chi resta senza tessere vince la mano e prende i pallini degli avversari."
 
 #: src/games/domino/DominoLocal.tsx
+#: src/games/scartino/ScartinoLocal.tsx
 #: src/games/scopa/ScopaLocal.tsx
 msgid "Games won"
 msgstr "Partite vinte"
@@ -12580,10 +12582,6 @@ msgid "Time's up for {name}"
 msgstr "Tempo scaduto per {name}"
 
 #: src/games/habanero/HabaneroTable.tsx
-msgid "(turns to play: {n})"
-msgstr "(turni da giocare: {n})"
-
-#: src/games/habanero/HabaneroTable.tsx
 msgid "{name}: {card}. Cancel it with a Spit?"
 msgstr "{name}: {card}. Vuoi annullarla con uno Sputa?"
 
@@ -12624,8 +12622,8 @@ msgid "Who do you steal from?"
 msgstr "Da chi rubi?"
 
 #: src/games/habanero/HabaneroTable.tsx
-msgid "Play the cards you want, then draw"
-msgstr "Gioca le carte che vuoi, poi pesca"
+msgid "Play or draw"
+msgstr "Gioca o pesca"
 
 #: src/games/habanero/HabaneroTable.tsx
 msgid "You're out: watch how it ends"
@@ -12716,6 +12714,10 @@ msgstr "Nessun avversario ha carte da rubare"
 #: src/games/habanero/HabaneroTable.tsx
 msgid "Played when an opponent plays a card, even outside your turn"
 msgstr "Si gioca quando un avversario gioca una carta, anche fuori dal tuo turno"
+
+#: src/games/habanero/HabaneroTable.tsx
+msgid "The turns go to {name}, who plays after you"
+msgstr "I turni passano a {name}, che gioca dopo di te"
 
 #: src/games/habanero/HabaneroTable.tsx
 msgid "Used automatically if you draw a Habanero"
@@ -14836,20 +14838,20 @@ msgid "a +4"
 msgstr "un +4"
 
 #: src/games/scartino/ScartinoTable.tsx
-msgid "{lead}: answer with {card} or draw {n}"
-msgstr "{lead}: rispondi con {card} o pesca {n}"
+msgid "Answer with {card} or draw {n}"
+msgstr "Rispondi con {card} o pesca {n}"
 
 #: src/games/scartino/ScartinoTable.tsx
-msgid "{lead}: play the card you drew or pass"
-msgstr "{lead}: gioca la carta pescata o passa"
+msgid "Play the card you drew or pass"
+msgstr "Gioca la carta pescata o passa"
 
 #: src/games/scartino/ScartinoTable.tsx
-msgid "{lead}: discard a card"
-msgstr "{lead}: scarta una carta"
+msgid "Discard a card"
+msgstr "Scarta una carta"
 
 #: src/games/scartino/ScartinoTable.tsx
-msgid "{lead}: draw a card"
-msgstr "{lead}: pesca una carta"
+msgid "Draw a card"
+msgstr "Pesca una carta"
 
 #: src/games/scartino/ScartinoTable.tsx
 msgid "Free draw"
@@ -14883,18 +14885,6 @@ msgstr "Pesca {n}"
 #: src/games/scartino/ScartinoTable.tsx
 msgid "Stacking: {n} cards"
 msgstr "Accumulo: {n} carte"
-
-#: src/games/scartino/ScartinoTable.tsx
-msgid "Direction of play"
-msgstr "Verso di gioco"
-
-#: src/games/scartino/ScartinoTable.tsx
-msgid "clockwise"
-msgstr "orario"
-
-#: src/games/scartino/ScartinoTable.tsx
-msgid "anticlockwise"
-msgstr "antiorario"
 
 #: src/games/scartino/ScartinoTable.tsx
 msgid "Catch {name}!"
