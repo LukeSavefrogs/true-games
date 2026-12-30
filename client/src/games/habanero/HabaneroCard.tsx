@@ -113,7 +113,7 @@ export const CARDS: Record<HabaneroKind, CardInfo> = {
   },
   flame: {
     name: msg`High Flame`,
-    text: msg`Make a player of your choice draw 2 cards.`,
+    text: msg`End your turn. A player of your choice plays 2 turns.`,
     art: flame,
     icon: FlameKindling,
     color: '#f0a020',
