@@ -757,7 +757,7 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, info, tick, 
               <>
                 <span className="hb-chain">
                   {v.pending.spit.map((p, i) => (
-                    <span key={i} className="hb-spit" style={{ ['--seat' as string]: seatColor(p) }} title={who(p)}>
+                    <span key={i} className="hb-spat" style={{ ['--seat' as string]: seatColor(p) }} title={who(p)}>
                       <Hand size={13} />
                     </span>
                   ))}

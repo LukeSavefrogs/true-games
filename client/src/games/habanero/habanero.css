@@ -254,7 +254,7 @@ button.hb-pile:not(:disabled) {
   flex-direction: column;
   gap: 2px;
 }
-.hb-spit {
+.hb-spat {
   display: grid;
   place-items: center;
   width: 1.4rem;
@@ -634,7 +634,8 @@ button.hb-pile:not(:disabled) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hb-spit,
+  .hb-spat,
+  .btn.hb-spit,
   .hb-shout .hb-card,
   .hb-landed {
     animation: none;
