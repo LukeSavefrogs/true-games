@@ -10,6 +10,11 @@ msgstr ""
 
 #. js-lingui-explicit-id
 #: ../server/src/auth.ts
+msgid "Too many requests: try again in a few minutes"
+msgstr "Too many requests: try again in a few minutes"
+
+#. js-lingui-explicit-id
+#: ../server/src/auth.ts
 msgid "Missing token"
 msgstr "Missing token"
 
@@ -63,11 +68,6 @@ msgstr "Invalid credentials"
 #: ../server/src/auth.ts
 msgid "Enter your username or email"
 msgstr "Enter your username or email"
-
-#. js-lingui-explicit-id
-#: ../server/src/auth.ts
-msgid "Too many requests: try again in a few minutes"
-msgstr "Too many requests: try again in a few minutes"
 
 #. js-lingui-explicit-id
 #: ../server/src/auth.ts
