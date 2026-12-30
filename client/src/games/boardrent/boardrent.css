@@ -1299,22 +1299,32 @@ button.br-dice:focus-visible {
   & .br-square.k-jail {
     background-color: light-dark(#e0f1f7, #34495a);
   }
+  /* The edge of the cards, dark enough to stand out on the castle. */
+  & :is(.br-deck, .br-big-card) {
+    --edge: light-dark(#a8692a, var(--caramel));
+  }
   /* A biscuit with a scalloped edge, under the awning of the shop. */
   & :is(.br-deck, .br-big-card):not(.chest, .payment) {
     --tone: light-dark(#fdeaee, #57343e);
     --bump: 0.9cqw;
+    --rim: max(0.3cqw, 1.5px);
     --awning: 3.6cqw;
     --stripe: 2.4cqw;
     position: relative;
     border: 0;
     border-radius: 0;
     outline: 0;
-    background: var(--paper), var(--tone);
-    mask:
-      linear-gradient(#000 0 0) top / 100% calc(var(--awning) - var(--stripe) / 2) no-repeat,
-      linear-gradient(#000 0 0) center / calc(100% - 1.7 * var(--bump)) calc(100% - 1.7 * var(--bump)) no-repeat,
-      radial-gradient(closest-side, #000 calc(100% - 0.5px), transparent) 0 0 / calc(2 * var(--bump))
-      calc(2 * var(--bump)) round;
+    background:
+      linear-gradient(var(--tone) 0 0) center / calc(100% - 2 * var(--bump)) calc(100% - 2 * var(--bump)) no-repeat,
+      radial-gradient(
+        closest-side,
+        var(--tone) calc(100% - var(--rim) - 0.5px),
+        var(--edge) calc(100% - var(--rim)) calc(100% - 0.5px),
+        transparent
+      )
+      0 0 / calc(2 * var(--bump)) calc(2 * var(--bump)) round;
+    box-shadow: none;
+    filter: drop-shadow(0 0.5cqw 0.7cqw rgb(62 39 35 / 0.4));
   }
   /* The awning: stripes, each ending in a half circle. */
   & :is(.br-deck, .br-big-card):not(.chest, .payment)::after {
@@ -1340,6 +1350,7 @@ button.br-dice:focus-visible {
   }
   & .br-big-card:not(.chest, .payment) {
     --bump: 7px;
+    --rim: 2px;
     --awning: 44px;
     --stripe: 25px;
     padding: 3.7rem 1.9rem 1.7rem;
@@ -1356,10 +1367,10 @@ button.br-dice:focus-visible {
     --seal: 4.2cqw;
     --frame: 0.8cqw;
     position: relative;
-    border: 1.5px solid var(--caramel);
+    border: 2px solid var(--edge);
     border-radius: 1cqw;
     outline: 1px solid color-mix(in srgb, var(--caramel) 70%, transparent);
-    outline-offset: calc(-1.5px - var(--frame));
+    outline-offset: calc(-2px - var(--frame));
     background: var(--paper), var(--tone);
   }
   & .br-deck {
@@ -1371,7 +1382,8 @@ button.br-dice:focus-visible {
   & .br-deck.chest {
     box-shadow:
       0.5cqw 0.5cqw 0 -1px var(--tone),
-      0.5cqw 0.5cqw 0 0 var(--mint);
+      0.5cqw 0.5cqw 0 0 var(--edge),
+      0 0.8cqw 1.4cqw rgb(62 39 35 / 0.4);
   }
   & .br-deck.chest svg {
     width: 5cqw;
