@@ -110,7 +110,10 @@ const dummyHash = hashPassword(randomBytes(16).toString('hex'));
 
 // --- Rate limiting (in memory, per server instance) ---
 
-/** Counts events per key in a fixed time window. */
+/**
+ * Counts events per key in a fixed time window. Call `hit` right after
+ * `blocked`, before any await, or parallel requests all pass the check.
+ */
 export function limiter(max: number, windowMs: number) {
   const hits = new Map<string, { count: number; since: number }>();
   setInterval(() => {
@@ -126,6 +129,11 @@ export function limiter(max: number, windowMs: number) {
       const h = hits.get(key);
       if (h) h.count++;
       else hits.set(key, { count: 1, since: Date.now() });
+    },
+    /** Takes back a hit that turned out not to count. */
+    undo(key: string) {
+      const h = hits.get(key);
+      if (h && --h.count <= 0) hits.delete(key);
     },
     clear: (key: string) => hits.delete(key),
   };
@@ -202,12 +210,19 @@ authRouter.post('/register', async (req, res) => {
   if (id !== guestId(token)) return fail(res, 409, msg('Reload the page and try again'));
   const ip = req.ip ?? '';
   if (registrations.blocked(ip)) return fail(res, 429, msg('Too many sign-ups: try again later'));
+  registrations.hit(ip);
 
-  const taken = await accountTaken(input.username, input.email);
+  let taken: Awaited<ReturnType<typeof accountTaken>>;
+  try {
+    taken = await accountTaken(input.username, input.email);
+  } catch (e) {
+    registrations.undo(ip);
+    throw e;
+  }
+  if (taken.username || taken.email) registrations.undo(ip);
   if (taken.username) return fail(res, 409, msg('Username already taken'));
   if (taken.email) return fail(res, 409, msg('Email already registered'));
 
-  registrations.hit(ip);
   let account: Account;
   try {
     const passwordHash = await hashPassword(input.password);
@@ -236,14 +251,24 @@ authRouter.post('/login', async (req, res) => {
     return fail(res, 429, msg('Too many attempts: try again in a few minutes'));
   }
 
-  const account = await accountByLogin(login);
-  const ok = await checkPassword(password, account?.passwordHash ?? (await dummyHash));
-  if (!account || !ok) {
-    loginFailures.hit(key);
-    ipFailures.hit(ip);
-    return fail(res, 401, msg('Invalid credentials'));
+  // A failure until proven right.
+  loginFailures.hit(key);
+  ipFailures.hit(ip);
+
+  let account: Awaited<ReturnType<typeof accountByLogin>>;
+  let ok: boolean;
+  try {
+    account = await accountByLogin(login);
+    ok = await checkPassword(password, account?.passwordHash ?? (await dummyHash));
+  } catch (e) {
+    // The database is down: not the player's fault.
+    loginFailures.undo(key);
+    ipFailures.undo(ip);
+    throw e;
   }
+  if (!account || !ok) return fail(res, 401, msg('Invalid credentials'));
   loginFailures.clear(key);
+  ipFailures.undo(ip);
 
   const token = randomBytes(32).toString('hex');
   const guest = await guestOf(req);
