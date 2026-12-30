@@ -16,7 +16,7 @@ let url: string;
 
 beforeAll(async () => {
   await db.initDb();
-  const app = express().set('trust proxy', true).use('/api/auth', authRouter);
+  const app = express().set('trust proxy', 1).use('/api/auth', authRouter);
   server = app.listen(0);
   await new Promise((resolve) => server.once('listening', resolve));
   url = `http://localhost:${(server.address() as AddressInfo).port}/api/auth`;
@@ -72,5 +72,22 @@ describe('auth limits', () => {
       const statuses = await times(5, () => login('203.0.113.6', 'Elena', 'correct-horse'));
       expect(count(statuses, 200)).toBe(5);
     }
+  });
+
+  it('counts the IPv6 addresses of a network together', async () => {
+    const statuses = await times(11, (i) => login(`2001:db8:1:2::${i + 1}`, 'nobody', 'wrong-password'));
+    expect(count(statuses, 401)).toBe(10);
+    expect(count(statuses, 429)).toBe(1);
+    expect(await login('2001:db8:1:3::1', 'nobody', 'wrong-password')).toBe(401);
+  });
+
+  it('caps all the requests of an address, except reading the account', async () => {
+    const ip = '203.0.113.7';
+    // Refused before any of the other limits.
+    const statuses = await times(101, () => post('login', ip, {}));
+    expect(count(statuses, 400)).toBe(100);
+    expect(count(statuses, 429)).toBe(1);
+    const headers = { 'x-forwarded-for': ip, authorization: `Bearer ${'a'.repeat(64)}` };
+    expect((await fetch(`${url}/me`, { headers })).status).toBe(200);
   });
 });

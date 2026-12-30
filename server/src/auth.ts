@@ -1,5 +1,6 @@
 import { createHash, randomBytes, scrypt as scryptCb, timingSafeEqual, type ScryptOptions } from 'node:crypto';
 import express, { type Request, type Response } from 'express';
+import { rateLimit } from 'express-rate-limit';
 import { getAvatar, getFrame, isRewardUnlocked, isUnlocked, msg, type Account, type MsgParams } from '@veroplay/shared';
 import {
   equippedItem,
@@ -181,6 +182,20 @@ const fail = (res: Response, status: number, error: string, params?: MsgParams) 
   res.status(status).json({ ok: false, error, ...(params && { params }) });
 
 export const authRouter = express.Router();
+
+// A cap on everything an address sends, on top of the limits above: they don't
+// count what succeeds, e.g. a login, which still costs a scrypt. Reading the
+// account is left out: every page load does it, also from a shared network.
+authRouter.use(
+  rateLimit({
+    windowMs: 15 * MINUTE,
+    limit: 100,
+    // Like ipKey.
+    ipv6Subnet: 64,
+    skip: (req) => req.method === 'GET',
+    handler: (_req, res) => void fail(res, 429, msg('Too many requests: try again in a few minutes')),
+  }),
+);
 authRouter.use(express.json({ limit: '10kb' }));
 
 /** Current account (null for guests). */
@@ -208,7 +223,7 @@ authRouter.post('/register', async (req, res) => {
   // A token that already created an account (and logged out) can't make another:
   // the official client switches to a new token on logout.
   if (id !== guestId(token)) return fail(res, 409, msg('Reload the page and try again'));
-  const ip = req.ip ?? '';
+  const ip = ipKey(req.ip ?? '');
   if (registrations.blocked(ip)) return fail(res, 429, msg('Too many sign-ups: try again later'));
   registrations.hit(ip);
 
@@ -245,7 +260,7 @@ authRouter.post('/login', async (req, res) => {
   if (!input.ok) return fail(res, 400, input.error);
   const { login, password } = input.data;
 
-  const ip = req.ip ?? '';
+  const ip = ipKey(req.ip ?? '');
   const key = `${ip}|${sha256(login.toLowerCase())}`;
   if (ipFailures.blocked(ip) || loginFailures.blocked(key)) {
     return fail(res, 429, msg('Too many attempts: try again in a few minutes'));
