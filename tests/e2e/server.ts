@@ -12,7 +12,7 @@ mkdirSync(dir, { recursive: true });
 
 // Mailbox: the server POSTs each email as JSON (MAIL_PROVIDER=http);
 // GET /mails lists them for the tests.
-const mails = [];
+const mails: unknown[] = [];
 createServer((req, res) => {
   if (req.method === 'POST') {
     let body = '';

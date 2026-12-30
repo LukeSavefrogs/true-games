@@ -9,7 +9,7 @@
     "client"
   ],
   "scripts": {
-    "typecheck": "npm run typecheck --workspaces --if-present",
+    "typecheck": "tsc -p . && npm run typecheck --workspaces --if-present",
     "lint": "biome lint .",
     "lint:fix": "biome lint --write .",
     "format": "biome format --write .",
