@@ -1,6 +1,5 @@
 import { plural, ph, t } from '@lingui/core/macro';
 import { line4MoveLimit, type Disc, type Line4View, type PlayerId } from '@veroplay/shared';
-import type { ReactNode } from 'react';
 import { Seats } from '../../components/Seats';
 import { TimerChip, useCountdown } from '../../components/TimerChip';
 import { TurnBanner } from '../../components/TurnBanner';
@@ -21,12 +20,10 @@ interface Props {
   onPlay: (col: number) => void;
   /** Changes with every new state, to restart the countdowns. */
   tick: unknown;
-  /** Extra line under the players (e.g. the score of local games). */
-  extra?: ReactNode;
 }
 
 /** Players with their clocks, the turn, the board and the notices of the last move. */
-export function Line4Table({ view, name, you, tagYou = false, canPlay, onPlay, tick, extra }: Props) {
+export function Line4Table({ view, name, you, tagYou = false, canPlay, onPlay, tick }: Props) {
   const over = view.winners !== null;
   const current = over ? null : view.players[view.turn];
   const turnLeft = useCountdown(view.turnLeft, tick);
@@ -59,7 +56,6 @@ export function Line4Table({ view, name, you, tagYou = false, canPlay, onPlay, t
         name={name}
         you={tagYou ? you : null}
       />
-      {extra}
       {!over && (
         <p className="status with-icon">
           {current === you ? t`Your turn` : t`${ph({ name: name(current!) })}'s turn`}

@@ -19,6 +19,7 @@ import type { LocalMode } from '..';
 import { CHESS, CPU_DRAW_ANSWER_MS, varyCpuPause } from '../cpuTiming';
 import { SaveScope, useSaved } from '../saveLocal';
 import { LocalEnd } from '../../components/EndScreen';
+import { GamesWon } from '../../components/GamesWon';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { tr } from '../../i18n';
 import { useMarathon } from '../../marathon/context';
@@ -168,21 +169,17 @@ function ChessGame({ vsCpu, options, level, onChange }: GameProps) {
         cpu={vsCpu ? 'cpu' : undefined}
         tick={state}
         status={preparing ? t`The computer is getting ready…` : undefined}
-        extra={
-          <div className="scoreline">
-            {ids.map((id) => (
-              <span key={id}>
-                {names[id]}: <b>{score[id] ?? 0}</b>
-              </span>
-            ))}
-            <span>
-              {t`Draws`}: <b>{score.draw ?? 0}</b>
-            </span>
-          </div>
-        }
       />
       {result && (
-        <LocalEnd result={result} name={(id) => names[id]} you={vsCpu ? 'you' : undefined} onRematch={rematch} />
+        <LocalEnd
+          result={result}
+          name={(id) => names[id]}
+          you={vsCpu ? 'you' : undefined}
+          onRematch={rematch}
+          gamesWon={
+            <GamesWon sides={ids.map((id) => ({ id, name: names[id], won: score[id] ?? 0 }))} draws={score.draw ?? 0} />
+          }
+        />
       )}
       {weak && (
         <p className="notice warning" role="status">

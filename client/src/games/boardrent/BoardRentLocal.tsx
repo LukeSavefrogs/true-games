@@ -14,7 +14,8 @@ import {
 import { useEffect, useMemo, useState } from 'react';
 import type { LocalMode } from '..';
 import { LocalEnd } from '../../components/EndScreen';
-import { useEndShown, useHeld } from '../../components/useEndShown';
+import { GamesWon } from '../../components/GamesWon';
+import { useEndShown } from '../../components/useEndShown';
 import { GameLength } from '../../components/GameClock';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { SetupButton } from '../../marathon/SetupButton';
@@ -70,8 +71,6 @@ function BoardRentGame({ ids, options, onChange }: { ids: PlayerId[]; options: G
   const result = out ? { winners: state.players.filter((_, i) => state.alive[i]) } : boardrent.result(state);
   const over = result !== null;
   const { shown: ended, busy, onBusy } = useEndShown(over);
-  // The score waits too: it would give the result away.
-  const shownScore = useHeld(score, over && !ended);
   const current = boardrent.currentPlayer(state);
 
   const name = (id: PlayerId) => {
@@ -135,16 +134,6 @@ function BoardRentGame({ ids, options, onChange }: { ids: PlayerId[]; options: G
 
   return (
     <div className="game-area">
-      {shownScore.win + shownScore.loss > 0 && (
-        <div className="scoreline">
-          <span>
-            {t`Won:`} <b>{shownScore.win}</b>
-          </span>
-          <span>
-            {t`Lost:`} <b>{shownScore.loss}</b>
-          </span>
-        </div>
-      )}
       <BoardRentTable
         view={view}
         name={name}
@@ -160,6 +149,7 @@ function BoardRentGame({ ids, options, onChange }: { ids: PlayerId[]; options: G
           name={name}
           you="you"
           onRematch={rematch}
+          gamesWon={<GamesWon won={score.win} lost={score.loss} />}
           detail={view.playedMs !== null && <GameLength ms={view.playedMs} />}
         />
       )}

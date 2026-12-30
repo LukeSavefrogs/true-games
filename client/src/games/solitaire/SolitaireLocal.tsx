@@ -18,8 +18,9 @@ import { Choice } from '../../components/ui/Choice';
 import type { LocalMode } from '..';
 import { SaveScope, useCountOnce, useSaved } from '../saveLocal';
 import { LocalEnd } from '../../components/EndScreen';
+import { GamesWon } from '../../components/GamesWon';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
-import { useEndShown, useHeld } from '../../components/useEndShown';
+import { useEndShown } from '../../components/useEndShown';
 import { tr } from '../../i18n';
 import { SolitaireSolo } from './SolitaireSolo';
 import { SolitaireTable } from './SolitaireTable';
@@ -81,8 +82,6 @@ function SolitaireCpuGame({ options, level, onChange }: GameProps) {
   const result = solitaire.result(state);
   // The cards of your auto-complete reach the foundations first.
   const { shown: showEnd, onBusy } = useEndShown(result !== null);
-  // The score waits too: it would give the result away.
-  const shownScore = useHeld(score, result !== null && !showEnd);
   const names: Record<string, string> = { you: t`You`, cpu: 'CPU' };
 
   const [error, setError] = useState<string | null>(null);
@@ -141,22 +140,17 @@ function SolitaireCpuGame({ options, level, onChange }: GameProps) {
         onMove={play}
         tick={state}
         onBusy={onBusy}
-        extra={
-          <div className="scoreline">
-            <span>
-              {t`Won`}: <b>{shownScore.win}</b>
-            </span>
-            <span>
-              {t`Lost`}: <b>{shownScore.loss}</b>
-            </span>
-            <span>
-              {t`Draws`}: <b>{shownScore.draw}</b>
-            </span>
-          </div>
-        }
       />
       {error && !result && <p className="error">{tr(error)}</p>}
-      {result && showEnd && <LocalEnd result={result} name={(id) => names[id]} you="you" onRematch={rematch} />}
+      {result && showEnd && (
+        <LocalEnd
+          result={result}
+          name={(id) => names[id]}
+          you="you"
+          onRematch={rematch}
+          gamesWon={<GamesWon won={score.win} lost={score.loss} draws={score.draw} />}
+        />
+      )}
       <Button className="btn" onClick={onChange}>
         {t`Change options`}
       </Button>

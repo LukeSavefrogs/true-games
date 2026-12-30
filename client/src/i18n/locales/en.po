@@ -5424,6 +5424,18 @@ msgstr "Game length: {time}"
 msgid "Rules"
 msgstr "Rules"
 
+#: src/components/GamesWon.tsx
+msgid "Games won"
+msgstr "Games won"
+
+#: src/components/GamesWon.tsx
+msgid "Lost"
+msgstr "Lost"
+
+#: src/components/GamesWon.tsx
+msgid "Draws"
+msgstr "Draws"
+
 #: src/components/ImageDialog.tsx
 msgid "Image not created, try again"
 msgstr "Image not created, try again"
@@ -6842,26 +6854,6 @@ msgstr "Start"
 #: src/games/tennis/TennisLocal.tsx
 msgid "Games against the computer don't award leaderboard points."
 msgstr "Games against the computer don't award leaderboard points."
-
-#: src/games/airhockey/AirHockeyLocal.tsx
-#: src/games/boardrent/BoardRentLocal.tsx
-#: src/games/burraco/BurracoLocal.tsx
-#: src/games/habanero/HabaneroLocal.tsx
-#: src/games/hangman/HangmanLocal.tsx
-#: src/games/kaboo/KabooLocal.tsx
-#: src/games/rps/RpsLocal.tsx
-msgid "Won:"
-msgstr "Won:"
-
-#: src/games/airhockey/AirHockeyLocal.tsx
-#: src/games/boardrent/BoardRentLocal.tsx
-#: src/games/burraco/BurracoLocal.tsx
-#: src/games/habanero/HabaneroLocal.tsx
-#: src/games/hangman/HangmanLocal.tsx
-#: src/games/kaboo/KabooLocal.tsx
-#: src/games/rps/RpsLocal.tsx
-msgid "Lost:"
-msgstr "Lost:"
 
 #: src/games/airhockey/AirHockeyLocal.tsx
 #: src/games/battleship/BattleshipLocal.tsx
@@ -9601,17 +9593,6 @@ msgid "Tap to see the cards"
 msgstr "Tap to see the cards"
 
 #: src/games/briscola/BriscolaLocal.tsx
-#: src/games/checkers/CheckersLocal.tsx
-#: src/games/chess/ChessLocal.tsx
-#: src/games/line4/Line4Local.tsx
-#: src/games/memory/MemoryLocal.tsx
-#: src/games/rubamazzo/RubamazzoLocal.tsx
-#: src/games/solitaire/SolitaireLocal.tsx
-#: src/games/tictactoe/TicTacToeLocal.tsx
-msgid "Draws"
-msgstr "Draws"
-
-#: src/games/briscola/BriscolaLocal.tsx
 #: src/games/ludo/LudoLocal.tsx
 #: src/games/scartino/ScartinoLocal.tsx
 msgid "Change number of opponents"
@@ -10732,12 +10713,6 @@ msgstr "4 players"
 #: src/games/domino/DominoLocal.tsx
 msgid "Match your tiles to the numbers on the open ends. Whoever runs out of tiles wins the hand and scores the opponents' pips."
 msgstr "Match your tiles to the numbers on the open ends. Whoever runs out of tiles wins the hand and scores the opponents' pips."
-
-#: src/games/domino/DominoLocal.tsx
-#: src/games/scartino/ScartinoLocal.tsx
-#: src/games/scopa/ScopaLocal.tsx
-msgid "Games won"
-msgstr "Games won"
 
 #: src/games/domino/DominoLocal.tsx
 #: src/games/rubamazzo/RubamazzoLocal.tsx
@@ -15372,15 +15347,6 @@ msgstr "Gold"
 msgid "Computer speed"
 msgstr "Computer speed"
 
-#: src/games/solitaire/SolitaireLocal.tsx
-#: src/games/solitaire/SolitaireSolo.tsx
-msgid "Won"
-msgstr "Won"
-
-#: src/games/solitaire/SolitaireLocal.tsx
-msgid "Lost"
-msgstr "Lost"
-
 #: src/games/solitaire/SolitaireRules.tsx
 msgid "A two-player <0>Solitaire</0> (Klondike) challenge: you both get <1>the very same deck</1>, shuffled the same way, and play at the same time, each on your own table. The better player wins, not the luckier one."
 msgstr "A two-player <0>Solitaire</0> (Klondike) challenge: you both get <1>the very same deck</1>, shuffled the same way, and play at the same time, each on your own table. The better player wins, not the luckier one."
@@ -15526,6 +15492,10 @@ msgstr "Easier: every card of the stock is always within reach."
 #: src/games/solitaire/SolitaireSolo.tsx
 msgid "Harder: only the top card of the three drawn can be played."
 msgstr "Harder: only the top card of the three drawn can be played."
+
+#: src/games/solitaire/SolitaireSolo.tsx
+msgid "Won"
+msgstr "Won"
 
 #: src/games/solitaire/SolitaireSolo.tsx
 msgid "No time limit. Single-player games give no leaderboard points and count only for the single-player missions."

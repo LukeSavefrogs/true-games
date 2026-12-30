@@ -18,6 +18,7 @@ import { SaveScope, useSaved } from '../saveLocal';
 import { useMarathon } from '../../marathon/context';
 import { SetupButton } from '../../marathon/SetupButton';
 import { LocalEnd } from '../../components/EndScreen';
+import { GamesWon } from '../../components/GamesWon';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { listNames } from '../../i18n';
 import { matchKey, useHandSummary } from '../../components/cards/match';
@@ -142,16 +143,6 @@ function BriscolaLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
 
   return (
     <div className="game-area bc-area">
-      <div className="scoreline">
-        {teams.map((team) => (
-          <span key={team}>
-            {teamLabel(team)}: <b>{score[team] ?? 0}</b>
-          </span>
-        ))}
-        <span>
-          {t`Draws`}: <b>{score.draw ?? 0}</b>
-        </span>
-      </div>
       <BriscolaTable
         view={view}
         name={name}
@@ -164,7 +155,20 @@ function BriscolaLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
       {summary.open && (
         <BriscolaMatchDialog view={view} name={name} you={vsCpu ? 'you' : undefined} onClose={summary.close} />
       )}
-      {result && <LocalEnd result={result} name={name} you={vsCpu ? 'you' : undefined} onRematch={rematch} />}
+      {result && (
+        <LocalEnd
+          result={result}
+          name={name}
+          you={vsCpu ? 'you' : undefined}
+          onRematch={rematch}
+          gamesWon={
+            <GamesWon
+              sides={teams.map((team) => ({ id: team, name: teamLabel(team), won: score[team] ?? 0 }))}
+              draws={score.draw ?? 0}
+            />
+          }
+        />
+      )}
       <SetupButton onClick={onChange}>
         {vsCpu ? t`Change number of opponents` : t`Change number of players`}
       </SetupButton>

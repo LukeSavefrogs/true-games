@@ -18,7 +18,8 @@ import type { LocalMode } from '..';
 import { CPU_DRAW_ANSWER_MS, CPU_THINK_MS, varyCpuPause } from '../cpuTiming';
 import { SaveScope, useSaved } from '../saveLocal';
 import { LocalEnd } from '../../components/EndScreen';
-import { useEndShown, useHeld } from '../../components/useEndShown';
+import { GamesWon } from '../../components/GamesWon';
+import { useEndShown } from '../../components/useEndShown';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { tr } from '../../i18n';
 import { useMarathon } from '../../marathon/context';
@@ -98,8 +99,6 @@ function CheckersGame({ vsCpu, options, difficulty, onChange }: GameProps) {
   const view = useMemo(() => checkersView(state), [state]);
   const result = checkers.result(state);
   const { shown: ended, onBusy } = useEndShown(result !== null);
-  // The score waits too: it would give the result away.
-  const shownScore = useHeld(score, result !== null && !ended);
   const current = checkers.currentPlayer(state);
   const cpuSide = state.players.indexOf('cpu') as CheckersSide | -1;
 
@@ -171,21 +170,17 @@ function CheckersGame({ vsCpu, options, difficulty, onChange }: GameProps) {
         cpu={vsCpu ? 'cpu' : undefined}
         tick={state}
         onBusy={onBusy}
-        extra={
-          <div className="scoreline">
-            {ids.map((id) => (
-              <span key={id}>
-                {names[id]}: <b>{shownScore[id] ?? 0}</b>
-              </span>
-            ))}
-            <span>
-              {t`Draws`}: <b>{shownScore.draw ?? 0}</b>
-            </span>
-          </div>
-        }
       />
       {result && ended && (
-        <LocalEnd result={result} name={(id) => names[id]} you={vsCpu ? 'you' : undefined} onRematch={rematch} />
+        <LocalEnd
+          result={result}
+          name={(id) => names[id]}
+          you={vsCpu ? 'you' : undefined}
+          onRematch={rematch}
+          gamesWon={
+            <GamesWon sides={ids.map((id) => ({ id, name: names[id], won: score[id] ?? 0 }))} draws={score.draw ?? 0} />
+          }
+        />
       )}
       <SetupButton onClick={onChange}>{t`Change options`}</SetupButton>
       {vsCpu && <p className="hint">{t`Games against the computer don't award leaderboard points.`}</p>}

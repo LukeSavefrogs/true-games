@@ -22,6 +22,7 @@ import { SaveScope, useCountOnce, useSaved } from '../saveLocal';
 import { useMarathon } from '../../marathon/context';
 import { SetupButton } from '../../marathon/SetupButton';
 import { LocalEnd } from '../../components/EndScreen';
+import { GamesWon } from '../../components/GamesWon';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { tr } from '../../i18n';
 import { COLOR_NAMES, ColorShape } from './ScartinoCard';
@@ -160,16 +161,6 @@ function ScartinoLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
   const hidden = !vsCpu && current !== null && shownFor !== current;
   const view = scartinoView(state, hidden ? null : viewer);
 
-  const scores = (
-    <span className="scoreline">
-      {ids.map((id) => (
-        <span key={id}>
-          {name(id)}: <b>{score[id] ?? 0}</b>
-        </span>
-      ))}
-    </span>
-  );
-
   return (
     <div className="game-area sc-area">
       {hidden ? (
@@ -188,17 +179,17 @@ function ScartinoLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
           canAct={vsCpu ? true : state.winner === null}
           you={vsCpu ? 'you' : undefined}
           onMove={(m) => viewer && play(m, viewer)}
-          info={
-            <>
-              {t`Games won`}
-              {scores}
-            </>
-          }
         />
       )}
 
       {state.winner !== null && (
-        <LocalEnd result={scartino.result(state)!} name={name} you={vsCpu ? 'you' : undefined} onRematch={rematch} />
+        <LocalEnd
+          result={scartino.result(state)!}
+          name={name}
+          you={vsCpu ? 'you' : undefined}
+          onRematch={rematch}
+          gamesWon={<GamesWon sides={ids.map((id) => ({ id, name: name(id), won: score[id] ?? 0 }))} />}
+        />
       )}
       <SetupButton onClick={onChange}>
         {vsCpu ? t`Change number of opponents` : t`Change number of players`}

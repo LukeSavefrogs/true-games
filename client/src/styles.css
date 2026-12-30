@@ -1200,17 +1200,6 @@ h2,
   max-width: 760px;
   margin-inline: auto;
 }
-.scoreline {
-  display: flex;
-  gap: 1rem;
-  flex-wrap: wrap;
-  justify-content: center;
-  color: var(--muted);
-}
-.scoreline .active {
-  color: var(--text);
-  font-weight: 700;
-}
 .status {
   font-size: 1.2rem;
   font-weight: 700;
@@ -1270,6 +1259,20 @@ h2,
   height: 72px;
   border-radius: 50%;
   background: color-mix(in srgb, var(--end) 18%, transparent);
+}
+.games-won {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.1rem 1rem;
+  color: var(--muted);
+}
+.games-won b {
+  color: var(--text);
+}
+.games-won-title {
+  width: 100%;
+  font-size: 0.9rem;
 }
 .end-actions {
   display: flex;

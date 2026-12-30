@@ -21,6 +21,7 @@ import { SaveScope, useSaved } from '../saveLocal';
 import { FLIGHT } from '../../components/cards/timing';
 import { useTurnGap } from '../../components/cards/useTurnGap';
 import { LocalEnd } from '../../components/EndScreen';
+import { GamesWon } from '../../components/GamesWon';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { TurnBanner } from '../../components/TurnBanner';
 import { DominoTable, sideColor, sideName, SummaryDialog, useSummary } from './DominoTable';
@@ -142,14 +143,6 @@ function DominoLocalGame({ ids, rules, onChange }: { ids: PlayerId[]; rules: Gam
 
   return (
     <div className="game-area">
-      <div className="scoreline">
-        <span>{t`Games won`}</span>
-        {sides.map((side) => (
-          <span key={side}>
-            {sideName(view, name, side)}: <b>{wins[sideKey(state, side)] ?? 0}</b>
-          </span>
-        ))}
-      </div>
       <DominoTable
         view={view}
         name={name}
@@ -168,7 +161,23 @@ function DominoLocalGame({ ids, rules, onChange }: { ids: PlayerId[]; rules: Gam
         />
       )}
       {summary.open && <SummaryDialog view={view} name={name} onClose={closeSummary} />}
-      {result && <LocalEnd result={result} name={nameOf} you="you" onRematch={rematch} />}
+      {result && (
+        <LocalEnd
+          result={result}
+          name={nameOf}
+          you="you"
+          onRematch={rematch}
+          gamesWon={
+            <GamesWon
+              sides={sides.map((side) => ({
+                id: side,
+                name: sideName(view, name, side),
+                won: wins[sideKey(state, side)] ?? 0,
+              }))}
+            />
+          }
+        />
+      )}
       <Button className="btn" onClick={onChange}>
         {t`Change opponents or rules`}
       </Button>

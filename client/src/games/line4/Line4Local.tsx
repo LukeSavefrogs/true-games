@@ -18,6 +18,7 @@ import { SaveScope, useSaved } from '../saveLocal';
 import { useMarathon } from '../../marathon/context';
 import { SetupButton } from '../../marathon/SetupButton';
 import { LocalEnd } from '../../components/EndScreen';
+import { GamesWon } from '../../components/GamesWon';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { tr } from '../../i18n';
 import { Line4Table } from './Line4Table';
@@ -144,18 +145,6 @@ function Line4Game({ vsCpu, options, difficulty, onChange }: GameProps) {
         canPlay={!result && !(vsCpu && current === 'cpu')}
         onPlay={play}
         tick={state}
-        extra={
-          <div className="scoreline">
-            {ids.map((id) => (
-              <span key={id}>
-                {names[id]}: <b>{score[id] ?? 0}</b>
-              </span>
-            ))}
-            <span>
-              {t`Draws`}: <b>{score.draw ?? 0}</b>
-            </span>
-          </div>
-        }
       />
       {result && (
         <LocalEnd
@@ -163,6 +152,9 @@ function Line4Game({ vsCpu, options, difficulty, onChange }: GameProps) {
           name={(id) => names[id]}
           you={vsCpu ? 'you' : undefined}
           onRematch={rematch}
+          gamesWon={
+            <GamesWon sides={ids.map((id) => ({ id, name: names[id], won: score[id] ?? 0 }))} draws={score.draw ?? 0} />
+          }
           detail={state.timedOut ? t`Time's up` : undefined}
         />
       )}

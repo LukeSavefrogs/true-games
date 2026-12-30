@@ -17,6 +17,7 @@ import { SaveScope, useSaved } from '../saveLocal';
 import { useMarathon } from '../../marathon/context';
 import { SetupButton } from '../../marathon/SetupButton';
 import { LocalEnd } from '../../components/EndScreen';
+import { GamesWon } from '../../components/GamesWon';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 
 import { matchKey, useHandSummary } from '../../components/cards/match';
@@ -133,18 +134,6 @@ function RubamazzoLocalGame({ ids, rules, vsCpu, onChange }: GameProps) {
   const done = current === null;
   return (
     <div className="game-area rm-area">
-      <div className="scoreline">
-        {ids.map((id) => (
-          <span key={id}>
-            {name(id)}: <b>{score[id] ?? 0}</b>
-          </span>
-        ))}
-        {(score.draw ?? 0) > 0 && (
-          <span>
-            {t`Draws`}: <b>{score.draw}</b>
-          </span>
-        )}
-      </div>
       <RubamazzoTable
         view={view}
         name={name}
@@ -159,7 +148,15 @@ function RubamazzoLocalGame({ ids, rules, vsCpu, onChange }: GameProps) {
         <RubamazzoMatchDialog view={view} name={name} you={vsCpu ? 'you' : undefined} onClose={summary.close} />
       )}
       {done && (
-        <LocalEnd result={rubamazzo.result(state)!} name={name} you={vsCpu ? 'you' : undefined} onRematch={rematch} />
+        <LocalEnd
+          result={rubamazzo.result(state)!}
+          name={name}
+          you={vsCpu ? 'you' : undefined}
+          onRematch={rematch}
+          gamesWon={
+            <GamesWon sides={ids.map((id) => ({ id, name: name(id), won: score[id] ?? 0 }))} draws={score.draw} />
+          }
+        />
       )}
       <SetupButton onClick={onChange}>{vsCpu ? t`Change opponents or rules` : t`Change players or rules`}</SetupButton>
       {vsCpu && <p className="hint">{t`Games against the CPU do not count towards the leaderboard.`}</p>}

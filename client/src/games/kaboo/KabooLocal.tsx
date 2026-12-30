@@ -22,6 +22,7 @@ import type { LocalMode } from '..';
 import { CPU_THINK_MS, varyCpuPause } from '../cpuTiming';
 import { SaveScope, useCountOnce, useSaved } from '../saveLocal';
 import { LocalEnd } from '../../components/EndScreen';
+import { GamesWon } from '../../components/GamesWon';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { tr } from '../../i18n';
 import { KabooTable } from './KabooTable';
@@ -162,17 +163,24 @@ function KabooCpuGame({ ids, level, options, onChange }: GameProps) {
 
   return (
     <div className="game-area kb-area">
-      <div className="scoreline">
-        <span>
-          {t`Won:`} <b>{score.win}</b>
-        </span>
-        <span>
-          {t`Lost:`} <b>{score.loss}</b>
-        </span>
-        <span>{t`Difficulty: ${ph({ level: tr(LEVELS[level]) })}`}</span>
-      </div>
-      <KabooTable view={view} name={name} canAct you="you" onMove={(m) => play(m, 'you')} tick={state} />
-      {result && <LocalEnd result={result} name={name} you="you" onRematch={rematch} />}
+      <KabooTable
+        view={view}
+        name={name}
+        canAct
+        you="you"
+        onMove={(m) => play(m, 'you')}
+        tick={state}
+        info={t`Difficulty: ${ph({ level: tr(LEVELS[level]) })}`}
+      />
+      {result && (
+        <LocalEnd
+          result={result}
+          name={name}
+          you="you"
+          onRematch={rematch}
+          gamesWon={<GamesWon won={score.win} lost={score.loss} />}
+        />
+      )}
       <SetupButton onClick={onChange}>{t`Change options`}</SetupButton>
       <p className="hint">{t`Games against the computer don't award leaderboard points.`}</p>
     </div>

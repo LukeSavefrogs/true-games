@@ -13,7 +13,7 @@ import { useEffect, useMemo } from 'react';
 import type { LocalMode } from '..';
 import { SaveScope, useSaved } from '../saveLocal';
 import { EndScreen } from '../../components/EndScreen';
-import { useHeld } from '../../components/useEndShown';
+import { GamesWon } from '../../components/GamesWon';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { RpsTable } from './RpsTable';
 import { useReveal } from './signs';
@@ -83,22 +83,16 @@ function RpsCpuGame({ options, onChange }: { options: GameOptions; onChange: () 
   }, [state]);
 
   const over = view.winner !== null && !reveal.busy;
-  // The score waits too: it would give the result away.
-  const shownScore = useHeld(score, view.winner !== null && reveal.busy);
 
   return (
     <div className="game-area">
-      <div className="scoreline">
-        <span>
-          {t`Won:`} <b>{shownScore.win}</b>
-        </span>
-        <span>
-          {t`Lost:`} <b>{shownScore.loss}</b>
-        </span>
-      </div>
       <RpsTable view={view} names={[t`You`, 'CPU']} onPick={pick} tick={state} reveal={reveal} markYou={false} />
       {over && (
-        <EndScreen outcome={view.winner === 0 ? 'win' : 'loss'} onRematch={() => setState(rps.setup(IDS, options))} />
+        <EndScreen
+          outcome={view.winner === 0 ? 'win' : 'loss'}
+          onRematch={() => setState(rps.setup(IDS, options))}
+          gamesWon={<GamesWon won={score.win} lost={score.loss} />}
+        />
       )}
       <Button className="btn" onClick={onChange}>
         {t`Change options`}

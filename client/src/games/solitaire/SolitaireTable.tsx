@@ -41,8 +41,6 @@ interface Props {
   onMove: (move: SolMove) => void;
   /** Changes with every new state, to restart the countdown. */
   tick: unknown;
-  /** Extra line under the progress bars (e.g. the score of local games). */
-  extra?: ReactNode;
   /** Extra buttons next to "Undo move" while playing (e.g. "Give up" alone). */
   actions?: ReactNode;
   /** Called with true while auto-complete sends the cards to the foundations. */
@@ -158,7 +156,7 @@ function pileAt(x: number, y: number): SolPile | null {
 }
 
 /** The race at the top, then your board (spectators see only the race: the boards would give the deal away). */
-export function SolitaireTable({ view, name, tagYou = false, disabled, onMove, tick, extra, actions, onBusy }: Props) {
+export function SolitaireTable({ view, name, tagYou = false, disabled, onMove, tick, actions, onBusy }: Props) {
   const timeLeft = useCountdown(view.timeLeft, tick);
   const me = Math.max(0, view.me);
   const other = 1 - me;
@@ -201,7 +199,6 @@ export function SolitaireTable({ view, name, tagYou = false, disabled, onMove, t
           you={tagYou ? view.players[view.me] : null}
         />
       )}
-      {extra}
       <p className="status with-icon sol-status">
         {view.draw === 1 ? t`Draw: 1 card` : t`Draw: 3 cards`}
         <TimerChip

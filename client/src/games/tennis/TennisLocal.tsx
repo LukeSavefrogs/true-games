@@ -16,6 +16,7 @@ import {
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { LocalMode } from '..';
 import { LocalEnd } from '../../components/EndScreen';
+import { GamesWon } from '../../components/GamesWon';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { gameCovered } from '../../components/dialogOpen';
 import { Button } from '../../components/ui/Button';
@@ -177,17 +178,11 @@ function TennisGame({ vsCpu, options, level, onChange }: GameProps) {
           name={(id) => names[id]}
           you={vsCpu ? 'you' : undefined}
           onRematch={rematch}
+          gamesWon={<GamesWon sides={[near, far].map((id) => ({ id, name: names[id], won: wins[id] ?? 0 }))} />}
           detail={`${shown.score[seat]} – ${shown.score[1 - seat]}`}
         />
       )}
-      <div className="scoreline">
-        {[near, far].map((id) => (
-          <span key={id}>
-            {names[id]}: <b>{wins[id] ?? 0}</b>
-          </span>
-        ))}
-        {vsCpu && <span className="muted">{tr(LEVELS[level])}</span>}
-      </div>
+      {vsCpu && <p className="hint">{tr(LEVELS[level])}</p>}
       <SetupButton onClick={onChange}>{t`Change options`}</SetupButton>
       {vsCpu && <p className="hint">{t`Games against the computer don't award leaderboard points.`}</p>}
     </div>
