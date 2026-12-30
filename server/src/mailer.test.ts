@@ -55,17 +55,21 @@ describe('mail provider', () => {
     const env = { MAIL_PROVIDER: 'brevo', MAIL_FROM: from.email, MAIL_KEY: 'k' };
 
     it("uses the provider's own address by default", async () => {
-      const fetch = vi.fn(async () => new Response('{}', { status: 201 }));
+      const fetch = vi.fn<(url: string, init: RequestInit) => Promise<Response>>(
+        async () => new Response('{}', { status: 201 }),
+      );
       vi.stubGlobal('fetch', fetch);
       await configure(env).send(mail, from);
-      expect((fetch.mock.calls[0] as unknown as [string])[0]).toBe('https://api.brevo.com/v3/smtp/email');
+      expect(fetch.mock.calls[0][0]).toBe('https://api.brevo.com/v3/smtp/email');
     });
 
     it('sends to MAIL_URL in the same format', async () => {
-      const fetch = vi.fn(async () => new Response('{}', { status: 201 }));
+      const fetch = vi.fn<(url: string, init: RequestInit) => Promise<Response>>(
+        async () => new Response('{}', { status: 201 }),
+      );
       vi.stubGlobal('fetch', fetch);
       await configure({ ...env, MAIL_URL: 'https://proxy.example.com/brevo' }).send(mail, from);
-      const [url, init] = fetch.mock.calls[0] as unknown as [string, RequestInit];
+      const [url, init] = fetch.mock.calls[0];
       expect(url).toBe('https://proxy.example.com/brevo');
       expect((init.headers as Record<string, string>)['api-key']).toBe('k');
       expect(JSON.parse(init.body as string)).toMatchObject({
@@ -86,7 +90,9 @@ describe('mail provider', () => {
     const from = { email: 'a@example.com', name: 'TRUESAVE' };
 
     it('posts the email as JSON, with the key as Bearer token', async () => {
-      const fetch = vi.fn(async () => new Response('{}', { status: 200 }));
+      const fetch = vi.fn<(url: string, init: RequestInit) => Promise<Response>>(
+        async () => new Response('{}', { status: 200 }),
+      );
       vi.stubGlobal('fetch', fetch);
       const p = configure({
         MAIL_PROVIDER: 'http',
@@ -96,18 +102,20 @@ describe('mail provider', () => {
       });
       expect(p.name).toBe('http');
       await p.send(mail, from);
-      const [url, init] = fetch.mock.calls[0] as unknown as [string, RequestInit];
+      const [url, init] = fetch.mock.calls[0];
       expect(url).toBe('https://mail.example.com/send');
       expect((init.headers as Record<string, string>).authorization).toBe('Bearer k');
       expect(JSON.parse(init.body as string)).toEqual({ from, ...mail });
     });
 
     it('works without a key and reports errors', async () => {
-      const fetch = vi.fn(async () => new Response('nope', { status: 500 }));
+      const fetch = vi.fn<(url: string, init: RequestInit) => Promise<Response>>(
+        async () => new Response('nope', { status: 500 }),
+      );
       vi.stubGlobal('fetch', fetch);
       const p = configure({ MAIL_PROVIDER: 'http', MAIL_FROM: from.email, MAIL_URL: 'http://localhost:9000' });
       await expect(p.send(mail, from)).rejects.toThrow(/500/);
-      const [, init] = fetch.mock.calls[0] as unknown as [string, RequestInit];
+      const [, init] = fetch.mock.calls[0];
       expect(init.headers).not.toHaveProperty('authorization');
     });
   });
