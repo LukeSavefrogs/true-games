@@ -1,0 +1,79 @@
+name: New game
+description: Suggest a game to add to the catalog. / Proponi un gioco da aggiungere al catalogo.
+title: "[New Game] "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write in English or Italian. / Scrivi in inglese o in italiano.
+
+        One game per issue. If the original name is a trademark, suggest a different one.
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What the game is, and which known game it is like.
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      multiple: true
+      options:
+        - Board
+        - Cards and Dice
+        - Arcade
+        - Casual
+        - Logic
+    validations:
+      required: true
+  - type: input
+    id: players
+    attributes:
+      label: Number of players
+      placeholder: 2 to 6
+    validations:
+      required: true
+  - type: dropdown
+    id: modes
+    attributes:
+      label: Ways to play
+      multiple: true
+      options:
+        - Online
+        - Against the CPU
+        - On the same device
+        - Alone
+    validations:
+      required: true
+  - type: textarea
+    id: rules
+    attributes:
+      label: Rules
+      description: Setup, what a player does in a turn, special cases. A link to the rules is fine, but list what should differ.
+    validations:
+      required: true
+  - type: textarea
+    id: end
+    attributes:
+      label: End of the game
+      description: When it ends, who wins and what happens with a draw.
+    validations:
+      required: true
+  - type: textarea
+    id: options
+    attributes:
+      label: Options and variants
+      description: What the host can choose before the game.
+  - type: textarea
+    id: look
+    attributes:
+      label: Look and sounds
+      description: Ideas, sketches or reference images.
+  - type: textarea
+    id: scope
+    attributes:
+      label: First version
+      description: For a big game, what is needed at once and what can come later.

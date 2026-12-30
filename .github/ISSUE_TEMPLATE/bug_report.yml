@@ -1,0 +1,59 @@
+name: Bug report
+description: Something doesn't work as it should. / Qualcosa non funziona come dovrebbe.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Write in English or Italian. / Scrivi in inglese o in italiano.
+  - type: input
+    id: where
+    attributes:
+      label: Game or page
+      placeholder: Board Rent, Profile, Friends…
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open an online room
+        2. Invite a friend
+        3. …
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happens
+      description: Add screenshots or a video if they help.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should happen
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: How were you playing?
+      description: Leave it empty if the bug isn't in a game.
+      multiple: true
+      options:
+        - Online
+        - Against the CPU
+        - On the same device
+        - Alone
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      placeholder: iPhone 15, Safari
+  - type: input
+    id: version
+    attributes:
+      label: Site version
+      description: The number in the account menu.
+      placeholder: v0.12.0
