@@ -112,7 +112,7 @@ export function TournamentBoard({ room, me }: { room: Hub; me: PlayerId | null }
   if (outcome) {
     const name = entrants.find((p) => p.id === outcome.winner)?.name ?? '?';
     status = outcome.winner === me ? t`You won the tournament!` : t`${ph({ name })} wins the tournament!`;
-  } else if (me && eliminated(bracket).includes(me)) {
+  } else if (me && (eliminated(bracket).includes(me) || tournament.quit.includes(me))) {
     status = t`You're out of the tournament: you can follow the bracket from here.`;
   } else if (me && entrants.some((p) => p.id === me)) {
     status = t`Waiting for your next match: it opens by itself.`;
@@ -162,9 +162,14 @@ export function MatchLobby({ match, me }: { match: MatchView; me: PlayerId }) {
       {match.winner ? (
         <>
           <p>
-            {match.winner === me
-              ? t`Your opponent isn't here: you win the match.`
-              : t`You didn't move for 5 minutes: you lost the match.`}
+            {!match.forfeit
+              ? // Without a game nor a forfeit: the game failed, and the server drew lots.
+                match.winner === me
+                ? t`The game had a problem and the match was decided at random: you win.`
+                : t`The game had a problem and the match was decided at random: you lose.`
+              : match.winner === me
+                ? t`Your opponent isn't here: you win the match.`
+                : t`You didn't move for 5 minutes: you lost the match.`}
           </p>
           <BracketLink match={match} />
         </>

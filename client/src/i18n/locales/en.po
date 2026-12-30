@@ -477,6 +477,40 @@ msgstr "No game in progress"
 
 #. js-lingui-explicit-id
 #: ../server/src/lobby.ts
+#: ../shared/src/games/airhockey.ts
+#: ../shared/src/games/battleship.ts
+#: ../shared/src/games/boardrent.ts
+#: ../shared/src/games/briscola.ts
+#: ../shared/src/games/burraco.ts
+#: ../shared/src/games/checkers.ts
+#: ../shared/src/games/chess.ts
+#: ../shared/src/games/domino.ts
+#: ../shared/src/games/drawpass-guess.ts
+#: ../shared/src/games/drawpass.ts
+#: ../shared/src/games/farkle.ts
+#: ../shared/src/games/fivedice.ts
+#: ../shared/src/games/goose.ts
+#: ../shared/src/games/habanero.ts
+#: ../shared/src/games/hangman.ts
+#: ../shared/src/games/kaboo.ts
+#: ../shared/src/games/line4.ts
+#: ../shared/src/games/ludo.ts
+#: ../shared/src/games/memory.ts
+#: ../shared/src/games/mole.ts
+#: ../shared/src/games/papersecrets.ts
+#: ../shared/src/games/rps.ts
+#: ../shared/src/games/rubamazzo.ts
+#: ../shared/src/games/scartino.ts
+#: ../shared/src/games/scopa.ts
+#: ../shared/src/games/solitaire.ts
+#: ../shared/src/games/sudoku.ts
+#: ../shared/src/games/tennis.ts
+#: ../shared/src/games/tictactoe.ts
+msgid "Invalid move"
+msgstr "Invalid move"
+
+#. js-lingui-explicit-id
+#: ../server/src/lobby.ts
 msgid "Invalid reaction"
 msgstr "Invalid reaction"
 
@@ -808,7 +842,6 @@ msgstr "Watercolor"
 #: ../shared/src/games/ludo.ts
 #: ../shared/src/games/memory.ts
 #: ../shared/src/games/mole.ts
-#: ../shared/src/games/paddles.ts
 #: ../shared/src/games/papersecrets.ts
 #: ../shared/src/games/rps.ts
 #: ../shared/src/games/rubamazzo.ts
@@ -816,6 +849,7 @@ msgstr "Watercolor"
 #: ../shared/src/games/scopa.ts
 #: ../shared/src/games/solitaire.ts
 #: ../shared/src/games/sudoku.ts
+#: ../shared/src/games/tennis.ts
 #: ../shared/src/games/tictactoe.ts
 msgid "The game is over"
 msgstr "The game is over"
@@ -829,46 +863,13 @@ msgstr "The game is over"
 #: ../shared/src/games/drawpass.ts
 #: ../shared/src/games/hangman.ts
 #: ../shared/src/games/mole.ts
-#: ../shared/src/games/paddles.ts
 #: ../shared/src/games/papersecrets.ts
 #: ../shared/src/games/rps.ts
 #: ../shared/src/games/solitaire.ts
 #: ../shared/src/games/sudoku.ts
+#: ../shared/src/games/tennis.ts
 msgid "You're not in this game"
 msgstr "You're not in this game"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/airhockey.ts
-#: ../shared/src/games/battleship.ts
-#: ../shared/src/games/boardrent.ts
-#: ../shared/src/games/briscola.ts
-#: ../shared/src/games/burraco.ts
-#: ../shared/src/games/checkers.ts
-#: ../shared/src/games/chess.ts
-#: ../shared/src/games/domino.ts
-#: ../shared/src/games/drawpass-guess.ts
-#: ../shared/src/games/drawpass.ts
-#: ../shared/src/games/farkle.ts
-#: ../shared/src/games/fivedice.ts
-#: ../shared/src/games/goose.ts
-#: ../shared/src/games/habanero.ts
-#: ../shared/src/games/hangman.ts
-#: ../shared/src/games/kaboo.ts
-#: ../shared/src/games/line4.ts
-#: ../shared/src/games/ludo.ts
-#: ../shared/src/games/memory.ts
-#: ../shared/src/games/mole.ts
-#: ../shared/src/games/paddles.ts
-#: ../shared/src/games/papersecrets.ts
-#: ../shared/src/games/rps.ts
-#: ../shared/src/games/rubamazzo.ts
-#: ../shared/src/games/scartino.ts
-#: ../shared/src/games/scopa.ts
-#: ../shared/src/games/solitaire.ts
-#: ../shared/src/games/sudoku.ts
-#: ../shared/src/games/tictactoe.ts
-msgid "Invalid move"
-msgstr "Invalid move"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/battleship.ts
@@ -1222,6 +1223,7 @@ msgstr "Go back to Vicolo Corto, without passing Go!"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
+#: ../shared/src/games/tennis.ts
 msgid "Classic"
 msgstr "Classic"
 
@@ -4325,46 +4327,6 @@ msgid "Hard"
 msgstr "Hard"
 
 #. js-lingui-explicit-id
-#: ../shared/src/games/paddles.ts
-msgid "Points to win"
-msgstr "Points to win"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/paddles.ts
-msgid "Quick: first to 5 points"
-msgstr "Quick: first to 5 points"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/paddles.ts
-msgid "Classic: first to 7 points"
-msgstr "Classic: first to 7 points"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/paddles.ts
-msgid "Long match: first to 11 points"
-msgstr "Long match: first to 11 points"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/paddles.ts
-msgid "Power-ups"
-msgstr "Power-ups"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/paddles.ts
-msgid "They appear in the middle of the field: hit them with the ball to take them."
-msgstr "They appear in the middle of the field: hit them with the ball to take them."
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/paddles.ts
-msgid "Obstacles"
-msgstr "Obstacles"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/paddles.ts
-msgid "Blocks in the middle of the field turn the ball away. They change at every point."
-msgstr "Blocks in the middle of the field turn the ball away. They change at every point."
-
-#. js-lingui-explicit-id
 #: ../shared/src/games/papersecrets.ts
 msgid "Rounds"
 msgstr "Rounds"
@@ -4866,6 +4828,61 @@ msgid "There's nothing to erase"
 msgstr "There's nothing to erase"
 
 #. js-lingui-explicit-id
+#: ../shared/src/games/tennis.ts
+msgid "Points to win"
+msgstr "Points to win"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/tennis.ts
+msgid "Quick: first to 5 points"
+msgstr "Quick: first to 5 points"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/tennis.ts
+msgid "Classic: first to 7 points"
+msgstr "Classic: first to 7 points"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/tennis.ts
+msgid "Long match: first to 11 points"
+msgstr "Long match: first to 11 points"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/tennis.ts
+msgid "Field style"
+msgstr "Field style"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/tennis.ts
+msgid "Clay court"
+msgstr "Clay court"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/tennis.ts
+msgid "Old TV"
+msgstr "Old TV"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/tennis.ts
+msgid "Power-ups"
+msgstr "Power-ups"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/tennis.ts
+msgid "They appear in the middle of the field: hit them with the ball to take them."
+msgstr "They appear in the middle of the field: hit them with the ball to take them."
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/tennis.ts
+msgid "Obstacles"
+msgstr "Obstacles"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/tennis.ts
+msgid "Blocks in the middle of the field turn the ball away. They change at every point."
+msgstr "Blocks in the middle of the field turn the ball away. They change at every point."
+
+#. js-lingui-explicit-id
 #: ../shared/src/games/tictactoe.ts
 msgid "Square already taken"
 msgstr "Square already taken"
@@ -5072,6 +5089,10 @@ msgid "Theme"
 msgstr "Theme"
 
 #: src/components/ActiveGameBanner.tsx
+msgid "You're still in a tournament."
+msgstr "You're still in a tournament."
+
+#: src/components/ActiveGameBanner.tsx
 msgid "You have an open room for {game}."
 msgstr "You have an open room for {game}."
 
@@ -5094,6 +5115,11 @@ msgstr "You have a game of {game} in progress."
 #: src/components/ActiveGameBanner.tsx
 msgid "You have a game in progress."
 msgstr "You have a game in progress."
+
+#: src/components/ActiveGameBanner.tsx
+#: src/tournament/TournamentRoom.tsx
+msgid "Go to the bracket"
+msgstr "Go to the bracket"
 
 #: src/components/ActiveGameBanner.tsx
 msgid "Back to the room"
@@ -5710,7 +5736,6 @@ msgstr "Show password"
 #: src/games/line4/Line4Local.tsx
 #: src/games/ludo/LudoLocal.tsx
 #: src/games/memory/MemoryLocal.tsx
-#: src/games/paddles/PaddlesLocal.tsx
 #: src/games/rps/RpsLocal.tsx
 #: src/games/rubamazzo/RubamazzoLocal.tsx
 #: src/games/rubamazzo/RubamazzoTable.tsx
@@ -5718,6 +5743,7 @@ msgstr "Show password"
 #: src/games/scopa/ScopaLocal.tsx
 #: src/games/solitaire/SolitaireLocal.tsx
 #: src/games/solitaire/SolitaireSolo.tsx
+#: src/games/tennis/TennisLocal.tsx
 #: src/games/tictactoe/TicTacToeLocal.tsx
 msgid "You"
 msgstr "You"
@@ -6306,12 +6332,12 @@ msgstr "Classic"
 #: src/games/memory/MemoryLocal.tsx
 #: src/games/mole/LocalDuel.tsx
 #: src/games/mole/LocalMole.tsx
-#: src/games/paddles/PaddlesLocal.tsx
 #: src/games/snake/SnakeCollection.tsx
 #: src/games/snake/SnakeLocal.tsx
 #: src/games/solitaire/SolitaireLocal.tsx
 #: src/games/soloRecords.ts
 #: src/games/sudoku/SudokuLocal.tsx
+#: src/games/tennis/TennisLocal.tsx
 #: src/games/tictactoe/TicTacToeLocal.tsx
 msgid "Easy"
 msgstr "Easy"
@@ -6324,12 +6350,12 @@ msgstr "Easy"
 #: src/games/kaboo/KabooLocal.tsx
 #: src/games/mole/LocalDuel.tsx
 #: src/games/mole/LocalMole.tsx
-#: src/games/paddles/PaddlesLocal.tsx
 #: src/games/snake/SnakeCollection.tsx
 #: src/games/snake/SnakeLocal.tsx
 #: src/games/solitaire/SolitaireLocal.tsx
 #: src/games/soloRecords.ts
 #: src/games/sudoku/SudokuLocal.tsx
+#: src/games/tennis/TennisLocal.tsx
 msgid "Medium"
 msgstr "Medium"
 
@@ -6349,12 +6375,12 @@ msgstr "Medium"
 #: src/games/memory/MemoryLocal.tsx
 #: src/games/mole/LocalDuel.tsx
 #: src/games/mole/LocalMole.tsx
-#: src/games/paddles/PaddlesLocal.tsx
 #: src/games/snake/SnakeCollection.tsx
 #: src/games/snake/SnakeLocal.tsx
 #: src/games/solitaire/SolitaireLocal.tsx
 #: src/games/soloRecords.ts
 #: src/games/sudoku/SudokuLocal.tsx
+#: src/games/tennis/TennisLocal.tsx
 msgid "Hard"
 msgstr "Hard"
 
@@ -6745,9 +6771,9 @@ msgstr "Play"
 #: src/games/kaboo/KabooLocal.tsx
 #: src/games/line4/Line4Local.tsx
 #: src/games/memory/MemoryLocal.tsx
-#: src/games/paddles/PaddlesLocal.tsx
 #: src/games/rps/RpsLocal.tsx
 #: src/games/solitaire/SolitaireLocal.tsx
+#: src/games/tennis/TennisLocal.tsx
 msgid "Practice against the computer"
 msgstr "Practice against the computer"
 
@@ -6765,8 +6791,8 @@ msgstr "Practice against the computer"
 #: src/games/memory/MemoryLocal.tsx
 #: src/games/mole/LocalDuel.tsx
 #: src/games/mole/LocalMole.tsx
-#: src/games/paddles/PaddlesLocal.tsx
 #: src/games/sudoku/SudokuLocal.tsx
+#: src/games/tennis/TennisLocal.tsx
 #: src/games/tictactoe/TicTacToeLocal.tsx
 #: src/pages/RecordsBoard.tsx
 msgid "Difficulty"
@@ -6788,12 +6814,12 @@ msgstr "Difficulty"
 #: src/games/memory/MemoryLocal.tsx
 #: src/games/mole/LocalDuel.tsx
 #: src/games/mole/LocalMole.tsx
-#: src/games/paddles/PaddlesLocal.tsx
 #: src/games/rps/RpsLocal.tsx
 #: src/games/snake/SnakeLocal.tsx
 #: src/games/solitaire/SolitaireLocal.tsx
 #: src/games/solitaire/SolitaireSolo.tsx
 #: src/games/sudoku/SudokuLocal.tsx
+#: src/games/tennis/TennisLocal.tsx
 msgid "Start"
 msgstr "Start"
 
@@ -6811,9 +6837,9 @@ msgstr "Start"
 #: src/games/kaboo/KabooLocal.tsx
 #: src/games/line4/Line4Local.tsx
 #: src/games/memory/MemoryLocal.tsx
-#: src/games/paddles/PaddlesLocal.tsx
 #: src/games/rps/RpsLocal.tsx
 #: src/games/solitaire/SolitaireLocal.tsx
+#: src/games/tennis/TennisLocal.tsx
 msgid "Games against the computer don't award leaderboard points."
 msgstr "Games against the computer don't award leaderboard points."
 
@@ -6849,15 +6875,15 @@ msgstr "Lost:"
 #: src/games/kaboo/KabooLocal.tsx
 #: src/games/line4/Line4Local.tsx
 #: src/games/memory/MemoryLocal.tsx
-#: src/games/paddles/PaddlesLocal.tsx
 #: src/games/rps/RpsLocal.tsx
 #: src/games/solitaire/SolitaireLocal.tsx
+#: src/games/tennis/TennisLocal.tsx
 msgid "Change options"
 msgstr "Change options"
 
 #: src/games/airhockey/AirHockeyOnline.tsx
-#: src/games/paddles/PaddlesOnline.tsx
 #: src/games/rps/RpsTable.tsx
+#: src/games/tennis/TennisOnline.tsx
 msgid "Waiting for {name}…"
 msgstr "Waiting for {name}…"
 
@@ -6887,9 +6913,9 @@ msgstr "After each goal the score updates, the puck goes back to the centre and,
 
 #: src/games/airhockey/AirHockeyRules.tsx
 #: src/games/hangman/HangmanRules.tsx
-#: src/games/paddles/PaddlesRules.tsx
 #: src/games/rps/RpsRules.tsx
 #: src/games/solitaire/SolitaireRules.tsx
+#: src/games/tennis/TennisRules.tsx
 msgid "Options before the game"
 msgstr "Options before the game"
 
@@ -6911,8 +6937,8 @@ msgstr "The first to score the chosen number of goals wins."
 
 #: src/games/airhockey/AirHockeyRules.tsx
 #: src/games/hangman/HangmanRules.tsx
-#: src/games/paddles/PaddlesRules.tsx
 #: src/games/rps/RpsRules.tsx
+#: src/games/tennis/TennisRules.tsx
 msgid "Online games award leaderboard points. Those against the computer are just practice."
 msgstr "Online games award leaderboard points. Those against the computer are just practice."
 
@@ -7178,8 +7204,8 @@ msgstr "Full rows and columns are cleared."
 #: src/games/mole/LocalDuel.tsx
 #: src/games/mole/LocalMole.tsx
 #: src/games/mole/MoleOnline.tsx
-#: src/games/paddles/PaddlesTable.tsx
 #: src/games/scopa/ScopaTable.tsx
+#: src/games/tennis/TennisTable.tsx
 #: src/pages/LeaderboardPage.tsx
 msgid "Points"
 msgstr "Points"
@@ -7345,7 +7371,7 @@ msgstr "Next"
 
 #: src/games/blocks/BlocksLocal.tsx
 #: src/games/brickbreaker/BrickBreakerLocal.tsx
-#: src/games/paddles/PaddlesTable.tsx
+#: src/games/tennis/TennisTable.tsx
 msgid "Pause"
 msgstr "Pause"
 
@@ -7364,13 +7390,13 @@ msgstr "Drop"
 
 #: src/games/blocks/BlocksLocal.tsx
 #: src/games/brickbreaker/BrickBreakerLocal.tsx
-#: src/games/paddles/PaddlesTable.tsx
+#: src/games/tennis/TennisTable.tsx
 msgid "Paused"
 msgstr "Paused"
 
 #: src/games/blocks/BlocksLocal.tsx
 #: src/games/brickbreaker/BrickBreakerLocal.tsx
-#: src/games/paddles/PaddlesTable.tsx
+#: src/games/tennis/TennisTable.tsx
 msgid "Resume"
 msgstr "Resume"
 
@@ -9054,20 +9080,20 @@ msgid "Acorn"
 msgstr "Acorn"
 
 #: src/games/boardrent/skins.tsx
-msgid "Red mushroom"
-msgstr "Red mushroom"
+msgid "Porcini mushroom"
+msgstr "Porcini mushroom"
 
 #: src/games/boardrent/skins.tsx
 msgid "Lantern"
 msgstr "Lantern"
 
 #: src/games/boardrent/skins.tsx
-msgid "Maple leaf"
-msgstr "Maple leaf"
+msgid "Oak leaf"
+msgstr "Oak leaf"
 
 #: src/games/boardrent/skins.tsx
-msgid "Wooden wand"
-msgstr "Wooden wand"
+msgid "Antique key"
+msgstr "Antique key"
 
 #: src/games/boardrent/skins.tsx
 msgid "Hedgehog"
@@ -9407,7 +9433,7 @@ msgid "{0, plural, one {# life} other {# lives}}"
 msgstr "{0, plural, one {# life} other {# lives}}"
 
 #: src/games/brickbreaker/BrickBreakerLocal.tsx
-#: src/games/paddles/PaddlesTable.tsx
+#: src/games/tennis/TennisTable.tsx
 msgid "Game field"
 msgstr "Game field"
 
@@ -9554,10 +9580,10 @@ msgstr "Partner"
 #: src/games/line4/Line4Local.tsx
 #: src/games/memory/MemoryLocal.tsx
 #: src/games/mole/LocalDuel.tsx
-#: src/games/paddles/PaddlesLocal.tsx
 #: src/games/rubamazzo/RubamazzoLocal.tsx
 #: src/games/scartino/ScartinoLocal.tsx
 #: src/games/scopa/ScopaLocal.tsx
+#: src/games/tennis/TennisLocal.tsx
 #: src/games/tictactoe/TicTacToeLocal.tsx
 #: src/marathon/MarathonLocal.tsx
 msgid "Player {n}"
@@ -10283,7 +10309,7 @@ msgstr "{name}: move here"
 #: src/games/chess/ChessLocal.tsx
 #: src/games/line4/Line4Local.tsx
 #: src/games/memory/MemoryLocal.tsx
-#: src/games/paddles/PaddlesLocal.tsx
+#: src/games/tennis/TennisLocal.tsx
 msgid "Two players on the same device"
 msgstr "Two players on the same device"
 
@@ -10560,8 +10586,8 @@ msgid "Checkmate: the rook attacks the king, which has no free square."
 msgstr "Checkmate: the rook attacks the king, which has no free square."
 
 #: src/games/chess/ChessRules.tsx
-msgid "You also win if the opponent gives up («Give up») or runs out of time."
-msgstr "You also win if the opponent gives up («Give up») or runs out of time."
+msgid "You also win if the opponent resigns («Resign») or runs out of time."
+msgstr "You also win if the opponent resigns («Resign») or runs out of time."
 
 #: src/games/chess/ChessRules.tsx
 msgid "The game ends in a draw:"
@@ -10628,26 +10654,24 @@ msgid "Time's up, but the opponent can't checkmate: draw"
 msgstr "Time's up, but the opponent can't checkmate: draw"
 
 #: src/games/chess/ChessTable.tsx
-msgid "{name} gives up"
-msgstr "{name} gives up"
+msgid "{name} resigns"
+msgstr "{name} resigns"
 
 #: src/games/chess/ChessTable.tsx
 msgid "Captured pieces"
 msgstr "Captured pieces"
 
 #: src/games/chess/ChessTable.tsx
-#: src/games/solitaire/SolitaireSolo.tsx
-#: src/marathon/SetupButton.tsx
-msgid "Give up"
-msgstr "Give up"
+msgid "Resign"
+msgstr "Resign"
 
 #: src/games/chess/ChessTable.tsx
 msgid "Moves played ({n})"
 msgstr "Moves played ({n})"
 
 #: src/games/chess/ChessTable.tsx
-msgid "If you give up, {name} wins."
-msgstr "If you give up, {name} wins."
+msgid "If you resign, {name} wins."
+msgstr "If you resign, {name} wins."
 
 #: src/games/chess/pieces.tsx
 msgid "white king"
@@ -13109,8 +13133,8 @@ msgid "A lightning real-time duel: shoot hard and guard your goal."
 msgstr "A lightning real-time duel: shoot hard and guard your goal."
 
 #: src/games/index.ts
-msgid "Paddles"
-msgstr "Paddles"
+msgid "Tennis"
+msgstr "Tennis"
 
 #: src/games/index.ts
 msgid "Two paddles, a ball that gets faster and faster, and power-ups to grab."
@@ -14138,98 +14162,6 @@ msgstr "With two players, whoever has more points when the minute is up wins; eq
 #: src/games/mole/RulesMole.tsx
 msgid "Alone there's no winning or losing: the score is what counts. The best one for each mode and difficulty is saved on this device as a record. Games alone give no leaderboard points, which come only from missions."
 msgstr "Alone there's no winning or losing: the score is what counts. The best one for each mode and difficulty is saved on this device as a record. Games alone give no leaderboard points, which come only from missions."
-
-#: src/games/paddles/PaddlesLocal.tsx
-msgid "Drag on the field to move your paddle"
-msgstr "Drag on the field to move your paddle"
-
-#: src/games/paddles/PaddlesLocal.tsx
-msgid "Sit at the two ends of the device: each one drags on their half of the field"
-msgstr "Sit at the two ends of the device: each one drags on their half of the field"
-
-#: src/games/paddles/PaddlesLocal.tsx
-msgid "Mouse or arrows to move your paddle, P to pause"
-msgstr "Mouse or arrows to move your paddle, P to pause"
-
-#: src/games/paddles/PaddlesLocal.tsx
-msgid "At the bottom: mouse or arrows. At the top: A and D. P to pause"
-msgstr "At the bottom: mouse or arrows. At the top: A and D. P to pause"
-
-#: src/games/paddles/PaddlesRules.tsx
-msgid "Send the ball past your opponent's paddle, and don't let it past yours."
-msgstr "Send the ball past your opponent's paddle, and don't let it past yours."
-
-#: src/games/paddles/PaddlesRules.tsx
-msgid "Two players, in real time. Your paddle is always <0>at the bottom</0>: it follows your <1>mouse</1> or your <2>finger</2>, or move it with the <3>arrows</3>."
-msgstr "Two players, in real time. Your paddle is always <0>at the bottom</0>: it follows your <1>mouse</1> or your <2>finger</2>, or move it with the <3>arrows</3>."
-
-#: src/games/paddles/PaddlesRules.tsx
-msgid "The nearer the ball lands to the end of the paddle, the wider it goes off."
-msgstr "The nearer the ball lands to the end of the paddle, the wider it goes off."
-
-#: src/games/paddles/PaddlesRules.tsx
-msgid "At every hit the ball gets a little faster. After a point it starts slow again, towards who lost the point."
-msgstr "At every hit the ball gets a little faster. After a point it starts slow again, towards who lost the point."
-
-#: src/games/paddles/PaddlesRules.tsx
-msgid "Power-ups"
-msgstr "Power-ups"
-
-#: src/games/paddles/PaddlesRules.tsx
-msgid "They appear in the middle of the field. If the ball touches one, it goes to the last player who hit the ball."
-msgstr "They appear in the middle of the field. If the ball touches one, it goes to the last player who hit the ball."
-
-#: src/games/paddles/PaddlesRules.tsx
-msgid "Your paddle is longer for 10 seconds."
-msgstr "Your paddle is longer for 10 seconds."
-
-#: src/games/paddles/PaddlesRules.tsx
-msgid "Your opponent's paddle is shorter for 10 seconds."
-msgstr "Your opponent's paddle is shorter for 10 seconds."
-
-#: src/games/paddles/PaddlesRules.tsx
-msgid "The ball goes much faster."
-msgstr "The ball goes much faster."
-
-#: src/games/paddles/PaddlesRules.tsx
-msgid "The ball splits in three: each one that goes past a paddle is a point."
-msgstr "The ball splits in three: each one that goes past a paddle is a point."
-
-#: src/games/paddles/PaddlesRules.tsx
-msgid "<0>Points to win</0>: 5, 7 or 11."
-msgstr "<0>Points to win</0>: 5, 7 or 11."
-
-#: src/games/paddles/PaddlesRules.tsx
-msgid "<0>Power-ups</0>: turn them off to play the classic game."
-msgstr "<0>Power-ups</0>: turn them off to play the classic game."
-
-#: src/games/paddles/PaddlesRules.tsx
-msgid "<0>Obstacles</0>: blocks in the middle of the field turn the ball away, and change at every point."
-msgstr "<0>Obstacles</0>: blocks in the middle of the field turn the ball away, and change at every point."
-
-#: src/games/paddles/PaddlesRules.tsx
-msgid "On the same device, each player moves the paddle on their side: with a finger on their half of the field, or with the mouse or arrows at the bottom and the A and D keys at the top."
-msgstr "On the same device, each player moves the paddle on their side: with a finger on their half of the field, or with the mouse or arrows at the bottom and the A and D keys at the top."
-
-#: src/games/paddles/PaddlesRules.tsx
-msgid "The first to reach the chosen number of points wins."
-msgstr "The first to reach the chosen number of points wins."
-
-#: src/games/paddles/PaddlesTable.tsx
-msgid "Point for {name}!"
-msgstr "Point for {name}!"
-
-#: src/games/paddles/PaddlesTable.tsx
-msgid "Point!"
-msgstr "Point!"
-
-#: src/games/paddles/PaddlesTable.tsx
-msgid "Point lost!"
-msgstr "Point lost!"
-
-#: src/games/paddles/PaddlesTable.tsx
-msgid "first to {n} points"
-msgstr "first to {n} points"
 
 #: src/games/papersecrets/PaperSecretsOnline.tsx
 msgid "Round {round} of {rounds}"
@@ -15625,6 +15557,11 @@ msgid "No time limit. Single-player games give no leaderboard points and count o
 msgstr "No time limit. Single-player games give no leaderboard points and count only for the single-player missions."
 
 #: src/games/solitaire/SolitaireSolo.tsx
+#: src/marathon/SetupButton.tsx
+msgid "Give up"
+msgstr "Give up"
+
+#: src/games/solitaire/SolitaireSolo.tsx
 msgid "Solitaire completed!"
 msgstr "Solitaire completed!"
 
@@ -15884,6 +15821,102 @@ msgstr "An interrupted game stays saved and can be continued later. Played alone
 #: src/games/sudoku/SudokuRules.tsx
 msgid "<0>1 vs 1 online challenge</0>: when the grid is complete, whoever found more cells wins (the same number is a draw), and whoever reaches mistake number {SUDOKU_DUEL_MAX_MISTAKES} loses at once. Like every online game, it awards points based on its length and counts for missions."
 msgstr "<0>1 vs 1 online challenge</0>: when the grid is complete, whoever found more cells wins (the same number is a draw), and whoever reaches mistake number {SUDOKU_DUEL_MAX_MISTAKES} loses at once. Like every online game, it awards points based on its length and counts for missions."
+
+#: src/games/tennis/TennisLocal.tsx
+msgid "Drag on the field to move your paddle"
+msgstr "Drag on the field to move your paddle"
+
+#: src/games/tennis/TennisLocal.tsx
+msgid "Sit at the two ends of the device: each one drags on their half of the field"
+msgstr "Sit at the two ends of the device: each one drags on their half of the field"
+
+#: src/games/tennis/TennisLocal.tsx
+msgid "Mouse or arrows to move your paddle, P to pause"
+msgstr "Mouse or arrows to move your paddle, P to pause"
+
+#: src/games/tennis/TennisLocal.tsx
+msgid "At the bottom: mouse or arrows. At the top: A and D. P to pause"
+msgstr "At the bottom: mouse or arrows. At the top: A and D. P to pause"
+
+#: src/games/tennis/TennisRules.tsx
+msgid "Send the ball past your opponent's paddle, and don't let it past yours."
+msgstr "Send the ball past your opponent's paddle, and don't let it past yours."
+
+#: src/games/tennis/TennisRules.tsx
+msgid "Two players, in real time. Your paddle is always <0>at the bottom</0>: it follows your <1>mouse</1> or your <2>finger</2>, or move it with the <3>arrows</3>."
+msgstr "Two players, in real time. Your paddle is always <0>at the bottom</0>: it follows your <1>mouse</1> or your <2>finger</2>, or move it with the <3>arrows</3>."
+
+#: src/games/tennis/TennisRules.tsx
+msgid "The nearer the ball lands to the end of the paddle, the wider it goes off."
+msgstr "The nearer the ball lands to the end of the paddle, the wider it goes off."
+
+#: src/games/tennis/TennisRules.tsx
+msgid "At every hit the ball gets a little faster. After a point it starts slow again, towards who lost the point."
+msgstr "At every hit the ball gets a little faster. After a point it starts slow again, towards who lost the point."
+
+#: src/games/tennis/TennisRules.tsx
+msgid "Power-ups"
+msgstr "Power-ups"
+
+#: src/games/tennis/TennisRules.tsx
+msgid "They appear in the middle of the field. If the ball touches one, it goes to the last player who hit the ball."
+msgstr "They appear in the middle of the field. If the ball touches one, it goes to the last player who hit the ball."
+
+#: src/games/tennis/TennisRules.tsx
+msgid "Your paddle is longer for 10 seconds."
+msgstr "Your paddle is longer for 10 seconds."
+
+#: src/games/tennis/TennisRules.tsx
+msgid "Your opponent's paddle is shorter for 10 seconds."
+msgstr "Your opponent's paddle is shorter for 10 seconds."
+
+#: src/games/tennis/TennisRules.tsx
+msgid "The ball goes much faster."
+msgstr "The ball goes much faster."
+
+#: src/games/tennis/TennisRules.tsx
+msgid "The ball splits in three: each one that goes past a paddle is a point."
+msgstr "The ball splits in three: each one that goes past a paddle is a point."
+
+#: src/games/tennis/TennisRules.tsx
+msgid "<0>Points to win</0>: 5, 7 or 11."
+msgstr "<0>Points to win</0>: 5, 7 or 11."
+
+#: src/games/tennis/TennisRules.tsx
+msgid "<0>Field style</0>: clay court, old TV or classic. Only the look changes."
+msgstr "<0>Field style</0>: clay court, old TV or classic. Only the look changes."
+
+#: src/games/tennis/TennisRules.tsx
+msgid "<0>Power-ups</0>: turn them off to play the classic game."
+msgstr "<0>Power-ups</0>: turn them off to play the classic game."
+
+#: src/games/tennis/TennisRules.tsx
+msgid "<0>Obstacles</0>: blocks in the middle of the field turn the ball away, and change at every point."
+msgstr "<0>Obstacles</0>: blocks in the middle of the field turn the ball away, and change at every point."
+
+#: src/games/tennis/TennisRules.tsx
+msgid "On the same device, each player moves the paddle on their side: with a finger on their half of the field, or with the mouse or arrows at the bottom and the A and D keys at the top."
+msgstr "On the same device, each player moves the paddle on their side: with a finger on their half of the field, or with the mouse or arrows at the bottom and the A and D keys at the top."
+
+#: src/games/tennis/TennisRules.tsx
+msgid "The first to reach the chosen number of points wins."
+msgstr "The first to reach the chosen number of points wins."
+
+#: src/games/tennis/TennisTable.tsx
+msgid "Point for {name}!"
+msgstr "Point for {name}!"
+
+#: src/games/tennis/TennisTable.tsx
+msgid "Point!"
+msgstr "Point!"
+
+#: src/games/tennis/TennisTable.tsx
+msgid "Point lost!"
+msgstr "Point lost!"
+
+#: src/games/tennis/TennisTable.tsx
+msgid "first to {n} points"
+msgstr "first to {n} points"
 
 #: src/games/tictactoe/TicTacToeBoard.tsx
 msgid "cross"
@@ -16682,6 +16715,10 @@ msgid "If you leave, you lose the match and you're out of the tournament."
 msgstr "If you leave, you lose the match and you're out of the tournament."
 
 #: src/pages/RoomPage.tsx
+msgid "If you leave, you lose your next match and you're out of the tournament."
+msgstr "If you leave, you lose your next match and you're out of the tournament."
+
+#: src/pages/RoomPage.tsx
 msgid "If you leave, the others go on without you."
 msgstr "If you leave, the others go on without you."
 
@@ -16906,8 +16943,12 @@ msgid "Tap a match in progress to watch it."
 msgstr "Tap a match in progress to watch it."
 
 #: src/tournament/TournamentRoom.tsx
-msgid "Go to the bracket"
-msgstr "Go to the bracket"
+msgid "The game had a problem and the match was decided at random: you win."
+msgstr "The game had a problem and the match was decided at random: you win."
+
+#: src/tournament/TournamentRoom.tsx
+msgid "The game had a problem and the match was decided at random: you lose."
+msgstr "The game had a problem and the match was decided at random: you lose."
 
 #: src/tournament/TournamentRoom.tsx
 msgid "Your opponent isn't here: you win the match."

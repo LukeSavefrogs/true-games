@@ -13,6 +13,8 @@ test('Air Hockey: the table is drawn and the computer scores', async ({ page }) 
   await page.mouse.move(box.x + box.width * 0.1, box.y + box.height * 0.6);
   await expect(page.locator('.ah-flash')).toBeVisible({ timeout: 45_000 });
   await page.getByRole('button', { name: 'Cambia opzioni' }).click();
+  // It throws the match away: asks first.
+  await page.getByRole('button', { name: 'Abbandona', exact: true }).click();
   await expect(canvas).toHaveCount(0);
   expect(errors).toEqual([]);
 });
@@ -48,4 +50,17 @@ test('Air Hockey: a rematch right after the last goal starts from 0', async ({ p
   await expect(page.locator('.ah-flash')).toHaveCount(0, { timeout: 1000 });
   await expect(canvas).toHaveCount(1);
   expect(errors).toEqual([]);
+});
+
+test('Air Hockey: the menu of the bar pauses the match', async ({ page }) => {
+  await open(page, '/game/airhockey/cpu');
+  await page.getByRole('button', { name: 'Inizia' }).click();
+  await page.locator('.game-bar .bar-avatars').click();
+  await expect(page.locator('.bar-list.open')).toBeVisible();
+  const frame = () => page.locator('.ah-field canvas').screenshot();
+  // The puck, about to be served, stays where it is.
+  await page.waitForTimeout(500);
+  const before = await frame();
+  await page.waitForTimeout(4000);
+  expect((await frame()).equals(before)).toBe(true);
 });

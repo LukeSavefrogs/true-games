@@ -1,20 +1,21 @@
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
-import type { PaddlesPower } from '@veroplay/shared';
+import type { TennisPower } from '@veroplay/shared';
 import { useEffect, useRef } from 'react';
 import { RulesExample, RulesSections } from '../../components/RulesLayout';
-import { drawPower, PADDLE_COLORS } from './look';
-import './paddles.css';
+import { lookOf } from './look';
+import './tennis.css';
 
 const SIZE = 30;
+const LOOK = lookOf('clay');
 
-function PowerIcon({ kind }: { kind: PaddlesPower }) {
+function PowerIcon({ kind }: { kind: TennisPower }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const ctx = canvas.current!.getContext('2d')!;
     ctx.setTransform(3, 0, 0, 3, 0, 0);
     ctx.clearRect(0, 0, SIZE, SIZE);
-    drawPower(ctx, SIZE, kind);
+    LOOK.power(ctx, SIZE, kind);
   }, [kind]);
   return (
     <canvas
@@ -31,7 +32,7 @@ function PowerIcon({ kind }: { kind: PaddlesPower }) {
 /** A paddle seen from above, and where it sends the ball. */
 function Angles() {
   return (
-    <svg className="rules-pd-angles" viewBox="0 0 160 80" aria-hidden>
+    <svg className="rules-tn-angles" viewBox="0 0 160 80" aria-hidden>
       {[
         [55, 12, 30],
         [80, 80, 8],
@@ -51,23 +52,14 @@ function Angles() {
         [80, 8],
         [148, 30],
       ].map(([x, y]) => (
-        <circle key={x} cx={x} cy={y} r="5" fill="#f7cf6b" stroke="#4b4164" strokeOpacity="0.55" />
+        <circle key={x} cx={x} cy={y} r="5" fill="#dcf046" stroke="#4a3c0a" strokeOpacity="0.6" />
       ))}
-      <rect
-        x="45"
-        y="62"
-        width="70"
-        height="11"
-        rx="5.5"
-        fill={PADDLE_COLORS[0]}
-        stroke="#4b4164"
-        strokeOpacity="0.55"
-      />
+      <rect x="45" y="62" width="70" height="11" rx="5.5" fill={LOOK.colors[0]} stroke="#4a1220" />
     </svg>
   );
 }
 
-export function PaddlesRules() {
+export function TennisRules() {
   return (
     <RulesSections
       goal={<p>{t`Send the ball past your opponent's paddle, and don't let it past yours.`}</p>}
@@ -85,7 +77,7 @@ export function PaddlesRules() {
           <p>{t`At every hit the ball gets a little faster. After a point it starts slow again, towards who lost the point.`}</p>
           <h4>{t`Power-ups`}</h4>
           <p>{t`They appear in the middle of the field. If the ball touches one, it goes to the last player who hit the ball.`}</p>
-          <ul className="rules-pd-list">
+          <ul className="rules-tn-list">
             <li>
               <PowerIcon kind="wide" /> {t`Your paddle is longer for 10 seconds.`}
             </li>
@@ -104,6 +96,11 @@ export function PaddlesRules() {
             <li>
               <Trans>
                 <b>Points to win</b>: 5, 7 or 11.
+              </Trans>
+            </li>
+            <li>
+              <Trans>
+                <b>Field style</b>: clay court, old TV or classic. Only the look changes.
               </Trans>
             </li>
             <li>

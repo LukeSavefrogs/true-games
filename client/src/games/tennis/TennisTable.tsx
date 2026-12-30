@@ -1,20 +1,20 @@
 import { ph, t } from '@lingui/core/macro';
-import { PD_W, type PaddlesState } from '@veroplay/shared';
+import { TN_W, type TennisState, type TennisTheme } from '@veroplay/shared';
 import { Pause, Play } from 'lucide-react';
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { playSound } from '../../audio';
 import { dialogOpen } from '../../components/dialogOpen';
 import { Seats } from '../../components/Seats';
 import { Button } from '../../components/ui/Button';
-import { PADDLE_COLORS } from './look';
-import { createField } from './PaddlesScene';
-import './paddles.css';
+import { lookOf } from './look';
+import { createField } from './TennisScene';
+import './tennis.css';
 
 /** How fast a paddle moves with the keys (units per second). */
 const KEY_SPEED = 1.5;
 
 interface Props {
-  frame: (now: number) => PaddlesState;
+  frame: (now: number) => TennisState;
   /** The seat at the bottom of the field. */
   seat: number;
   /** The viewer's seat: null for spectators and for two players on one device. */
@@ -24,6 +24,7 @@ interface Props {
   names: string[];
   score: [number, number];
   target: number;
+  theme: TennisTheme;
   /** Moves a seat's paddle; missing when there's nothing to move. */
   onAim?: (seat: number, x: number) => void;
   /** Both paddles are played on this device: each one from its half of the field. */
@@ -35,8 +36,8 @@ interface Props {
 }
 
 /** The players, the field and who scores each point. */
-export function PaddlesTable(props: Props) {
-  const { seat, me, players, names, score, target, onAim, both = false, notice, pause } = props;
+export function TennisTable(props: Props) {
+  const { seat, me, players, names, score, target, theme, onAim, both = false, notice, pause } = props;
   const flash = usePointFlash(score, me);
   const { holder, touch } = useField(props);
   let text = '';
@@ -46,23 +47,23 @@ export function PaddlesTable(props: Props) {
   }
 
   return (
-    <div className="pd-wrap">
+    <div className="tn-wrap">
       <Seats
         // Your side is the near one, so you come last.
         seats={[1 - seat, seat].map((i) => ({
           id: players[i],
-          color: PADDLE_COLORS[i],
+          color: lookOf(theme).colors[i === seat ? 0 : 1],
           value: score[i],
           valueLabel: t`Points`,
         }))}
         name={(id) => names[players.indexOf(id)]}
         you={me === null ? null : players[me]}
       />
-      <div className="pd-head">
-        <span className="pd-target">{t`first to ${ph({ n: target })} points`}</span>
+      <div className="tn-head">
+        <span className="tn-target">{t`first to ${ph({ n: target })} points`}</span>
         {pause && (
           <Button
-            className="btn pd-stop"
+            className="btn tn-stop"
             aria-label={t`Pause`}
             title={t`Pause`}
             disabled={pause.on}
@@ -74,13 +75,13 @@ export function PaddlesTable(props: Props) {
           </Button>
         )}
       </div>
-      <div className="pd-stage">
-        <div className={`pd-frame${onAim ? ' playable' : ''}${both ? ' both' : ''}`} {...touch}>
-          <div ref={holder} className="pd-field" role="img" aria-label={t`Game field`} />
+      <div className="tn-stage">
+        <div className={`tn-frame tn-${lookOf(theme).id}${onAim ? ' playable' : ''}${both ? ' both' : ''}`} {...touch}>
+          <div ref={holder} className="tn-field" role="img" aria-label={t`Game field`} />
           {flash && (
             <div
               key={flash.key}
-              className={`pd-flash ${me === null || flash.seat === me ? 'good' : 'bad'}`}
+              className={`tn-flash ${me === null || flash.seat === me ? 'good' : 'bad'}`}
               role="status"
             >
               {text}
@@ -88,12 +89,12 @@ export function PaddlesTable(props: Props) {
           )}
         </div>
         {notice && (
-          <div className="pd-over" role="status">
+          <div className="tn-over" role="status">
             <b className="card">{notice}</b>
           </div>
         )}
         {pause?.on && (
-          <div className="pd-over">
+          <div className="tn-over">
             <div className="card stack center">
               <h3>{t`Paused`}</h3>
               <Button className="btn primary with-icon" onClick={() => pause.set(false)}>
@@ -119,8 +120,8 @@ function useField(props: Props) {
   const follow = (seat: number, e: { clientX: number }) => {
     if (!holder.current) return;
     const { left, width } = holder.current.getBoundingClientRect();
-    const x = ((e.clientX - left) / width) * PD_W;
-    latest.current.onAim?.(seat, latest.current.seat === 1 ? PD_W - x : x);
+    const x = ((e.clientX - left) / width) * TN_W;
+    latest.current.onAim?.(seat, latest.current.seat === 1 ? TN_W - x : x);
   };
 
   useEffect(() => {
@@ -128,9 +129,10 @@ function useField(props: Props) {
     let held: { key: string; near: boolean; dir: number }[] = [];
     let before = Date.now();
     // The setup may have been scrolled down.
-    holder.current!.closest('.pd-wrap')!.scrollIntoView({ block: 'nearest' });
+    holder.current!.closest('.tn-wrap')!.scrollIntoView({ block: 'nearest' });
 
     const remove = createField(holder.current!, {
+      theme: latest.current.theme,
       seat: () => latest.current.seat,
       frame: (now) => {
         const { frame, onAim, seat } = latest.current;

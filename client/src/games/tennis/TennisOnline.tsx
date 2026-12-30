@@ -1,16 +1,16 @@
 import { ph, t } from '@lingui/core/macro';
 import {
-  paddlesAdvance,
-  paddlesAim,
-  paddlesFromView,
-  paddlesLateHit,
-  type PaddlesMove,
-  type PaddlesState,
-  type PaddlesView,
+  tennisAdvance,
+  tennisAim,
+  tennisFromView,
+  tennisLateHit,
+  type TennisMove,
+  type TennisState,
+  type TennisView,
 } from '@veroplay/shared';
 import { useCallback, useEffect, useRef } from 'react';
 import type { OnlineGameProps } from '..';
-import { PaddlesTable } from './PaddlesTable';
+import { TennisTable } from './TennisTable';
 
 /** How often the paddle's position goes to the server (ms). */
 const SEND_MS = 30;
@@ -41,13 +41,13 @@ const fading = (o: Offsets, now: number) => Math.exp(-Math.max(0, now - o.at) / 
  * paddle answers at once. Server corrections are blended in, not jumped to.
  * The server hears of your paddle late, so your hits are sent as they happen.
  */
-export function PaddlesOnline({ room, me, sendMove, streamMove }: OnlineGameProps) {
-  const view = room.state as PaddlesView | null;
+export function TennisOnline({ room, me, sendMove, streamMove }: OnlineGameProps) {
+  const view = room.state as TennisView | null;
   const seat = me === null ? -1 : (view?.me ?? -1);
-  const sim = useRef<PaddlesState | null>(null);
+  const sim = useRef<TennisState | null>(null);
   const offsets = useRef<Offsets>({ balls: new Map(), paddle: 0, at: 0 });
-  const pending = useRef<PaddlesMove | null>(null);
-  const resend = useRef({ move: null as PaddlesMove | null, left: 0, at: 0 });
+  const pending = useRef<TennisMove | null>(null);
+  const resend = useRef({ move: null as TennisMove | null, left: 0, at: 0 });
   /** Your last hit of each ball, by id, until the server has it too. */
   const hits = useRef(new Map<number, { count: number; x: number; at: number }>());
   // Someone is disconnected: the server holds the game still, and so does the field.
@@ -55,7 +55,7 @@ export function PaddlesOnline({ room, me, sendMove, streamMove }: OnlineGameProp
   const paused = useRef(false);
   paused.current = !!away && view?.winner === null;
   const send = streamMove ?? sendMove;
-  if (!sim.current && view) sim.current = paddlesFromView(view, Date.now());
+  if (!sim.current && view) sim.current = tennisFromView(view, Date.now());
   /** For spectators, the paddle at the top is the one whose moves are smoothed. */
   const other = seat === 1 ? 0 : 1;
 
@@ -63,15 +63,15 @@ export function PaddlesOnline({ room, me, sendMove, streamMove }: OnlineGameProp
   useEffect(() => {
     if (!view) return;
     const now = Date.now();
-    let next = paddlesFromView(view, now);
+    let next = tennisFromView(view, now);
     const prev = sim.current;
     // Your own paddle stays where you are pointing: the server's lags behind.
-    if (prev && seat >= 0) next = paddlesAim(next, seat, prev.paddles[seat].x);
+    if (prev && seat >= 0) next = tennisAim(next, seat, prev.paddles[seat].x);
     // Before the offsets, which would count your hits as corrections.
     for (const [id, hit] of hits.current) {
       const ball = next.balls.find((b) => b.id === id);
       if (!ball || ball.hits >= hit.count) hits.current.delete(id);
-      else next = paddlesLateHit(next, seat, hit.x, hit.at);
+      else next = tennisLateHit(next, seat, hit.x, hit.at);
     }
     if (prev) {
       const k = fading(offsets.current, now);
@@ -94,21 +94,21 @@ export function PaddlesOnline({ room, me, sendMove, streamMove }: OnlineGameProp
     (now: number) => {
       // Points and power-ups are the server's.
       const prev = sim.current!;
-      const s = paused.current ? { ...prev, at: now } : paddlesAdvance(prev, now, false);
+      const s = paused.current ? { ...prev, at: now } : tennisAdvance(prev, now, false);
       sim.current = s;
       for (const b of s.balls) {
         if (b.last !== seat || b.hitAt === undefined || hits.current.get(b.id)?.count === b.hits) continue;
         if (b.hits === prev.balls.find((p) => p.id === b.id)?.hits) continue;
         const { x } = s.paddles[seat];
         hits.current.set(b.id, { count: b.hits, x, at: b.hitAt });
-        const move: PaddlesMove = { x, hitAt: b.hitAt };
+        const move: TennisMove = { x, hitAt: b.hitAt };
         send(move);
         // A repeat only has to place the paddle.
         resend.current = { move: { x }, left: RESENDS, at: now };
         pending.current = null;
       }
       const k = fading(offsets.current, now);
-      const paddles = s.paddles.slice() as PaddlesState['paddles'];
+      const paddles = s.paddles.slice() as TennisState['paddles'];
       paddles[other] = { ...paddles[other], x: paddles[other].x + offsets.current.paddle * k };
       const balls = s.balls.map((b) => {
         const o = offsets.current.balls.get(b.id);
@@ -139,7 +139,7 @@ export function PaddlesOnline({ room, me, sendMove, streamMove }: OnlineGameProp
 
   const aim = useCallback((mine: number, x: number) => {
     if (!sim.current) return;
-    sim.current = paddlesAim(sim.current, mine, x);
+    sim.current = tennisAim(sim.current, mine, x);
     pending.current = { x: sim.current.paddles[mine].x };
   }, []);
 
@@ -149,13 +149,16 @@ export function PaddlesOnline({ room, me, sendMove, streamMove }: OnlineGameProp
 
   return (
     <div className="game-area">
-      <PaddlesTable
+      <TennisTable
+        // The host may change it before a rematch.
+        key={view.theme}
         frame={frame}
         seat={seat === 1 ? 1 : 0}
         me={seat < 0 ? null : seat}
         players={view.players}
         names={view.players.map(name)}
         score={view.score}
+        theme={view.theme}
         target={view.target}
         onAim={playing ? aim : undefined}
         notice={away && view.winner === null ? t`Waiting for ${ph({ name: away.name })}…` : undefined}

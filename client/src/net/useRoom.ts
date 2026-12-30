@@ -1,5 +1,5 @@
 import type { Ack, GameOptions, PlayerId, Reaction, RoomView } from '@veroplay/shared';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { tError } from '../i18n';
 import { beforeSwitchingPlayer } from './account';
 import { moveSender } from './moves';
@@ -32,7 +32,14 @@ export function useRoom(code: string, name: string) {
   const [stalled, setStalled] = useState(false);
   const [moves] = useState(() => moveSender(setStalled, (res) => setError(res.ok ? null : tError(res))));
 
+  /**
+   * Another player from now on (e.g. logged in from another tab): the seat wasn't theirs.
+   * The page may render again with their name before it closes: never join as them.
+   */
+  const switched = useRef(false);
+
   useEffect(() => {
+    if (switched.current) return;
     const onUpdate = (r: RoomView) => {
       if (r.code === code) setRoom(r);
     };
@@ -80,8 +87,11 @@ export function useRoom(code: string, name: string) {
     socket.on('room:update', onUpdate);
     socket.on('game:stream', onStream);
     socket.on('connect', join);
-    // Another player from now on (logged in from another tab): the seat wasn't theirs.
-    const forget = beforeSwitchingPlayer(() => socket.off('connect', join));
+    const forget = beforeSwitchingPlayer(() => {
+      switched.current = true;
+      clearTimeout(retry);
+      socket.off('connect', join);
+    });
     socket.on('disconnect', onDisconnect);
     socket.on('server:restarting', onRestarting);
     if (socket.connected) join();

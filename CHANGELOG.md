@@ -16,12 +16,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
   In **Macaron** mode, for 3 to 10 players, everyone draws a word, then each player looks at the drawing they receive for 10 seconds and copies it from memory, and only the last one guesses the word. Everyone gets 5 points for each turn.
 - **Brick Breaker** _(new game)_: a single-player game where you bounce a ball on the paddle to break all the bricks. It has 30 levels, three difficulties and six power-ups, longer paddle, triple ball, slow ball, fire ball, assisted aim and extra life, plus three traps to avoid, shorter paddle, fast ball and frozen paddle.
-- **Paddles** _(new game)_: a real-time duel for two, online, on the same device or against the CPU. Hit the ball with your paddle and send it past your opponent's, while it gets faster at every hit. Grab the power-ups in the middle of the field, longer paddle, shorter paddle for your opponent, fast ball and triple ball, and turn on the obstacles for a harder game.
+- **Tennis** _(new game)_: a real-time duel for two, online, on the same device or against the CPU. Hit the ball with your paddle and send it past your opponent's, while it gets faster at every hit. Grab the power-ups in the middle of the field, longer paddle, shorter paddle for your opponent, fast ball and triple ball, and turn on the obstacles for a harder game. Choose the **Field style** too, a clay court, an old TV or the black and white classic.
 - **Tournament** _(new mode)_: an online knockout for 6 or 14 players, with any game for two. The winner earns 25 or 50 bonus points. While you wait, or once out, you can watch the other matches from the bracket. Tap **Tournament**, next to **Marathon**.
 - **Board Rent**: new theme, **Journey to Japan**, where you travel on the Bullet Train, pay in yen and build Ramen Stalls and Neon Skyscrapers. The host picks it with **Choose a theme** before the game, and the rules stay the same. The board has Mount Fuji at sunset, falling cherry petals, steaming stalls and lit skyscrapers, and the cards look like metro tickets and postcards. You hear the train, finger cymbals and a gong.
-- **Board Rent**: new theme, **Kingdom of Sweets**, where you buy pastry shops, pay in Chocolate Drops and build Cupcakes and 3-tier Wedding Cakes. The host picks it with **Choose a theme** before the game, and the rules stay the same. It has its own sounds, such as an electric mixer when you build.
+- **Board Rent**: new theme, **Kingdom of Sweets**, where you buy pastry shops, pay in Chocolate Drops and build Cupcakes and 3-tier Wedding Cakes. The host picks it with **Choose a theme** before the game, and the rules stay the same. In the middle of the board stands a gingerbread castle on a paper doily, with sprinkles falling slowly around it. The cards come from under the awning of a pastry shop and from an old recipe book, and the contracts have a strawberry stamp. It has its own sounds, such as an electric mixer when you build.
 - **Board Rent**: new theme, **Retro Arcade**, a dark board with neon lights where you buy the rooms of an arcade, pay in Tokens and build Cabinets and Arcades. The host picks it with **Choose a theme** before the game, and the rules stay the same. Trades and bankruptcies have their own sounds.
-- **Board Rent**: new theme, **Enchanted Forest**, where you walk trails and bridges, pay in Golden Acorns and build Mushroom Cottages and Tree Houses. The host picks it with **Choose a theme** before the game, and the rules stay the same. In the middle of the board stands an old oak, with fireflies around it, and you hear rustling leaves, birds in flight and crows.
+- **Board Rent**: new theme, **Enchanted Forest**, where you walk trails and bridges, pay in Golden Acorns and build Mushroom Cottages and Tree Houses. The host picks it with **Choose a theme** before the game, and the rules stay the same. In the middle of the board stands an old oak hung with lanterns, with fireflies around it. The streets have carved wooden signs, and the contracts are parchments with a wax seal. You hear rustling leaves, birds in flight and crows.
 - **Board Rent**: new theme, **Italy**, where you travel from Village Lane to the Colosseum, pay with Lire and build Trattorias and Historic Palaces. The host picks it with **Choose a theme** before the game, and the rules stay the same. The board shows a village on the hills, where the sun goes down as the turns go by, and the cards look like old train tickets and postcards. The streets have old enamelled signs, and the contracts look like stamped deeds. You hear train whistles, church bells and car horns.
 - **Unavailable**: a new switch in the profile, to play without being disturbed. Your friends see **Unavailable** in red instead of whether you're online or in a game, and nobody can send you invites or friend requests. It turns off when you close the site.
 - **Friends**: when a friend is **In a game**, the name of the game is next to their status in the list.
@@ -55,6 +55,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Air Hockey**: the table is livelier, with a trail behind the puck in the color of who hit it last, sparks at every hit, rails that light up and a burst on every goal, with the new score written in the style of the table, from a neon sign to the scoreboard of a stadium. Each table has its own sparks too, from blades of grass to drops of paint. If your device is set to reduce motion, the effects stay off.
 - **Air Hockey**: the table is bigger, above all on phones, where it fills the screen and is all in sight without scrolling. Against the CPU, the button to change the options is now on the line below the table.
 - **Frames**: when you level up and unlock a new one, you wear it right away, even if you had chosen another. You can still change it in the profile.
+- **Chess**: the button to give up the game is now called **Resign**, and **Offer a draw** is always next to it, lit up when you can use it.
 
 ### Removed
 
@@ -70,6 +71,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Block Rain**: the outline that shows where the piece lands now has the color of the piece.
 - **Rooms**: a room waiting for its players stays open while you look at the rest of the site, so friends who accept your invite no longer find **Room not found**. **Back to the room**, at the top of every page, takes you back.
 - **Account**: logging in during a game, marathon or tournament played as a guest, even from another tab, leaves it, after asking you first, so the notice of the game in progress no longer stays there, blocking the invites of your friends.
+- **Leaving a game**: Snake, Block Rain, Catch the Mole and Air Hockey against the CPU now ask you to confirm before leaving halfway, like the other games.
 - **Board Rent**: in the messages about rents and buildings, the drawing of each pawn is now in the middle of its circle.
 - **Game of the Goose and Board Rent**: online, the result shows as soon as the last move ends, without waiting for seconds on a still board.
 - **Ludo**: the result waits for the last pawn to reach home, instead of covering its last steps.
@@ -77,9 +79,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Spectator screen**: the result shows when the last move ends, instead of giving it away before.
 - **Scores and winners**: the score of games on one device and the highlighted winner no longer change before the last move ends, for example in Ludo, Game of the Goose, Habanero and Solitaire.
 - **Game catalogue**: the filter for 1 player now also shows the games you can play against the CPU, such as Chess and Farkle.
+- **Marathon**: an update of the site no longer reloads the page during a marathon on the same device, which lost it.
 - **Board Rent**: when a player goes to prison you hear only the sound of the prison, no longer on top of the pawn's.
 - **Notifications**: the suggestion to turn them on no longer appears when they are already on and the server is slow to answer.
+- **Air Hockey**: against the CPU, opening the rules or a menu now pauses the match, instead of letting the CPU score meanwhile.
 - **Account**: if you are no longer logged in when the connection comes back, the site shows it right away, instead of still showing your account and then not letting you create a room.
+- **Rooms**: logging in from another tab during a game played as a guest no longer brings you back into the room with your account.
 
 ## [0.13.0] - 2026-12-21
 

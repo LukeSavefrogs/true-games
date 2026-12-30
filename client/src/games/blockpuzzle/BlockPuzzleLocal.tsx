@@ -19,7 +19,7 @@ import { EndScreen } from '../../components/EndScreen';
 import { LeaveGameDialog } from '../../components/LeaveGameDialog';
 import { SuspendedGuard } from '../../components/SuspendedGuard';
 import { usePointerDrag } from '../../components/usePointerDrag';
-import { dialogOpen } from '../../components/dialogOpen';
+import { gameCovered } from '../../components/dialogOpen';
 import { locale } from '../../i18n';
 import { reportSolo } from '../../net/solo';
 import { BlockPuzzleBoard, PieceView } from './BlockPuzzleBoard';
@@ -173,7 +173,7 @@ function BlockPuzzleGame({ saved, size, onAgain, onSetup }: GameProps) {
   useEffect(() => {
     const timer = setInterval(() => {
       const s = latest.current;
-      if (s.over || document.hidden || dialogOpen() || Date.now() - lastMove.current > IDLE_MS) return;
+      if (s.over || document.hidden || gameCovered() || Date.now() - lastMove.current > IDLE_MS) return;
       seconds.current++;
       if (seconds.current % 5 === 0) save(s);
     }, 1000);
@@ -286,7 +286,7 @@ function BlockPuzzleGame({ saved, size, onAgain, onSetup }: GameProps) {
   keys.current = { selected, hover, state, tapCell };
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.ctrlKey || e.metaKey || e.altKey || dialogOpen()) return;
+      if (e.ctrlKey || e.metaKey || e.altKey || gameCovered()) return;
       const { selected: sel, hover: at, state: s, tapCell: put } = keys.current;
       if (s.over) return;
       const slot = ['1', '2', '3'].indexOf(e.key);

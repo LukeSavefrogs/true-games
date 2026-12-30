@@ -26,7 +26,6 @@ import {
   Droplets,
   Fish,
   Flag,
-  Flame,
   FlaskConical,
   Gem,
   Ghost,
@@ -75,9 +74,10 @@ import {
 import { createContext, useContext, type ReactNode } from 'react';
 import { tr } from '../../i18n';
 import { ArcadeCabinet, ArcadeHall, Handheld, PixelMushroom, Token } from './ArcadeIcons';
-import { AcornCoin, BrambleWeb, ForestScene, Glade, LanternArch, SpellWand } from './ForestArt';
+import { AcornCoin, BrambleWeb, ForestScene, Glade, LanternArch, SpellWand, WaxSeal } from './ForestArt';
 import {
   Acorn,
+  AntiqueKey,
   Beehive,
   Cobweb,
   Firefly,
@@ -86,12 +86,11 @@ import {
   Hedgehog,
   IvyArch,
   Lantern as ForestLantern,
-  MapleLeaf,
-  Mushroom,
   MushroomHouse,
+  OakLeaf,
   Owl,
+  Porcini,
   TreeHouse,
-  Wand,
   WaterWheel,
   WoodenBridge,
 } from './ForestIcons';
@@ -112,8 +111,8 @@ import {
   Trattoria,
 } from './ItalyIcons';
 import { AperitivoScene, FountainScene, HillsScene, TownStamp, TrafficScene } from './ItalyScene';
-import { CakeCastle, CandyArch, ChocolateCoin, CocoaCup, GlassCase } from './SweetArt';
-import { CreamPuff, Cupcake, Macaron, RollingPin, Teaspoon, WeddingCake, Whisk } from './SweetIcons';
+import { BurntCake, CakeCastle, CandyArch, ChocolateDrop, CocoaCup, GlassCase, ShopStamp } from './SweetArt';
+import { CreamPuff, Cupcake, CupcakeShop, Macaron, RollingPin, Teaspoon, WeddingCake, Whisk } from './SweetIcons';
 import {
   BulletTrain,
   BulletTrainFront,
@@ -186,7 +185,7 @@ interface Look {
   jail?: GameIcon;
   /** Behind the decks and the dice, in the middle of the board. */
   scene?: ReactNode;
-  /** Class of the drawing on the coloured strip of a street. */
+  /** Class of the drawing under the name of a street, on its contract. */
   motif?: (at: number) => string | undefined;
   /** Stamp on the contract of a property. */
   stamp?: (name: string) => ReactNode;
@@ -308,7 +307,7 @@ const SWEETS_SQUARES: Partial<Record<number, GameIcon>> = {
   20: CocoaCup,
   25: Motorbike,
   28: Candy,
-  30: Flame,
+  30: BurntCake,
   35: ShoppingCart,
   38: ReceiptText,
 };
@@ -325,12 +324,13 @@ const sweets = skin('sweets', {
     { icon: CakeSlice, name: () => t`Slice of cake` },
     { icon: CreamPuff, name: () => t`Cream puff` },
   ],
-  house: Cupcake,
+  house: CupcakeShop,
   hotel: WeddingCake,
   decks: { chance: Cupcake, chest: BookHeart },
   square: (at) => SWEETS_SQUARES[at] ?? null,
   jail: GlassCase,
   scene: <CakeCastle />,
+  stamp: () => <ShopStamp />,
   sounds: {
     buy: { name: 'sweetsBell' },
     salary: { name: 'sweetsOven' },
@@ -345,10 +345,10 @@ const sweets = skin('sweets', {
   price: (amount) => (
     <span className="br-drops">
       {amount}
-      <ChocolateCoin />
+      <ChocolateDrop />
     </span>
   ),
-  coin: <ChocolateCoin size={16} />,
+  coin: <ChocolateDrop size={16} />,
   words: {
     level: (level) =>
       level === BOARD_RENT_HOTEL
@@ -594,16 +594,28 @@ const FOREST_SQUARES: Partial<Record<number, GameIcon>> = {
   38: Shield,
 };
 
+/** What grows around each group: undergrowth, damp glades, meadows, old woods or high trails. */
+const FOREST_MOTIFS: Readonly<Record<string, string>> = {
+  brown: 'fo-berries',
+  sky: 'fo-fern',
+  pink: 'fo-petals',
+  orange: 'fo-fern',
+  red: 'fo-oak',
+  yellow: 'fo-petals',
+  green: 'fo-pine',
+  blue: 'fo-oak',
+};
+
 const forest = skin('forest', {
   className: 'forest',
   pawns: [
     { icon: Owl, name: () => t`Owl` },
     { icon: Fox, name: () => t`Fox` },
     { icon: Acorn, name: () => t`Acorn` },
-    { icon: Mushroom, name: () => t`Red mushroom` },
+    { icon: Porcini, name: () => t`Porcini mushroom` },
     { icon: ForestLantern, name: () => t`Lantern` },
-    { icon: MapleLeaf, name: () => t`Maple leaf` },
-    { icon: Wand, name: () => t`Wooden wand` },
+    { icon: OakLeaf, name: () => t`Oak leaf` },
+    { icon: AntiqueKey, name: () => t`Antique key` },
     { icon: Hedgehog, name: () => t`Hedgehog` },
   ],
   house: MushroomHouse,
@@ -612,6 +624,11 @@ const forest = skin('forest', {
   square: (at) => FOREST_SQUARES[at] ?? null,
   jail: Cobweb,
   scene: <ForestScene />,
+  motif: (at) => {
+    const sq = BOARD_RENT_SQUARES[at];
+    return sq.kind === 'street' ? FOREST_MOTIFS[sq.group] : undefined;
+  },
+  stamp: () => <WaxSeal />,
   sounds: {
     jump: { name: 'forestBird' },
     buy: { name: 'forestLeaves' },

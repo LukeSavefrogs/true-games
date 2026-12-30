@@ -6,6 +6,7 @@ import { Link, useLocation } from 'react-router';
 import { useAccount } from '../net/account';
 import { useFriends } from '../net/friends';
 import { Avatar } from './Avatar';
+import { MENU_ATTR } from './dialogOpen';
 import { LanguageChoice } from './LanguagePicker';
 import { ThemeChoice } from './ThemeChoice';
 
@@ -50,7 +51,7 @@ export function AccountMenu({ inBar = false }: { inBar?: boolean }) {
       </Popover.Trigger>
       <Popover.Portal>
         <Popover.Positioner align="end" sideOffset={8} collisionPadding={8}>
-          <Popover.Popup className="account-panel" aria-label={t`Menu`}>
+          <Popover.Popup className="account-panel" aria-label={t`Menu`} {...{ [MENU_ATTR]: '' }}>
             <Link to="/account" className="account-head" onClick={() => setOpen(false)}>
               {account ? (
                 <Avatar id={account.avatar} name={account.username} size={40} frame={account.frame} />

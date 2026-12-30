@@ -455,6 +455,17 @@ test('signing in from another tab takes the room page out of the game', async ({
   const ivo = unique('ivo');
   await register(page, ivo, `${ivo}@example.com`, 'password-ivo');
   const { anna, bruno } = await startTicTacToe(browser);
+  // The room page closes late: React renders the way out through message ports, unlike
+  // the new account. Shown as the account meanwhile, it must not join again.
+  await anna.evaluate(() => {
+    let late = false;
+    window.addEventListener('storage', () => (late = true), true);
+    const post = MessagePort.prototype.postMessage;
+    MessagePort.prototype.postMessage = function (this: MessagePort, message: unknown) {
+      if (late) setTimeout(() => post.call(this, message), 300);
+      else post.call(this, message);
+    } as typeof post;
+  });
   const tab = await anna.context().newPage();
   await open(tab, '/account');
   await tab.locator('#login').fill(ivo);
