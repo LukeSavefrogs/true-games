@@ -386,8 +386,9 @@ function SeatLink({ link, direction }: { link: RingLink; direction: 1 | -1 }) {
       { duration: 600, easing: 'ease-in-out' },
     );
   }, [direction, link.angle]);
+  const className = ['seat-link', link.angle % 180 !== 0 && 'vertical', link.now && 'now'].filter(Boolean).join(' ');
   return (
-    <span ref={ref} className={`seat-link ${link.now ? 'now' : ''}`} style={{ gridArea: link.area }} aria-hidden>
+    <span ref={ref} className={className} style={{ gridArea: link.area }} aria-hidden>
       <Icon size={16} style={{ rotate: `${link.angle}deg` }} />
     </span>
   );

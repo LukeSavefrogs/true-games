@@ -237,6 +237,11 @@
   place-items: center;
   color: var(--muted);
 }
+/* Between two faces, clear of the label of the next player. */
+.seats.ring > .seat-link.vertical {
+  justify-content: start;
+  padding-left: 0.75rem;
+}
 .seat-link.now {
   color: var(--text);
 }
