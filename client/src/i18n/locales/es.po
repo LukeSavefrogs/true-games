@@ -10710,6 +10710,7 @@ msgid "Match your tiles to the numbers on the open ends. Whoever runs out of til
 msgstr "Coloca fichas con el mismo número que los extremos libres. Quien se queda sin fichas gana la mano y se lleva los puntos de los rivales."
 
 #: src/games/domino/DominoLocal.tsx
+#: src/games/scartino/ScartinoLocal.tsx
 #: src/games/scopa/ScopaLocal.tsx
 msgid "Games won"
 msgstr "Partidas ganadas"
@@ -12558,10 +12559,6 @@ msgid "Time's up for {name}"
 msgstr "Se acabó el tiempo de {name}"
 
 #: src/games/habanero/HabaneroTable.tsx
-msgid "(turns to play: {n})"
-msgstr "(turnos por jugar: {n})"
-
-#: src/games/habanero/HabaneroTable.tsx
 msgid "{name}: {card}. Cancel it with a Spit?"
 msgstr "{name}: {card}. ¿La anulas con un Escupe?"
 
@@ -12602,8 +12599,8 @@ msgid "Who do you steal from?"
 msgstr "¿A quién le robas?"
 
 #: src/games/habanero/HabaneroTable.tsx
-msgid "Play the cards you want, then draw"
-msgstr "Juega las cartas que quieras y luego roba"
+msgid "Play or draw"
+msgstr "Juega o roba"
 
 #: src/games/habanero/HabaneroTable.tsx
 msgid "You're out: watch how it ends"

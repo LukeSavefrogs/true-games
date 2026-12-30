@@ -332,14 +332,6 @@ button.sc-card:disabled {
 .sc-landed {
   animation: sc-land var(--card-land) ease-out;
 }
-.sc-note {
-  min-height: 2lh;
-  margin: 0;
-  color: var(--muted);
-  justify-content: center;
-  text-align: center;
-}
-
 /* Scartino! and Cogli buttons */
 .sc-actions {
   display: flex;
@@ -552,11 +544,5 @@ button.sc-card:disabled {
 @media (prefers-reduced-motion: reduce) {
   .sc-pending {
     animation: none;
-  }
-}
-/* Browsers without the `lh` unit: about two lines. */
-@supports not (height: 1lh) {
-  .sc-note {
-    min-height: 2.8em;
   }
 }

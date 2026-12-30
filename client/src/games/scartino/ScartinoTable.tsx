@@ -14,6 +14,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Seats } from '../../components/Seats';
 import { FLIGHT, SCARTINO, TURN_GAP_MS } from '../../components/cards/timing';
 import { useTurnGap } from '../../components/cards/useTurnGap';
+import { CardStatus } from '../../components/cards/CardStatus';
 import { CardMotion, type ExtraFlight } from '../../components/cards/CardMotion';
 import { TurnBanner } from '../../components/TurnBanner';
 import { tr } from '../../i18n';
@@ -35,10 +36,12 @@ interface Props {
   /** The "you" player, for second-person messages and the banner. */
   you?: PlayerId | null;
   onMove: (move: ScartinoMove) => void;
+  /** About the match, for the list of the players. */
+  info?: ReactNode;
 }
 
 /** Scartino table: shared by local and online games. */
-export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
+export function ScartinoTable({ view: v, name, canAct, you, onMove, info }: Props) {
   // Wild card waiting for a color (normal or twin play).
   const [picking, setPicking] = useState<{ id: number; twin: boolean } | null>(null);
   const me = v.me;
@@ -243,12 +246,13 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
         }))}
         name={name}
         you={you}
+        info={info}
         order={{ turn: v.turn, direction: v.direction, over: v.winner !== null }}
       />
 
       {rules.length > 0 && <p className="sc-rules">{t`Rules: ${ph({ rules: rules.join(' · ') })}`}</p>}
 
-      <p className={`status with-icon steady ${v.winner !== null ? 'done' : ''}`}>{status}</p>
+      <CardStatus status={status} notes={note ? [note] : []} seq={v.seq} done={v.winner !== null} />
 
       <div
         className="sc-table turn-halo"
@@ -278,8 +282,6 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
           </span>
         </div>
       </div>
-
-      <p className="sc-note with-icon">{note}</p>
 
       <div className="sc-actions">
         {canCall && (

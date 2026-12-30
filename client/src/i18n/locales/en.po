@@ -10710,6 +10710,7 @@ msgid "Match your tiles to the numbers on the open ends. Whoever runs out of til
 msgstr "Match your tiles to the numbers on the open ends. Whoever runs out of tiles wins the hand and scores the opponents' pips."
 
 #: src/games/domino/DominoLocal.tsx
+#: src/games/scartino/ScartinoLocal.tsx
 #: src/games/scopa/ScopaLocal.tsx
 msgid "Games won"
 msgstr "Games won"
@@ -12558,10 +12559,6 @@ msgid "Time's up for {name}"
 msgstr "Time's up for {name}"
 
 #: src/games/habanero/HabaneroTable.tsx
-msgid "(turns to play: {n})"
-msgstr "(turns to play: {n})"
-
-#: src/games/habanero/HabaneroTable.tsx
 msgid "{name}: {card}. Cancel it with a Spit?"
 msgstr "{name}: {card}. Cancel it with a Spit?"
 
@@ -12602,8 +12599,8 @@ msgid "Who do you steal from?"
 msgstr "Who do you steal from?"
 
 #: src/games/habanero/HabaneroTable.tsx
-msgid "Play the cards you want, then draw"
-msgstr "Play the cards you want, then draw"
+msgid "Play or draw"
+msgstr "Play or draw"
 
 #: src/games/habanero/HabaneroTable.tsx
 msgid "You're out: watch how it ends"

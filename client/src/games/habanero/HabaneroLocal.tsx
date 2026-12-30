@@ -198,16 +198,21 @@ function HabaneroCpuGame({ ids, level, options }: GameProps) {
 
   return (
     <div className="game-area hb-area">
-      <div className="scoreline">
-        <span>
-          {t`Won:`} <b>{shownScore.win}</b>
-        </span>
-        <span>
-          {t`Lost:`} <b>{shownScore.loss}</b>
-        </span>
-        <span>{t`Difficulty: ${ph({ level: tr(LEVELS[level]) })}`}</span>
-      </div>
-      <HabaneroTable view={view} name={name} canAct autoPass you="you" onMove={(m) => play(m, 'you')} tick={state} />
+      <HabaneroTable
+        view={view}
+        name={name}
+        canAct
+        autoPass
+        you="you"
+        onMove={(m) => play(m, 'you')}
+        tick={state}
+        info={
+          <>
+            {t`Won:`} <b>{shownScore.win}</b> · {t`Lost:`} <b>{shownScore.loss}</b> ·{' '}
+            {t`Difficulty: ${ph({ level: tr(LEVELS[level]) })}`}
+          </>
+        }
+      />
       {result && ended && <LocalEnd result={result} name={name} you="you" onRematch={rematch} />}
       <p className="hint">{t`Games against the computer don't award leaderboard points.`}</p>
     </div>

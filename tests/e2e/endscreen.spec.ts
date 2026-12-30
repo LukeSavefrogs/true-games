@@ -179,7 +179,7 @@ test('Habanero online: the winner waits for the last Habanero', async ({ browser
     seq: s.seq + 1,
   }));
   await noWinnerYet(page);
-  await expect(page.locator('.status.steady')).not.toHaveClass(/done/);
+  await expect(page.locator('.card-status .done')).toHaveCount(0);
   await endAfter(page, 5000);
   await expect(page.locator('.seat.won')).not.toHaveCount(0);
 });
