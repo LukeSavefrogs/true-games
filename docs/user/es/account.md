@@ -30,11 +30,12 @@ Vale en todos los dispositivos donde tengas el sitio abierto. Se desactiva cuand
 
 ## Amigos
 
-Abre **Amigos** para buscar jugadores por nombre y enviar solicitudes. Ves si tus amigos están en línea, en partida o [no disponibles](#no-disponible). Al lado de **En partida** está el nombre del juego.
+Abre **Amigos** para buscar jugadores por nombre y enviar solicitudes. Ves si tus amigos están en línea, en partida o [no disponibles](#no-disponible). Al lado de **En partida** está el nombre del juego. Un amigo que deja el sitio en segundo plano aparece como **Ausente** después de un rato (normalmente 5 minutos), y luego como desconectado (normalmente después de 30), salvo que esté en una partida en línea.
 
 - **Invitar / Desafiar**: elige un juego y sus reglas; tu amigo recibe una invitación.
 - En una sala, **Invitar amigos** llama a más amigos. En los juegos por equipos puedes ponerlos en tu equipo. Si tienes muchos amigos, búscalos por nombre.
 - **Compartir con un enlace**, arriba en la misma ventana, envía el enlace de la sala a cualquiera por WhatsApp, Telegram u otra app. Donde no se puede compartir, el enlace se copia.
+- Puedes invitar a un amigo **Ausente**: ve la invitación cuando vuelve al sitio, o enseguida si tiene el texto **Notificaciones activadas**.
 - Puedes invitar a un amigo desconectado solo si tiene el texto **Notificaciones activadas**: recibe la invitación con una notificación. A los demás envíales el enlace.
 - Si un amigo no vio o cerró tu invitación, envíala otra vez tras 30 segundos con **Invitar de nuevo**.
 
