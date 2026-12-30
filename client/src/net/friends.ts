@@ -37,7 +37,7 @@ function subscribe(listener: () => void) {
 
 export const useFriends = () => useSyncExternalStore(subscribe, () => state);
 
-/** An invite is dropped after this long without an answer. */
+/** An invite is dropped after this long on screen without an answer. */
 const INVITE_MS = 2 * 60_000;
 
 export async function loadFriends() {
@@ -88,6 +88,17 @@ export function answerInvite(invite: GameInvite, accept: boolean) {
   if (!accept) socket.emit('friends:decline', { code: invite.code });
 }
 
+/** Runs `act` now, or as soon as the tab comes back on screen: friends who are away still find their invites. */
+function whenVisible(act: () => void) {
+  if (document.visibilityState !== 'hidden') return act();
+  const onChange = () => {
+    if (document.visibilityState === 'hidden') return;
+    document.removeEventListener('visibilitychange', onChange);
+    act();
+  };
+  document.addEventListener('visibilitychange', onChange);
+}
+
 export const dismissDeclined = () => set({ declined: [] });
 
 /** Set while you have a game in progress, to hold the invites. */
@@ -107,9 +118,11 @@ socket.on('friends:invited', (invite) => {
   // A new invite to the same room replaces the old one.
   const invites = state.invites.filter((i) => i.code !== invite.code);
   set({ invites: [...invites, invite] });
-  setTimeout(() => {
-    if (state.invites.includes(invite)) dropInvite(invite);
-  }, INVITE_MS);
+  whenVisible(() =>
+    setTimeout(() => {
+      if (state.invites.includes(invite)) dropInvite(invite);
+    }, INVITE_MS),
+  );
 });
 socket.on('friends:declined', ({ name }) => set({ declined: [...state.declined, name] }));
 
