@@ -69,7 +69,7 @@ export async function inviteFriend(userId: string, team = false): Promise<string
 function keepUnavailable(unavailable: boolean) {
   rememberUnavailable(unavailable);
   // Sent again when the connection comes back.
-  socket.auth = { ...socket.auth, unavailable };
+  Object.assign(socket.auth, { unavailable });
 }
 
 /** Turns "Unavailable" on or off; returns the error to show, if any. */
