@@ -6,7 +6,7 @@ import { ArrowLeft, Check, Share2, Tv } from 'lucide-react';
 import { useEffect, useLayoutEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { ConnectionNotice } from '../components/ConnectionNotice';
-import { useBackGuard } from '../components/backGuard';
+import { afterBack, useBackGuard } from '../components/backGuard';
 import { WindowLock } from '../components/Dialog';
 import { GameBar, LobbyPlayers } from '../components/GameBar';
 import { GameLength } from '../components/GameClock';
@@ -146,12 +146,12 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   const tournamentCode = room?.tournament ? code : room?.match?.tournament;
   const nextMatch = openMatch(room?.tournament, me);
   useEffect(() => {
-    if (nextMatch) navigate(`/room/${nextMatch}`, { replace: true });
+    if (nextMatch) afterBack(() => navigate(`/room/${nextMatch}`, { replace: true }));
   }, [nextMatch, navigate]);
   useEffect(() => {
     if (!tournamentCode) return;
     const onMatch = (p: { code: string; tournament: string }) => {
-      if (p.tournament === tournamentCode) navigate(`/room/${p.code}`, { replace: true });
+      if (p.tournament === tournamentCode) afterBack(() => navigate(`/room/${p.code}`, { replace: true }));
     };
     socket.on('tournament:match', onMatch);
     return () => {
