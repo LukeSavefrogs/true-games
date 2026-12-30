@@ -113,6 +113,13 @@ app.get('/health', (_req, res) => {
   res.send('ok');
 });
 
+// TEMPORARY, only on previews: tells callers their own address, to check TRUST_PROXY.
+if (process.env.IS_PULL_REQUEST === 'true') {
+  app.get('/api/debug-ip', (req, res) => {
+    res.json({ ip: req.ip, forwarded: req.get('x-forwarded-for'), socket: req.socket.remoteAddress });
+  });
+}
+
 app.use('/api/auth', authRouter);
 // How many players are online and in a game, with no names (see docs/developer/en/deploy.md).
 app.use('/api/online', onlineRouter({ players: () => presence.list(), usernames }));
