@@ -36,12 +36,10 @@ interface Props {
   /** The "you" player, for second-person messages and the banner. */
   you?: PlayerId | null;
   onMove: (move: ScartinoMove) => void;
-  /** About the match, for the list of the players. */
-  info?: ReactNode;
 }
 
 /** Scartino table: shared by local and online games. */
-export function ScartinoTable({ view: v, name, canAct, you, onMove, info }: Props) {
+export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
   // Wild card waiting for a color (normal or twin play).
   const [picking, setPicking] = useState<{ id: number; twin: boolean } | null>(null);
   const me = v.me;
@@ -246,7 +244,6 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove, info }: Prop
         }))}
         name={name}
         you={you}
-        info={info}
         order={{ turn: v.turn, direction: v.direction, over: v.winner !== null }}
       />
 

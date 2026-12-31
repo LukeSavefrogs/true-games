@@ -19,6 +19,7 @@ import type { LocalMode } from '..';
 import { BATTLESHIP, varyCpuPause } from '../cpuTiming';
 import { SaveScope, useSaved } from '../saveLocal';
 import { LocalEnd } from '../../components/EndScreen';
+import { GamesWon } from '../../components/GamesWon';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { tr } from '../../i18n';
 import { BattleshipTable } from './BattleshipTable';
@@ -137,17 +138,16 @@ function BattleshipGame({
         onFire={(cell) => send({ fire: cell })}
         onPlace={(place) => send({ place })}
         tick={state}
-        extra={
-          <div className="scoreline">
-            {IDS.map((id) => (
-              <span key={id}>
-                {names[id]}: <b>{score[id] ?? 0}</b>
-              </span>
-            ))}
-          </div>
-        }
       />
-      {result && <LocalEnd result={result} name={(id) => names[id]} you="you" onRematch={rematch} />}
+      {result && (
+        <LocalEnd
+          result={result}
+          name={(id) => names[id]}
+          you="you"
+          onRematch={rematch}
+          gamesWon={<GamesWon sides={IDS.map((id) => ({ id, name: names[id], won: score[id] ?? 0 }))} />}
+        />
+      )}
       <SetupButton onClick={onChange}>{t`Change options`}</SetupButton>
       <p className="hint">{t`Games against the computer don't award leaderboard points.`}</p>
     </div>

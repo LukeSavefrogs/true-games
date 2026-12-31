@@ -21,6 +21,7 @@ import { SaveScope, useSaved } from '../saveLocal';
 import { useMarathon } from '../../marathon/context';
 import { SetupButton } from '../../marathon/SetupButton';
 import { LocalEnd } from '../../components/EndScreen';
+import { GamesWon } from '../../components/GamesWon';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { useTurnGap } from '../../components/cards/useTurnGap';
 import { TurnBanner } from '../../components/TurnBanner';
@@ -143,14 +144,6 @@ function ScopaLocalGame({ ids, rules, vsCpu, onChange }: GameProps) {
 
   return (
     <div className="game-area">
-      <div className="scoreline">
-        <span>{t`Games won`}</span>
-        {[0, 1].map((side) => (
-          <span key={side}>
-            {sideName(view, name, side)}: <b>{wins[teamKey(state, side)] ?? 0}</b>
-          </span>
-        ))}
-      </div>
       <ScopaTable
         view={view}
         name={name}
@@ -178,7 +171,23 @@ function ScopaLocalGame({ ids, rules, vsCpu, onChange }: GameProps) {
         />
       )}
       {summary.open && <SummaryDialog view={view} name={name} onClose={summary.close} />}
-      {result && <LocalEnd result={result} name={nameOf} you={vsCpu ? 'you' : undefined} onRematch={rematch} />}
+      {result && (
+        <LocalEnd
+          result={result}
+          name={nameOf}
+          you={vsCpu ? 'you' : undefined}
+          onRematch={rematch}
+          gamesWon={
+            <GamesWon
+              sides={[0, 1].map((side) => ({
+                id: side,
+                name: sideName(view, name, side),
+                won: wins[teamKey(state, side)] ?? 0,
+              }))}
+            />
+          }
+        />
+      )}
       <SetupButton onClick={onChange}>{vsCpu ? t`Change opponents or rules` : t`Change players or rules`}</SetupButton>
       {vsCpu && <p className="hint">{t`Games against the CPU do not count towards the leaderboard.`}</p>}
     </div>

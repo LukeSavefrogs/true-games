@@ -19,6 +19,7 @@ import { CPU_ROLL_MS, CPU_THINK_MS, varyCpuPause } from '../cpuTiming';
 import { DICE_ROLL_MS } from '../../components/dice';
 import { SaveScope, useSaved } from '../saveLocal';
 import { LocalEnd } from '../../components/EndScreen';
+import { GamesWon } from '../../components/GamesWon';
 import { useMarathon } from '../../marathon/context';
 import { SetupButton } from '../../marathon/SetupButton';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
@@ -164,19 +165,16 @@ function FarkleGame({ ids, vsCpu, level, options, onChange }: GameProps) {
         controls={(id) => !isCpu(id)}
         onMove={play}
         tick={state}
-        extra={
-          round > 0 || Object.keys(score).length > 0 ? (
-            <div className="scoreline">
-              {ids.map((id) => (
-                <span key={id}>
-                  {name(id)}: <b>{score[id] ?? 0}</b>
-                </span>
-              ))}
-            </div>
-          ) : undefined
-        }
       />
-      {result && <LocalEnd result={result} name={name} you={vsCpu ? 'you' : undefined} onRematch={rematch} />}
+      {result && (
+        <LocalEnd
+          result={result}
+          name={name}
+          you={vsCpu ? 'you' : undefined}
+          onRematch={rematch}
+          gamesWon={<GamesWon sides={ids.map((id) => ({ id, name: name(id), won: score[id] ?? 0 }))} />}
+        />
+      )}
       <SetupButton onClick={onChange}>{t`Change options`}</SetupButton>
       {vsCpu && <p className="hint">{t`Games against the computer don't award leaderboard points.`}</p>}
     </div>

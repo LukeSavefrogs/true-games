@@ -260,14 +260,12 @@ test('Italian Checkers on the device: the result waits for the last capture', as
   await page.clock.pauseAt(Date.now() + 60_000);
   for (const name of ['b1', 'd3', 'f5', 'h7']) await cell(name).dispatchEvent('click');
   // Nothing else gives the result away during the capture.
-  const score = page.locator('.scoreline b').first();
   const notice = page.locator('.checkers-notice');
   await page.waitForTimeout(300);
-  await expect(score).toHaveText('0');
   await expect(notice).toBeEmpty();
   const ms = await endAfter(page, 5000);
   expect(ms).toBeGreaterThanOrEqual(960);
   expect(ms).toBeLessThan(2500);
-  await expect(score).toHaveText('1');
+  await expect(page.locator('.games-won b').first()).toHaveText('1');
   await expect(notice).not.toBeEmpty();
 });

@@ -1,6 +1,5 @@
 import { plural, ph, t } from '@lingui/core/macro';
 import type { MemoryView, PlayerId, Seat } from '@veroplay/shared';
-import type { ReactNode } from 'react';
 import { playSound, useOnIncrease } from '../../audio';
 import { Seats } from '../../components/Seats';
 import { TimerChip, useCountdown } from '../../components/TimerChip';
@@ -24,12 +23,10 @@ interface Props {
   onPlay: (cell: number) => void;
   /** Changes with every new state, to restart the countdowns. */
   tick: unknown;
-  /** Extra line under the players (e.g. the score of local games). */
-  extra?: ReactNode;
 }
 
 /** Players with their pairs, the turn, the grid and the notices of the last attempt. */
-export function MemoryTable({ view, name, you, tagYou = false, canPlay, onPlay, tick, extra }: Props) {
+export function MemoryTable({ view, name, you, tagYou = false, canPlay, onPlay, tick }: Props) {
   const over = view.winners !== null;
   const revealing = useReveal(view.attempts, view.last !== null);
   // A card turned: the first of an attempt, then the second (with a chime for a pair).
@@ -63,7 +60,6 @@ export function MemoryTable({ view, name, you, tagYou = false, canPlay, onPlay, 
         name={name}
         you={tagYou ? you : null}
       />
-      {extra}
       {!over && (
         <p className="status with-icon">
           {current === you ? t`Your turn` : t`${ph({ name: name(current!) })}'s turn`}

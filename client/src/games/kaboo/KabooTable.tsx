@@ -40,6 +40,8 @@ interface Props {
   /** The "you" player, for second-person messages and the banner. */
   you?: PlayerId | null;
   onMove: (move: KabooMove) => void;
+  /** A line under the names of the players, in their list (e.g. the difficulty of the CPU). */
+  info?: ReactNode;
   /** Changes with every update, to restart the countdown. */
   tick: unknown;
 }
@@ -50,7 +52,7 @@ interface Flash extends KabooSlotRef {
 }
 
 /** Kaboo table: shared by online games and games against the computer. */
-export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) {
+export function KabooTable({ view: v, name, canAct, you, onMove, info, tick }: Props) {
   const [flash, setFlash] = useState<Flash | null>(null);
   const [shout, setShout] = useState<number | null>(null);
   /** First card chosen for a J/Q swap. */
@@ -369,6 +371,7 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
   return (
     <div ref={root} className="kb-root">
       <Seats
+        info={info}
         seats={v.players.map((id, i) => ({
           id,
           color: seatColor(i),

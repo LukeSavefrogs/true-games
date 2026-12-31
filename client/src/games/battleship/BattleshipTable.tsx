@@ -1,7 +1,7 @@
 import { ph, plural, t } from '@lingui/core/macro';
 import { BATTLESHIP_MAP_NAMES, type BattleshipPlacement, type BattleshipView, type PlayerId } from '@veroplay/shared';
 import { Anchor } from 'lucide-react';
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef } from 'react';
 import { playSound } from '../../audio';
 import { Seats } from '../../components/Seats';
 import { TimerChip, useCountdown } from '../../components/TimerChip';
@@ -26,11 +26,10 @@ interface Props {
   onPlace: (placements: BattleshipPlacement[]) => void;
   /** Changes with every new state, to restart the countdown. */
   tick: unknown;
-  extra?: ReactNode;
 }
 
 /** Placement, then the two seas: the enemy one to fire at and your fleet. */
-export function BattleshipTable({ view, name, you, tagYou = false, canFire, onFire, onPlace, tick, extra }: Props) {
+export function BattleshipTable({ view, name, you, tagYou = false, canFire, onFire, onPlace, tick }: Props) {
   const me = you ? view.players.indexOf(you) : -1;
   const over = view.winner !== null;
   const current = over || view.placing ? null : view.players[view.turn];
@@ -57,7 +56,6 @@ export function BattleshipTable({ view, name, you, tagYou = false, canFire, onFi
     return (
       <>
         {players}
-        {extra}
         {mapLine}
         <TimerChip seconds={timeLeft} label={t`Time to deploy the fleet`} />
         {mine ? (
@@ -97,7 +95,6 @@ export function BattleshipTable({ view, name, you, tagYou = false, canFire, onFi
   return (
     <>
       {players}
-      {extra}
       {!over && (
         <p className="status with-icon">
           {current === you ? t`Your turn: fire!` : t`${ph({ name: name(current!) })}'s turn`}

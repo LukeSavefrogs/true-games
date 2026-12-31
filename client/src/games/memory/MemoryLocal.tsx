@@ -21,7 +21,7 @@ import { SaveScope, useSaved } from '../saveLocal';
 import { useMarathon } from '../../marathon/context';
 import { SetupButton } from '../../marathon/SetupButton';
 import { LocalEnd } from '../../components/EndScreen';
-import { useHeld } from '../../components/useEndShown';
+import { GamesWon } from '../../components/GamesWon';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { tr } from '../../i18n';
 import { MemoryTable } from './MemoryTable';
@@ -110,8 +110,6 @@ function MemoryGame({ vsCpu, options, difficulty, onChange }: GameProps) {
     const timer = setTimeout(() => setEndShown(true), MEMORY_REVEAL_MS);
     return () => clearTimeout(timer);
   }, [over]);
-  // The score waits too: it would give the result away.
-  const shownScore = useHeld(score, over && !endShown);
 
   useEffect(() => {
     recall.current = memoryRemember(recall.current, view, DIFFICULTY[difficulty]);
@@ -168,21 +166,17 @@ function MemoryGame({ vsCpu, options, difficulty, onChange }: GameProps) {
         canPlay={!result && !(vsCpu && current === 'cpu')}
         onPlay={play}
         tick={state}
-        extra={
-          <div className="scoreline">
-            {ids.map((id) => (
-              <span key={id}>
-                {names[id]}: <b>{shownScore[id] ?? 0}</b>
-              </span>
-            ))}
-            <span>
-              {t`Draws`}: <b>{shownScore.draw ?? 0}</b>
-            </span>
-          </div>
-        }
       />
       {result && endShown && (
-        <LocalEnd result={result} name={(id) => names[id]} you={vsCpu ? 'you' : undefined} onRematch={rematch} />
+        <LocalEnd
+          result={result}
+          name={(id) => names[id]}
+          you={vsCpu ? 'you' : undefined}
+          onRematch={rematch}
+          gamesWon={
+            <GamesWon sides={ids.map((id) => ({ id, name: names[id], won: score[id] ?? 0 }))} draws={score.draw ?? 0} />
+          }
+        />
       )}
       <SetupButton onClick={onChange}>{t`Change options`}</SetupButton>
       {vsCpu && <p className="hint">{t`Games against the computer don't award leaderboard points.`}</p>}

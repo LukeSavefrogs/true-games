@@ -75,10 +75,6 @@
   color: var(--muted);
   font-size: 0.85rem;
 }
-.seats-info .scoreline {
-  justify-content: flex-start;
-  gap: 0 0.9rem;
-}
 .seat-label {
   display: inline-flex;
   align-items: center;

@@ -23,7 +23,7 @@ import { CPU_THINK_MS, varyCpuPause } from '../cpuTiming';
 import { SaveScope, useCountOnce, useSaved } from '../saveLocal';
 import type { LocalMode } from '..';
 import { LocalEnd } from '../../components/EndScreen';
-import { useHeld } from '../../components/useEndShown';
+import { GamesWon } from '../../components/GamesWon';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { tr } from '../../i18n';
 import { HabaneroTable } from './HabaneroTable';
@@ -121,8 +121,6 @@ function HabaneroCpuGame({ ids, level, options }: GameProps) {
     const timer = setTimeout(() => setEnded(true), HABANERO.shoutMs);
     return () => clearTimeout(timer);
   }, [!!result]);
-  // The score waits too: it would give the result away.
-  const shownScore = useHeld(score, !!result && !ended);
 
   // Time limits: the time to answer with a Spit, and the move timer.
   useEffect(() => {
@@ -206,14 +204,17 @@ function HabaneroCpuGame({ ids, level, options }: GameProps) {
         you="you"
         onMove={(m) => play(m, 'you')}
         tick={state}
-        info={
-          <>
-            {t`Won:`} <b>{shownScore.win}</b> · {t`Lost:`} <b>{shownScore.loss}</b> ·{' '}
-            {t`Difficulty: ${ph({ level: tr(LEVELS[level]) })}`}
-          </>
-        }
+        info={t`Difficulty: ${ph({ level: tr(LEVELS[level]) })}`}
       />
-      {result && ended && <LocalEnd result={result} name={name} you="you" onRematch={rematch} />}
+      {result && ended && (
+        <LocalEnd
+          result={result}
+          name={name}
+          you="you"
+          onRematch={rematch}
+          gamesWon={<GamesWon won={score.win} lost={score.loss} />}
+        />
+      )}
       <p className="hint">{t`Games against the computer don't award leaderboard points.`}</p>
     </div>
   );

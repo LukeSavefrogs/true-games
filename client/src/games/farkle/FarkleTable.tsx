@@ -38,12 +38,10 @@ interface Props {
   onMove: (move: FarkleMove) => void;
   /** Changes with every new state, to restart the countdown. */
   tick: unknown;
-  /** Extra line under the players (e.g. the score of local games). */
-  extra?: ReactNode;
 }
 
 /** Scores, dice, the choice of the dice to set aside and the table of combinations. */
-export function FarkleTable({ view, name, you, tagYou = false, controls, onMove, tick, extra }: Props) {
+export function FarkleTable({ view, name, you, tagYou = false, controls, onMove, tick }: Props) {
   const over = view.winners !== null;
   const current = over ? null : view.players[view.turn];
   const rolling = useRolling(view.rolls);
@@ -171,7 +169,6 @@ export function FarkleTable({ view, name, you, tagYou = false, controls, onMove,
           ? t`Target: ${ph({ target: formatPoints(view.target) })} points · ${ph({ entry: formatPoints(view.entry) })} points in one turn to get on the board`
           : t`Target: ${ph({ target: formatPoints(view.target) })} points`}
       </p>
-      {extra}
       {view.finalBy !== null && !over && (
         <p className="fk-final">
           {t`Final round: ${ph({ name: name(view.players[view.finalBy]) })} reached the target, the others get one last turn`}

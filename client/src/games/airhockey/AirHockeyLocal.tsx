@@ -17,6 +17,7 @@ import { Choice } from '../../components/ui/Choice';
 import type { LocalMode } from '..';
 import { gameCovered } from '../../components/dialogOpen';
 import { EndScreen } from '../../components/EndScreen';
+import { GamesWon } from '../../components/GamesWon';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { tr } from '../../i18n';
 import { SetupButton } from '../../marathon/SetupButton';
@@ -120,17 +121,7 @@ function CpuGame({ options, level, onChange }: { options: GameOptions; level: Ai
         score={hud.score}
         target={hud.target}
         onAim={over ? undefined : aim}
-        info={
-          <>
-            <span>
-              {t`Won:`} <b>{record.win}</b>
-            </span>
-            <span>
-              {t`Lost:`} <b>{record.loss}</b>
-            </span>
-            <span>{tr(LEVELS[level])}</span>
-          </>
-        }
+        info={<span>{tr(LEVELS[level])}</span>}
         tools={
           <SetupButton className="ah-options" label={t`Change options`} onClick={onChange}>
             <SlidersHorizontal size={18} />
@@ -142,6 +133,7 @@ function CpuGame({ options, level, onChange }: { options: GameOptions; level: Ai
           outcome={hud.winner === me ? 'win' : 'loss'}
           detail={`${hud.score[me]} – ${hud.score[1 - me]}`}
           onRematch={rematch}
+          gamesWon={<GamesWon won={record.win} lost={record.loss} />}
         />
       )}
     </div>

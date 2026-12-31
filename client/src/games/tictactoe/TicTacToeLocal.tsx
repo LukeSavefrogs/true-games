@@ -9,6 +9,7 @@ import { varyCpuPause, TICTACTOE } from '../cpuTiming';
 import { useSaved } from '../saveLocal';
 import { useMarathon } from '../../marathon/context';
 import { LocalEnd } from '../../components/EndScreen';
+import { GamesWon } from '../../components/GamesWon';
 import { Seats } from '../../components/Seats';
 import { TurnBanner } from '../../components/TurnBanner';
 import { tr } from '../../i18n';
@@ -108,16 +109,6 @@ export function TicTacToeLocal({ mode }: { mode: LocalMode }) {
           onChange={setDifficulty}
         />
       )}
-      <div className="scoreline">
-        {ids.map((id) => (
-          <span key={id} className="with-icon">
-            {names[id]} {markOf(id)}: <b>{score[id] ?? 0}</b>
-          </span>
-        ))}
-        <span>
-          {t`Draws`}: <b>{score.draw ?? 0}</b>
-        </span>
-      </div>
       <p className={`status with-icon ${result ? 'done' : ''}`}>{status}</p>
       <TicTacToeBoard
         board={state.board}
@@ -134,7 +125,26 @@ export function TicTacToeLocal({ mode }: { mode: LocalMode }) {
         icon={(id) => <MarkIcon mark={state.players.indexOf(id) as Mark} size={44} />}
       />
       {result && (
-        <LocalEnd result={result} name={(id) => names[id]} you={vsCpu ? 'you' : undefined} onRematch={rematch} />
+        <LocalEnd
+          result={result}
+          name={(id) => names[id]}
+          you={vsCpu ? 'you' : undefined}
+          onRematch={rematch}
+          gamesWon={
+            <GamesWon
+              sides={ids.map((id) => ({
+                id,
+                name: (
+                  <>
+                    {names[id]} {markOf(id)}
+                  </>
+                ),
+                won: score[id] ?? 0,
+              }))}
+              draws={score.draw ?? 0}
+            />
+          }
+        />
       )}
       {vsCpu && <p className="hint">{t`Games against the CPU do not count towards the leaderboard.`}</p>}
     </div>

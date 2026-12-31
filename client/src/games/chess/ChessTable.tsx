@@ -13,7 +13,7 @@ import {
   type PlayerId,
 } from '@veroplay/shared';
 import { Flag, Handshake } from 'lucide-react';
-import { useMemo, useState, type ReactNode } from 'react';
+import { useMemo, useState } from 'react';
 import { Seats } from '../../components/Seats';
 import { LeaveGameDialog } from '../../components/LeaveGameDialog';
 import { TimerChip, useCountdown } from '../../components/TimerChip';
@@ -45,8 +45,6 @@ interface Props {
   cpu?: PlayerId;
   /** Changes with every new state, to restart the countdowns. */
   tick: unknown;
-  /** Extra line under the players (e.g. the score of local games). */
-  extra?: ReactNode;
   /** Shown instead of whose turn it is (e.g. while the computer's engine loads). */
   status?: string;
 }
@@ -80,7 +78,6 @@ export function ChessTable({
   onResign,
   cpu,
   tick,
-  extra,
   status,
 }: Props) {
   const over = view.winners !== null;
@@ -180,7 +177,6 @@ export function ChessTable({
           );
         })}
       </div>
-      {extra}
       {!over && (
         <p className="status with-icon">
           {status ?? (current === you ? t`Your turn` : t`${ph({ name: name(current!) })}'s turn`)}

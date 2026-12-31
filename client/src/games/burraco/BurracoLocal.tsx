@@ -13,6 +13,7 @@ import { useEffect, useMemo, useState } from 'react';
 import type { LocalMode } from '..';
 import { SaveScope, useCountOnce, useSaved } from '../saveLocal';
 import { LocalEnd } from '../../components/EndScreen';
+import { GamesWon } from '../../components/GamesWon';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { tr } from '../../i18n';
 import { BurracoTable } from './BurracoTable';
@@ -90,14 +91,6 @@ function BurracoCpuGame({ options, onChange }: { options: GameOptions; onChange:
 
   return (
     <div className="game-area bu-area kb-area">
-      <div className="scoreline">
-        <span>
-          {t`Won:`} <b>{score.win}</b>
-        </span>
-        <span>
-          {t`Lost:`} <b>{score.loss}</b>
-        </span>
-      </div>
       <BurracoTable view={view} name={name} canAct you="you" onMove={play} error={error} tick={state} />
       {result && (
         <LocalEnd
@@ -105,6 +98,7 @@ function BurracoCpuGame({ options, onChange }: { options: GameOptions; onChange:
           name={name}
           you="you"
           onRematch={() => setState(burraco.setup(['you'], options))}
+          gamesWon={<GamesWon won={score.win} lost={score.loss} />}
           detail={t`Points: ${ph({ score: view.scores.join(' – ') })}`}
         />
       )}

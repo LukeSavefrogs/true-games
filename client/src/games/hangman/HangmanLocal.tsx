@@ -14,6 +14,7 @@ import { SaveScope, useSaved } from '../saveLocal';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { getLang } from '../../i18n';
 import { EndScreen } from '../../components/EndScreen';
+import { GamesWon } from '../../components/GamesWon';
 import { HangmanTable } from './HangmanTable';
 import { SetupButton } from '../../marathon/SetupButton';
 import { Button } from '../../components/ui/Button';
@@ -89,20 +90,13 @@ function HangmanCpuGame({ options, onChange }: { options: GameOptions; onChange:
 
   return (
     <div className="game-area">
-      <div className="scoreline">
-        <span>
-          {t`Won:`} <b>{score.win}</b>
-        </span>
-        <span>
-          {t`Lost:`} <b>{score.loss}</b>
-        </span>
-      </div>
       <HangmanTable view={view} board={view.boards[0]} canPlay={!over} onLetter={play} tick={state} />
       {over && (
         <EndScreen
           outcome={won ? 'win' : 'loss'}
           detail={won ? t`You guessed the word` : view.timedOut ? t`Time's up` : t`Hanged!`}
           onRematch={() => setState(newGame(options))}
+          gamesWon={<GamesWon won={score.win} lost={score.loss} />}
         >
           <p>
             <Trans>

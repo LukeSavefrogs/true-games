@@ -20,6 +20,8 @@ interface Props {
   detail?: ReactNode;
   /** Shown between the title and the buttons (e.g. the rules of the rematch). */
   children?: ReactNode;
+  /** On one device: the games won so far (`GamesWon`). */
+  gamesWon?: ReactNode;
   /** Starts a new game against the same players; without it, `rematch` is shown instead. */
   onRematch?: () => void;
   rematchDisabled?: boolean;
@@ -43,6 +45,7 @@ export function EndScreen({
   title,
   detail,
   children,
+  gamesWon,
   onRematch,
   rematchDisabled,
   rematchLabel,
@@ -103,6 +106,7 @@ export function EndScreen({
         {detail}
       </OutcomeTitle>
       {children}
+      {gamesWon}
       <div className="end-actions">
         {onRematch ? (
           <Button
@@ -165,12 +169,15 @@ export function LocalEnd({
   you,
   onRematch,
   detail,
+  gamesWon,
 }: {
   result: GameResult;
   name: (id: PlayerId) => string;
   you?: PlayerId;
   onRematch: () => void;
   detail?: ReactNode;
+  /** The games won so far (`GamesWon`); a marathon has its own score. */
+  gamesWon?: ReactNode;
 }) {
   const { outcome, title } = localOutcome(result, name, you);
   const marathon = useMarathon();
@@ -183,5 +190,5 @@ export function LocalEnd({
     );
     return <EndScreen outcome={outcome} title={title} detail={detail} rematch={next} />;
   }
-  return <EndScreen outcome={outcome} title={title} detail={detail} onRematch={onRematch} />;
+  return <EndScreen outcome={outcome} title={title} detail={detail} gamesWon={gamesWon} onRematch={onRematch} />;
 }

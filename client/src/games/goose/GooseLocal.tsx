@@ -5,7 +5,7 @@ import type { LocalMode } from '..';
 import { CPU_ROLL_MS, varyCpuPause } from '../cpuTiming';
 import { SaveScope, useSaved } from '../saveLocal';
 import { LocalEnd } from '../../components/EndScreen';
-import { useHeld } from '../../components/useEndShown';
+import { GamesWon } from '../../components/GamesWon';
 import { tr } from '../../i18n';
 import { useMarathon } from '../../marathon/context';
 import { SetupButton } from '../../marathon/SetupButton';
@@ -76,17 +76,8 @@ function GooseLocalGame({ ids, vsCpu, onChange }: { ids: PlayerId[]; vsCpu: bool
   }, [state, current, vsCpu, busy]);
 
   const done = state.winner !== null && !busy;
-  // The score waits too: it would give the result away.
-  const shownScore = useHeld(score, state.winner !== null && busy);
   return (
     <div className="game-area goose-area">
-      <div className="scoreline">
-        {ids.map((id) => (
-          <span key={id}>
-            {name(id)}: <b>{shownScore[id] ?? 0}</b>
-          </span>
-        ))}
-      </div>
       <GooseTable
         state={state}
         name={name}
@@ -101,6 +92,7 @@ function GooseLocalGame({ ids, vsCpu, onChange }: { ids: PlayerId[]; vsCpu: bool
           name={name}
           you={vsCpu ? 'you' : undefined}
           onRematch={() => setState(goose.setup(ids))}
+          gamesWon={<GamesWon sides={ids.map((id) => ({ id, name: name(id), won: score[id] ?? 0 }))} />}
         />
       )}
       {onChange && <SetupButton onClick={onChange}>{t`Change number of players`}</SetupButton>}
