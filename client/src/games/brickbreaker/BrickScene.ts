@@ -19,14 +19,17 @@ import {
   bbIsMalus,
   bbMiss,
   bbNextLevel,
+  bbNoStack,
   bbPace,
   bbPaddleWidth,
   bbPath,
   bbSpeed,
+  bbStack,
   bbSteady,
   bbTouch,
   type BrickBreakerState,
   type BrickDrop,
+  type BrickStack,
 } from '@veroplay/shared';
 import { AUTO, Game, type GameObjects, Math as PhaserMath, Physics, Scale, Scene } from 'phaser';
 import { playSound } from '../../audio';
@@ -52,8 +55,6 @@ const AIM_GAP = 11;
 const STUCK_MS = 6000;
 
 const DROPS: readonly BrickDrop[] = ['wide', 'multi', 'slow', 'fire', 'aim', 'life', 'narrow', 'fast', 'freeze'];
-/** The drops that add up: each one caught ends on its own. */
-type Stacking = 'wide' | 'narrow' | 'slow' | 'fast';
 
 type Sprite = Physics.Arcade.Image;
 const bodyOf = (s: Sprite) => s.body as Physics.Arcade.Body;
@@ -83,8 +84,7 @@ class BrickScene extends Scene {
   /** Between a level and the next, nothing moves. */
   private changing = false;
   private steering = 0;
-  /** When each of the drops caught ends. */
-  private active: Record<Stacking, number[]> = { wide: [], narrow: [], slow: [], fast: [] };
+  private active = bbNoStack();
   private width = 0;
   private frozenUntil = 0;
   /** Until then the balls go through every brick but steel. */
@@ -195,7 +195,7 @@ class BrickScene extends Scene {
   }
 
   private endEffects() {
-    this.active = { wide: [], narrow: [], slow: [], fast: [] };
+    this.active = bbNoStack();
     this.resize();
     this.setFrozen(false);
     this.setFire(false);
@@ -212,7 +212,7 @@ class BrickScene extends Scene {
   }
 
   /** How many of a drop are still active at `time`. */
-  private count = (kind: Stacking, time: number) => this.active[kind].filter((until) => until > time).length;
+  private count = (kind: keyof BrickStack, time: number) => this.active[kind].filter((until) => until > time).length;
 
   private widthAt = (time: number) =>
     bbPaddleWidth(this.state.difficulty, this.count('wide', time), this.count('narrow', time));
@@ -426,7 +426,7 @@ class BrickScene extends Scene {
     else playSound('right', 0, 0.8);
     if (kind === 'life') this.set(bbExtraLife(this.state));
     else if (kind === 'slow' || kind === 'fast' || kind === 'wide' || kind === 'narrow') {
-      this.active[kind].push(this.clock + BB_DROP_MS[kind]);
+      this.active = bbStack(this.active, kind, this.clock);
       this.resize();
     } else if (kind === 'freeze') this.setFrozen(true);
     else if (kind === 'fire') this.setFire(true);

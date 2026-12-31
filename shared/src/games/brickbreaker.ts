@@ -200,6 +200,23 @@ export function bbSetup(difficulty: BrickDifficulty): BrickBreakerState {
 export const bbSpeed = (difficulty: BrickDifficulty, level: number) =>
   Math.min(BB_MAX_SPEED, BASE_SPEED[difficulty] + (level - 1) * LEVEL_SPEED);
 
+/** The drops that add up, each with when it ends: first the one that ends first. */
+export type BrickStack = Record<'wide' | 'narrow' | 'slow' | 'fast', number[]>;
+const OPPOSITE = { wide: 'narrow', narrow: 'wide', slow: 'fast', fast: 'slow' } as const;
+/** Most of the same drop active at once: one more takes the place of the first. */
+const BB_MAX_STACK = 2;
+
+export const bbNoStack = (): BrickStack => ({ wide: [], narrow: [], slow: [], fast: [] });
+
+/** The drops active after catching `kind`: it cancels the first of its opposites or, without any, adds up. */
+export function bbStack(stack: BrickStack, kind: keyof BrickStack, now: number): BrickStack {
+  const against = OPPOSITE[kind];
+  const opposites = stack[against].filter((until) => until > now);
+  if (opposites.length > 0) return { ...stack, [against]: opposites.slice(1) };
+  const same = stack[kind].filter((until) => until > now);
+  return { ...stack, [kind]: [...same, now + BB_DROP_MS[kind]].slice(-BB_MAX_STACK) };
+}
+
 /** How much faster or slower the balls go, with that many of each drop active. */
 export const bbPace = (slow = 0, fast = 0) => clamp(PACE.slow ** slow * PACE.fast ** fast, PACE.min, PACE.max);
 

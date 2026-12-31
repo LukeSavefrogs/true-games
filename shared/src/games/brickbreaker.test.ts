@@ -24,11 +24,13 @@ import {
   bbIsMalus,
   bbLevelBonus,
   bbNextLevel,
+  bbNoStack,
   bbPace,
   bbPaddleWidth,
   bbPath,
   bbSetup,
   bbSpeed,
+  bbStack,
   bbSteady,
   bbTouch,
 } from './brickbreaker';
@@ -157,6 +159,24 @@ describe('a game', () => {
       expect(bbPaddleWidth(d, 20)).toBeLessThan(BB_W * 0.6);
       expect(bbPaddleWidth(d, 0, 20)).toBeGreaterThan(BB_BALL_R * 4);
     }
+  });
+
+  it('cancels the first of the opposite drops instead of adding up', () => {
+    let s = bbStack(bbStack(bbNoStack(), 'wide', 0), 'wide', 3000);
+    expect(s.wide).toEqual([12_000, 15_000]);
+    s = bbStack(s, 'narrow', 5000);
+    expect(s).toEqual({ ...bbNoStack(), wide: [15_000] });
+    s = bbStack(s, 'narrow', 6000);
+    expect(s).toEqual(bbNoStack());
+    s = bbStack(s, 'fast', 7000);
+    expect(bbStack(s, 'slow', 8000)).toEqual(bbNoStack());
+  });
+
+  it('forgets the drops that ended, and keeps the last two of a kind', () => {
+    const wide = bbStack(bbNoStack(), 'wide', 0);
+    expect(bbStack(wide, 'narrow', 12_000).narrow).toEqual([22_000]);
+    const three = bbStack(bbStack(wide, 'wide', 1000), 'wide', 2000);
+    expect(three.wide).toEqual([13_000, 14_000]);
   });
 
   it('adds up the drops of the speed, up to a limit', () => {
