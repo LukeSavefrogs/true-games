@@ -3,6 +3,8 @@ import type {
   BoardRentView,
   CheckersState,
   CheckersView,
+  FarkleState,
+  FarkleView,
   GooseState,
   HabaneroView,
   LudoState,
@@ -270,4 +272,61 @@ test('Italian Checkers on the device: the result waits for the last capture', as
   expect(ms).toBeLessThan(2500);
   await expect(score).toHaveText('1');
   await expect(notice).not.toBeEmpty();
+});
+
+/** Nothing scores: the last player of the final round loses the turn, and the roll ends the game. */
+const FARKLE_ROLL = [2, 2, 3, 4, 6, 6];
+
+const farkleEnd = (s: FarkleView): Partial<FarkleView> => ({
+  banked: [4000, 0],
+  turn: 1,
+  finalBy: 0,
+  phase: 'roll',
+  dice: FARKLE_ROLL,
+  rolls: s.rolls + 1,
+  last: { player: 1, event: 'farkle', points: 0, at: s.rolls + 1 },
+  winners: [0],
+});
+
+for (const watch of [false, true]) {
+  test(`Farkle ${watch ? 'on the spectator screen' : 'online'}: the result waits for the last roll`, async ({
+    browser,
+  }) => {
+    const { page, finish } = await startOnline<FarkleView>(browser, 'farkle', watch);
+    finish(farkleEnd);
+    const ms = await endAfter(page, 5000, page.locator(watch ? '.watch-result' : '.end-screen'));
+    expect(ms).toBeGreaterThanOrEqual(600);
+    expect(ms).toBeLessThan(2000);
+  });
+}
+
+test('Farkle on the device: the result waits for the last roll', async ({ page }) => {
+  await open(page, '/game/farkle/local');
+  await page.getByRole('button', { name: 'Inizia' }).click();
+  // The first roll saves the game.
+  await page.locator('.fk-roll').click();
+  await page.evaluate(() => {
+    const key = Object.keys(sessionStorage).find((k) => sessionStorage.getItem(k)?.includes('"banked"'))!;
+    const state: FarkleState = JSON.parse(sessionStorage.getItem(key)!);
+    const last: Partial<FarkleState> = { banked: [4000, 0], turn: 1, finalBy: 0, phase: 'roll', dice: [], last: null };
+    sessionStorage.setItem(key, JSON.stringify({ ...state, ...last }));
+  });
+  await page.clock.install();
+  await page.reload();
+  const roll = page.locator('.fk-roll');
+  await expect(roll).toBeEnabled();
+  await page.clock.pauseAt(Date.now() + 60_000);
+  await page.evaluate((dice) => {
+    let i = 0;
+    Math.random = () => (dice[i++ % dice.length] - 0.5) / 6;
+  }, FARKLE_ROLL);
+  await roll.dispatchEvent('click');
+  // The score doesn't give the result away during the roll.
+  const score = page.locator('.scoreline b').first();
+  await page.waitForTimeout(300);
+  await expect(score).toHaveCount(0);
+  const ms = await endAfter(page, 5000);
+  expect(ms).toBeGreaterThanOrEqual(600);
+  expect(ms).toBeLessThan(2000);
+  await expect(score).toHaveText('1');
 });

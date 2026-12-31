@@ -77,6 +77,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 - **Juego de la Oca y Board Rent**: en línea, el resultado aparece en cuanto termina la última jugada, sin esperar varios segundos con el tablero parado.
 - **Ludo**: el resultado espera a que la última ficha llegue a casa, en lugar de tapar sus últimos pasos.
 - **Damas italianas**: el resultado espera a que termine la última captura, en lugar de tapar los saltos.
+- **Farkle**: el resultado espera a que se paren los dados de la última tirada, en lugar de taparlos.
 - **Pantalla de espectador**: el resultado aparece cuando termina la última jugada, en lugar de revelarse antes.
 - **Marcadores y ganadores**: el marcador de las partidas en un mismo dispositivo y el ganador resaltado ya no cambian antes de que termine la última jugada, por ejemplo en Ludo, Juego de la Oca, Habanero y Solitario.
 - **Catálogo de juegos**: el filtro de 1 jugador ahora muestra también los juegos que puedes jugar contra la CPU, como Ajedrez y Farkle.
