@@ -53,12 +53,10 @@ export function MissionToast() {
           <span className="mission-reward">{plural(mission.reward, { one: '+# point', other: '+# points' })}</span>
         </b>
         <span>{missionText(goal)}</span>
-      </span>
-      <span className="toast-actions">
         {/* Guests have no profile, where the missions are. */}
         {account && (
           <Button
-            className="btn small primary"
+            className="link-btn"
             disabled={playing}
             title={playing ? t`Finish the game in progress first` : undefined}
             onClick={() => {
@@ -69,10 +67,10 @@ export function MissionToast() {
             {t`Go to the mission`}
           </Button>
         )}
-        <Button className="icon-btn" onClick={next} aria-label={t`Close`}>
-          <X size={18} />
-        </Button>
       </span>
+      <Button className="icon-btn" onClick={next} aria-label={t`Close`}>
+        <X size={18} />
+      </Button>
     </div>
   );
 }

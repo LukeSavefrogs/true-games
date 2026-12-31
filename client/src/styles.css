@@ -3607,8 +3607,13 @@ main:has(.reactions):not(:has(.game-bar)) {
   flex: none;
   color: var(--gold);
 }
-.mission-toast .toast-actions {
-  align-items: center;
+.mission-toast .link-btn {
+  padding: 0.3rem 0;
+  font-weight: 600;
+  text-decoration: none;
+}
+.mission-toast .link-btn:disabled {
+  color: var(--muted);
 }
 /* In rooms, above the reactions bar. */
 /* Above the shrunk result too (z-index 46: over the end screen, under the turn banner). */
