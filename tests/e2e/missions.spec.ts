@@ -34,14 +34,23 @@ test('a completed mission opens in the profile, and the next one takes its place
   await page.getByRole('button', { name: 'Crea account' }).click();
   await expect(page).toHaveURL(/\/games$/);
 
-  const completed = ['master-chess', 'solo-snake-best-20', 'fast-ludo'];
+  const completed = ['master-chess', 'wins-20', 'solo-snake-best-20', 'fast-ludo'];
   socket.send(`42${JSON.stringify(['missions:changed', { completed }])}`);
   const toast = page.locator('.mission-toast');
   await expect(toast).toHaveCount(1);
   await expect(toast).toContainText('Scacchi');
   await toast.getByRole('button', { name: 'Chiudi' }).click();
+  await expect(toast).toContainText('20 partite');
   await expect(toast).toHaveCount(1);
+
+  // A swipe closes it too.
+  const box = (await toast.boundingBox())!;
+  await page.mouse.move(box.x + 100, box.y + 10);
+  await page.mouse.down();
+  await page.mouse.move(box.x + 200, box.y + 10, { steps: 5 });
+  await page.mouse.up();
   await expect(toast).toContainText('Snake');
+  await expect(toast).toHaveCount(1);
 
   await toast.getByRole('button', { name: 'Vai alla missione' }).click();
   await expect(page).toHaveURL(/\/account$/);
