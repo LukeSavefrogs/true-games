@@ -19,6 +19,7 @@ import { CPU_ROLL_MS, CPU_THINK_MS, varyCpuPause } from '../cpuTiming';
 import { DICE_ROLL_MS } from '../../components/dice';
 import { SaveScope, useSaved } from '../saveLocal';
 import { LocalEnd } from '../../components/EndScreen';
+import { useEndShown, useHeld } from '../../components/useEndShown';
 import { useMarathon } from '../../marathon/context';
 import { SetupButton } from '../../marathon/SetupButton';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
@@ -115,6 +116,9 @@ function FarkleGame({ ids, vsCpu, level, options, onChange }: GameProps) {
   const view = useMemo(() => farkleView(state), [state]);
   const result = farkle.result(state);
   const current = farkle.currentPlayer(state);
+  const { shown: ended, onBusy } = useEndShown(result !== null);
+  // The score waits too: it would give the result away.
+  const shownScore = useHeld(score, result !== null && !ended);
 
   function advance(next: FarkleState) {
     setState(next);
@@ -163,20 +167,21 @@ function FarkleGame({ ids, vsCpu, level, options, onChange }: GameProps) {
         you={vsCpu ? 'you' : undefined}
         controls={(id) => !isCpu(id)}
         onMove={play}
+        onBusy={onBusy}
         tick={state}
         extra={
-          round > 0 || Object.keys(score).length > 0 ? (
+          round > 0 || Object.keys(shownScore).length > 0 ? (
             <div className="scoreline">
               {ids.map((id) => (
                 <span key={id}>
-                  {name(id)}: <b>{score[id] ?? 0}</b>
+                  {name(id)}: <b>{shownScore[id] ?? 0}</b>
                 </span>
               ))}
             </div>
           ) : undefined
         }
       />
-      {result && <LocalEnd result={result} name={name} you={vsCpu ? 'you' : undefined} onRematch={rematch} />}
+      {result && ended && <LocalEnd result={result} name={name} you={vsCpu ? 'you' : undefined} onRematch={rematch} />}
       <SetupButton onClick={onChange}>{t`Change options`}</SetupButton>
       {vsCpu && <p className="hint">{t`Games against the computer don't award leaderboard points.`}</p>}
     </div>
