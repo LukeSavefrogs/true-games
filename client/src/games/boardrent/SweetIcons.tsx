@@ -4,11 +4,12 @@ import { icon, path } from './themeIcon';
  * The sweets Lucide doesn't have, drawn in the same way.
  */
 
+const lean = 'rotate(45 12 12)';
 export const Whisk = icon(
   'whisk',
-  path('m3 21 6-6'),
-  path('M9 15C7 9 12 3 18 3c2 0 3 1 3 3 0 6-6 11-12 9z'),
-  path('M9 15c1-5 5-9 11-11'),
+  ['ellipse', { cx: 12, cy: 8, rx: 5.2, ry: 7, transform: lean }],
+  ['ellipse', { cx: 12, cy: 8, rx: 1.8, ry: 7, transform: lean }],
+  ['rect', { x: 10.6, y: 15, width: 2.8, height: 8, rx: 1.4, transform: lean }],
 );
 
 const tilt = 'rotate(-45 12 12)';

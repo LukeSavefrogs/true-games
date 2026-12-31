@@ -136,12 +136,10 @@
   display: none;
 }
 .seat .br-pawn {
-  width: 1.7rem;
-  height: 1.7rem;
+  --pawn: 1.9rem;
 }
 .seat.row .br-pawn {
-  width: 1.3rem;
-  height: 1.3rem;
+  --pawn: 1.5rem;
 }
 .br-jailed {
   width: 1rem;
@@ -151,21 +149,53 @@
   background: repeating-linear-gradient(90deg, var(--text) 0 2px, transparent 2px 4px);
 }
 
+/* A figure of the player's colour standing on a base, with a light edge to stand out on any square. */
 .br-pawn {
+  --pawn-dark: color-mix(in srgb, var(--c), #000 48%);
   display: inline-grid;
   flex: none;
-  place-items: center;
-  width: var(--pawn, 1.7rem);
-  height: var(--pawn, 1.7rem);
-  border: 1.5px solid #fff;
-  border-radius: 50%;
-  background: var(--c);
-  color: #fff;
-  box-shadow: 0 1px 3px rgb(45 40 67 / 0.45);
+  width: var(--pawn, 1.9rem);
+  height: var(--pawn, 1.9rem);
 }
 .br-pawn svg {
-  width: 68%;
-  height: 68%;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.br-pawn .side {
+  fill: var(--pawn-dark);
+}
+.br-pawn .top {
+  fill: var(--c);
+  stroke: var(--pawn-edge, #fff);
+}
+/* Three times the same drawing: the edge, the colour and the lines. */
+.br-pawn g svg {
+  width: 24px;
+  height: 24px;
+}
+.br-pawn .edge :is(svg, path) {
+  fill: var(--pawn-edge, #fff);
+  stroke: var(--pawn-edge, #fff);
+  stroke-width: 4;
+}
+.br-pawn .body :is(svg, path) {
+  fill: var(--c);
+  stroke: none;
+}
+.br-pawn .lines svg {
+  fill: none;
+  stroke: var(--pawn-dark);
+  stroke-width: 1.6;
+}
+/* Beside a name there is no room for the base: the figure alone, larger. */
+.seat-badge .br-pawn {
+  & ellipse:is(.side, .top) {
+    display: none;
+  }
+  & > svg {
+    transform: translateY(10%) scale(1.3);
+  }
 }
 .br-pawn.big {
   --pawn: 3rem;
@@ -440,6 +470,7 @@ button.br-square .br-face::before {
 
 .br-pawn-at {
   position: absolute;
+  display: grid;
   z-index: 2;
   transform: translate(-50%, -50%);
   transition:
@@ -448,14 +479,31 @@ button.br-square .br-face::before {
   pointer-events: none;
 }
 .br-pawn-at .br-pawn {
-  --pawn: max(4.4cqw, 15px);
+  --pawn: max(5cqw, 18px);
 }
 .br-pawn-at.active {
   z-index: 3;
 }
-.br-pawn-at.active .br-pawn {
-  outline: 2px solid var(--text);
-  outline-offset: 0;
+/* Whose turn it is: a light under the base. */
+.br-pawn-at.active::before {
+  content: "";
+  position: absolute;
+  inset: 64% -7% -7%;
+  z-index: -1;
+  border-radius: 50%;
+  background: var(--turn, #f0a020);
+  box-shadow: 0 0 0.8cqw 0.2cqw var(--turn-glow, #ffcf70);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .br-pawn-at.active::before {
+    animation: br-pawn-turn 1.2s ease-in-out infinite alternate;
+  }
+}
+@keyframes br-pawn-turn {
+  from {
+    opacity: 0.55;
+  }
 }
 
 .br-middle {
@@ -578,7 +626,7 @@ button.br-dice:focus-visible {
   gap: 0.35rem;
 }
 .br-built .br-pawn {
-  --pawn: 1.4rem;
+  --pawn: 1.6rem;
 }
 .br-drawn {
   display: flex;
@@ -756,7 +804,7 @@ button.br-dice:focus-visible {
   border: 1px solid var(--line);
 }
 .br-dialog .br-pawn {
-  --pawn: 1.4rem;
+  --pawn: 1.6rem;
 }
 .br-list {
   display: grid;
@@ -1134,11 +1182,10 @@ button.br-dice:focus-visible {
   filter: grayscale(1);
 }
 .br-pick .br-taken-by {
-  --pawn: 1.25rem;
+  --pawn: 1.4rem;
   position: absolute;
   right: -0.4rem;
   bottom: -0.4rem;
-  border-color: var(--card);
 }
 @media (prefers-reduced-motion: reduce) {
   .br-choice {
@@ -1179,6 +1226,9 @@ button.br-dice:focus-visible {
 /* "Regno dei Dolci": pastry shop on baking paper, chocolate ink; by night the paper is dark chocolate. */
 :is(.br-table, .br-dialog).sweets {
   --strawberry: #e88ca5;
+  --pawn-edge: #fff8f0;
+  --turn: var(--strawberry);
+  --turn-glow: var(--caramel);
   --mint: #9ed2c6;
   --caramel: #d99b43;
   --chocolate: #3e2723;
@@ -1552,36 +1602,6 @@ button.br-dice:focus-visible {
   & .br-strip .br-buildings.hotel::before {
     inset: -45%;
   }
-  /* Pawns of glazed porcelain: a rim of cream and gold, and a soft shine on the colour of the player. */
-  & .br-pawn {
-    border-color: transparent;
-    background:
-      radial-gradient(ellipse 60% 38% at 38% 18%, rgb(255 255 255 / 0.6), transparent) padding-box,
-      radial-gradient(circle at 50% 35%, transparent 55%, rgb(62 39 35 / 0.35)) padding-box,
-      linear-gradient(var(--c) 0 0) padding-box,
-      linear-gradient(145deg, #fff8f0 20%, #f0c987 45%, var(--caramel) 60%, #8a5a1f) border-box;
-    color: #fff8f0;
-  }
-  & .br-pawn svg {
-    fill: rgb(255 248 240 / 0.25);
-    filter: drop-shadow(0 1px 0 rgb(62 39 35 / 0.55));
-  }
-  /* Whose turn it is: strawberry and gold around the pawn. */
-  & .br-pawn-at {
-    display: grid;
-  }
-  & .br-pawn-at.active .br-pawn {
-    outline-color: var(--caramel);
-  }
-  & .br-pawn-at.active::before {
-    content: "";
-    position: absolute;
-    inset: -0.7cqw;
-    border-radius: 50%;
-    box-shadow:
-      0 0 0 0.45cqw var(--strawberry),
-      0 0 1.6cqw 0.8cqw var(--caramel);
-  }
 }
 /* In the fridge: ice instead of the bars. */
 .br-table.sweets button.br-square .br-face::before {
@@ -1669,9 +1689,6 @@ button.br-dice:focus-visible {
     & .br-buildings.hotel::before {
       animation: sw-glow 2.4s ease-in-out infinite alternate;
     }
-    & .br-pawn-at.active::before {
-      animation: sw-glow 1.4s ease-in-out infinite alternate;
-    }
   }
 }
 @keyframes sw-flip {
@@ -1722,6 +1739,8 @@ button.br-dice:focus-visible {
   color-scheme: dark;
   --ink: #1a1b2e;
   --cyan: #00e5ff;
+  --turn: var(--cyan);
+  --turn-glow: var(--cyan);
   --magenta: #ff2e93;
   --coin: #ffd166;
   --bg: #14152a;
@@ -1865,6 +1884,8 @@ button.br-dice:focus-visible {
   --torii: #c83e3b;
   --sakura: #f2b8c6;
   --lantern: #d4a359;
+  --turn: var(--lantern);
+  --turn-glow: rgb(255 206 120 / 0.8);
   --indigo: #1c2541;
   --ink: #1f2226;
   --text: light-dark(#1f2226, #f7f3eb);
@@ -2314,22 +2335,6 @@ button.br-dice:focus-visible {
     opacity: 1;
   }
 }
-/* Whose turn it is. */
-.japan .br-pawn-at.active .br-pawn {
-  position: relative;
-  outline-color: var(--indigo);
-}
-.japan .br-pawn-at.active .br-pawn::after {
-  content: "";
-  position: absolute;
-  inset: -5px;
-  border: 2px solid var(--lantern);
-  border-radius: 50%;
-  box-shadow: 0 0 6px 2px rgb(255 206 120 / 0.8);
-  opacity: 0.45;
-  animation: jp-glow 1.4s ease-in-out infinite alternate;
-}
-
 /* The top of a window: indigo, over the washi paper. */
 .modal.br-dialog.japan .rules-head {
   margin: -1.2rem -1.2rem 0.8rem;
@@ -2347,7 +2352,7 @@ button.br-dice:focus-visible {
   .japan .br-strip .br-buildings:not(.hotel)::after {
     display: none;
   }
-  .japan :is(.br-buildings.hotel, .br-pawn-at.active .br-pawn)::after {
+  .japan .br-buildings.hotel::after {
     animation: none;
     opacity: 0.8;
   }
@@ -2357,6 +2362,9 @@ button.br-dice:focus-visible {
 :is(.br-table, .br-dialog).forest {
   --fir: #1e3a2f;
   --sage: #5f8060;
+  --pawn-edge: #fbf3dc;
+  --turn: var(--amber);
+  --turn-glow: var(--amber);
   --amber: #d99b38;
   --berry: #b84a39;
   --ink: #2b2118;
@@ -2702,20 +2710,6 @@ button.br-dice:focus-visible {
   & .br-strip .br-buildings.hotel::before {
     inset: -55%;
   }
-  /* Pawns as carved medals: a burnished bronze edge, and the drawing cut in the colour of the player. */
-  & .br-pawn {
-    border-color: transparent;
-    background:
-      radial-gradient(circle at 30% 22%, rgb(255 226 170 / 0.4), transparent 50%) padding-box,
-      linear-gradient(145deg, transparent 45%, rgb(43 33 24 / 0.45)) padding-box,
-      linear-gradient(var(--c) 0 0) padding-box,
-      linear-gradient(145deg, #edc98a, #9a6a30 45%, #4f3216) border-box;
-    color: #fff3d6;
-  }
-  & .br-pawn svg {
-    fill: rgb(255 243 214 / 0.28);
-    filter: drop-shadow(0 1px 0 rgb(43 33 24 / 0.6));
-  }
   /* Contracts are deeds of the guild of the forest: parchment by night too. */
   & .br-deed {
     --text: var(--ink);
@@ -2760,22 +2754,6 @@ button.br-dice:focus-visible {
     width: 4.4rem;
     filter: drop-shadow(0 2px 2px rgb(43 33 24 / 0.45));
     rotate: -10deg;
-  }
-  /* Whose turn it is, with a round light. */
-  & .br-pawn-at {
-    display: grid;
-  }
-  & .br-pawn-at.active .br-pawn {
-    outline-color: var(--amber);
-  }
-  & .br-pawn-at.active::before {
-    content: "";
-    position: absolute;
-    inset: -0.7cqw;
-    border-radius: 50%;
-    box-shadow:
-      0 0 0 0.45cqw var(--sage),
-      0 0 1.6cqw 0.8cqw var(--amber);
   }
 }
 /* In the cobweb: its threads instead of the bars. */
@@ -2835,9 +2813,6 @@ button.br-dice:focus-visible {
     }
     & .br-buildings.hotel::before {
       animation: br-lantern 2.4s ease-in-out infinite alternate;
-    }
-    & .br-pawn-at.active::before {
-      animation: br-lantern 1.2s ease-in-out infinite alternate;
     }
   }
 }
@@ -2912,6 +2887,9 @@ button.br-dice:focus-visible {
   --terracotta: #c45b3e;
   --olive: #5b7b58;
   --lemon: #e3b23c;
+  --pawn-edge: #fff6e2;
+  --turn: var(--terracotta);
+  --turn-glow: var(--lemon);
   --cypress: #2a3b2d;
   --espresso: #2c221e;
   --ink: var(--espresso);
@@ -3040,16 +3018,6 @@ button.br-dice:focus-visible {
     outline: 0.1cqw solid var(--sign);
     outline-offset: 0.1cqw;
     background: light-dark(#fffdf8, #221a17);
-  }
-  /* Pawns of aged metal: a bronze edge and a worn light over the colour of the player. */
-  & .br-pawn {
-    border-color: transparent;
-    background:
-      radial-gradient(circle at 30% 22%, rgb(255 232 190 / 0.45), transparent 50%) padding-box,
-      linear-gradient(145deg, transparent 45%, rgb(44 34 30 / 0.4)) padding-box,
-      linear-gradient(var(--c) 0 0) padding-box,
-      linear-gradient(145deg, #f3d9a4, #b07a3c 45%, #6d4522) border-box;
-    color: #fff6e2;
   }
   & .br-deck {
     line-height: 1.15;
@@ -3549,22 +3517,6 @@ button.br-dice:focus-visible {
     opacity: 1;
   }
 }
-/* Whose turn it is. */
-.italy .br-pawn-at.active .br-pawn {
-  position: relative;
-  outline-color: var(--terracotta);
-}
-.italy .br-pawn-at.active .br-pawn::after {
-  content: "";
-  position: absolute;
-  inset: -5px;
-  border: 2px solid var(--lemon);
-  border-radius: 50%;
-  box-shadow: 0 0 6px 2px rgb(255 206 120 / 0.8);
-  opacity: 0.45;
-  animation: it-glow 1.4s ease-in-out infinite alternate;
-}
-
 /* The top of a window: cypress, over the travertine. */
 .modal.br-dialog.italy .rules-head {
   margin: -1.2rem -1.2rem 0.8rem;
@@ -3585,7 +3537,7 @@ button.br-dice:focus-visible {
   .italy .br-big-card:not(.payment) {
     animation: none;
   }
-  .italy :is(.br-buildings.hotel, .br-pawn-at.active .br-pawn)::after {
+  .italy .br-buildings.hotel::after {
     animation: none;
     opacity: 0.8;
   }

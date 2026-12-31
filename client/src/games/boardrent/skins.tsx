@@ -175,7 +175,8 @@ interface Words {
 interface Look {
   /** On the table and on its windows, for the colours. */
   className: string;
-  pawns: readonly { icon: GameIcon; name: () => string }[];
+  /** `fill` is a path to colour too, where the lines of the icon leave the figure open. */
+  pawns: readonly { icon: GameIcon; name: () => string; fill?: string }[];
   house: GameIcon;
   hotel: GameIcon;
   decks: Record<BoardRentDeck, GameIcon>;
@@ -241,7 +242,7 @@ const classic = skin('classic', {
   pawns: [
     { icon: Cat, name: () => t`Cat` },
     { icon: Car, name: () => t`Car` },
-    { icon: Dog, name: () => t`Dog` },
+    { icon: Dog, name: () => t`Dog`, fill: 'M10 5.3a8 8 0 0 1 4 0l5.5 6.2h-15z' },
     { icon: Bird, name: () => t`Bird` },
     { icon: Sailboat, name: () => t`Boat` },
     { icon: Rabbit, name: () => t`Bunny` },
