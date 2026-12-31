@@ -49,6 +49,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Missions**: every online game now has three milestones, and three timed challenges if it has a winner, instead of one. In the profile they are grouped by game, tap a game to open or close its missions.
 - **Board Rent**: each deck now has 16 cards instead of 12. Among the new ones, one takes you to the next utility, where you pay 10 times a new throw of the dice, and one takes you back to Vicolo Corto. The card to Corso Roma now takes you to Via Marconi.
 - **Board Rent**: while a player prepares a trade, a counter-offer or a raise, the others see it.
+- **Board Rent**: the pawns are now small coloured figures standing on a base, in every theme, and the light of whose turn it is shines under the base.
 - **Block Rain**: a button above the board pauses the game, and from the pause you can change the controls, but no longer start a new game. The board is bigger, because the next piece is in the bar at the top and the buttons to go faster and to drop the piece at once are below the board. The points of each line show when you clear it, and with the phone on its side everything stays in sight. Holding an arrow key moves the piece faster, and moves made while a line disappears are no longer lost. If you leave halfway with a new record, it is saved.
 - **Paper Secrets**: **Edit answer** lets you change what you wrote until everyone has sent their answer. Enter no longer folds the sheet, only **End your turn** does.
 - **Board Rent**: offering or accepting a draw asks you to confirm, so a wrong tap no longer gives away a game you are winning.
@@ -74,7 +75,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Rooms**: a room waiting for its players stays open while you look at the rest of the site, so friends who accept your invite no longer find **Room not found**. **Back to the room**, at the top of every page, takes you back.
 - **Account**: logging in during a game, marathon or tournament played as a guest, even from another tab, leaves it, after asking you first, so the notice of the game in progress no longer stays there, blocking the invites of your friends.
 - **Leaving a game**: Snake, Block Rain, Catch the Mole and Air Hockey against the CPU now ask you to confirm before leaving halfway, like the other games.
-- **Board Rent**: in the messages about rents and buildings, the drawing of each pawn is now in the middle of its circle.
 - **Game of the Goose and Board Rent**: online, the result shows as soon as the last move ends, without waiting for seconds on a still board.
 - **Ludo**: the result waits for the last pawn to reach home, instead of covering its last steps.
 - **Italian Checkers**: the result waits for the last capture to end, instead of covering the jumps.
@@ -87,6 +87,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Air Hockey**: against the CPU, opening the rules or a menu now pauses the match, instead of letting the CPU score meanwhile.
 - **Account**: if you are no longer logged in when the connection comes back, the site shows it right away, instead of still showing your account and then not letting you create a room.
 - **Rooms**: logging in from another tab during a game played as a guest no longer brings you back into the room with your account.
+- **Friends**: a friend who leaves the site or the app in the background no longer shows as **Online** for hours. After 5 minutes they show as **Away**, and you can still invite them, after 30 minutes as **Offline**, unless they are in an online game.
 
 ## [0.13.0] - 2026-12-21
 

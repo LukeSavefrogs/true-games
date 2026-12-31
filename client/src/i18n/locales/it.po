@@ -5786,6 +5786,10 @@ msgid "In a game"
 msgstr "In partita"
 
 #: src/components/PresenceTag.tsx
+msgid "Away"
+msgstr "Assente"
+
+#: src/components/PresenceTag.tsx
 #: src/components/UnavailableSwitch.tsx
 #: src/pages/FriendsPage.tsx
 msgid "Unavailable"

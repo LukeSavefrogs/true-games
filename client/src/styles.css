@@ -3520,6 +3520,11 @@ main:has(.reactions):not(:has(.game-bar)) {
 .presence-online {
   color: var(--ok);
 }
+/* Hollow, to tell it from "In a game" without a new color. */
+.presence-away .presence-dot {
+  background: none;
+  border: 2px solid var(--ok);
+}
 .presence-playing .presence-dot {
   background: var(--gold);
 }

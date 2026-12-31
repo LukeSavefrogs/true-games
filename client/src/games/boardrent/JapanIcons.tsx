@@ -48,7 +48,13 @@ export const Crane = icon(
   path('m7 15-5-5 3 .5M17 15l5-5'),
 );
 
-export const Torii = icon('torii', path('M2 4c6 2 14 2 20 0'), path('M4 10h16M7 5.3V21M17 5.3V21M12 5.5V10'));
+export const Torii = icon(
+  'torii',
+  path('M1.5 3.5c6 1.8 15 1.8 21 0l-1 4.2c-6 1.4-13 1.4-19 0z'),
+  path('M6.2 8.3V11h2.9V8.6M14.9 8.6V11h2.9V8.3'),
+  path('M4 11h16v3.2H4z'),
+  path('M5.8 14.2 5.3 21h3.4l.4-6.8M14.9 14.2l.4 6.8h3.4l-.5-6.8'),
+);
 
 export const Sushi = icon(
   'sushi',

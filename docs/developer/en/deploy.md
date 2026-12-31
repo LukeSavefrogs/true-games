@@ -81,6 +81,8 @@ Without it, the workflow deletes only the deployments. The token expires: renew 
 | `PUSH_SUBJECT` | Contact for the browsers' push services: `mailto:you@example.com` or the site's address (default: `MAIL_APP_URL` if it starts with `https://`) |
 | `ENVIRONMENT` | `production` (default) or `preview`; previews are always `preview` |
 | `UNAVAILABLE_HOLD_MINUTES` | How many minutes **Unavailable** stays on after a player loses the connection without closing the site, from `0` (off at once) to `1440` (default: `30`) |
+| `AWAY_AFTER_SECONDS` | After how many seconds in the background, on every device, a player shows as **Away**, from `1` to `86400` (default: `300`) |
+| `OFFLINE_AFTER_SECONDS` | After how many seconds in the background they show as **Offline**, from `1` to `86400` (default: `1800`) |
 | `VITE_DISCORD_URL` | Invite to the Discord server (`https://discord.gg/...`): shows a Discord button in the top bar. Read when the image is built (`docker build --build-arg`; Render passes it on its own). Unset: no button |
 
 ## App updates

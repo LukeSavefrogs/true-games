@@ -26,6 +26,8 @@ import {
   favoritePayload,
   invitePayload,
   leaderboardPayload,
+  hiddenAuth,
+  hiddenPayload,
   lenient,
   payload,
   presencePayload,
@@ -51,7 +53,7 @@ import {
   resolvePlayer,
   sha256,
 } from './auth';
-import { ENVIRONMENT, unavailableHoldMs } from './env';
+import { awayAfterMs, ENVIRONMENT, offlineAfterMs, unavailableHoldMs } from './env';
 import {
   accountById,
   addPushSubscription,
@@ -146,6 +148,8 @@ const presence = new Presence(
       .catch((e) => console.error('Sending presence failed', e));
   },
   unavailableHoldMs(),
+  awayAfterMs(),
+  offlineAfterMs(),
 );
 
 /** Players told that they have a game to go back to. */
@@ -419,7 +423,8 @@ io.on('connection', (socket) => {
 
   socket.join(personal(playerId));
   const wasUnavailable = socket.handshake.auth?.unavailable === true;
-  presence.connect(playerId, socket.id, wasUnavailable, tab ?? undefined);
+  const { hiddenMs } = lenient(hiddenAuth, socket.handshake.auth);
+  presence.connect(playerId, socket.id, wasUnavailable, tab ?? undefined, hiddenMs);
   // The player's other tabs and devices decide: tell this one if it remembers otherwise.
   const unavailable = presence.isUnavailable(playerId);
   if (unavailable !== wasUnavailable) socket.emit('presence:unavailable', { unavailable });
@@ -850,6 +855,8 @@ io.on('connection', (socket) => {
     }
     presence.setLocal(playerId, socket.id, playing, gameId);
   });
+
+  socket.on('presence:hidden', (p) => presence.setHidden(playerId, socket.id, lenient(hiddenPayload, p).hidden));
 
   socket.on('presence:unavailable', (p, ack) =>
     friendly<object>(ack, msg('Choice not saved, try again'), async () => {
