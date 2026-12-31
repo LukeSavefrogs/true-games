@@ -1,6 +1,6 @@
 import { plural, t } from '@lingui/core/macro';
 import { getMission, type MissionDef } from '@veroplay/shared';
-import { Medal, X } from 'lucide-react';
+import { Medal } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useAccount } from '../net/account';
@@ -9,7 +9,7 @@ import { useMidGame } from '../net/localPlay';
 import { socket } from '../net/socket';
 import { useResultHeld } from './heldResult';
 import { missionText } from './missionRules';
-import { Button } from './ui/Button';
+import { ToastClose, ToastDescription, ToastLink, ToastTitle, useNotices } from './ui/Toasts';
 
 const SHOWN_MS = 6000;
 
@@ -18,10 +18,6 @@ export function MissionToast() {
   const [queue, setQueue] = useState<MissionDef[]>([]);
   // Not before the last move has been shown: "Win a game" would give the result away.
   const held = useResultHeld();
-  const account = useAccount();
-  const online = useFriends().playing;
-  const playing = useMidGame() || online;
-  const navigate = useNavigate();
   const mission = held ? undefined : queue[0];
 
   useEffect(() => {
@@ -34,43 +30,51 @@ export function MissionToast() {
     return () => void socket.off('missions:changed', changed);
   }, []);
 
-  useEffect(() => {
-    if (!mission) return;
-    const timer = setTimeout(() => setQueue((queue) => queue.slice(1)), SHOWN_MS);
-    return () => clearTimeout(timer);
-  }, [mission]);
+  useNotices(
+    mission
+      ? [
+          {
+            id: `mission:${mission.id}`,
+            about: mission,
+            className: 'mission-toast',
+            timeout: SHOWN_MS,
+            // The next one waits for this one to be gone, to take its place.
+            onRemoved: () => setQueue((queue) => queue.filter((m) => m !== mission)),
+            content: <MissionContent mission={mission} />,
+          },
+        ]
+      : [],
+  );
+  return null;
+}
 
-  if (!mission) return null;
+function MissionContent({ mission }: { mission: MissionDef }) {
+  const account = useAccount();
+  const online = useFriends().playing;
+  const playing = useMidGame() || online;
+  const navigate = useNavigate();
   const { id, category, goal } = mission;
-  const next = () => setQueue((queue) => queue.slice(1));
   return (
-    // The key makes each one pop up anew.
-    <div key={id} className="toast mission-toast">
+    <>
       <Medal size={28} aria-hidden />
       <span className="toast-text">
-        <b>
+        <ToastTitle>
           {category === 'achievement' || category === 'solo' ? t`Milestone reached!` : t`Mission completed!`}{' '}
           <span className="mission-reward">{plural(mission.reward, { one: '+# point', other: '+# points' })}</span>
-        </b>
-        <span>{missionText(goal)}</span>
+        </ToastTitle>
+        <ToastDescription>{missionText(goal)}</ToastDescription>
         {/* Guests have no profile, where the missions are. */}
         {account && (
-          <Button
-            className="link-btn"
+          <ToastLink
             disabled={playing}
             title={playing ? t`Finish the game in progress first` : undefined}
-            onClick={() => {
-              next();
-              navigate('/account', { state: { mission: id } });
-            }}
+            onClick={() => navigate('/account', { state: { mission: id } })}
           >
             {t`Go to the mission`}
-          </Button>
+          </ToastLink>
         )}
       </span>
-      <Button className="icon-btn" onClick={next} aria-label={t`Close`}>
-        <X size={18} />
-      </Button>
-    </div>
+      <ToastClose />
+    </>
   );
 }

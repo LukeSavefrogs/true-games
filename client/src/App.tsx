@@ -31,6 +31,7 @@ import { WatchPage } from './pages/WatchPage';
 import { AutoUpdate, UpdateToast } from './components/AutoUpdate';
 import { CrashFallback, NotFoundPage } from './components/ErrorState';
 import { LoadingScreen } from './components/LoadingScreen';
+import { Toasts } from './components/ui/Toasts';
 import { useSessionLoading } from './net/session';
 
 // Lazy: the Markdown renderer is only needed on this page.
@@ -60,11 +61,11 @@ export function App() {
           </nav>
         </header>
         <AutoUpdate />
-        <div className="toasts" role="status" aria-live="polite">
+        <Toasts>
           <UpdateToast />
           <InviteToasts />
           <MissionToast />
-        </div>
+        </Toasts>
         <PushNavigation />
         <main>
           <ActiveGameBanner />

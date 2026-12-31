@@ -1,11 +1,11 @@
 import { t } from '@lingui/core/macro';
-import { RefreshCw, X } from 'lucide-react';
+import { RefreshCw } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router';
 
 import { applyUpdate, useUpdateReady } from '../pwa';
 import { canReload, isBusy } from '../reloadPaths';
-import { Button } from './ui/Button';
+import { ToastClose, ToastDescription, ToastTitle, useNotices } from './ui/Toasts';
 
 /** True if the player has typed something in a field of the page, which a reload would lose. */
 const hasTypedText = () =>
@@ -61,18 +61,24 @@ export function UpdateToast() {
   const ready = useUpdateReady();
   const { pathname } = useLocation();
   const [closed, setClosed] = useState(false);
-  if (!ready || closed || !isBusy(pathname)) return null;
+  useNotices(
+    ready && !closed && isBusy(pathname)
+      ? [{ id: 'update', about: ready, content: <UpdateContent />, onClose: () => setClosed(true) }]
+      : [],
+  );
+  return null;
+}
+
+function UpdateContent() {
   return (
-    <div className="toast">
+    <>
       <span className="toast-text">
-        <b className="with-icon">
+        <ToastTitle className="with-icon">
           <RefreshCw size={16} /> {t`A new version of the site is ready`}
-        </b>
-        <span>{t`It will update by itself when you leave the game.`}</span>
+        </ToastTitle>
+        <ToastDescription>{t`It will update by itself when you leave the game.`}</ToastDescription>
       </span>
-      <Button className="icon-btn" onClick={() => setClosed(true)} aria-label={t`Close`}>
-        <X size={18} />
-      </Button>
-    </div>
+      <ToastClose />
+    </>
   );
 }

@@ -3586,6 +3586,34 @@ main:has(.reactions):not(:has(.game-bar)) {
   border: 1px solid color-mix(in srgb, var(--accent) 50%, var(--line));
   box-shadow: 0 10px 30px rgb(45 40 67 / 0.25);
   animation: pop 0.25s ease-out;
+  user-select: none;
+  /* Follows the finger, and leaves the way it was swiped. */
+  transform: translate(var(--toast-swipe-movement-x, 0), var(--toast-swipe-movement-y, 0));
+  transition:
+    transform 0.2s ease-out,
+    opacity 0.2s ease-out;
+}
+.toast:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.toast[data-ending-style] {
+  opacity: 0;
+}
+.toast[data-ending-style][data-swipe-direction="down"] {
+  transform: translateY(100%);
+}
+.toast[data-ending-style][data-swipe-direction="left"] {
+  transform: translateX(-100%);
+}
+.toast[data-ending-style][data-swipe-direction="right"] {
+  transform: translateX(100%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation: none;
+    transition: none;
+  }
 }
 .toast-text {
   flex: 1;

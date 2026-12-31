@@ -5173,18 +5173,6 @@ msgstr "A new version of the site is ready"
 msgid "It will update by itself when you leave the game."
 msgstr "It will update by itself when you leave the game."
 
-#: src/components/AutoUpdate.tsx
-#: src/components/Dialog.tsx
-#: src/components/InviteToasts.tsx
-#: src/components/MissionToast.tsx
-#: src/components/cards/match.tsx
-#: src/games/burraco/BurracoTable.tsx
-#: src/games/domino/DominoTable.tsx
-#: src/games/habanero/HabaneroCard.tsx
-#: src/games/scopa/ScopaTable.tsx
-msgid "Close"
-msgstr "Close"
-
 #: src/components/Avatar.tsx
 msgid "{frame} frame"
 msgstr "{frame} frame"
@@ -5273,6 +5261,16 @@ msgstr "The server isn't answering"
 #: src/components/ConnectionNotice.tsx
 msgid "Please wait: moves are paused"
 msgstr "Please wait: moves are paused"
+
+#: src/components/Dialog.tsx
+#: src/components/cards/match.tsx
+#: src/components/ui/Toasts.tsx
+#: src/games/burraco/BurracoTable.tsx
+#: src/games/domino/DominoTable.tsx
+#: src/games/habanero/HabaneroCard.tsx
+#: src/games/scopa/ScopaTable.tsx
+msgid "Close"
+msgstr "Close"
 
 #: src/components/DiscordLink.tsx
 msgid "Discord server"
@@ -5868,6 +5866,7 @@ msgid "You blocked TRUESAVE's notifications: allow them again in your browser se
 msgstr "You blocked TRUESAVE's notifications: allow them again in your browser settings."
 
 #: src/components/PushSettings.tsx
+#: src/components/ui/Toasts.tsx
 msgid "Notifications"
 msgstr "Notifications"
 
