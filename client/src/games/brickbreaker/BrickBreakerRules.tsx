@@ -104,6 +104,7 @@ export function BrickBreakerRules() {
               <Picture drop="freeze" /> {t`the paddle can't move for a second`}
             </li>
           </ul>
+          <p>{t`Power-ups and traps add up: with two longer paddles yours gets even longer, while a longer and a shorter one balance out. Fire ball, assisted aim and the frozen paddle last longer instead.`}</p>
           <p>{t`There are ${BB_LEVELS.length} different levels, and the ball gets a little faster at each one. After the last they start again, faster still.`}</p>
           <p>{t`Before starting, choose the difficulty: the harder it is, the faster the ball and the shorter the paddle.`}</p>
         </>
