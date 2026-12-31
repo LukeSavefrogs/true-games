@@ -3223,6 +3223,11 @@ main:has(.reactions):not(:has(.game-bar)) {
   border-color: color-mix(in srgb, var(--ok) 50%, var(--line));
   background: color-mix(in srgb, var(--ok) 7%, var(--card));
 }
+/* The mission the player asked to see. */
+.mission.found {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+}
 .mission-head,
 .mission-foot {
   display: flex;
@@ -3594,7 +3599,7 @@ main:has(.reactions):not(:has(.game-bar)) {
   gap: 0.4rem;
   margin-left: auto;
 }
-/* Missions just completed. */
+/* A mission just completed. */
 .mission-toast {
   border-color: var(--gold);
 }
@@ -3602,8 +3607,8 @@ main:has(.reactions):not(:has(.game-bar)) {
   flex: none;
   color: var(--gold);
 }
-.mission-toast .mission-reward {
-  justify-content: flex-start;
+.mission-toast .toast-actions {
+  align-items: center;
 }
 /* In rooms, above the reactions bar. */
 /* Above the shrunk result too (z-index 46: over the end screen, under the turn banner). */

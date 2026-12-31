@@ -5190,7 +5190,6 @@ msgid "{frame} frame"
 msgstr "Marco {frame}"
 
 #: src/components/Avatar.tsx
-#: src/components/MissionToast.tsx
 #: src/components/Missions.tsx
 msgid "Avatar {name}"
 msgstr "Avatar {name}"
@@ -5498,6 +5497,7 @@ msgid "{name} challenges you to {game}"
 msgstr "{name} te desafía a {game}"
 
 #: src/components/InviteToasts.tsx
+#: src/components/MissionToast.tsx
 msgid "Finish the game in progress first"
 msgstr "Termina primero la partida en curso"
 
@@ -5573,11 +5573,6 @@ msgstr "El servidor se está iniciando, puede tardar hasta un minuto."
 msgid "Continue without waiting"
 msgstr "Continuar sin esperar"
 
-#. placeholder {0}: missions.length
-#: src/components/MissionToast.tsx
-msgid "{0, plural, one {# mission completed!} other {# missions completed!}}"
-msgstr "{0, plural, one {¡# misión completada!} other {¡# misiones completadas!}}"
-
 #: src/components/MissionToast.tsx
 msgid "Milestone reached!"
 msgstr "¡Logro conseguido!"
@@ -5587,14 +5582,15 @@ msgid "Mission completed!"
 msgstr "¡Misión completada!"
 
 #. placeholder {0}: m.reward
+#. placeholder {0}: mission.reward
 #: src/components/MissionToast.tsx
 #: src/components/Missions.tsx
 msgid "{0, plural, one {+# point} other {+# points}}"
 msgstr "{0, plural, one {+# punto} other {+# puntos}}"
 
 #: src/components/MissionToast.tsx
-msgid "{more, plural, one {and # more} other {and # more}}"
-msgstr "{more, plural, one {y # más} other {y # más}}"
+msgid "Go to the mission"
+msgstr "Ir a la misión"
 
 #: src/components/Missions.tsx
 msgid "Daily"
