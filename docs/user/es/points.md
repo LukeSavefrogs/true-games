@@ -35,7 +35,7 @@ Abre tu perfil, **Misiones**:
 
 Toca un juego para abrir o cerrar sus misiones.
 
-Cada misión da puntos extra. Las más difíciles también desbloquean un avatar.
+Cada misión da puntos extra. Las más difíciles también desbloquean un avatar. Cuando completas una, un mensaje te lo muestra, con lo que has conseguido.
 
 Los juegos individuales cuentan incluso sin conexión: se envían en cuanto vuelves a estar en línea.
 
