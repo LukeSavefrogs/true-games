@@ -48,6 +48,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 - **Misiones**: cada juego en línea tiene ahora tres logros, y tres desafíos contrarreloj si tiene ganador, en lugar de uno. En el perfil están agrupadas por juego, toca un juego para abrir o cerrar sus misiones.
 - **Board Rent**: cada mazo tiene ahora 16 cartas en lugar de 12. Entre las nuevas, una te lleva a la próxima compañía, donde pagas 10 veces una nueva tirada de dados, y otra te devuelve a Vicolo Corto. La carta de Corso Roma ahora te lleva a Via Marconi.
 - **Board Rent**: mientras un jugador prepara un intercambio, una contraoferta o una puja, los demás lo ven.
+- **Board Rent**: las fichas ahora son figuritas de colores de pie sobre una base, en todos los temas, y la luz de quien tiene el turno se enciende bajo la base.
 - **Lluvia de bloques**: un botón encima del tablero pone el juego en pausa, y desde la pausa puedes cambiar los controles, pero ya no empezar una partida nueva. El tablero es más grande, porque la siguiente pieza está en la barra de arriba y los botones para ir más rápido y para soltar la pieza de golpe están debajo del tablero. Los puntos de cada línea aparecen al completarla y con el móvil en horizontal todo queda a la vista. Al mantener pulsada una flecha la pieza se mueve más rápido, y los movimientos hechos mientras una línea desaparece ya no se pierden. Si sales a mitad de la partida con un nuevo récord, se guarda.
 - **Secretos de papel**: con **Editar respuesta** puedes cambiar lo que escribiste hasta que todos envíen su respuesta. Intro ya no dobla la hoja, solo lo hace **Termina el turno**.
 - **Board Rent**: proponer o aceptar tablas pide confirmación, así un toque equivocado ya no regala una partida que vas ganando.
@@ -73,7 +74,6 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 - **Salas**: una sala que espera a sus jugadores sigue abierta mientras miras el resto del sitio, así que los amigos que aceptan tu invitación ya no encuentran **Sala no encontrada**. **Volver a la sala**, arriba en cada página, te lleva de vuelta.
 - **Cuenta**: iniciar sesión durante una partida, un maratón o un torneo jugados como invitado, incluso desde otra pestaña, ahora te saca de ahí, tras pedirte confirmación, así que el aviso de la partida en curso ya no se queda ahí bloqueando las invitaciones de tus amigos.
 - **Salir de la partida**: Snake, Lluvia de bloques, Atrapa el topo y Air Hockey contra la CPU ahora piden confirmación antes de salir a medias, como los demás juegos.
-- **Board Rent**: en los mensajes sobre alquileres y construcciones, el dibujo de cada ficha ahora está en el centro de su círculo.
 - **Juego de la Oca y Board Rent**: en línea, el resultado aparece en cuanto termina la última jugada, sin esperar varios segundos con el tablero parado.
 - **Ludo**: el resultado espera a que la última ficha llegue a casa, en lugar de tapar sus últimos pasos.
 - **Damas italianas**: el resultado espera a que termine la última captura, en lugar de tapar los saltos.

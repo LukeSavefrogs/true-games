@@ -48,6 +48,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 - **Missioni**: ogni gioco online ora ha tre traguardi, e tre sfide a tempo se ha un vincitore, invece di uno. Nel profilo sono divise per gioco, tocca un gioco per aprire o chiudere le sue missioni.
 - **Board Rent**: ogni mazzo ha ora 16 carte invece di 12. Tra le nuove, una ti porta alla prossima società, dove paghi 10 volte un nuovo lancio dei dadi, e una ti riporta a Vicolo Corto. La carta per Corso Roma ora ti manda in Via Marconi.
 - **Board Rent**: mentre un giocatore prepara uno scambio o un rilancio, anche all'asta, gli altri lo vedono.
+- **Board Rent**: le pedine ora sono statuine colorate in piedi su una base, in tutti i temi, e la luce di chi è di turno si accende sotto la base.
 - **Pioggia di blocchi**: un tasto sopra il campo mette in pausa il gioco, e dalla pausa puoi cambiare i comandi, ma non più iniziare una nuova partita. Il campo è più grande, perché il prossimo pezzo sta nella barra in alto e i tasti per andare più veloce e per far cadere subito il pezzo sono sotto il campo. I punti di ogni riga compaiono quando la completi e con il telefono in orizzontale tutto resta in vista. Tenendo premuta una freccia il pezzo si sposta più in fretta, e le mosse fatte mentre una riga sparisce non vanno più perse. Se esci a metà partita con un nuovo record, viene salvato.
 - **Segreti di carta**: con **Modifica risposta** puoi cambiare quello che hai scritto finché tutti non hanno inviato la loro risposta. Invio non piega più il foglio, lo fa solo **Finisci il turno**.
 - **Board Rent**: proporre o accettare la patta chiede conferma, così un tocco sbagliato non regala più una partita che stai vincendo.
@@ -73,7 +74,6 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 - **Stanze**: una stanza che aspetta i giocatori resta aperta mentre guardi il resto del sito, quindi gli amici che accettano il tuo invito non trovano più **Stanza non trovata**. **Torna alla stanza**, in cima a ogni pagina, ti riporta lì.
 - **Account**: accedere durante una partita, una maratona o un torneo giocati come ospite, anche da un'altra scheda, ora te ne fa uscire, dopo averti chiesto conferma, quindi l'avviso della partita in corso non resta più lì a bloccare gli inviti dei tuoi amici.
 - **Uscita dalla partita**: Snake, Pioggia di blocchi, Acchiappa la talpa e Air Hockey contro la CPU ora chiedono conferma prima di uscire a metà, come gli altri giochi.
-- **Board Rent**: nei messaggi su affitti e costruzioni, il disegno di ogni pedina ora è al centro del suo cerchio.
 - **Gioco dell'Oca e Board Rent**: online, il risultato compare appena finisce l'ultima mossa, senza aspettare per secondi davanti al tabellone fermo.
 - **Ludo**: il risultato aspetta che l'ultima pedina arrivi a casa, invece di coprirne gli ultimi passi.
 - **Dama Italiana**: il risultato aspetta la fine dell'ultima presa, invece di coprirne i salti.
