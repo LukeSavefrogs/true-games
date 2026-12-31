@@ -8,6 +8,7 @@ import { ActiveGameBanner } from './components/ActiveGameBanner';
 import { MuteButton } from './components/AudioSettings';
 import { DiscordLink } from './components/DiscordLink';
 import { InviteToasts } from './components/InviteToasts';
+import { MissionToast } from './components/MissionToast';
 import { PushNavigation } from './components/PushSettings';
 import { useLang } from './i18n';
 import { leaveIdleRoom } from './net/activeGame';
@@ -62,6 +63,7 @@ export function App() {
         <div className="toasts" role="status" aria-live="polite">
           <UpdateToast />
           <InviteToasts />
+          <MissionToast />
         </div>
         <PushNavigation />
         <main>

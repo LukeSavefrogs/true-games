@@ -13,7 +13,7 @@ import { formatMinutes } from './unlock';
 import { ProgressBar } from './ui/ProgressBar';
 
 /** Avatar unlocked by each mission. */
-const AVATAR_OF = new Map(
+export const AVATAR_OF = new Map(
   AVATARS.flatMap((a) => (a.unlock.kind === 'mission' ? [[a.unlock.missionId, a] as const] : [])),
 );
 

@@ -3594,6 +3594,17 @@ main:has(.reactions):not(:has(.game-bar)) {
   gap: 0.4rem;
   margin-left: auto;
 }
+/* Missions just completed. */
+.mission-toast {
+  border-color: var(--gold);
+}
+.mission-toast > svg {
+  flex: none;
+  color: var(--gold);
+}
+.mission-toast .mission-reward {
+  justify-content: flex-start;
+}
 /* In rooms, above the reactions bar. */
 /* Above the shrunk result too (z-index 46: over the end screen, under the turn banner). */
 body:has(.end-pill) .toasts {
