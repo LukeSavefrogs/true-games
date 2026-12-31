@@ -35,7 +35,7 @@ Apri il profilo, **Missioni**:
 
 Tocca un gioco per aprire o chiudere le sue missioni.
 
-Ogni missione dà punti bonus. Le più difficili sbloccano anche un avatar. Quando ne completi una, un messaggio te lo mostra, con quello che hai ottenuto.
+Ogni missione dà punti bonus. Le più difficili sbloccano anche un avatar. Quando ne completi una, un messaggio te lo mostra: tocca **Vai alla missione** per vederla nel profilo.
 
 I giochi in singolo contano anche offline: vengono inviati appena torni online.
 
