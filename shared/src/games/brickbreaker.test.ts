@@ -24,6 +24,7 @@ import {
   bbIsMalus,
   bbLevelBonus,
   bbNextLevel,
+  bbPace,
   bbPaddleWidth,
   bbPath,
   bbSetup,
@@ -143,9 +144,29 @@ describe('a game', () => {
 
   it('makes the paddle longer or shorter', () => {
     for (const d of BB_DIFFICULTIES) {
-      expect(bbPaddleWidth(d, 'wide')).toBeGreaterThan(bbPaddleWidth(d));
-      expect(bbPaddleWidth(d, 'narrow')).toBeLessThan(bbPaddleWidth(d));
+      expect(bbPaddleWidth(d, 1)).toBeGreaterThan(bbPaddleWidth(d));
+      expect(bbPaddleWidth(d, 0, 1)).toBeLessThan(bbPaddleWidth(d));
     }
+  });
+
+  it('adds up the drops of the paddle, up to a limit', () => {
+    for (const d of BB_DIFFICULTIES) {
+      expect(bbPaddleWidth(d, 2)).toBeGreaterThan(bbPaddleWidth(d, 1));
+      expect(bbPaddleWidth(d, 0, 2)).toBeLessThan(bbPaddleWidth(d, 0, 1));
+      expect(bbPaddleWidth(d, 1, 1) / bbPaddleWidth(d)).toBeCloseTo(1, 1);
+      expect(bbPaddleWidth(d, 20)).toBeLessThan(BB_W * 0.6);
+      expect(bbPaddleWidth(d, 0, 20)).toBeGreaterThan(BB_BALL_R * 4);
+    }
+  });
+
+  it('adds up the drops of the speed, up to a limit', () => {
+    expect(bbPace()).toBe(1);
+    expect(bbPace(2)).toBeLessThan(bbPace(1));
+    expect(bbPace(0, 2)).toBeGreaterThan(bbPace(0, 1));
+    expect(bbPace(1, 1)).toBeGreaterThan(bbPace(1));
+    expect(bbPace(1, 1)).toBeLessThan(bbPace(0, 1));
+    expect(bbPace(20)).toBe(bbPace(30));
+    expect(bbPace(0, 20)).toBe(bbPace(0, 30));
   });
 
   it('drops everything now and then, power-ups more often than maluses', () => {
