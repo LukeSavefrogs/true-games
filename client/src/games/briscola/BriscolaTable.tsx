@@ -5,6 +5,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { SeatLabel, Seats } from '../../components/Seats';
 import { BRISCOLA } from '../../components/cards/timing';
 import { useTurnGap } from '../../components/cards/useTurnGap';
+import { DragGhost, PlayHint, useCardPlay } from '../../components/cards/useCardPlay';
 import { CardMotion } from '../../components/cards/CardMotion';
 import { TurnBanner } from '../../components/TurnBanner';
 import { MatchBar, MatchDialog, type MatchSide } from '../../components/cards/match';
@@ -81,6 +82,19 @@ export function BriscolaTable({ view, name, you, canPlay: canMove, onPlay, handC
   // A short pause after each card, before the next player can play.
   const settling = useTurnGap(view.turn);
   const canPlay = canMove && !settling;
+  const inHand = (key: string) => view.hand?.find((c) => cardKey(c) === key);
+  const play = (key: string) => {
+    const card = inHand(key);
+    if (card) onPlay(card);
+  };
+  const cards = useCardPlay<string, 'table'>({
+    canPlay: (key) => canPlay && !drawing && !handCover && !!inHand(key),
+    situation: `${view.tricks}|${view.table.length}|${view.me}`,
+    play,
+    resolve: (el) => (el.closest('.bc-table') ? 'table' : null),
+    drop: (_, key) => play(key),
+  });
+  const dragged = cards.drag && inHand(cards.drag.item);
   const n = view.players.length;
   const base = view.me >= 0 ? view.me : 0;
   const rel = (i: number) => (i - base + n) % n;
@@ -188,7 +202,8 @@ export function BriscolaTable({ view, name, you, canPlay: canMove, onPlay, handC
       )}
 
       <div
-        className={`bc-table turn-halo n${n}`}
+        className={`bc-table turn-halo n${n} ${cards.tableClass}`}
+        {...cards.tableEvents}
         style={{ ['--turn-color' as string]: current ? teamColor(view.turn) : undefined }}
       >
         {view.players.map((id, i) =>
@@ -262,12 +277,18 @@ export function BriscolaTable({ view, name, you, canPlay: canMove, onPlay, handC
               data-card={cardKey(c)}
               card={c}
               disabled={!canPlay || drawing}
-              className={canPlay && !drawing ? 'playable' : ''}
-              onClick={() => onPlay(c)}
+              className={`${canPlay && !drawing ? 'playable' : ''} ${cards.cardClass(cardKey(c))}`}
+              {...cards.cardEvents(cardKey(c))}
             />
           ))}
         </div>
       ) : null}
+      {view.hand && !handCover && !view.over && <PlayHint show={canPlay && !drawing && cards.lifted === null} />}
+      {cards.drag && dragged && (
+        <DragGhost at={cards.drag}>
+          <PlayingCard card={dragged} />
+        </DragGhost>
+      )}
 
       <TurnBanner
         current={current}

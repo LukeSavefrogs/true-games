@@ -1,6 +1,7 @@
 import type { MessageDescriptor } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import type { BriscolaCard, BriscolaSuit } from '@veroplay/shared';
+import type { PointerEventHandler } from 'react';
 import { cardImage, piacentineName } from '../../components/cards/piacentine';
 import { Button } from '../../components/ui/Button';
 import './briscola.css';
@@ -60,6 +61,7 @@ export function SuitIcon({ suit, size = 24 }: { suit: BriscolaSuit; size?: numbe
 interface CardProps {
   card: BriscolaCard;
   onClick?: () => void;
+  onPointerDown?: PointerEventHandler;
   disabled?: boolean;
   /** Highlighted card (e.g. the one that took the trick). */
   highlight?: boolean;
@@ -72,6 +74,7 @@ interface CardProps {
 export function PlayingCard({
   card,
   onClick,
+  onPointerDown,
   disabled,
   highlight,
   small,
@@ -88,7 +91,14 @@ export function PlayingCard({
     );
   }
   return (
-    <Button className={cls} onClick={onClick} disabled={disabled} aria-label={cardName(card)} data-card={key}>
+    <Button
+      className={cls}
+      onClick={onClick}
+      onPointerDown={onPointerDown}
+      disabled={disabled}
+      aria-label={cardName(card)}
+      data-card={key}
+    >
       {body}
     </Button>
   );
