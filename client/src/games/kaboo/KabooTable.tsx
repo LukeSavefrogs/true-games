@@ -17,6 +17,8 @@ import { TurnBanner } from '../../components/TurnBanner';
 import { listNames, tr } from '../../i18n';
 import { useCountdown } from '../../components/TimerChip';
 import { CardBack, CardFace, cardName } from './KabooCard';
+import { DragGhost } from '../../components/cards/useCardPlay';
+import { usePointerDrag } from '../../components/usePointerDrag';
 import { KABOO } from '../../components/cards/timing';
 import { Flights, slotKey, useFlights } from './KabooFlights';
 import { Button } from '../../components/ui/Button';
@@ -149,6 +151,23 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
     if (v.snapOpen && owner === me && v.caller !== me) return () => onMove({ type: 'snap', slot });
     return null;
   }
+
+  // The card in hand can be dragged onto one of your cards, or onto the discards.
+  const { drag, start } = usePointerDrag<'held', 'held', number | 'discard'>({
+    pick: (held) => held,
+    resolve(x, y) {
+      const place = document.elementFromPoint(x, y)?.closest<HTMLElement>('[data-kb]')?.dataset.kb;
+      if (place === 'discard') return canDiscard ? 'discard' : null;
+      const slot = v.slots[me]?.findIndex((sv, i) => sv !== null && slotKey(me, i) === place) ?? -1;
+      return myTurn && v.holding && slot >= 0 ? slot : null;
+    },
+    drop(target) {
+      // The time may have run out while dragging.
+      if (!myTurn || !v.holding || (target === 'discard' && !canDiscard)) return;
+      onMove(target === 'discard' ? { type: 'discard' } : { type: 'swap', slot: target });
+    },
+  });
+  const grab = myTurn && v.holding && v.drawn !== null;
 
   // Message about the last move.
   let note: ReactNode = '';
@@ -346,7 +365,7 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
               <Button
                 key={slot}
                 data-kb={key}
-                className={`kb-slot playable ${picked ? 'picked' : ''} ${fx(key)}`}
+                className={`kb-slot playable ${picked ? 'picked' : ''} ${isMe && drag?.target === slot ? 'picked' : ''} ${fx(key)}`}
                 style={style}
                 onClick={act}
                 aria-label={label}
@@ -430,7 +449,7 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
           </Button>
           <Button
             data-kb="discard"
-            className={`kb-pile ${fx('discard')}`}
+            className={`kb-pile ${fx('discard')} ${drag && canDiscard ? 'card-drop' : ''} ${drag?.target === 'discard' ? 'over' : ''}`}
             disabled={!canDiscard && (!idle || !v.top || !v.slots[me]?.some(Boolean))}
             onClick={() => onMove(canDiscard ? { type: 'discard' } : { type: 'take' })}
             aria-label={
@@ -451,7 +470,8 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
           {/* Always there (empty when nobody holds a card): cards fly to and from it. */}
           <div
             data-kb="held"
-            className={`kb-held ${v.holding ? '' : 'empty'} ${fx('held')}`}
+            className={`kb-held ${v.holding ? '' : 'empty'} ${fx('held')} ${grab ? 'card-grab' : ''} ${drag ? 'card-dragged' : ''}`}
+            onPointerDown={grab ? (e) => start(e, 'held') : undefined}
             style={{ ['--seat' as string]: seatColor(v.turn) }}
           >
             {v.drawn ? <CardFace card={v.drawn} /> : <CardBack />}
@@ -532,6 +552,11 @@ export function KabooTable({ view: v, name, canAct, you, onMove, tick }: Props) 
         paused={shout !== null}
         settling={settling}
       />
+      {drag && v.drawn && (
+        <DragGhost at={drag}>
+          <CardFace card={v.drawn} />
+        </DragGhost>
+      )}
       <Flights flights={flights} onDone={landed} />
     </div>
   );
