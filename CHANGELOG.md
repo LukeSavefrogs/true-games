@@ -12,6 +12,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - **Missions**: when you complete a mission or a milestone, a message shows it right away on any page, and **Go to the mission** opens it in your profile.
 
+### Changed
+
+- **Card games**: you play a card the same way in Briscola, Scopa, Rubamazzo, Scartino and Habanero. Tap it to lift it, then tap it again or drag it onto the table. In Change! you can also drag the card you drew onto one of yours or onto the discards.
+
 ### Fixed
 
 - **Game of the Goose**: when a pawn lands on a square that moves it again, such as a **Goose**, a **Bridge** or a ladder, it now stops there for a moment, with the square lit up and its rule next to the dice.

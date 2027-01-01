@@ -12,6 +12,10 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 - **Misiones**: cuando completas una misión o un logro, un mensaje te lo muestra enseguida en cualquier página, y **Ir a la misión** la abre en tu perfil.
 
+### Cambiado
+
+- **Juegos de cartas**: en Briscola, Scopa, Rubamazzo, Scartino y Habanero las cartas se juegan de la misma manera. Toca una carta para levantarla y vuelve a tocarla o arrástrala a la mesa. En Change! también puedes arrastrar la carta robada sobre una de las tuyas o sobre los descartes.
+
 ### Corregido
 
 - **Juego de la Oca**: cuando una ficha cae en una casilla que la hace moverse otra vez, como una **Oca**, un **Puente** o una escalera, ahora se para un momento, con la casilla iluminada y su regla junto a los dados.
