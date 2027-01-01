@@ -102,7 +102,7 @@ const app = express();
 const httpServer = createServer(app);
 const io = new Server<ClientToServer, ServerToClient, object, { playerId: string; fallback?: boolean }>(httpServer);
 
-// Number of reverse proxies in front of the server (1 on Render or behind the
+// Number of reverse proxies in front of the server (3 on Render, 1 behind the
 // tunnel), so req.ip is the client's address for rate limiting. Off by default:
 // without a proxy, X-Forwarded-For would let clients pick their own IP.
 const trustProxy = Number(process.env.TRUST_PROXY ?? 0);

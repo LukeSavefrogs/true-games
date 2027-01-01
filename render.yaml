@@ -21,9 +21,10 @@ services:
     envVars:
       # production here, preview in previews (the server infers it anyway
       # from IS_PULL_REQUEST, which Render sets on PR previews).
-      # One proxy (Render's) in front of the server: real client IPs for rate limiting.
+      # Three proxies in front of the server (Cloudflare and two of Render's):
+      # real client IPs for rate limiting.
       - key: TRUST_PROXY
-        value: "1"
+        value: "3"
       - key: ENVIRONMENT
         value: production
         previewValue: preview
