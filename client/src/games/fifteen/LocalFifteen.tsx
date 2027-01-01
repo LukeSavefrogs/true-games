@@ -13,6 +13,7 @@ import { formatClock } from '../soloRecords';
 import { BoardFifteen } from './BoardFifteen';
 import { BEST_KEY, fifteenResult, readBest, readSaved, SAVED_KEY, store, type Best, type Saved } from './saved';
 import { Button } from '../../components/ui/Button';
+import { useEndShown } from '../../components/useEndShown';
 import './fifteen.css';
 
 /** From the last move to the end screen. */
@@ -48,7 +49,7 @@ function GameFifteen() {
   const [confirmNew, setConfirmNew] = useState(false);
   // The end screen comes a moment after the last tile: the solved tray shines
   // first, and the tap that solved it can't click the end screen's buttons.
-  const [showEnd, setShowEnd] = useState(false);
+  const { shown: showEnd } = useEndShown(state.solved, END_DELAY_MS);
   // A new game replaces the saved one only from its first move, so opening
   // the page by mistake never loses anything; the clock starts with it too.
   const moved = useRef(!!resume);
@@ -72,12 +73,6 @@ function GameFifteen() {
     }, 1000);
     return () => clearInterval(timer);
   }, []);
-
-  useEffect(() => {
-    if (!state.solved) return setShowEnd(false);
-    const timer = setTimeout(() => setShowEnd(true), END_DELAY_MS);
-    return () => clearTimeout(timer);
-  }, [state.solved]);
 
   // Ended from another tab (playing another game there): no more saves or reports.
   useEffect(() => {

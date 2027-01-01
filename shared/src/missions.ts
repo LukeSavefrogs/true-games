@@ -362,8 +362,6 @@ export const MISSIONS: readonly MissionDef[] = [
   ),
 ];
 
-export const getMission = (id: string) => MISSIONS.find((m) => m.id === id);
-
 /**
  * Games released up to this time (the ones on the platform when #124 was
  * fixed) are in the daily missions from that day; later ones only from the
@@ -456,6 +454,17 @@ export function dailyMissions(day: string, addedAt: Partial<Record<GameId, strin
 }
 
 export const isDailyId = (id: string) => id.startsWith('daily:');
+
+/** A long-term mission, or a daily one of any day, from its id. */
+export function getMission(id: string): MissionDef | undefined {
+  if (!isDailyId(id)) return MISSIONS.find((m) => m.id === id);
+  const slotId = id.split(':')[2];
+  // From the last day on, every game is among the daily missions.
+  const m = dailySlots('9999-12-31', ONLINE_ADDED_AT)
+    .flat()
+    .find((m) => m.id === slotId);
+  return m && { ...m, id, category: 'daily' };
+}
 
 interface Played {
   records: readonly GameRecord[];
