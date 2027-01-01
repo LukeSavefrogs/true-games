@@ -17,8 +17,12 @@ const SHOWN_MS = 6000;
 export function MissionToast() {
   const [queue, setQueue] = useState<MissionDef[]>([]);
   // Not before the last move has been shown: "Win a game" would give the result away.
+  // One already on the screen stays: it's about an earlier game.
   const held = useResultHeld();
-  const mission = held ? undefined : queue[0];
+  const [shown, setShown] = useState<MissionDef>();
+  const first = queue[0];
+  const mission = held && first !== shown ? undefined : first;
+  if (mission !== shown) setShown(mission);
 
   useEffect(() => {
     const changed = ({ completed }: { completed: string[] }) => {

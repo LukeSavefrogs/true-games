@@ -149,6 +149,17 @@ test('a completed mission shows with the result, not before, then goes away', as
   await expect(toast).toHaveCount(0);
 });
 
+test('a mission already on the screen stays while another game ends', async ({ browser }) => {
+  const { page, finish, completeMission } = await startOnline<GooseState>(browser, 'goose');
+  const toast = page.locator('.mission-toast');
+  completeMission('master-chess');
+  await expect(toast).toContainText('Scacchi');
+  finish(gooseWin(51, [6, 6]));
+  await noWinnerYet(page);
+  await page.clock.runFor(1000);
+  await expect(toast).toContainText('Scacchi');
+});
+
 test('Board Rent online: the result follows the last roll', async ({ browser }) => {
   const { page, finish } = await startOnline<BoardRentView>(browser, 'boardrent');
   finish((s) => ({
