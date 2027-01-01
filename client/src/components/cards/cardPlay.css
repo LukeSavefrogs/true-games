@@ -1,0 +1,38 @@
+/* Lifting and dragging the cards of the hand (useCardPlay). */
+.card-grab.card-grab {
+  cursor: grab;
+  /* Or a finger would scroll the page instead of dragging. */
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.card-dragged.card-dragged {
+  opacity: 0.35;
+}
+.card-ghost {
+  position: fixed;
+  z-index: 45;
+  pointer-events: none;
+  --card-w: 72px;
+  --rm-w: 72px;
+  transform: translate(-50%, -60%) rotate(4deg);
+  filter: drop-shadow(0 8px 14px rgb(45 40 67 / 0.35));
+}
+/* Where the dragged card can go. */
+.card-drop.card-drop {
+  outline: 3px dashed color-mix(in srgb, var(--gold) 60%, transparent);
+  outline-offset: 2px;
+}
+.card-drop.card-drop.over {
+  outline-style: solid;
+  outline-color: var(--gold);
+}
+.card-play-hint {
+  margin: 0;
+  text-align: center;
+}
+/* Keeps its place, so the hand doesn't move when it comes and goes. */
+.card-play-hint.off {
+  visibility: hidden;
+}
