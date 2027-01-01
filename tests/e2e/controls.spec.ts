@@ -1,4 +1,5 @@
 import { expect, type Page, test } from '@playwright/test';
+import type { BoardRentState } from '@veroplay/shared';
 import { open, ready } from './helpers';
 
 test('from the forgotten password, the login tab goes back to the login', async ({ page }) => {
@@ -11,15 +12,15 @@ test('from the forgotten password, the login tab goes back to the login', async 
 });
 
 /** A game of Board Rent against a CPU, taken to the state wanted. */
-async function boardRent(page: Page, state: object) {
+async function boardRent(page: Page, state: Partial<BoardRentState>) {
   await open(page, '/game/boardrent/cpu');
   await page.getByRole('button', { name: '1 contro 1' }).click();
   await expect(page.getByRole('button', { name: 'Conferma' })).toBeVisible();
   await page.evaluate((changes) => {
     const key = Object.keys(sessionStorage).find((k) => k.endsWith('/state'))!;
-    const now = JSON.parse(sessionStorage.getItem(key)!);
+    const now: BoardRentState = JSON.parse(sessionStorage.getItem(key)!);
     // The order of the players is drawn: here the player always comes first.
-    const start = { players: ['you', 'cpu1'], ready: [true, true], turn: 0, deadline: null };
+    const start: Partial<BoardRentState> = { players: ['you', 'cpu1'], ready: [true, true], turn: 0, deadline: null };
     sessionStorage.setItem(key, JSON.stringify({ ...now, ...start, ...changes }));
   }, state);
   await page.reload();

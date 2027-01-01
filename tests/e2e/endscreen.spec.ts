@@ -1,8 +1,10 @@
 import { expect, test, type Browser, type Page, type WebSocketRoute } from '@playwright/test';
 import type {
   BoardRentView,
-  CheckersCell,
+  CheckersState,
   CheckersView,
+  FarkleState,
+  FarkleView,
   GooseState,
   HabaneroView,
   LudoState,
@@ -24,7 +26,7 @@ async function catchRoom(page: Page) {
     const server = ws.connectToServer();
     server.onMessage((message) => {
       const text = String(message);
-      if (text.startsWith('42["room:update",')) room = JSON.parse(text.slice(2))[1];
+      if (text.startsWith('42["room:update",')) [, room] = JSON.parse(text.slice(2)) as [string, RoomView];
       ws.send(message);
     });
   });
@@ -179,7 +181,7 @@ test('Habanero online: the winner waits for the last Habanero', async ({ browser
     seq: s.seq + 1,
   }));
   await noWinnerYet(page);
-  await expect(page.locator('.status.steady')).not.toHaveClass(/done/);
+  await expect(page.locator('.card-status .done')).toHaveCount(0);
   await endAfter(page, 5000);
   await expect(page.locator('.seat.won')).not.toHaveCount(0);
 });
@@ -250,10 +252,8 @@ test('Italian Checkers on the device: the result waits for the last capture', as
   await cell('c4').click();
   await page.evaluate(({ path, captured }) => {
     const key = Object.keys(sessionStorage).find((k) => sessionStorage.getItem(k)?.includes('"board"'))!;
-    const state = JSON.parse(sessionStorage.getItem(key)!);
-    const board = state.board.map((_: CheckersCell, i: number) =>
-      i === path[0] ? 'w' : captured.includes(i) ? 'b' : null,
-    );
+    const state: CheckersState = JSON.parse(sessionStorage.getItem(key)!);
+    const board = state.board.map((_, i) => (i === path[0] ? 'w' : captured.includes(i) ? 'b' : null));
     sessionStorage.setItem(key, JSON.stringify({ ...state, board, turn: 0 }));
   }, LAST_CAPTURE);
   await page.clock.install();
@@ -272,4 +272,61 @@ test('Italian Checkers on the device: the result waits for the last capture', as
   expect(ms).toBeLessThan(2500);
   await expect(score).toHaveText('1');
   await expect(notice).not.toBeEmpty();
+});
+
+/** Nothing scores: the last player of the final round loses the turn, and the roll ends the game. */
+const FARKLE_ROLL = [2, 2, 3, 4, 6, 6];
+
+const farkleEnd = (s: FarkleView): Partial<FarkleView> => ({
+  banked: [4000, 0],
+  turn: 1,
+  finalBy: 0,
+  phase: 'roll',
+  dice: FARKLE_ROLL,
+  rolls: s.rolls + 1,
+  last: { player: 1, event: 'farkle', points: 0, at: s.rolls + 1 },
+  winners: [0],
+});
+
+for (const watch of [false, true]) {
+  test(`Farkle ${watch ? 'on the spectator screen' : 'online'}: the result waits for the last roll`, async ({
+    browser,
+  }) => {
+    const { page, finish } = await startOnline<FarkleView>(browser, 'farkle', watch);
+    finish(farkleEnd);
+    const ms = await endAfter(page, 5000, page.locator(watch ? '.watch-result' : '.end-screen'));
+    expect(ms).toBeGreaterThanOrEqual(600);
+    expect(ms).toBeLessThan(2000);
+  });
+}
+
+test('Farkle on the device: the result waits for the last roll', async ({ page }) => {
+  await open(page, '/game/farkle/local');
+  await page.getByRole('button', { name: 'Inizia' }).click();
+  // The first roll saves the game.
+  await page.locator('.fk-roll').click();
+  await page.evaluate(() => {
+    const key = Object.keys(sessionStorage).find((k) => sessionStorage.getItem(k)?.includes('"banked"'))!;
+    const state: FarkleState = JSON.parse(sessionStorage.getItem(key)!);
+    const last: Partial<FarkleState> = { banked: [4000, 0], turn: 1, finalBy: 0, phase: 'roll', dice: [], last: null };
+    sessionStorage.setItem(key, JSON.stringify({ ...state, ...last }));
+  });
+  await page.clock.install();
+  await page.reload();
+  const roll = page.locator('.fk-roll');
+  await expect(roll).toBeEnabled();
+  await page.clock.pauseAt(Date.now() + 60_000);
+  await page.evaluate((dice) => {
+    let i = 0;
+    Math.random = () => (dice[i++ % dice.length] - 0.5) / 6;
+  }, FARKLE_ROLL);
+  await roll.dispatchEvent('click');
+  // The score doesn't give the result away during the roll.
+  const score = page.locator('.scoreline b').first();
+  await page.waitForTimeout(300);
+  await expect(score).toHaveCount(0);
+  const ms = await endAfter(page, 5000);
+  expect(ms).toBeGreaterThanOrEqual(600);
+  expect(ms).toBeLessThan(2000);
+  await expect(score).toHaveText('1');
 });

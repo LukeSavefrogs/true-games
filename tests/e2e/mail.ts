@@ -1,7 +1,7 @@
 import { expect } from '@playwright/test';
 import { localUrl, SERVERS } from './servers';
 
-/** An email the server sent, as kept by the mailbox of server.mjs. */
+/** An email the server sent, as kept by the mailbox of server.ts. */
 interface Mail {
   to: string;
   subject: string;

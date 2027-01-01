@@ -23,14 +23,23 @@ export const LooksContext = createContext<readonly BoardRentLook[] | undefined>(
 /** Colour class of a player, as chosen. */
 export const colorClass = (view: BoardRentTableState, player: number) => `p${boardRentLook(view, player).color}`;
 
-/** A player's pawn, as a disc of their colour: with a drawing too, so it doesn't rely on the colour alone. */
+/** A player's pawn, as a figure of their colour on a base: a different drawing each, so it doesn't rely on the colour alone. */
 export function Pawn({ player, look, className = '' }: { player: number; look?: BoardRentLook; className?: string }) {
   const looks = useContext(LooksContext);
   const { pawn, color } = look ?? looks?.[player] ?? { pawn: player, color: player };
-  const Icon = useSkin().pawns[pawn].icon;
+  const { icon: Icon, fill } = useSkin().pawns[pawn];
   return (
     <span className={`br-pawn p${color} ${className}`} aria-hidden>
-      <Icon />
+      <svg viewBox="0 0 40 40">
+        <ellipse className="side" cx="20" cy="34" rx="17" ry="5.5" />
+        <ellipse className="top" cx="20" cy="31.5" rx="17" ry="5.5" />
+        {['edge', 'body', 'lines'].map((layer) => (
+          <g key={layer} className={layer} transform="translate(5 -.5) scale(1.25)">
+            {fill && layer !== 'lines' && <path d={fill} />}
+            <Icon />
+          </g>
+        ))}
+      </svg>
     </span>
   );
 }
@@ -155,8 +164,8 @@ export function BoardRentBoard({ view, pos, name, focus, built, onOpen, children
         // Pawns on the same square sit side by side, in rows of two.
         const here = view.players.flatMap((_, j) => (view.alive[j] && pos[j] === pos[i] ? [j] : []));
         const k = here.indexOf(i);
-        const dx = here.length > 1 ? (k % 2 ? 1.7 : -1.7) : 0;
-        const dy = (Math.floor(k / 2) - (Math.ceil(here.length / 2) - 1) / 2) * 3.2;
+        const dx = here.length > 1 ? (k % 2 ? 1.9 : -1.9) : 0;
+        const dy = (Math.floor(k / 2) - (Math.ceil(here.length / 2) - 1) / 2) * 3.6;
         return (
           <span
             key={id}

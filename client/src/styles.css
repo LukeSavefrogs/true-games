@@ -625,14 +625,14 @@ h2,
 .section-card.mode {
   flex: 1;
   justify-content: center;
-  gap: 0.3rem;
-  padding: 0.7rem 0;
+  /* No padding: on a phone two of these must fit in the height of one section. */
+  gap: 0.2rem;
   background: light-dark(var(--ink), #443c5e);
   color: #fffdf9;
 }
 .section-card.mode svg {
-  width: 1.7rem;
-  height: 1.7rem;
+  width: 1.5rem;
+  height: 1.5rem;
   margin: 0 1rem;
   color: #f2d28a;
 }
@@ -3516,6 +3516,11 @@ main:has(.reactions):not(:has(.game-bar)) {
 }
 .presence-online {
   color: var(--ok);
+}
+/* Hollow, to tell it from "In a game" without a new color. */
+.presence-away .presence-dot {
+  background: none;
+  border: 2px solid var(--ok);
 }
 .presence-playing .presence-dot {
   background: var(--gold);

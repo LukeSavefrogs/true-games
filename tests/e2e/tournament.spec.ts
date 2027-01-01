@@ -5,6 +5,19 @@ test('tournament: a way back to the bracket, and leaving it lets you play elsewh
   test.setTimeout(120_000);
   const player = async (name: string, path: string) => {
     const page = await (await browser.newContext()).newPage();
+    // A "back" that lands at the worst moment, right after the next page opens: it must not undo it.
+    await page.addInitScript(() => {
+      const back = history.back.bind(history);
+      history.back = () => {
+        const { href } = location;
+        const start = Date.now();
+        const timer = setInterval(() => {
+          if (location.href === href && Date.now() - start < 300) return;
+          clearInterval(timer);
+          back();
+        }, 1);
+      };
+    });
     await open(page, path);
     await page.getByRole('textbox').first().fill(name);
     return page;
@@ -27,8 +40,10 @@ test('tournament: a way back to the bracket, and leaving it lets you play elsewh
   let bye: Page | undefined;
   await expect
     .poll(async () => {
-      for (const page of pages) if (await page.getByText(waiting).isVisible()) bye = page;
-      return !!bye && pages.filter((p) => !p.url().endsWith(hub)).length === 4;
+      // Everyone waits there for a moment: only once the others are gone.
+      const here = pages.filter((p) => p.url().endsWith(hub));
+      bye = here[0];
+      return here.length === 2 && (await bye.getByText(waiting).isVisible());
     })
     .toBe(true);
   const page = bye!;
@@ -74,4 +89,7 @@ test('tournament: a way back to the bracket, and leaving it lets you play elsewh
   await open(reopened, '/friends');
   await reopened.getByRole('link', { name: 'Vai al tabellone' }).click();
   await expect(reopened.getByText(waiting)).toBeVisible();
+
+  // The other two are still in their semifinal: nothing took them back to the last match.
+  for (const p of others.filter((o) => o !== winner)) await expect(p.getByText(/^Tocca a /)).toBeVisible();
 });

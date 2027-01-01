@@ -7,6 +7,24 @@ const pushGuard = () => history.pushState({ ...(history.state as object | null),
 
 /** The "back" taken on arrival hasn't landed yet (it must not count as the player's). */
 let arriving = false;
+/** What waits for that "back". */
+let waiting: (() => void)[] = [];
+
+/**
+ * Runs `go`, which changes page by itself (not on a tap), once no "back" of
+ * the guard is on its way: landing later, it would undo the change.
+ */
+export function afterBack(go: () => void) {
+  if (arriving) waiting.push(go);
+  else go();
+}
+
+function landed() {
+  arriving = false;
+  const ready = waiting;
+  waiting = [];
+  for (const go of ready) go();
+}
 
 /**
  * While `on`, the browser's back button calls `onBack` instead of leaving
@@ -37,7 +55,7 @@ export function useBackGuard(on: boolean, path: string, onBack: () => void) {
     if (was.current && !on && guarded()) {
       arriving = true;
       // Once every listener of this "back" has run (microtasks run between them).
-      addEventListener('popstate', () => setTimeout(() => void (arriving = false)), { once: true });
+      addEventListener('popstate', () => setTimeout(landed), { once: true });
       history.back();
     }
     was.current = on;

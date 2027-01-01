@@ -1,4 +1,5 @@
 import { expect, type Page, test } from '@playwright/test';
+import type { BlocksLevel, BlocksState } from '@veroplay/shared';
 import { open, ready } from './helpers';
 
 /** Starts a game with a stopped clock, so pieces fall only when the test wants. */
@@ -83,7 +84,10 @@ test('Block Rain: leaving halfway keeps a new record and sends it once', async (
       return sent.size;
     })
     .toBe(1);
-  const best = await page.evaluate(() => JSON.parse(localStorage.getItem('veroplay:blocks-best')!).easy);
+  const best = await page.evaluate(() => {
+    const saved: Partial<Record<BlocksLevel, number>> = JSON.parse(localStorage.getItem('veroplay:blocks-best')!);
+    return saved.easy;
+  });
   expect(best).toBeGreaterThan(0);
 });
 
@@ -105,12 +109,12 @@ for (const controls of ['Swipe', 'Tasti'] as const) {
 }
 
 /** One hard drop away from completing the bottom row, with 9 lines done. */
-async function almostLine(page: Page, more: object = {}) {
+async function almostLine(page: Page, more: Partial<BlocksState> = {}) {
   await start(page);
   await page.getByRole('button', { name: 'Pausa' }).click();
   await page.evaluate((more) => {
     const key = Object.keys(sessionStorage).find((k) => k.endsWith('game/state'))!;
-    const s = JSON.parse(sessionStorage.getItem(key)!);
+    const s: BlocksState = JSON.parse(sessionStorage.getItem(key)!);
     s.board[s.board.length - 1] = [1, 1, 1, 0, 0, 0, 0, 1, 1, 1];
     s.piece = { kind: 'I', rot: 0, x: 3, y: 1 };
     s.queue = ['T', ...s.queue];

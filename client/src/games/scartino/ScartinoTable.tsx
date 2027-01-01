@@ -14,6 +14,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Seats } from '../../components/Seats';
 import { FLIGHT, SCARTINO, TURN_GAP_MS } from '../../components/cards/timing';
 import { useTurnGap } from '../../components/cards/useTurnGap';
+import { CardStatus } from '../../components/cards/CardStatus';
 import { CardMotion, type ExtraFlight } from '../../components/cards/CardMotion';
 import { TurnBanner } from '../../components/TurnBanner';
 import { tr } from '../../i18n';
@@ -35,10 +36,12 @@ interface Props {
   /** The "you" player, for second-person messages and the banner. */
   you?: PlayerId | null;
   onMove: (move: ScartinoMove) => void;
+  /** About the match, for the list of the players. */
+  info?: ReactNode;
 }
 
 /** Scartino table: shared by local and online games. */
-export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
+export function ScartinoTable({ view: v, name, canAct, you, onMove, info }: Props) {
   // Wild card waiting for a color (normal or twin play).
   const [picking, setPicking] = useState<{ id: number; twin: boolean } | null>(null);
   const me = v.me;
@@ -70,7 +73,6 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
   const canDraw = mine && !settling && scartinoCanDraw(v);
   const current = v.winner === null ? v.players[v.turn] : null;
   const isYou = (i: number) => you != null && v.players[i] === you;
-  const who = (i: number) => (isYou(i) ? t`You` : name(v.players[i]));
   /** Second-person text for "you", third-person (with `{name}`) for the others. */
   const say = (
     i: number,
@@ -163,7 +165,8 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
     }
   }
 
-  let status: ReactNode;
+  // Whose turn it is, the players say: here only what you can do.
+  let status: ReactNode = null;
   if (v.winner !== null) {
     status = (
       <>
@@ -171,19 +174,15 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
       </>
     );
   } else if (myTurn) {
-    const lead = isYou(me) ? t`Your turn` : name(v.players[me]);
     const card = v.top.face === 'draw2' ? t`a Draw 2` : t`a +4`;
     status =
       v.pending > 0
-        ? t`${lead}: answer with ${card} or draw ${ph({ n: v.pending })}`
+        ? t`Answer with ${ph({ card })} or draw ${ph({ n: v.pending })}`
         : v.drawn !== null
-          ? t`${lead}: play the card you drew or pass`
+          ? t`Play the card you drew or pass`
           : playable.length
-            ? t`${lead}: discard a card`
-            : t`${lead}: draw a card`;
-  } else {
-    // Also your own turn during the pause before it.
-    status = isYou(v.turn) ? t`Your turn` : t`${ph({ name: who(v.turn) })}'s turn…`;
+            ? t`Discard a card`
+            : t`Draw a card`;
   }
 
   const hand = [...shownHand].sort((a, b) => sortKey(a) - sortKey(b));
@@ -247,11 +246,13 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
         }))}
         name={name}
         you={you}
+        info={info}
+        order={{ turn: v.turn, direction: v.direction, over: v.winner !== null }}
       />
 
       {rules.length > 0 && <p className="sc-rules">{t`Rules: ${ph({ rules: rules.join(' · ') })}`}</p>}
 
-      <p className={`status with-icon steady ${v.winner !== null ? 'done' : ''}`}>{status}</p>
+      <CardStatus status={status} notes={note ? [note] : []} seq={v.seq} done={v.winner !== null} />
 
       <div
         className="sc-table turn-halo"
@@ -280,13 +281,7 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove }: Props) {
             <ColorShape color={v.color} /> {tr(COLOR_NAMES[v.color])}
           </span>
         </div>
-        <div className={`sc-direction ${v.direction === 1 ? 'cw' : 'ccw'}`} title={t`Direction of play`}>
-          <Spin size={22} />
-          <span>{v.direction === 1 ? t`clockwise` : t`anticlockwise`}</span>
-        </div>
       </div>
-
-      <p className="sc-note with-icon">{note}</p>
 
       <div className="sc-actions">
         {canCall && (

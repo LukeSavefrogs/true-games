@@ -26,7 +26,6 @@ import {
   Droplets,
   Fish,
   Flag,
-  Flame,
   FlaskConical,
   Gem,
   Ghost,
@@ -112,8 +111,8 @@ import {
   Trattoria,
 } from './ItalyIcons';
 import { AperitivoScene, FountainScene, HillsScene, TownStamp, TrafficScene } from './ItalyScene';
-import { CakeCastle, CandyArch, ChocolateCoin, CocoaCup, GlassCase } from './SweetArt';
-import { CreamPuff, Cupcake, Macaron, RollingPin, Teaspoon, WeddingCake, Whisk } from './SweetIcons';
+import { BurntCake, CakeCastle, CandyArch, ChocolateDrop, CocoaCup, GlassCase, ShopStamp } from './SweetArt';
+import { CreamPuff, Cupcake, CupcakeShop, Macaron, RollingPin, Teaspoon, WeddingCake, Whisk } from './SweetIcons';
 import {
   BulletTrain,
   BulletTrainFront,
@@ -176,7 +175,8 @@ interface Words {
 interface Look {
   /** On the table and on its windows, for the colours. */
   className: string;
-  pawns: readonly { icon: GameIcon; name: () => string }[];
+  /** `fill` is a path to colour too, where the lines of the icon leave the figure open. */
+  pawns: readonly { icon: GameIcon; name: () => string; fill?: string }[];
   house: GameIcon;
   hotel: GameIcon;
   decks: Record<BoardRentDeck, GameIcon>;
@@ -242,7 +242,7 @@ const classic = skin('classic', {
   pawns: [
     { icon: Cat, name: () => t`Cat` },
     { icon: Car, name: () => t`Car` },
-    { icon: Dog, name: () => t`Dog` },
+    { icon: Dog, name: () => t`Dog`, fill: 'M10 5.3a8 8 0 0 1 4 0l5.5 6.2h-15z' },
     { icon: Bird, name: () => t`Bird` },
     { icon: Sailboat, name: () => t`Boat` },
     { icon: Rabbit, name: () => t`Bunny` },
@@ -308,7 +308,7 @@ const SWEETS_SQUARES: Partial<Record<number, GameIcon>> = {
   20: CocoaCup,
   25: Motorbike,
   28: Candy,
-  30: Flame,
+  30: BurntCake,
   35: ShoppingCart,
   38: ReceiptText,
 };
@@ -325,12 +325,13 @@ const sweets = skin('sweets', {
     { icon: CakeSlice, name: () => t`Slice of cake` },
     { icon: CreamPuff, name: () => t`Cream puff` },
   ],
-  house: Cupcake,
+  house: CupcakeShop,
   hotel: WeddingCake,
   decks: { chance: Cupcake, chest: BookHeart },
   square: (at) => SWEETS_SQUARES[at] ?? null,
   jail: GlassCase,
   scene: <CakeCastle />,
+  stamp: () => <ShopStamp />,
   sounds: {
     buy: { name: 'sweetsBell' },
     salary: { name: 'sweetsOven' },
@@ -345,10 +346,10 @@ const sweets = skin('sweets', {
   price: (amount) => (
     <span className="br-drops">
       {amount}
-      <ChocolateCoin />
+      <ChocolateDrop />
     </span>
   ),
-  coin: <ChocolateCoin size={16} />,
+  coin: <ChocolateDrop size={16} />,
   words: {
     level: (level) =>
       level === BOARD_RENT_HOTEL

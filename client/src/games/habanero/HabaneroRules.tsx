@@ -59,7 +59,7 @@ export function HabaneroRules() {
                   <b>{tr(CARDS[kind].name)}</b>: {tr(CARDS[kind].text)}
                   {kind === 'peek' && ` ${t`Only you see them, in the same order (${peek} cards).`}`}
                   {kind === 'taste' &&
-                    ` ${t`If it was played on you, the turns add up: the next player plays 2 more.`}`}
+                    ` ${t`If you still had turns to play, they add up: the next player plays 2 more.`}`}
                   {kind === 'spit' &&
                     ` ${t`It's played outside your turn too, in the 3 seconds after the card: if all the others let it pass, it takes effect at once. A Spit also cancels another Spit and starts the 3 seconds again. It doesn't stop Habanero and Milk.`}`}
                 </span>
@@ -80,7 +80,7 @@ export function HabaneroRules() {
                 <span>
                   <b>{tr(CARDS[kind].name)}</b>: {tr(CARDS[kind].text)}
                   {kind === 'flame' &&
-                    ` ${t`Whoever gets it can draw, cancel it with a Spit or raise with another High Flame: they choose another player, who has to draw 2 more cards. If the raise is cancelled, the flame goes back to whoever raised.`}`}
+                    ` ${t`The turns add up with the ones you still had, from You Taste It too. Then play goes on from the player you chose.`}`}
                   {kind === 'hand' && ` ${t`If they don't have it, nothing happens.`}`}
                   {kind === 'garlic' && ` ${t`The discarded cards have no effect.`}`}
                 </span>

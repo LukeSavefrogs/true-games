@@ -31,5 +31,24 @@ export function unavailableHoldMs(value = process.env.UNAVAILABLE_HOLD_MINUTES):
   return minutes * 60_000;
 }
 
+const MAX_BACKGROUND_SECONDS = 24 * 60 * 60;
+
+/** A time in the background, read in seconds from the variable `name`, in ms. */
+function backgroundMs(name: string, value: string | undefined, fallback: number): number {
+  const seconds = value?.trim() ? Number(value) : fallback;
+  if (!(seconds >= 1 && seconds <= MAX_BACKGROUND_SECONDS)) {
+    throw new Error(`Invalid ${name}: "${value}" (allowed values: 1 to ${MAX_BACKGROUND_SECONDS})`);
+  }
+  return seconds * 1000;
+}
+
+/** How long the site can stay in the background before the player shows as away (AWAY_AFTER_SECONDS), in ms. */
+export const awayAfterMs = (value = process.env.AWAY_AFTER_SECONDS) =>
+  backgroundMs('AWAY_AFTER_SECONDS', value, 5 * 60);
+
+/** Same, before they show as offline (OFFLINE_AFTER_SECONDS), in ms. */
+export const offlineAfterMs = (value = process.env.OFFLINE_AFTER_SECONDS) =>
+  backgroundMs('OFFLINE_AFTER_SECONDS', value, 30 * 60);
+
 export const ENVIRONMENT = detect();
 export const isPreview = ENVIRONMENT === 'preview';

@@ -81,6 +81,8 @@ Sin él, el workflow solo borra los deployments. El token caduca: renuévalo cua
 | `PUSH_SUBJECT` | Contacto para los servicios push de los navegadores: `mailto:tu@example.com` o la dirección del sitio (predeterminado: `MAIL_APP_URL` si empieza por `https://`) |
 | `ENVIRONMENT` | `production` (por defecto) o `preview`; las vistas previas siempre son `preview` |
 | `UNAVAILABLE_HOLD_MINUTES` | Cuántos minutos sigue activo **No disponible** cuando un jugador pierde la conexión sin cerrar el sitio, de `0` (se apaga enseguida) a `1440` (por defecto: `30`) |
+| `AWAY_AFTER_SECONDS` | Después de cuántos segundos en segundo plano, en todos los dispositivos, un jugador aparece como **Ausente**, de `1` a `86400` (por defecto: `300`) |
+| `OFFLINE_AFTER_SECONDS` | Después de cuántos segundos en segundo plano aparece como **Desconectado**, de `1` a `86400` (por defecto: `1800`) |
 | `VITE_DISCORD_URL` | Invitación al servidor de Discord (`https://discord.gg/...`): muestra un botón de Discord en la barra superior. Se lee al crear la imagen (`docker build --build-arg`; Render la pasa solo). Si falta: ningún botón |
 
 ## Actualizaciones de la app

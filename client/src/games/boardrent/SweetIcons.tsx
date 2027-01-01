@@ -4,11 +4,12 @@ import { icon, path } from './themeIcon';
  * The sweets Lucide doesn't have, drawn in the same way.
  */
 
+const lean = 'rotate(45 12 12)';
 export const Whisk = icon(
   'whisk',
-  path('m3 21 6-6'),
-  path('M9 15C7 9 12 3 18 3c2 0 3 1 3 3 0 6-6 11-12 9z'),
-  path('M9 15c1-5 5-9 11-11'),
+  ['ellipse', { cx: 12, cy: 8, rx: 5.2, ry: 7, transform: lean }],
+  ['ellipse', { cx: 12, cy: 8, rx: 1.8, ry: 7, transform: lean }],
+  ['rect', { x: 10.6, y: 15, width: 2.8, height: 8, rx: 1.4, transform: lean }],
 );
 
 const tilt = 'rotate(-45 12 12)';
@@ -44,5 +45,43 @@ export const CreamPuff = icon(
   path('M4 16c1 3 4 4 8 4s7-1 8-4z'),
 );
 
-/** Three tiers. */
-export const WeddingCake = icon('wedding-cake', path('M3 16h18v5H3zM6 11h12v5H6zM9 6h6v5H9z'), path('M12 6V3'));
+/** The pale edge around a building, so it stands out on every colour. */
+const HALO = { fill: '#fffaf2', stroke: '#fffaf2', strokeWidth: 4.5 };
+
+/** The house: a cupcake in its pleated paper, with a glint on the icing that moves (boardrent.css). */
+export const CupcakeShop = icon(
+  'cupcake-shop',
+  ['path', { d: 'M4.5 13 7 22h10l2.5-9c3-1 2.5-5-.5-5.5C18 3 15 2 12 1.5 9 2 6 3 5 7.5 2 8 1.5 12 4.5 13z', ...HALO }],
+  ['path', { d: 'M5 13h14l-2.2 9H7.2z', fill: '#d99b43', strokeWidth: 1.4 }],
+  ['path', { d: 'm9.3 14 .7 7.5M14.7 14l-.7 7.5M12 14v7.5', stroke: '#fff3d6', strokeWidth: 1.3 }],
+  [
+    'path',
+    {
+      d: 'M4.8 14C1.5 14 1.5 9.5 4.8 9 4.8 6 7.5 5.5 8.5 5 9 3.5 11 3.5 12 2c1 1.5 3 1.5 3.5 3 1 .5 3.7 1 3.7 4 3.3.5 3.3 5 0 5z',
+      fill: '#e88ca5',
+      strokeWidth: 1.4,
+    },
+  ],
+  ['path', { d: 'M8 9.5q4 2 8.5-.5', stroke: '#c4607d', strokeWidth: 1.2 }],
+  ['path', { d: 'M12 2h.01', stroke: '#c24d5c', strokeWidth: 3.6 }],
+  ['path', { d: 'M6 11.5c0-1.8 1-2.5 2.5-3', stroke: '#fff', strokeWidth: 1.7, className: 'sw-glint' }],
+);
+
+/** The hotel: a wedding cake with three tiers of icing. */
+export const WeddingCake = icon(
+  'wedding-cake',
+  ['path', { d: 'M12 1 9 5v4H6v6H3v5H1v2h22v-2h-2v-5h-3V9h-3V5z', ...HALO }],
+  ['path', { d: 'M3 15h18v6H3z', fill: '#fbd3dc', strokeWidth: 1.3 }],
+  ['path', { d: 'M6 9.5h12V15H6z', fill: '#fffaf2', strokeWidth: 1.3 }],
+  ['path', { d: 'M9 5h6v4.5H9z', fill: '#fbd3dc', strokeWidth: 1.3 }],
+  [
+    'path',
+    {
+      d: 'M4 16.2q1.6 2.6 3.2 0 1.6 2.6 3.2 0 1.6 2.6 3.2 0 1.6 2.6 3.2 0 1.6 2.6 3.2 0M7 10.7q1.7 2.4 3.3 0 1.7 2.4 3.4 0 1.7 2.4 3.3 0',
+      stroke: '#d99b43',
+      strokeWidth: 1.4,
+    },
+  ],
+  ['path', { d: 'M1.5 21.5h21', stroke: '#d99b43', strokeWidth: 2.2 }],
+  ['path', { d: 'M12 5 9.8 2.8A1.5 1.5 0 0 1 12 1a1.5 1.5 0 0 1 2.2 1.8z', fill: '#c24d5c', strokeWidth: 1 }],
+);
