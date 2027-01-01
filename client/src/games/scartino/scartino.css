@@ -406,6 +406,15 @@ button.sc-card:disabled {
   transform: translateY(calc(var(--y) - 22px)) rotate(var(--r));
   z-index: 2;
 }
+.sc-fan .sc-card.lifted.lifted {
+  transform: translateY(calc(var(--y) - 30px)) rotate(var(--r));
+  outline-color: var(--accent);
+  z-index: 3;
+}
+/* A finger moving sideways still scrolls the hand; upwards it drags the card. */
+.sc-fan .sc-card.card-grab {
+  touch-action: pan-x;
+}
 .sc-fan .sc-card.dim {
   filter: saturate(0.5) brightness(0.8);
 }

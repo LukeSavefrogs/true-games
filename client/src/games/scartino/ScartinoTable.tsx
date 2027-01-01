@@ -15,6 +15,7 @@ import { Seats } from '../../components/Seats';
 import { FLIGHT, SCARTINO, TURN_GAP_MS } from '../../components/cards/timing';
 import { useTurnGap } from '../../components/cards/useTurnGap';
 import { CardStatus } from '../../components/cards/CardStatus';
+import { DragGhost, PlayHint, useCardPlay } from '../../components/cards/useCardPlay';
 import { CardMotion, type ExtraFlight } from '../../components/cards/CardMotion';
 import { TurnBanner } from '../../components/TurnBanner';
 import { tr } from '../../i18n';
@@ -88,6 +89,19 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove, info }: Prop
     if (card.color === null) setPicking({ id: card.id, twin });
     else onMove({ type: twin ? 'twin' : 'play', card: card.id });
   }
+
+  const playId = (id: number) => {
+    const card = v.hand.find((c) => c.id === id);
+    if (card) play(card);
+  };
+  const cards = useCardPlay<number, 'table'>({
+    canPlay: (id) => playable.includes(id) || twins.includes(id),
+    situation: `${v.turn}|${v.top.id}|${v.drawn}|${me}`,
+    play: playId,
+    resolve: (el) => (el.closest('.sc-table') ? 'table' : null),
+    drop: (_, id) => playId(id),
+  });
+  const dragged = cards.drag && v.hand.find((c) => c.id === cards.drag?.item);
 
   // Message about the last move.
   let note: ReactNode = '';
@@ -255,7 +269,8 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove, info }: Prop
       <CardStatus status={status} notes={note ? [note] : []} seq={v.seq} done={v.winner !== null} />
 
       <div
-        className="sc-table turn-halo"
+        className={`sc-table turn-halo ${cards.tableClass}`}
+        {...cards.tableEvents}
         style={{ ['--turn-color' as string]: current ? seatColor(v.turn) : undefined }}
       >
         <Button
@@ -319,8 +334,8 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove, info }: Prop
                   tracked
                   playable={ok || twin}
                   dim={myTurn && !ok && !twin}
-                  onClick={mine ? () => play(c) : undefined}
-                  className={`${c.id === v.drawn ? 'drawn' : ''} ${twin ? 'twin' : ''}`}
+                  {...(mine ? cards.cardEvents(c.id) : {})}
+                  className={`${c.id === v.drawn ? 'drawn' : ''} ${twin ? 'twin' : ''} ${cards.cardClass(c.id)}`}
                   style={{
                     ['--r' as string]: `${(i - mid) * tilt}deg`,
                     ['--y' as string]: `${Math.abs(i - mid) * tilt * 1.2}px`,
@@ -330,6 +345,15 @@ export function ScartinoTable({ view: v, name, canAct, you, onMove, info }: Prop
             })}
           </div>
         </div>
+      )}
+
+      {me >= 0 && v.winner === null && (
+        <PlayHint show={cards.lifted === null && (playable.length > 0 || twins.length > 0)} />
+      )}
+      {cards.drag && dragged && (
+        <DragGhost at={cards.drag}>
+          <CardFace card={dragged} />
+        </DragGhost>
       )}
 
       {picking !== null && (

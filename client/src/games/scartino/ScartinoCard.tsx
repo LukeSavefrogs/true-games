@@ -1,7 +1,7 @@
 import { t, ph, msg } from '@lingui/core/macro';
 import type { ScartinoCard as Card } from '@veroplay/shared';
 import { Ban, Palette, Repeat2 } from 'lucide-react';
-import type { CSSProperties, ReactNode } from 'react';
+import type { CSSProperties, PointerEventHandler, ReactNode } from 'react';
 import { tr } from '../../i18n';
 import { Button } from '../../components/ui/Button';
 import './scartino.css';
@@ -73,13 +73,24 @@ interface Props {
   playable?: boolean;
   dim?: boolean;
   onClick?: () => void;
+  onPointerDown?: PointerEventHandler;
   className?: string;
   style?: CSSProperties;
   /** Animated when it moves (CardMotion). */
   tracked?: boolean;
 }
 
-export function CardFace({ card, chosen, playable, dim, onClick, className = '', style, tracked }: Props) {
+export function CardFace({
+  card,
+  chosen,
+  playable,
+  dim,
+  onClick,
+  onPointerDown,
+  className = '',
+  style,
+  tracked,
+}: Props) {
   const key = tracked ? `${card.id}` : undefined;
   const wild = card.color === null;
   const cls = `sc-card ${wild ? 'wild' : `k${card.color}`} ${playable ? 'playable' : ''} ${dim ? 'dim' : ''} ${className}`;
@@ -102,7 +113,14 @@ export function CardFace({ card, chosen, playable, dim, onClick, className = '',
   );
   if (onClick) {
     return (
-      <Button className={cls} style={style} onClick={onClick} aria-label={cardName(card)} data-card={key}>
+      <Button
+        className={cls}
+        style={style}
+        onClick={onClick}
+        onPointerDown={onPointerDown}
+        aria-label={cardName(card)}
+        data-card={key}
+      >
         {inner}
       </Button>
     );
