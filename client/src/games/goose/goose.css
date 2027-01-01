@@ -101,7 +101,7 @@
 .goose-cell.k-start > path {
   fill: color-mix(in srgb, var(--mint) 60%, var(--goose-plain));
 }
-/* The goose the pawn has stopped on, before it goes on. */
+/* The special square the pawn has stopped on, before it goes on. */
 .goose-cell.stop > path {
   animation: goose-stop 0.65s ease-in-out infinite;
 }

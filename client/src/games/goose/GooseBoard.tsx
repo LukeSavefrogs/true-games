@@ -23,7 +23,7 @@ import {
   SkullIcon,
   WellIcon,
 } from './GooseIcons';
-import { GOOSE_DICE_MS, GOOSE_JUMP_MS, GOOSE_PAUSE_MS, GOOSE_STEP_MS, geeseReached, stopsOnGoose } from './timing';
+import { GOOSE_DICE_MS, GOOSE_PAUSE_MS, GOOSE_STEP_MS, effectsReached, stopsOnEffect } from './timing';
 import './goose.css';
 
 const ICONS: Partial<Record<GooseKind, ComponentType<SVGProps<SVGSVGElement>>>> = {
@@ -96,8 +96,9 @@ function gooseCaption(kind: Exclude<GooseKind, 'ladder'>): string {
 
 /**
  * Plays the last move: the dice tumble, then the pawn walks square by
- * square (jumps glide), with a stop on each goose it lands on. Returns where
- * each pawn is shown meanwhile, the geese reached and the one it is stopped on.
+ * square (jumps glide), with a stop on each special square it lands on.
+ * Returns where each pawn is shown meanwhile, the effects reached and the
+ * square it is stopped on.
  */
 export function useGooseAnimation(state: GooseState) {
   const [seen, setSeen] = useState({ rolls: state.rolls, step: Number.POSITIVE_INFINITY });
@@ -117,7 +118,7 @@ export function useGooseAnimation(state: GooseState) {
   }, [fresh, rolling, state.rolls]);
 
   const walking = !fresh && seen.step < path.length;
-  const stopped = walking && stopsOnGoose(state.last!, seen.step);
+  const stopped = walking && stopsOnEffect(state.last!, seen.step);
   useEffect(() => {
     if (!walking) return;
     const prev = seen.step === 0 ? state.last!.from : path[seen.step - 1];
@@ -127,7 +128,7 @@ export function useGooseAnimation(state: GooseState) {
         playSound(jump ? 'swish' : 'step', 0, jump ? 0.7 : 0.5);
         setSeen((s) => ({ ...s, step: s.step + 1 }));
       },
-      seen.step === 0 ? 0 : stopped ? GOOSE_PAUSE_MS : jump ? GOOSE_JUMP_MS : GOOSE_STEP_MS,
+      seen.step === 0 ? 0 : stopped ? GOOSE_PAUSE_MS : GOOSE_STEP_MS,
     );
     return () => clearTimeout(id);
   }, [walking, stopped, seen, path, state.last]);
@@ -137,8 +138,8 @@ export function useGooseAnimation(state: GooseState) {
     if (!last || i !== last.player || !(rolling || walking)) return p;
     return rolling || seen.step === 0 ? last.from : path[seen.step - 1];
   });
-  const geese = walking ? geeseReached(state.last!, seen.step) : 0;
-  return { rolling, walking, shown, geese, stop: stopped ? path[seen.step - 1] : null };
+  const reached = walking ? effectsReached(state.last!, seen.step) : [];
+  return { rolling, walking, shown, reached, stop: stopped ? path[seen.step - 1] : null };
 }
 
 /** A small paper ribbon with the name of a special square. */
@@ -193,7 +194,7 @@ interface Props {
   state: GooseState;
   /** Square shown for each pawn (during the animation). */
   shown: number[];
-  /** Goose the walking pawn is stopped on, null for none. */
+  /** Special square the walking pawn is stopped on, null for none. */
   stop: number | null;
   /** Pawn to highlight (whose turn it is), null for none. */
   active: number | null;

@@ -34,7 +34,7 @@ function effectText(e: GooseEffect, name: (i: number) => string): string {
 
 /** Board, dice and messages: shared by local and online games. */
 export function GooseTable({ state, name, controls, you, onMove, onBusy }: Props) {
-  const { rolling, walking, shown, geese, stop } = useGooseAnimation(state);
+  const { rolling, walking, shown, reached, stop } = useGooseAnimation(state);
   const busy = rolling || walking;
   useReportBusy(busy, onBusy);
   const tumble = useTumble(rolling, 2);
@@ -84,10 +84,8 @@ export function GooseTable({ state, name, controls, you, onMove, onBusy }: Props
     for (const i of last.skipped) notes.push(t`${ph({ name: nameOf(i) })} misses a turn`);
   }
 
-  // While it walks, only the geese reached so far: they explain the extra squares.
-  if (last && walking) {
-    for (const e of last.effects.filter((x) => x.kind === 'goose').slice(0, geese)) notes.push(effectText(e, nameOf));
-  }
+  // While it walks, only the squares reached so far: they explain why it goes on.
+  for (const e of reached) notes.push(effectText(e, nameOf));
 
   const dice = rolling ? tumble : (last?.dice ?? [1, 1]);
   const canRoll = mine && !busy;
