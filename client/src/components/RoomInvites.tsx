@@ -107,7 +107,7 @@ export function RoomInvites({ room }: { room: RoomView }) {
                         <b>{f.name}</b>
                         <span className="person-status">
                           <PresenceTag status={f.status} />
-                          {f.status === 'offline' && f.notifiable && <NotifiableTag />}
+                          {(f.status === 'offline' || f.status === 'away') && f.notifiable && <NotifiableTag />}
                         </span>
                       </span>
                       <span className="person-actions">

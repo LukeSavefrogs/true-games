@@ -47,6 +47,8 @@ Before deploying, the workflow asks the site how many players are in an online g
 
 Games survive a deploy anyway: the old server saves the rooms and the new one restores them. Players only see a short pause ("Server update").
 
+If a change makes the saved rooms unreadable (e.g. you rename a game or a card), raise `SNAPSHOT_VERSION` in `server/src/lobby.ts`. The rooms of the old server are then dropped, and their players find **Room not found**. If you forget, the new server still drops the rooms it finds it can't read, one by one, and logs `Dropped the saved room`. It can't notice every problem, so don't rely on it.
+
 `GET /api/online` gives these numbers to anyone, with no names:
 
 ```json
@@ -79,6 +81,8 @@ Without it, the workflow deletes only the deployments. The token expires: renew 
 | `PUSH_SUBJECT` | Contact for the browsers' push services: `mailto:you@example.com` or the site's address (default: `MAIL_APP_URL` if it starts with `https://`) |
 | `ENVIRONMENT` | `production` (default) or `preview`; previews are always `preview` |
 | `UNAVAILABLE_HOLD_MINUTES` | How many minutes **Unavailable** stays on after a player loses the connection without closing the site, from `0` (off at once) to `1440` (default: `30`) |
+| `AWAY_AFTER_SECONDS` | After how many seconds in the background, on every device, a player shows as **Away**, from `1` to `86400` (default: `300`) |
+| `OFFLINE_AFTER_SECONDS` | After how many seconds in the background they show as **Offline**, from `1` to `86400` (default: `1800`) |
 | `VITE_DISCORD_URL` | Invite to the Discord server (`https://discord.gg/...`): shows a Discord button in the top bar. Read when the image is built (`docker build --build-arg`; Render passes it on its own). Unset: no button |
 
 ## App updates

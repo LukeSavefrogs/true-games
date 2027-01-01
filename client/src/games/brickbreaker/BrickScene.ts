@@ -47,6 +47,8 @@ const RESIZE_MS = 280;
 const CRUMBLE_MS = 620;
 const CRUMBLE_FALL = 85;
 const DUST_SIZE = 16;
+/** The paddle blinks when it is about to go back to normal, as in Tennis. */
+const BLINK_MS = 2000;
 /** Between two sparks behind a ball on fire. */
 const SPARK_MS = 35;
 /** Between the dots of the assisted aim. */
@@ -250,6 +252,13 @@ class BrickScene extends Scene {
       });
     }
     this.movePaddle(this.paddle.x);
+  }
+
+  /** Warns that a longer or shorter paddle is about to end. A frozen one stays faded. */
+  private blink() {
+    if (this.frozenUntil) return;
+    const ending = this.size !== 'normal' && this.sizeUntil - this.clock < BLINK_MS;
+    this.paddle.setAlpha(ending && Math.floor(this.clock / 160) % 2 ? 0.55 : 1);
   }
 
   private setFrozen(frozen: boolean) {
@@ -499,6 +508,7 @@ class BrickScene extends Scene {
     if (this.size !== 'normal' && this.sizeUntil <= this.clock) this.setSize('normal');
     if (this.paceUntil <= this.clock) this.pace = 'normal';
     if (this.frozenUntil && this.frozenUntil <= this.clock) this.setFrozen(false);
+    this.blink();
     if (this.fireUntil && this.fireUntil <= this.clock) this.setFire(false);
     if (this.steering && !this.frozenUntil) this.movePaddle(this.paddle.x + this.steering * KEY_SPEED * delta);
 

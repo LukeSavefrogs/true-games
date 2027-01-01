@@ -75,6 +75,10 @@
   color: var(--muted);
   font-size: 0.85rem;
 }
+.seats-info .scoreline {
+  justify-content: flex-start;
+  gap: 0 0.9rem;
+}
 .seat-label {
   display: inline-flex;
   align-items: center;
@@ -173,10 +177,23 @@
   grid-row: span 2;
   align-self: center;
 }
-/* What is beside the name and the figure, at the end of their line. */
+/* On the edges of the cell, so the name keeps its room. */
+.seat.cell > :is(.seat-tag, .seat-next, .lucide) {
+  position: absolute;
+  right: 0.5em;
+}
 .seat.cell > :is(.seat-tag, .lucide) {
-  grid-area: 1 / 2;
-  justify-self: end;
+  top: -1.2em;
+}
+.seat.cell > .seat-tag {
+  padding: 0 0.4em;
+  border-radius: 1em;
+  background: var(--card);
+  box-shadow: 0 0 0 1px var(--line);
+  line-height: 1.4;
+}
+.seat.cell > .seat-next {
+  bottom: -1.1em;
 }
 /* On a phone the cells line up, so a name is always found in the same place. */
 @media (max-width: 559px) {
@@ -189,6 +206,65 @@
   }
 }
 
+/* The turns go round: a track for the arrow between two players (see turnRing). */
+.seats.ring[data-count] {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr) 1.15rem) minmax(0, 1fr);
+  grid-template-rows: auto 1.15rem auto;
+  gap: 0;
+  max-width: 36rem;
+  /* Room for the tags on the edge of the first line. */
+  margin: 0.35rem auto 0;
+}
+.seats.ring[data-count="3"] {
+  grid-template-rows: auto;
+}
+.seat.next:is(.cell, .row) {
+  border: 2px dashed var(--text);
+}
+.seat-next {
+  flex: none;
+  padding: 0 0.45em;
+  border-radius: 1em;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 0.75em;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.seat-link {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+/* Between two faces, clear of the label of the next player. */
+.seats.ring > .seat-link.vertical {
+  justify-content: start;
+  padding-left: 0.75rem;
+}
+.seat-link.now {
+  color: var(--text);
+}
+.seat-link.now .lucide {
+  stroke-width: 3;
+}
+/* In the list, between a face and the one below. */
+.seat.row:has(> .seat-link) {
+  margin-bottom: 0.65rem;
+}
+.seat.row > .seat-link {
+  position: absolute;
+  top: calc(100% + 1px);
+  left: 0.75rem;
+  height: 0.85rem;
+}
+/* On the edge, as in the cells: beside a long name it would push the value to another line. */
+.seat.row > .seat-next {
+  position: absolute;
+  right: 0.5rem;
+  bottom: -0.7rem;
+}
+
 /* In the row at the top. */
 .seat.chip {
   flex: 1 1 0;
@@ -196,8 +272,28 @@
   font-size: 0.8rem;
 }
 .seat.chip :is(.seat-name small, .seat-tag),
-.seat.chip > .lucide {
+.seat.chip > :is(.lucide, .seat-next) {
   display: none;
+}
+.seat.chip.short-tag > .seat-tag {
+  position: absolute;
+  top: -0.3rem;
+  right: 0;
+  z-index: 1;
+  display: inline-flex;
+  padding: 0 0.3em;
+  border-radius: 1em;
+  background: var(--card);
+  box-shadow: 0 0 0 1px var(--line);
+  font-size: 0.65rem;
+  line-height: 1.4;
+}
+.seat.chip.next .seat-mark::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 2px dashed var(--text);
+  border-radius: 50%;
 }
 /* Three or four on a phone: the figure goes below the avatar, and the names are in the list. */
 @media (max-width: 559px) {

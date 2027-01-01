@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { AirHockeyState, BurracoState, HangmanState, TicTacToeState } from '@veroplay/shared';
 import { defaultOptions, games, getGame, type GameId } from '@veroplay/shared';
-import { cleanName, Lobby, type Room } from './lobby';
+import { cleanName, Lobby, type Room, type RoomSnapshot } from './lobby';
 
 const setup = () => {
   const hooks = { changed: vi.fn(), finished: vi.fn(), closed: vi.fn(), reacted: vi.fn() };
@@ -32,6 +32,9 @@ const finished = (lobby: Lobby) => {
   expect(room.status).toBe('finished');
   return room;
 };
+
+/** Rooms as they come back from the database, where they are kept as JSON. */
+const throughJson = <T extends RoomSnapshot | RoomSnapshot[]>(saved: T): T => JSON.parse(JSON.stringify(saved));
 
 beforeEach(() => vi.useFakeTimers());
 afterEach(() => vi.useRealTimers());
@@ -294,7 +297,7 @@ describe('rooms', () => {
     it('remembers the tab after a restart', () => {
       const { lobby, room } = onTab();
       const next = setup().lobby;
-      expect(next.restore(JSON.parse(JSON.stringify(room.snapshot())))).toBe(true);
+      expect(next.restore(throughJson(room.snapshot()))).toBe(true);
       next.leave('host', 'other');
       expect(next.connect('host', 's2', 'tab')?.code).toBe(room.code);
       expect(lobby.roomOf('host')).toBe(room);
@@ -941,7 +944,7 @@ describe('marathon', () => {
 describe('restart', () => {
   /** Freezes a lobby and restores its rooms, through JSON as in the database, in a new one. */
   const restart = (lobby: Lobby) => {
-    const saved = JSON.parse(JSON.stringify(lobby.freeze()));
+    const saved = throughJson(lobby.freeze());
     const next = setup();
     for (const s of saved) expect(next.lobby.restore(s)).toBe(true);
     return next;
@@ -1008,7 +1011,7 @@ describe('restart', () => {
     lobby.start('host');
     vi.advanceTimersByTime(15_000);
     // Down for 10 s: the 20 s limit has passed.
-    const saved = JSON.parse(JSON.stringify(lobby.freeze()));
+    const saved = throughJson(lobby.freeze());
     vi.advanceTimersByTime(10_000);
     const next = setup();
     next.lobby.restore(saved[0]);
@@ -1045,10 +1048,37 @@ describe('restart', () => {
     join(next.lobby, busy, 'c');
     next.lobby.start('host');
     expect(next.lobby.restore(saved)).toBe(false);
-    expect(setup().lobby.restore({ ...saved, gameId: 'go' as never })).toBe(false);
+    expect(() => setup().lobby.restore({ ...saved, gameId: 'go' as never })).toThrow(/unknown game/);
     const taken = setup();
     taken.lobby.restore({ ...saved, code: 'ABCD' });
     expect(taken.lobby.restore({ ...saved, players: [{ ...saved.players[0], id: 'z' }], code: 'ABCD' })).toBe(false);
+  });
+
+  it('refuses rooms saved in another format, whose names the rules no longer know', () => {
+    const { lobby } = setup();
+    const room = created(lobby, 'habanero');
+    join(lobby, room, 'b');
+    lobby.start('host');
+    const [{ version, ...old }] = lobby.freeze();
+    const next = setup().lobby;
+    expect(() => next.restore(old)).toThrow(/format 1/);
+    expect(() => next.restore({ ...old, version: version! + 1 })).toThrow(/format/);
+    expect(next.roomOf('host')).toBeUndefined();
+    expect(next.restore({ ...old, version })).toBe(true);
+  });
+
+  it('refuses a game the rules can not go on with, instead of failing at its next time limit', () => {
+    const { lobby } = setup();
+    const room = created(lobby, 'habanero');
+    join(lobby, room, 'b');
+    lobby.start('host');
+    const [saved] = lobby.freeze();
+    // A card just played, saved without what the rules look for.
+    const state = { ...(saved.state as object), phase: 'pending', pending: { player: 0, card: null }, deadline: 1 };
+    const next = setup().lobby;
+    expect(() => next.restore({ ...saved, state })).toThrow();
+    expect(next.has(room.code)).toBe(false);
+    expect(next.roomOf('host')).toBeUndefined();
   });
 
   it('takes a player waiting in another room back to their game', () => {
@@ -1150,8 +1180,16 @@ describe('drawpass', () => {
     lobby.leave('b');
     expect([room.status, phase()]).toEqual(['playing', 'reveal']);
     expect(room.view('c').gone).toEqual([expect.objectContaining({ id: 'b', name: 'b' })]);
-    // Even without the host the end comes, by itself.
+    // The host away, or gone for good: someone else turns the pages.
+    const next = mode === 'classic' ? { nav: 'next' } : { nav: 'next', at: 0 };
+    expect(lobby.move('c', next)).toMatch(/Only the host/);
+    lobby.disconnect('host', 's-host');
+    expect(room.view('c').state).toMatchObject({ host: 2 });
+    lobby.join('host', 's-host', 'host', null, room.code);
+    expect(room.view('c').state).toMatchObject({ host: 0 });
     lobby.leave('host');
+    expect(room.view('c').state).toMatchObject({ host: 2 });
+    if (mode === 'classic') expect(lobby.move('c', next)).toBeNull();
     expect(room.status).toBe('playing');
     vi.advanceTimersByTime(4 * 60_000);
     expect(room.status).toBe('finished');
@@ -1330,6 +1368,64 @@ describe('tournaments', () => {
     expect(hub.tournament!.bracket![1].filter((m) => m !== match).every((m) => m.a && m.b && m.code)).toBe(true);
   });
 
+  it('lets who leaves the bracket go to other games, and lose the next match', () => {
+    const { lobby, hub, hooks } = tournament();
+    const other = created(lobby);
+    lobby.start('p0');
+    const bye = hub.tournament!.entrants.find((p) => !lobby.roomOf(p.id))!.id;
+    const [first] = open(lobby, hub);
+    const playing = first.players[0].id;
+    // Only from the bracket: other pages and rooms don't count.
+    lobby.leave(bye, 'tab');
+    lobby.leave(bye, 'tab', other.code);
+    expect(lobby.atStake(bye)).toBe(true);
+    hooks.changed.mockClear();
+    expect(lobby.awayGame(bye)).toMatchObject({ code: hub.code, tournament: true });
+    expect(lobby.withdraw(bye, hub.code)).toBeNull();
+    expect(lobby.awayGame(bye)).toBeNull();
+    expect(hooks.changed).toHaveBeenCalledWith(hub);
+    expect(hub.view(bye).tournament!.quit).toEqual([bye]);
+    expect(join(lobby, other, bye).ok).toBe(true);
+    // With a match open, it's that one that is lost.
+    lobby.withdraw(playing, hub.code);
+    expect(first.match).toMatchObject({ winner: first.players[0].id, forfeit: true });
+    for (const room of open(lobby, hub)) lobby.leave(room.players[0].id);
+    vi.advanceTimersByTime(10_000);
+    const match = hub.tournament!.bracket![1].find((m) => m.a === bye || m.b === bye)!;
+    expect(match).toMatchObject({ forfeit: true });
+    expect(match.winner).not.toBe(bye);
+    expect(lobby.roomOf(bye)).toBe(other);
+  });
+
+  it('leads back to the bracket after a match, and pays nobody if both finalists leave', () => {
+    const { lobby, hub, hooks } = tournament();
+    lobby.start('p0');
+    const playRound = () =>
+      open(lobby, hub).map((room) => {
+        arrive(lobby, room);
+        expect(lobby.awayGame(room.players[0].id)).toBeNull();
+        playTicTacToe(lobby, room);
+        return room.match!.winner!;
+      });
+    playRound();
+    vi.advanceTimersByTime(10_000);
+    const winners = playRound();
+    expect(winners).toHaveLength(2);
+    expect(lobby.awayGame(winners[0])).toMatchObject({ code: hub.code, tournament: true });
+    for (const w of winners) expect(lobby.withdraw(w, hub.code)).toBeNull();
+    vi.advanceTimersByTime(10_000);
+    expect(hub.tournament!.outcome).toMatchObject({ bonus: 0 });
+    expect(hooks.tournamentWon).not.toHaveBeenCalled();
+  });
+
+  it('says that nobody left while the server is being updated', () => {
+    const { lobby, hub } = tournament();
+    lobby.start('p0');
+    lobby.freeze();
+    expect(lobby.withdraw('p0', hub.code)).not.toBeNull();
+    expect(hub.tournament!.quit ?? []).toEqual([]);
+  });
+
   it('gives up the match being played', () => {
     const { lobby, hub } = tournament();
     lobby.start('p0');
@@ -1414,7 +1510,7 @@ describe('tournaments', () => {
     arrive(lobby, room);
     const active = room.players[0].id;
     lobby.move(active, { x: 0.5, y: 0.8 });
-    const saved = JSON.parse(JSON.stringify(lobby.freeze()));
+    const saved = throughJson(lobby.freeze());
     const next = setup().lobby;
     for (const s of saved) next.restore(s);
     const back = next.roomOf(active)!;
@@ -1441,7 +1537,7 @@ describe('tournaments', () => {
     lobby.setTournamentGame('p0', game);
     lobby.start('p0');
     for (const room of open(lobby, hub)) lobby.leave(room.players[0].id);
-    const saved = JSON.parse(JSON.stringify(lobby.freeze()));
+    const saved = throughJson(lobby.freeze());
     const next = setup().lobby;
     for (const s of saved) next.restore(s);
     vi.advanceTimersByTime(30_000);
@@ -1453,7 +1549,7 @@ describe('tournaments', () => {
     lobby.start('p0');
     const [room] = open(lobby, hub);
     arrive(lobby, room);
-    const saved = JSON.parse(JSON.stringify(lobby.freeze()));
+    const saved = throughJson(lobby.freeze());
     const next = setup().lobby;
     for (const s of saved) expect(next.restore(s)).toBe(true);
     const back = next.roomOf(room.players[0].id)!;
@@ -1462,6 +1558,108 @@ describe('tournaments', () => {
     playTicTacToe(next, back);
     vi.advanceTimersByTime(30_000);
     expect(next.roomOf(back.match!.winner!)!.match!.round).toBe(1);
+  });
+});
+
+describe('a game whose rules fail', () => {
+  const broken = () => {
+    throw new Error('broken rules');
+  };
+  /** A started game, with rules of its own. */
+  const failing = (lobby: Lobby, rules: object, gameId = 'tictactoe') => {
+    const room = created(lobby, gameId);
+    join(lobby, room, 'b');
+    lobby.start('host');
+    return withRules(room, rules);
+  };
+  const withRules = (room: Room, rules: object) => {
+    Object.defineProperty(room, 'game', { value: { ...room.game, ...rules }, configurable: true });
+    return room;
+  };
+  beforeEach(() => void vi.spyOn(console, 'error').mockImplementation(() => {}));
+  afterEach(() => void vi.mocked(console.error).mockRestore());
+
+  it.each(['checkMove', 'applyMove'])('refuses a move that breaks %s, and goes on', (rule) => {
+    const { lobby } = setup();
+    const room = failing(lobby, { [rule]: broken });
+    const { players, turn } = room.state as TicTacToeState;
+    const before = room.state;
+    expect(lobby.move(players[turn], { cell: 0 })).toBe('Invalid move');
+    expect([room.status, room.state]).toEqual(['playing', before]);
+    expect(console.error).toHaveBeenCalledOnce();
+  });
+
+  it.each(['result', 'expire'])('goes back to the lobby, without points, if %s fails', (rule) => {
+    const { hooks, lobby } = setup();
+    const room = failing(lobby, { deadline: () => Date.now() + 1_000, expire: (s: unknown) => s, [rule]: broken });
+    const { players, turn } = room.state as TicTacToeState;
+    const other = lobby.create('x', 's-x', 'X', null, 'tictactoe');
+    lobby.move(players[turn], { cell: 0 });
+    vi.advanceTimersByTime(2_000);
+    expect([room.status, room.state]).toEqual(['lobby', null]);
+    expect(hooks.finished).not.toHaveBeenCalled();
+    // The others don't notice, and here they can play again.
+    expect(other.ok && lobby.has(other.value.code)).toBe(true);
+    delete (room as { game?: unknown }).game;
+    expect(lobby.start('host')).toBeNull();
+  });
+
+  it('ends the game if it can not be shown, e.g. to who comes back', () => {
+    const { hooks, lobby } = setup();
+    const room = failing(lobby, { playerView: broken });
+    hooks.changed.mockImplementation((r: Room) => void r.view('b'));
+    expect(join(lobby, room, 'b').ok).toBe(true);
+    expect(room.status).toBe('lobby');
+    expect(() => room.view('b')).not.toThrow();
+  });
+
+  it('lets players leave', () => {
+    const { lobby } = setup();
+    const room = failing(lobby, { isOut: broken, participants: broken });
+    lobby.leave('b');
+    expect([room.status, room.players.length]).toEqual(['lobby', 1]);
+  });
+
+  it('saves no points for a result that can not be shown', () => {
+    const { hooks, lobby } = setup();
+    const room = failing(lobby, {
+      playerView: (s: TicTacToeState) => (room.result ? broken() : s),
+      result: () => ({ winners: ['b'] }),
+    });
+    const { players, turn } = room.state as TicTacToeState;
+    lobby.move(players[turn], { cell: 0 });
+    expect(room.status).toBe('lobby');
+    expect(hooks.finished).not.toHaveBeenCalled();
+  });
+
+  it('logs only the first bad moves of a room', () => {
+    const { lobby } = setup();
+    const room = failing(lobby, { checkMove: broken, isOut: broken });
+    for (let i = 0; i < 50; i++) lobby.move('host', { cell: 0 });
+    expect(console.error).toHaveBeenCalledTimes(10);
+    // The other errors are never left out.
+    lobby.leave(room.players[1].id);
+    expect(vi.mocked(console.error).mock.calls.length).toBeGreaterThan(10);
+  });
+
+  it.each(['result', 'setup'])('decides a tournament match by lot if %s fails, so the others go on', (rule) => {
+    const { lobby } = setup();
+    const res = lobby.create('p0', 's-p0', 'p0', null, 'tictactoe', undefined, null, { size: 6 });
+    if (!res.ok) throw new Error(res.error);
+    for (let i = 1; i < 6; i++) join(lobby, res.value, `p${i}`);
+    lobby.start('p0');
+    const room = res.value.tournament!.entrants.map((p) => lobby.roomOf(p.id)).find((r) => r)!;
+    if (rule === 'setup') withRules(room, { setup: broken });
+    for (const p of [...room.players]) join(lobby, room, p.id);
+    if (rule === 'result') {
+      withRules(room, { result: broken });
+      const { players, turn } = room.state as TicTacToeState;
+      lobby.move(players[turn], { cell: 0 });
+    }
+    const winner = room.match!.winner;
+    expect(room.match).toMatchObject({ winner: expect.any(String), forfeit: false });
+    // The winner has a place in the next round.
+    expect(res.value.tournament!.bracket![1].some((m) => m.a === winner || m.b === winner)).toBe(true);
   });
 });
 

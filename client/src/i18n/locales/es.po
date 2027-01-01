@@ -477,6 +477,40 @@ msgstr "No hay ninguna partida en curso"
 
 #. js-lingui-explicit-id
 #: ../server/src/lobby.ts
+#: ../shared/src/games/airhockey.ts
+#: ../shared/src/games/battleship.ts
+#: ../shared/src/games/boardrent.ts
+#: ../shared/src/games/briscola.ts
+#: ../shared/src/games/burraco.ts
+#: ../shared/src/games/checkers.ts
+#: ../shared/src/games/chess.ts
+#: ../shared/src/games/domino.ts
+#: ../shared/src/games/drawpass-guess.ts
+#: ../shared/src/games/drawpass.ts
+#: ../shared/src/games/farkle.ts
+#: ../shared/src/games/fivedice.ts
+#: ../shared/src/games/goose.ts
+#: ../shared/src/games/habanero.ts
+#: ../shared/src/games/hangman.ts
+#: ../shared/src/games/kaboo.ts
+#: ../shared/src/games/line4.ts
+#: ../shared/src/games/ludo.ts
+#: ../shared/src/games/memory.ts
+#: ../shared/src/games/mole.ts
+#: ../shared/src/games/papersecrets.ts
+#: ../shared/src/games/rps.ts
+#: ../shared/src/games/rubamazzo.ts
+#: ../shared/src/games/scartino.ts
+#: ../shared/src/games/scopa.ts
+#: ../shared/src/games/solitaire.ts
+#: ../shared/src/games/sudoku.ts
+#: ../shared/src/games/tennis.ts
+#: ../shared/src/games/tictactoe.ts
+msgid "Invalid move"
+msgstr "Jugada no válida"
+
+#. js-lingui-explicit-id
+#: ../server/src/lobby.ts
 msgid "Invalid reaction"
 msgstr "Reacción no válida"
 
@@ -836,39 +870,6 @@ msgstr "La partida ha terminado"
 #: ../shared/src/games/tennis.ts
 msgid "You're not in this game"
 msgstr "No estás en esta partida"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/airhockey.ts
-#: ../shared/src/games/battleship.ts
-#: ../shared/src/games/boardrent.ts
-#: ../shared/src/games/briscola.ts
-#: ../shared/src/games/burraco.ts
-#: ../shared/src/games/checkers.ts
-#: ../shared/src/games/chess.ts
-#: ../shared/src/games/domino.ts
-#: ../shared/src/games/drawpass-guess.ts
-#: ../shared/src/games/drawpass.ts
-#: ../shared/src/games/farkle.ts
-#: ../shared/src/games/fivedice.ts
-#: ../shared/src/games/goose.ts
-#: ../shared/src/games/habanero.ts
-#: ../shared/src/games/hangman.ts
-#: ../shared/src/games/kaboo.ts
-#: ../shared/src/games/line4.ts
-#: ../shared/src/games/ludo.ts
-#: ../shared/src/games/memory.ts
-#: ../shared/src/games/mole.ts
-#: ../shared/src/games/papersecrets.ts
-#: ../shared/src/games/rps.ts
-#: ../shared/src/games/rubamazzo.ts
-#: ../shared/src/games/scartino.ts
-#: ../shared/src/games/scopa.ts
-#: ../shared/src/games/solitaire.ts
-#: ../shared/src/games/sudoku.ts
-#: ../shared/src/games/tennis.ts
-#: ../shared/src/games/tictactoe.ts
-msgid "Invalid move"
-msgstr "Jugada no válida"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/battleship.ts
@@ -3895,11 +3896,6 @@ msgstr "No tienes que descartar ninguna carta"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/habanero.ts
-msgid "Choose an opponent who is still in the game"
-msgstr "Elige un rival que siga en juego"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/habanero.ts
 msgid "Wait for the card played to take effect"
 msgstr "Espera a que la carta jugada haga efecto"
 
@@ -3907,6 +3903,11 @@ msgstr "Espera a que la carta jugada haga efecto"
 #: ../shared/src/games/habanero.ts
 msgid "This card isn't played like that"
 msgstr "Esta carta no se juega así"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/habanero.ts
+msgid "Choose an opponent who is still in the game"
+msgstr "Elige un rival que siga en juego"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/habanero.ts
@@ -5089,6 +5090,10 @@ msgid "Theme"
 msgstr "Tema"
 
 #: src/components/ActiveGameBanner.tsx
+msgid "You're still in a tournament."
+msgstr "Sigues en un torneo."
+
+#: src/components/ActiveGameBanner.tsx
 msgid "You have an open room for {game}."
 msgstr "Tienes una sala abierta de {game}."
 
@@ -5111,6 +5116,11 @@ msgstr "Tienes una partida de {game} en curso."
 #: src/components/ActiveGameBanner.tsx
 msgid "You have a game in progress."
 msgstr "Tienes una partida en curso."
+
+#: src/components/ActiveGameBanner.tsx
+#: src/tournament/TournamentRoom.tsx
+msgid "Go to the bracket"
+msgstr "Ver el cuadro"
 
 #: src/components/ActiveGameBanner.tsx
 msgid "Back to the room"
@@ -5731,7 +5741,6 @@ msgstr "Mostrar contraseña"
 #: src/games/rubamazzo/RubamazzoLocal.tsx
 #: src/games/rubamazzo/RubamazzoTable.tsx
 #: src/games/scartino/ScartinoLocal.tsx
-#: src/games/scartino/ScartinoTable.tsx
 #: src/games/scopa/ScopaLocal.tsx
 #: src/games/solitaire/SolitaireLocal.tsx
 #: src/games/solitaire/SolitaireSolo.tsx
@@ -5765,6 +5774,10 @@ msgstr "En línea"
 #: src/components/PresenceTag.tsx
 msgid "In a game"
 msgstr "En partida"
+
+#: src/components/PresenceTag.tsx
+msgid "Away"
+msgstr "Ausente"
 
 #: src/components/PresenceTag.tsx
 #: src/components/UnavailableSwitch.tsx
@@ -6056,6 +6069,11 @@ msgstr "Cómo se juega"
 msgid "How to win"
 msgstr "Cómo se gana"
 
+#: src/components/Seats.tsx
+msgctxt "player"
+msgid "Next"
+msgstr "Sigue"
+
 #: src/components/ShareProfile.tsx
 msgid "{name}'s profile"
 msgstr "El perfil de {name}"
@@ -6147,7 +6165,6 @@ msgstr "Tema: oscuro"
 #: src/games/ludo/LudoTable.tsx
 #: src/games/memory/MemoryTable.tsx
 #: src/games/rubamazzo/RubamazzoTable.tsx
-#: src/games/scartino/ScartinoTable.tsx
 #: src/games/scopa/ScopaTable.tsx
 #: src/games/tictactoe/TicTacToeLocal.tsx
 #: src/games/tictactoe/TicTacToeOnline.tsx
@@ -8103,11 +8120,9 @@ msgstr "Elige qué vender o hipotecar"
 #: src/games/farkle/FarkleTable.tsx
 #: src/games/fivedice/FiveDiceTable.tsx
 #: src/games/goose/GooseTable.tsx
-#: src/games/habanero/HabaneroTable.tsx
 #: src/games/kaboo/KabooTable.tsx
 #: src/games/ludo/LudoTable.tsx
 #: src/games/rubamazzo/RubamazzoTable.tsx
-#: src/games/scartino/ScartinoTable.tsx
 #: src/games/scopa/ScopaTable.tsx
 #: src/games/tictactoe/TicTacToeOnline.tsx
 msgid "{name}'s turn…"
@@ -10744,6 +10759,7 @@ msgid "Match your tiles to the numbers on the open ends. Whoever runs out of til
 msgstr "Coloca fichas con el mismo número que los extremos libres. Quien se queda sin fichas gana la mano y se lleva los puntos de los rivales."
 
 #: src/games/domino/DominoLocal.tsx
+#: src/games/scartino/ScartinoLocal.tsx
 #: src/games/scopa/ScopaLocal.tsx
 msgid "Games won"
 msgstr "Partidas ganadas"
@@ -11695,7 +11711,6 @@ msgid "You need at least {entry} points in one turn to get on the board"
 msgstr "Para entrar en juego necesitas al menos {entry} puntos en un turno"
 
 #: src/games/farkle/FarkleTable.tsx
-#: src/games/habanero/HabaneroTable.tsx
 msgid "Roll again"
 msgstr "Volver a tirar"
 
@@ -12288,8 +12303,8 @@ msgid "High Flame"
 msgstr "Fuego Alto"
 
 #: src/games/habanero/HabaneroCard.tsx
-msgid "Make a player of your choice draw 2 cards."
-msgstr "Haz que un jugador a tu elección robe 2 cartas."
+msgid "End your turn. A player of your choice plays 2 turns."
+msgstr "Termina tu turno. Un jugador a tu elección juega 2 turnos."
 
 #: src/games/habanero/HabaneroCard.tsx
 msgid "Hand in the Pot"
@@ -12337,8 +12352,8 @@ msgid "Change opponent"
 msgstr "Cambiar de rival"
 
 #: src/games/habanero/HabaneroPick.tsx
-msgid "Who has to draw {n} cards?"
-msgstr "¿Quién tiene que robar {n} cartas?"
+msgid "Who do you pass the turns to?"
+msgstr "¿A quién le pasas los turnos?"
 
 #: src/games/habanero/HabaneroPick.tsx
 msgid "Who do you ask for a card?"
@@ -12369,8 +12384,8 @@ msgid "Only you see them, in the same order ({peek} cards)."
 msgstr "Solo las ves tú, en el mismo orden ({peek} cartas)."
 
 #: src/games/habanero/HabaneroRules.tsx
-msgid "If it was played on you, the turns add up: the next player plays 2 more."
-msgstr "Si te la jugaron a ti, los turnos se suman: el siguiente juega 2 más."
+msgid "If you still had turns to play, they add up: the next player plays 2 more."
+msgstr "Si aún te quedaban turnos por jugar, se suman: el siguiente juega 2 más."
 
 #: src/games/habanero/HabaneroRules.tsx
 msgid "It's played outside your turn too, in the 3 seconds after the card: if all the others let it pass, it takes effect at once. A Spit also cancels another Spit and starts the 3 seconds again. It doesn't stop Habanero and Milk."
@@ -12381,8 +12396,8 @@ msgid "With <0>{many} players or more</0> the deck is bigger and also has three 
 msgstr "Con <0>{many} jugadores o más</0> el mazo es más grande y tiene también tres cartas nuevas:"
 
 #: src/games/habanero/HabaneroRules.tsx
-msgid "Whoever gets it can draw, cancel it with a Spit or raise with another High Flame: they choose another player, who has to draw 2 more cards. If the raise is cancelled, the flame goes back to whoever raised."
-msgstr "Quien la recibe puede robar, anularla con un Escupe o subir con otro Fuego Alto: elige a otro jugador, que tiene que robar 2 cartas más. Si se anula la subida, el fuego vuelve a quien subió."
+msgid "The turns add up with the ones you still had, from You Taste It too. Then play goes on from the player you chose."
+msgstr "Los turnos se suman a los que te quedaban, también de Pruébalo tú. Después se sigue desde el jugador elegido."
 
 #: src/games/habanero/HabaneroRules.tsx
 msgid "If they don't have it, nothing happens."
@@ -12417,18 +12432,6 @@ msgid "{name} plays {card} against {target}"
 msgstr "{name} juega {card} contra {target}"
 
 #: src/games/habanero/HabaneroTable.tsx
-msgid "{name} raises the High Flame against you: {n} cards"
-msgstr "{name} sube el Fuego Alto contra ti: {n} cartas"
-
-#: src/games/habanero/HabaneroTable.tsx
-msgid "You raise the High Flame against {target}: {n} cards"
-msgstr "Subes el Fuego Alto contra {target}: {n} cartas"
-
-#: src/games/habanero/HabaneroTable.tsx
-msgid "{name} raises the High Flame against {target}: {n} cards"
-msgstr "{name} sube el Fuego Alto contra {target}: {n} cartas"
-
-#: src/games/habanero/HabaneroTable.tsx
 msgid "You steal {card} from {target}"
 msgstr "Le robas {card} a {target}"
 
@@ -12451,6 +12454,14 @@ msgstr "{name} le roba {card} a {target}"
 #: src/games/habanero/HabaneroTable.tsx
 msgid "No opponent has cards to discard"
 msgstr "Ningún rival tiene cartas para descartar"
+
+#: src/games/habanero/HabaneroTable.tsx
+msgid "Time's up: you discard the {card}"
+msgstr "Se acabó el tiempo: descartas el {card}"
+
+#: src/games/habanero/HabaneroTable.tsx
+msgid "Time's up: {name} discards the {card}"
+msgstr "Se acabó el tiempo: {name} descarta el {card}"
 
 #: src/games/habanero/HabaneroTable.tsx
 msgid "You spit: the card is cancelled!"
@@ -12481,12 +12492,12 @@ msgid "{name} fasts: no drawing"
 msgstr "{name} ayuna: no roba"
 
 #: src/games/habanero/HabaneroTable.tsx
-msgid "You Taste It! Now you must play {n} turns"
-msgstr "¡Pruébalo tú! Ahora debes jugar {n} turnos"
+msgid "{card}! Now you must play {n} turns"
+msgstr "¡{card}! Ahora debes jugar {n} turnos"
 
 #: src/games/habanero/HabaneroTable.tsx
-msgid "You Taste It! {name} must play {n} turns"
-msgstr "¡Pruébalo tú! {name} debe jugar {n} turnos"
+msgid "{card}! {name} must play {n} turns"
+msgstr "¡{card}! {name} debe jugar {n} turnos"
 
 #: src/games/habanero/HabaneroTable.tsx
 msgid "You look at the top cards of the deck to reorder them"
@@ -12549,10 +12560,6 @@ msgid "You draw: {card}"
 msgstr "Robas: {card}"
 
 #: src/games/habanero/HabaneroTable.tsx
-msgid "{name} draws {n} cards"
-msgstr "{name} roba {n} cartas"
-
-#: src/games/habanero/HabaneroTable.tsx
 #: src/games/scartino/ScartinoTable.tsx
 msgid "{name} draws a card"
 msgstr "{name} roba una carta"
@@ -12592,10 +12599,6 @@ msgid "Time's up for {name}"
 msgstr "Se acabó el tiempo de {name}"
 
 #: src/games/habanero/HabaneroTable.tsx
-msgid "(turns to play: {n})"
-msgstr "(turnos por jugar: {n})"
-
-#: src/games/habanero/HabaneroTable.tsx
 msgid "{name}: {card}. Cancel it with a Spit?"
 msgstr "{name}: {card}. ¿La anulas con un Escupe?"
 
@@ -12606,14 +12609,6 @@ msgstr "{name}: {card}. No tienes un Escupe: déjala pasar"
 #: src/games/habanero/HabaneroTable.tsx
 msgid "{card} is about to take effect: waiting for {names}"
 msgstr "{card} está a punto de hacer efecto: esperando a {names}"
-
-#: src/games/habanero/HabaneroTable.tsx
-msgid "High Flame! You have to draw {n} cards, unless you answer"
-msgstr "¡Fuego Alto! Tienes que robar {n} cartas, si no respondes"
-
-#: src/games/habanero/HabaneroTable.tsx
-msgid "High Flame: {name} has to draw {n} cards or answer…"
-msgstr "Fuego Alto: {name} tiene que robar {n} cartas o responder…"
 
 #: src/games/habanero/HabaneroTable.tsx
 msgid "Garlic Clove! Choose a card to discard: it will have no effect"
@@ -12636,8 +12631,8 @@ msgid "Who do you steal from?"
 msgstr "¿A quién le robas?"
 
 #: src/games/habanero/HabaneroTable.tsx
-msgid "Play the cards you want, then draw"
-msgstr "Juega las cartas que quieras y luego roba"
+msgid "Play or draw"
+msgstr "Juega o roba"
 
 #: src/games/habanero/HabaneroTable.tsx
 msgid "You're out: watch how it ends"
@@ -12730,6 +12725,10 @@ msgid "Played when an opponent plays a card, even outside your turn"
 msgstr "Se juega cuando un rival juega una carta, también fuera de tu turno"
 
 #: src/games/habanero/HabaneroTable.tsx
+msgid "The turns go to {name}, who plays after you"
+msgstr "Los turnos pasan a {name}, que juega después de ti"
+
+#: src/games/habanero/HabaneroTable.tsx
 msgid "Used automatically if you draw a Habanero"
 msgstr "Se usa sola si robas un Habanero"
 
@@ -12740,14 +12739,6 @@ msgstr "¡Escupe!"
 #: src/games/habanero/HabaneroTable.tsx
 msgid "Let it pass"
 msgstr "Dejar pasar"
-
-#: src/games/habanero/HabaneroTable.tsx
-msgid "Draw {n} cards"
-msgstr "Roba {n} cartas"
-
-#: src/games/habanero/HabaneroTable.tsx
-msgid "Raise (+{n})"
-msgstr "Subir (+{n})"
 
 #: src/games/habanero/HabaneroTable.tsx
 msgid "Draw and end your turn"
@@ -14848,20 +14839,20 @@ msgid "a +4"
 msgstr "un +4"
 
 #: src/games/scartino/ScartinoTable.tsx
-msgid "{lead}: answer with {card} or draw {n}"
-msgstr "{lead}: responde con {card} o roba {n}"
+msgid "Answer with {card} or draw {n}"
+msgstr "Responde con {card} o roba {n}"
 
 #: src/games/scartino/ScartinoTable.tsx
-msgid "{lead}: play the card you drew or pass"
-msgstr "{lead}: juega la carta robada o pasa"
+msgid "Play the card you drew or pass"
+msgstr "Juega la carta robada o pasa"
 
 #: src/games/scartino/ScartinoTable.tsx
-msgid "{lead}: discard a card"
-msgstr "{lead}: descarta una carta"
+msgid "Discard a card"
+msgstr "Descarta una carta"
 
 #: src/games/scartino/ScartinoTable.tsx
-msgid "{lead}: draw a card"
-msgstr "{lead}: roba una carta"
+msgid "Draw a card"
+msgstr "Roba una carta"
 
 #: src/games/scartino/ScartinoTable.tsx
 msgid "Free draw"
@@ -14895,18 +14886,6 @@ msgstr "Roba {n}"
 #: src/games/scartino/ScartinoTable.tsx
 msgid "Stacking: {n} cards"
 msgstr "Acumulación: {n} cartas"
-
-#: src/games/scartino/ScartinoTable.tsx
-msgid "Direction of play"
-msgstr "Sentido del juego"
-
-#: src/games/scartino/ScartinoTable.tsx
-msgid "clockwise"
-msgstr "horario"
-
-#: src/games/scartino/ScartinoTable.tsx
-msgid "anticlockwise"
-msgstr "antihorario"
 
 #: src/games/scartino/ScartinoTable.tsx
 msgid "Catch {name}!"
@@ -16736,6 +16715,10 @@ msgid "If you leave, you lose the match and you're out of the tournament."
 msgstr "Si sales, pierdes el duelo y quedas fuera del torneo."
 
 #: src/pages/RoomPage.tsx
+msgid "If you leave, you lose your next match and you're out of the tournament."
+msgstr "Si sales, pierdes tu próximo duelo y quedas fuera del torneo."
+
+#: src/pages/RoomPage.tsx
 msgid "If you leave, the others go on without you."
 msgstr "Si sales, los demás siguen sin ti."
 
@@ -16960,8 +16943,12 @@ msgid "Tap a match in progress to watch it."
 msgstr "Toca una partida en curso para verla."
 
 #: src/tournament/TournamentRoom.tsx
-msgid "Go to the bracket"
-msgstr "Ver el cuadro"
+msgid "The game had a problem and the match was decided at random: you win."
+msgstr "La partida tuvo un problema y el duelo se decidió por sorteo: has ganado."
+
+#: src/tournament/TournamentRoom.tsx
+msgid "The game had a problem and the match was decided at random: you lose."
+msgstr "La partida tuvo un problema y el duelo se decidió por sorteo: has perdido."
 
 #: src/tournament/TournamentRoom.tsx
 msgid "Your opponent isn't here: you win the match."

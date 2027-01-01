@@ -332,30 +332,6 @@ button.sc-card:disabled {
 .sc-landed {
   animation: sc-land var(--card-land) ease-out;
 }
-.sc-direction {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.2rem;
-  color: var(--muted);
-  font-size: 0.75rem;
-}
-.sc-direction svg {
-  color: var(--accent);
-  animation: sc-spin 6s linear infinite;
-}
-.sc-direction.ccw svg {
-  animation-direction: reverse;
-}
-
-.sc-note {
-  min-height: 2lh;
-  margin: 0;
-  color: var(--muted);
-  justify-content: center;
-  text-align: center;
-}
-
 /* Scartino! and Cogli buttons */
 .sc-actions {
   display: flex;
@@ -507,12 +483,6 @@ button.sc-card:disabled {
     transform: scale(1.06);
   }
 }
-@keyframes sc-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
 @media (max-width: 420px) {
   .sc-table {
     gap: 0.8rem;
@@ -526,8 +496,7 @@ button.sc-card:disabled {
 @media (prefers-reduced-motion: reduce) {
   .sc-landed,
   .sc-deck .sc-card,
-  .btn.sc-call,
-  .sc-direction svg {
+  .btn.sc-call {
     animation: none !important;
   }
   .sc-fan .sc-card {
@@ -575,11 +544,5 @@ button.sc-card:disabled {
 @media (prefers-reduced-motion: reduce) {
   .sc-pending {
     animation: none;
-  }
-}
-/* Browsers without the `lh` unit: about two lines. */
-@supports not (height: 1lh) {
-  .sc-note {
-    min-height: 2.8em;
   }
 }

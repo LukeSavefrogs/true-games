@@ -10,16 +10,22 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 
 ### Aggiunto
 
+- **Spaccamattoni**: tre nuovi temi, **Cantiere**, **Cabinato** e **Costruzioni**. Scegline uno con **Tema** prima della partita. Nel cantiere i mattoni rotti cadono a pezzi.
+
+## [0.14.0] - 2027-01-01
+
+### Aggiunto
+
 - **DrawPass** _(nuovo gioco)_: il telefono senza fili con i disegni, online da 2 a 10 giocatori. Scrivi una frase (o falla generare al gioco), disegna quella che ricevi, indovina i disegni degli altri, poi sfogliate insieme gli album per scoprire com'è cambiata ogni frase. In tutte le modalità, alla fine l'host mostra a tutti i disegni, che si ridisegnano da soli, poi un album di carta li raccoglie tutti e ognuno può salvare come immagine tutto l'album o un solo disegno.
 
   Nella modalità **Sketch & Guess** un giocatore disegna una parola mentre gli altri la guardano in diretta e fanno a gara per indovinarla in chat. Più sei veloce, più punti ottieni. L'host può aggiungere parole sue.
 
   Nella modalità **Macaron**, da 3 a 10 giocatori, tutti disegnano una parola, poi ognuno guarda per 10 secondi il disegno che riceve e lo copia a memoria, e solo l'ultimo indovina la parola. Tutti ricevono 5 punti per ogni turno.
-- **Spaccamattoni** _(nuovo gioco)_: un gioco in singolo in cui fai rimbalzare una pallina sulla racchetta per rompere tutti i mattoni. Ha 30 livelli, tre difficoltà e sei potenziamenti, racchetta lunga, pallina tripla, pallina lenta, palla di fuoco, mira assistita e vita extra, più tre trappole da evitare, racchetta corta, pallina veloce e racchetta bloccata. Puoi scegliere anche il **Tema**: acquerello, cantiere, cabinato o costruzioni.
+- **Spaccamattoni** _(nuovo gioco)_: un gioco in singolo in cui fai rimbalzare una pallina sulla racchetta per rompere tutti i mattoni. Ha 30 livelli, tre difficoltà e sei potenziamenti, racchetta lunga, pallina tripla, pallina lenta, palla di fuoco, mira assistita e vita extra, più tre trappole da evitare, racchetta corta, pallina veloce e racchetta bloccata.
 - **Tennis** _(nuovo gioco)_: una sfida a due in tempo reale, online, sullo stesso dispositivo o contro la CPU. Colpisci la pallina con la racchetta e falla passare oltre quella dell'avversario, mentre accelera a ogni colpo. Prendi i potenziamenti in mezzo al campo, racchetta più lunga, racchetta dell'avversario più corta, pallina veloce e tripla pallina, e attiva gli ostacoli per una partita più difficile. Scegli anche lo **Stile del campo**, terra rossa, vecchia TV o il classico in bianco e nero.
 - **Torneo** _(nuova modalità)_: una sfida online a eliminazione diretta per 6 o 14 giocatori, con qualsiasi gioco per due. Chi vince guadagna 25 o 50 punti bonus. Mentre aspetti, o quando sei fuori, puoi guardare le altre partite dal tabellone. Tocca **Torneo**, accanto a **Maratona**.
 - **Board Rent**: nuovo tema, **Viaggio in Giappone**, dove viaggi sul Treno Proiettile, paghi in yen e costruisci Chioschi di Ramen e Grattacieli Neon. Lo sceglie l'host con **Scegli tema** prima della partita, e le regole restano le stesse. Sul tabellone ci sono il Monte Fuji al tramonto, petali di ciliegio che cadono, chioschi fumanti e grattacieli illuminati, e le carte sembrano biglietti della metro e cartoline. Si sentono il treno, i cimbalini e un gong.
-- **Board Rent**: nuovo tema, **Regno dei Dolci**, dove compri pasticcerie, paghi in Gocce di cioccolato e costruisci Cupcake e Torte nuziali a 3 piani. Lo sceglie l'host con **Scegli tema** prima della partita, e le regole restano le stesse. Ha i suoi suoni, come lo sbattitore elettrico quando costruisci.
+- **Board Rent**: nuovo tema, **Regno dei Dolci**, dove compri pasticcerie, paghi in Gocce di cioccolato e costruisci Cupcake e Torte nuziali a 3 piani. Lo sceglie l'host con **Scegli tema** prima della partita, e le regole restano le stesse. Al centro del tabellone c'è un castello di pan di zenzero su un centrino di carta, con gli zuccherini che scendono piano. Le carte escono da sotto la tenda di una pasticceria e da un vecchio ricettario, e i contratti hanno un timbro color fragola. Ha i suoi suoni, come lo sbattitore elettrico quando costruisci.
 - **Board Rent**: nuovo tema, **Arcade Retrogame**, un tabellone scuro con luci al neon dove compri le zone di una sala giochi, paghi in Gettoni e costruisci Cabinati e Sale Giochi. Lo sceglie chi crea la partita con **Scegli tema**, e le regole restano le stesse. Scambi e bancarotte hanno suoni propri.
 - **Board Rent**: nuovo tema, **Bosco Incantato**, dove percorri sentieri e ponti, paghi in Ghiande d'oro e costruisci Funghi Casette e Case sull'Albero. Lo sceglie l'host con **Scegli tema** prima della partita, e le regole restano le stesse. Al centro del tabellone c'è una vecchia quercia con le lanterne appese ai rami, circondata dalle lucciole. Le vie hanno insegne di legno intagliato, e i contratti sono pergamene con il sigillo di ceralacca. Si sentono foglie che frusciano, uccelli in volo e corvi.
 - **Board Rent**: nuovo tema, **Italia**, dove viaggi dal Vicolo del Borgo al Colosseo, paghi in Lire e costruisci Trattorie e Palazzi d'Epoca. Lo sceglie l'host con **Scegli tema** prima della partita, e le regole restano le stesse. Sul tabellone c'è un borgo sulle colline, dove il sole cala con il passare dei turni, e le carte sembrano vecchi biglietti del treno e cartoline. Le vie hanno vecchie targhe smaltate, e i contratti sembrano atti comunali timbrati. Si sentono fischi di treni, campane e clacson.
@@ -36,6 +42,8 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 - **Gioco dell'Oca**: l'elenco dei giocatori mostra la casella raggiunta da ognuno. Su computer, o con il telefono in orizzontale, i dadi sono accanto al tabellone, sempre in vista.
 - **Ludo**: su computer, o con il telefono in orizzontale, il dado è accanto al tabellone, sempre in vista.
 - **Change!**: ogni gruppo di carte ha sull'angolo l'avatar del suo giocatore.
+- **Habanero e Scartino**: da 3 giocatori in su i giocatori sono disposti ad anello: le frecce mostrano l'ordine dei turni e **Prossimo** segna chi gioca dopo quello di turno. Sul telefono le tue carte stanno più in alto: un solo spazio sopra il tavolo dice cosa puoi fare e cosa è appena successo, e il punteggio è nell'elenco dei giocatori. In Scartino le frecce si girano e si illuminano quando cambia il senso di gioco. In Habanero, quando apri **Assaggia tu**, leggi a chi passano i turni. Quando scade il tempo, una sola riga dice quale carta è stata scartata.
+- **Habanero**: "Fiamma Alta" non fa più pescare 2 carte. Ora funziona come "Assaggia tu", ma scegli tu a chi passano i turni. Chiudi il tuo turno senza pescare e quel giocatore gioca 2 turni, che si sommano a quelli che ti restavano.
 - **Scopa, Domino e Rubamazzo**: il tavolo è come negli altri giochi di carte, con i giocatori sopra e di chi è il turno in alto.
 - **Tastiera e lettori di schermo**: finestre, menu, elenchi e impostazioni si usano tutti senza mouse e senza tocco, e chiudendo una finestra torni dove eri.
 - **Regole dei giochi e impostazioni**: quello che attivi e disattivi ora è un interruttore, e gli elenchi sono uguali su ogni dispositivo.
@@ -46,6 +54,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 - **Missioni**: ogni gioco online ora ha tre traguardi, e tre sfide a tempo se ha un vincitore, invece di uno. Nel profilo sono divise per gioco, tocca un gioco per aprire o chiudere le sue missioni.
 - **Board Rent**: ogni mazzo ha ora 16 carte invece di 12. Tra le nuove, una ti porta alla prossima società, dove paghi 10 volte un nuovo lancio dei dadi, e una ti riporta a Vicolo Corto. La carta per Corso Roma ora ti manda in Via Marconi.
 - **Board Rent**: mentre un giocatore prepara uno scambio o un rilancio, anche all'asta, gli altri lo vedono.
+- **Board Rent**: le pedine ora sono statuine colorate in piedi su una base, in tutti i temi, e la luce di chi è di turno si accende sotto la base.
 - **Pioggia di blocchi**: un tasto sopra il campo mette in pausa il gioco, e dalla pausa puoi cambiare i comandi, ma non più iniziare una nuova partita. Il campo è più grande, perché il prossimo pezzo sta nella barra in alto e i tasti per andare più veloce e per far cadere subito il pezzo sono sotto il campo. I punti di ogni riga compaiono quando la completi e con il telefono in orizzontale tutto resta in vista. Tenendo premuta una freccia il pezzo si sposta più in fretta, e le mosse fatte mentre una riga sparisce non vanno più perse. Se esci a metà partita con un nuovo record, viene salvato.
 - **Segreti di carta**: con **Modifica risposta** puoi cambiare quello che hai scritto finché tutti non hanno inviato la loro risposta. Invio non piega più il foglio, lo fa solo **Finisci il turno**.
 - **Board Rent**: proporre o accettare la patta chiede conferma, così un tocco sbagliato non regala più una partita che stai vincendo.
@@ -70,17 +79,21 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 - **Pioggia di blocchi**: il contorno che mostra dove si ferma il pezzo ora ha il colore del pezzo.
 - **Stanze**: una stanza che aspetta i giocatori resta aperta mentre guardi il resto del sito, quindi gli amici che accettano il tuo invito non trovano più **Stanza non trovata**. **Torna alla stanza**, in cima a ogni pagina, ti riporta lì.
 - **Account**: accedere durante una partita, una maratona o un torneo giocati come ospite, anche da un'altra scheda, ora te ne fa uscire, dopo averti chiesto conferma, quindi l'avviso della partita in corso non resta più lì a bloccare gli inviti dei tuoi amici.
-- **Board Rent**: nei messaggi su affitti e costruzioni, il disegno di ogni pedina ora è al centro del suo cerchio.
+- **Uscita dalla partita**: Snake, Pioggia di blocchi, Acchiappa la talpa e Air Hockey contro la CPU ora chiedono conferma prima di uscire a metà, come gli altri giochi.
 - **Gioco dell'Oca e Board Rent**: online, il risultato compare appena finisce l'ultima mossa, senza aspettare per secondi davanti al tabellone fermo.
 - **Ludo**: il risultato aspetta che l'ultima pedina arrivi a casa, invece di coprirne gli ultimi passi.
 - **Dama Italiana**: il risultato aspetta la fine dell'ultima presa, invece di coprirne i salti.
+- **Farkle**: il risultato aspetta che i dadi dell'ultimo tiro si fermino, invece di coprirli.
 - **Schermo spettatore**: il risultato compare quando finisce l'ultima mossa, invece di svelarlo prima.
 - **Punteggi e vincitori**: il punteggio delle partite sullo stesso dispositivo e il vincitore evidenziato non cambiano più prima che finisca l'ultima mossa, ad esempio in Ludo, Gioco dell'Oca, Habanero e Solitario.
 - **Catalogo dei giochi**: il filtro per 1 giocatore ora mostra anche i giochi che puoi fare contro la CPU, come Scacchi e Farkle.
+- **Maratona**: un aggiornamento del sito non ricarica più la pagina durante una maratona sullo stesso dispositivo, facendola perdere.
 - **Board Rent**: quando un giocatore va in prigione si sente solo il suono della prigione, non più sopra quello della pedina.
 - **Notifiche**: il suggerimento di attivarle non compare più quando sono già attive e il server è lento a rispondere.
+- **Air Hockey**: contro la CPU, aprire le regole o un menu ora mette in pausa la partita, invece di lasciar segnare la CPU nel frattempo.
 - **Account**: se al ritorno della connessione non hai più l'accesso, il sito lo mostra subito, invece di far vedere ancora il tuo account e poi non lasciarti creare una stanza.
 - **Stanze**: se accedi da un'altra scheda durante una partita giocata come ospite, non rientri più nella stanza con il tuo account.
+- **Amici**: un amico che lascia il sito o l'app in background non risulta più **Online** per ore. Dopo 5 minuti risulta **Assente**, e puoi ancora invitarlo, dopo 30 minuti **Offline**, a meno che sia in una partita online.
 
 ## [0.13.0] - 2026-12-21
 

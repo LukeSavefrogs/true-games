@@ -79,3 +79,11 @@ for (const [width, height] of [
       await expect(page.locator(part)).toBeInViewport({ ratio: 1 });
   });
 }
+
+test('Brick Breaker: opening the menu of the bar pauses the game', async ({ page }) => {
+  await start(page);
+  await page.keyboard.press('Space');
+  await page.locator('.game-bar .bar-avatars').click();
+  await expect(page.locator('.bar-list.open')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'In pausa' })).toBeVisible();
+});

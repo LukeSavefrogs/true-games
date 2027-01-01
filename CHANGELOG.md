@@ -10,16 +10,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- **Brick Breaker**: three new themes, **Building site**, **Arcade cabinet** and **Toy bricks**. Pick one with **Theme** before the game. On the building site, broken bricks fall to pieces.
+
+## [0.14.0] - 2027-01-01
+
+### Added
+
 - **DrawPass** _(new game)_: the telephone game with drawings, online for 2 to 10 players. Write a phrase (or let the game make one up), draw the one you get, guess what others drew, then look through the albums together to see how each phrase changed. In every mode, at the end the host shows the drawings to everyone as they draw themselves again, then a paper album keeps them all, and everyone can save it, or a single drawing, as an image.
 
   In **Sketch & Guess** mode, one player draws a word while the others watch it live and race to guess it in the chat. The faster you are, the more points you get. The host can add their own words.
 
   In **Macaron** mode, for 3 to 10 players, everyone draws a word, then each player looks at the drawing they receive for 10 seconds and copies it from memory, and only the last one guesses the word. Everyone gets 5 points for each turn.
-- **Brick Breaker** _(new game)_: a single-player game where you bounce a ball on the paddle to break all the bricks. It has 30 levels, three difficulties and six power-ups, longer paddle, triple ball, slow ball, fire ball, assisted aim and extra life, plus three traps to avoid, shorter paddle, fast ball and frozen paddle. Choose the **Theme** too: watercolor, building site, arcade cabinet or toy bricks.
+- **Brick Breaker** _(new game)_: a single-player game where you bounce a ball on the paddle to break all the bricks. It has 30 levels, three difficulties and six power-ups, longer paddle, triple ball, slow ball, fire ball, assisted aim and extra life, plus three traps to avoid, shorter paddle, fast ball and frozen paddle.
 - **Tennis** _(new game)_: a real-time duel for two, online, on the same device or against the CPU. Hit the ball with your paddle and send it past your opponent's, while it gets faster at every hit. Grab the power-ups in the middle of the field, longer paddle, shorter paddle for your opponent, fast ball and triple ball, and turn on the obstacles for a harder game. Choose the **Field style** too, a clay court, an old TV or the black and white classic.
 - **Tournament** _(new mode)_: an online knockout for 6 or 14 players, with any game for two. The winner earns 25 or 50 bonus points. While you wait, or once out, you can watch the other matches from the bracket. Tap **Tournament**, next to **Marathon**.
 - **Board Rent**: new theme, **Journey to Japan**, where you travel on the Bullet Train, pay in yen and build Ramen Stalls and Neon Skyscrapers. The host picks it with **Choose a theme** before the game, and the rules stay the same. The board has Mount Fuji at sunset, falling cherry petals, steaming stalls and lit skyscrapers, and the cards look like metro tickets and postcards. You hear the train, finger cymbals and a gong.
-- **Board Rent**: new theme, **Kingdom of Sweets**, where you buy pastry shops, pay in Chocolate Drops and build Cupcakes and 3-tier Wedding Cakes. The host picks it with **Choose a theme** before the game, and the rules stay the same. It has its own sounds, such as an electric mixer when you build.
+- **Board Rent**: new theme, **Kingdom of Sweets**, where you buy pastry shops, pay in Chocolate Drops and build Cupcakes and 3-tier Wedding Cakes. The host picks it with **Choose a theme** before the game, and the rules stay the same. In the middle of the board stands a gingerbread castle on a paper doily, with sprinkles falling slowly around it. The cards come from under the awning of a pastry shop and from an old recipe book, and the contracts have a strawberry stamp. It has its own sounds, such as an electric mixer when you build.
 - **Board Rent**: new theme, **Retro Arcade**, a dark board with neon lights where you buy the rooms of an arcade, pay in Tokens and build Cabinets and Arcades. The host picks it with **Choose a theme** before the game, and the rules stay the same. Trades and bankruptcies have their own sounds.
 - **Board Rent**: new theme, **Enchanted Forest**, where you walk trails and bridges, pay in Golden Acorns and build Mushroom Cottages and Tree Houses. The host picks it with **Choose a theme** before the game, and the rules stay the same. In the middle of the board stands an old oak hung with lanterns, with fireflies around it. The streets have carved wooden signs, and the contracts are parchments with a wax seal. You hear rustling leaves, birds in flight and crows.
 - **Board Rent**: new theme, **Italy**, where you travel from Village Lane to the Colosseum, pay with Lire and build Trattorias and Historic Palaces. The host picks it with **Choose a theme** before the game, and the rules stay the same. The board shows a village on the hills, where the sun goes down as the turns go by, and the cards look like old train tickets and postcards. The streets have old enamelled signs, and the contracts look like stamped deeds. You hear train whistles, church bells and car horns.
@@ -36,6 +42,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Game of the Goose**: the list of the players shows the square each one has reached. On a computer, or with the phone on its side, the dice are beside the board, always in sight.
 - **Ludo**: on a computer, or with the phone on its side, the die is beside the board, always in sight.
 - **Change!**: each group of cards has the picture of its player on the corner.
+- **Habanero and Scartino**: from 3 players on, the players sit in a ring: the arrows show the turn order and **Next** marks who plays after the current player. Your hand sits higher on phones: one place above the table says what you can do and what has just happened, and the score is in the list of the players. In Scartino the arrows turn around and light up when the direction of play changes. In Habanero, when you open **You Taste It**, you read who gets the turns. When the time runs out, one line says which card was thrown away.
+- **Habanero**: "High Flame" no longer makes a player draw 2 cards. It now works like "You Taste It", but you choose who gets the turns. You end your turn without drawing and that player plays 2 turns, which add up if you had some left.
 - **Scopa, Dominoes and Rubamazzo**: the table looks like the other card games, with the players on it and whose turn it is at the top.
 - **Keyboard and screen readers**: every window, menu, list and setting can be used without a mouse or a touch, and closing a window takes you back to where you were.
 - **Game rules and settings**: what you turn on and off is now a switch, and the lists look the same on every device.
@@ -46,6 +54,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Missions**: every online game now has three milestones, and three timed challenges if it has a winner, instead of one. In the profile they are grouped by game, tap a game to open or close its missions.
 - **Board Rent**: each deck now has 16 cards instead of 12. Among the new ones, one takes you to the next utility, where you pay 10 times a new throw of the dice, and one takes you back to Vicolo Corto. The card to Corso Roma now takes you to Via Marconi.
 - **Board Rent**: while a player prepares a trade, a counter-offer or a raise, the others see it.
+- **Board Rent**: the pawns are now small coloured figures standing on a base, in every theme, and the light of whose turn it is shines under the base.
 - **Block Rain**: a button above the board pauses the game, and from the pause you can change the controls, but no longer start a new game. The board is bigger, because the next piece is in the bar at the top and the buttons to go faster and to drop the piece at once are below the board. The points of each line show when you clear it, and with the phone on its side everything stays in sight. Holding an arrow key moves the piece faster, and moves made while a line disappears are no longer lost. If you leave halfway with a new record, it is saved.
 - **Paper Secrets**: **Edit answer** lets you change what you wrote until everyone has sent their answer. Enter no longer folds the sheet, only **End your turn** does.
 - **Board Rent**: offering or accepting a draw asks you to confirm, so a wrong tap no longer gives away a game you are winning.
@@ -70,17 +79,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Block Rain**: the outline that shows where the piece lands now has the color of the piece.
 - **Rooms**: a room waiting for its players stays open while you look at the rest of the site, so friends who accept your invite no longer find **Room not found**. **Back to the room**, at the top of every page, takes you back.
 - **Account**: logging in during a game, marathon or tournament played as a guest, even from another tab, leaves it, after asking you first, so the notice of the game in progress no longer stays there, blocking the invites of your friends.
-- **Board Rent**: in the messages about rents and buildings, the drawing of each pawn is now in the middle of its circle.
+- **Leaving a game**: Snake, Block Rain, Catch the Mole and Air Hockey against the CPU now ask you to confirm before leaving halfway, like the other games.
 - **Game of the Goose and Board Rent**: online, the result shows as soon as the last move ends, without waiting for seconds on a still board.
 - **Ludo**: the result waits for the last pawn to reach home, instead of covering its last steps.
 - **Italian Checkers**: the result waits for the last capture to end, instead of covering the jumps.
+- **Farkle**: the result waits for the dice of the last roll to stop, instead of covering them.
 - **Spectator screen**: the result shows when the last move ends, instead of giving it away before.
 - **Scores and winners**: the score of games on one device and the highlighted winner no longer change before the last move ends, for example in Ludo, Game of the Goose, Habanero and Solitaire.
 - **Game catalogue**: the filter for 1 player now also shows the games you can play against the CPU, such as Chess and Farkle.
+- **Marathon**: an update of the site no longer reloads the page during a marathon on the same device, which lost it.
 - **Board Rent**: when a player goes to prison you hear only the sound of the prison, no longer on top of the pawn's.
 - **Notifications**: the suggestion to turn them on no longer appears when they are already on and the server is slow to answer.
+- **Air Hockey**: against the CPU, opening the rules or a menu now pauses the match, instead of letting the CPU score meanwhile.
 - **Account**: if you are no longer logged in when the connection comes back, the site shows it right away, instead of still showing your account and then not letting you create a room.
 - **Rooms**: logging in from another tab during a game played as a guest no longer brings you back into the room with your account.
+- **Friends**: a friend who leaves the site or the app in the background no longer shows as **Online** for hours. After 5 minutes they show as **Away**, and you can still invite them, after 30 minutes as **Offline**, unless they are in an online game.
 
 ## [0.13.0] - 2026-12-21
 

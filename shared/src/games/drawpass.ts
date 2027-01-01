@@ -366,6 +366,12 @@ export const drawpass: TurnBasedGame<DrawPassState | SketchState, DrawPassMove |
       ? sketchGuess.setup(players, options, host)
       : drawpassClassic.setup(players, options, host),
 
+  // Whoever turns the pages of the final show.
+  setHost(s, player) {
+    const host = s.players.indexOf(player);
+    return host < 0 || host === s.host ? s : { ...s, host };
+  },
+
   // Everyone plays at the same time.
   currentPlayer: () => null,
 

@@ -47,6 +47,8 @@ Antes de desplegar, el workflow pregunta al sitio cuántos jugadores están en u
 
 Las partidas sobreviven igualmente a un despliegue: el servidor viejo guarda las salas y el nuevo las recupera. Los jugadores solo ven una breve pausa ("Actualización del servidor").
 
+Si un cambio hace ilegibles las salas guardadas (p. ej. renombras un juego o una carta), aumenta `SNAPSHOT_VERSION` en `server/src/lobby.ts`. Las salas del servidor viejo se descartan y sus jugadores encuentran **Sala no encontrada**. Si se te olvida, el servidor nuevo descarta igualmente, una por una, las salas que detecta que no puede leer y escribe en los registros `Dropped the saved room`. No puede detectar todos los problemas, así que no confíes en ello.
+
 `GET /api/online` da estos números a cualquiera, sin nombres:
 
 ```json
@@ -79,6 +81,8 @@ Sin él, el workflow solo borra los deployments. El token caduca: renuévalo cua
 | `PUSH_SUBJECT` | Contacto para los servicios push de los navegadores: `mailto:tu@example.com` o la dirección del sitio (predeterminado: `MAIL_APP_URL` si empieza por `https://`) |
 | `ENVIRONMENT` | `production` (por defecto) o `preview`; las vistas previas siempre son `preview` |
 | `UNAVAILABLE_HOLD_MINUTES` | Cuántos minutos sigue activo **No disponible** cuando un jugador pierde la conexión sin cerrar el sitio, de `0` (se apaga enseguida) a `1440` (por defecto: `30`) |
+| `AWAY_AFTER_SECONDS` | Después de cuántos segundos en segundo plano, en todos los dispositivos, un jugador aparece como **Ausente**, de `1` a `86400` (por defecto: `300`) |
+| `OFFLINE_AFTER_SECONDS` | Después de cuántos segundos en segundo plano aparece como **Desconectado**, de `1` a `86400` (por defecto: `1800`) |
 | `VITE_DISCORD_URL` | Invitación al servidor de Discord (`https://discord.gg/...`): muestra un botón de Discord en la barra superior. Se lee al crear la imagen (`docker build --build-arg`; Render la pasa solo). Si falta: ningún botón |
 
 ## Actualizaciones de la app

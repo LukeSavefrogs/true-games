@@ -15,9 +15,11 @@ import { SlidersHorizontal } from 'lucide-react';
 import { useCallback, useRef, useState } from 'react';
 import { Choice } from '../../components/ui/Choice';
 import type { LocalMode } from '..';
+import { gameCovered } from '../../components/dialogOpen';
 import { EndScreen } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { tr } from '../../i18n';
+import { SetupButton } from '../../marathon/SetupButton';
 import { AirHockeyTable } from './AirHockeyTable';
 import { Button } from '../../components/ui/Button';
 import './airhockey.css';
@@ -71,6 +73,11 @@ function CpuGame({ options, level, onChange }: { options: GameOptions; level: Ai
   const frame = useCallback(
     (now: number) => {
       const prev = sim.current;
+      if (gameCovered()) {
+        // The rules or a menu pause the game, the wait before a serve too.
+        sim.current = { ...prev, at: now, serveAt: prev.serveAt && prev.serveAt + now - prev.at };
+        return sim.current;
+      }
       const seat = prev.players.indexOf('cpu');
       const dt = Math.min(0.1, Math.max(0, (now - prev.at) / 1000));
       const next = airhockey.expire!(airHockeyCpuAim(prev, seat, level, cpu.current, now, dt), now);
@@ -125,14 +132,9 @@ function CpuGame({ options, level, onChange }: { options: GameOptions; level: Ai
           </>
         }
         tools={
-          <Button
-            className="btn ah-options"
-            aria-label={t`Change options`}
-            title={t`Change options`}
-            onClick={onChange}
-          >
+          <SetupButton className="ah-options" label={t`Change options`} onClick={onChange}>
             <SlidersHorizontal size={18} />
-          </Button>
+          </SetupButton>
         }
       />
       {over && (

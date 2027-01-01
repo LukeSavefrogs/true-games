@@ -1,12 +1,12 @@
 import { Form } from '@base-ui/react/form';
 import { Trans } from '@lingui/react/macro';
 import { t, plural, ph } from '@lingui/core/macro';
-import { getGame, roomHasWinner } from '@veroplay/shared';
+import { getGame, roomHasWinner, stillIn } from '@veroplay/shared';
 import { ArrowLeft, Check, Share2, Tv } from 'lucide-react';
 import { useEffect, useLayoutEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { ConnectionNotice } from '../components/ConnectionNotice';
-import { useBackGuard } from '../components/backGuard';
+import { afterBack, useBackGuard } from '../components/backGuard';
 import { WindowLock } from '../components/Dialog';
 import { GameBar, LobbyPlayers } from '../components/GameBar';
 import { GameLength } from '../components/GameClock';
@@ -35,6 +35,7 @@ import {
   forgetLostSeat,
   leaveGame,
   leaveIdleRoom,
+  leaveTournament,
   setActiveGame,
 } from '../net/activeGame';
 import { shareRoom } from '../net/share';
@@ -113,7 +114,11 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   const [copied, setCopied] = useState(false);
   const playing = !!me && room?.status === 'playing' && room.players.some((p) => p.id === me);
   // Leaving a tournament match before it's decided loses it, also between its games.
-  const binding = playing || (!!me && !!room?.match && !room.match.winner);
+  // Leaving the bracket while still in the tournament loses the next one.
+  const competing = !!me && !!room?.tournament && stillIn(room.tournament, me);
+  // Until the page changes: once out, the guard would go back by itself, over the way out.
+  const [leaving, setLeaving] = useState(false);
+  const binding = leaving || playing || competing || (!!me && !!room?.match && !room.match.winner);
   // Kept while you look at other pages, to come back here; dropped once you
   // are no longer in the room (or can't get back in).
   const gameId = room?.gameId;
@@ -122,11 +127,13 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   const activeGameId = active?.gameId ?? null;
   const waiting = active?.waiting;
   const inMarathon = active?.marathon;
+  const inTournament = active?.tournament;
   const settled = !!error || (!!room && !!me);
   useEffect(() => {
-    if (seated && me) setActiveGame({ code, gameId: activeGameId, me, waiting, marathon: inMarathon });
+    if (seated && me)
+      setActiveGame({ code, gameId: activeGameId, me, waiting, marathon: inMarathon, tournament: inTournament });
     else if (settled && currentActiveGame()?.code === code) setActiveGame(null);
-  }, [seated, settled, code, activeGameId, me, waiting, inMarathon]);
+  }, [seated, settled, code, activeGameId, me, waiting, inMarathon, inTournament]);
   useEffect(() => () => forgetLostSeat(code), [code]);
   // Logged in from another tab: out of the room, as the one who logs in is told.
   useEffect(() => beforeSwitchingPlayer(() => void navigate('/games')), [navigate]);
@@ -139,12 +146,12 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   const tournamentCode = room?.tournament ? code : room?.match?.tournament;
   const nextMatch = openMatch(room?.tournament, me);
   useEffect(() => {
-    if (nextMatch) navigate(`/room/${nextMatch}`, { replace: true });
+    if (nextMatch) afterBack(() => navigate(`/room/${nextMatch}`, { replace: true }));
   }, [nextMatch, navigate]);
   useEffect(() => {
     if (!tournamentCode) return;
     const onMatch = (p: { code: string; tournament: string }) => {
-      if (p.tournament === tournamentCode) navigate(`/room/${p.code}`, { replace: true });
+      if (p.tournament === tournamentCode) afterBack(() => navigate(`/room/${p.code}`, { replace: true }));
     };
     socket.on('tournament:match', onMatch);
     return () => {
@@ -164,8 +171,19 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
   // Some games show the last move first (e.g. a reveal), then the end screen.
   const { shown: ended, onBusy } = useEndShown(!!room?.result, findOnlineGame(room?.gameId)?.endDelayMs);
 
-  function exit() {
+  const [leaveError, setLeaveError] = useState<string | null>(null);
+
+  async function exit() {
     setConfirmLeave(false);
+    setLeaveError(null);
+    if (competing) {
+      setLeaving(true);
+      const failed = await leaveTournament(code);
+      if (failed) {
+        setLeaving(false);
+        return setLeaveError(failed);
+      }
+    }
     // Not in this room (e.g. it wasn't found): don't leave a game elsewhere.
     if (me) leaveGame(code);
     else leaveIdleRoom();
@@ -447,7 +465,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
 
         {end}
 
-        {error && <p className="error">{error}</p>}
+        {(error ?? leaveError) && <p className="error">{error ?? leaveError}</p>}
 
         <LeaveGameDialog
           open={confirmLeave && binding}
@@ -456,9 +474,11 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
           message={
             match
               ? t`If you leave, you lose the match and you're out of the tournament.`
-              : out
-                ? t`If you leave, the others go on without you.`
-                : undefined
+              : competing
+                ? t`If you leave, you lose your next match and you're out of the tournament.`
+                : out
+                  ? t`If you leave, the others go on without you.`
+                  : undefined
           }
         />
       </div>

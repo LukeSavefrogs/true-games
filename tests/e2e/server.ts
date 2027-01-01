@@ -12,7 +12,7 @@ mkdirSync(dir, { recursive: true });
 
 // Mailbox: the server POSTs each email as JSON (MAIL_PROVIDER=http);
 // GET /mails lists them for the tests.
-const mails = [];
+const mails: unknown[] = [];
 createServer((req, res) => {
   if (req.method === 'POST') {
     let body = '';
@@ -30,6 +30,9 @@ Object.assign(process.env, {
   TRUST_PROXY: '1', // the account tests send x-forwarded-for
   PORT,
   DB_FILE: new URL('e2e.db', dir).pathname,
+  // Pages are always on screen, unless a test hides them.
+  AWAY_AFTER_SECONDS: '2',
+  OFFLINE_AFTER_SECONDS: '12',
   MAIL_PROVIDER: 'http',
   MAIL_URL: `http://localhost:${MAIL_PORT}/send`,
   MAIL_FROM: 'e2e@example.com',

@@ -160,16 +160,18 @@ function ScartinoLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
   const hidden = !vsCpu && current !== null && shownFor !== current;
   const view = scartinoView(state, hidden ? null : viewer);
 
+  const scores = (
+    <span className="scoreline">
+      {ids.map((id) => (
+        <span key={id}>
+          {name(id)}: <b>{score[id] ?? 0}</b>
+        </span>
+      ))}
+    </span>
+  );
+
   return (
     <div className="game-area sc-area">
-      <div className="scoreline">
-        {ids.map((id) => (
-          <span key={id}>
-            {name(id)}: <b>{score[id] ?? 0}</b>
-          </span>
-        ))}
-      </div>
-
       {hidden ? (
         <PassScreen
           key={state.seq}
@@ -186,6 +188,12 @@ function ScartinoLocalGame({ ids, vsCpu, options, onChange }: GameProps) {
           canAct={vsCpu ? true : state.winner === null}
           you={vsCpu ? 'you' : undefined}
           onMove={(m) => viewer && play(m, viewer)}
+          info={
+            <>
+              {t`Games won`}
+              {scores}
+            </>
+          }
         />
       )}
 

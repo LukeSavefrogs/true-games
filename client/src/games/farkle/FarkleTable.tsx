@@ -15,6 +15,7 @@ import { playSound, useOnIncrease } from '../../audio';
 import { Seats } from '../../components/Seats';
 import { TimerChip, useCountdown } from '../../components/TimerChip';
 import { TurnBanner } from '../../components/TurnBanner';
+import { useReportBusy } from '../../components/useEndShown';
 import { FarkleCombos, formatPoints } from './FarkleCombos';
 import { DieFace, useRolling, useTumble } from '../../components/dice';
 import { Die } from './FarkleDice';
@@ -36,6 +37,8 @@ interface Props {
   /** Players whose moves are made on this device. */
   controls: (id: PlayerId) => boolean;
   onMove: (move: FarkleMove) => void;
+  /** Called with true while the dice are rolling. */
+  onBusy?: (busy: boolean) => void;
   /** Changes with every new state, to restart the countdown. */
   tick: unknown;
   /** Extra line under the players (e.g. the score of local games). */
@@ -43,10 +46,11 @@ interface Props {
 }
 
 /** Scores, dice, the choice of the dice to set aside and the table of combinations. */
-export function FarkleTable({ view, name, you, tagYou = false, controls, onMove, tick, extra }: Props) {
+export function FarkleTable({ view, name, you, tagYou = false, controls, onMove, onBusy, tick, extra }: Props) {
   const over = view.winners !== null;
   const current = over ? null : view.players[view.turn];
   const rolling = useRolling(view.rolls);
+  useReportBusy(rolling, onBusy);
   const mine = current !== null && controls(current) && !rolling;
   const turnLeft = useCountdown(view.turnLeft, tick);
   const isYou = (seat: number) => view.players[seat] === you;
@@ -133,8 +137,8 @@ export function FarkleTable({ view, name, you, tagYou = false, controls, onMove,
   }
 
   let status: ReactNode;
-  if (over) status = null;
-  else if (rolling) status = t`The dice are rolling…`;
+  if (rolling) status = t`The dice are rolling…`;
+  else if (over) status = null;
   else {
     const action = view.phase === 'roll' ? t`roll the dice` : t`choose the dice to set aside`;
     status =

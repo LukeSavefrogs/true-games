@@ -47,6 +47,8 @@ Prima del deploy, il workflow chiede al sito quanti giocatori sono in una partit
 
 Le partite sopravvivono comunque a un deploy: il vecchio server salva le stanze e il nuovo le ripristina. I giocatori vedono solo una breve pausa ("Aggiornamento del server").
 
+Se una modifica rende illeggibili le stanze salvate (es. rinomini un gioco o una carta), aumenta `SNAPSHOT_VERSION` in `server/src/lobby.ts`. Le stanze del vecchio server vengono così scartate e i loro giocatori trovano **Stanza non trovata**. Se te ne dimentichi, il nuovo server scarta comunque, una per una, le stanze che si accorge di non saper leggere e scrive nei log `Dropped the saved room`. Non può notare ogni problema, quindi non farci affidamento.
+
 `GET /api/online` dà questi numeri a chiunque, senza nomi:
 
 ```json
@@ -79,6 +81,8 @@ Senza, il workflow cancella solo i deployment. Il token scade: rinnovalo quando 
 | `PUSH_SUBJECT` | Contatto per i servizi push dei browser: `mailto:tu@example.com` o l'indirizzo del sito (predefinito: `MAIL_APP_URL` se inizia con `https://`) |
 | `ENVIRONMENT` | `production` (predefinito) o `preview`; le anteprime sono sempre `preview` |
 | `UNAVAILABLE_HOLD_MINUTES` | Per quanti minuti **Non disponibile** resta attivo quando un giocatore perde la connessione senza chiudere il sito, da `0` (si spegne subito) a `1440` (predefinito: `30`) |
+| `AWAY_AFTER_SECONDS` | Dopo quanti secondi in background, su tutti i dispositivi, un giocatore risulta **Assente**, da `1` a `86400` (predefinito: `300`) |
+| `OFFLINE_AFTER_SECONDS` | Dopo quanti secondi in background risulta **Offline**, da `1` a `86400` (predefinito: `1800`) |
 | `VITE_DISCORD_URL` | Invito al server Discord (`https://discord.gg/...`): mostra un pulsante Discord nella barra in alto. Letto quando si crea l'immagine (`docker build --build-arg`; Render lo passa da solo). Se manca: nessun pulsante |
 
 ## Aggiornamenti dell'app

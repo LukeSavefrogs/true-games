@@ -84,8 +84,8 @@ export const isMidGame = () => tables > 0 && ended === 0;
 /** The table of a game in progress is on screen (not its setup menu), until the returned function is called. */
 export const showTable = () => count((n) => void (tables += n));
 
-/** The table of a game in progress is on screen: leaving the page would lose it. */
-export const useTableHere = () => useEffect(showTable, []);
+/** The table of a game in progress is on screen (while `on`): leaving the page would lose it. */
+export const useTableHere = (on = true) => useEffect(() => (on ? showTable() : undefined), [on]);
 
 const subscribe = (l: () => void) => {
   listeners.add(l);

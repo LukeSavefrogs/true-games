@@ -22,7 +22,7 @@ import { useMarathon } from '../../marathon/context';
 import { SetupButton } from '../../marathon/SetupButton';
 import { useSaved } from '../saveLocal';
 import { formatClock } from '../soloRecords';
-import { dialogOpen } from '../../components/dialogOpen';
+import { gameCovered } from '../../components/dialogOpen';
 import { Seats } from '../../components/Seats';
 import { MoleBoard, type MoleFloat } from './MoleBoard';
 import { Button } from '../../components/ui/Button';
@@ -161,7 +161,7 @@ function DuelGame({ level, ids, onRematch, onChange }: GameProps) {
     const loop = (now: number) => {
       const dt = Math.min(now - last, 50);
       last = now;
-      if (!document.hidden && !dialogOpen()) {
+      if (!document.hidden && !gameCovered()) {
         if (wait > 0) {
           wait = Math.max(0, wait - dt);
           setCountdown(wait);
@@ -187,7 +187,7 @@ function DuelGame({ level, ids, onRematch, onChange }: GameProps) {
 
   const whack = (player: number, hole: number) => {
     const s = current.current[player];
-    if (s.over || countdown > 0 || document.hidden || dialogOpen()) return;
+    if (s.over || countdown > 0 || document.hidden || gameCovered()) return;
     const { state: next, event } = moleWhack(s, hole);
     if (!event) return;
     reactRef.current(player, event);
@@ -198,7 +198,7 @@ function DuelGame({ level, ids, onRematch, onChange }: GameProps) {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || dialogOpen()) return;
+      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || gameCovered()) return;
       const key = KEYS[e.code];
       if (!key) return;
       e.preventDefault();

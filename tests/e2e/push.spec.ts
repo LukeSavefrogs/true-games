@@ -8,7 +8,7 @@ async function fakePush(page: Page) {
     const read = (): PushSubscription | null => {
       const saved = localStorage.getItem(KEY);
       if (!saved) return null;
-      const { endpoint, key } = JSON.parse(saved);
+      const { endpoint, key }: { endpoint: string; key: number[] } = JSON.parse(saved);
       return {
         endpoint,
         options: { applicationServerKey: new Uint8Array(key).buffer, userVisibleOnly: true },

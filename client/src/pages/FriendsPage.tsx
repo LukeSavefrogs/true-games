@@ -86,7 +86,7 @@ export function FriendsPage() {
 
   const run = async (action: Promise<string | null>) => setError(await action);
   const friends = [...(view?.friends ?? [])].sort(byPresence);
-  const online = friends.filter((f) => f.status !== 'offline' && f.status !== 'unavailable').length;
+  const online = friends.filter((f) => !['away', 'unavailable', 'offline'].includes(f.status)).length;
 
   const hitAction = (u: UserHit) => {
     switch (u.relation) {

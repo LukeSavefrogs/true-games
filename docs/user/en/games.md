@@ -50,6 +50,6 @@ An online knockout for 6 or 14 players, all on the same game. Tap **Tournament**
 
 - A draw is played again. After 3 draws, the match is decided at random.
 - If you leave a match, or don't arrive within 3 minutes, you lose it. The same if you don't move for 5 minutes when it's your turn.
-- Until you're out, you can't enter other online games.
+- Until you're out, you can't enter other online games. To quit between two matches, tap **Leave** in the bracket, and you lose the next one.
 
 Every game gives its usual points. The winner of the tournament gets a bonus of 25 points (6 players) or 50 points (14 players), if their games lasted at least a minute each on average.
