@@ -396,6 +396,12 @@ button.hb-pile:not(:disabled) {
   border-radius: 14px;
   background: var(--card);
 }
+.hb-open-card {
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
 .hb-big {
   --hb-w: 170px;
 }

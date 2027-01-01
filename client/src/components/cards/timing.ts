@@ -116,8 +116,6 @@ export const HABANERO = {
   drawnCardRevealMs: 2000,
   /** Then it flies into your hand this fast. */
   revealToHandMs: 450,
-  /** A tap right after dragging a card doesn't open it. */
-  clickAfterDragMs: 400,
 } as const;
 
 /** Durations used by the games' CSS: set as variables on the page by `applyCardTiming`. */

@@ -42,7 +42,7 @@ import { useEndShown } from '../../components/useEndShown';
 import { useCountdown } from '../../components/TimerChip';
 import { listNames, tr } from '../../i18n';
 import { CardBack, CardFace, CARDS, cardName, CloseCard } from './HabaneroCard';
-import { useCardDrag } from './drag';
+import { usePointerDrag } from '../../components/usePointerDrag';
 import { HabaneroPick } from './HabaneroPick';
 import { SliderField } from '../../components/ui/SliderField';
 import { Button } from '../../components/ui/Button';
@@ -544,7 +544,8 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, info, tick, 
     onMove({ type: 'play', card: id });
   }
 
-  const handDrag = useCardDrag<HandTarget>({
+  const handDrag = usePointerDrag<number, number, HandTarget>({
+    pick: (id) => id,
     resolve(x, y, id) {
       const card = v.hand.find((c) => c.id === id);
       const el = document.elementFromPoint(x, y);
@@ -560,12 +561,13 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, info, tick, 
     },
     drop: dropHand,
   });
-  const dragged = handDrag.drag ? v.hand.find((c) => c.id === handDrag.drag!.id) : undefined;
+  const dragged = handDrag.drag ? v.hand.find((c) => c.id === handDrag.drag!.item) : undefined;
   // Only a card that can be played now lights up the places to drop it.
   const droppable = !!dragged && (usable(dragged.kind) || (dragged.kind === 'spit' && canSpit));
 
   /** Plating: a card dragged onto another place swaps with it. */
-  const arrangeDrag = useCardDrag<number>({
+  const arrangeDrag = usePointerDrag<number, number, number>({
+    pick: (place) => place,
     resolve(x, y) {
       const el = document.elementFromPoint(x, y)?.closest<HTMLElement>('[data-arrange]');
       return el ? Number(el.dataset.arrange) : null;
@@ -586,6 +588,20 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, info, tick, 
   function playSelected(target?: number) {
     if (!selCard) return;
     onMove(target === undefined ? { type: 'play', card: selCard.id } : { type: 'play', card: selCard.id, target });
+    setSelected(null);
+  }
+
+  const canUse = (card: HabaneroCard) =>
+    discarding || (usable(card.kind) && (!isAimed(card.kind) || targetsOf(card.kind).length > 0));
+
+  /** Uses (or throws away) the open card: with its button, or with a tap on the card itself. */
+  function playOpenCard(card: HabaneroCard) {
+    if (discarding) onMove({ type: 'discard', card: card.id });
+    else if (card.kind === 'flame' || card.kind === 'hand') aim(card, null);
+    else if (card.kind !== 'steal') return playSelected();
+    else if (targets.length === 1) return playSelected(targets[0]);
+    // Whom to rob is picked above the hand, with the other buttons.
+    else setRobbing(card.id);
     setSelected(null);
   }
 
@@ -768,7 +784,7 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, info, tick, 
               <div key={c.id} className={`hb-arrange ${arrangeDrag.drag?.target === i ? 'drop' : ''}`} data-arrange={i}>
                 <span className="hb-pos">{i === 0 ? t`On top` : `${i + 1}ª`}</span>
                 <span
-                  className={`hb-grab ${arrangeDrag.drag?.id === i ? 'dragging' : ''}`}
+                  className={`hb-grab ${arrangeDrag.drag?.item === i ? 'dragging' : ''}`}
                   onPointerDown={(e) => arrangeDrag.start(e, i)}
                 >
                   <CardFace kind={c.kind} compact />
@@ -840,35 +856,20 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, info, tick, 
           onClose={() => setSelected(null)}
           head={<CloseCard />}
         >
-          <CardFace kind={selCard.kind} className="hb-big" />
+          {canUse(selCard) ? (
+            <Button className="hb-open-card" onClick={() => playOpenCard(selCard)} aria-label={cardName(selCard.kind)}>
+              <CardFace kind={selCard.kind} className="hb-big" />
+            </Button>
+          ) : (
+            <CardFace kind={selCard.kind} className="hb-big" />
+          )}
           <div className="hb-detail-actions">
             {discarding ? (
-              <Button
-                className="btn primary"
-                onClick={() => {
-                  onMove({ type: 'discard', card: selCard.id });
-                  setSelected(null);
-                }}
-              >
+              <Button className="btn primary" onClick={() => playOpenCard(selCard)}>
                 {t`Discard`}
               </Button>
             ) : usable(selCard.kind) ? (
-              <Button
-                className="btn primary"
-                disabled={isAimed(selCard.kind) && !targetsOf(selCard.kind).length}
-                onClick={() => {
-                  if (selCard.kind === 'flame' || selCard.kind === 'hand') {
-                    aim(selCard, null);
-                    setSelected(null);
-                  } else if (selCard.kind !== 'steal') playSelected();
-                  else if (targets.length === 1) playSelected(targets[0]);
-                  else {
-                    // Whom to rob is picked above the hand, with the other buttons.
-                    setRobbing(selCard.id);
-                    setSelected(null);
-                  }
-                }}
-              >
+              <Button className="btn primary" disabled={!canUse(selCard)} onClick={() => playOpenCard(selCard)}>
                 {t`Use card`}
               </Button>
             ) : null}
@@ -961,7 +962,7 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, info, tick, 
                 key={c.id}
                 data-card={c.id}
                 onPointerDown={(e) => handDrag.start(e, c.id)}
-                className={`hb-slot ${handDrag.drag?.id === c.id ? 'dragging' : ''} ${selected === c.id ? 'picked' : ''} ${usable(c.kind) ? 'playable' : ''} ${canSpit && c.kind === 'spit' ? 'playable' : ''}`}
+                className={`hb-slot ${handDrag.drag?.item === c.id ? 'dragging' : ''} ${selected === c.id ? 'picked' : ''} ${usable(c.kind) ? 'playable' : ''} ${canSpit && c.kind === 'spit' ? 'playable' : ''}`}
                 onClick={() => {
                   if (handDrag.justDragged()) return;
                   setRobbing(null);
@@ -982,7 +983,7 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, info, tick, 
         </div>
       )}
       {mine && v.hand.length > 0 && (
-        <p className="hint hb-hint">{t`Tap a card to read it, drag it onto the table to play it`}</p>
+        <p className="hint hb-hint">{t`Tap a card to read it, then tap the big card to play it. You can also drag it onto the table.`}</p>
       )}
 
       {handDrag.drag && dragged && (
@@ -990,9 +991,9 @@ export function HabaneroTable({ view: v, name, canAct, you, onMove, info, tick, 
           <CardFace kind={dragged.kind} compact />
         </div>
       )}
-      {arrangeDrag.drag && order3[arrangeDrag.drag.id] && (
+      {arrangeDrag.drag && order3[arrangeDrag.drag.item] && (
         <div className="hb-ghost" style={{ left: arrangeDrag.drag.x, top: arrangeDrag.drag.y }} aria-hidden>
-          <CardFace kind={order3[arrangeDrag.drag.id].kind} compact />
+          <CardFace kind={order3[arrangeDrag.drag.item].kind} compact />
         </div>
       )}
 
