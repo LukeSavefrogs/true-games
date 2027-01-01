@@ -29,6 +29,7 @@ import { KEY_HOLES } from './keys';
 import { LocalDuel } from './LocalDuel';
 import { Legend } from './Legend';
 import { Button } from '../../components/ui/Button';
+import { useEndShown } from '../../components/useEndShown';
 import './mole.css';
 
 type Mode = 'time' | 'lives';
@@ -150,7 +151,7 @@ function MoleGame({ level, record, onRecord, onChange }: GameProps) {
   const current = useRef(state);
   const [floats, setFloats] = useState<MoleFloat[]>([]);
   const floatId = useRef(0);
-  const [showEnd, setShowEnd] = useState(false);
+  const { shown: showEnd } = useEndShown(state.over, level === 'lives' ? END_DELAY_MS : MOLE_DIZZY_MS);
   const [newRecord, setNewRecord] = useState(false);
   const recordRef = useRef(record);
   const onRecordRef = useRef(onRecord);
@@ -231,12 +232,6 @@ function MoleGame({ level, record, onRecord, onChange }: GameProps) {
     frame = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(frame);
   }, [state.over]);
-
-  useEffect(() => {
-    if (!state.over) return setShowEnd(false);
-    const timer = setTimeout(() => setShowEnd(true), level === 'lives' ? END_DELAY_MS : MOLE_DIZZY_MS);
-    return () => clearTimeout(timer);
-  }, [state.over, level]);
 
   const whack = (hole: number) => {
     const s = current.current;

@@ -35,6 +35,7 @@ import {
   type Saved,
 } from './saved';
 import { Button } from '../../components/ui/Button';
+import { useEndShown } from '../../components/useEndShown';
 import './blockpuzzle.css';
 
 /** Play time counts only this long after a move: a game left open isn't played. */
@@ -140,7 +141,7 @@ function BlockPuzzleGame({ saved, size, onAgain, onSetup }: GameProps) {
   const [state, setState] = useState<BlockPuzzleState>(() => saved?.state ?? blockPuzzleStart(size));
   const [record] = useState(() => readBest()[size]);
   const [newRecord, setNewRecord] = useState(false);
-  const [showEnd, setShowEnd] = useState(false);
+  const { shown: showEnd } = useEndShown(state.over, END_DELAY_MS);
   /** The tray piece picked with a tap, to place with a tap on the board. */
   const [selected, setSelected] = useState<number | null>(null);
   /** The cell under the mouse, while a piece is picked. */
@@ -224,10 +225,7 @@ function BlockPuzzleGame({ saved, size, onAgain, onSetup }: GameProps) {
     latest.current = next;
     setState(next);
     save(next);
-    if (next.over) {
-      setNewRecord(finish(next));
-      later(() => setShowEnd(true), END_DELAY_MS);
-    }
+    if (next.over) setNewRecord(finish(next));
     return true;
   }
 
@@ -444,7 +442,7 @@ function BlockPuzzleGame({ saved, size, onAgain, onSetup }: GameProps) {
         />
       )}
 
-      {state.over && showEnd && (
+      {showEnd && (
         <EndScreen
           outcome={newRecord ? 'win' : 'loss'}
           title={newRecord ? t`New record!` : t`No room left`}

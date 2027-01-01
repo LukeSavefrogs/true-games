@@ -8,6 +8,10 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 
 ## [Unreleased]
 
+### Aggiunto
+
+- **Missioni**: quando completi una missione o un traguardo, un messaggio te lo mostra subito in qualsiasi pagina, e **Vai alla missione** la apre nel tuo profilo.
+
 ### Corretto
 
 - **Gioco dell'Oca**: quando una pedina finisce su un'**Oca**, ora si ferma un momento, con la casella illuminata e la regola accanto ai dadi, prima di ripetere il lancio.

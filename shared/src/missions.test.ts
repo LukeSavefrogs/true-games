@@ -105,6 +105,14 @@ describe('daily missions', () => {
     expect(ONLINE_ADDED_AT.tictactoe).toBe(ADDED_AT.tictactoe);
   });
 
+  it('finds a daily mission from its id', () => {
+    for (const m of dailyMissions(DAY)) expect(getMission(m.id)).toEqual(m);
+    for (const g of Object.keys(games)) {
+      expect(getMission(`daily:${DAY}:play-${g}`)?.goal).toEqual({ kind: 'games', count: 1, gameId: g });
+    }
+    expect(getMission(`daily:${DAY}:gone`)).toBeUndefined();
+  });
+
   it('gives three missions, the same all day', () => {
     const today = dailyMissions(DAY);
     expect(today).toHaveLength(3);

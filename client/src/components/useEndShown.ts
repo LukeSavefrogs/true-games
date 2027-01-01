@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { holdResult } from './heldResult';
 
 /**
  * When to show the end screen: once the game is over and its table has finished
@@ -29,6 +30,9 @@ export function useEndShown(over: boolean, delayMs = 0) {
     const timer = setTimeout(() => setShown(true), delayMs);
     return () => clearTimeout(timer);
   }, [over, busy, delayMs]);
+  // News that would give the result away (e.g. a mission completed) waits too.
+  const held = over && !shown;
+  useEffect(() => (held ? holdResult() : undefined), [held]);
   return { shown: over && shown, busy, onBusy };
 }
 

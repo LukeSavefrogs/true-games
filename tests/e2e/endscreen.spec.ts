@@ -36,6 +36,7 @@ async function catchRoom(page: Page) {
       room = next;
       socket.send(`42${JSON.stringify(['room:update', next])}`);
     },
+    completeMission: (id: string) => socket.send(`42${JSON.stringify(['missions:changed', { completed: [id] }])}`),
   };
 }
 
@@ -74,6 +75,7 @@ async function startOnline<S extends { players: string[] }>(browser: Browser, ga
     page,
     show: (change: (state: S) => Partial<S>) => send(false, change),
     finish: (change: (state: S) => Partial<S>) => send(true, change),
+    completeMission: caught.completeMission,
   };
 }
 
@@ -130,6 +132,32 @@ test('Game of the Goose online: the result waits for a long last move', async ({
   const ms = await endAfter(page, 8000);
   expect(ms).toBeGreaterThanOrEqual(3950);
   expect(ms).toBeLessThan(7000);
+});
+
+test('a completed mission shows with the result, not before, then goes away', async ({ browser }) => {
+  const { page, finish, completeMission } = await startOnline<GooseState>(browser, 'goose');
+  finish(gooseWin(51, [6, 6]));
+  await noWinnerYet(page);
+  completeMission('master-goose');
+  await page.waitForTimeout(300);
+  const toast = page.locator('.mission-toast');
+  await expect(toast).toHaveCount(0);
+  await endAfter(page, 8000);
+  await expect(toast).toContainText('Traguardo raggiunto!');
+  await expect(toast).toContainText('+50 punti');
+  await page.clock.runFor(8500);
+  await expect(toast).toHaveCount(0);
+});
+
+test('a mission already on the screen stays while another game ends', async ({ browser }) => {
+  const { page, finish, completeMission } = await startOnline<GooseState>(browser, 'goose');
+  const toast = page.locator('.mission-toast');
+  completeMission('master-chess');
+  await expect(toast).toContainText('Scacchi');
+  finish(gooseWin(51, [6, 6]));
+  await noWinnerYet(page);
+  await page.clock.runFor(1000);
+  await expect(toast).toContainText('Scacchi');
 });
 
 test('Board Rent online: the result follows the last roll', async ({ browser }) => {

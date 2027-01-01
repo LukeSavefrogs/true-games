@@ -8,6 +8,10 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 ## [Unreleased]
 
+### Añadido
+
+- **Misiones**: cuando completas una misión o un logro, un mensaje te lo muestra enseguida en cualquier página, y **Ir a la misión** la abre en tu perfil.
+
 ### Corregido
 
 - **Juego de la Oca**: cuando una ficha cae en una **Oca**, ahora se para un momento, con la casilla iluminada y la regla junto a los dados, antes de repetir la tirada.

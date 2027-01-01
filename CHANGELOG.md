@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- **Missions**: when you complete a mission or a milestone, a message shows it right away on any page, and **Go to the mission** opens it in your profile.
+
 ### Fixed
 
 - **Game of the Goose**: when a pawn lands on a **Goose**, it now stops there for a moment, with the square lit up and the rule next to the dice, before walking the roll again.

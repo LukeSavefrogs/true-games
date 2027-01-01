@@ -1,8 +1,9 @@
 import { Collapsible } from '@base-ui/react/collapsible';
 import { ph, plural, t } from '@lingui/core/macro';
-import { AVATARS, type MissionCategory, type MissionStatus } from '@veroplay/shared';
+import { AVATARS, getMission, type MissionCategory, type MissionStatus } from '@veroplay/shared';
 import { CalendarCheck, ChevronDown, CircleCheck, Medal, Timer, Trophy, User, type LucideIcon } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router';
 import { SwitchTabs } from './ui/SwitchTabs';
 import { findGame } from '../games';
 import { tr } from '../i18n';
@@ -79,6 +80,22 @@ export function Missions({ missions, onReload }: Props) {
   const [tab, setTab] = useState<MissionCategory>('daily');
   const [reset, setReset] = useState(minutesToReset);
 
+  // Opened on a mission (from the message that it's completed): shows it.
+  const { state, key } = useLocation();
+  const asked = (state as { mission?: string } | null)?.mission;
+  const [found, setFound] = useState<{ id: string; key: string }>();
+  const list = useRef<HTMLDivElement>(null);
+  const loaded = missions !== null;
+  useEffect(() => {
+    const category = asked && getMission(asked)?.category;
+    if (!loaded || !category) return;
+    setTab(category);
+    setFound({ id: asked, key });
+  }, [asked, key, loaded]);
+  useEffect(() => {
+    if (found) list.current?.querySelector('.mission.found')?.scrollIntoView({ block: 'center' });
+  }, [found]);
+
   // Countdown to the new daily missions, then fetches them.
   useEffect(() => {
     let last = minutesToReset();
@@ -98,7 +115,7 @@ export function Missions({ missions, onReload }: Props) {
   };
 
   return (
-    <CollapsibleCard id="missions" className="missions" title={t`Missions`}>
+    <CollapsibleCard id="missions" className="missions" title={t`Missions`} reveal={found?.key}>
       <p className="hint">{t`Complete missions by playing online or in single-player games: every mission gives extra points for your level, the hardest ones an avatar too.`}</p>
       <SwitchTabs
         label={t`Missions`}
@@ -120,12 +137,16 @@ export function Missions({ missions, onReload }: Props) {
         {!missions ? (
           <p className="muted">{t`Loading…`}</p>
         ) : tab === 'daily' ? (
-          <MissionList missions={shown} />
+          <div ref={list}>
+            <MissionList missions={shown} found={found?.id} />
+          </div>
         ) : (
-          <div className="mission-groups">
-            {groupByGame(shown).map((g) => (
-              <MissionGroup key={`${tab}:${g.id}`} group={g} />
-            ))}
+          <div className="mission-groups" ref={list}>
+            {groupByGame(shown).map((g) => {
+              const here = found && g.missions.some((m) => m.id === found.id) ? found : undefined;
+              // A new key opens the group of the mission to show.
+              return <MissionGroup key={`${tab}:${g.id}:${here?.key ?? ''}`} group={g} found={here?.id} />;
+            })}
           </div>
         )}
       </SwitchTabs>
@@ -134,10 +155,10 @@ export function Missions({ missions, onReload }: Props) {
 }
 
 /** The missions of a game, folded under its name until opened. */
-function MissionGroup({ group: { name, icon: Icon, missions } }: { group: Group }) {
+function MissionGroup({ group: { name, icon: Icon, missions }, found }: { group: Group; found?: string }) {
   const done = missions.filter((m) => m.done).length;
   return (
-    <Collapsible.Root className={`mission-group ${done === missions.length ? 'done' : ''}`}>
+    <Collapsible.Root defaultOpen={!!found} className={`mission-group ${done === missions.length ? 'done' : ''}`}>
       <h3>
         <Collapsible.Trigger className="collapse-toggle">
           <span className="collapse-title">
@@ -153,27 +174,28 @@ function MissionGroup({ group: { name, icon: Icon, missions } }: { group: Group 
         </Collapsible.Trigger>
       </h3>
       <Collapsible.Panel>
-        <MissionList missions={missions} />
+        <MissionList missions={missions} found={found} />
       </Collapsible.Panel>
     </Collapsible.Root>
   );
 }
 
-function MissionList({ missions }: { missions: MissionStatus[] }) {
+/** `found` is the mission to point out. */
+function MissionList({ missions, found }: { missions: MissionStatus[]; found?: string }) {
   return (
     <ul className="mission-list">
       {missions.map((m) => (
-        <Mission key={m.id} mission={m} />
+        <Mission key={m.id} mission={m} found={m.id === found} />
       ))}
     </ul>
   );
 }
 
-function Mission({ mission: m }: { mission: MissionStatus }) {
+function Mission({ mission: m, found }: { mission: MissionStatus; found: boolean }) {
   const avatar = AVATAR_OF.get(m.id);
   const text = missionText(m.goal);
   return (
-    <li className={`mission ${m.done ? 'done' : ''}`}>
+    <li className={`mission ${m.done ? 'done' : ''} ${found ? 'found' : ''}`}>
       <div className="mission-head">
         <span className="mission-text">{text}</span>
         {m.done ? (
