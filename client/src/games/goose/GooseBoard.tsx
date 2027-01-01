@@ -23,7 +23,7 @@ import {
   SkullIcon,
   WellIcon,
 } from './GooseIcons';
-import { GOOSE_DICE_MS, GOOSE_JUMP_MS, GOOSE_STEP_MS } from './timing';
+import { GOOSE_DICE_MS, GOOSE_JUMP_MS, GOOSE_PAUSE_MS, GOOSE_STEP_MS, geeseReached, stopsOnGoose } from './timing';
 import './goose.css';
 
 const ICONS: Partial<Record<GooseKind, ComponentType<SVGProps<SVGSVGElement>>>> = {
@@ -96,7 +96,8 @@ function gooseCaption(kind: Exclude<GooseKind, 'ladder'>): string {
 
 /**
  * Plays the last move: the dice tumble, then the pawn walks square by
- * square (jumps glide). Returns where each pawn is shown meanwhile.
+ * square (jumps glide), with a stop on each goose it lands on. Returns where
+ * each pawn is shown meanwhile, the geese reached and the one it is stopped on.
  */
 export function useGooseAnimation(state: GooseState) {
   const [seen, setSeen] = useState({ rolls: state.rolls, step: Number.POSITIVE_INFINITY });
@@ -116,6 +117,7 @@ export function useGooseAnimation(state: GooseState) {
   }, [fresh, rolling, state.rolls]);
 
   const walking = !fresh && seen.step < path.length;
+  const stopped = walking && stopsOnGoose(state.last!, seen.step);
   useEffect(() => {
     if (!walking) return;
     const prev = seen.step === 0 ? state.last!.from : path[seen.step - 1];
@@ -125,17 +127,18 @@ export function useGooseAnimation(state: GooseState) {
         playSound(jump ? 'swish' : 'step', 0, jump ? 0.7 : 0.5);
         setSeen((s) => ({ ...s, step: s.step + 1 }));
       },
-      seen.step === 0 ? 0 : jump ? GOOSE_JUMP_MS : GOOSE_STEP_MS,
+      seen.step === 0 ? 0 : stopped ? GOOSE_PAUSE_MS : jump ? GOOSE_JUMP_MS : GOOSE_STEP_MS,
     );
     return () => clearTimeout(id);
-  }, [walking, seen, path, state.last]);
+  }, [walking, stopped, seen, path, state.last]);
 
   const shown = state.pos.map((p, i) => {
     const last = state.last;
     if (!last || i !== last.player || !(rolling || walking)) return p;
     return rolling || seen.step === 0 ? last.from : path[seen.step - 1];
   });
-  return { rolling, walking, shown };
+  const geese = walking ? geeseReached(state.last!, seen.step) : 0;
+  return { rolling, walking, shown, geese, stop: stopped ? path[seen.step - 1] : null };
 }
 
 /** A small paper ribbon with the name of a special square. */
@@ -190,6 +193,8 @@ interface Props {
   state: GooseState;
   /** Square shown for each pawn (during the animation). */
   shown: number[];
+  /** Goose the walking pawn is stopped on, null for none. */
+  stop: number | null;
   /** Pawn to highlight (whose turn it is), null for none. */
   active: number | null;
   colorOf: (player: number) => number;
@@ -205,7 +210,7 @@ const WASHES: [number, number, number, number][] = [
   [36, GOOSE_H - 60, 50, 44],
 ];
 
-export function GooseBoard({ state, shown, active, colorOf, labels }: Props) {
+export function GooseBoard({ state, shown, stop, active, colorOf, labels }: Props) {
   const id = useId();
   const ladders = Object.entries(GOOSE_SQUARES).flatMap(([from, sq]) =>
     sq.kind === 'ladder' && sq.to > Number(from) ? [{ from: gooseCenter(Number(from)), to: gooseCenter(sq.to) }] : [],
@@ -247,7 +252,7 @@ export function GooseBoard({ state, shown, active, colorOf, labels }: Props) {
           const Icon = special ? ICONS[special.kind] : undefined;
           const to = special && 'to' in special && special.kind !== 'ladder' ? special.to : null;
           return (
-            <g key={sq} className={`goose-cell k-${kind}`}>
+            <g key={sq} className={`goose-cell k-${kind} ${sq === stop ? 'stop' : ''}`}>
               <title>{gooseSquareLabel(sq)}</title>
               <path d={d} />
               {sq === 0 ? (

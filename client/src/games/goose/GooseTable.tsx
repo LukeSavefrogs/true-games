@@ -34,7 +34,7 @@ function effectText(e: GooseEffect, name: (i: number) => string): string {
 
 /** Board, dice and messages: shared by local and online games. */
 export function GooseTable({ state, name, controls, you, onMove, onBusy }: Props) {
-  const { rolling, walking, shown } = useGooseAnimation(state);
+  const { rolling, walking, shown, geese, stop } = useGooseAnimation(state);
   const busy = rolling || walking;
   useReportBusy(busy, onBusy);
   const tumble = useTumble(rolling, 2);
@@ -71,7 +71,7 @@ export function GooseTable({ state, name, controls, you, onMove, onBusy }: Props
         : t`${ph({ name: nameOf(state.turn) })}'s turn…`;
   }
 
-  // What the last move did, once the pawn has arrived.
+  // What the last move did, told in full once the pawn has arrived.
   const notes: string[] = [];
   if (last && !busy) {
     const total = last.dice[0] + last.dice[1];
@@ -82,6 +82,11 @@ export function GooseTable({ state, name, controls, you, onMove, onBusy }: Props
     );
     for (const e of last.effects) notes.push(effectText(e, nameOf));
     for (const i of last.skipped) notes.push(t`${ph({ name: nameOf(i) })} misses a turn`);
+  }
+
+  // While it walks, only the geese reached so far: they explain the extra squares.
+  if (last && walking) {
+    for (const e of last.effects.filter((x) => x.kind === 'goose').slice(0, geese)) notes.push(effectText(e, nameOf));
   }
 
   const dice = rolling ? tumble : (last?.dice ?? [1, 1]);
@@ -120,6 +125,7 @@ export function GooseTable({ state, name, controls, you, onMove, onBusy }: Props
           <GooseBoard
             state={state}
             shown={shown}
+            stop={stop}
             active={active}
             colorOf={(i) => i}
             labels={state.players.map((_, i) => (isYou(i) ? t`You` : nameOf(i).slice(0, 8)))}

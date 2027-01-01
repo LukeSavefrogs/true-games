@@ -8,6 +8,7 @@
   /* Pastel squares by effect. */
   --goose-plain: light-dark(#f8ecd4, #463d5e);
   --goose-geese: light-dark(#fbe7a6, #5c5232);
+  --goose-lit: light-dark(#ffc23d, #a07c1c);
   --goose-up: light-dark(#cdebd3, #2f4d3e);
   --goose-down: light-dark(#f7cfd3, #57343f);
   --goose-stop: light-dark(#dccff3, #3f3760);
@@ -99,6 +100,17 @@
 }
 .goose-cell.k-start > path {
   fill: color-mix(in srgb, var(--mint) 60%, var(--goose-plain));
+}
+/* The goose the pawn has stopped on, before it goes on. */
+.goose-cell.stop > path {
+  animation: goose-stop 0.65s ease-in-out infinite;
+}
+@keyframes goose-stop {
+  50% {
+    fill: var(--goose-lit);
+    stroke: var(--goose-wood);
+    stroke-width: 2;
+  }
 }
 .goose-num {
   font-size: 9.5px;
@@ -309,5 +321,9 @@
   .goose-pawn.active .goose-pawn-shape {
     animation: none;
     transition: none;
+  }
+  .goose-cell.stop > path {
+    animation: none;
+    fill: var(--goose-lit);
   }
 }
