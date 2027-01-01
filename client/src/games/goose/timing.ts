@@ -9,7 +9,7 @@ export const GOOSE_DICE_MS = DICE_ROLL_MS;
 /** One square of the walk. */
 export const GOOSE_STEP_MS = 300;
 /** Stop on a goose, bridge, ladder…, before the pawn moves on. */
-export const GOOSE_PAUSE_MS = 1300;
+export const GOOSE_PAUSE_MS = 1000;
 
 /** The special squares the pawn has landed on, after `step` squares of its path. */
 export function effectsReached(last: GooseLast, step: number): GooseEffect[] {
