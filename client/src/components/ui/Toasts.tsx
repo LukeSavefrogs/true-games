@@ -1,7 +1,8 @@
 import { Toast } from '@base-ui/react/toast';
 import { t } from '@lingui/core/macro';
 import { X } from 'lucide-react';
-import { useEffect, useRef, type ReactNode } from 'react';
+import { Fragment, useEffect, useRef, type ReactNode } from 'react';
+import { useLang } from '../../i18n';
 
 /** A message over the page, on any page. */
 export interface Notice {
@@ -60,6 +61,7 @@ export function Toasts({ children }: { children: ReactNode }) {
 }
 
 function ToastList() {
+  const lang = useLang();
   const { toasts } = Toast.useToastManager<Pick<Notice, 'content' | 'className' | 'keepOnSwipe'>>();
   return (
     <Toast.Viewport className="toasts" aria-label={t`Notifications`}>
@@ -72,7 +74,8 @@ function ToastList() {
           // Esc closes the message with the focus, not also the result behind it.
           onKeyDown={(e) => e.key === 'Escape' && e.stopPropagation()}
         >
-          {toast.data?.content}
+          {/* The content is kept as it was listed: a new language builds it again. */}
+          <Fragment key={lang}>{toast.data?.content}</Fragment>
         </Toast.Root>
       ))}
     </Toast.Viewport>

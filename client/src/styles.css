@@ -3599,6 +3599,8 @@ main:has(.reactions):not(:has(.game-bar)) {
 }
 .toast[data-ending-style] {
   opacity: 0;
+  /* Already answered: a second tap does nothing. */
+  pointer-events: none;
 }
 .toast[data-ending-style][data-swipe-direction="down"] {
   transform: translateY(100%);

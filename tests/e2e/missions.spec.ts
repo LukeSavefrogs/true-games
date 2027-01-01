@@ -64,4 +64,11 @@ test('a completed mission opens in the profile, and the next one takes its place
   await expect(found).toContainText('Ludo');
   await expect(found).toBeInViewport();
   await expect(toast).toHaveCount(0);
+  // A new language changes the messages on the screen too.
+  const from = { name: 'Vera', avatar: null };
+  socket.send(`42${JSON.stringify(['friends:invited', { code: 'ABCD', gameId: 'tictactoe', from }])}`);
+  const invite = page.locator('.toast');
+  await expect(invite.getByRole('button', { name: 'Accetta' })).toBeVisible();
+  await page.getByRole('button', { name: 'English' }).click();
+  await expect(invite.getByRole('button', { name: 'Accept' })).toBeVisible();
 });
