@@ -14,7 +14,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 ### Corregido
 
-- **Juego de la Oca**: cuando una ficha cae en una **Oca**, ahora se para un momento, con la casilla iluminada y la regla junto a los dados, antes de repetir la tirada.
+- **Juego de la Oca**: cuando una ficha cae en una casilla que la hace moverse otra vez, como una **Oca**, un **Puente** o una escalera, ahora se para un momento, con la casilla iluminada y su regla junto a los dados.
 
 ## [0.14.0] - 2027-01-01
 

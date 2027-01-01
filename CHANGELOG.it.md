@@ -14,7 +14,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 
 ### Corretto
 
-- **Gioco dell'Oca**: quando una pedina finisce su un'**Oca**, ora si ferma un momento, con la casella illuminata e la regola accanto ai dadi, prima di ripetere il lancio.
+- **Gioco dell'Oca**: quando una pedina finisce su una casella che la fa muovere ancora, come un'**Oca**, un **Ponte** o una scala, ora si ferma un momento, con la casella illuminata e la sua regola accanto ai dadi.
 
 ## [0.14.0] - 2027-01-01
 
