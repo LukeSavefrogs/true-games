@@ -8,6 +8,10 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 ## [Unreleased]
 
+### Añadido
+
+- **Misiones**: cuando completas una misión o un logro, un mensaje te lo muestra enseguida en cualquier página, y **Ir a la misión** la abre en tu perfil.
+
 ## [0.14.0] - 2027-01-01
 
 ### Añadido
@@ -30,7 +34,6 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 - **Cambio de anfitrión**: el anfitrión de una sala puede pasar el papel a otro jugador, que desde ese momento elige las reglas y empieza la partida. Mientras esperas la partida, toca la corona junto a su nombre.
 - **Secretos de papel**: **Exportar como imagen** convierte una historia en una foto de su papel, para descargarla o compartirla con tus amigos. Los nombres aparecen solo si los muestra el anfitrión.
 - **Lluvia de bloques**: **Guardar** aparta la pieza que cae y la cambia más adelante, una vez por pieza. Toca su recuadro debajo del tablero, o pulsa C o Shift.
-- **Misiones**: cuando completas una misión o un logro, un mensaje te lo muestra enseguida en cualquier página, y **Ir a la misión** la abre en tu perfil.
 
 ### Cambiado
 

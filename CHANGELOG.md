@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- **Missions**: when you complete a mission or a milestone, a message shows it right away on any page, and **Go to the mission** opens it in your profile.
+
 ## [0.14.0] - 2027-01-01
 
 ### Added
@@ -30,7 +34,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Change host**: whoever hosts a room can pass the role to another player, who then chooses the rules and starts the game. While you wait for the game, tap the crown next to their name.
 - **Paper Secrets**: **Export as image** turns a story into a picture of its sheet, to download or share with your friends. The names are in it only if the host shows them.
 - **Block Rain**: **Hold** keeps the falling piece aside and swaps it later, once per piece. Tap its box under the board, or press C or Shift.
-- **Missions**: when you complete a mission or a milestone, a message shows it right away on any page, and **Go to the mission** opens it in your profile.
 
 ### Changed
 
