@@ -8,6 +8,8 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 
 ## [Unreleased]
 
+## [0.14.0] - 2027-01-01
+
 ### Aggiunto
 
 - **DrawPass** _(nuovo gioco)_: il telefono senza fili con i disegni, online da 2 a 10 giocatori. Scrivi una frase (o falla generare al gioco), disegna quella che ricevi, indovina i disegni degli altri, poi sfogliate insieme gli album per scoprire com'è cambiata ogni frase. In tutte le modalità, alla fine l'host mostra a tutti i disegni, che si ridisegnano da soli, poi un album di carta li raccoglie tutti e ognuno può salvare come immagine tutto l'album o un solo disegno.

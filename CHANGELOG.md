@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.14.0] - 2027-01-01
+
 ### Added
 
 - **DrawPass** _(new game)_: the telephone game with drawings, online for 2 to 10 players. Write a phrase (or let the game make one up), draw the one you get, guess what others drew, then look through the albums together to see how each phrase changed. In every mode, at the end the host shows the drawings to everyone as they draw themselves again, then a paper album keeps them all, and everyone can save it, or a single drawing, as an image.
