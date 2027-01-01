@@ -9,12 +9,19 @@ interface Props {
   id: string;
   title: ReactNode;
   className?: string;
+  /** Unfolds the card each time it changes (e.g. to show something in it). */
+  reveal?: string;
   children: ReactNode;
 }
 
 /** Card whose content folds under its title, so long sections don't get in the way. */
-export function CollapsibleCard({ id, title, className = '', children }: Props) {
+export function CollapsibleCard({ id, title, className = '', reveal, children }: Props) {
   const [open, setOpen] = useState(() => localStorage.getItem(KEY + id) === null);
+  const [revealed, setRevealed] = useState<string>();
+  if (reveal !== revealed) {
+    setRevealed(reveal);
+    if (reveal) setOpen(true);
+  }
 
   function toggle(next: boolean) {
     setOpen(next);

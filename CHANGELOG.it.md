@@ -11,6 +11,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 ### Aggiunto
 
 - **Spaccamattoni**: tre nuovi temi, **Cantiere**, **Cabinato** e **Costruzioni**. Scegline uno con **Tema** prima della partita. Nel cantiere i mattoni rotti cadono a pezzi.
+- **Missioni**: quando completi una missione o un traguardo, un messaggio te lo mostra subito in qualsiasi pagina, e **Vai alla missione** la apre nel tuo profilo.
 
 ## [0.14.0] - 2027-01-01
 

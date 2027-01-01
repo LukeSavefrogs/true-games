@@ -11,6 +11,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 ### Añadido
 
 - **Rompeladrillos**: tres temas nuevos, **Obra**, **Recreativa** y **Bloques de juguete**. Elige uno con **Tema** antes de la partida. En la obra, los ladrillos rotos caen en pedazos.
+- **Misiones**: cuando completas una misión o un logro, un mensaje te lo muestra enseguida en cualquier página, y **Ir a la misión** la abre en tu perfil.
 
 ## [0.14.0] - 2027-01-01
 

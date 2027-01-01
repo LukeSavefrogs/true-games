@@ -361,8 +361,10 @@ test('a friend accepts the invite while the host is on another page', async ({ p
   await friend.getByRole('button', { name: 'Accetta', exact: true }).click();
   await expect(friend).toHaveURL(url);
   await expect(friend.locator('.players')).toContainText(olga);
+  await expect(friend.locator('.toast')).toHaveCount(0);
   await page.getByRole('link', { name: 'Torna alla stanza' }).click();
   await expect(page.locator('.players')).toContainText(piero);
+  await expect(page.getByText('ha rifiutato')).toHaveCount(0);
 });
 
 test('signing in leaves the room of the guest', async ({ page, browser }) => {

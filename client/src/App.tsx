@@ -8,6 +8,7 @@ import { ActiveGameBanner } from './components/ActiveGameBanner';
 import { MuteButton } from './components/AudioSettings';
 import { DiscordLink } from './components/DiscordLink';
 import { InviteToasts } from './components/InviteToasts';
+import { MissionToast } from './components/MissionToast';
 import { PushNavigation } from './components/PushSettings';
 import { useLang } from './i18n';
 import { leaveIdleRoom } from './net/activeGame';
@@ -30,6 +31,7 @@ import { WatchPage } from './pages/WatchPage';
 import { AutoUpdate, UpdateToast } from './components/AutoUpdate';
 import { CrashFallback, NotFoundPage } from './components/ErrorState';
 import { LoadingScreen } from './components/LoadingScreen';
+import { Toasts } from './components/ui/Toasts';
 import { useSessionLoading } from './net/session';
 
 // Lazy: the Markdown renderer is only needed on this page.
@@ -59,10 +61,11 @@ export function App() {
           </nav>
         </header>
         <AutoUpdate />
-        <div className="toasts" role="status" aria-live="polite">
+        <Toasts>
           <UpdateToast />
           <InviteToasts />
-        </div>
+          <MissionToast />
+        </Toasts>
         <PushNavigation />
         <main>
           <ActiveGameBanner />

@@ -11,6 +11,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 
 - **Brick Breaker**: three new themes, **Building site**, **Arcade cabinet** and **Toy bricks**. Pick one with **Theme** before the game. On the building site, broken bricks fall to pieces.
+- **Missions**: when you complete a mission or a milestone, a message shows it right away on any page, and **Go to the mission** opens it in your profile.
 
 ## [0.14.0] - 2027-01-01
 

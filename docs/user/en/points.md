@@ -35,7 +35,7 @@ Open your profile, **Missions**:
 
 Tap a game to open or close its missions.
 
-Every mission gives bonus points. The hardest also unlock an avatar.
+Every mission gives bonus points. The hardest also unlock an avatar. When you complete one, a message shows it: tap **Go to the mission** to see it in your profile.
 
 Single-player games count even offline: they are sent as soon as you are back online.
 

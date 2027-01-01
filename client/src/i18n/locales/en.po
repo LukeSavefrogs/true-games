@@ -5174,17 +5174,6 @@ msgstr "A new version of the site is ready"
 msgid "It will update by itself when you leave the game."
 msgstr "It will update by itself when you leave the game."
 
-#: src/components/AutoUpdate.tsx
-#: src/components/Dialog.tsx
-#: src/components/InviteToasts.tsx
-#: src/components/cards/match.tsx
-#: src/games/burraco/BurracoTable.tsx
-#: src/games/domino/DominoTable.tsx
-#: src/games/habanero/HabaneroCard.tsx
-#: src/games/scopa/ScopaTable.tsx
-msgid "Close"
-msgstr "Close"
-
 #: src/components/Avatar.tsx
 msgid "{frame} frame"
 msgstr "{frame} frame"
@@ -5273,6 +5262,16 @@ msgstr "The server isn't answering"
 #: src/components/ConnectionNotice.tsx
 msgid "Please wait: moves are paused"
 msgstr "Please wait: moves are paused"
+
+#: src/components/Dialog.tsx
+#: src/components/cards/match.tsx
+#: src/components/ui/Toasts.tsx
+#: src/games/burraco/BurracoTable.tsx
+#: src/games/domino/DominoTable.tsx
+#: src/games/habanero/HabaneroCard.tsx
+#: src/games/scopa/ScopaTable.tsx
+msgid "Close"
+msgstr "Close"
 
 #: src/components/DiscordLink.tsx
 msgid "Discord server"
@@ -5497,6 +5496,7 @@ msgid "{name} challenges you to {game}"
 msgstr "{name} challenges you to {game}"
 
 #: src/components/InviteToasts.tsx
+#: src/components/MissionToast.tsx
 msgid "Finish the game in progress first"
 msgstr "Finish the game in progress first"
 
@@ -5572,6 +5572,25 @@ msgstr "The server is starting up, it may take up to a minute."
 msgid "Continue without waiting"
 msgstr "Continue without waiting"
 
+#: src/components/MissionToast.tsx
+msgid "Milestone reached!"
+msgstr "Milestone reached!"
+
+#: src/components/MissionToast.tsx
+msgid "Mission completed!"
+msgstr "Mission completed!"
+
+#. placeholder {0}: m.reward
+#. placeholder {0}: mission.reward
+#: src/components/MissionToast.tsx
+#: src/components/Missions.tsx
+msgid "{0, plural, one {+# point} other {+# points}}"
+msgstr "{0, plural, one {+# point} other {+# points}}"
+
+#: src/components/MissionToast.tsx
+msgid "Go to the mission"
+msgstr "Go to the mission"
+
 #: src/components/Missions.tsx
 msgid "Daily"
 msgstr "Daily"
@@ -5623,11 +5642,6 @@ msgstr "In progress"
 #: src/components/Missions.tsx
 msgid "{current}/{target} min"
 msgstr "{current}/{target} min"
-
-#. placeholder {0}: m.reward
-#: src/components/Missions.tsx
-msgid "{0, plural, one {+# point} other {+# points}}"
-msgstr "{0, plural, one {+# point} other {+# points}}"
 
 #: src/components/Missions.tsx
 msgid "Unlocks the {name} avatar"
@@ -5853,6 +5867,7 @@ msgid "You blocked TRUESAVE's notifications: allow them again in your browser se
 msgstr "You blocked TRUESAVE's notifications: allow them again in your browser settings."
 
 #: src/components/PushSettings.tsx
+#: src/components/ui/Toasts.tsx
 msgid "Notifications"
 msgstr "Notifications"
 

@@ -3223,6 +3223,11 @@ main:has(.reactions):not(:has(.game-bar)) {
   border-color: color-mix(in srgb, var(--ok) 50%, var(--line));
   background: color-mix(in srgb, var(--ok) 7%, var(--card));
 }
+/* The mission the player asked to see. */
+.mission.found {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+}
 .mission-head,
 .mission-foot {
   display: flex;
@@ -3581,6 +3586,36 @@ main:has(.reactions):not(:has(.game-bar)) {
   border: 1px solid color-mix(in srgb, var(--accent) 50%, var(--line));
   box-shadow: 0 10px 30px rgb(45 40 67 / 0.25);
   animation: pop 0.25s ease-out;
+  user-select: none;
+  /* Follows the finger, and leaves the way it was swiped. */
+  transform: translate(var(--toast-swipe-movement-x, 0), var(--toast-swipe-movement-y, 0));
+  transition:
+    transform 0.2s ease-out,
+    opacity 0.2s ease-out;
+}
+.toast:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.toast[data-ending-style] {
+  opacity: 0;
+  /* Already answered: a second tap does nothing. */
+  pointer-events: none;
+}
+.toast[data-ending-style][data-swipe-direction="down"] {
+  transform: translateY(100%);
+}
+.toast[data-ending-style][data-swipe-direction="left"] {
+  transform: translateX(-100%);
+}
+.toast[data-ending-style][data-swipe-direction="right"] {
+  transform: translateX(100%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation: none;
+    transition: none;
+  }
 }
 .toast-text {
   flex: 1;
@@ -3593,6 +3628,22 @@ main:has(.reactions):not(:has(.game-bar)) {
   display: flex;
   gap: 0.4rem;
   margin-left: auto;
+}
+/* A mission just completed. */
+.mission-toast {
+  border-color: var(--gold);
+}
+.mission-toast > svg {
+  flex: none;
+  color: var(--gold);
+}
+.mission-toast .link-btn {
+  padding: 0.3rem 0;
+  font-weight: 600;
+  text-decoration: none;
+}
+.mission-toast .link-btn:disabled {
+  color: var(--muted);
 }
 /* In rooms, above the reactions bar. */
 /* Above the shrunk result too (z-index 46: over the end screen, under the turn banner). */
