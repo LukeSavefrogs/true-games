@@ -88,6 +88,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Account**: if you are no longer logged in when the connection comes back, the site shows it right away, instead of still showing your account and then not letting you create a room.
 - **Rooms**: logging in from another tab during a game played as a guest no longer brings you back into the room with your account.
 - **Account**: accounts are better protected from those who try to guess a password with many attempts at once.
+- **Account**: other players' sign-ups and wrong passwords no longer use up your attempts to sign up or log in.
 - **Friends**: a friend who leaves the site or the app in the background no longer shows as **Online** for hours. After 5 minutes they show as **Away**, and you can still invite them, after 30 minutes as **Offline**, unless they are in an online game.
 
 ## [0.13.0] - 2026-12-21
