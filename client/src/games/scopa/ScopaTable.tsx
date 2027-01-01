@@ -24,6 +24,7 @@ import { SeatLabel, SeatMark, Seats } from '../../components/Seats';
 import { SCOPA } from '../../components/cards/timing';
 import { useTurnGap } from '../../components/cards/useTurnGap';
 import { useHandSummary } from '../../components/cards/match';
+import { DragGhost, PlayHint, useCardPlay } from '../../components/cards/useCardPlay';
 import { CardMotion } from '../../components/cards/CardMotion';
 import { CardBack, cardKey, cardName, RANK_LABEL, ScopaCardView, SuitIcon } from './ScopaCard';
 import { listNames, tr } from '../../i18n';
@@ -58,42 +59,68 @@ export function ScopaTable({ view, name, canPlay: canMove, onMove, handCover, yo
   // A short pause after each play, before the next player can play.
   const settling = useTurnGap(view.turn);
   const canPlay = canMove && !settling;
-  const [picked, setPicked] = useState<{ card: ScopaCard; option: number } | null>(null);
   const current = scopaCurrent(view);
   const turnSeat = current ? view.turn : null;
 
-  // A new situation resets the choice.
   const situation = `${view.round}|${view.turn}|${view.table.map(cardKey).join()}|${view.hand?.map(cardKey).join()}`;
-  useEffect(() => {
-    setPicked(null);
-  }, [situation]);
+  const inHand = (key: string) => view.hand?.find((c) => cardKey(c) === key);
+  /** With optional capture you can also just lay a card (empty choice). */
+  const optionsOf = (card: ScopaCard) => {
+    const found = scopaCaptureOptions(view.table, card, view.options);
+    return view.options.optionalCapture && found.length ? [...found, []] : found;
+  };
+
+  // The capture chosen for a card: it counts only for that card, in this situation.
+  const [choice, setChoice] = useState<{ for: string; option: number } | null>(null);
+  const choiceKey = (key: string) => `${situation}|${key}`;
+  const optionOf = (key: string) => (choice?.for === choiceKey(key) ? choice.option : 0);
+  const choose = (key: string, option: number) => setChoice({ for: choiceKey(key), option });
+
+  function play(key: string) {
+    const card = inHand(key);
+    if (card) onMove({ card, take: optionsOf(card)[optionOf(key)] ?? [] });
+  }
+  const cards = useCardPlay<string, { on: string | null }>({
+    canPlay: (key) => canPlay && !handCover && !!inHand(key),
+    situation,
+    play,
+    resolve(el) {
+      if (!el.closest('.sp-board')) return null;
+      return { on: el.closest<HTMLElement>('.sp-table [data-card]')?.dataset.card ?? null };
+    },
+    drop({ on }, key) {
+      const sets = optionsOf(inHand(key)!);
+      if (sets.length < 2) return play(key);
+      // More than one way to play it: the card stays lifted, to choose (first the capture it was dropped on).
+      const option = sets.findIndex((set) => set.some((c) => cardKey(c) === on));
+      choose(key, Math.max(option, 0));
+      cards.lift(key);
+    },
+  });
+  const active = cards.active === null ? undefined : inHand(cards.active);
+  const picked = active ? { card: active, option: optionOf(cardKey(active)) } : null;
+  const dragged = cards.drag && inHand(cards.drag.item);
 
   // The confirm panel appears below the hand: scroll it into view.
   const actions = useRef<HTMLDivElement>(null);
   useEffect(() => {
     actions.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-  }, [picked?.card]);
+  }, [cards.lifted]);
 
   const captures = picked ? scopaCaptureOptions(view.table, picked.card, view.options) : [];
-  // With optional capture you can also just lay a card (empty choice).
-  const options = view.options.optionalCapture && captures.length ? [...captures, []] : captures;
+  const options = picked ? optionsOf(picked.card) : [];
   const take = options[picked?.option ?? 0] ?? [];
   const inTake = (c: ScopaCard) => take.some((t) => sameCard(t, c));
   const lastPlay = view.deckCount === 0 && view.handCounts.reduce((a, b) => a + b, 0) === 1;
   const variants = SCOPA_OPTIONS.filter((o) => o.id !== 'mode' && view.options[o.id]).map((o) => tr(o.label));
   const mode = view.options.mode;
 
-  function pickHand(card: ScopaCard) {
-    if (!canPlay) return;
-    setPicked(picked && sameCard(picked.card, card) ? null : { card, option: 0 });
-  }
-
   function pickTable(card: ScopaCard) {
     if (!picked || options.length < 2) return;
     // Move to the next combination containing the tapped card.
     for (let k = 1; k <= options.length; k++) {
       const i = (picked.option + k) % options.length;
-      if (options[i].some((c) => sameCard(c, card))) return setPicked({ ...picked, option: i });
+      if (options[i].some((c) => sameCard(c, card))) return choose(cardKey(picked.card), i);
     }
   }
 
@@ -121,8 +148,8 @@ export function ScopaTable({ view, name, canPlay: canMove, onMove, handCover, yo
 
   function confirm() {
     if (!picked) return;
-    onMove({ card: picked.card, take });
-    setPicked(null);
+    play(cardKey(picked.card));
+    cards.lift(null);
   }
 
   const me = view.seat;
@@ -184,7 +211,8 @@ export function ScopaTable({ view, name, canPlay: canMove, onMove, handCover, yo
         <p className={`status with-icon ${current ? '' : 'done'}`}>{status}</p>
 
         <div
-          className="sp-board turn-halo"
+          className={`sp-board turn-halo ${cards.tableClass}`}
+          {...cards.tableEvents}
           style={{ ['--turn-color' as string]: turnSeat !== null ? sideColor(scopaSide(turnSeat)) : undefined }}
         >
           <div className="sp-seats">
@@ -235,8 +263,9 @@ export function ScopaTable({ view, name, canPlay: canMove, onMove, handCover, yo
                     key={cardKey(c)}
                     card={c}
                     tracked
-                    selected={!!picked && sameCard(picked.card, c)}
-                    onClick={() => pickHand(c)}
+                    selected={cards.lifted === cardKey(c)}
+                    className={cards.cardClass(cardKey(c))}
+                    {...cards.cardEvents(cardKey(c))}
                     disabled={!canPlay}
                   />
                 ))}
@@ -244,21 +273,22 @@ export function ScopaTable({ view, name, canPlay: canMove, onMove, handCover, yo
               </div>
             )}
             {/* Always there, so the hand doesn't move when it comes and goes. */}
-            {!handCover && (
-              <p className={`hint ${canPlay && !picked ? '' : 'off'}`} aria-hidden={!canPlay || !!picked}>
-                {t`Tap a card to play.`}
-              </p>
-            )}
+            {!handCover && <PlayHint show={canPlay && cards.lifted === null} />}
           </div>
         )}
-        {picked && (
+        {cards.drag && dragged && (
+          <DragGhost at={cards.drag}>
+            <ScopaCardView card={dragged} />
+          </DragGhost>
+        )}
+        {picked && !cards.drag && (
           <div className="sp-actions card" ref={actions}>
             {options.length > 1 && (
               <RadioGroup
                 className="sp-options"
                 aria-label={t`Choose the capture`}
                 value={picked.option}
-                onValueChange={(option) => setPicked({ ...picked, option })}
+                onValueChange={(option) => choose(cardKey(picked.card), option)}
               >
                 {options.map((o, i) => (
                   <Radio.Root
@@ -282,7 +312,7 @@ export function ScopaTable({ view, name, canPlay: canMove, onMove, handCover, yo
             )}
             <p className="sp-action-text">{actionText()}</p>
             <div className="row">
-              <Button className="btn" onClick={() => setPicked(null)}>
+              <Button className="btn" onClick={() => cards.lift(null)}>
                 <X size={16} /> {t`Cancel`}
               </Button>
               <Button className="btn primary" onClick={confirm}>
