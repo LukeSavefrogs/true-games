@@ -1,0 +1,264 @@
+.cb-area {
+  --card-w: clamp(46px, 14.5vw, 66px);
+}
+.cb-game {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+  width: 100%;
+}
+
+/* Pegboard */
+.cb-board {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  filter: drop-shadow(0 3px 5px rgb(45 40 67 / 0.25));
+}
+.cb-wood {
+  fill: light-dark(#ecd3a4, #8a6a45);
+  stroke: light-dark(#a97c46, #5c4329);
+  stroke-width: 2;
+}
+.cb-lane {
+  fill: none;
+  stroke-width: 10;
+  opacity: 0.38;
+}
+.cb-mark {
+  stroke: light-dark(#8a6236, #3f2d1b);
+  stroke-width: 0.8;
+  opacity: 0.7;
+}
+.cb-hole {
+  fill: light-dark(#6b4a29, #2a1d11);
+}
+.cb-finish {
+  fill: var(--gold);
+  opacity: 0.55;
+}
+.cb-peg {
+  transition: transform var(--cribbage-peg) linear;
+}
+.cb-peg-body {
+  fill: currentColor;
+  stroke: var(--ink);
+  stroke-width: 0.9;
+}
+.cb-peg:not(.front) .cb-peg-body {
+  fill: color-mix(in srgb, currentColor 65%, #fff);
+}
+.cb-peg-shadow {
+  fill: rgb(45 40 67 / 0.3);
+}
+.cb-peg-shine {
+  fill: rgb(255 255 255 / 0.75);
+}
+
+/* Table */
+.cb-table {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+.cb-other {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 42px;
+}
+.cb-backs {
+  --card-w: 26px;
+  display: flex;
+  gap: 2px;
+}
+.cb-middle {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.5rem;
+  align-items: start;
+}
+.cb-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  width: calc(var(--card-w) + 10px);
+  color: var(--muted);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.cb-crib-of {
+  padding-bottom: 1px;
+  border-bottom: 2px solid var(--seat);
+}
+/* The starter lies on the deck. */
+.cb-stack {
+  display: grid;
+}
+.cb-stack > * {
+  grid-area: 1 / 1;
+}
+.cb-pile-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+}
+/* Each card covers part of the one before: up to 8 fit on a phone. */
+.cb-pile {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  min-height: calc(var(--card-w) * 1.4 + 6px);
+  padding-right: calc(var(--card-w) * 0.5);
+  transition: opacity 0.3s;
+}
+.cb-pile.closed {
+  opacity: 0.45;
+}
+.cb-played {
+  flex: 0 1 var(--card-w);
+  min-width: 0;
+}
+.cb-played .kb-card {
+  border-bottom: 4px solid var(--seat);
+}
+.cb-count b {
+  font-size: 1.3rem;
+}
+
+/* Hand: the 6 cards fit in a row on a phone too. */
+.cb-hand {
+  --card-w: clamp(40px, 13.2vw, 66px);
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  min-height: calc(var(--card-w) * 1.4 + 14px);
+  padding-top: 12px;
+}
+.cb-hand-card {
+  padding: 0;
+  border: none;
+  border-radius: calc(var(--card-w) * 0.12);
+  background: none;
+  line-height: 0;
+  transition:
+    transform var(--card-hover),
+    opacity var(--card-hover);
+}
+.cb-hand-card.playable {
+  cursor: pointer;
+}
+.cb-hand-card.picked {
+  transform: translateY(-10px);
+  outline: 3px solid var(--accent);
+}
+.cb-hand-card.dim {
+  opacity: 0.5;
+}
+@media (hover: hover) {
+  .cb-hand-card.playable:not(.picked):hover {
+    transform: translateY(-5px);
+  }
+}
+
+/* Count of the hands */
+.cb-gain {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0 0.45rem;
+  border-radius: 999px;
+  background: var(--lavender);
+  color: var(--ink);
+}
+.cb-show {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+.cb-show h3 {
+  margin: 0;
+  border-bottom: 3px solid var(--seat);
+}
+.cb-show-cards {
+  --card-w: clamp(42px, 13vw, 58px);
+  display: flex;
+  align-items: start;
+  gap: 5px;
+}
+.cb-show-starter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  margin-left: 8px;
+  color: var(--muted);
+}
+.cb-combos {
+  display: grid;
+  gap: 0.2rem;
+  width: 100%;
+  max-width: 340px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cb-combos li {
+  display: grid;
+  grid-template-columns: 1fr auto 2rem;
+  align-items: center;
+  gap: 0.6rem;
+}
+.cb-combos b {
+  text-align: right;
+}
+.cb-combo-cards {
+  display: flex;
+  gap: 3px;
+}
+.cb-mini {
+  padding: 0.05rem 0.25rem;
+  border: 1px solid rgb(45 40 67 / 0.25);
+  border-radius: 4px;
+  background: #fffdf7;
+  color: #2d2843;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.cb-mini.red {
+  color: #c8374f;
+}
+.cb-total {
+  margin: 0;
+  font-size: 1.1rem;
+}
+.cb-total b {
+  font-size: 1.4rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cb-peg {
+    transition: none;
+  }
+}
+.cb-rules-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.cb-rules-table :is(th, td) {
+  padding: 0.3rem 0.15rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+.cb-rules-table td:last-child {
+  text-align: right;
+}

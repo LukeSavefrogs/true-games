@@ -103,6 +103,11 @@ export const KABOO = {
   cpuQuickDiscardMs: { easy: 1300, medium: 1000, hard: 700 },
 } as const;
 
+export const CRIBBAGE = {
+  /** How long a peg takes from one hole to the next. */
+  pegStepMs: 90,
+} as const;
+
 export const HABANERO = {
   /** How long the «Habanero!» shout (a Habanero drawn) stays on screen. */
   shoutMs: 2200,
@@ -134,6 +139,7 @@ export const CSS_DURATIONS_MS = {
   '--rubamazzo-steal': 700,
   '--kaboo-touched': KABOO.touchedHighlightMs,
   '--kaboo-shout': KABOO.shoutMs,
+  '--cribbage-peg': CRIBBAGE.pegStepMs,
 } as const;
 
 /** Sets the CSS durations above on the page. */

@@ -35,6 +35,7 @@ import {
   Landmark,
   Layers,
   LayoutGrid,
+  Milestone,
   PencilLine,
   Puzzle,
   RectangleHorizontal,
@@ -59,6 +60,7 @@ import boardrentArt from '../assets/games/boardrent.webp';
 import briscolaArt from '../assets/games/briscola.webp';
 import burracoArt from '../assets/games/burraco.webp';
 import chessArt from '../assets/games/chess.webp';
+import cribbageArt from '../assets/games/cribbage.webp';
 import dominoArt from '../assets/games/domino.webp';
 import drawpassArt from '../assets/games/drawpass.webp';
 import paperSecretsArt from '../assets/games/papersecrets.webp';
@@ -117,6 +119,9 @@ const BurracoRules = lazyGame(() => import('./burraco/BurracoRules').then((m) =>
 const ChessLocal = lazyGame(() => import('./chess/ChessLocal').then((m) => m.ChessLocal));
 const ChessOnline = lazyGame(() => import('./chess/ChessOnline').then((m) => m.ChessOnline));
 const ChessRules = lazyGame(() => import('./chess/ChessRules').then((m) => m.ChessRules));
+const CribbageLocal = lazyGame(() => import('./cribbage/CribbageLocal').then((m) => m.CribbageLocal));
+const CribbageOnline = lazyGame(() => import('./cribbage/CribbageOnline').then((m) => m.CribbageOnline));
+const CribbageRules = lazyGame(() => import('./cribbage/CribbageRules').then((m) => m.CribbageRules));
 const DominoLocal = lazyGame(() => import('./domino/DominoLocal').then((m) => m.DominoLocal));
 const DominoOnline = lazyGame(() => import('./domino/DominoOnline').then((m) => m.DominoOnline));
 const DominoRules = lazyGame(() => import('./domino/DominoRules').then((m) => m.DominoRules));
@@ -637,6 +642,18 @@ const games: Entry<GameUi>[] = [
     Local: DominoLocal,
     Online: DominoOnline,
     Rules: DominoRules,
+  },
+  {
+    id: 'cribbage',
+    name: msg`Cribbage`,
+    icon: Milestone,
+    art: cribbageArt,
+    tagline: msg`Count 15s, pairs and runs, and move your pegs to the last hole first.`,
+    players: msg`2 players`,
+    localModes: ['cpu'],
+    Local: CribbageLocal,
+    Online: CribbageOnline,
+    Rules: CribbageRules,
   },
   {
     id: 'drawpass',
