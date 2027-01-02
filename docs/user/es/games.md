@@ -23,9 +23,11 @@ Durante una partida en línea, salir interrumpe la partida para todos, así que 
 
 El anfitrión, marcado con una corona, elige las reglas y empieza la partida. Para pasar el papel a otro jugador, toca la corona junto a su nombre antes de la partida y confirma con **Hacer anfitrión**. Si el anfitrión sale de la sala, el papel pasa solo a otro jugador.
 
+Un cronómetro en la barra muestra cuánto dura la partida. En línea sigue aunque un jugador salga y vuelva. En tu dispositivo se para cuando miras otra página o pestaña, o pausas la partida.
+
 ## Fin de la partida
 
-El resultado aparece sobre la mesa. Toca la flecha para hacerlo pequeño y ver la mesa.
+El resultado aparece sobre la mesa, con la duración de la partida. Toca la flecha para hacerlo pequeño y ver la mesa.
 
 **Revancha** vuelve a empezar con los mismos jugadores. En línea, todos tienen que pedirla; luego la sala vuelve al inicio, donde el anfitrión puede cambiar las reglas.
 

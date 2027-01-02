@@ -23,9 +23,11 @@ During an online game, leaving stops the game for everyone, so the app asks you 
 
 The host, marked with a crown, chooses the rules and starts the game. To pass the role to another player, tap the crown next to their name before the game and confirm with **Make host**. If the host leaves the room, the role passes to another player by itself.
 
+A clock in the bar shows how long the game has lasted. Online it keeps going if a player leaves and comes back. On your device it stops while you look at another page or tab, or pause the game.
+
 ## End of the game
 
-The result shows over the table. Tap the arrow to make it smaller and look at the table.
+The result shows over the table, with the length of the game. Tap the arrow to make it smaller and look at the table.
 
 **Rematch** starts again with the same players. Online, everyone must ask for it; then the room goes back to the start, where the host can change the rules.
 
