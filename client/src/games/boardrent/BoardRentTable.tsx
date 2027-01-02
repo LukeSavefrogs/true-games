@@ -937,7 +937,7 @@ function Picker({ view, nameOf, onMove }: Omit<PanelProps, 'onOpen'>) {
   return (
     <>
       <p className="status with-icon">
-        <Pawn player={me} look={look} className="big" /> {t`Choose pawn and colour`}
+        <Pawn player={me} look={look} className="big soft" /> {t`Choose pawn and colour`}
       </p>
       {choices('pawn', boardRentPawns(view), t`Pawn`, (n) => pawns[n].name())}
       {choices('color', BOARD_RENT_COLORS, t`Colour`, colorName)}
