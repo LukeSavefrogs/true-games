@@ -52,10 +52,10 @@ export const BB_DROP_MS = {
   fast: 8_000,
   freeze: 1_000,
 } as const;
-export type PaddleSize = 'normal' | 'wide' | 'narrow';
-const PADDLE_SCALE: Record<PaddleSize, number> = { normal: 1, wide: 1.5, narrow: 0.65 };
-export type BallPace = 'normal' | 'slow' | 'fast';
-export const BB_PACE: Record<BallPace, number> = { normal: 1, slow: 0.65, fast: 1.3 };
+/** What each one caught does to the paddle or to the balls: they add up, within the limits. */
+const PADDLE_SCALE = { wide: 1.5, narrow: 0.65, min: 0.45, max: 2.25 };
+const PACE = { slow: 0.65, fast: 1.3, min: 0.45, max: 1.6 };
+const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n));
 const POWER_CHANCE = 0.25;
 const MALUS_CHANCE = 0.08;
 /** The rarer ones are listed fewer times. */
@@ -200,8 +200,30 @@ export function bbSetup(difficulty: BrickDifficulty): BrickBreakerState {
 export const bbSpeed = (difficulty: BrickDifficulty, level: number) =>
   Math.min(BB_MAX_SPEED, BASE_SPEED[difficulty] + (level - 1) * LEVEL_SPEED);
 
-export const bbPaddleWidth = (difficulty: BrickDifficulty, size: PaddleSize = 'normal') =>
-  PADDLE_W[difficulty] * PADDLE_SCALE[size];
+/** The drops that add up, each with when it ends: first the one that ends first. */
+export type BrickStack = Record<'wide' | 'narrow' | 'slow' | 'fast', number[]>;
+const OPPOSITE = { wide: 'narrow', narrow: 'wide', slow: 'fast', fast: 'slow' } as const;
+/** Most of the same drop active at once: one more takes the place of the first. */
+const BB_MAX_STACK = 2;
+
+export const bbNoStack = (): BrickStack => ({ wide: [], narrow: [], slow: [], fast: [] });
+
+/** The drops active after catching `kind`: it cancels the first of its opposites or, without any, adds up. */
+export function bbStack(stack: BrickStack, kind: keyof BrickStack, now: number): BrickStack {
+  const against = OPPOSITE[kind];
+  const opposites = stack[against].filter((until) => until > now);
+  if (opposites.length > 0) return { ...stack, [against]: opposites.slice(1) };
+  const same = stack[kind].filter((until) => until > now);
+  return { ...stack, [kind]: [...same, now + BB_DROP_MS[kind]].slice(-BB_MAX_STACK) };
+}
+
+/** How much faster or slower the balls go, with that many of each drop active. */
+export const bbPace = (slow = 0, fast = 0) => clamp(PACE.slow ** slow * PACE.fast ** fast, PACE.min, PACE.max);
+
+/** Width of the paddle, with that many of each drop active. */
+export const bbPaddleWidth = (difficulty: BrickDifficulty, wide = 0, narrow = 0) =>
+  PADDLE_W[difficulty] *
+  clamp(PADDLE_SCALE.wide ** wide * PADDLE_SCALE.narrow ** narrow, PADDLE_SCALE.min, PADDLE_SCALE.max);
 
 /** Centre of the brick at `index`. */
 export const bbBrickCentre = (index: number) => ({

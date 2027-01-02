@@ -24,10 +24,13 @@ import {
   bbIsMalus,
   bbLevelBonus,
   bbNextLevel,
+  bbNoStack,
+  bbPace,
   bbPaddleWidth,
   bbPath,
   bbSetup,
   bbSpeed,
+  bbStack,
   bbSteady,
   bbTouch,
 } from './brickbreaker';
@@ -143,9 +146,47 @@ describe('a game', () => {
 
   it('makes the paddle longer or shorter', () => {
     for (const d of BB_DIFFICULTIES) {
-      expect(bbPaddleWidth(d, 'wide')).toBeGreaterThan(bbPaddleWidth(d));
-      expect(bbPaddleWidth(d, 'narrow')).toBeLessThan(bbPaddleWidth(d));
+      expect(bbPaddleWidth(d, 1)).toBeGreaterThan(bbPaddleWidth(d));
+      expect(bbPaddleWidth(d, 0, 1)).toBeLessThan(bbPaddleWidth(d));
     }
+  });
+
+  it('adds up the drops of the paddle, up to a limit', () => {
+    for (const d of BB_DIFFICULTIES) {
+      expect(bbPaddleWidth(d, 2)).toBeGreaterThan(bbPaddleWidth(d, 1));
+      expect(bbPaddleWidth(d, 0, 2)).toBeLessThan(bbPaddleWidth(d, 0, 1));
+      expect(bbPaddleWidth(d, 1, 1) / bbPaddleWidth(d)).toBeCloseTo(1, 1);
+      expect(bbPaddleWidth(d, 20)).toBeLessThan(BB_W * 0.6);
+      expect(bbPaddleWidth(d, 0, 20)).toBeGreaterThan(BB_BALL_R * 4);
+    }
+  });
+
+  it('cancels the first of the opposite drops instead of adding up', () => {
+    let s = bbStack(bbStack(bbNoStack(), 'wide', 0), 'wide', 3000);
+    expect(s.wide).toEqual([12_000, 15_000]);
+    s = bbStack(s, 'narrow', 5000);
+    expect(s).toEqual({ ...bbNoStack(), wide: [15_000] });
+    s = bbStack(s, 'narrow', 6000);
+    expect(s).toEqual(bbNoStack());
+    s = bbStack(s, 'fast', 7000);
+    expect(bbStack(s, 'slow', 8000)).toEqual(bbNoStack());
+  });
+
+  it('forgets the drops that ended, and keeps the last two of a kind', () => {
+    const wide = bbStack(bbNoStack(), 'wide', 0);
+    expect(bbStack(wide, 'narrow', 12_000).narrow).toEqual([22_000]);
+    const three = bbStack(bbStack(wide, 'wide', 1000), 'wide', 2000);
+    expect(three.wide).toEqual([13_000, 14_000]);
+  });
+
+  it('adds up the drops of the speed, up to a limit', () => {
+    expect(bbPace()).toBe(1);
+    expect(bbPace(2)).toBeLessThan(bbPace(1));
+    expect(bbPace(0, 2)).toBeGreaterThan(bbPace(0, 1));
+    expect(bbPace(1, 1)).toBeGreaterThan(bbPace(1));
+    expect(bbPace(1, 1)).toBeLessThan(bbPace(0, 1));
+    expect(bbPace(20)).toBe(bbPace(30));
+    expect(bbPace(0, 20)).toBe(bbPace(0, 30));
   });
 
   it('drops everything now and then, power-ups more often than maluses', () => {

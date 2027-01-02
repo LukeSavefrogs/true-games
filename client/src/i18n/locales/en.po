@@ -9553,6 +9553,10 @@ msgstr "faster balls for {fast} seconds"
 msgid "the paddle can't move for a second"
 msgstr "the paddle can't move for a second"
 
+#: src/games/brickbreaker/BrickBreakerRules.tsx
+msgid "Power-ups and traps add up: with two longer paddles yours gets even longer, up to two at once. Opposite ones cancel each other out: a shorter paddle takes away a longer one, and fast balls take away slow ones. Fire ball, assisted aim and the frozen paddle last longer instead."
+msgstr "Power-ups and traps add up: with two longer paddles yours gets even longer, up to two at once. Opposite ones cancel each other out: a shorter paddle takes away a longer one, and fast balls take away slow ones. Fire ball, assisted aim and the frozen paddle last longer instead."
+
 #. placeholder {0}: BB_LEVELS.length
 #: src/games/brickbreaker/BrickBreakerRules.tsx
 msgid "There are {0} different levels, and the ball gets a little faster at each one. After the last they start again, faster still."

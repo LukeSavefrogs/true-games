@@ -7,7 +7,6 @@ import {
   BB_H,
   BB_MAX_BALLS,
   BB_PADDLE_H,
-  BB_PACE,
   BB_PADDLE_Y,
   BB_STEEL,
   BB_W,
@@ -20,15 +19,17 @@ import {
   bbIsMalus,
   bbMiss,
   bbNextLevel,
+  bbNoStack,
+  bbPace,
   bbPaddleWidth,
   bbPath,
   bbSpeed,
+  bbStack,
   bbSteady,
   bbTouch,
-  type BallPace,
   type BrickBreakerState,
   type BrickDrop,
-  type PaddleSize,
+  type BrickStack,
 } from '@veroplay/shared';
 import { AUTO, Game, type GameObjects, Math as PhaserMath, Physics, Scale, Scene } from 'phaser';
 import { playSound } from '../../audio';
@@ -43,7 +44,7 @@ const KEY_SPEED = 460;
 const NEXT_LEVEL_MS = 900;
 /** How long the paddle takes to stretch or shrink. */
 const RESIZE_MS = 280;
-/** The paddle blinks when it is about to go back to normal, as in Tennis. */
+/** The paddle blinks when it is about to change size, as in Tennis. */
 const BLINK_MS = 2000;
 /** Between two sparks behind a ball on fire. */
 const SPARK_MS = 35;
@@ -54,7 +55,6 @@ const AIM_GAP = 11;
 const STUCK_MS = 6000;
 
 const DROPS: readonly BrickDrop[] = ['wide', 'multi', 'slow', 'fire', 'aim', 'life', 'narrow', 'fast', 'freeze'];
-const SIZES: readonly PaddleSize[] = ['normal', 'wide', 'narrow'];
 
 type Sprite = Physics.Arcade.Image;
 const bodyOf = (s: Sprite) => s.body as Physics.Arcade.Body;
@@ -84,10 +84,8 @@ class BrickScene extends Scene {
   /** Between a level and the next, nothing moves. */
   private changing = false;
   private steering = 0;
-  private size: PaddleSize = 'normal';
-  private sizeUntil = 0;
-  private pace: BallPace = 'normal';
-  private paceUntil = 0;
+  private active = bbNoStack();
+  private width = 0;
   private frozenUntil = 0;
   /** Until then the balls go through every brick but steel. */
   private fireUntil = 0;
@@ -112,9 +110,7 @@ class BrickScene extends Scene {
 
   create() {
     this.cameras.main.setOrigin(0, 0).setZoom(this.ratio);
-    for (const s of SIZES) {
-      this.draw(`paddle-${s}`, bbPaddleWidth(this.state.difficulty, s), BB_PADDLE_H, drawPaddle);
-    }
+    this.width = this.widthAt(this.clock);
     this.draw('ball', BB_BALL_R * 2, BB_BALL_R * 2, drawBall);
     this.draw('ball-fire', BB_BALL_R * 2, BB_BALL_R * 2, drawFireBall);
     for (const left of [1, 2, 3, BB_STEEL]) {
@@ -127,7 +123,9 @@ class BrickScene extends Scene {
     this.bricks = this.physics.add.staticGroup();
     this.balls = this.physics.add.group();
     this.drops = this.physics.add.group();
-    this.paddle = this.add.image(BB_W / 2, BB_PADDLE_Y + BB_PADDLE_H / 2, 'paddle-normal').setScale(1 / this.ratio);
+    this.paddle = this.add
+      .image(BB_W / 2, BB_PADDLE_Y + BB_PADDLE_H / 2, this.paddleKey(this.width))
+      .setScale(1 / this.ratio);
     this.aimDots = this.add.graphics();
     this.physics.add.collider(
       this.balls,
@@ -159,6 +157,8 @@ class BrickScene extends Scene {
   /** Sets the field from the state, with a ball on the paddle. */
   private build() {
     this.tweens.killAll();
+    // It may have been changing size.
+    this.paddle.setScale(1 / this.ratio);
     this.balls.clear(true, true);
     this.drops.clear(true, true);
     this.bricks.clear(true, true);
@@ -195,15 +195,15 @@ class BrickScene extends Scene {
   }
 
   private endEffects() {
-    this.pace = 'normal';
-    this.setSize('normal');
+    this.active = bbNoStack();
+    this.resize();
     this.setFrozen(false);
     this.setFire(false);
     this.aimUntil = 0;
   }
 
   private setFire(fire: boolean) {
-    this.fireUntil = fire ? this.clock + BB_DROP_MS.fire : 0;
+    this.fireUntil = fire ? Math.max(this.fireUntil, this.clock) + BB_DROP_MS.fire : 0;
     for (const b of this.liveBalls()) b.setTexture(this.ballLook);
   }
 
@@ -211,11 +211,27 @@ class BrickScene extends Scene {
     return this.fireUntil ? 'ball-fire' : 'ball';
   }
 
-  private setSize(size: PaddleSize) {
+  /** How many of a drop are still active at `time`. */
+  private count = (kind: keyof BrickStack, time: number) => this.active[kind].filter((until) => until > time).length;
+
+  private widthAt = (time: number) =>
+    bbPaddleWidth(this.state.difficulty, this.count('wide', time), this.count('narrow', time));
+
+  /** The paddle is drawn the first time it takes a width. */
+  private paddleKey(width: number) {
+    const key = `paddle-${width}`;
+    if (!this.textures.exists(key)) this.draw(key, width, BB_PADDLE_H, drawPaddle);
+    return key;
+  }
+
+  /** Gives the paddle the width of the drops active now. */
+  private resize() {
+    const width = this.widthAt(this.clock);
+    if (width === this.width) return;
     const before = this.paddle.displayWidth;
-    this.size = size;
+    this.width = width;
     this.tweens.killTweensOf(this.paddle);
-    this.paddle.setTexture(`paddle-${size}`).setScale(1 / this.ratio);
+    this.paddle.setTexture(this.paddleKey(width)).setScale(1 / this.ratio);
     const from = before / this.paddle.displayWidth;
     if (!this.calm && Math.abs(from - 1) > 0.01) {
       this.paddle.scaleX = from / this.ratio;
@@ -231,15 +247,15 @@ class BrickScene extends Scene {
     this.movePaddle(this.paddle.x);
   }
 
-  /** Warns that a longer or shorter paddle is about to end. A frozen one stays faded. */
+  /** Warns that a drop on the paddle is about to end. A frozen one stays faded. */
   private blink() {
     if (this.frozenUntil) return;
-    const ending = this.size !== 'normal' && this.sizeUntil - this.clock < BLINK_MS;
+    const ending = this.widthAt(this.clock + BLINK_MS) !== this.width;
     this.paddle.setAlpha(ending && Math.floor(this.clock / 160) % 2 ? 0.55 : 1);
   }
 
   private setFrozen(frozen: boolean) {
-    this.frozenUntil = frozen ? this.clock + BB_DROP_MS.freeze : 0;
+    this.frozenUntil = frozen ? Math.max(this.frozenUntil, this.clock) + BB_DROP_MS.freeze : 0;
     this.paddle.setAlpha(frozen ? 0.5 : 1);
     if (!frozen && this.aimed !== null) this.movePaddle(this.aimed);
     this.aimed = null;
@@ -276,7 +292,7 @@ class BrickScene extends Scene {
 
   private get speed() {
     const { difficulty, level } = this.state;
-    return bbSpeed(difficulty, level) * BB_PACE[this.pace];
+    return bbSpeed(difficulty, level) * bbPace(this.count('slow', this.clock), this.count('fast', this.clock));
   }
 
   private set(next: BrickBreakerState) {
@@ -409,15 +425,12 @@ class BrickScene extends Scene {
     else if (kind === 'fire') playSound('flame');
     else playSound('right', 0, 0.8);
     if (kind === 'life') this.set(bbExtraLife(this.state));
-    else if (kind === 'slow' || kind === 'fast') {
-      this.pace = kind;
-      this.paceUntil = this.clock + BB_DROP_MS[kind];
-    } else if (kind === 'wide' || kind === 'narrow') {
-      this.sizeUntil = this.clock + BB_DROP_MS[kind];
-      this.setSize(kind);
+    else if (kind === 'slow' || kind === 'fast' || kind === 'wide' || kind === 'narrow') {
+      this.active = bbStack(this.active, kind, this.clock);
+      this.resize();
     } else if (kind === 'freeze') this.setFrozen(true);
     else if (kind === 'fire') this.setFire(true);
-    else if (kind === 'aim') this.aimUntil = this.clock + BB_DROP_MS.aim;
+    else if (kind === 'aim') this.aimUntil = Math.max(this.aimUntil, this.clock) + BB_DROP_MS.aim;
     else {
       for (const b of this.liveBalls().slice()) {
         const v = bodyOf(b).velocity.clone();
@@ -434,8 +447,7 @@ class BrickScene extends Scene {
   private step(delta: number) {
     if (this.changing || this.state.over) return;
     this.clock += delta * 1000;
-    if (this.size !== 'normal' && this.sizeUntil <= this.clock) this.setSize('normal');
-    if (this.paceUntil <= this.clock) this.pace = 'normal';
+    this.resize();
     if (this.frozenUntil && this.frozenUntil <= this.clock) this.setFrozen(false);
     this.blink();
     if (this.fireUntil && this.fireUntil <= this.clock) this.setFire(false);
