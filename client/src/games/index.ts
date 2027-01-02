@@ -8,7 +8,6 @@ import {
   type PlayerId,
   type RoomView,
   type SoloGameId,
-  type BoardRentView,
 } from '@veroplay/shared';
 import {
   Bird,
@@ -214,6 +213,8 @@ interface BaseGameUi {
   /** Empty for a game played only in online rooms (no `Local` then). */
   localModes: LocalMode[];
   Local?: ComponentType<{ mode: LocalMode }>;
+  /** Its table shows how long the game has lasted: the bar doesn't. */
+  ownClock?: boolean;
   /** Illustrated rules (goal, how to play, how to win), shown before and during the game. */
   Rules: ComponentType;
 }
@@ -229,8 +230,6 @@ export interface OnlineGameUi extends BaseGameUi {
    * lengths call `onBusy` instead.
    */
   endDelayMs?: number;
-  /** How long the game lasted (ms), from its final state: shown on the end screen. */
-  playedMs?: (state: unknown) => number | null;
 }
 
 /** A single-player game, only on the device: no rooms, results or points. */
@@ -527,8 +526,6 @@ const games: Entry<GameUi>[] = [
     Local: BoardRentLocal,
     Online: BoardRentOnline,
     Rules: BoardRentRules,
-    // The last roll is shown before the end screen.
-    playedMs: (state) => (state as BoardRentView).playedMs,
   },
   {
     id: 'snake',
@@ -553,6 +550,7 @@ const games: Entry<GameUi>[] = [
     Local: SudokuLocal,
     Online: SudokuOnline,
     Rules: SudokuRules,
+    ownClock: true,
   },
   {
     id: '2048',
@@ -577,6 +575,7 @@ const games: Entry<GameUi>[] = [
     localModes: ['solo'],
     Local: LocalFifteen,
     Rules: RulesFifteen,
+    ownClock: true,
   },
   {
     id: 'blocks',

@@ -8,10 +8,11 @@ import { LeaveGameDialog } from '../components/LeaveGameDialog';
 import { RulesButton } from '../components/RulesButton';
 import { SuspendedGuard } from '../components/SuspendedGuard';
 import { findGame, type LocalMode } from '../games';
+import { LocalMatchClock } from '../games/matchClock';
 import { SaveScope } from '../games/saveLocal';
 import { isResumable } from '../games/suspended';
 import { tr } from '../i18n';
-import { ReportLocalGames } from '../net/localGames';
+import { ReportLocalGames, UNSAVED } from '../net/localGames';
 import { useMidGame, usePlayingHere } from '../net/localPlay';
 import GameDie from '~icons/noto/game-die';
 
@@ -44,17 +45,22 @@ export function LocalPage() {
       <GameFrame
         title={tr(game.name)}
         rules={<RulesButton Rules={game.Rules} title={tr(game.name)} discreet />}
+        ownClock={game.ownClock}
         onExit={() => (midGame ? setConfirmLeave(true) : leave())}
       >
         {isResumable(game.id, mode!) ? (
           // It asks itself, once a game is started (its menu alone ends nothing).
-          <game.Local mode={mode as LocalMode} />
+          <>
+            <game.Local mode={mode as LocalMode} />
+            <LocalMatchClock />
+          </>
         ) : (
           // Playing another game ends the ones left halfway, once confirmed.
           <SuspendedGuard key={`${game.id}/${mode}`} onCancel={() => navigate(`/game/${game.id}`)}>
             {/* A reload brings the game back; leaving the page forgets it. */}
             <SaveScope key={`${game.id}/${mode}`} name={`${game.id}/${mode}`} page>
               <game.Local mode={mode as LocalMode} />
+              <LocalMatchClock keep={!UNSAVED.includes(game.id)} />
               {!game.solo && (mode === 'cpu' || mode === 'local') && <ReportLocalGames gameId={game.id} mode={mode} />}
             </SaveScope>
           </SuspendedGuard>

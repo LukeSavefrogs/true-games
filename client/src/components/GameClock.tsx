@@ -1,19 +1,11 @@
 import { t } from '@lingui/core/macro';
 import { Clock } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { useLocalSeconds } from '../games/matchClock';
 import { formatClock } from '../games/soloRecords';
 
-/** How long the game has lasted: counts up from `ms`, received with the update `tick`. */
-export function GameClock({ ms, running, tick }: { ms: number; running: boolean; tick: unknown }) {
-  const [{ start, now }, setTime] = useState(() => ({ start: Date.now(), now: Date.now() }));
-  // biome-ignore lint/correctness/useExhaustiveDependencies: every update starts the count again
-  useEffect(() => setTime({ start: Date.now(), now: Date.now() }), [tick]);
-  useEffect(() => {
-    if (!running) return;
-    const id = setInterval(() => setTime((time) => ({ ...time, now: Date.now() })), 1000);
-    return () => clearInterval(id);
-  }, [running]);
-  const time = formatClock(Math.floor((running ? ms + now - start : ms) / 1000));
+function ClockFace({ seconds }: { seconds: number }) {
+  const time = formatClock(seconds);
   const label = t`Game length: ${time}`;
   return (
     <span className="game-clock" role="timer" aria-label={label} title={label}>
@@ -22,12 +14,31 @@ export function GameClock({ ms, running, tick }: { ms: number; running: boolean;
   );
 }
 
-/** The whole length of a game, for the end screen. */
-export function GameLength({ ms }: { ms: number }) {
-  const time = formatClock(Math.floor(ms / 1000));
+/** How long an online game has lasted: counts up from `ms`, as the server last sent it. */
+export function GameClock({ ms, running }: { ms: number; running: boolean }) {
+  // biome-ignore lint/correctness/useExhaustiveDependencies: every new `ms` starts the count again
+  const start = useMemo(() => Date.now(), [ms]);
+  const [, tick] = useState(0);
+  useEffect(() => {
+    if (!running) return;
+    const id = setInterval(() => tick((n) => n + 1), 500);
+    return () => clearInterval(id);
+  }, [running]);
+  return <ClockFace seconds={Math.floor((running ? ms + Date.now() - start : ms) / 1000)} />;
+}
+
+/** The same for the game on this device, once it has started. */
+export function LocalClock() {
+  const seconds = useLocalSeconds();
+  return seconds === null ? null : <ClockFace seconds={seconds} />;
+}
+
+/** The whole length of a game, for the end screen. With `last`, it's only the last of a series. */
+export function GameLength({ seconds, last = false }: { seconds: number; last?: boolean }) {
+  const time = formatClock(seconds);
   return (
     <span className="game-clock">
-      <Clock size={14} aria-hidden /> {t`Game length: ${time}`}
+      <Clock size={14} aria-hidden /> {last ? t`Length of the last game: ${time}` : t`Game length: ${time}`}
     </span>
   );
 }

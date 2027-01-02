@@ -5,6 +5,7 @@ import { ArrowLeft, Crown, Eye, Maximize, Minimize, PartyPopper } from 'lucide-r
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import { Avatar } from '../components/Avatar';
+import { GameClock } from '../components/GameClock';
 import { ReactionBubble } from '../components/Reactions';
 import { useEndShown, useHeld } from '../components/useEndShown';
 import { JoinQr } from '../components/JoinQr';
@@ -167,6 +168,9 @@ export function WatchPage() {
           <span className="with-icon muted">
             <game.icon size={20} /> {tr(game.name)}
           </span>
+        )}
+        {game && !game.ownClock && room.playedMs != null && (
+          <GameClock ms={room.playedMs} running={room.status === 'playing'} />
         )}
         <span className="watch-tools">
           {room && (

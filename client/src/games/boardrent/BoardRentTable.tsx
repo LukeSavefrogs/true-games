@@ -43,7 +43,6 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ConfirmDialog } from '../../components/ConfirmDialog';
 import { Seats } from '../../components/Seats';
 import { DieFace, useTumble } from '../../components/dice';
-import { GameClock } from '../../components/GameClock';
 import { TimerChip, useCountdown } from '../../components/TimerChip';
 import { SLOW_IDLE, TurnBanner } from '../../components/TurnBanner';
 import { useReportBusy } from '../../components/useEndShown';
@@ -80,8 +79,6 @@ interface Props {
   tick: unknown;
   /** Called with true while a roll is being shown. */
   onBusy?: (busy: boolean) => void;
-  /** The game is over for who is looking, even if others are still in it. */
-  ended?: boolean;
 }
 
 type Open =
@@ -211,16 +208,7 @@ function drawnCard(view: BoardRentView) {
 }
 
 /** Board, players, actions and log: shared by games online and against the CPU. */
-export function BoardRentTable({
-  view,
-  name,
-  you,
-  onMove,
-  onWriting,
-  tick,
-  onBusy,
-  ended = view.phase === 'over',
-}: Props) {
+export function BoardRentTable({ view, name, you, onMove, onWriting, tick, onBusy }: Props) {
   const skin = skinOf(view.theme);
   const { money, price, squareName, deckName, cardText, decks, words, sounds, jail: Jail } = skin;
   const { rolling, busy, settled, pos, notice, dismiss } = useMoveAnimation(view, sounds);
@@ -413,14 +401,11 @@ export function BoardRentTable({
           </div>
 
           <div className="card br-panel">
-            {(view.playedMs !== null || view.progressive) && (
+            {view.progressive && (
               <div className="br-hud">
-                {view.progressive && (
-                  <span className="br-times" title={t`Rent multiplier`}>
-                    <TrendingUp size={14} aria-hidden /> {t`Rents ${ph({ times: timesText(boardRentTimes(settled)) })}`}
-                  </span>
-                )}
-                {view.playedMs !== null && <GameClock ms={view.playedMs} running={!ended} tick={tick} />}
+                <span className="br-times" title={t`Rent multiplier`}>
+                  <TrendingUp size={14} aria-hidden /> {t`Rents ${ph({ times: timesText(boardRentTimes(settled)) })}`}
+                </span>
               </div>
             )}
             {busy ? (

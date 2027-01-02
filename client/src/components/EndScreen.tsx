@@ -5,10 +5,12 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { playSound } from '../audio';
 import { listNames } from '../i18n';
+import { useLocalSeconds } from '../games/matchClock';
 import { useMarathon } from '../marathon/context';
 import { useGameOverHere } from '../net/localPlay';
 import { dialogOpen } from './dialogOpen';
 import { useEndDetailsAction } from './endDetails';
+import { GameLength } from './GameClock';
 import { OutcomeIcon, OutcomeTitle, outcomeText } from './OutcomeTitle';
 import { Button } from './ui/Button';
 
@@ -56,6 +58,8 @@ export function EndScreen({
   useEffect(() => playSound(outcome), [outcome]);
   // Friends stop seeing a game on the device as in progress.
   useGameOverHere();
+  // Of a game on the device: online it comes with `detail`.
+  const seconds = useLocalSeconds();
   // Over the table, so it shows without scrolling; it can shrink to a pill to look at the table.
   const [open, setOpen] = useState(true);
   // The game's own details of the result (e.g. the points of the last deal).
@@ -100,7 +104,15 @@ export function EndScreen({
         <ChevronDown size={20} />
       </Button>
       <OutcomeTitle outcome={outcome} title={title}>
-        {detail}
+        {seconds === null ? (
+          detail
+        ) : (
+          <>
+            {detail}
+            {detail && <br />}
+            <GameLength seconds={seconds} />
+          </>
+        )}
       </OutcomeTitle>
       {children}
       <div className="end-actions">

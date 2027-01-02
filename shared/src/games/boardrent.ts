@@ -288,8 +288,6 @@ export interface BoardRentState {
   log: { id: number; event: BoardRentEvent }[];
   seq: number;
   winner: number | null;
-  startedAt: number;
-  endedAt: number | null;
 }
 
 /** Buildings to sell and properties to mortgage, all together. */
@@ -321,7 +319,7 @@ export type BoardRentMove =
 export type BoardRentEstate = 'build' | 'sell' | 'mortgage' | 'redeem';
 
 /** The part of the game everyone can see: enough for all the checks below. */
-export type BoardRentTableState = Omit<BoardRentState, 'decks' | 'deadline' | 'heldMs' | 'startedAt' | 'endedAt'>;
+export type BoardRentTableState = Omit<BoardRentState, 'decks' | 'deadline' | 'heldMs'>;
 
 const PROPERTIES = BOARD_RENT_SQUARES.flatMap((sq, i) => ('price' in sq ? [i] : []));
 
@@ -652,7 +650,6 @@ function bankrupt(s: BoardRentState, player: number, creditor: number | null) {
   s.debts = [];
   s.phase = 'over';
   s.deadline = null;
-  s.endedAt = Date.now();
 }
 
 /** With progressive rents, raises them once every player still in has completed enough laps. */
@@ -969,7 +966,6 @@ function closeDraw(s: BoardRentState, now: number) {
     s.debts = [];
     s.phase = 'over';
     s.deadline = null;
-    s.endedAt = now;
     return;
   }
   note(s, { kind: 'drawRefused', player: from });
@@ -1052,8 +1048,6 @@ export const boardrent: TurnBasedGame<BoardRentState, BoardRentMove> = {
       log: [],
       seq: 0,
       winner: null,
-      startedAt: now,
-      endedAt: null,
     };
     if (options?.dealHalf === true) dealHalf(s);
     enter(s, 'pick', now);
@@ -1396,18 +1390,15 @@ export interface BoardRentView extends BoardRentTableState {
   me: number;
   /** Time left before the deadline (ms). */
   timeLeft: number | null;
-  /** How long the game has lasted so far (ms), or in all once it's over; null if it started before this was kept. */
-  playedMs: number | null;
 }
 
 /** View of `viewer` (null = spectator): only the order of the cards is secret. */
 export function boardRentView(s: BoardRentState, viewer: PlayerId | null, now = Date.now()): BoardRentView {
-  const { decks: _decks, deadline, heldMs: _held, startedAt, endedAt, ...table } = s;
+  const { decks: _decks, deadline, heldMs: _held, ...table } = s;
   return {
     ...table,
     me: viewer === null ? -1 : s.players.indexOf(viewer),
     timeLeft: deadline === null ? null : Math.max(0, deadline - now),
-    playedMs: startedAt ? Math.max(0, (endedAt ?? now) - startedAt) : null,
   };
 }
 

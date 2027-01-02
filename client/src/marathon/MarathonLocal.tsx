@@ -21,6 +21,7 @@ import { RulesButton } from '../components/RulesButton';
 import { SuspendedGuard } from '../components/SuspendedGuard';
 import { ErrorState, GamesLink } from '../components/ErrorState';
 import { findGame, gameList } from '../games';
+import { LocalMatchClock } from '../games/matchClock';
 import { preloadGame } from '../games/lazyGame';
 import GameDie from '~icons/noto/game-die';
 import { tr } from '../i18n';
@@ -117,12 +118,14 @@ function LocalMarathon({ length }: { length: 3 | 5 }) {
       <GameFrame
         title={tr(nextGame.name)}
         rules={<RulesButton Rules={nextGame.Rules} title={tr(nextGame.name)} discreet />}
+        ownClock={nextGame.ownClock}
         onExit={() => navigate('/marathon')}
       >
         <MarathonScore length={length} game={marathon.results.length} players={players} wins={wins} />
         <MarathonContext.Provider value={context}>
           {/* A new key for each game, so a game picked twice in a row would start over too. */}
           <nextGame.Local key={marathon.results.length} mode="local" />
+          <LocalMatchClock key={`clock-${marathon.results.length}`} />
           <ReportLocalGames key={`report-${marathon.results.length}`} gameId={nextGame.id} mode="local" />
         </MarathonContext.Provider>
       </GameFrame>

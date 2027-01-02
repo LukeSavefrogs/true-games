@@ -42,6 +42,8 @@ interface Props {
   share?: ReactNode;
   /** Opens the rules of the game, if one is chosen. */
   rules?: ReactNode;
+  /** How long the game has lasted. */
+  clock?: ReactNode;
   /** Buttons always at hand (the chat). */
   children?: ReactNode;
 }
@@ -53,7 +55,18 @@ interface Props {
  * The game puts its players here, with their figures (see Seats); until then, those of the room.
  * Alone there are no players to show: the name of the game opens the panel with the rules.
  */
-export function GameBar({ title, onExit, me = '', lobby = false, onHost, links, share, rules, children }: Props) {
+export function GameBar({
+  title,
+  onExit,
+  me = '',
+  lobby = false,
+  onHost,
+  links,
+  share,
+  rules,
+  clock,
+  children,
+}: Props) {
   const bar = useSeatsBar();
   const { room, reactions, open, setOpen, count } = bar;
   // Without the site's bar, the sound takes the place of the rules: it's the one needed at once.
@@ -147,6 +160,7 @@ export function GameBar({ title, onExit, me = '', lobby = false, onHost, links, 
         </div>
       </div>
       {!named && !(bar.shape === 'row' && closed) && <span className="bar-title">{title}</span>}
+      {clock}
       {last && !lobby && (
         <span key={reactions[last.id].key} className="bar-said" role="status">
           <b>{last.name}</b> <ReactionContent reaction={reactions[last.id].reaction} />
