@@ -28,7 +28,7 @@ export function SudokuOnline({ room, me, sendMove }: OnlineGameProps) {
     <SudokuDuel
       view={view}
       name={name}
-      playedMs={room.playedMs ?? 0}
+      playedMs={room.playedMs ?? null}
       running={room.status === 'playing'}
       canPlay={me !== null && view.me >= 0}
       onMove={sendMove}
@@ -39,8 +39,8 @@ export function SudokuOnline({ room, me, sendMove }: OnlineGameProps) {
 interface DuelProps {
   view: SudokuDuelView;
   name: (id: PlayerId) => string;
-  /** How long the game has lasted, as the server last sent it. */
-  playedMs: number;
+  /** How long the game has lasted, as the server last sent it; null if it doesn't know. */
+  playedMs: number | null;
   /** The time still goes on. */
   running: boolean;
   /** False for spectators. */
@@ -57,7 +57,7 @@ export function SudokuDuel({ view, name, playedMs, running, canPlay, onMove }: D
   const [pencil, setPencil] = useState(false);
   const [shake, setShake] = useState<number | null>(null);
   const [flash, setFlash] = useState<number[]>([]);
-  const seconds = useOnlineSeconds(playedMs, running);
+  const seconds = useOnlineSeconds(playedMs ?? 0, running);
   const mine = view.me >= 0 ? view.progress[view.me] : null;
 
   // The last cell written in, to shake it if the number was wrong.
@@ -133,9 +133,11 @@ export function SudokuDuel({ view, name, playedMs, running, canPlay, onMove }: D
     <div className="game-area sudoku-area">
       <div className="card sudoku-bar">
         <span className="sudoku-level">{tr(LEVEL_NAMES[view.level])}</span>
-        <span className="with-icon sudoku-time" title={t`Time`}>
-          <Timer size={16} aria-hidden /> <b>{formatTime(seconds)}</b>
-        </span>
+        {playedMs !== null && (
+          <span className="with-icon sudoku-time" title={t`Time`}>
+            <Timer size={16} aria-hidden /> <b>{formatTime(seconds)}</b>
+          </span>
+        )}
       </div>
 
       <Seats
