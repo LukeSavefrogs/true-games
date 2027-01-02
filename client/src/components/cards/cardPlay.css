@@ -7,6 +7,15 @@
   user-select: none;
   -webkit-touch-callout: none;
 }
+/* A card that moved up still takes the clicks where it was, so a double click near its bottom edge plays it. */
+.card-grab.card-grab:is(:hover, .lifted) {
+  overflow: visible;
+}
+.card-grab.card-grab:is(:hover, .lifted)::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 -20px;
+}
 .card-dragged.card-dragged {
   opacity: 0.35;
 }
