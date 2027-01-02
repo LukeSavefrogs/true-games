@@ -23,6 +23,7 @@ async function playableCard(page: Page, hand: string): Promise<Locator> {
 
 /** Picks a capture or a colour, if the card needs one. */
 async function choose(page: Page) {
+  await page.waitForTimeout(200);
   const choice = page.locator('.sp-actions .btn.primary, .rm-options .btn, .sc-picker .sc-color').last();
   if (await choice.isVisible()) await choice.click();
 }
@@ -47,6 +48,18 @@ for (const { id, start, hand, table } of GAMES) {
     await card.click();
     await choose(page);
     await expect(card).toHaveCount(0);
+  });
+
+  test(`${id}: a double click plays the card, unless there is something to choose`, async ({ page }) => {
+    await open(page, `/game/${id}/cpu`);
+    await page.getByRole('button', { name: start, exact: true }).click();
+    const card = await playableCard(page, hand);
+    await page.waitForTimeout(1000);
+    const { width, height } = (await card.boundingBox())!;
+    // Near the bottom: the first click lifts the card from under the pointer.
+    await card.dblclick({ position: { x: width / 3, y: height - (id === 'scartino' ? 20 : 4) }, delay: 60 });
+    const choices = page.locator('.sp-options .btn, .rm-options .btn, .sc-picker .sc-color');
+    await expect.poll(async () => (await card.count()) === 0 || (await choices.count()) > 1).toBe(true);
   });
 
   test(`${id}: a card is dragged onto the table, not elsewhere`, async ({ page }) => {
@@ -122,7 +135,16 @@ test('Habanero: a tap opens the card, a tap on the big card plays it', async ({ 
   await open(page, '/game/habanero/cpu');
   await page.getByRole('button', { name: '1 contro 1', exact: true }).click();
   const card = page.locator('.hb-slot.playable').first();
-  await card.click({ timeout: 30_000 });
+  const draw = page.locator('.hb-draw');
+  const pass = page.locator('.hb-pass:enabled');
+  // Your turn, with a card to play: until then let the others' cards pass, and draw.
+  await expect(async () => {
+    if (await pass.isVisible()) await pass.click({ timeout: 500 });
+    await expect(draw).toBeVisible({ timeout: 500 });
+    if ((await card.count()) === 0) await draw.click({ timeout: 500 });
+    await expect(card).toBeVisible({ timeout: 500 });
+  }).toPass({ timeout: 40_000 });
+  await card.click();
   await page.locator('.hb-open-card').click();
   await expect(page.locator('.hb-detail')).toHaveCount(0);
 });
