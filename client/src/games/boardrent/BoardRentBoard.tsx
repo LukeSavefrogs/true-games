@@ -5,6 +5,7 @@ import {
   BOARD_RENT_SQUARES,
   boardRentJailed,
   boardRentLook,
+  boardRentProperty,
   type BoardRentLook,
   type BoardRentTableState,
 } from '@veroplay/shared';
@@ -59,6 +60,18 @@ export function Buildings({ level }: { level: number }) {
       {Array.from({ length: level }, (_, i) => (
         <House key={i} />
       ))}
+    </span>
+  );
+}
+
+/** The mark of a property: the colour of its group, or the icon it has on the board if it isn't a street. */
+export function PropertyMark({ at, className }: { at: number; className: string }) {
+  const { square } = useSkin();
+  const sq = boardRentProperty(at);
+  const Icon = sq.kind === 'street' ? null : square(at);
+  return (
+    <span className={`${className} ${sq.kind === 'street' ? `g-${sq.group}` : `k-${sq.kind}`}`} aria-hidden>
+      {Icon && <Icon />}
     </span>
   );
 }

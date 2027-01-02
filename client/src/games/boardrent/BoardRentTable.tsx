@@ -47,7 +47,7 @@ import { TimerChip, useCountdown } from '../../components/TimerChip';
 import { SLOW_IDLE, TurnBanner } from '../../components/TurnBanner';
 import { useReportBusy } from '../../components/useEndShown';
 import { tr } from '../../i18n';
-import { BoardRentBoard, Buildings, colorName, LooksContext, Pawn } from './BoardRentBoard';
+import { BoardRentBoard, Buildings, colorName, LooksContext, Pawn, PropertyMark } from './BoardRentBoard';
 import {
   BuildDialog,
   DealtDialog,
@@ -626,7 +626,7 @@ function MiniDeed({ at, children }: { at: number; children?: ReactNode }) {
   const sq = boardRentProperty(at);
   return (
     <div className="br-mini">
-      <span className={`br-mini-strip ${sq.kind === 'street' ? `g-${sq.group}` : `k-${sq.kind}`}`} aria-hidden />
+      <PropertyMark className="br-mini-strip" at={at} />
       <div>
         <b>{squareName(at)}</b>
         <small>{t`Price: ${ph({ price: money(sq.price) })}`}</small>
