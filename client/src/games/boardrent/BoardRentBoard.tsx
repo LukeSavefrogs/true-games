@@ -102,6 +102,19 @@ export function BoardRentBoard({ view, pos, name, focus, built, onOpen, children
   const skin = useSkin();
   const { squareName, price } = skin;
   const Jail = skin.jail;
+  /** Where a pawn stands: those on the same square sit side by side, in rows of two. */
+  const place = (player: number): CSSProperties => {
+    const { x, y } = squareCenter(pos[player]);
+    const here = view.players.flatMap((_, j) => (view.alive[j] && pos[j] === pos[player] ? [j] : []));
+    const k = here.indexOf(player);
+    // The corners have room to keep them further apart.
+    const gap = pos[player] % 10 === 0 ? 2.9 : 2.2;
+    const dx = here.length > 1 ? (k % 2 ? gap : -gap) : 0;
+    const dy = (Math.floor(k / 2) - (Math.ceil(here.length / 2) - 1) / 2) * 3.8;
+    // Three rows: smaller, or they would cover each other.
+    const crowd = here.length > 4 && { '--board-pawn': 'max(5.2cqw, 19px)' };
+    return { left: `${x + dx}%`, top: `${y + dy}%`, ...crowd } as CSSProperties;
+  };
   return (
     <div className="br-board">
       {BOARD_RENT_SQUARES.map((sq, at) => {
@@ -158,25 +171,15 @@ export function BoardRentBoard({ view, pos, name, focus, built, onOpen, children
         {skin.scene}
         {children}
       </div>
-      {view.players.map((id, i) => {
-        if (!view.alive[i]) return null;
-        const { x, y } = squareCenter(pos[i]);
-        // Pawns on the same square sit side by side, in rows of two.
-        const here = view.players.flatMap((_, j) => (view.alive[j] && pos[j] === pos[i] ? [j] : []));
-        const k = here.indexOf(i);
-        const dx = here.length > 1 ? (k % 2 ? 1.9 : -1.9) : 0;
-        const dy = (Math.floor(k / 2) - (Math.ceil(here.length / 2) - 1) / 2) * 3.6;
-        return (
-          <span
-            key={id}
-            className={`br-pawn-at ${i === view.turn ? 'active' : ''}`}
-            style={{ left: `${x + dx}%`, top: `${y + dy}%` }}
-            title={name(i)}
-          >
-            <Pawn player={i} />
-          </span>
-        );
-      })}
+      {view.alive[view.turn] && <span className="br-turn-halo" style={place(view.turn)} aria-hidden />}
+      {view.players.map(
+        (id, i) =>
+          view.alive[i] && (
+            <span key={id} className={`br-pawn-at ${i === view.turn ? 'active' : ''}`} style={place(i)} title={name(i)}>
+              <Pawn player={i} />
+            </span>
+          ),
+      )}
     </div>
   );
 }

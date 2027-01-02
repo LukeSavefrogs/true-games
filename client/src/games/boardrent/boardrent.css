@@ -468,9 +468,12 @@ button.br-square .br-face::before {
   height: 2.2cqw;
 }
 
-.br-pawn-at {
+.br-board {
+  --board-pawn: max(6.4cqw, 23px);
+}
+.br-pawn-at,
+.br-turn-halo {
   position: absolute;
-  display: grid;
   z-index: 2;
   transform: translate(-50%, -50%);
   transition:
@@ -478,25 +481,30 @@ button.br-square .br-face::before {
     top 0.2s ease-in-out;
   pointer-events: none;
 }
+.br-pawn-at {
+  display: grid;
+}
 .br-pawn-at .br-pawn {
-  --pawn: max(5cqw, 18px);
+  --pawn: var(--board-pawn);
 }
 .br-pawn-at.active {
   z-index: 3;
 }
-/* Whose turn it is: a light under the base. */
-.br-pawn-at.active::before {
-  content: "";
-  position: absolute;
-  inset: 64% -7% -7%;
-  z-index: -1;
+/* Whose turn it is: a halo around the figure, under all the pawns. */
+.br-turn-halo {
+  width: calc(var(--board-pawn) * 1.35);
+  aspect-ratio: 1;
   border-radius: 50%;
-  background: var(--turn, #f0a020);
-  box-shadow: 0 0 0.8cqw 0.2cqw var(--turn-glow, #ffcf70);
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--turn-glow, #ffcf70) 45%, transparent) 60%,
+    var(--turn, #f0a020) 92%
+  );
+  box-shadow: 0 0 1.4cqw 0.5cqw var(--turn-glow, #ffcf70);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .br-pawn-at.active::before {
+  .br-turn-halo {
     animation: br-pawn-turn 1.2s ease-in-out infinite alternate;
   }
 }
@@ -1116,7 +1124,8 @@ button.br-dice:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   button.br-square .br-face::before,
-  .br-pawn-at {
+  .br-pawn-at,
+  .br-turn-halo {
     transition: none;
   }
   :is(.br-big-card, .br-square.built, button.br-dice) {
@@ -1198,6 +1207,7 @@ button.br-dice:focus-visible {
   border-radius: 50%;
   background: var(--c);
 }
+
 
 /* A raise written by hand */
 .br-raise-bid {
