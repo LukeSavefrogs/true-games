@@ -32,7 +32,7 @@ import { ArrowLeftRight, Hammer, HandCoins, KeyRound } from 'lucide-react';
 import { useState, type ComponentProps, type ReactNode } from 'react';
 import { Choice } from '../../components/ui/Choice';
 import { Dialog as BaseDialog } from '../../components/Dialog';
-import { Buildings, Pawn } from './BoardRentBoard';
+import { Buildings, Pawn, PropertyMark } from './BoardRentBoard';
 import { useSkin } from './skins';
 import { timesText } from './log';
 import { CheckMark } from '../../components/ui/CheckMark';
@@ -51,12 +51,6 @@ interface TableProps {
 /** A window with the colours of the theme. */
 function Dialog({ className = '', ...props }: ComponentProps<typeof BaseDialog>) {
   return <BaseDialog className={`br-dialog ${useSkin().className} ${className}`} {...props} />;
-}
-
-/** The small coloured mark of a property in the lists. */
-function Swatch({ at }: { at: number }) {
-  const sq = boardRentProperty(at);
-  return <span className={`br-swatch ${sq.kind === 'street' ? `g-${sq.group}` : `k-${sq.kind}`}`} aria-hidden />;
 }
 
 /** A row of the rents, marked when it's the one due now. */
@@ -188,7 +182,7 @@ function PropertyRow({ view, at, children }: { view: BoardRentView; at: number; 
   const { squareName } = useSkin();
   return (
     <>
-      <Swatch at={at} />
+      <PropertyMark className="br-swatch" at={at} />
       <span className="br-row-name">
         {squareName(at)}
         {view.mortgaged[at] && <small> {t`(mortgaged)`}</small>}
@@ -285,7 +279,7 @@ export function RedeemDialog({ view, busy, onMove, onClose }: Omit<TableProps, '
                 checked={at.includes(i)}
                 onChange={(on) => setPicked(on ? [...at, i] : at.filter((j) => j !== i))}
               />
-              <Swatch at={i} />
+              <PropertyMark className="br-swatch" at={i} />
               <span className="br-row-name">{squareName(i)}</span>
               <b>{money(boardRentRedeemCost(i))}</b>
             </label>
@@ -399,7 +393,7 @@ export function RaiseDialog({ view, busy, onMove, onClose }: Omit<TableProps, 'n
                   onChange={(on) => setPicked(on ? [...picked, at] : picked.filter((i) => i !== at))}
                   name={t`Mortgage ${ph({ name: square })}`}
                 />
-                <Swatch at={at} />
+                <PropertyMark className="br-swatch" at={at} />
                 <span className="br-row-name">
                   {square}
                   <small>

@@ -21,6 +21,8 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 - **Juego de la Oca**: cuando una ficha cae en una casilla que la hace moverse otra vez, como una **Oca**, un **Puente** o una escalera, ahora se para un momento, con la casilla iluminada y su regla junto a los dados.
 - **DrawPass**: ya no está en **Lógica**. Lo sigues encontrando en **Casual**.
+- **Board Rent**: en los intercambios, las listas y las ventas, las estaciones y las compañías ahora muestran su icono del tablero, en lugar de un color que parecía el de un grupo de calles. En los temas **Bosque Encantado** e **Italia** también se distinguen mejor las calles rosas y naranjas, y **Cascada de las Luciérnagas** ahora se llama **Cascada del Arcoíris**, para no confundirla con **Sendero de las Luciérnagas**.
+- **Board Rent**: otras seis calles tienen un nombre nuevo, porque era fácil confundirlas con otra del mismo tema. **Bosque Encantado**: **Puente Colgante** → **Mirador de las Águilas**, **Roble Seco** → **Tronco Hueco**; **Arcade Retro**: **Gran Sala VR** → **Cabina VR**, **Arena de Carreras** → **Circuito Turbo**; **Reino de los Dulces**: **Pastelería Vienesa** → **Salita de la Sacher**; **Viaje a Japón**: **Mercado de las Flores** → **Tienda de Ikebana**.
 
 ## [0.14.0] - 2027-01-01
 

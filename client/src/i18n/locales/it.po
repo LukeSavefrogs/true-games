@@ -1313,8 +1313,8 @@ msgstr "Bicicletta del Gelataio"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Viennese Patisserie"
-msgstr "Pasticceria Viennese"
+msgid "Sachertorte Parlour"
+msgstr "Salotto della Sacher"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
@@ -1648,8 +1648,8 @@ msgstr "Sala Picchiaduro"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Racing Arena"
-msgstr "Arena Corse"
+msgid "Turbo Circuit"
+msgstr "Circuito Turbo"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
@@ -1708,8 +1708,8 @@ msgstr "Schermata Blu! Vai al Game Over"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Grand VR Hall"
-msgstr "Gran Sala VR"
+msgid "VR Booth"
+msgstr "Cabina VR"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
@@ -1973,8 +1973,8 @@ msgstr "Linea Fuji"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Flower Market"
-msgstr "Mercato dei Fiori"
+msgid "Ikebana Shop"
+msgstr "Bottega dell'Ikebana"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
@@ -2303,13 +2303,13 @@ msgstr "Sentiero delle Lucciole"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Withered Oak"
-msgstr "Quercia Secca"
+msgid "Hollow Trunk"
+msgstr "Tronco Cavo"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Firefly Falls"
-msgstr "Cascata delle Lucciole"
+msgid "Rainbow Falls"
+msgstr "Cascata dell'Arcobaleno"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
@@ -2328,8 +2328,8 @@ msgstr "Cerchio dei Druidi"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Hanging Bridge"
-msgstr "Ponte Sospeso"
+msgid "Eagle Lookout"
+msgstr "Belvedere delle Aquile"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
