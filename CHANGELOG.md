@@ -22,6 +22,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Game of the Goose**: when a pawn lands on a square that moves it again, such as a **Goose**, a **Bridge** or a ladder, it now stops there for a moment, with the square lit up and its rule next to the dice.
 - **DrawPass**: it is no longer under **Logic**. You still find it under **Casual**.
 - **Board Rent**: stations and companies now show their icon from the board in trades, lists and sales, instead of a colour that looked like one of the street groups. In the **Enchanted Forest** and **Italy** themes, the pink and orange streets are easier to tell apart too, and **Firefly Falls** is now called **Rainbow Falls**, so it is not mistaken for **Firefly Trail**.
+- **Board Rent**: six more streets have a new name, as they were easy to mistake for another one in the same theme. **Enchanted Forest**: **Hanging Bridge** → **Eagle Lookout**, **Withered Oak** → **Hollow Trunk**; **Retro Arcade**: **Grand VR Hall** → **VR Booth**, **Racing Arena** → **Turbo Circuit**; **Kingdom of Sweets**: **Viennese Patisserie** → **Sachertorte Parlour**; **Journey to Japan**: **Flower Market** → **Ikebana Shop**.
 
 ## [0.14.0] - 2027-01-01
 

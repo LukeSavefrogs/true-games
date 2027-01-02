@@ -22,6 +22,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 - **Gioco dell'Oca**: quando una pedina finisce su una casella che la fa muovere ancora, come un'**Oca**, un **Ponte** o una scala, ora si ferma un momento, con la casella illuminata e la sua regola accanto ai dadi.
 - **DrawPass**: non è più in **Logica**. Lo trovi sempre in **Casual**.
 - **Board Rent**: negli scambi, negli elenchi e nelle vendite, stazioni e società ora mostrano la loro icona del tabellone, al posto di un colore che sembrava quello di un gruppo di vie. Nei temi **Bosco Incantato** e **Italia** si distinguono meglio anche le vie rosa e arancioni, e **Cascata delle Lucciole** ora si chiama **Cascata dell'Arcobaleno**, per non confonderla con **Sentiero delle Lucciole**.
+- **Board Rent**: altre sei vie hanno un nuovo nome, perché era facile confonderle con un'altra dello stesso tema. **Bosco Incantato**: **Ponte Sospeso** → **Belvedere delle Aquile**, **Quercia Secca** → **Tronco Cavo**; **Arcade Retrogame**: **Gran Sala VR** → **Cabina VR**, **Arena Corse** → **Circuito Turbo**; **Regno dei Dolci**: **Pasticceria Viennese** → **Salotto della Sacher**; **Viaggio in Giappone**: **Mercato dei Fiori** → **Bottega dell'Ikebana**.
 
 ## [0.14.0] - 2027-01-01
 
