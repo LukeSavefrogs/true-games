@@ -21,7 +21,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 
 - **Gioco dell'Oca**: quando una pedina finisce su una casella che la fa muovere ancora, come un'**Oca**, un **Ponte** o una scala, ora si ferma un momento, con la casella illuminata e la sua regola accanto ai dadi.
 - **DrawPass**: non è più in **Logica**. Lo trovi sempre in **Casual**.
-- **Board Rent**: negli scambi, negli elenchi e nelle vendite, stazioni e società ora mostrano la loro icona del tabellone, al posto di un colore che sembrava quello di un gruppo di vie. Nei temi **Bosco Incantato** e **Italia** si distinguono meglio anche le vie rosa e arancioni.
+- **Board Rent**: negli scambi, negli elenchi e nelle vendite, stazioni e società ora mostrano la loro icona del tabellone, al posto di un colore che sembrava quello di un gruppo di vie. Nei temi **Bosco Incantato** e **Italia** si distinguono meglio anche le vie rosa e arancioni, e **Cascata delle Lucciole** ora si chiama **Cascata delle Ninfe**, per non confonderla con **Sentiero delle Lucciole**.
 
 ## [0.14.0] - 2027-01-01
 
