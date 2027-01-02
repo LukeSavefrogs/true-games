@@ -1314,8 +1314,8 @@ msgstr "Ice Cream Seller's Bicycle"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Viennese Patisserie"
-msgstr "Viennese Patisserie"
+msgid "Sachertorte Parlour"
+msgstr "Sachertorte Parlour"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
@@ -1649,8 +1649,8 @@ msgstr "Fighting Game Room"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Racing Arena"
-msgstr "Racing Arena"
+msgid "Turbo Circuit"
+msgstr "Turbo Circuit"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
@@ -1709,8 +1709,8 @@ msgstr "Blue Screen! Go to Game Over"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Grand VR Hall"
-msgstr "Grand VR Hall"
+msgid "VR Booth"
+msgstr "VR Booth"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
@@ -1974,8 +1974,8 @@ msgstr "Fuji Line"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Flower Market"
-msgstr "Flower Market"
+msgid "Ikebana Shop"
+msgstr "Ikebana Shop"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
@@ -2304,8 +2304,8 @@ msgstr "Firefly Trail"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Withered Oak"
-msgstr "Withered Oak"
+msgid "Hollow Trunk"
+msgstr "Hollow Trunk"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
@@ -2329,8 +2329,8 @@ msgstr "Druids' Circle"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Hanging Bridge"
-msgstr "Hanging Bridge"
+msgid "Eagle Lookout"
+msgstr "Eagle Lookout"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
