@@ -1,11 +1,13 @@
-import { expect, type Page, test } from '@playwright/test';
+import { expect, type Locator, type Page, test } from '@playwright/test';
 import { open } from './helpers';
-import { play, startTicTacToe } from './room';
+import { openRoom, play, startTicTacToe } from './room';
 
 /** The seconds on the clock in the bar. */
-const seconds = async (page: Page) => {
-  const [m, s] = (await page.locator('.game-bar .game-clock').innerText()).trim().split(':').map(Number);
-  return m * 60 + s;
+const seconds = (page: Page) => secondsIn(page.locator('.game-bar .game-clock'));
+
+const secondsIn = async (clock: Locator) => {
+  const [, m, s] = /(\d+):(\d\d)/.exec(await clock.innerText())!;
+  return Number(m) * 60 + Number(s);
 };
 
 /** As when looking at another tab, or back at this one. */
@@ -69,4 +71,25 @@ test('online, the clock goes on while a player is away, and the end screen tells
   const lengths = [anna, bruno].map((p) => p.locator('.end-screen .game-clock'));
   for (const length of lengths) await expect(length).toContainText('Durata della partita');
   expect(await lengths[0].innerText()).toBe(await lengths[1].innerText());
+});
+
+test('online Sudoku: the table stops at the length the end screen tells', async ({ browser }) => {
+  const { anna, bruno } = await openRoom(browser, 'sudoku');
+  await anna.getByRole('button', { name: 'Inizia la partita' }).click();
+  const time = (page: Page) => secondsIn(page.locator('.sudoku-time'));
+  await expect.poll(() => time(bruno)).toBeGreaterThanOrEqual(2);
+  await expect(anna.locator('.game-bar .game-clock')).toHaveCount(0);
+
+  // Five wrong numbers lose: a cell takes them until the right one.
+  const end = anna.locator('.end-screen');
+  for (let i = 0; i < 8 && !(await end.isVisible()); i++) {
+    await anna.locator('.sudoku-board button:not(:has(.sudoku-value))').first().click();
+    for (let digit = 1; digit <= 9; digit++) await anna.keyboard.press(String(digit));
+    await anna.waitForTimeout(500);
+  }
+  for (const page of [anna, bruno]) {
+    const length = page.locator('.end-screen .game-clock');
+    await expect(length).toContainText('Durata della partita');
+    expect(await time(page)).toBe(await secondsIn(length));
+  }
 });
