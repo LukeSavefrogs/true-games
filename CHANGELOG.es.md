@@ -12,6 +12,10 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 - **Misiones**: cuando completas una misión o un logro, un mensaje te lo muestra enseguida en cualquier página, y **Ir a la misión** la abre en tu perfil.
 
+### Cambiado
+
+- **Board Rent**: las fichas del tablero son más grandes, un halo luminoso rodea la de quien tiene el turno, y los colores entre los que eliges antes de la partida son más suaves.
+
 ### Corregido
 
 - **Juego de la Oca**: cuando una ficha cae en una casilla que la hace moverse otra vez, como una **Oca**, un **Puente** o una escalera, ahora se para un momento, con la casilla iluminada y su regla junto a los dados.
