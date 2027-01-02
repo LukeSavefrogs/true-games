@@ -114,7 +114,7 @@ export function RubamazzoTable({
   }, [view.moves, view.last]);
 
   const board = rubamazzoViewBoard(view);
-  const cards = useCardPlay<Card, RubamazzoMove>({
+  const cards = useCardPlay<Card, RubamazzoMove | 'choose'>({
     canPlay: (c) => canPlay && !handCover && !!hand?.includes(c),
     situation: `${view.moves}|${viewer}`,
     play(c) {
@@ -136,13 +136,18 @@ export function RubamazzoTable({
       return (
         find((m) => m.action === 'take' && String(m.target) === on) ??
         find((m) => m.action === 'drop') ??
-        (moves.length === 1 ? moves[0] : null)
+        (moves.length === 1 ? moves[0] : 'choose')
       );
     },
-    drop: (move) => onMove(move),
+    drop(move, c) {
+      // Not on a card it can take: it stays lifted, to choose.
+      if (move === 'choose') cards.lift(c);
+      else onMove(move);
+    },
   });
   const selected = cards.active;
-  const aimed = cards.drag?.target;
+  const target = cards.drag?.target;
+  const aimed = target === 'choose' ? null : target;
   const options = canPlay && selected !== null && hand?.includes(selected) ? rubamazzoOptions(board, selected) : [];
   const stealFrom = new Set(options.flatMap((o) => (o.action === 'steal' ? [o.from] : [])));
   const takeTargets = new Set(options.flatMap((o) => (o.action === 'take' ? [o.target] : [])));
