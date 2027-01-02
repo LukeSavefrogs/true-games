@@ -74,7 +74,7 @@ const TIMER_OPTION: GameOption = {
 const KING_OPTION: GameOption = {
   id: 'king',
   label: msg('Black King'),
-  default: 'none',
+  default: 'look',
   choices: [
     { value: 'none', label: msg('No power') },
     { value: 'look', label: msg('Look at a card and swap') },
@@ -325,7 +325,7 @@ export const kaboo: TurnBasedGame<KabooState, KabooMove> = {
     const list = players.slice(0, 4);
     const length: KabooLength = options?.length === '50' || options?.length === '100' ? options.length : 'single';
     const timer = options?.timer === '15' || options?.timer === '20' ? Number(options.timer) : 0;
-    const king = options?.king === 'look';
+    const king = options?.king !== 'none';
     const s = {
       players: list,
       rules: { length, timer, king },

@@ -12,6 +12,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - **Missions**: when you complete a mission or a milestone, a message shows it right away on any page, and **Go to the mission** opens it in your profile.
 
+### Changed
+
+- **Change!**: new games now start with the **Black King** rule set to **Look at a card and swap**. You can still choose **No power** before the game.
+
 ### Fixed
 
 - **Game of the Goose**: when a pawn lands on a square that moves it again, such as a **Goose**, a **Bridge** or a ladder, it now stops there for a moment, with the square lit up and its rule next to the dice.
