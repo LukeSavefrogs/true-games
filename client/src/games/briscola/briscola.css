@@ -78,6 +78,11 @@ button.bc-card:disabled {
   transform: translateY(-8px);
   box-shadow: 0 8px 14px rgb(45 40 67 / 0.3);
 }
+.bc-card.lifted {
+  transform: translateY(-14px);
+  outline: 3px solid var(--accent);
+  box-shadow: 0 8px 14px rgb(45 40 67 / 0.3);
+}
 
 /* Table */
 .bc-table {
@@ -227,7 +232,7 @@ button.bc-card:disabled {
   justify-content: center;
   min-height: 130px;
   align-items: flex-end;
-  padding-top: 10px;
+  padding-top: 16px;
 }
 .bc-hand .bc-card {
   --card-w: 78px;

@@ -17,6 +17,10 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 - **Change!**: las partidas nuevas ahora empiezan con la regla **Rey negro** en **Mira una carta e intercambia**. Siempre puedes elegir **Sin poder** antes de la partida.
 
+### Cambiado
+
+- **Juegos de cartas**: en Briscola, Scopa, Rubamazzo, Scartino y Habanero las cartas se juegan de la misma manera. Toca una carta para levantarla y vuelve a tocarla o arrástrala a la mesa. Si solo hay una forma de jugarla, basta con un doble clic. En Change! también puedes arrastrar la carta robada sobre una de las tuyas o sobre los descartes.
+
 ### Corregido
 
 - **Juego de la Oca**: cuando una ficha cae en una casilla que la hace moverse otra vez, como una **Oca**, un **Puente** o una escalera, ahora se para un momento, con la casilla iluminada y su regla junto a los dados.

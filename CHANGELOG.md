@@ -17,6 +17,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - **Change!**: new games now start with the **Black King** rule set to **Look at a card and swap**. You can still choose **No power** before the game.
 
+### Changed
+
+- **Card games**: you play a card the same way in Briscola, Scopa, Rubamazzo, Scartino and Habanero. Tap it to lift it, then tap it again or drag it onto the table. If there is only one way to play it, a double click is enough. In Change! you can also drag the card you drew onto one of yours or onto the discards.
+
 ### Fixed
 
 - **Game of the Goose**: when a pawn lands on a square that moves it again, such as a **Goose**, a **Bridge** or a ladder, it now stops there for a moment, with the square lit up and its rule next to the dice.

@@ -12,6 +12,7 @@ import { HandGrab, Layers, PartyPopper } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { SeatLabel, Seats } from '../../components/Seats';
 import { useTurnGap } from '../../components/cards/useTurnGap';
+import { DragGhost, PlayHint, useCardPlay } from '../../components/cards/useCardPlay';
 import { CardMotion } from '../../components/cards/CardMotion';
 import { TurnBanner } from '../../components/TurnBanner';
 import { MatchBar, MatchDialog, type MatchSide } from '../../components/cards/match';
@@ -90,7 +91,6 @@ export function RubamazzoTable({
   // A short pause after each play, before the next player can play.
   const settling = useTurnGap(view.turn);
   const canPlay = canMove && !settling;
-  const [selected, setSelected] = useState<Card | null>(null);
   const [flight, setFlight] = useState<Flight | null>(null);
   const pileRefs = useRef<(HTMLElement | null)[]>([]);
   const seenMoves = useRef(view.moves);
@@ -101,9 +101,6 @@ export function RubamazzoTable({
   const isYou = (i: number) => view.players[i] === you;
   const who = (i: number) => (isYou(i) ? t`You` : name(view.players[i]));
   const colorOf = (id: PlayerId) => seatColor(view.players.indexOf(id));
-
-  // The selection only applies to the current play.
-  useEffect(() => setSelected(null), [view.moves, canPlay]);
 
   // Steal: a pile flies from the robbed player to the stealer.
   useLayoutEffect(() => {
@@ -117,6 +114,40 @@ export function RubamazzoTable({
   }, [view.moves, view.last]);
 
   const board = rubamazzoViewBoard(view);
+  const cards = useCardPlay<Card, RubamazzoMove | 'choose'>({
+    canPlay: (c) => canPlay && !handCover && !!hand?.includes(c),
+    situation: `${view.moves}|${viewer}`,
+    play(c) {
+      const moves = rubamazzoOptions(board, c);
+      // More than one way to play it: choose on the table or with the buttons.
+      if (moves.length !== 1) return false;
+      onMove(moves[0]);
+    },
+    resolve(el, c) {
+      const moves = rubamazzoOptions(board, c);
+      const find = (ok: (m: RubamazzoMove) => boolean) => moves.find(ok) ?? null;
+      const pile = el.closest<HTMLElement>('.rm-pile')?.dataset.pile;
+      if (pile !== undefined)
+        return find((m) =>
+          Number(pile) === view.turn ? m.action === 'own' : m.action === 'steal' && m.from === Number(pile),
+        );
+      if (!el.closest('.rm-felt')) return null;
+      const on = el.closest<HTMLElement>('.rm-table [data-card]')?.dataset.card;
+      return (
+        find((m) => m.action === 'take' && String(m.target) === on) ??
+        find((m) => m.action === 'drop') ??
+        (moves.length === 1 ? moves[0] : 'choose')
+      );
+    },
+    drop(move, c) {
+      // Not on a card it can take: it stays lifted, to choose.
+      if (move === 'choose') cards.lift(c);
+      else onMove(move);
+    },
+  });
+  const selected = cards.active;
+  const target = cards.drag?.target;
+  const aimed = target === 'choose' ? null : target;
   const options = canPlay && selected !== null && hand?.includes(selected) ? rubamazzoOptions(board, selected) : [];
   const stealFrom = new Set(options.flatMap((o) => (o.action === 'steal' ? [o.from] : [])));
   const takeTargets = new Set(options.flatMap((o) => (o.action === 'take' ? [o.target] : [])));
@@ -124,7 +155,7 @@ export function RubamazzoTable({
   const canOwn = options.some((o) => o.action === 'own');
 
   const play = (m: RubamazzoMove) => {
-    setSelected(null);
+    cards.lift(null);
     onMove(m);
   };
 
@@ -234,7 +265,8 @@ export function RubamazzoTable({
           ref={(el) => {
             pileRefs.current[i] = el;
           }}
-          className={`rm-pile ${target ? 'target' : ''}`}
+          className={`rm-pile ${target ? 'target' : ''} ${(aimed?.action === 'own' && mine) || (aimed?.action === 'steal' && aimed.from === i) ? 'aimed' : ''}`}
+          data-pile={i}
           data-spot={`pile-${i}`}
           data-zone={`pile-${i}`}
           disabled={!target}
@@ -299,7 +331,7 @@ export function RubamazzoTable({
             <span className="rm-count">{view.deckCount}</span>
           </div>
           <div
-            className={`rm-table ${canDrop ? 'target' : ''}`}
+            className={`rm-table ${canDrop ? 'target' : ''} ${aimed?.action === 'drop' ? 'aimed' : ''}`}
             data-zone="table"
             role={canDrop ? 'button' : undefined}
             tabIndex={canDrop ? 0 : undefined}
@@ -314,7 +346,7 @@ export function RubamazzoTable({
                   key={c}
                   card={c}
                   tracked
-                  className={`pop ${isTarget ? 'target' : ''}`}
+                  className={`pop ${isTarget ? 'target' : ''} ${aimed?.action === 'take' && aimed.target === c ? 'aimed' : ''}`}
                   onClick={
                     isTarget
                       ? () => {
@@ -343,8 +375,8 @@ export function RubamazzoTable({
                       key={c}
                       card={c}
                       tracked
-                      className={`${selected === c ? 'selected' : ''} ${canPlay ? 'playable' : ''}`}
-                      onClick={canPlay ? () => setSelected(selected === c ? null : c) : undefined}
+                      className={`${cards.lifted === c ? 'selected' : ''} ${canPlay ? 'playable' : ''} ${cards.cardClass(c)}`}
+                      {...(canPlay ? cards.cardEvents(c) : {})}
                       title={cardName(c)}
                     />
                   ))}
@@ -354,7 +386,8 @@ export function RubamazzoTable({
                     </span>
                   )}
                 </div>
-                {options.length > 0 && (
+                <PlayHint show={canPlay && cards.lifted === null} />
+                {options.length > 0 && !cards.drag && (
                   <div className="rm-options">
                     {options.map((o) => (
                       <Button
@@ -371,6 +404,12 @@ export function RubamazzoTable({
             )}
           </div>
         </div>
+      )}
+
+      {cards.drag && (
+        <DragGhost at={cards.drag}>
+          <PlayingCard card={cards.drag.item} />
+        </DragGhost>
       )}
 
       {flight && <StealFlight key={flight.key} flight={flight} onDone={() => setFlight(null)} />}

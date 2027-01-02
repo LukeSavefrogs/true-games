@@ -1,5 +1,6 @@
 import { msg } from '@lingui/core/macro';
 import type { ScopaCard as Card, ScopaSuit } from '@veroplay/shared';
+import type { PointerEventHandler } from 'react';
 import { cardImage, piacentineName } from '../../components/cards/piacentine';
 import { Button } from '../../components/ui/Button';
 
@@ -56,14 +57,27 @@ interface Props {
   dim?: boolean;
   small?: boolean;
   onClick?: () => void;
+  onPointerDown?: PointerEventHandler;
+  className?: string;
   disabled?: boolean;
   /** Animated when it moves (CardMotion). */
   tracked?: boolean;
 }
 
-export function ScopaCardView({ card, selected, marked, dim, small, onClick, disabled, tracked }: Props) {
+export function ScopaCardView({
+  card,
+  selected,
+  marked,
+  dim,
+  small,
+  onClick,
+  onPointerDown,
+  className = '',
+  disabled,
+  tracked,
+}: Props) {
   const key = tracked ? cardKey(card) : undefined;
-  const cls = `sp-card sp-${card.suit} ${selected ? 'selected' : ''} ${marked ? 'marked' : ''} ${dim ? 'dim' : ''} ${small ? 'small' : ''}`;
+  const cls = `sp-card sp-${card.suit} ${selected ? 'selected' : ''} ${marked ? 'marked' : ''} ${dim ? 'dim' : ''} ${small ? 'small' : ''} ${className}`;
   const face = <img className="pc-face" src={cardImage(card.suit, card.rank)} alt="" draggable={false} />;
   if (!onClick) {
     return (
@@ -76,6 +90,7 @@ export function ScopaCardView({ card, selected, marked, dim, small, onClick, dis
     <Button
       className={cls}
       onClick={onClick}
+      onPointerDown={onPointerDown}
       disabled={disabled}
       aria-label={cardName(card)}
       aria-pressed={selected || marked}

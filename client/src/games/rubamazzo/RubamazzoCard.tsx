@@ -1,5 +1,5 @@
 import { cardRank, cardSuit, type Card } from '@veroplay/shared';
-import type { CSSProperties } from 'react';
+import type { CSSProperties, PointerEventHandler } from 'react';
 import { cardImage, piacentineName } from '../../components/cards/piacentine';
 import { Button } from '../../components/ui/Button';
 
@@ -18,6 +18,7 @@ interface Props {
   className?: string;
   style?: CSSProperties;
   onClick?: () => void;
+  onPointerDown?: PointerEventHandler;
   disabled?: boolean;
   title?: string;
   /** Animated when it moves (CardMotion). */
@@ -25,13 +26,21 @@ interface Props {
 }
 
 /** Playing card: a button if clickable, otherwise a plain box. */
-export function PlayingCard({ card, className = '', style, onClick, disabled, title, tracked }: Props) {
+export function PlayingCard({ card, className = '', style, onClick, onPointerDown, disabled, title, tracked }: Props) {
   const key = tracked && card !== null ? `${card}` : undefined;
   const cls = `rm-card ${card === null ? 'back' : ''} ${className}`;
   const inner = card === null ? <span className="rm-back pc-back" /> : <Face card={card} />;
   if (onClick) {
     return (
-      <Button className={cls} style={style} onClick={onClick} disabled={disabled} title={title} data-card={key}>
+      <Button
+        className={cls}
+        style={style}
+        onClick={onClick}
+        onPointerDown={onPointerDown}
+        disabled={disabled}
+        title={title}
+        data-card={key}
+      >
         {inner}
       </Button>
     );

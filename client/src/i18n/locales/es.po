@@ -6315,6 +6315,10 @@ msgstr "Rey"
 msgid "{rank} of {suit}"
 msgstr "{rank} de {suit}"
 
+#: src/components/cards/useCardPlay.tsx
+msgid "Tap a card to lift it, then tap it again or drag it onto the table to play it."
+msgstr "Toca una carta para levantarla y vuelve a tocarla o arrástrala a la mesa para jugarla."
+
 #: src/components/missionRules.ts
 msgid "{s, plural, one {# second} other {# seconds}}"
 msgstr "{s, plural, one {# segundo} other {# segundos}}"
@@ -12744,8 +12748,8 @@ msgid "You have no cards in hand"
 msgstr "No tienes cartas en la mano"
 
 #: src/games/habanero/HabaneroTable.tsx
-msgid "Tap a card to read it, drag it onto the table to play it"
-msgstr "Toca una carta para leerla, arrástrala a la mesa para jugarla"
+msgid "Tap a card to read it, then tap the big card to play it. You can also drag it onto the table."
+msgstr "Toca una carta para leerla y luego toca la carta grande para jugarla. También puedes arrastrarla a la mesa."
 
 #: src/games/habanero/HabaneroTable.tsx
 msgid "You stole"
@@ -15051,10 +15055,6 @@ msgstr "Mesa vacía"
 #: src/games/scopa/ScopaTable.tsx
 msgid "captures {captures} · sweeps {sweeps}"
 msgstr "capturas {captures} · escobas {sweeps}"
-
-#: src/games/scopa/ScopaTable.tsx
-msgid "Tap a card to play."
-msgstr "Toca una carta para jugarla."
 
 #: src/games/scopa/ScopaTable.tsx
 msgid "Choose the capture"

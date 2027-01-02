@@ -6315,6 +6315,10 @@ msgstr "King"
 msgid "{rank} of {suit}"
 msgstr "{rank} of {suit}"
 
+#: src/components/cards/useCardPlay.tsx
+msgid "Tap a card to lift it, then tap it again or drag it onto the table to play it."
+msgstr "Tap a card to lift it, then tap it again or drag it onto the table to play it."
+
 #: src/components/missionRules.ts
 msgid "{s, plural, one {# second} other {# seconds}}"
 msgstr "{s, plural, one {# second} other {# seconds}}"
@@ -12744,8 +12748,8 @@ msgid "You have no cards in hand"
 msgstr "You have no cards in hand"
 
 #: src/games/habanero/HabaneroTable.tsx
-msgid "Tap a card to read it, drag it onto the table to play it"
-msgstr "Tap a card to read it, drag it onto the table to play it"
+msgid "Tap a card to read it, then tap the big card to play it. You can also drag it onto the table."
+msgstr "Tap a card to read it, then tap the big card to play it. You can also drag it onto the table."
 
 #: src/games/habanero/HabaneroTable.tsx
 msgid "You stole"
@@ -15051,10 +15055,6 @@ msgstr "Empty table"
 #: src/games/scopa/ScopaTable.tsx
 msgid "captures {captures} · sweeps {sweeps}"
 msgstr "captures {captures} · sweeps {sweeps}"
-
-#: src/games/scopa/ScopaTable.tsx
-msgid "Tap a card to play."
-msgstr "Tap a card to play."
 
 #: src/games/scopa/ScopaTable.tsx
 msgid "Choose the capture"

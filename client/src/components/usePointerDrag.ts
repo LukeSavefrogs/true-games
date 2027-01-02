@@ -61,7 +61,7 @@ export function usePointerDrag<K, I, T>(options: Options<K, I, T>) {
       if (!current) return;
       endedAt.current = performance.now();
       setDrag(null);
-      if (ev.type === 'pointerup' && current.target) opts.current.drop(current.target, current.item);
+      if (ev.type === 'pointerup' && current.target !== null) opts.current.drop(current.target, current.item);
     };
     const finish = () => {
       window.removeEventListener('pointermove', move);

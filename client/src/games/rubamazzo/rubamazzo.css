@@ -252,6 +252,12 @@
   outline-color: var(--gold);
   background: color-mix(in srgb, var(--gold) 10%, transparent);
 }
+/* Where the dragged card goes if dropped now. */
+.aimed.aimed {
+  animation: none;
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
 
 .rm-note {
   min-height: 2lh;
