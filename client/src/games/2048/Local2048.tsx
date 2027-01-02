@@ -14,11 +14,8 @@ import { Board2048, tilesAfter, tilesOf, type Tile } from './Board2048';
 import { BEST_KEY, g2048Result, readBest, readSaved, SAVED_KEY, store, type Saved } from './saved';
 import { Tutorial2048 } from './Tutorial2048';
 import { Button } from '../../components/ui/Button';
-import { useOwnClock } from '../matchClock';
+import { usePlaySeconds, useOwnClock } from '../matchClock';
 import './2048.css';
-
-/** Play time counts only this long after a move: a game left open isn't played. */
-const IDLE_MS = 30_000;
 
 const KEYS: Record<string, G2048Dir> = {
   ArrowUp: 'up',
@@ -56,7 +53,6 @@ function Game2048() {
   const [tutorial, setTutorial] = useState(false);
   const seconds = useRef(resume?.seconds ?? 0);
   useOwnClock(() => seconds.current);
-  const lastMove = useRef(0);
   // A new game replaces the saved one only from its first move, so opening
   // the page by mistake never loses anything.
   const moved = useRef(!!resume);
@@ -72,16 +68,13 @@ function Game2048() {
     );
   }
 
-  // The clock: one second at a time while playing, kept with the game.
-  useEffect(() => {
-    const timer = setInterval(() => {
-      const { state: s, prev: p, keepGoing: going } = latest.current;
-      if (s.over || document.hidden || gameCovered() || Date.now() - lastMove.current > IDLE_MS) return;
-      seconds.current++;
-      if (seconds.current % 5 === 0) save(s, p, going);
-    }, 1000);
-    return () => clearInterval(timer);
-  }, []);
+  // The clock: from the first move, kept with the game. It waits for "continue" after the 2048 tile.
+  usePlaySeconds(() => {
+    const { state: s, prev: p, keepGoing: going } = latest.current;
+    if (!moved.current || s.over || (s.won && !going)) return;
+    seconds.current++;
+    if (seconds.current % 5 === 0) save(s, p, going);
+  });
 
   // Ended from another tab (playing another game there): no more saves or reports.
   useEffect(() => {
@@ -108,7 +101,6 @@ function Game2048() {
     if (!res) return;
     const next = res.state;
     moved.current = true;
-    lastMove.current = Date.now();
     const merged = res.step.merged.map((c) => next.cells[c]);
     const top = Math.max(0, ...merged);
     // The end jingles come from the end screens.

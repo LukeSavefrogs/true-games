@@ -57,6 +57,20 @@ test('alone, the clock stands still while the rules are open', async ({ page }) 
   expect(await seconds(page)).toBe(before);
 });
 
+test('alone, the clock goes on while the player thinks', async ({ page }) => {
+  await page.clock.install();
+  await open(page, '/game/2048/solo');
+  const arrows = async () => {
+    for (const key of ['ArrowLeft', 'ArrowUp', 'ArrowRight', 'ArrowDown']) await page.keyboard.press(key);
+  };
+  await expect(page.locator('.game-bar .game-clock')).toBeVisible();
+  await page.clock.runFor(3000);
+  expect(await seconds(page)).toBe(0);
+  await arrows();
+  await page.clock.runFor(60_000);
+  expect(await seconds(page)).toBeGreaterThanOrEqual(59);
+});
+
 test('on the device, the clock waits for the countdown of a duel', async ({ page }) => {
   await open(page, '/game/mole/local');
   await page.getByRole('button', { name: 'Inizia', exact: true }).click();
