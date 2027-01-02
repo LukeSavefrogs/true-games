@@ -968,18 +968,28 @@ describe('preparing an offer', () => {
 });
 
 describe('draw offers', () => {
-  it('ends the game with no winner when everyone accepts', () => {
-    let s = play(start(3), 1, { type: 'offerDraw' });
+  it('ends the game with no winner once most players agree', () => {
+    let s = play(start(4), 1, { type: 'offerDraw' });
     expect(boardrent.currentPlayer(s)).toBeNull();
     expect(error(s, 0, { type: 'roll' })).toBe('Answer the draw offer first');
     s = play(s, 0, { type: 'answerDraw', accept: true });
     expect(s.phase).toBe('roll');
-    s = play(s, 2, { type: 'answerDraw', accept: true });
-    expect([s.phase, boardrent.result(s)]).toEqual(['over', { winners: [] }]);
+    s = play(s, 2, { type: 'answerDraw', accept: false });
+    expect(s.draw).not.toBeNull();
+    s = play(s, 3, { type: 'answerDraw', accept: true });
+    expect([s.phase, boardrent.result(s)]).toEqual(['over', { winners: [], losers: [] }]);
+  });
+
+  it('needs both players when two are left', () => {
+    const s = play(start(2), 0, { type: 'offerDraw' });
+    expect(play(s, 1, { type: 'answerDraw', accept: false }).phase).toBe('roll');
+    expect(play(s, 1, { type: 'answerDraw', accept: true }).phase).toBe('over');
   });
 
   it('goes on when somebody refuses or doesn’t answer, and makes the next offer wait', () => {
     let s = play(play(start(3), 1, { type: 'offerDraw' }), 0, { type: 'answerDraw', accept: false });
+    expect(s.draw).not.toBeNull();
+    s = play(s, 2, { type: 'answerDraw', accept: false });
     expect([s.phase, s.draw]).toEqual(['roll', null]);
     expect(error(s, 1, { type: 'offerDraw' })).toBe('You offered a draw recently: wait a few turns');
     s = play(s, 2, { type: 'offerDraw' });
@@ -1122,5 +1132,59 @@ describe('cards that send to a square', () => {
   it('goes back to the first street without collecting', () => {
     const s = draw('chest', 'backTo');
     expect([s.pos[0], s.cash[0], s.phase, s.laps![0]]).toEqual([1, 1500, 'buy', 0]);
+  });
+});
+
+describe('resigning', () => {
+  it('leaves the win to the other player', () => {
+    const s = play(start(2), 1, { type: 'resign' });
+    expect(boardrent.result(s)).toEqual({ winners: ['p0'] });
+  });
+
+  it('gives everything to the bank and passes the turn', () => {
+    const before = having(start(3), (x) => own(x, 0, 1, 3));
+    const s = play(before, 0, { type: 'resign' });
+    expect([s.alive, s.turn, s.phase, boardrent.result(s)]).toEqual([[false, true, true], 1, 'roll', null]);
+    expect(s.owner.every((o) => o === null)).toBe(true);
+    expect(boardrent.isOut!(s, 'p0')).toBe(true);
+    expect(error(s, 0, { type: 'resign' })).toBe("You're out of the game");
+  });
+
+  it('starts the auction again when the best bidder resigns', () => {
+    let s = having(start(3), (x) => {
+      x.phase = 'buy';
+      x.pos[0] = 1;
+    });
+    s = play(play(s, 0, { type: 'auction' }), 1, { type: 'bid', amount: 50 });
+    s = play(s, 1, { type: 'resign' });
+    expect(s.auction).toMatchObject({ bid: 0, bidder: null, active: [true, false, true] });
+  });
+
+  it('goes on when the player on turn resigns during an auction', () => {
+    let s = having(start(3), (x) => {
+      x.phase = 'buy';
+      x.pos[0] = 1;
+    });
+    s = play(play(s, 0, { type: 'auction' }), 0, { type: 'resign' });
+    s = play(play(s, 1, { type: 'bid', amount: 50 }), 2, { type: 'pass' });
+    expect([s.owner[1], s.turn, s.phase]).toEqual([1, 1, 'roll']);
+  });
+
+  it('drops the debts of who resigns', () => {
+    const s = having(start(3), (x) => {
+      own(x, 0, 1, 3);
+      x.phase = 'debt';
+      x.debts = [{ player: 0, to: 1, amount: 9999 }];
+    });
+    const after = play(s, 0, { type: 'resign' });
+    expect([after.debts, after.turn, after.phase]).toEqual([[], 1, 'roll']);
+  });
+
+  it('closes the trade and counts the draw offer without them', () => {
+    const offered = play(start(4, { timer: '60' }), 1, { type: 'offerDraw' });
+    const s = play(offered, 0, { type: 'resign' });
+    expect([s.turn, s.draw?.from, s.deadline]).toEqual([1, 1, offered.deadline]);
+    expect(play(s, 2, { type: 'answerDraw', accept: true }).phase).toBe('over');
+    expect(play(offered, 1, { type: 'resign' }).draw).toBeNull();
   });
 });

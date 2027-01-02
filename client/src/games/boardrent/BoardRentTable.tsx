@@ -32,6 +32,7 @@ import {
   Gavel,
   Hammer,
   HandCoins,
+  Flag,
   Handshake,
   KeyRound,
   MessageCircleMore,
@@ -91,7 +92,7 @@ type Open =
   | { kind: 'dealt' }
   | { kind: 'raise' }
   | { kind: 'redeem' }
-  | { kind: 'draw' }
+  | { kind: 'draw' | 'resign' }
   | { kind: 'trade'; counter?: BoardRentTrade };
 
 /** Plays the sound of the last new event. */
@@ -455,6 +456,11 @@ export function BoardRentTable({
                     <Handshake size={16} /> {t({ message: 'Offer a draw', context: 'boardrent' })}
                   </Button>
                 )}
+                {settled.phase !== 'pick' && (
+                  <Button className="btn small" onClick={() => setOpen({ kind: 'resign' })}>
+                    <Flag size={16} /> {t`Resign`}
+                  </Button>
+                )}
               </div>
             )}
           </div>
@@ -490,11 +496,27 @@ export function BoardRentTable({
           )}
           {open?.kind === 'draw' && canOfferDraw && (
             <ConfirmDialog
-              question={t`Offer a draw to the others? If everyone accepts, the game ends with no winner.`}
+              question={t`Offer a draw to the others? If most players agree, the game ends with no winner.`}
               yes={t({ message: 'Offer a draw', context: 'boardrent' })}
               onYes={() => {
                 close();
                 onMove({ type: 'offerDraw' });
+              }}
+              onNo={close}
+            />
+          )}
+
+          {open?.kind === 'resign' && playing && !over && (
+            <ConfirmDialog
+              question={
+                settled.alive.filter(Boolean).length > 2
+                  ? t`Do you really want to resign? You lose, and the others go on without you.`
+                  : t`Do you really want to resign? The game ends and your opponents win.`
+              }
+              yes={t`Resign`}
+              onYes={() => {
+                close();
+                onMove({ type: 'resign' });
               }}
               onNo={close}
             />
@@ -975,7 +997,7 @@ function DrawOffer({ view, nameOf, onMove }: Omit<PanelProps, 'onOpen'>) {
       )}
       {asked && accepting && (
         <ConfirmDialog
-          question={t`Accept the draw? If everyone accepts, the game ends with no winner.`}
+          question={t`Accept the draw? If most players agree, the game ends with no winner.`}
           yes={t`Accept`}
           onYes={() => {
             setAccepting(false);
