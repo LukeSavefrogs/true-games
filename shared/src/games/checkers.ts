@@ -16,7 +16,7 @@ export type CheckersCell = CheckersPiece | null;
 export type CheckersSide = 0 | 1;
 export type CheckersCapture = 'forced' | 'free';
 export type CheckersTimer = 'none' | 'turn30' | 'turn60' | 'clock5' | 'clock10';
-export type CheckersEnd = 'pieces' | 'blocked' | 'time' | 'agreement' | 'repetition' | 'quiet';
+export type CheckersEnd = 'pieces' | 'blocked' | 'time' | 'agreement' | 'repetition' | 'quiet' | 'resign';
 
 /** Seconds for each move ("turn" timers): a move not made in time is played at random. */
 export const CHECKERS_TURN_SECONDS: Record<'turn30' | 'turn60', number> = { turn30: 30, turn60: 60 };
@@ -77,7 +77,7 @@ export interface CheckersRules {
   menTakeKings: boolean;
 }
 
-export type CheckersMove = { path: number[] } | { draw: 'offer' | 'accept' | 'decline' };
+export type CheckersMove = { path: number[] } | { draw: 'offer' | 'accept' | 'decline' } | { resign: true };
 
 export interface CheckersState {
   /** [white, black]: white starts. */
@@ -352,6 +352,7 @@ export const checkers: TurnBasedGame<CheckersState, CheckersMove> = {
     // The clock ran out but the server hasn't applied it yet (its timer can be a few ms late).
     if (s.clocks && s.deadline !== null && Date.now() > s.deadline) return fail(msg("Time's up"));
     const raw = typeof move === 'object' && move !== null ? (move as Record<string, unknown>) : {};
+    if ('resign' in raw) return raw.resign === true ? { ok: true, move: { resign: true } } : fail(msg('Invalid move'));
     if ('draw' in raw) {
       const draw = raw.draw;
       if (draw === 'offer') {
@@ -385,6 +386,18 @@ export const checkers: TurnBasedGame<CheckersState, CheckersMove> = {
   },
 
   applyMove(s, move, player) {
+    if ('resign' in move) {
+      const now = Date.now();
+      return {
+        ...s,
+        drawOffer: null,
+        winners: [(1 - s.players.indexOf(player)) as CheckersSide],
+        end: 'resign',
+        clocks: spend(s, now),
+        turnStart: now,
+        deadline: null,
+      };
+    }
     if ('draw' in move) {
       const side = s.players.indexOf(player) as CheckersSide;
       if (move.draw === 'offer') {

@@ -124,6 +124,10 @@ function CheckersGame({ vsCpu, options, difficulty, onChange }: GameProps) {
     if (check.ok) advance(checkers.applyMove(state, check.move, player));
   }
 
+  function resign(side: CheckersSide) {
+    if (!result) advance(checkers.applyMove(state, { resign: true }, state.players[side]));
+  }
+
   // The computer thinks after a short pause, once the last move has been replayed.
   useEffect(() => {
     if (!vsCpu || current !== 'cpu') return;
@@ -168,6 +172,7 @@ function CheckersGame({ vsCpu, options, difficulty, onChange }: GameProps) {
         canPlay={!result && !(vsCpu && current === 'cpu')}
         onPlay={play}
         onDraw={draw}
+        onResign={resign}
         cpu={vsCpu ? 'cpu' : undefined}
         tick={state}
         onBusy={onBusy}
