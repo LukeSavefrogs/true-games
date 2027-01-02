@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- **Cribbage** _(new game)_: the classic card game for two, online or against the CPU. Make fifteens, pairs and runs to move your pegs along the board, and the first to the last hole wins. The game counts the points for you and shows every combination. Play a quick game to 61 points or a classic one to 121, with or without a time limit.
 - **Missions**: when you complete a mission or a milestone, a message shows it right away on any page, and **Go to the mission** opens it in your profile.
 
 ### Changed
