@@ -17,6 +17,10 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 
 - **Change!**: le nuove partite ora iniziano con la regola **Re nero** su **Guarda una carta e scambia**. Puoi sempre scegliere **Senza potere** prima della partita.
 
+### Modificato
+
+- **Board Rent**: le pedine sul tabellone sono più grandi, un alone luminoso circonda quella di chi è di turno, e i colori tra cui scegliere prima della partita sono più tenui.
+
 ### Corretto
 
 - **Gioco dell'Oca**: quando una pedina finisce su una casella che la fa muovere ancora, come un'**Oca**, un **Ponte** o una scala, ora si ferma un momento, con la casella illuminata e la sua regola accanto ai dadi.

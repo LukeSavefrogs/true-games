@@ -17,6 +17,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - **Change!**: new games now start with the **Black King** rule set to **Look at a card and swap**. You can still choose **No power** before the game.
 
+### Changed
+
+- **Board Rent**: the pawns on the board are larger, a halo lights up around the one whose turn it is, and the colours you choose from before the game are softer.
+
 ### Fixed
 
 - **Game of the Goose**: when a pawn lands on a square that moves it again, such as a **Goose**, a **Bridge** or a ladder, it now stops there for a moment, with the square lit up and its rule next to the dice.
