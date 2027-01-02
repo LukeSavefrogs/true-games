@@ -484,6 +484,7 @@ msgstr "No game in progress"
 #: ../shared/src/games/burraco.ts
 #: ../shared/src/games/checkers.ts
 #: ../shared/src/games/chess.ts
+#: ../shared/src/games/cribbage.ts
 #: ../shared/src/games/domino.ts
 #: ../shared/src/games/drawpass-guess.ts
 #: ../shared/src/games/drawpass.ts
@@ -829,6 +830,7 @@ msgstr "Watercolor"
 #: ../shared/src/games/burraco.ts
 #: ../shared/src/games/checkers.ts
 #: ../shared/src/games/chess.ts
+#: ../shared/src/games/cribbage.ts
 #: ../shared/src/games/domino.ts
 #: ../shared/src/games/drawpass-guess.ts
 #: ../shared/src/games/drawpass.ts
@@ -906,6 +908,7 @@ msgstr "Map"
 #: ../shared/src/games/boardrent.ts
 #: ../shared/src/games/checkers.ts
 #: ../shared/src/games/chess.ts
+#: ../shared/src/games/cribbage.ts
 #: ../shared/src/games/domino.ts
 #: ../shared/src/games/farkle.ts
 #: ../shared/src/games/habanero.ts
@@ -922,6 +925,7 @@ msgstr "Time"
 #: ../shared/src/games/boardrent.ts
 #: ../shared/src/games/burraco.ts
 #: ../shared/src/games/checkers.ts
+#: ../shared/src/games/cribbage.ts
 #: ../shared/src/games/domino.ts
 #: ../shared/src/games/farkle.ts
 #: ../shared/src/games/habanero.ts
@@ -985,6 +989,7 @@ msgstr "Invalid ship placement"
 #: ../shared/src/games/burraco.ts
 #: ../shared/src/games/checkers.ts
 #: ../shared/src/games/chess.ts
+#: ../shared/src/games/cribbage.ts
 #: ../shared/src/games/domino.ts
 #: ../shared/src/games/farkle.ts
 #: ../shared/src/games/fivedice.ts
@@ -2896,6 +2901,7 @@ msgstr "Timed: 60 seconds per move"
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent.ts
 #: ../shared/src/games/checkers.ts
+#: ../shared/src/games/cribbage.ts
 #: ../shared/src/games/domino.ts
 #: ../shared/src/games/line4.ts
 msgid "Timed: 30 seconds per move"
@@ -3176,6 +3182,7 @@ msgstr "Invalid card"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/briscola.ts
+#: ../shared/src/games/cribbage.ts
 #: ../shared/src/games/habanero.ts
 #: ../shared/src/games/rubamazzo.ts
 #: ../shared/src/games/scartino.ts
@@ -3462,12 +3469,46 @@ msgid "You must get out of check"
 msgstr "You must get out of check"
 
 #. js-lingui-explicit-id
+#: ../shared/src/games/cribbage.ts
 #: ../shared/src/games/domino.ts
 #: ../shared/src/games/kaboo.ts
 #: ../shared/src/games/match.ts
 #: ../shared/src/games/scopa.ts
 msgid "Length"
 msgstr "Length"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/cribbage.ts
+msgid "Quick: to 61 points"
+msgstr "Quick: to 61 points"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/cribbage.ts
+msgid "Classic: to 121 points"
+msgstr "Classic: to 121 points"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/cribbage.ts
+#: ../shared/src/games/domino.ts
+#: ../shared/src/games/kaboo.ts
+#: ../shared/src/games/line4.ts
+msgid "Timed: 15 seconds per move"
+msgstr "Timed: 15 seconds per move"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/cribbage.ts
+msgid "You have already chosen your cards"
+msgstr "You have already chosen your cards"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/cribbage.ts
+msgid "Choose 2 cards for the crib"
+msgstr "Choose 2 cards for the crib"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/cribbage.ts
+msgid "This card goes over 31"
+msgstr "This card goes over 31"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/domino.ts
@@ -3506,13 +3547,6 @@ msgstr "In pairs (2 against 2)"
 #: ../shared/src/games/domino.ts
 msgid "Everyone for themselves"
 msgstr "Everyone for themselves"
-
-#. js-lingui-explicit-id
-#: ../shared/src/games/domino.ts
-#: ../shared/src/games/kaboo.ts
-#: ../shared/src/games/line4.ts
-msgid "Timed: 15 seconds per move"
-msgstr "Timed: 15 seconds per move"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/domino.ts
@@ -5652,6 +5686,7 @@ msgstr "What's your name?"
 
 #: src/components/NameForm.tsx
 #: src/components/cards/match.tsx
+#: src/games/cribbage/CribbageTable.tsx
 #: src/games/domino/DominoTable.tsx
 #: src/games/scopa/ScopaTable.tsx
 msgid "Continue"
@@ -5700,6 +5735,7 @@ msgstr "Watch"
 #: src/components/OutcomeTitle.tsx
 #: src/games/boardrent/BoardRentTable.tsx
 #: src/games/briscola/BriscolaTable.tsx
+#: src/games/cribbage/CribbageTable.tsx
 #: src/games/goose/GooseTable.tsx
 #: src/games/habanero/HabaneroTable.tsx
 #: src/games/kaboo/KabooTable.tsx
@@ -5737,6 +5773,8 @@ msgstr "Show password"
 #: src/games/burraco/BurracoTable.tsx
 #: src/games/checkers/CheckersLocal.tsx
 #: src/games/chess/ChessLocal.tsx
+#: src/games/cribbage/CribbageLocal.tsx
+#: src/games/cribbage/CribbageRules.tsx
 #: src/games/domino/DominoLocal.tsx
 #: src/games/farkle/FarkleLocal.tsx
 #: src/games/fivedice/FiveDiceLocal.tsx
@@ -6173,6 +6211,7 @@ msgstr "Theme: dark"
 #: src/games/briscola/BriscolaTable.tsx
 #: src/games/checkers/CheckersTable.tsx
 #: src/games/chess/ChessTable.tsx
+#: src/games/cribbage/CribbageTable.tsx
 #: src/games/domino/DominoTable.tsx
 #: src/games/drawpass/SketchGuess.tsx
 #: src/games/line4/Line4Table.tsx
@@ -6342,6 +6381,7 @@ msgstr "Classic"
 #: src/games/brickbreaker/BrickBreakerLocal.tsx
 #: src/games/checkers/CheckersLocal.tsx
 #: src/games/chess/ChessLocal.tsx
+#: src/games/cribbage/CribbageLocal.tsx
 #: src/games/drawpass/SketchGuess.tsx
 #: src/games/farkle/FarkleLocal.tsx
 #: src/games/fivedice/FiveDiceLocal.tsx
@@ -6365,6 +6405,7 @@ msgstr "Easy"
 #: src/games/airhockey/AirHockeyLocal.tsx
 #: src/games/blocks/BlocksLocal.tsx
 #: src/games/brickbreaker/BrickBreakerLocal.tsx
+#: src/games/cribbage/CribbageLocal.tsx
 #: src/games/habanero/HabaneroLocal.tsx
 #: src/games/kaboo/KabooLocal.tsx
 #: src/games/mole/LocalDuel.tsx
@@ -6385,6 +6426,7 @@ msgstr "Medium"
 #: src/games/brickbreaker/BrickBreakerLocal.tsx
 #: src/games/checkers/CheckersLocal.tsx
 #: src/games/chess/ChessLocal.tsx
+#: src/games/cribbage/CribbageLocal.tsx
 #: src/games/drawpass/SketchGuess.tsx
 #: src/games/farkle/FarkleLocal.tsx
 #: src/games/fivedice/FiveDiceLocal.tsx
@@ -6782,6 +6824,7 @@ msgstr "Play"
 #: src/games/burraco/BurracoLocal.tsx
 #: src/games/checkers/CheckersLocal.tsx
 #: src/games/chess/ChessLocal.tsx
+#: src/games/cribbage/CribbageLocal.tsx
 #: src/games/domino/DominoLocal.tsx
 #: src/games/farkle/FarkleLocal.tsx
 #: src/games/fivedice/FiveDiceLocal.tsx
@@ -6802,6 +6845,7 @@ msgstr "Practice against the computer"
 #: src/games/brickbreaker/BrickBreakerLocal.tsx
 #: src/games/checkers/CheckersLocal.tsx
 #: src/games/chess/ChessLocal.tsx
+#: src/games/cribbage/CribbageLocal.tsx
 #: src/games/farkle/FarkleLocal.tsx
 #: src/games/fivedice/FiveDiceLocal.tsx
 #: src/games/habanero/HabaneroLocal.tsx
@@ -6825,6 +6869,7 @@ msgstr "Difficulty"
 #: src/games/burraco/BurracoLocal.tsx
 #: src/games/checkers/CheckersLocal.tsx
 #: src/games/chess/ChessLocal.tsx
+#: src/games/cribbage/CribbageLocal.tsx
 #: src/games/domino/DominoLocal.tsx
 #: src/games/farkle/FarkleLocal.tsx
 #: src/games/fivedice/FiveDiceLocal.tsx
@@ -6848,6 +6893,7 @@ msgstr "Start"
 #: src/games/burraco/BurracoLocal.tsx
 #: src/games/checkers/CheckersLocal.tsx
 #: src/games/chess/ChessLocal.tsx
+#: src/games/cribbage/CribbageLocal.tsx
 #: src/games/domino/DominoLocal.tsx
 #: src/games/farkle/FarkleLocal.tsx
 #: src/games/fivedice/FiveDiceLocal.tsx
@@ -6865,6 +6911,7 @@ msgstr "Games against the computer don't award leaderboard points."
 #: src/games/airhockey/AirHockeyLocal.tsx
 #: src/games/boardrent/BoardRentLocal.tsx
 #: src/games/burraco/BurracoLocal.tsx
+#: src/games/cribbage/CribbageLocal.tsx
 #: src/games/habanero/HabaneroLocal.tsx
 #: src/games/hangman/HangmanLocal.tsx
 #: src/games/kaboo/KabooLocal.tsx
@@ -6875,6 +6922,7 @@ msgstr "Won:"
 #: src/games/airhockey/AirHockeyLocal.tsx
 #: src/games/boardrent/BoardRentLocal.tsx
 #: src/games/burraco/BurracoLocal.tsx
+#: src/games/cribbage/CribbageLocal.tsx
 #: src/games/habanero/HabaneroLocal.tsx
 #: src/games/hangman/HangmanLocal.tsx
 #: src/games/kaboo/KabooLocal.tsx
@@ -6888,6 +6936,7 @@ msgstr "Lost:"
 #: src/games/burraco/BurracoLocal.tsx
 #: src/games/checkers/CheckersLocal.tsx
 #: src/games/chess/ChessLocal.tsx
+#: src/games/cribbage/CribbageLocal.tsx
 #: src/games/farkle/FarkleLocal.tsx
 #: src/games/fivedice/FiveDiceLocal.tsx
 #: src/games/hangman/HangmanLocal.tsx
@@ -6901,6 +6950,7 @@ msgid "Change options"
 msgstr "Change options"
 
 #: src/games/airhockey/AirHockeyOnline.tsx
+#: src/games/cribbage/CribbageTable.tsx
 #: src/games/rps/RpsTable.tsx
 #: src/games/tennis/TennisOnline.tsx
 msgid "Waiting for {name}…"
@@ -7216,6 +7266,7 @@ msgstr "Full rows and columns are cleared."
 #: src/games/blockpuzzle/BlockPuzzleLocal.tsx
 #: src/games/blocks/BlocksLocal.tsx
 #: src/games/brickbreaker/BrickBreakerLocal.tsx
+#: src/games/cribbage/CribbageTable.tsx
 #: src/games/domino/DominoTable.tsx
 #: src/games/drawpass/SketchGuess.tsx
 #: src/games/farkle/FarkleTable.tsx
@@ -7860,6 +7911,8 @@ msgid "CPU {n}"
 msgstr "CPU {n}"
 
 #: src/games/boardrent/BoardRentLocal.tsx
+#: src/games/cribbage/CribbageLocal.tsx
+#: src/games/cribbage/CribbageRules.tsx
 #: src/games/domino/DominoLocal.tsx
 #: src/games/habanero/HabaneroLocal.tsx
 #: src/games/kaboo/KabooLocal.tsx
@@ -8027,6 +8080,7 @@ msgid "Roll the dice"
 msgstr "Roll the dice"
 
 #: src/games/boardrent/BoardRentTable.tsx
+#: src/games/cribbage/CribbageTable.tsx
 #: src/games/drawpass/DrawPassOnline.tsx
 #: src/games/drawpass/DrawPassTurn.tsx
 #: src/games/drawpass/SketchGuess.tsx
@@ -8103,6 +8157,7 @@ msgstr "Draw!"
 
 #: src/games/boardrent/BoardRentTable.tsx
 #: src/games/briscola/BriscolaTable.tsx
+#: src/games/cribbage/CribbageTable.tsx
 #: src/games/goose/GooseTable.tsx
 #: src/games/habanero/HabaneroTable.tsx
 #: src/games/ludo/LudoTable.tsx
@@ -8130,6 +8185,7 @@ msgstr "Choose what to sell or mortgage"
 #: src/games/boardrent/BoardRentTable.tsx
 #: src/games/briscola/BriscolaTable.tsx
 #: src/games/burraco/BurracoTable.tsx
+#: src/games/cribbage/CribbageTable.tsx
 #: src/games/domino/DominoTable.tsx
 #: src/games/farkle/FarkleTable.tsx
 #: src/games/fivedice/FiveDiceTable.tsx
@@ -9774,6 +9830,7 @@ msgid "Ace 11, Three 10, King 4, Knight 3, Jack 2. Over 60 points wins."
 msgstr "Ace 11, Three 10, King 4, Knight 3, Jack 2. Over 60 points wins."
 
 #: src/games/briscola/BriscolaTable.tsx
+#: src/games/cribbage/CribbageTable.tsx
 #: src/games/scartino/ScartinoTable.tsx
 msgid "Your hand"
 msgstr "Your hand"
@@ -10100,6 +10157,7 @@ msgid "The pair splits the points in half, rounded up to the ten"
 msgstr "The pair splits the points in half, rounded up to the ten"
 
 #: src/games/burraco/BurracoTable.tsx
+#: src/games/cribbage/CribbageTable.tsx
 #: src/games/fivedice/FiveDiceTable.tsx
 #: src/games/kaboo/KabooTable.tsx
 #: src/games/scopa/ScopaTable.tsx
@@ -10744,6 +10802,220 @@ msgstr "black pawn"
 msgid "black"
 msgstr "black"
 
+#: src/games/cribbage/CribbageBoard.tsx
+msgid "{name}: {n} of {target}"
+msgstr "{name}: {n} of {target}"
+
+#: src/games/cribbage/CribbageLocal.tsx
+msgid "Make 15s, pairs and runs to move your pegs. The first to the last hole of the board wins."
+msgstr "Make 15s, pairs and runs to move your pegs. The first to the last hole of the board wins."
+
+#: src/games/cribbage/CribbageLocal.tsx
+#: src/games/habanero/HabaneroLocal.tsx
+#: src/games/kaboo/KabooLocal.tsx
+msgid "Difficulty: {level}"
+msgstr "Difficulty: {level}"
+
+#: src/games/cribbage/CribbageRules.tsx
+msgid "Be the first to move your pegs to the last hole of the board: 61 points in a quick game, 121 in a classic one."
+msgstr "Be the first to move your pegs to the last hole of the board: 61 points in a quick game, 121 in a classic one."
+
+#: src/games/cribbage/CribbageRules.tsx
+msgid "Each player has 2 pegs: the front one is the score, the back one is the score before the last points."
+msgstr "Each player has 2 pegs: the front one is the score, the back one is the score before the last points."
+
+#: src/games/cribbage/CribbageRules.tsx
+msgid "<0>1. The crib.</0> Each player gets 6 cards and puts 2 of them, face down, in the crib: 4 cards that will give points to the dealer. The dealer changes at every hand."
+msgstr "<0>1. The crib.</0> Each player gets 6 cards and puts 2 of them, face down, in the crib: 4 cards that will give points to the dealer. The dealer changes at every hand."
+
+#: src/games/cribbage/CribbageRules.tsx
+msgid "<0>2. The starter.</0> A card of the deck is turned over: it will count for both hands and for the crib. If it is a Jack (His Heels), the dealer gets 2 points at once."
+msgstr "<0>2. The starter.</0> A card of the deck is turned over: it will count for both hands and for the crib. If it is a Jack (His Heels), the dealer gets 2 points at once."
+
+#: src/games/cribbage/CribbageRules.tsx
+msgid "<0>3. The play.</0> In turn, starting from who didn't deal, each player plays a card and adds it to the count, which can't go over 31. Figures are worth 10 and the ace 1. You get points for a count of 15 or 31 (2), and for pairs and runs made with the cards just played."
+msgstr "<0>3. The play.</0> In turn, starting from who didn't deal, each player plays a card and adds it to the count, which can't go over 31. Figures are worth 10 and the ace 1. You get points for a count of 15 or 31 (2), and for pairs and runs made with the cards just played."
+
+#. placeholder {0}: comboPoints(cribbagePegging(PILE))
+#: src/games/cribbage/CribbageRules.tsx
+msgid "4, 6 and 5: a count of 15 (2 points) and a run of 3 (3 points), even if not in order. Total: {0} points."
+msgstr "4, 6 and 5: a count of 15 (2 points) and a run of 3 (3 points), even if not in order. Total: {0} points."
+
+#: src/games/cribbage/CribbageRules.tsx
+msgid "If you can't play without going over 31, the game says \"Go\" for you and the other player goes on. Whoever plays the last card gets 1 point, then the count starts again from 0."
+msgstr "If you can't play without going over 31, the game says \"Go\" for you and the other player goes on. Whoever plays the last card gets 1 point, then the count starts again from 0."
+
+#: src/games/cribbage/CribbageRules.tsx
+msgid "<0>4. The count.</0> When the cards run out, each hand is counted together with the starter: first who didn't deal, then the dealer, and last the crib. The game counts everything by itself and shows you each combination."
+msgstr "<0>4. The count.</0> When the cards run out, each hand is counted together with the starter: first who didn't deal, then the dealer, and last the crib. The game counts everything by itself and shows you each combination."
+
+#. placeholder {0}: comboPoints(combos)
+#: src/games/cribbage/CribbageRules.tsx
+msgid "This hand with the King as the starter is worth {0} points:"
+msgstr "This hand with the King as the starter is worth {0} points:"
+
+#: src/games/cribbage/CribbageRules.tsx
+msgid "The points of each combination:"
+msgstr "The points of each combination:"
+
+#: src/games/cribbage/CribbageRules.tsx
+msgid "Run of 3 or more"
+msgstr "Run of 3 or more"
+
+#: src/games/cribbage/CribbageRules.tsx
+msgid "1 per card"
+msgstr "1 per card"
+
+#: src/games/cribbage/CribbageRules.tsx
+msgid "A flush is 4 cards of the same suit in your hand, worth 4 points, or 5 if the starter matches too. In the crib it counts only with all 5 cards. His Nobs is a Jack in your hand of the same suit as the starter."
+msgstr "A flush is 4 cards of the same suit in your hand, worth 4 points, or 5 if the starter matches too. In the crib it counts only with all 5 cards. His Nobs is a Jack in your hand of the same suit as the starter."
+
+#: src/games/cribbage/CribbageRules.tsx
+msgid "Whoever reaches the last hole wins at once, even in the middle of a count, so there are no draws. That's why it matters who counts first."
+msgstr "Whoever reaches the last hole wins at once, even in the middle of a count, so there are no draws. That's why it matters who counts first."
+
+#: src/games/cribbage/CribbageTable.tsx
+msgid "Choose 2 cards for your crib"
+msgstr "Choose 2 cards for your crib"
+
+#: src/games/cribbage/CribbageTable.tsx
+msgid "Choose 2 cards for the other player's crib"
+msgstr "Choose 2 cards for the other player's crib"
+
+#: src/games/cribbage/CribbageTable.tsx
+msgid "Choosing the cards for the crib…"
+msgstr "Choosing the cards for the crib…"
+
+#: src/games/cribbage/CribbageTable.tsx
+msgid "{name} is choosing the cards…"
+msgstr "{name} is choosing the cards…"
+
+#: src/games/cribbage/CribbageTable.tsx
+msgid "The points are counted"
+msgstr "The points are counted"
+
+#: src/games/cribbage/CribbageTable.tsx
+msgid "Dealer"
+msgstr "Dealer"
+
+#: src/games/cribbage/CribbageTable.tsx
+#: src/games/domino/DominoTable.tsx
+msgid "Hand {round} · playing to {target}"
+msgstr "Hand {round} · playing to {target}"
+
+#: src/games/cribbage/CribbageTable.tsx
+msgid "{n} cards in hand"
+msgstr "{n} cards in hand"
+
+#: src/games/cribbage/CribbageTable.tsx
+msgid "Starter"
+msgstr "Starter"
+
+#: src/games/cribbage/CribbageTable.tsx
+msgid "Count:"
+msgstr "Count:"
+
+#: src/games/cribbage/CribbageTable.tsx
+msgid "Your crib"
+msgstr "Your crib"
+
+#: src/games/cribbage/CribbageTable.tsx
+msgid "{name}'s crib"
+msgstr "{name}'s crib"
+
+#: src/games/cribbage/CribbageTable.tsx
+msgid "No cards left"
+msgstr "No cards left"
+
+#: src/games/cribbage/CribbageTable.tsx
+msgid "Put in the crib"
+msgstr "Put in the crib"
+
+#: src/games/cribbage/CribbageTable.tsx
+#: src/games/kaboo/KabooTable.tsx
+msgid "Next hand"
+msgstr "Next hand"
+
+#: src/games/cribbage/CribbageTable.tsx
+msgid "The starter is a Jack: His Heels, 2 points to you!"
+msgstr "The starter is a Jack: His Heels, 2 points to you!"
+
+#: src/games/cribbage/CribbageTable.tsx
+msgid "The starter is a Jack: His Heels, 2 points to {name}!"
+msgstr "The starter is a Jack: His Heels, 2 points to {name}!"
+
+#: src/games/cribbage/CribbageTable.tsx
+msgid "You can't play without going over 31: Go!"
+msgstr "You can't play without going over 31: Go!"
+
+#: src/games/cribbage/CribbageTable.tsx
+msgid "{name} can't play: Go!"
+msgstr "{name} can't play: Go!"
+
+#: src/games/cribbage/CribbageTable.tsx
+msgid "1 point to you for the last card"
+msgstr "1 point to you for the last card"
+
+#: src/games/cribbage/CribbageTable.tsx
+msgid "1 point to {name} for the last card"
+msgstr "1 point to {name} for the last card"
+
+#: src/games/cribbage/CribbageTable.tsx
+msgid "You played the {card}"
+msgstr "You played the {card}"
+
+#: src/games/cribbage/CribbageTable.tsx
+msgid "{name} plays the {card}"
+msgstr "{name} plays the {card}"
+
+#: src/games/cribbage/CribbageTable.tsx
+#: src/games/domino/DominoTable.tsx
+msgid "(time ran out)"
+msgstr "(time ran out)"
+
+#: src/games/cribbage/CribbageTable.tsx
+msgid "{name}'s hand"
+msgstr "{name}'s hand"
+
+#: src/games/cribbage/CribbageTable.tsx
+msgid "No combinations"
+msgstr "No combinations"
+
+#: src/games/cribbage/combos.ts
+msgid "Fifteen"
+msgstr "Fifteen"
+
+#: src/games/cribbage/combos.ts
+msgid "Thirty-one"
+msgstr "Thirty-one"
+
+#: src/games/cribbage/combos.ts
+msgctxt "cards"
+msgid "Pair"
+msgstr "Pair"
+
+#: src/games/cribbage/combos.ts
+msgid "Three of a kind"
+msgstr "Three of a kind"
+
+#: src/games/cribbage/combos.ts
+#: src/games/farkle/FarkleCombos.tsx
+#: src/games/fivedice/boxes.ts
+msgid "Four of a kind"
+msgstr "Four of a kind"
+
+#: src/games/cribbage/combos.ts
+msgid "Run of {n}"
+msgstr "Run of {n}"
+
+#: src/games/cribbage/combos.ts
+msgid "Flush"
+msgstr "Flush"
+
+#: src/games/cribbage/combos.ts
+msgid "His Nobs"
+msgstr "His Nobs"
+
 #: src/games/domino/DominoLocal.tsx
 msgid "4 players"
 msgstr "4 players"
@@ -10815,10 +11087,6 @@ msgstr "In a <0>single hand</0> game whoever wins the only hand wins (a tied blo
 #: src/games/domino/DominoTable.tsx
 msgid "Single hand"
 msgstr "Single hand"
-
-#: src/games/domino/DominoTable.tsx
-msgid "Hand {round} · playing to {target}"
-msgstr "Hand {round} · playing to {target}"
 
 #: src/games/domino/DominoTable.tsx
 #: src/games/scopa/ScopaTable.tsx
@@ -10916,10 +11184,6 @@ msgstr "You played the {tile}."
 #: src/games/domino/DominoTable.tsx
 msgid "{name} plays the {tile}."
 msgstr "{name} plays the {tile}."
-
-#: src/games/domino/DominoTable.tsx
-msgid "(time ran out)"
-msgstr "(time ran out)"
 
 #: src/games/domino/DominoTable.tsx
 msgid "Passing: {names}."
@@ -11472,11 +11736,6 @@ msgstr "face × {factor}"
 #: src/games/farkle/FarkleCombos.tsx
 msgid "1-1-1: {ones}"
 msgstr "1-1-1: {ones}"
-
-#: src/games/farkle/FarkleCombos.tsx
-#: src/games/fivedice/boxes.ts
-msgid "Four of a kind"
-msgstr "Four of a kind"
 
 #: src/games/farkle/FarkleCombos.tsx
 msgid "Five of a kind"
@@ -12327,11 +12586,6 @@ msgstr "Cancel the action an opponent just played."
 #: src/games/habanero/HabaneroLocal.tsx
 msgid "Play your cards, then draw: whoever draws a Habanero without a Glass of Milk is out. The last one left in the game wins."
 msgstr "Play your cards, then draw: whoever draws a Habanero without a Glass of Milk is out. The last one left in the game wins."
-
-#: src/games/habanero/HabaneroLocal.tsx
-#: src/games/kaboo/KabooLocal.tsx
-msgid "Difficulty: {level}"
-msgstr "Difficulty: {level}"
 
 #: src/games/habanero/HabaneroPick.tsx
 msgid "Which card do you ask {name} for?"
@@ -13280,6 +13534,14 @@ msgid "Match the numbers on the tiles and be the first to run out."
 msgstr "Match the numbers on the tiles and be the first to run out."
 
 #: src/games/index.ts
+msgid "Cribbage"
+msgstr "Cribbage"
+
+#: src/games/index.ts
+msgid "Count 15s, pairs and runs, and move your pegs to the last hole first."
+msgstr "Count 15s, pairs and runs, and move your pegs to the last hole first."
+
+#: src/games/index.ts
 msgid "DrawPass"
 msgstr "DrawPass"
 
@@ -13624,10 +13886,6 @@ msgstr "Quick discard: tap one of your cards matching the top of the discards (i
 #: src/games/kaboo/KabooTable.tsx
 msgid "Don't use the power"
 msgstr "Don't use the power"
-
-#: src/games/kaboo/KabooTable.tsx
-msgid "Next hand"
-msgstr "Next hand"
 
 #: src/games/kaboo/KabooTable.tsx
 #: src/pages/LeaderboardPage.tsx
