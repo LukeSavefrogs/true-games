@@ -23,6 +23,13 @@ During an online game, leaving stops the game for everyone, so the app asks you 
 
 The host, marked with a crown, chooses the rules and starts the game. To pass the role to another player, tap the crown next to their name before the game and confirm with **Make host**. If the host leaves the room, the role passes to another player by itself.
 
+### Resigning and offering a draw
+
+The long games, Chess, Checkers, Board Rent, Game of the Goose, Ludo, Scopa and Burraco, have two more buttons online.
+
+- **Resign** asks you to confirm, then you lose. With two players, the other one wins. In Board Rent, Game of the Goose and Ludo with more players, the others go on without you. In Scopa and Burraco the game ends, and your opponents win.
+- **Offer a draw** asks the other players. With two players, the other one must accept. With more, it takes more than half of the players still in the game, you included.
+
 ## End of the game
 
 The result shows over the table. Tap the arrow to make it smaller and look at the table.

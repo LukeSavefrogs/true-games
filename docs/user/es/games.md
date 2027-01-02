@@ -23,6 +23,13 @@ Durante una partida en línea, salir interrumpe la partida para todos, así que 
 
 El anfitrión, marcado con una corona, elige las reglas y empieza la partida. Para pasar el papel a otro jugador, toca la corona junto a su nombre antes de la partida y confirma con **Hacer anfitrión**. Si el anfitrión sale de la sala, el papel pasa solo a otro jugador.
 
+### Rendirse y ofrecer tablas
+
+Los juegos largos, Ajedrez, Damas, Board Rent, Juego de la Oca, Ludo, Scopa y Burraco, tienen dos botones más en línea.
+
+- **Rendirse** pide confirmación y después pierdes. Con dos jugadores, gana el otro. En Board Rent, Juego de la Oca y Ludo con más jugadores, los demás siguen sin ti. En Scopa y Burraco la partida termina y ganan tus rivales.
+- **Ofrecer tablas** (en Board Rent **Proponer tablas**) lo pregunta a los demás jugadores. Con dos, el otro tiene que aceptar. Con más, hace falta más de la mitad de los jugadores que siguen en la partida, contándote a ti.
+
 ## Fin de la partida
 
 El resultado aparece sobre la mesa. Toca la flecha para hacerlo pequeño y ver la mesa.

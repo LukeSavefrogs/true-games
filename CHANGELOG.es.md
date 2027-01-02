@@ -11,10 +11,12 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 ### Añadido
 
 - **Misiones**: cuando completas una misión o un logro, un mensaje te lo muestra enseguida en cualquier página, y **Ir a la misión** la abre en tu perfil.
+- **Rendirse y ofrecer tablas**: los juegos largos ahora tienen dos botones más en línea, para terminar antes la partida. **Rendirse** es nuevo en Damas, Board Rent, Juego de la Oca, Ludo, Scopa y Burraco, y pide confirmación. **Ofrecer tablas** es nuevo en Juego de la Oca, Ludo, Scopa y Burraco, y la partida termina en empate si la mayoría está de acuerdo.
 
 ### Cambiado
 
 - **Change!**: las partidas nuevas ahora empiezan con la regla **Rey negro** en **Mira una carta e intercambia**. Siempre puedes elegir **Sin poder** antes de la partida.
+- **Board Rent**: para las tablas ahora basta con que esté de acuerdo más de la mitad de los jugadores, ya no todos. Quien ya está fuera de la partida recibe los puntos de una derrota.
 
 ### Corregido
 

@@ -11,10 +11,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 
 - **Missions**: when you complete a mission or a milestone, a message shows it right away on any page, and **Go to the mission** opens it in your profile.
+- **Resign and offer a draw**: long games now have two more buttons online, so you can end them early. **Resign** is new in Checkers, Board Rent, Game of the Goose, Ludo, Scopa and Burraco, and asks you to confirm. **Offer a draw** is new in Game of the Goose, Ludo, Scopa and Burraco, and the game ends in a draw if most players agree.
 
 ### Changed
 
 - **Change!**: new games now start with the **Black King** rule set to **Look at a card and swap**. You can still choose **No power** before the game.
+- **Board Rent**: a draw now needs more than half of the players to agree, no longer everyone. Who is already out of the game gets the points of a loss.
 
 ### Fixed
 
