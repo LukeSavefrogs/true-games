@@ -14,6 +14,7 @@ import { playSound, useOnIncrease } from '../../audio';
 import { tr } from '../../i18n';
 import { duelGrid, gridLocked, gridPlaced, SudokuBoard } from './SudokuBoard';
 import { formatTime, LEVEL_NAMES } from './SudokuLocal';
+import { useOnlineSeconds } from '../../components/GameClock';
 import { Seats } from '../../components/Seats';
 import { dialogOpen } from '../../components/dialogOpen';
 import { Button } from '../../components/ui/Button';
@@ -23,31 +24,32 @@ export function SudokuOnline({ room, me, sendMove }: OnlineGameProps) {
   const view = room.state as SudokuDuelView | null;
   if (!view) return null;
   const name = (id: PlayerId) => room.players.find((p) => p.id === id)?.name ?? '?';
-  return <SudokuDuel view={view} name={name} canPlay={me !== null && view.me >= 0} onMove={sendMove} />;
+  return (
+    <SudokuDuel
+      view={view}
+      name={name}
+      playedMs={room.playedMs ?? 0}
+      running={room.status === 'playing'}
+      canPlay={me !== null && view.me >= 0}
+      onMove={sendMove}
+    />
+  );
 }
 
 interface DuelProps {
   view: SudokuDuelView;
   name: (id: PlayerId) => string;
+  /** How long the game has lasted, as the server last sent it. */
+  playedMs: number;
+  /** The time still goes on. */
+  running: boolean;
   /** False for spectators. */
   canPlay: boolean;
   onMove: (move: SudokuDuelMove) => void;
 }
 
-/** Seconds since `startedAt`, ticking until the game is over. */
-function useElapsed(startedAt: number, over: boolean) {
-  const [now, setNow] = useState(() => Date.now());
-  useEffect(() => {
-    if (over) return;
-    const timer = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(timer);
-  }, [over]);
-  // The server's clock may be a little ahead of this device's.
-  return Math.max(0, Math.floor((now - startedAt) / 1000));
-}
-
 /** The 1 vs 1: one shared grid, both players writing at the same time. */
-export function SudokuDuel({ view, name, canPlay, onMove }: DuelProps) {
+export function SudokuDuel({ view, name, playedMs, running, canPlay, onMove }: DuelProps) {
   const grid = duelGrid(view);
   const over = view.winners !== null;
   const active = canPlay && !over;
@@ -55,7 +57,7 @@ export function SudokuDuel({ view, name, canPlay, onMove }: DuelProps) {
   const [pencil, setPencil] = useState(false);
   const [shake, setShake] = useState<number | null>(null);
   const [flash, setFlash] = useState<number[]>([]);
-  const seconds = useElapsed(view.startedAt, over);
+  const seconds = useOnlineSeconds(playedMs, running);
   const mine = view.me >= 0 ? view.progress[view.me] : null;
 
   // The last cell written in, to shake it if the number was wrong.

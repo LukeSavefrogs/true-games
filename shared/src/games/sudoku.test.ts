@@ -144,7 +144,7 @@ describe('sudoku moves', () => {
 });
 
 describe('sudoku duel', () => {
-  const start = () => sudokuDuelSetup(['a', 'b'], { level: 'easy' }, 1000, seededRng(5));
+  const start = () => sudokuDuelSetup(['a', 'b'], { level: 'easy' }, seededRng(5));
   const empty = (s: SudokuDuelState) => s.values.map((v, c) => (v ? -1 : c)).filter((c) => c >= 0);
   const play = (s: SudokuDuelState, move: unknown, player: string) => {
     const check = sudoku.checkMove(s, move, player);
@@ -158,7 +158,7 @@ describe('sudoku duel', () => {
     expect(s.level).toBe('easy');
     expect(s.values).toEqual(s.givens);
     expect(sudoku.currentPlayer(s)).toBeNull();
-    expect(sudokuDuelSetup(['a', 'b'], { level: 'master' }, 0, seededRng(5)).level).toBe('master');
+    expect(sudokuDuelSetup(['a', 'b'], { level: 'master' }, seededRng(5)).level).toBe('master');
   });
 
   it('gives a cell to whoever finds it first', () => {

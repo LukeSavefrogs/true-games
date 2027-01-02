@@ -14,8 +14,8 @@ function ClockFace({ seconds }: { seconds: number }) {
   );
 }
 
-/** How long an online game has lasted: counts up from `ms`, as the server last sent it. */
-export function GameClock({ ms, running }: { ms: number; running: boolean }) {
+/** Seconds an online game has lasted: counts up from `ms`, as the server last sent it. */
+export function useOnlineSeconds(ms: number, running: boolean) {
   // biome-ignore lint/correctness/useExhaustiveDependencies: every new `ms` starts the count again
   const start = useMemo(() => Date.now(), [ms]);
   const [, tick] = useState(0);
@@ -24,7 +24,12 @@ export function GameClock({ ms, running }: { ms: number; running: boolean }) {
     const id = setInterval(() => tick((n) => n + 1), 500);
     return () => clearInterval(id);
   }, [running]);
-  return <ClockFace seconds={Math.floor((running ? ms + Date.now() - start : ms) / 1000)} />;
+  return Math.floor((running ? ms + Date.now() - start : ms) / 1000);
+}
+
+/** How long an online game has lasted. */
+export function GameClock({ ms, running }: { ms: number; running: boolean }) {
+  return <ClockFace seconds={useOnlineSeconds(ms, running)} />;
 }
 
 /** The same for the game on this device, once it has started. */
