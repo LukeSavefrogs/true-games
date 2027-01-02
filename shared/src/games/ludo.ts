@@ -1,6 +1,7 @@
 import { msg } from '../i18n';
 import type { GameResult, MoveCheck, PlayerId, TurnBasedGame } from '../game';
 import { randomInt } from '../random';
+import { withEarlyEnd, type EarlyEndMove, type EarlyEndState } from './earlyEnd';
 
 /**
  * Progress of a token:
@@ -17,7 +18,7 @@ export const LUDO_TOKENS = 4;
 
 export type LudoEvent = 'no-move' | 'three-sixes' | 'capture' | 'home' | 'exit';
 
-export interface LudoState {
+export interface LudoState extends EarlyEndState {
   players: PlayerId[];
   /** Color (0..3, clockwise) of each player. */
   colors: number[];
@@ -33,7 +34,15 @@ export interface LudoState {
   /** Number of rolls made: changes on every roll, used to animate the die. */
   rolls: number;
   winner: number | null;
+  /** Who resigned: their tokens are back in the base. */
+  out?: boolean[];
+  /** The players agreed to a draw. */
+  draw?: boolean;
 }
+
+export const ludoOver = (s: LudoState) => s.winner !== null || !!s.draw;
+
+const stillIn = (s: LudoState) => s.players.filter((_, i) => !s.out?.[i]);
 
 export type LudoMove = { type: 'roll' } | { type: 'move'; token: number };
 
@@ -50,7 +59,7 @@ const onTrack = (p: number) => p >= 0 && p <= LUDO_LAST_TRACK;
 
 /** Tokens the current player can move with the current die. */
 export function ludoLegalTokens(s: LudoState): number[] {
-  if (s.dice === null || s.winner !== null) return [];
+  if (s.dice === null || ludoOver(s)) return [];
   const dice = s.dice;
   return s.tokens[s.turn].flatMap((p, i) => {
     if (p === LUDO_BASE) return dice === 6 ? [i] : [];
@@ -79,13 +88,14 @@ function victims(s: LudoState, player: number, progress: number): [number, numbe
 
 const fail = (error: string): MoveCheck<LudoMove> => ({ ok: false, error });
 
-const nextTurn = (s: LudoState): Pick<LudoState, 'turn' | 'dice' | 'sixes'> => ({
-  turn: (s.turn + 1) % s.players.length,
-  dice: null,
-  sixes: 0,
-});
+function nextTurn(s: LudoState): Pick<LudoState, 'turn' | 'dice' | 'sixes'> {
+  let { turn } = s;
+  do turn = (turn + 1) % s.players.length;
+  while (s.out?.[turn]);
+  return { turn, dice: null, sixes: 0 };
+}
 
-export const ludo: TurnBasedGame<LudoState, LudoMove> = {
+const rules: TurnBasedGame<LudoState, LudoMove> = {
   id: 'ludo',
   minPlayers: 2,
   maxPlayers: 4,
@@ -105,10 +115,10 @@ export const ludo: TurnBasedGame<LudoState, LudoMove> = {
     };
   },
 
-  currentPlayer: (s) => (s.winner !== null ? null : s.players[s.turn]),
+  currentPlayer: (s) => (ludoOver(s) ? null : s.players[s.turn]),
 
   checkMove(s, move, player) {
-    if (s.winner !== null) return fail(msg('The game is over'));
+    if (ludoOver(s)) return fail(msg('The game is over'));
     if (s.players[s.turn] !== player) return fail(msg("It's not your turn"));
     if (typeof move !== 'object' || move === null) return fail(msg('Invalid move'));
     const m = move as { type?: unknown; token?: unknown };
@@ -164,11 +174,34 @@ export const ludo: TurnBasedGame<LudoState, LudoMove> = {
   },
 
   result(s): GameResult | null {
+    if (s.draw) return { winners: [], losers: s.players.filter((_, i) => s.out?.[i]) };
     return s.winner === null ? null : { winners: [s.players[s.winner]] };
   },
 
   participants: (s) => s.players,
+
+  isOut: (s, player) => !!s.out?.[s.players.indexOf(player)],
 };
+
+/** The tokens of `player` leave the board; the last one left wins. */
+function resign(s: LudoState, player: PlayerId): LudoState {
+  const me = s.players.indexOf(player);
+  const next: LudoState = {
+    ...s,
+    out: s.players.map((_, i) => i === me || !!s.out?.[i]),
+    tokens: s.tokens.map((toks, i) => (i === me ? toks.map(() => LUDO_BASE) : toks)),
+  };
+  const left = stillIn(next);
+  if (left.length === 1) return { ...next, dice: null, winner: s.players.indexOf(left[0]) };
+  return s.turn === me ? { ...next, ...nextTurn(next) } : next;
+}
+
+export const ludo: TurnBasedGame<LudoState, LudoMove | EarlyEndMove> = withEarlyEnd(rules, {
+  active: stillIn,
+  resign,
+  draw: (s) => ({ ...s, dice: null, draw: true }),
+  resignEnds: (s) => stillIn(s).length <= 2,
+});
 
 /**
  * Computer move: rolls if it must, otherwise picks the token preferring to

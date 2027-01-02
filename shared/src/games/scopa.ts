@@ -1,4 +1,5 @@
 import { msg } from '../i18n';
+import { withEarlyEnd, type EarlyEndMove, type EarlyEndState } from './earlyEnd';
 import { matchWinner, newMatch, recordHand, type MatchProgress } from './match';
 import {
   cleanOptions,
@@ -118,7 +119,7 @@ export interface ScopaLast {
 }
 
 /** Part of the state visible to everyone. */
-interface ScopaPublic {
+interface ScopaPublic extends EarlyEndState {
   players: PlayerId[];
   options: ScopaOptions;
   table: ScopaCard[];
@@ -138,7 +139,7 @@ interface ScopaPublic {
   match?: MatchProgress;
   /** Winning team. */
   winner: number | null;
-  /** The game ended in a draw (single hand with equal points). */
+  /** The game ended in a draw (single hand with equal points, or by agreement). */
   draw: boolean;
 }
 
@@ -306,7 +307,7 @@ const sameSet = (a: ScopaCard[], b: ScopaCard[]) =>
 export const scopaPlayersError = (count: number) =>
   count === 2 || count === 4 ? null : msg('Scopa is played by 2 or 4 (in pairs)');
 
-export const scopa: TurnBasedGame<ScopaState, ScopaMove> = {
+const rules: TurnBasedGame<ScopaState, ScopaMove> = {
   id: 'scopa',
   minPlayers: 2,
   maxPlayers: 4,
@@ -464,6 +465,14 @@ export const scopa: TurnBasedGame<ScopaState, ScopaMove> = {
     };
   },
 };
+
+export const scopa: TurnBasedGame<ScopaState, ScopaMove | EarlyEndMove> = withEarlyEnd(rules, {
+  active: (s) => s.players,
+  // The hand can't go on without a player's cards: the other side wins.
+  resign: (s, player) => ({ ...s, winner: 1 - scopaSide(s.players.indexOf(player)) }),
+  draw: (s) => ({ ...s, draw: true }),
+  resignEnds: () => true,
+});
 
 export const scopaView = (s: ScopaState, viewer: PlayerId | null) => scopa.playerView!(s, viewer) as ScopaView;
 

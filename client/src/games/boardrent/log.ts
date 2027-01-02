@@ -62,6 +62,8 @@ export function eventText(
       return t`Trade not made: ${name} and ${ph({ other: nameOf(e.to) })}`;
     case 'bankrupt':
       return t`${name}: bankrupt!`;
+    case 'resigned':
+      return t`${name}: resigns`;
     case 'timeout':
       return t`${name}: time's up`;
     case 'dealt':
@@ -75,7 +77,7 @@ export function eventText(
     case 'drawRefused':
       return t`Draw refused: the game goes on`;
     case 'drawn':
-      return t`Draw accepted by everyone`;
+      return t`Draw accepted: the game is over`;
   }
 }
 

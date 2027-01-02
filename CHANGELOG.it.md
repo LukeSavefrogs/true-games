@@ -11,10 +11,12 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 ### Aggiunto
 
 - **Missioni**: quando completi una missione o un traguardo, un messaggio te lo mostra subito in qualsiasi pagina, e **Vai alla missione** la apre nel tuo profilo.
+- **Arrendersi e proporre la patta**: i giochi lunghi ora hanno due pulsanti in più online, per finire prima la partita. **Arrenditi** è nuovo in Dama, Board Rent, Gioco dell'Oca, Ludo, Scopa e Burraco, e chiede conferma. **Proponi la patta** è nuovo in Gioco dell'Oca, Ludo, Scopa e Burraco, e la partita finisce in pareggio se la maggioranza è d'accordo.
 
 ### Modificato
 
 - **Change!**: le nuove partite ora iniziano con la regola **Re nero** su **Guarda una carta e scambia**. Puoi sempre scegliere **Senza potere** prima della partita.
+- **Board Rent**: per la patta ora basta che sia d'accordo più della metà dei giocatori, non più tutti. Chi è già fuori dalla partita riceve i punti di una sconfitta.
 
 ### Corretto
 

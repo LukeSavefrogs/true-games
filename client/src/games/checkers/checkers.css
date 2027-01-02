@@ -32,7 +32,9 @@
   background: color-mix(in srgb, var(--lavender) 30%, var(--card));
   border: 1px solid var(--line);
 }
-.checkers-draw {
+.checkers-actions {
+  justify-content: center;
+  gap: 0.5rem;
   margin-top: 0.25rem;
 }
 

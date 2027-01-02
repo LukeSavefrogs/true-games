@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { AirHockeyState, BurracoState, HangmanState, TicTacToeState } from '@veroplay/shared';
-import { defaultOptions, games, getGame, type GameId } from '@veroplay/shared';
+import { defaultOptions, DRAW_VOTE_MS, games, getGame, type GameId } from '@veroplay/shared';
 import { cleanName, Lobby, type Room, type RoomSnapshot } from './lobby';
 
 const setup = () => {
@@ -45,6 +45,38 @@ describe('cleanName', () => {
     expect(cleanName('x'.repeat(30))).toHaveLength(20);
     expect(cleanName('   ')).toBe('Player');
     expect(cleanName(42, 'Guest')).toBe('Guest');
+  });
+});
+
+describe('resigning', () => {
+  it('lets who resigned leave while the others go on, and counts it as a loss', () => {
+    const { hooks, lobby } = setup();
+    const room = created(lobby, 'goose');
+    join(lobby, room, 'b');
+    join(lobby, room, 'c');
+    lobby.start('host');
+    expect(lobby.move('b', { end: 'resign' })).toBeNull();
+    lobby.leave('b');
+    expect([room.status, room.gone.map((p) => p.id)]).toEqual(['playing', ['b']]);
+    expect(lobby.move('c', { end: 'offer' })).toBeNull();
+    expect(lobby.move('host', { end: 'accept' })).toBeNull();
+    expect(room.status).toBe('finished');
+    const outcomes = hooks.finished.mock.calls[0][1].map((a: { playerId: string; outcome: string }) => [
+      a.playerId,
+      a.outcome,
+    ]);
+    expect(Object.fromEntries(outcomes)).toEqual({ host: 'draw', b: 'loss', c: 'draw' });
+  });
+
+  it('closes a draw offer nobody answers, also in games without time limits', () => {
+    const { lobby } = setup();
+    const room = created(lobby, 'scopa');
+    join(lobby, room, 'b');
+    lobby.start('host');
+    lobby.move('host', { end: 'offer' });
+    expect(room.state).toMatchObject({ vote: { from: 'host' } });
+    vi.advanceTimersByTime(DRAW_VOTE_MS);
+    expect([room.status, room.state]).toMatchObject(['playing', { vote: null }]);
   });
 });
 

@@ -1,7 +1,8 @@
 import { ph, t } from '@lingui/core/macro';
 import { checkersMoves, type CheckersSide, type CheckersView, type PlayerId } from '@veroplay/shared';
-import { Handshake } from 'lucide-react';
-import { useMemo, type ReactNode } from 'react';
+import { Flag, Handshake } from 'lucide-react';
+import { useMemo, useState, type ReactNode } from 'react';
+import { LeaveGameDialog } from '../../components/LeaveGameDialog';
 import { Seats } from '../../components/Seats';
 import { TimerChip, useCountdown } from '../../components/TimerChip';
 import { SLOW_IDLE, TurnBanner } from '../../components/TurnBanner';
@@ -26,6 +27,8 @@ interface Props {
   onPlay: (path: number[]) => void;
   /** Draw offers and answers; without it there are no draw buttons. */
   onDraw?: (answer: DrawAnswer, side: CheckersSide) => void;
+  /** Resigning (after a confirmation); without it there is no button. */
+  onResign?: (side: CheckersSide) => void;
   /** The computer answers the offers by itself: no buttons for its side. */
   cpu?: PlayerId;
   /** Changes with every new state, to restart the countdowns. */
@@ -45,6 +48,7 @@ export function CheckersTable({
   canPlay,
   onPlay,
   onDraw,
+  onResign,
   cpu,
   tick,
   onBusy,
@@ -53,6 +57,7 @@ export function CheckersTable({
   const busy = useCheckersReplay(view);
   useReportBusy(busy, onBusy);
   const over = view.winners !== null;
+  const [resigning, setResigning] = useState<CheckersSide | null>(null);
   const current = over ? null : view.players[view.turn];
   const turnLeft = useCountdown(view.turnLeft, tick);
   const clockLeft = useCountdown(view.clockLeft && !over ? view.clockLeft[view.turn] : null, tick);
@@ -87,6 +92,7 @@ export function CheckersTable({
       time: t`Time's up!`,
       agreement: t`Draw by agreement`,
       repetition: t`Draw: same position three times`,
+      resign: t`${ph({ name: name(view.players[view.winners![0] === 0 ? 1 : 0]) })} resigns`,
       quiet: t`Draw: too many moves without captures or men moved`,
     } as const;
     if (view.end) notices.push(end[view.end]);
@@ -105,6 +111,10 @@ export function CheckersTable({
     (shared ? true : mySide === view.turn);
   const canAnswer =
     !!onDraw && !over && responder !== null && view.players[responder] !== cpu && (shared || mySide === responder);
+
+  // On a shared device whoever is on turn can resign; online only your side.
+  const resignSide = (shared ? view.turn : mySide) as CheckersSide;
+  const canResign = !!onResign && !over && resignSide >= 0 && view.players[resignSide] !== cpu;
 
   return (
     <>
@@ -164,11 +174,28 @@ export function CheckersTable({
         halo={current ? sideColor(view.turn) : undefined}
         showForced={view.capture === 'forced'}
       />
-      {canOffer && canPlay && (
-        <Button className="btn small checkers-draw" onClick={() => onDraw!('offer', view.turn)}>
-          <Handshake size={16} aria-hidden /> {t`Offer a draw`}
-        </Button>
+      {canResign && (
+        <div className="row checkers-actions">
+          <Button className="btn small" disabled={!canOffer || !canPlay} onClick={() => onDraw!('offer', view.turn)}>
+            <Handshake size={16} aria-hidden /> {t`Offer a draw`}
+          </Button>
+          <Button className="btn small" onClick={() => setResigning(resignSide)}>
+            <Flag size={16} aria-hidden /> {t`Resign`}
+          </Button>
+        </div>
       )}
+      <LeaveGameDialog
+        open={resigning !== null && !over}
+        title={t`Resign?`}
+        onStay={() => setResigning(null)}
+        onLeave={() => {
+          if (resigning !== null) onResign!(resigning);
+          setResigning(null);
+        }}
+        message={resigning === null ? '' : t`If you resign, ${ph({ name: name(view.players[1 - resigning]) })} wins.`}
+        hint={null}
+        leaveLabel={t`Resign`}
+      />
       <TurnBanner
         idle={SLOW_IDLE}
         current={current}

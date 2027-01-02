@@ -30,6 +30,7 @@ The `TurnBasedGame` interface covers all of these. Look at the example game to s
 | Modes to explain | give each choice a `tagline` and `steps`: it becomes a card | DrawPass |
 | Text written by the host | an option with `text`: `clean` tidies it up, `redact` says what the others see of it. It is never saved in the database | DrawPass |
 | Live changes, many a second | `stream` returns the small change to send instead of the whole room, `follow` applies it to the view | DrawPass (Sketch & Guess) |
+| Long games | wrap the rules in `withEarlyEnd` (`shared/src/games/earlyEnd.ts`): players can resign and offer a draw, and the room shows the buttons | Game of the Goose, Burraco |
 | No winner | list it in `NO_WINNER_GAMES` (`shared/src/registry.ts`) and return `winners: []` from `result`: everyone gets the points of a draw, and it stays out of marathons and win missions. If only some modes have no winner, add `hasWinner(options)` too | DrawPass, Paper Secrets |
 | Points that don't depend on the time | `points` returns what everyone gets, or null for the usual points | DrawPass (Macaron) |
 | Online only | set `localModes: []` and leave out `Local` in `client/src/games/index.ts` | DrawPass, Paper Secrets |

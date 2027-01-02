@@ -10,6 +10,7 @@ import {
   type BoardRentProperty,
   type BoardRentStreet,
 } from './boardrent-board';
+import { drawVerdict } from './earlyEnd';
 import { BOARD_RENT_THEMES, type BoardRentThemeId, isBoardRentTheme } from './boardrent-themes';
 
 /**
@@ -194,7 +195,7 @@ export type BoardRentEvent =
   | { kind: 'dealt'; player: number; properties: number[] }
   /** Everyone has completed `laps` laps: rents are now `times` as much. */
   | { kind: 'rents'; laps: number; times: number }
-  | { kind: 'timeout'; player: number }
+  | { kind: 'timeout' | 'resigned'; player: number }
   /** Mortgages lifted together, for `amount` in all. */
   | { kind: 'redeemed'; player: number; at: number[]; amount: number }
   | { kind: 'drawOffer' | 'drawRefused' | 'drawn'; player: number };
@@ -311,7 +312,7 @@ export type BoardRentMove =
   | ({ type: 'look' } & BoardRentLook)
   /** Confirms the pawn and colour taken. */
   | { type: 'ready' }
-  | { type: 'hold' | 'release' | 'offerDraw' }
+  | { type: 'hold' | 'release' | 'offerDraw' | 'resign' }
   /** Starts or stops preparing an offer: only shown to the others. */
   | { type: 'writing'; on: boolean }
   | { type: 'answerDraw'; accept: boolean }
@@ -626,6 +627,11 @@ const freeCardOf = (deck: BoardRentDeck) => BOARD_RENT_CARDS[deck].findIndex((c)
 /** A player who can't pay leaves everything to the creditor, or to the bank. */
 function bankrupt(s: BoardRentState, player: number, creditor: number | null) {
   note(s, { kind: 'bankrupt', player, to: creditor });
+  remove(s, player, creditor);
+}
+
+/** `player` is out of the game: what they have goes to the creditor (or to the bank). */
+function remove(s: BoardRentState, player: number, creditor: number | null) {
   const to = s.inherit ? creditor : null;
   for (const i of boardRentOwned(s, player)) {
     const sq = boardRentProperty(i);
@@ -961,10 +967,10 @@ function startPlaying(s: BoardRentState, now: number) {
 }
 
 /** The draw offer is over: the game ends, or goes on from where it was. */
-function closeDraw(s: BoardRentState, now: number) {
-  const { from, accepted } = s.draw!;
+function closeDraw(s: BoardRentState, passed: boolean, now: number) {
+  const { from } = s.draw!;
   s.draw = null;
-  if (accepted.every((a, i) => a || i === from || !s.alive[i])) {
+  if (passed) {
     note(s, { kind: 'drawn', player: from });
     s.debts = [];
     s.phase = 'over';
@@ -975,6 +981,53 @@ function closeDraw(s: BoardRentState, now: number) {
   note(s, { kind: 'drawRefused', player: from });
   s.deadline = s.heldMs === null ? null : now + s.heldMs;
   s.heldMs = null;
+}
+
+/** Closes the draw offer once the answers of who is still in decide it. */
+function countDraw(s: BoardRentState, now: number) {
+  const { from, accepted } = s.draw!;
+  const answers = accepted.filter((_, i) => s.alive[i] && i !== from);
+  const yes = answers.filter((a) => a === true).length + 1;
+  const no = answers.filter((a) => a === false).length;
+  const passed = s.alive[from] ? drawVerdict(yes, no, answers.length + 1) : false;
+  if (passed !== null) closeDraw(s, passed, now);
+}
+
+const isOver = (s: BoardRentState) => s.phase === 'over';
+
+/** `me` gives up: everything goes to the bank, and the others go on from where the game was. */
+function resign(s: BoardRentState, me: number, now: number) {
+  note(s, { kind: 'resigned', player: me });
+  if (s.trade && (s.trade.from === me || s.trade.to === me)) closeTrade(s, false, now);
+  const owing = s.debts.at(0)?.player === me;
+  s.debts = s.debts.filter((d) => d.player !== me).map((d) => (d.to === me ? { ...d, to: null } : d));
+  remove(s, me, null);
+  if (isOver(s)) {
+    s.auction = null;
+    s.draw = null;
+    return;
+  }
+  if (s.auction) {
+    const a = s.auction;
+    if (a.holder === me) release(s, now);
+    a.active[me] = false;
+    if (a.bidder === me) {
+      // Nobody holds the best bid any more: the auction starts again.
+      s.auction = { at: a.at, bid: 0, bidder: null, active: s.alive.slice() };
+      enter(s, 'auction', now);
+    }
+    dropPoor(s, now);
+    return;
+  }
+  if (owing) return proceed(s, now);
+  if (s.draw) countDraw(s, now);
+  if (isOver(s) || s.turn !== me) return;
+  const until = s.draw ? s.deadline : null;
+  nextTurn(s, now);
+  if (!s.draw) return;
+  // The offer is still open: the new turn's time waits for it.
+  s.heldMs = s.deadline === null ? null : s.deadline - now;
+  s.deadline = until;
 }
 
 /**
@@ -1088,6 +1141,8 @@ export const boardrent: TurnBasedGame<BoardRentState, BoardRentMove> = {
       const error = boardRentLookError(s, me, chosen);
       return error ? fail(error) : ok({ type: 'look', ...chosen });
     }
+
+    if (m.type === 'resign') return ok({ type: 'resign' });
 
     if (s.draw) {
       if (me === s.draw.from || s.draw.accepted[me] !== null)
@@ -1276,13 +1331,13 @@ export const boardrent: TurnBasedGame<BoardRentState, BoardRentMove> = {
         s.heldMs = s.deadline === null ? null : Math.max(0, s.deadline - now);
         s.deadline = now + BOARD_RENT_DRAW_MS;
         break;
-      case 'answerDraw': {
-        const d = s.draw!;
-        d.accepted[me] = move.accept;
-        const waiting = d.accepted.some((a, i) => a === null && i !== d.from && s.alive[i]);
-        if (!move.accept || !waiting) closeDraw(s, now);
+      case 'answerDraw':
+        s.draw!.accepted[me] = move.accept;
+        countDraw(s, now);
         break;
-      }
+      case 'resign':
+        resign(s, me, now);
+        break;
       case 'redeemAll': {
         const amount = move.at.reduce((sum, i) => sum + boardRentRedeemCost(i), 0);
         s.cash[me] -= amount;
@@ -1331,8 +1386,9 @@ export const boardrent: TurnBasedGame<BoardRentState, BoardRentMove> = {
 
   result: (s): GameResult | null => {
     if (s.phase !== 'over') return null;
-    // A draw everyone agreed to: no winner.
-    return { winners: s.winner === null ? [] : [s.players[s.winner]] };
+    // A draw most players agreed to: no winner.
+    if (s.winner === null) return { winners: [], losers: s.players.filter((_, i) => !s.alive[i]) };
+    return { winners: [s.players[s.winner]] };
   },
 
   participants: (s) => s.players,
@@ -1354,7 +1410,7 @@ export const boardrent: TurnBasedGame<BoardRentState, BoardRentMove> = {
     if (s.draw) {
       // Who hasn't answered refuses.
       s.draw.accepted = s.draw.accepted.map((a, i) => (i === s.draw!.from ? a : (a ?? false)));
-      closeDraw(s, now);
+      countDraw(s, now);
       return s;
     }
     if (s.trade) {

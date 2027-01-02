@@ -30,6 +30,7 @@ La interfaz `TurnBasedGame` los cubre todos. Mira el juego de ejemplo para ver c
 | Modos que explicar | da a cada opción una `tagline` y los `steps`: se convierte en una tarjeta | DrawPass |
 | Texto escrito por el anfitrión | una opción con `text`: `clean` lo ordena, `redact` dice qué ven los demás. Nunca se guarda en la base de datos | DrawPass |
 | Cambios en directo, muchos por segundo | `stream` devuelve el pequeño cambio que enviar en lugar de toda la sala, `follow` lo aplica a la vista | DrawPass (Sketch & Guess) |
+| Partidas largas | envuelve las reglas en `withEarlyEnd` (`shared/src/games/earlyEnd.ts`): los jugadores pueden rendirse y ofrecer tablas, y la sala muestra los botones | Juego de la Oca, Burraco |
 | Sin ganador | añádelo a `NO_WINNER_GAMES` (`shared/src/registry.ts`) y devuelve `winners: []` en `result`: todos reciben los puntos de un empate, y queda fuera de los maratones y de las misiones de victorias. Si solo algunos modos no tienen ganador, añade también `hasWinner(options)` | DrawPass, Secretos de papel |
 | Puntos que no dependen del tiempo | `points` devuelve cuántos recibe cada uno, o null para los puntos de siempre | DrawPass (Macaron) |
 | Solo en línea | pon `localModes: []` y no pongas `Local` en `client/src/games/index.ts` | DrawPass, Secretos de papel |

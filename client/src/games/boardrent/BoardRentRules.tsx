@@ -128,7 +128,7 @@ export function BoardRentRules() {
         <>
           <p>{t`The last player who hasn't gone bankrupt wins.`}</p>
           <p>
-            {t`With “Offer a draw” you ask the others to end the game in a tie: it ends only if everyone accepts. After each offer you wait ${gap} turns before making another one.`}
+            {t`With “Offer a draw” you ask the others to end the game in a tie: it ends if more than half of the players agree, you included. After each offer you wait ${gap} turns before making another one.`}
           </p>
         </>
       }

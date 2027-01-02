@@ -23,6 +23,13 @@ Durante una partita online, uscire interrompe la partita per tutti, quindi l'app
 
 L'host, segnato da una corona, sceglie le regole e avvia la partita. Per passare il ruolo a un altro giocatore, tocca la corona accanto al suo nome prima della partita e conferma con **Rendi host**. Se l'host esce dalla stanza, il ruolo passa da solo a un altro giocatore.
 
+### Arrendersi e proporre la patta
+
+I giochi lunghi, Scacchi, Dama, Board Rent, Gioco dell'Oca, Ludo, Scopa e Burraco, hanno due pulsanti in più online.
+
+- **Arrenditi** chiede conferma, poi perdi. In due vince l'altro giocatore. In Board Rent, Gioco dell'Oca e Ludo con più giocatori, gli altri continuano senza di te. In Scopa e Burraco la partita finisce e vincono gli avversari.
+- **Proponi la patta** (in Board Rent **Proponi patta**) lo chiede agli altri giocatori. In due deve accettare l'altro. In più di due serve più della metà dei giocatori ancora in gioco, contando anche te.
+
 ## Fine della partita
 
 Il risultato appare sopra il tavolo. Tocca la freccia per rimpicciolirlo e guardare il tavolo.
