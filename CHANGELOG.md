@@ -20,6 +20,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Fixed
 
 - **Game of the Goose**: when a pawn lands on a square that moves it again, such as a **Goose**, a **Bridge** or a ladder, it now stops there for a moment, with the square lit up and its rule next to the dice.
+- **DrawPass**: it is no longer under **Logic**. You still find it under **Casual**.
 
 ## [0.14.0] - 2027-01-01
 

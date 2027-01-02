@@ -183,7 +183,7 @@ export const CATEGORY: Record<GameId | SoloGameId, readonly [GameCategory, ...Ga
   blocks: ['puzzle', 'arcade'],
   blockpuzzle: ['puzzle'],
   memory: ['puzzle', 'arcade', 'quick'],
-  hangman: ['words', 'quick'],
+  hangman: ['words', 'puzzle', 'quick'],
   drawpass: ['party', 'words'],
   papersecrets: ['party'],
   snake: ['arcade'],
