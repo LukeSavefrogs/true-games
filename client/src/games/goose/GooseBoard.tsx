@@ -217,7 +217,10 @@ export function GooseBoard({ state, shown, stop, active, colorOf, labels }: Prop
     sq.kind === 'ladder' && sq.to > Number(from) ? [{ from: gooseCenter(Number(from)), to: gooseCenter(sq.to) }] : [],
   );
   const groups = new Map<number, number[]>();
-  shown.forEach((sq, i) => groups.set(sq, [...(groups.get(sq) ?? []), i]));
+  // Who resigned has no pawn on the board.
+  shown.forEach((sq, i) => {
+    if (!state.out?.[i]) groups.set(sq, [...(groups.get(sq) ?? []), i]);
+  });
   const island = GOOSE_ISLAND;
   const ix = island.x + island.w / 2;
 
@@ -312,6 +315,7 @@ export function GooseBoard({ state, shown, stop, active, colorOf, labels }: Prop
           </text>
         </g>
         {shown.map((sq, i) => {
+          if (state.out?.[i]) return null;
           const group = groups.get(sq)!;
           const [dx, dy] = OFFSETS[Math.min(group.length, 4)][group.indexOf(i)];
           const [x, y] = gooseCenter(sq);

@@ -487,6 +487,7 @@ msgstr "No game in progress"
 #: ../shared/src/games/domino.ts
 #: ../shared/src/games/drawpass-guess.ts
 #: ../shared/src/games/drawpass.ts
+#: ../shared/src/games/earlyEnd.ts
 #: ../shared/src/games/farkle.ts
 #: ../shared/src/games/fivedice.ts
 #: ../shared/src/games/goose.ts
@@ -832,6 +833,7 @@ msgstr "Watercolor"
 #: ../shared/src/games/domino.ts
 #: ../shared/src/games/drawpass-guess.ts
 #: ../shared/src/games/drawpass.ts
+#: ../shared/src/games/earlyEnd.ts
 #: ../shared/src/games/farkle.ts
 #: ../shared/src/games/fivedice.ts
 #: ../shared/src/games/goose.ts
@@ -3049,6 +3051,7 @@ msgstr "Choose the mortgages to lift"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent.ts
+#: ../shared/src/games/earlyEnd.ts
 #: ../shared/src/games/habanero.ts
 msgid "You're out of the game"
 msgstr "You're out of the game"
@@ -3403,6 +3406,7 @@ msgstr "You already offered a draw"
 #. js-lingui-explicit-id
 #: ../shared/src/games/checkers.ts
 #: ../shared/src/games/chess.ts
+#: ../shared/src/games/earlyEnd.ts
 msgid "No draw offer"
 msgstr "No draw offer"
 
@@ -3776,6 +3780,16 @@ msgstr "Look at the drawing first"
 #: ../shared/src/games/drawpass.ts
 msgid "Macaron needs at least 3 players"
 msgstr "Macaron needs at least 3 players"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/earlyEnd.ts
+msgid "A draw has already been offered"
+msgstr "A draw has already been offered"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/earlyEnd.ts
+msgid "You offered a draw recently: play a few more moves"
+msgstr "You offered a draw recently: play a few more moves"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/farkle.ts
@@ -5276,6 +5290,68 @@ msgstr "Close"
 msgid "Discord server"
 msgstr "Discord server"
 
+#: src/components/EarlyEnd.tsx
+#: src/games/boardrent/BoardRentTable.tsx
+#: src/games/checkers/CheckersTable.tsx
+#: src/games/chess/ChessTable.tsx
+msgid "{name} offers a draw"
+msgstr "{name} offers a draw"
+
+#: src/components/EarlyEnd.tsx
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "You offered a draw"
+msgstr "You offered a draw"
+
+#: src/components/EarlyEnd.tsx
+#: src/components/InviteToasts.tsx
+#: src/games/boardrent/BoardRentTable.tsx
+#: src/games/checkers/CheckersTable.tsx
+#: src/games/chess/ChessTable.tsx
+#: src/pages/FriendsPage.tsx
+msgid "Accept"
+msgstr "Accept"
+
+#: src/components/EarlyEnd.tsx
+#: src/components/InviteToasts.tsx
+#: src/games/boardrent/BoardRentTable.tsx
+#: src/games/checkers/CheckersTable.tsx
+#: src/games/chess/ChessTable.tsx
+#: src/pages/FriendsPage.tsx
+#: src/pages/UserPage.tsx
+msgid "Decline"
+msgstr "Decline"
+
+#: src/components/EarlyEnd.tsx
+msgid "You resigned: you can keep watching, or leave the room."
+msgstr "You resigned: you can keep watching, or leave the room."
+
+#: src/components/EarlyEnd.tsx
+msgid "You offered a draw recently: play a few more moves"
+msgstr "You offered a draw recently: play a few more moves"
+
+#: src/components/EarlyEnd.tsx
+#: src/games/checkers/CheckersTable.tsx
+#: src/games/chess/ChessTable.tsx
+msgid "Offer a draw"
+msgstr "Offer a draw"
+
+#: src/components/EarlyEnd.tsx
+#: src/games/boardrent/BoardRentTable.tsx
+#: src/games/checkers/CheckersTable.tsx
+#: src/games/chess/ChessTable.tsx
+msgid "Resign"
+msgstr "Resign"
+
+#: src/components/EarlyEnd.tsx
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "Do you really want to resign? The game ends and your opponents win."
+msgstr "Do you really want to resign? The game ends and your opponents win."
+
+#: src/components/EarlyEnd.tsx
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "Do you really want to resign? You lose, and the others go on without you."
+msgstr "Do you really want to resign? You lose, and the others go on without you."
+
 #: src/components/EndScreen.tsx
 msgid "Show the result"
 msgstr "Show the result"
@@ -5498,23 +5574,6 @@ msgstr "{name} challenges you to {game}"
 #: src/components/MissionToast.tsx
 msgid "Finish the game in progress first"
 msgstr "Finish the game in progress first"
-
-#: src/components/InviteToasts.tsx
-#: src/games/boardrent/BoardRentTable.tsx
-#: src/games/checkers/CheckersTable.tsx
-#: src/games/chess/ChessTable.tsx
-#: src/pages/FriendsPage.tsx
-msgid "Accept"
-msgstr "Accept"
-
-#: src/components/InviteToasts.tsx
-#: src/games/boardrent/BoardRentTable.tsx
-#: src/games/checkers/CheckersTable.tsx
-#: src/games/chess/ChessTable.tsx
-#: src/pages/FriendsPage.tsx
-#: src/pages/UserPage.tsx
-msgid "Decline"
-msgstr "Decline"
 
 #: src/components/InviteToasts.tsx
 msgid "{name} declined the invite"
@@ -8008,8 +8067,8 @@ msgid "The last player who hasn't gone bankrupt wins."
 msgstr "The last player who hasn't gone bankrupt wins."
 
 #: src/games/boardrent/BoardRentRules.tsx
-msgid "With “Offer a draw” you ask the others to end the game in a tie: it ends only if everyone accepts. After each offer you wait {gap} turns before making another one."
-msgstr "With “Offer a draw” you ask the others to end the game in a tie: it ends only if everyone accepts. After each offer you wait {gap} turns before making another one."
+msgid "With “Offer a draw” you ask the others to end the game in a tie: it ends if more than half of the players agree, you included. After each offer you wait {gap} turns before making another one."
+msgstr "With “Offer a draw” you ask the others to end the game in a tie: it ends if more than half of the players agree, you included. After each offer you wait {gap} turns before making another one."
 
 #: src/games/boardrent/BoardRentTable.tsx
 msgid "Out"
@@ -8093,8 +8152,8 @@ msgid "What happened ({n})"
 msgstr "What happened ({n})"
 
 #: src/games/boardrent/BoardRentTable.tsx
-msgid "Offer a draw to the others? If everyone accepts, the game ends with no winner."
-msgstr "Offer a draw to the others? If everyone accepts, the game ends with no winner."
+msgid "Offer a draw to the others? If most players agree, the game ends with no winner."
+msgstr "Offer a draw to the others? If most players agree, the game ends with no winner."
 
 #: src/games/boardrent/BoardRentTable.tsx
 msgctxt "boardrent"
@@ -8295,22 +8354,12 @@ msgid "Colour"
 msgstr "Colour"
 
 #: src/games/boardrent/BoardRentTable.tsx
-#: src/games/checkers/CheckersTable.tsx
-#: src/games/chess/ChessTable.tsx
-msgid "{name} offers a draw"
-msgstr "{name} offers a draw"
-
-#: src/games/boardrent/BoardRentTable.tsx
-msgid "You offered a draw"
-msgstr "You offered a draw"
-
-#: src/games/boardrent/BoardRentTable.tsx
 msgid "Waiting for {names} to answer…"
 msgstr "Waiting for {names} to answer…"
 
 #: src/games/boardrent/BoardRentTable.tsx
-msgid "Accept the draw? If everyone accepts, the game ends with no winner."
-msgstr "Accept the draw? If everyone accepts, the game ends with no winner."
+msgid "Accept the draw? If most players agree, the game ends with no winner."
+msgstr "Accept the draw? If most players agree, the game ends with no winner."
 
 #: src/games/boardrent/log.ts
 msgid "{name}: dice {a}+{b}, to {square}"
@@ -8385,6 +8434,10 @@ msgid "{name}: bankrupt!"
 msgstr "{name}: bankrupt!"
 
 #: src/games/boardrent/log.ts
+msgid "{name}: resigns"
+msgstr "{name}: resigns"
+
+#: src/games/boardrent/log.ts
 msgid "{name}: time's up"
 msgstr "{name}: time's up"
 
@@ -8401,8 +8454,8 @@ msgid "{name}: offers a draw"
 msgstr "{name}: offers a draw"
 
 #: src/games/boardrent/log.ts
-msgid "Draw accepted by everyone"
-msgstr "Draw accepted by everyone"
+msgid "Draw accepted: the game is over"
+msgstr "Draw accepted: the game is over"
 
 #: src/games/boardrent/log.ts
 msgid "Everyone has completed the first lap: rents now at {times}!"
@@ -10459,6 +10512,11 @@ msgid "Draw: same position three times"
 msgstr "Draw: same position three times"
 
 #: src/games/checkers/CheckersTable.tsx
+#: src/games/chess/ChessTable.tsx
+msgid "{name} resigns"
+msgstr "{name} resigns"
+
+#: src/games/checkers/CheckersTable.tsx
 msgid "Draw: too many moves without captures or men moved"
 msgstr "Draw: too many moves without captures or men moved"
 
@@ -10480,9 +10538,13 @@ msgid "Time for the move"
 msgstr "Time for the move"
 
 #: src/games/checkers/CheckersTable.tsx
+msgid "Resign?"
+msgstr "Resign?"
+
+#: src/games/checkers/CheckersTable.tsx
 #: src/games/chess/ChessTable.tsx
-msgid "Offer a draw"
-msgstr "Offer a draw"
+msgid "If you resign, {name} wins."
+msgstr "If you resign, {name} wins."
 
 #: src/games/chess/ChessBoard.tsx
 msgid "Chessboard"
@@ -10673,24 +10735,12 @@ msgid "Time's up, but the opponent can't checkmate: draw"
 msgstr "Time's up, but the opponent can't checkmate: draw"
 
 #: src/games/chess/ChessTable.tsx
-msgid "{name} resigns"
-msgstr "{name} resigns"
-
-#: src/games/chess/ChessTable.tsx
 msgid "Captured pieces"
 msgstr "Captured pieces"
 
 #: src/games/chess/ChessTable.tsx
-msgid "Resign"
-msgstr "Resign"
-
-#: src/games/chess/ChessTable.tsx
 msgid "Moves played ({n})"
 msgstr "Moves played ({n})"
-
-#: src/games/chess/ChessTable.tsx
-msgid "If you resign, {name} wins."
-msgstr "If you resign, {name} wins."
 
 #: src/games/chess/pieces.tsx
 msgid "white king"
@@ -12185,6 +12235,14 @@ msgstr "Finish!"
 #: src/games/goose/GooseTable.tsx
 msgid "{square}: {name} is free"
 msgstr "{square}: {name} is free"
+
+#: src/games/goose/GooseTable.tsx
+#: src/games/ludo/LudoTable.tsx
+#: src/games/rubamazzo/RubamazzoTable.tsx
+#: src/games/tictactoe/TicTacToeLocal.tsx
+#: src/pages/WatchPage.tsx
+msgid "It's a draw!"
+msgstr "It's a draw!"
 
 #: src/games/goose/GooseTable.tsx
 msgid "You rolled {total}"
@@ -14576,12 +14634,6 @@ msgid "{name} leaves the {card} on the table"
 msgstr "{name} leaves the {card} on the table"
 
 #: src/games/rubamazzo/RubamazzoTable.tsx
-#: src/games/tictactoe/TicTacToeLocal.tsx
-#: src/pages/WatchPage.tsx
-msgid "It's a draw!"
-msgstr "It's a draw!"
-
-#: src/games/rubamazzo/RubamazzoTable.tsx
 msgid "You won with {n} cards!"
 msgstr "You won with {n} cards!"
 
@@ -16657,6 +16709,10 @@ msgstr "Connecting to the room…"
 #: src/pages/RoomPage.tsx
 msgid "{pts, plural, one {+# point} other {+# points}}"
 msgstr "{pts, plural, one {+# point} other {+# points}}"
+
+#: src/pages/RoomPage.tsx
+msgid "The others agreed to a draw"
+msgstr "The others agreed to a draw"
 
 #. placeholder {0}: w.length
 #: src/pages/RoomPage.tsx

@@ -1,6 +1,6 @@
 import { t, ph } from '@lingui/core/macro';
-import type { GooseEffect, GooseMove, GooseState, PlayerId } from '@veroplay/shared';
-import { Bird, Hourglass, PartyPopper } from 'lucide-react';
+import { gooseOver, type GooseEffect, type GooseMove, type GooseState, type PlayerId } from '@veroplay/shared';
+import { Bird, Handshake, Hourglass, PartyPopper } from 'lucide-react';
 import { useEffect, type ReactNode } from 'react';
 import { playSound } from '../../audio';
 import { Seats } from '../../components/Seats';
@@ -44,7 +44,8 @@ export function GooseTable({ state, name, controls, you, onMove, onBusy }: Props
 
   const nameOf = (i: number) => name(state.players[i]);
   const isYou = (i: number) => state.players[i] === you;
-  const current = state.winner === null ? state.players[state.turn] : null;
+  const over = gooseOver(state);
+  const current = over ? null : state.players[state.turn];
   const mine = current !== null && controls(current);
   const colorOf = (id: PlayerId) => `var(--goose-${state.players.indexOf(id)})`;
   const last = state.last;
@@ -54,6 +55,12 @@ export function GooseTable({ state, name, controls, you, onMove, onBusy }: Props
     status = (
       <>
         {isYou(state.winner) ? t`You won!` : t`${ph({ name: nameOf(state.winner) })} wins!`} <PartyPopper size={20} />
+      </>
+    );
+  } else if (state.draw && !busy) {
+    status = (
+      <>
+        {t`It's a draw!`} <Handshake size={20} />
       </>
     );
   } else if (rolling) {
@@ -89,7 +96,7 @@ export function GooseTable({ state, name, controls, you, onMove, onBusy }: Props
 
   const dice = rolling ? tumble : (last?.dice ?? [1, 1]);
   const canRoll = mine && !busy;
-  const active = state.winner === null && !busy ? state.turn : busy && last ? last.player : null;
+  const active = !over && !busy ? state.turn : busy && last ? last.player : null;
 
   return (
     <>
@@ -97,7 +104,8 @@ export function GooseTable({ state, name, controls, you, onMove, onBusy }: Props
         seats={state.players.map((id, i) => ({
           id,
           color: colorOf(id),
-          active: i === state.turn && state.winner === null,
+          active: i === state.turn && !over,
+          out: state.out?.[i],
           won: i === state.winner && !busy,
           value: (
             <>
@@ -130,7 +138,7 @@ export function GooseTable({ state, name, controls, you, onMove, onBusy }: Props
           />
         </div>
         <div className="goose-controls card">
-          <p className={`status with-icon ${state.winner !== null && !busy ? 'done' : ''}`}>{status}</p>
+          <p className={`status with-icon ${over && !busy ? 'done' : ''}`}>{status}</p>
           <p className="goose-note" aria-live="polite">
             {notes.join(' · ')}
           </p>

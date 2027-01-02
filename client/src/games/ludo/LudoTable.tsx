@@ -1,6 +1,6 @@
 import { t, ph } from '@lingui/core/macro';
-import { ludoLegalTokens, type LudoMove, type LudoState, type PlayerId } from '@veroplay/shared';
-import { CircleDot, House, PartyPopper, Swords } from 'lucide-react';
+import { ludoLegalTokens, ludoOver, type LudoMove, type LudoState, type PlayerId } from '@veroplay/shared';
+import { CircleDot, Handshake, House, PartyPopper, Swords } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Seats } from '../../components/Seats';
 import { TurnBanner } from '../../components/TurnBanner';
@@ -28,7 +28,8 @@ export function LudoTable({ state, name, controls, you, onMove, onBusy }: Props)
   useReportBusy(busy, onBusy);
   // The winner is told once the last pawn is home.
   const ending = state.winner !== null && busy;
-  const current = state.winner === null ? state.players[state.turn] : null;
+  const over = ludoOver(state);
+  const current = over ? null : state.players[state.turn];
   const mine = current !== null && controls(current);
   const movable = mine && !rolling ? ludoLegalTokens(state) : [];
   const isYou = (i: number) => state.players[i] === you;
@@ -89,6 +90,12 @@ export function LudoTable({ state, name, controls, you, onMove, onBusy }: Props)
         <PartyPopper size={20} />
       </>
     );
+  } else if (state.draw && !busy) {
+    status = (
+      <>
+        {t`It's a draw!`} <Handshake size={20} />
+      </>
+    );
   } else if (rolling) {
     status = t`The die is rolling…`;
   } else if (ending) {
@@ -116,7 +123,8 @@ export function LudoTable({ state, name, controls, you, onMove, onBusy }: Props)
         seats={state.players.map((id, i) => ({
           id,
           color: colorOf(id),
-          active: i === state.turn && state.winner === null,
+          active: i === state.turn && !over,
+          out: state.out?.[i],
           won: i === state.winner && !ending,
           value: `${tokens[i].filter((p) => p === 56).length}/4`,
           valueLabel: t`Pawns home`,
@@ -125,7 +133,7 @@ export function LudoTable({ state, name, controls, you, onMove, onBusy }: Props)
         you={you}
       />
       <div className="ludo-play">
-        <p className={`status with-icon ${state.winner !== null && !ending ? 'done' : ''}`}>{status}</p>
+        <p className={`status with-icon ${over && !ending ? 'done' : ''}`}>{status}</p>
         <p className="ludo-note with-icon">{note}</p>
         <div className="turn-halo" style={{ ['--turn-color' as string]: current ? colorOf(current) : undefined }}>
           <LudoBoard

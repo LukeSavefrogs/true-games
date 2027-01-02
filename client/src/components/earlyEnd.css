@@ -1,0 +1,30 @@
+.early-end {
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  text-align: center;
+}
+
+.draw-offer {
+  position: sticky;
+  top: 0.5rem;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  padding: 0.45rem 0.8rem;
+  border-radius: 12px;
+  font-weight: 600;
+  background: color-mix(in srgb, var(--lavender) 30%, var(--card));
+  border: 1px solid var(--line);
+}
+
+/* Below the bar of the game, where it is a row at the top (see gameBar.css). */
+@media (max-width: 559px), (orientation: portrait) {
+  .draw-offer {
+    top: 3.9rem;
+  }
+}

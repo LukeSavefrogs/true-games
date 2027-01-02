@@ -1,7 +1,7 @@
 import { Form } from '@base-ui/react/form';
 import { Trans } from '@lingui/react/macro';
 import { t, plural, ph } from '@lingui/core/macro';
-import { getGame, roomHasWinner, stillIn } from '@veroplay/shared';
+import { getGame, outcomeFor, roomHasWinner, stillIn } from '@veroplay/shared';
 import { ArrowLeft, Check, Share2, Tv } from 'lucide-react';
 import { useEffect, useLayoutEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
@@ -13,6 +13,7 @@ import { GameLength } from '../components/GameClock';
 import { GameOptionsForm } from '../components/GameOptionsForm';
 import { LeaveGameDialog } from '../components/LeaveGameDialog';
 import { NameForm } from '../components/NameForm';
+import { DrawOfferNotice, EarlyEndActions } from '../components/EarlyEnd';
 import { EndScreen } from '../components/EndScreen';
 import { useEndShown } from '../components/useEndShown';
 import { RematchStatus } from '../components/RematchStatus';
@@ -268,17 +269,19 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
     const w = room.result.winners;
     const pts = room.awarded?.[me];
     const earned = pts === undefined ? '' : plural(pts, { one: '+# point', other: '+# points' });
-    const outcome = w.length === 0 ? 'draw' : w.includes(me) ? 'win' : 'loss';
+    const outcome = outcomeFor(room.result, me);
     const playedMs = game?.playedMs?.(room.state) ?? null;
     const summary =
       outcome !== 'loss' ? (
         earned
       ) : (
         <>
-          {plural(w.length, {
-            one: `${ph({ names: listNames(w.map(playerName)) })} won`,
-            other: `${ph({ names: listNames(w.map(playerName)) })} won`,
-          })}
+          {w.length === 0
+            ? t`The others agreed to a draw`
+            : plural(w.length, {
+                one: `${ph({ names: listNames(w.map(playerName)) })} won`,
+                other: `${ph({ names: listNames(w.map(playerName)) })} won`,
+              })}
           {pts ? ` · ${earned}` : ''}
         </>
       );
@@ -452,6 +455,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
           // Offline or stalling, moves are dropped: the board says so and takes no taps.
           <WindowLock value={offline}>
             <div className={offline ? 'room-game offline' : 'room-game'} inert={offline}>
+              <DrawOfferNotice room={room} me={me} name={playerName} sendMove={sendMove} />
               <game.Online
                 room={room.gone.length ? { ...room, players: [...room.players, ...room.gone] } : room}
                 me={me}
@@ -459,6 +463,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
                 streamMove={streamMove}
                 onBusy={onBusy}
               />
+              <EarlyEndActions room={room} me={me} sendMove={sendMove} />
             </div>
           </WindowLock>
         )}

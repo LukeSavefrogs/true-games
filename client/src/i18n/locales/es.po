@@ -487,6 +487,7 @@ msgstr "No hay ninguna partida en curso"
 #: ../shared/src/games/domino.ts
 #: ../shared/src/games/drawpass-guess.ts
 #: ../shared/src/games/drawpass.ts
+#: ../shared/src/games/earlyEnd.ts
 #: ../shared/src/games/farkle.ts
 #: ../shared/src/games/fivedice.ts
 #: ../shared/src/games/goose.ts
@@ -832,6 +833,7 @@ msgstr "Acuarela"
 #: ../shared/src/games/domino.ts
 #: ../shared/src/games/drawpass-guess.ts
 #: ../shared/src/games/drawpass.ts
+#: ../shared/src/games/earlyEnd.ts
 #: ../shared/src/games/farkle.ts
 #: ../shared/src/games/fivedice.ts
 #: ../shared/src/games/goose.ts
@@ -3049,6 +3051,7 @@ msgstr "Elige las hipotecas que quieres levantar"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent.ts
+#: ../shared/src/games/earlyEnd.ts
 #: ../shared/src/games/habanero.ts
 msgid "You're out of the game"
 msgstr "Estás fuera de la partida"
@@ -3403,6 +3406,7 @@ msgstr "Ya has ofrecido tablas"
 #. js-lingui-explicit-id
 #: ../shared/src/games/checkers.ts
 #: ../shared/src/games/chess.ts
+#: ../shared/src/games/earlyEnd.ts
 msgid "No draw offer"
 msgstr "No hay oferta de tablas"
 
@@ -3776,6 +3780,16 @@ msgstr "Primero mira el dibujo"
 #: ../shared/src/games/drawpass.ts
 msgid "Macaron needs at least 3 players"
 msgstr "Para Macaron se necesitan al menos 3 jugadores"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/earlyEnd.ts
+msgid "A draw has already been offered"
+msgstr "Ya se han ofrecido tablas"
+
+#. js-lingui-explicit-id
+#: ../shared/src/games/earlyEnd.ts
+msgid "You offered a draw recently: play a few more moves"
+msgstr "Has ofrecido tablas hace poco: haz unas jugadas más"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/farkle.ts
@@ -5276,6 +5290,68 @@ msgstr "Cerrar"
 msgid "Discord server"
 msgstr "Servidor de Discord"
 
+#: src/components/EarlyEnd.tsx
+#: src/games/boardrent/BoardRentTable.tsx
+#: src/games/checkers/CheckersTable.tsx
+#: src/games/chess/ChessTable.tsx
+msgid "{name} offers a draw"
+msgstr "{name} ofrece tablas"
+
+#: src/components/EarlyEnd.tsx
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "You offered a draw"
+msgstr "Has propuesto tablas"
+
+#: src/components/EarlyEnd.tsx
+#: src/components/InviteToasts.tsx
+#: src/games/boardrent/BoardRentTable.tsx
+#: src/games/checkers/CheckersTable.tsx
+#: src/games/chess/ChessTable.tsx
+#: src/pages/FriendsPage.tsx
+msgid "Accept"
+msgstr "Aceptar"
+
+#: src/components/EarlyEnd.tsx
+#: src/components/InviteToasts.tsx
+#: src/games/boardrent/BoardRentTable.tsx
+#: src/games/checkers/CheckersTable.tsx
+#: src/games/chess/ChessTable.tsx
+#: src/pages/FriendsPage.tsx
+#: src/pages/UserPage.tsx
+msgid "Decline"
+msgstr "Rechazar"
+
+#: src/components/EarlyEnd.tsx
+msgid "You resigned: you can keep watching, or leave the room."
+msgstr "Te has rendido: puedes seguir mirando o salir de la sala."
+
+#: src/components/EarlyEnd.tsx
+msgid "You offered a draw recently: play a few more moves"
+msgstr "Has ofrecido tablas hace poco: haz unas jugadas más"
+
+#: src/components/EarlyEnd.tsx
+#: src/games/checkers/CheckersTable.tsx
+#: src/games/chess/ChessTable.tsx
+msgid "Offer a draw"
+msgstr "Ofrecer tablas"
+
+#: src/components/EarlyEnd.tsx
+#: src/games/boardrent/BoardRentTable.tsx
+#: src/games/checkers/CheckersTable.tsx
+#: src/games/chess/ChessTable.tsx
+msgid "Resign"
+msgstr "Rendirse"
+
+#: src/components/EarlyEnd.tsx
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "Do you really want to resign? The game ends and your opponents win."
+msgstr "¿Seguro que quieres rendirte? La partida termina y ganan tus rivales."
+
+#: src/components/EarlyEnd.tsx
+#: src/games/boardrent/BoardRentTable.tsx
+msgid "Do you really want to resign? You lose, and the others go on without you."
+msgstr "¿Seguro que quieres rendirte? Pierdes, y los demás siguen sin ti."
+
 #: src/components/EndScreen.tsx
 msgid "Show the result"
 msgstr "Mostrar el resultado"
@@ -5498,23 +5574,6 @@ msgstr "{name} te desafía a {game}"
 #: src/components/MissionToast.tsx
 msgid "Finish the game in progress first"
 msgstr "Termina primero la partida en curso"
-
-#: src/components/InviteToasts.tsx
-#: src/games/boardrent/BoardRentTable.tsx
-#: src/games/checkers/CheckersTable.tsx
-#: src/games/chess/ChessTable.tsx
-#: src/pages/FriendsPage.tsx
-msgid "Accept"
-msgstr "Aceptar"
-
-#: src/components/InviteToasts.tsx
-#: src/games/boardrent/BoardRentTable.tsx
-#: src/games/checkers/CheckersTable.tsx
-#: src/games/chess/ChessTable.tsx
-#: src/pages/FriendsPage.tsx
-#: src/pages/UserPage.tsx
-msgid "Decline"
-msgstr "Rechazar"
 
 #: src/components/InviteToasts.tsx
 msgid "{name} declined the invite"
@@ -8008,8 +8067,8 @@ msgid "The last player who hasn't gone bankrupt wins."
 msgstr "Gana el último jugador que no ha caído en bancarrota."
 
 #: src/games/boardrent/BoardRentRules.tsx
-msgid "With “Offer a draw” you ask the others to end the game in a tie: it ends only if everyone accepts. After each offer you wait {gap} turns before making another one."
-msgstr "Con «Proponer tablas» pides a los demás terminar la partida en empate: termina solo si todos aceptan. Tras cada propuesta esperas {gap} turnos antes de hacer otra."
+msgid "With “Offer a draw” you ask the others to end the game in a tie: it ends if more than half of the players agree, you included. After each offer you wait {gap} turns before making another one."
+msgstr "Con «Proponer tablas» pides a los demás terminar la partida en empate: termina si está de acuerdo más de la mitad de los jugadores, contándote a ti. Tras cada propuesta esperas {gap} turnos antes de hacer otra."
 
 #: src/games/boardrent/BoardRentTable.tsx
 msgid "Out"
@@ -8093,8 +8152,8 @@ msgid "What happened ({n})"
 msgstr "Qué ha pasado ({n})"
 
 #: src/games/boardrent/BoardRentTable.tsx
-msgid "Offer a draw to the others? If everyone accepts, the game ends with no winner."
-msgstr "¿Proponer tablas a los demás? Si todos aceptan, la partida termina sin ganador."
+msgid "Offer a draw to the others? If most players agree, the game ends with no winner."
+msgstr "¿Proponer tablas a los demás? Si la mayoría está de acuerdo, la partida termina sin ganador."
 
 #: src/games/boardrent/BoardRentTable.tsx
 msgctxt "boardrent"
@@ -8295,22 +8354,12 @@ msgid "Colour"
 msgstr "Color"
 
 #: src/games/boardrent/BoardRentTable.tsx
-#: src/games/checkers/CheckersTable.tsx
-#: src/games/chess/ChessTable.tsx
-msgid "{name} offers a draw"
-msgstr "{name} ofrece tablas"
-
-#: src/games/boardrent/BoardRentTable.tsx
-msgid "You offered a draw"
-msgstr "Has propuesto tablas"
-
-#: src/games/boardrent/BoardRentTable.tsx
 msgid "Waiting for {names} to answer…"
 msgstr "Esperando la respuesta de {names}…"
 
 #: src/games/boardrent/BoardRentTable.tsx
-msgid "Accept the draw? If everyone accepts, the game ends with no winner."
-msgstr "¿Aceptar las tablas? Si todos aceptan, la partida termina sin ganador."
+msgid "Accept the draw? If most players agree, the game ends with no winner."
+msgstr "¿Aceptar las tablas? Si la mayoría está de acuerdo, la partida termina sin ganador."
 
 #: src/games/boardrent/log.ts
 msgid "{name}: dice {a}+{b}, to {square}"
@@ -8385,6 +8434,10 @@ msgid "{name}: bankrupt!"
 msgstr "{name}: ¡bancarrota!"
 
 #: src/games/boardrent/log.ts
+msgid "{name}: resigns"
+msgstr "{name}: se rinde"
+
+#: src/games/boardrent/log.ts
 msgid "{name}: time's up"
 msgstr "{name}: tiempo agotado"
 
@@ -8401,8 +8454,8 @@ msgid "{name}: offers a draw"
 msgstr "{name}: propone tablas"
 
 #: src/games/boardrent/log.ts
-msgid "Draw accepted by everyone"
-msgstr "Tablas aceptadas por todos"
+msgid "Draw accepted: the game is over"
+msgstr "Tablas aceptadas: la partida ha terminado"
 
 #: src/games/boardrent/log.ts
 msgid "Everyone has completed the first lap: rents now at {times}!"
@@ -10459,6 +10512,11 @@ msgid "Draw: same position three times"
 msgstr "Tablas: misma posición repetida tres veces"
 
 #: src/games/checkers/CheckersTable.tsx
+#: src/games/chess/ChessTable.tsx
+msgid "{name} resigns"
+msgstr "{name} se rinde"
+
+#: src/games/checkers/CheckersTable.tsx
 msgid "Draw: too many moves without captures or men moved"
 msgstr "Tablas: demasiadas jugadas sin capturas ni peones movidos"
 
@@ -10480,9 +10538,13 @@ msgid "Time for the move"
 msgstr "Tiempo para la jugada"
 
 #: src/games/checkers/CheckersTable.tsx
+msgid "Resign?"
+msgstr "¿Rendirse?"
+
+#: src/games/checkers/CheckersTable.tsx
 #: src/games/chess/ChessTable.tsx
-msgid "Offer a draw"
-msgstr "Ofrecer tablas"
+msgid "If you resign, {name} wins."
+msgstr "Si te rindes, la victoria es para {name}."
 
 #: src/games/chess/ChessBoard.tsx
 msgid "Chessboard"
@@ -10673,24 +10735,12 @@ msgid "Time's up, but the opponent can't checkmate: draw"
 msgstr "Tiempo agotado, pero el rival no puede dar jaque mate: tablas"
 
 #: src/games/chess/ChessTable.tsx
-msgid "{name} resigns"
-msgstr "{name} se rinde"
-
-#: src/games/chess/ChessTable.tsx
 msgid "Captured pieces"
 msgstr "Piezas capturadas"
 
 #: src/games/chess/ChessTable.tsx
-msgid "Resign"
-msgstr "Rendirse"
-
-#: src/games/chess/ChessTable.tsx
 msgid "Moves played ({n})"
 msgstr "Jugadas ({n})"
-
-#: src/games/chess/ChessTable.tsx
-msgid "If you resign, {name} wins."
-msgstr "Si te rindes, la victoria es para {name}."
 
 #: src/games/chess/pieces.tsx
 msgid "white king"
@@ -12185,6 +12235,14 @@ msgstr "¡Llegada!"
 #: src/games/goose/GooseTable.tsx
 msgid "{square}: {name} is free"
 msgstr "{square}: {name} queda libre"
+
+#: src/games/goose/GooseTable.tsx
+#: src/games/ludo/LudoTable.tsx
+#: src/games/rubamazzo/RubamazzoTable.tsx
+#: src/games/tictactoe/TicTacToeLocal.tsx
+#: src/pages/WatchPage.tsx
+msgid "It's a draw!"
+msgstr "¡Empate!"
 
 #: src/games/goose/GooseTable.tsx
 msgid "You rolled {total}"
@@ -14576,12 +14634,6 @@ msgid "{name} leaves the {card} on the table"
 msgstr "{name} deja el {card} en la mesa"
 
 #: src/games/rubamazzo/RubamazzoTable.tsx
-#: src/games/tictactoe/TicTacToeLocal.tsx
-#: src/pages/WatchPage.tsx
-msgid "It's a draw!"
-msgstr "¡Empate!"
-
-#: src/games/rubamazzo/RubamazzoTable.tsx
 msgid "You won with {n} cards!"
 msgstr "¡Has ganado con {n} cartas!"
 
@@ -16657,6 +16709,10 @@ msgstr "Conectando a la sala…"
 #: src/pages/RoomPage.tsx
 msgid "{pts, plural, one {+# point} other {+# points}}"
 msgstr "{pts, plural, one {+# punto} other {+# puntos}}"
+
+#: src/pages/RoomPage.tsx
+msgid "The others agreed to a draw"
+msgstr "Los demás han acordado tablas"
 
 #. placeholder {0}: w.length
 #: src/pages/RoomPage.tsx
