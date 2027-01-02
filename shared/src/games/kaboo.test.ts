@@ -104,7 +104,7 @@ describe('kaboo setup and peek', () => {
     expect(s.slots.map((h) => h.length)).toEqual([4, 4, 4, 4]);
     expect(s.discard).toHaveLength(1);
     expect(s.deck).toHaveLength(54 - 17);
-    expect(s.rules).toEqual({ length: '100', timer: 15, king: false });
+    expect(s.rules).toEqual({ length: '100', timer: 15, king: true });
     expect(s.phase).toBe('peek');
     expect(kaboo.currentPlayer(s)).toBeNull();
     expect(kaboo.deadline!(s)! - Date.now()).toBeLessThanOrEqual(KABOO_DEAL_MS + KABOO_PEEK_SECONDS * 1000);
@@ -233,9 +233,10 @@ describe('kaboo powers', () => {
     expect(t.turn).toBe(1);
   });
 
-  it('the black King variant is an option, off by default', () => {
-    expect(kaboo.setup(['a', 'b']).rules.king).toBe(false);
+  it('the black King variant is an option, on by default', () => {
+    expect(kaboo.setup(['a', 'b']).rules.king).toBe(true);
     expect(kaboo.setup(['a', 'b'], { king: 'look' }).rules.king).toBe(true);
+    expect(kaboo.setup(['a', 'b'], { king: 'none' }).rules.king).toBe(false);
   });
 
   it('the CPU uses the black King: it looks, then keeps or swaps', () => {

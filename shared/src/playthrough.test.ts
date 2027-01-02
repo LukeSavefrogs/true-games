@@ -124,7 +124,7 @@ const cases = [
   {
     game: kaboo,
     players: [2, 3, 4],
-    options: [{}, { length: '50' }, { king: 'look' }],
+    options: [{}, { length: '50' }, { king: 'none' }],
     cpu: (s: KabooState, p: PlayerId) => kabooCpuMove(s, p, s.hand % 2 ? 'easy' : 'hard'),
     cards: (s: KabooState) =>
       s.deck.length + s.discard.length + s.slots.flat().filter(Boolean).length + (s.drawn ? 1 : 0),
