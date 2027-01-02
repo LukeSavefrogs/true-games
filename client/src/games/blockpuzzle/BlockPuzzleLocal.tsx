@@ -36,11 +36,9 @@ import {
 } from './saved';
 import { Button } from '../../components/ui/Button';
 import { useEndShown } from '../../components/useEndShown';
-import { useOwnClock } from '../matchClock';
+import { usePlaySeconds, useOwnClock } from '../matchClock';
 import './blockpuzzle.css';
 
-/** Play time counts only this long after a move: a game left open isn't played. */
-const IDLE_MS = 30_000;
 /** How long the cleared blocks take to fade away. */
 const CLEAR_MS = 520;
 /** The board stays in sight for a moment before the end screen comes. */
@@ -155,7 +153,6 @@ function BlockPuzzleGame({ saved, size, onAgain, onSetup }: GameProps) {
   const board = useRef<HTMLDivElement>(null);
   const seconds = useRef(saved?.seconds ?? 0);
   useOwnClock(() => seconds.current);
-  const lastMove = useRef(0);
   // A new game replaces the saved one only from its first move, so opening
   // the page by mistake never loses anything.
   const moved = useRef(!!saved);
@@ -172,16 +169,13 @@ function BlockPuzzleGame({ saved, size, onAgain, onSetup }: GameProps) {
     store(SAVED_KEY, s.over ? null : JSON.stringify({ state: s, seconds: seconds.current } satisfies Saved));
   }
 
-  // The clock: one second at a time while playing, kept with the game.
-  useEffect(() => {
-    const timer = setInterval(() => {
-      const s = latest.current;
-      if (s.over || document.hidden || gameCovered() || Date.now() - lastMove.current > IDLE_MS) return;
-      seconds.current++;
-      if (seconds.current % 5 === 0) save(s);
-    }, 1000);
-    return () => clearInterval(timer);
-  }, []);
+  // The clock: from the first move, kept with the game.
+  usePlaySeconds(() => {
+    const s = latest.current;
+    if (!moved.current || s.over) return;
+    seconds.current++;
+    if (seconds.current % 5 === 0) save(s);
+  });
 
   // Ended from another tab (playing another game there): no more saves or reports.
   useEffect(() => {
@@ -211,7 +205,6 @@ function BlockPuzzleGame({ saved, size, onAgain, onSetup }: GameProps) {
     if (!move) return false;
     const next = move.state;
     moved.current = true;
-    lastMove.current = Date.now();
     setSelected(null);
     setHover(null);
     const key = Date.now();

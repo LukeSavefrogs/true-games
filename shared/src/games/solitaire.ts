@@ -471,7 +471,6 @@ export interface SolitaireState {
   draw: SolDraw;
   /** Minutes of the timed challenge, null for free time. */
   minutes: number | null;
-  startedAt: number;
   /** End of the timed challenge, or of the grace after a player got stuck (free time). */
   deadline: number | null;
   /** Indices of the winners when it's over (empty = draw). */
@@ -612,7 +611,6 @@ export function solitaireSetup(
     boards: [player(), player()],
     draw,
     minutes,
-    startedAt: now,
     deadline: minutes === null ? null : now + minutes * 60_000,
     winners: null,
     reason: null,

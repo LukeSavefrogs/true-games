@@ -21,11 +21,10 @@ import { LeaveGameDialog } from '../../components/LeaveGameDialog';
 import { tr } from '../../i18n';
 import { reportSolo } from '../../net/solo';
 import { SuspendedGuard } from '../../components/SuspendedGuard';
-import { gameCovered } from '../../components/dialogOpen';
 import { useEndShown } from '../../components/useEndShown';
 import { addStats, readSaved, readStats, SAVED_KEY, store, type Saved } from './saved';
 import { SolitaireTable } from './SolitaireTable';
-import { useOwnClock } from '../matchClock';
+import { usePlaySeconds, useOwnClock } from '../matchClock';
 import { Button } from '../../components/ui/Button';
 
 const DRAW_NAMES: Record<SolDraw, MessageDescriptor> = {
@@ -128,14 +127,7 @@ function SolitaireSoloGame({ draw, resume, onChange }: GameProps) {
   const latest = useRef(state);
   latest.current = state;
 
-  // Counts only the time the game is in sight.
-  useEffect(() => {
-    if (over) return;
-    const timer = setInterval(() => {
-      if (!document.hidden && !gameCovered()) seconds.current++;
-    }, 1000);
-    return () => clearInterval(timer);
-  }, [over]);
+  usePlaySeconds(() => void seconds.current++, !over);
 
   // Keeps the game on the device, to resume it; a finished one is dropped. A
   // new game replaces the saved one only from its first move.

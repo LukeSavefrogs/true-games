@@ -1,4 +1,5 @@
 import { useEffect, useRef, useSyncExternalStore } from 'react';
+import { gameCovered } from '../components/dialogOpen';
 import { useResultHeld } from '../components/heldResult';
 import { useGameOver, useIsTableHere } from '../net/localPlay';
 import { useSaved } from './saveLocal';
@@ -65,6 +66,22 @@ function useIn<T>(set: Set<() => T>, read: () => T) {
 
 /** The game on screen counts its play time by itself: `seconds` reads it. */
 export const useOwnClock = (seconds: () => number) => useIn(owns, seconds);
+
+/**
+ * Calls `tick` for every second played, for the games that count their own time: not while the tab is hidden, or a
+ * window or a menu is over the game. With `running` false it stops.
+ */
+export function usePlaySeconds(tick: () => void, running = true) {
+  const latest = useRef(tick);
+  latest.current = tick;
+  useEffect(() => {
+    if (!running) return;
+    const timer = setInterval(() => {
+      if (!document.hidden && !gameCovered()) latest.current();
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [running]);
+}
 
 /** The clock stands still while `paused` is true, for games that can be paused. */
 export const useClockPause = (paused: () => boolean) => useIn(pauses, paused);
