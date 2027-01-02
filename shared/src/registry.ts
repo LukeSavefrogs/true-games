@@ -8,6 +8,7 @@ import { farkle } from './games/farkle';
 import { fivedice } from './games/fivedice';
 import { habanero } from './games/habanero';
 import { briscola } from './games/briscola';
+import { cribbage } from './games/cribbage';
 import { domino } from './games/domino';
 import { drawpass } from './games/drawpass';
 import { burraco } from './games/burraco';
@@ -57,6 +58,7 @@ export const games = {
   boardrent,
   papersecrets,
   tennis,
+  cribbage,
 } satisfies Record<string, TurnBasedGame<any, any>>;
 import { scartino } from './games/scartino';
 
@@ -140,6 +142,7 @@ export const ADDED_AT: Record<GameId | SoloGameId, string> = {
   boardrent: '2026-12-19T15:04:20+01:00',
   papersecrets: '2026-12-21T11:51:47+01:00',
   tennis: '2026-12-27T18:59:59+01:00',
+  cribbage: '2027-01-02T12:00:00+01:00',
 };
 
 /** Kinds of games, to browse the catalog by category. */
@@ -165,6 +168,7 @@ export const CATEGORY: Record<GameId | SoloGameId, readonly [GameCategory, ...Ga
   kaboo: ['cards'],
   habanero: ['cards'],
   burraco: ['cards', 'strategy'],
+  cribbage: ['cards', 'strategy'],
   solitaire: ['cards', 'puzzle'],
   ludo: ['board', 'dice'],
   goose: ['board', 'dice'],

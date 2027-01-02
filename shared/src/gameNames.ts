@@ -24,6 +24,7 @@ export const GAME_NAMES: Record<GameId | SoloGameId, string> = {
   solitaire: 'Solitaire',
   checkers: 'Italian Checkers',
   burraco: 'Burraco',
+  cribbage: 'Cribbage',
   chess: 'Chess',
   goose: 'Game of the Goose',
   sudoku: 'Sudoku',

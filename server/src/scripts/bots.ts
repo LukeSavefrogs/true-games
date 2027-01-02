@@ -23,6 +23,8 @@ import {
   checkersCpuMove,
   type CheckersSide,
   type CheckersView,
+  cribbageCpuMove,
+  type CribbageView,
   dominoCpuMove,
   type DominoView,
   farkleCpuMove,
@@ -97,6 +99,11 @@ const TOGETHER: Partial<Record<GameId, Cpu<unknown>>> = {
   battleship: cpu<BattleshipView>((s, seat) => {
     if (s.placing) return s.seas[seat].ready ? null : { place: battleshipRandomPlacements(s.land) };
     return s.turn === seat ? { fire: battleshipCpuShot(s.seas[1 - seat], s.land) } : null;
+  }),
+  cribbage: cpu<CribbageView>((s, seat) => {
+    if (s.phase === 'discard') return s.discarded[seat] ? null : cribbageCpuMove(s);
+    if (s.phase === 'show') return s.ready[seat] ? null : { type: 'ready' };
+    return s.phase === 'play' && s.turn === seat ? cribbageCpuMove(s) : null;
   }),
   boardrent: cpu<BoardRentState>((s, seat, me) => {
     if (s.phase === 'pick') return s.ready?.[seat] ? null : { type: 'ready' };

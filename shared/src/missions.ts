@@ -113,6 +113,7 @@ export const GAME_PACE: Record<
   goose: { typicalSeconds: 3 * 60, fastSeconds: 2 * 60 },
   briscola: { typicalSeconds: 7 * 60, fastSeconds: 4 * 60 },
   domino: { typicalSeconds: 8 * 60, fastSeconds: 5 * 60, challengeRules: { length: ['50', '100'] } },
+  cribbage: { typicalSeconds: 15 * 60, fastSeconds: 9 * 60, challengeRules: { target: ['121'] } },
   rubamazzo: { typicalSeconds: 6 * 60, fastSeconds: 4 * 60 },
   scartino: { typicalSeconds: 6 * 60, fastSeconds: 3 * 60 },
   scopa: { typicalSeconds: 18 * 60, fastSeconds: 11 * 60, challengeRules: { mode: ['target'] } },
