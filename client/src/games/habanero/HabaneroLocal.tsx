@@ -22,7 +22,9 @@ import { FLIGHT, HABANERO } from '../../components/cards/timing';
 import { CPU_THINK_MS, varyCpuPause } from '../cpuTiming';
 import { SaveScope, useCountOnce, useSaved } from '../saveLocal';
 import type { LocalMode } from '..';
+import { useFreeTableHere } from '../../net/localPlay';
 import { LocalEnd } from '../../components/EndScreen';
+import { useHoldResult } from '../../components/heldResult';
 import { useHeld } from '../../components/useEndShown';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { tr } from '../../i18n';
@@ -89,6 +91,7 @@ const isCpu = (id: PlayerId) => id.startsWith('cpu');
 const between = ([a, b]: readonly [number, number]) => a + Math.random() * (b - a);
 
 function HabaneroCpuGame({ ids, level, options }: GameProps) {
+  useFreeTableHere();
   // Leaving the page now loses the game: LocalPage asks first.
   const [state, setState] = useSaved<HabaneroState>('state', () => habanero.setup(ids, options));
   const [score, setScore] = useSaved('score', { win: 0, loss: 0 });
@@ -123,6 +126,7 @@ function HabaneroCpuGame({ ids, level, options }: GameProps) {
   }, [!!result]);
   // The score waits too: it would give the result away.
   const shownScore = useHeld(score, !!result && !ended);
+  useHoldResult(!!result && !ended);
 
   // Time limits: the time to answer with a Spit, and the move timer.
   useEffect(() => {

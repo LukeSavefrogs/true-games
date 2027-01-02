@@ -21,6 +21,7 @@ import { SaveScope, useSaved } from '../saveLocal';
 import { useMarathon } from '../../marathon/context';
 import { SetupButton } from '../../marathon/SetupButton';
 import { LocalEnd } from '../../components/EndScreen';
+import { useHoldResult } from '../../components/heldResult';
 import { useHeld } from '../../components/useEndShown';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { tr } from '../../i18n';
@@ -112,6 +113,7 @@ function MemoryGame({ vsCpu, options, difficulty, onChange }: GameProps) {
   }, [over]);
   // The score waits too: it would give the result away.
   const shownScore = useHeld(score, over && !endShown);
+  useHoldResult(over && !endShown);
 
   useEffect(() => {
     recall.current = memoryRemember(recall.current, view, DIFFICULTY[difficulty]);

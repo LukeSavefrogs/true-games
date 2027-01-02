@@ -16,6 +16,7 @@ import { useCallback, useRef, useState } from 'react';
 import { Choice } from '../../components/ui/Choice';
 import type { LocalMode } from '..';
 import { gameCovered } from '../../components/dialogOpen';
+import { useClockPause } from '../matchClock';
 import { EndScreen } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { tr } from '../../i18n';
@@ -65,6 +66,7 @@ function CpuGame({ options, level, onChange }: { options: GameOptions; level: Ai
   const ids = () => (round.current % 2 ? ['cpu', 'you'] : ['you', 'cpu']);
   const sim = useRef<AirHockeyState>(null!);
   sim.current ??= airhockey.setup(ids(), options);
+  useClockPause(gameCovered);
   const cpu = useRef(airHockeyCpuInit());
   // What the scoreboard shows: it changes only with the goals.
   const [hud, setHud] = useState(() => pick(sim.current));

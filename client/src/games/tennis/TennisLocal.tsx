@@ -15,6 +15,7 @@ import {
 } from '@veroplay/shared';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { LocalMode } from '..';
+import { useClockPause } from '../matchClock';
 import { LocalEnd } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { gameCovered } from '../../components/dialogOpen';
@@ -103,6 +104,7 @@ function TennisGame({ vsCpu, options, level, onChange }: GameProps) {
   const [paused, setPaused] = useState(false);
   const pausedRef = useRef(paused);
   pausedRef.current = paused;
+  useClockPause(() => pausedRef.current);
 
   const result = tennis.result(shown);
   const seat = shown.players.indexOf(near);

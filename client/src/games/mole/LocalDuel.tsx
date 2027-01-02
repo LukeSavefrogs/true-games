@@ -16,6 +16,7 @@ import { Timer, Zap } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Choice } from '../../components/ui/Choice';
 import { playSound } from '../../audio';
+import { useClockPause } from '../matchClock';
 import { LocalEnd } from '../../components/EndScreen';
 import { tr } from '../../i18n';
 import { useMarathon } from '../../marathon/context';
@@ -116,6 +117,7 @@ interface GameProps {
 }
 
 function DuelGame({ level, ids, onRematch, onChange }: GameProps) {
+  useClockPause(gameCovered);
   // The moles come out of a meadow nobody plays and are copied into both: the same for both players.
   const source = useRef<MoleState>(moleStart(level));
   const [states, setStates] = useState<MoleState[]>(() => [moleStart(level), moleStart(level)]);

@@ -14,6 +14,7 @@ import { Board2048, tilesAfter, tilesOf, type Tile } from './Board2048';
 import { BEST_KEY, g2048Result, readBest, readSaved, SAVED_KEY, store, type Saved } from './saved';
 import { Tutorial2048 } from './Tutorial2048';
 import { Button } from '../../components/ui/Button';
+import { useOwnClock } from '../matchClock';
 import './2048.css';
 
 /** Play time counts only this long after a move: a game left open isn't played. */
@@ -54,6 +55,7 @@ function Game2048() {
   const [confirmNew, setConfirmNew] = useState(false);
   const [tutorial, setTutorial] = useState(false);
   const seconds = useRef(resume?.seconds ?? 0);
+  useOwnClock(() => seconds.current);
   const lastMove = useRef(0);
   // A new game replaces the saved one only from its first move, so opening
   // the page by mistake never loses anything.

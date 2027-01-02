@@ -36,6 +36,7 @@ import {
 } from './saved';
 import { Button } from '../../components/ui/Button';
 import { useEndShown } from '../../components/useEndShown';
+import { useOwnClock } from '../matchClock';
 import './blockpuzzle.css';
 
 /** Play time counts only this long after a move: a game left open isn't played. */
@@ -153,6 +154,7 @@ function BlockPuzzleGame({ saved, size, onAgain, onSetup }: GameProps) {
   const [confirmNew, setConfirmNew] = useState(false);
   const board = useRef<HTMLDivElement>(null);
   const seconds = useRef(saved?.seconds ?? 0);
+  useOwnClock(() => seconds.current);
   const lastMove = useRef(0);
   // A new game replaces the saved one only from its first move, so opening
   // the page by mistake never loses anything.

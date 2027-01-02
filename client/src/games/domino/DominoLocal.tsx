@@ -20,6 +20,7 @@ import { CPU_THINK_MS, varyCpuPause } from '../cpuTiming';
 import { SaveScope, useSaved } from '../saveLocal';
 import { FLIGHT } from '../../components/cards/timing';
 import { useTurnGap } from '../../components/cards/useTurnGap';
+import { useFreeTableHere } from '../../net/localPlay';
 import { LocalEnd } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { TurnBanner } from '../../components/TurnBanner';
@@ -75,6 +76,7 @@ const sideKey = (s: DominoState, side: number) =>
     .join();
 
 function DominoLocalGame({ ids, rules, onChange }: { ids: PlayerId[]; rules: GameOptions; onChange: () => void }) {
+  useFreeTableHere();
   const [round, setRound] = useSaved('round', 0);
   const [state, setState] = useSaved<DominoState>('state', () => domino.setup(ids, rules));
   const [wins, setWins] = useSaved<Record<string, number>>('wins', {});
