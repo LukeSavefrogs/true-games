@@ -2308,8 +2308,8 @@ msgstr "Quercia Secca"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Nymph Falls"
-msgstr "Cascata delle Ninfe"
+msgid "Rainbow Falls"
+msgstr "Cascata dell'Arcobaleno"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
