@@ -46,6 +46,9 @@ interface Props {
   you?: string | null;
 }
 
+/** Time for the second click of a double click. */
+const DOUBLE_CLICK_MS = 400;
+
 /** Name of a team: the player, or the two teammates. */
 export function sideName(view: ScopaView, name: (seat: number) => string, side: number) {
   const names = view.players
@@ -76,21 +79,26 @@ export function ScopaTable({ view, name, canPlay: canMove, onMove, handCover, yo
   const optionOf = (key: string) => (choice?.for === choiceKey(key) ? choice.option : 0);
   const choose = (key: string, option: number) => setChoice({ for: choiceKey(key), option });
 
-  function play(key: string) {
+  function playChosen(key: string) {
     const card = inHand(key);
     if (card) onMove({ card, take: optionsOf(card)[optionOf(key)] ?? [] });
   }
   const cards = useCardPlay<string, { on: string | null }>({
     canPlay: (key) => canPlay && !handCover && !!inHand(key),
     situation,
-    play,
+    play(key) {
+      const card = inHand(key);
+      // More than one way to play it: choose, then confirm.
+      if (!card || optionsOf(card).length > 1) return false;
+      playChosen(key);
+    },
     resolve(el) {
       if (!el.closest('.sp-board')) return null;
       return { on: el.closest<HTMLElement>('.sp-table [data-card]')?.dataset.card ?? null };
     },
     drop({ on }, key) {
       const sets = optionsOf(inHand(key)!);
-      if (sets.length < 2) return play(key);
+      if (sets.length < 2) return playChosen(key);
       // More than one way to play it: the card stays lifted, to choose (first the capture it was dropped on).
       const option = sets.findIndex((set) => set.some((c) => cardKey(c) === on));
       choose(key, Math.max(option, 0));
@@ -101,10 +109,14 @@ export function ScopaTable({ view, name, canPlay: canMove, onMove, handCover, yo
   const picked = active ? { card: active, option: optionOf(cardKey(active)) } : null;
   const dragged = cards.drag && inHand(cards.drag.item);
 
-  // The confirm panel appears below the hand: scroll it into view.
+  // The confirm panel appears below the hand: scroll it into view, but not under a double click.
   const actions = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    actions.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    const timer = setTimeout(
+      () => actions.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }),
+      DOUBLE_CLICK_MS,
+    );
+    return () => clearTimeout(timer);
   }, [cards.lifted]);
 
   const captures = picked ? scopaCaptureOptions(view.table, picked.card, view.options) : [];
@@ -148,7 +160,7 @@ export function ScopaTable({ view, name, canPlay: canMove, onMove, handCover, yo
 
   function confirm() {
     if (!picked) return;
-    play(cardKey(picked.card));
+    playChosen(cardKey(picked.card));
     cards.lift(null);
   }
 
