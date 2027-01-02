@@ -8,6 +8,7 @@ import type { LocalMode } from '..';
 import { varyCpuPause, TICTACTOE } from '../cpuTiming';
 import { useSaved } from '../saveLocal';
 import { useMarathon } from '../../marathon/context';
+import { useFreeTableHere } from '../../net/localPlay';
 import { LocalEnd } from '../../components/EndScreen';
 import { Seats } from '../../components/Seats';
 import { TurnBanner } from '../../components/TurnBanner';
@@ -23,6 +24,7 @@ const DIFFICULTY_NAMES: Record<Difficulty, MessageDescriptor> = {
 };
 
 export function TicTacToeLocal({ mode }: { mode: LocalMode }) {
+  useFreeTableHere();
   const vsCpu = mode === 'cpu';
   const seats = useMarathon()?.seats;
   const ids = vsCpu ? ['you', 'cpu'] : (seats ?? ['p1', 'p2']);

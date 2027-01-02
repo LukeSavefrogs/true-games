@@ -55,6 +55,8 @@ export interface RoomView {
   options: GameOptions;
   state: unknown;
   result: GameResult | null;
+  /** How long the game has lasted so far (ms), or in all once it's over; null before it starts. */
+  playedMs: number | null;
   /** Points each participant earned in the finished game, null until it ends. */
   awarded: Record<PlayerId, number> | null;
   /** Team of each player (same order) in team games, null otherwise. */

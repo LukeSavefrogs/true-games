@@ -23,9 +23,11 @@ Durante una partita online, uscire interrompe la partita per tutti, quindi l'app
 
 L'host, segnato da una corona, sceglie le regole e avvia la partita. Per passare il ruolo a un altro giocatore, tocca la corona accanto al suo nome prima della partita e conferma con **Rendi host**. Se l'host esce dalla stanza, il ruolo passa da solo a un altro giocatore.
 
+Un cronometro nella barra mostra da quanto dura la partita. Online continua anche se un giocatore esce e rientra. Sul tuo dispositivo si ferma quando guardi un'altra pagina o scheda, o metti in pausa.
+
 ## Fine della partita
 
-Il risultato appare sopra il tavolo. Tocca la freccia per rimpicciolirlo e guardare il tavolo.
+Il risultato appare sopra il tavolo, con la durata della partita. Tocca la freccia per rimpicciolirlo e guardare il tavolo.
 
 **Rivincita** ricomincia con gli stessi giocatori. Online devono chiederla tutti; poi la stanza torna all'inizio, dove l'host può cambiare le regole.
 

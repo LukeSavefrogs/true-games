@@ -11,6 +11,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 
 - **Missions**: when you complete a mission or a milestone, a message shows it right away on any page, and **Go to the mission** opens it in your profile.
+- **Game clock**: every game now shows how long it has lasted, in its bar while you play and next to the result at the end. Online it keeps going if a player leaves and comes back. On your device it stops while you are away or the game is paused.
 
 ### Changed
 

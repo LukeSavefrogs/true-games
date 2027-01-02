@@ -9,7 +9,7 @@ import { ConnectionNotice } from '../components/ConnectionNotice';
 import { afterBack, useBackGuard } from '../components/backGuard';
 import { WindowLock } from '../components/Dialog';
 import { GameBar, LobbyPlayers } from '../components/GameBar';
-import { GameLength } from '../components/GameClock';
+import { GameClock, GameLength } from '../components/GameClock';
 import { GameOptionsForm } from '../components/GameOptionsForm';
 import { LeaveGameDialog } from '../components/LeaveGameDialog';
 import { NameForm } from '../components/NameForm';
@@ -269,7 +269,7 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
     const pts = room.awarded?.[me];
     const earned = pts === undefined ? '' : plural(pts, { one: '+# point', other: '+# points' });
     const outcome = w.length === 0 ? 'draw' : w.includes(me) ? 'win' : 'loss';
-    const playedMs = game?.playedMs?.(room.state) ?? null;
+    const played = room.playedMs == null ? null : Math.floor(room.playedMs / 1000);
     const summary =
       outcome !== 'loss' ? (
         earned
@@ -283,13 +283,13 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
         </>
       );
     const detail =
-      playedMs === null ? (
+      played === null ? (
         summary
       ) : (
         <>
           {summary}
           <br />
-          <GameLength ms={playedMs} />
+          <GameLength seconds={played} />
         </>
       );
     // Once everyone asks for the rematch, the room goes back to the lobby (rules, then the host starts).
@@ -316,7 +316,14 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
             ? t`There aren't enough players left for a rematch.`
             : t`There aren't enough players left for a new game.`;
     end = marathon ? (
-      <MarathonEnd room={marathon} me={me} points={detail} onStart={start} onBack={() => leaveGame(code)} />
+      <MarathonEnd
+        room={marathon}
+        me={me}
+        points={detail}
+        seconds={played}
+        onStart={start}
+        onBack={() => leaveGame(code)}
+      />
     ) : match ? (
       <MatchEnd match={match} me={me} outcome={outcome} detail={detail} onBack={() => leaveGame(code)} />
     ) : (
@@ -373,6 +380,12 @@ function Room({ code, name, changeName }: { code: string; name: string; changeNa
           links={watchLink}
           share={shareButton}
           rules={rules}
+          clock={
+            inGame &&
+            !game.ownClock &&
+            // Missing from a server not updated yet.
+            room.playedMs != null && <GameClock ms={room.playedMs} running={room.status === 'playing'} />
+          }
         >
           {chat}
         </GameBar>

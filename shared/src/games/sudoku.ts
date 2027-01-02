@@ -456,7 +456,6 @@ export interface SudokuDuelState extends SudokuPuzzle {
   /** Who found each cell (index in `players`), -1 for givens and empty cells. */
   owners: number[];
   boards: [SudokuDuelPlayer, SudokuDuelPlayer];
-  startedAt: number;
   /** Indices of the winners when it's over (empty = draw). */
   winners: number[] | null;
   /** `solved`: the grid is complete; `mistakes`: a player made too many. */
@@ -466,12 +465,7 @@ export interface SudokuDuelState extends SudokuPuzzle {
 const duelFail = (error: string): MoveCheck<SudokuDuelMove> => ({ ok: false, error });
 
 /** A new duel: one puzzle of the level for both. `rng` makes it (tests pass a seeded one). */
-export function sudokuDuelSetup(
-  players: PlayerId[],
-  options?: GameOptions,
-  now = Date.now(),
-  rng: Rng = Math.random,
-): SudokuDuelState {
+export function sudokuDuelSetup(players: PlayerId[], options?: GameOptions, rng: Rng = Math.random): SudokuDuelState {
   const level = isSudokuLevel(options?.level) ? options.level : 'easy';
   const puzzle = sudokuGenerate(level, rng);
   const player = (): SudokuDuelPlayer => ({
@@ -486,7 +480,6 @@ export function sudokuDuelSetup(
     values: [...puzzle.givens],
     owners: new Array(81).fill(-1),
     boards: [player(), player()],
-    startedAt: now,
     winners: null,
     reason: null,
   };
@@ -592,7 +585,6 @@ export interface SudokuDuelView {
   owners: number[];
   /** Mistakes and cells found of every player, by index. */
   progress: { mistakes: number; found: number }[];
-  startedAt: number;
   winners: number[] | null;
   reason: SudokuDuelState['reason'];
 }
@@ -610,7 +602,6 @@ export function sudokuDuelView(s: SudokuDuelState, viewer: PlayerId | null): Sud
     notes: own ? own.notes : new Array(81).fill(0),
     owners: s.owners,
     progress: s.boards.map((p) => ({ mistakes: p.mistakes, found: p.found })),
-    startedAt: s.startedAt,
     winners: s.winners,
     reason: s.reason,
   };

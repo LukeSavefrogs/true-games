@@ -17,6 +17,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Choice } from '../../components/ui/Choice';
 import type { LocalMode } from '..';
 import { SaveScope, useCountOnce, useSaved } from '../saveLocal';
+import { useFreeTableHere } from '../../net/localPlay';
 import { LocalEnd } from '../../components/EndScreen';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { useEndShown, useHeld } from '../../components/useEndShown';
@@ -75,6 +76,7 @@ interface GameProps {
 }
 
 function SolitaireCpuGame({ options, level, onChange }: GameProps) {
+  useFreeTableHere();
   const [state, setState] = useSaved<SolitaireState>('state', () => solitaireSetup(IDS, options));
   const [score, setScore] = useSaved('score', { win: 0, loss: 0, draw: 0 });
   const view = useMemo(() => solitaireView(state, 'you'), [state]);

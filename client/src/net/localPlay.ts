@@ -19,6 +19,8 @@ let game: AnyGameId | null = null;
 let sent: { playing: boolean; gameId: AnyGameId | null } | null = null;
 /** Tables of a game in progress on screen (a setup menu doesn't count). */
 let tables = 0;
+/** Tables of games that can be left without asking: they only matter to the clock. */
+let others = 0;
 const listeners = new Set<() => void>();
 
 const visible = () => typeof document === 'undefined' || document.visibilityState !== 'hidden';
@@ -78,6 +80,9 @@ export function usePlayingHere(gameId: AnyGameId | null) {
 /** An end screen is showing: the game is over (until a rematch). */
 export const useGameOverHere = () => useEffect(showGameOver, []);
 
+/** A table is on screen, also once its game is over. */
+export const useIsTableHere = () => useSyncExternalStore(subscribe, () => tables + others > 0);
+
 /** A game is being played on this page: its table is on screen and it isn't over. */
 export const isMidGame = () => tables > 0 && ended === 0;
 
@@ -86,6 +91,9 @@ export const showTable = () => count((n) => void (tables += n));
 
 /** The table of a game in progress is on screen (while `on`): leaving the page would lose it. */
 export const useTableHere = (on = true) => useEffect(() => (on ? showTable() : undefined), [on]);
+
+/** The table of a game that can be left without asking is on screen (see `useTableHere` for the others). */
+export const useFreeTableHere = () => useEffect(() => count((n) => void (others += n)), []);
 
 const subscribe = (l: () => void) => {
   listeners.add(l);

@@ -38,6 +38,7 @@ import { FRUIT_ICONS, SnakeBoard } from './SnakeBoard';
 import { SnakeCollection } from './SnakeCollection';
 import { DEFAULT_SNAKE_SKIN, findSnakeSkin, SNAKE_SKINS, type SnakeSkinId } from './skins';
 import { Button } from '../../components/ui/Button';
+import { useOwnClock } from '../matchClock';
 import './snake.css';
 
 type Controls = 'swipe' | 'buttons';
@@ -196,6 +197,7 @@ function SnakeGame({ speed, record: initialRecord, controls, skin, onControls, o
   const lastStep = useRef<{ before: SnakeState; at: number } | null>(null);
   /** Active play time, in milliseconds: the steps made, without pauses. */
   const played = useRef(0);
+  useOwnClock(() => played.current / 1000);
   const [started, setStarted] = useState(false);
   const startedRef = useRef(started);
   startedRef.current = started;

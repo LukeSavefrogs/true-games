@@ -15,6 +15,7 @@ import {
 import { ArrowLeft, Check, Play, RotateCcw } from 'lucide-react';
 import { useMemo, useState, type ReactNode } from 'react';
 import { EndScreen } from '../components/EndScreen';
+import { GameLength } from '../components/GameClock';
 import { GameOptionsForm } from '../components/GameOptionsForm';
 import { findOnlineGame, onlineGameList } from '../games';
 import { getLang, tr } from '../i18n';
@@ -152,6 +153,7 @@ export function MarathonEnd({
   room,
   me,
   points,
+  seconds,
   onStart,
   onBack,
 }: {
@@ -159,6 +161,8 @@ export function MarathonEnd({
   me: PlayerId;
   /** What the game just played gave (e.g. "+12 points", who won). */
   points: ReactNode;
+  /** How long it lasted. */
+  seconds: number | null;
   onStart: () => void;
   onBack: () => void;
 }) {
@@ -222,6 +226,7 @@ export function MarathonEnd({
         </Button>
       }
     >
+      {seconds !== null && <GameLength seconds={seconds} last />}
       {queue}
       {noBonus && <p className="hint">{t`No bonus: the games were too short (under a minute on average).`}</p>}
     </EndScreen>

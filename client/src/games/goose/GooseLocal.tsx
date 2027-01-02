@@ -5,6 +5,8 @@ import type { LocalMode } from '..';
 import { CPU_ROLL_MS, varyCpuPause } from '../cpuTiming';
 import { SaveScope, useSaved } from '../saveLocal';
 import { LocalEnd } from '../../components/EndScreen';
+import { useFreeTableHere } from '../../net/localPlay';
+import { useHoldResult } from '../../components/heldResult';
 import { useHeld } from '../../components/useEndShown';
 import { tr } from '../../i18n';
 import { useMarathon } from '../../marathon/context';
@@ -46,6 +48,7 @@ export function GooseLocal({ mode }: { mode: LocalMode }) {
 }
 
 function GooseLocalGame({ ids, vsCpu, onChange }: { ids: PlayerId[]; vsCpu: boolean; onChange?: () => void }) {
+  useFreeTableHere();
   const [state, setState] = useSaved<GooseState>('state', () => goose.setup(ids));
   const [busy, setBusy] = useState(false);
   const [score, setScore] = useSaved<Record<string, number>>('score', {});
@@ -78,6 +81,7 @@ function GooseLocalGame({ ids, vsCpu, onChange }: { ids: PlayerId[]; vsCpu: bool
   const done = state.winner !== null && !busy;
   // The score waits too: it would give the result away.
   const shownScore = useHeld(score, state.winner !== null && busy);
+  useHoldResult(state.winner !== null && busy);
   return (
     <div className="game-area goose-area">
       <div className="scoreline">

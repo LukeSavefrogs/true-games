@@ -557,6 +557,54 @@ describe('games', () => {
   });
 });
 
+describe('length of a game', () => {
+  it('goes on while a player is away, and stops at the end', () => {
+    const { lobby } = setup();
+    const room = created(lobby);
+    join(lobby, room, 'b');
+    expect(room.view('host').playedMs).toBeNull();
+    lobby.start('host');
+    lobby.move('host', { cell: 0 });
+    lobby.disconnect('b', 's-b');
+    vi.advanceTimersByTime(20_000);
+    lobby.connect('b', 's-b2');
+    expect(room.view('b').playedMs).toBe(20_000);
+    for (const [player, cell] of [
+      ['b', 3],
+      ['host', 1],
+      ['b', 4],
+      ['host', 2],
+    ] as const)
+      lobby.move(player, { cell });
+    vi.advanceTimersByTime(60_000);
+    expect(room.view(null).playedMs).toBe(20_000);
+    // The rematch starts from zero.
+    lobby.rematch('host', true);
+    lobby.rematch('b', true);
+    expect(room.view('b').playedMs).toBeNull();
+    lobby.start('host');
+    expect(room.view('b').playedMs).toBe(0);
+  });
+
+  it('goes on across a restart of the server', () => {
+    const { lobby } = setup();
+    const room = created(lobby);
+    join(lobby, room, 'b');
+    lobby.start('host');
+    vi.advanceTimersByTime(5000);
+    const saved = throughJson(room.snapshot());
+    vi.advanceTimersByTime(10_000);
+    const next = setup().lobby;
+    expect(next.restore(saved)).toBe(true);
+    expect(next.roomOf('host')!.view('host').playedMs).toBe(15_000);
+    // Saved by an older server: unknown.
+    const { startedAt: _, ...old } = saved;
+    const older = setup().lobby;
+    expect(older.restore(old)).toBe(true);
+    expect(older.roomOf('host')!.view('host').playedMs).toBeNull();
+  });
+});
+
 describe('invites', () => {
   it('invites into a room that has room', () => {
     const { lobby } = setup();

@@ -11,7 +11,7 @@ const reportLocal = createOutbox<LocalGame>('veroplay:local-pending', (results) 
 );
 
 /** Games that start over after a reload: their finished game never comes back. */
-const UNSAVED: readonly GameId[] = ['airhockey', 'mole'];
+export const UNSAVED: readonly string[] = ['airhockey', 'mole'];
 
 /**
  * Reports each game finished on this page, when its end screen shows; not

@@ -21,6 +21,7 @@ import { reportSolo } from '../../net/solo';
 import { useTableHere } from '../../net/localPlay';
 import { SaveScope, useSaved } from '../saveLocal';
 import { createField, type BrickField } from './BrickScene';
+import { useOwnClock } from '../matchClock';
 import './brickbreaker.css';
 
 const BEST_KEY = 'veroplay:brickbreaker-best';
@@ -130,6 +131,7 @@ function BrickBreakerGame({ difficulty, record, onScore, onChange }: GameProps) 
 
   const playedNow = () =>
     played.current + (runningSince.current === null ? 0 : performance.now() - runningSince.current);
+  useOwnClock(() => playedNow() / 1000);
 
   const stopTime = () => {
     played.current = playedNow();

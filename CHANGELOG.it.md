@@ -11,6 +11,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 ### Aggiunto
 
 - **Missioni**: quando completi una missione o un traguardo, un messaggio te lo mostra subito in qualsiasi pagina, e **Vai alla missione** la apre nel tuo profilo.
+- **Cronometro**: ogni gioco ora mostra da quanto dura la partita, nella barra mentre giochi e accanto al risultato alla fine. Online continua anche se un giocatore esce e rientra. Sul tuo dispositivo si ferma quando ti allontani o metti in pausa.
 
 ### Modificato
 

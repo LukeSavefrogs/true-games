@@ -36,6 +36,8 @@ L'interfaccia `TurnBasedGame` li copre tutti. Guarda il gioco di esempio per ved
 
 Mostra il tempo rimasto con `TimerChip` e `useCountdown` (`client/src/components/TimerChip.tsx`). Un gioco può aggiungere un pulsante **Dettagli** alla schermata finale con `useEndDetails` (`client/src/components/endDetails.ts`), ad esempio per i punti dell'ultima mano. Se l'ultima mossa richiede tempo per essere mostrata, chiama `useReportBusy` nel tavolo (`client/src/components/useEndShown.ts`): la schermata finale la aspetta, come nel Gioco dell'Oca.
 
+La barra e la schermata finale mostrano da sole quanto dura la partita (`client/src/games/matchClock.ts`). Sul dispositivo il cronometro parte con `SetupButton`; un tavolo che non ce l'ha chiama `useFreeTableHere`. I giochi in singolo danno il proprio tempo di gioco con `useOwnClock`, e un gioco che si può mettere in pausa chiama `useClockPause`. Se il tavolo mostra già il tempo, imposta `ownClock` in `client/src/games/index.ts`; online prende il tempo da `useOnlineSeconds`.
+
 Mostra i giocatori con `Seats` (`client/src/components/Seats.tsx`): li mette nella barra della partita, o sul tavolo dove non c'è spazio. Passa `keepGrid` se per giocare si toccano o si prendono di mira i giocatori, `order` se conta sapere chi gioca dopo (disegna le frecce dei turni), e `info` per ciò che si legge una volta, come il numero del turno: va sotto l'elenco dei giocatori. Apri una finestra sopra il gioco con `Dialog` (`client/src/components/Dialog.tsx`), o con `PlayerDialog` se riguarda un giocatore.
 
 Crea pulsanti, scelte, impostazioni e campi con i componenti in `client/src/components/ui/`, fatti con [Base UI](https://base-ui.com): funzionano già con la tastiera e con i lettori di schermo.
