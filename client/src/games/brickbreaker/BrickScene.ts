@@ -32,7 +32,7 @@ import {
 } from '@veroplay/shared';
 import { AUTO, Game, type GameObjects, Math as PhaserMath, Physics, Scale, Scene } from 'phaser';
 import { playSound } from '../../audio';
-import { drawBall, drawBrick, drawDrop, drawFireBall, drawPaddle } from './look';
+import { drawShard, type Look, SHARDS } from './look';
 
 const DROP_W = 30;
 const DROP_H = 16;
@@ -43,12 +43,15 @@ const KEY_SPEED = 460;
 const NEXT_LEVEL_MS = 900;
 /** How long the paddle takes to stretch or shrink. */
 const RESIZE_MS = 280;
+/** A broken brick in pieces: how long they take to fall, how far, and the size of a puff of dust. */
+const CRUMBLE_MS = 620;
+const CRUMBLE_FALL = 85;
+const DUST_SIZE = 16;
 /** The paddle blinks when it is about to go back to normal, as in Tennis. */
 const BLINK_MS = 2000;
 /** Between two sparks behind a ball on fire. */
 const SPARK_MS = 35;
-/** The dots of the assisted aim. */
-const AIM_COLOR = 0x8f6fd0;
+/** Between the dots of the assisted aim. */
 const AIM_GAP = 11;
 /** Balls going round without touching a brick or the paddle for this long are turned a little. */
 const STUCK_MS = 6000;
@@ -79,6 +82,8 @@ class BrickScene extends Scene {
   private balls!: Physics.Arcade.Group;
   private bricks!: Physics.Arcade.StaticGroup;
   private drops!: Physics.Arcade.Group;
+  /** What is left of the bricks just broken. */
+  private debris!: GameObjects.Group;
   private byIndex: (Sprite | undefined)[] = [];
   private waiting = false;
   /** Between a level and the next, nothing moves. */
@@ -103,6 +108,7 @@ class BrickScene extends Scene {
   constructor(
     private state: BrickBreakerState,
     private readonly events_: BrickEvents,
+    private readonly look: Look,
     /** Canvas pixels for each unit of the field. */
     private readonly ratio: number,
     private readonly calm: boolean,
@@ -112,21 +118,37 @@ class BrickScene extends Scene {
 
   create() {
     this.cameras.main.setOrigin(0, 0).setZoom(this.ratio);
+    const { look } = this;
     for (const s of SIZES) {
-      this.draw(`paddle-${s}`, bbPaddleWidth(this.state.difficulty, s), BB_PADDLE_H, drawPaddle);
+      this.draw(`paddle-${s}`, bbPaddleWidth(this.state.difficulty, s), BB_PADDLE_H, look.paddle);
     }
-    this.draw('ball', BB_BALL_R * 2, BB_BALL_R * 2, drawBall);
-    this.draw('ball-fire', BB_BALL_R * 2, BB_BALL_R * 2, drawFireBall);
+    this.draw('ball', BB_BALL_R * 2, BB_BALL_R * 2, look.ball);
+    this.draw('ball-fire', BB_BALL_R * 2, BB_BALL_R * 2, look.fireBall);
     for (const left of [1, 2, 3, BB_STEEL]) {
-      this.draw(`brick-${left}`, BB_BRICK_W, BB_BRICK_H, (ctx, w, h) => drawBrick(ctx, w, h, left));
+      this.draw(`brick-${left}`, BB_BRICK_W, BB_BRICK_H, (ctx, w, h) => look.brick(ctx, w, h, left));
     }
-    for (const d of DROPS) this.draw(`drop-${d}`, DROP_W, DROP_H, (ctx, w, h) => drawDrop(ctx, w, h, d));
+    if (look.dust) {
+      for (const left of [1, 2, 3]) {
+        SHARDS.forEach((_, i) => {
+          this.draw(`shard-${left}-${i}`, BB_BRICK_W, BB_BRICK_H, (ctx, w, h) => drawShard(ctx, w, h, look, left, i));
+        });
+      }
+      this.draw('dust', DUST_SIZE, DUST_SIZE, (ctx, size) => {
+        const puff = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+        puff.addColorStop(0, look.dust!);
+        puff.addColorStop(1, `${look.dust}00`);
+        ctx.fillStyle = puff;
+        ctx.fillRect(0, 0, size, size);
+      });
+    }
+    for (const d of DROPS) this.draw(`drop-${d}`, DROP_W, DROP_H, (ctx, w, h) => look.drop(ctx, w, h, d));
 
     // Open at the bottom, where the balls are lost.
     this.physics.world.setBounds(0, 0, BB_W, BB_H, true, true, true, false);
     this.bricks = this.physics.add.staticGroup();
     this.balls = this.physics.add.group();
     this.drops = this.physics.add.group();
+    this.debris = this.add.group();
     this.paddle = this.add.image(BB_W / 2, BB_PADDLE_Y + BB_PADDLE_H / 2, 'paddle-normal').setScale(1 / this.ratio);
     this.aimDots = this.add.graphics();
     this.physics.add.collider(
@@ -162,6 +184,7 @@ class BrickScene extends Scene {
     this.balls.clear(true, true);
     this.drops.clear(true, true);
     this.bricks.clear(true, true);
+    this.debris.clear(true, true);
     this.byIndex = [];
     this.state.bricks.forEach((left, i) => {
       if (left === 0) return;
@@ -259,7 +282,11 @@ class BrickScene extends Scene {
 
   private addBall(x: number, y: number) {
     const ball = this.balls.create(x, y, this.ballLook) as Sprite;
-    ball.setScale(1 / this.ratio).setBounce(1);
+    // Over the drops and the pieces of the bricks.
+    ball
+      .setScale(1 / this.ratio)
+      .setBounce(1)
+      .setDepth(2);
     // The radius is in pixels of the texture.
     ball.setCircle(BB_BALL_R * this.ratio);
     ball.setCollideWorldBounds(true);
@@ -324,16 +351,21 @@ class BrickScene extends Scene {
       drop
         .setScale(1 / this.ratio)
         .setData('kind', kind)
+        .setDepth(1)
         .setVelocityY(FALL_SPEED);
     }
   }
 
-  /** The brick leaves the field at once, and its picture fades out. */
+  /** The brick leaves the field at once, and its picture fades out or falls to pieces. */
   private vanish(brick: Sprite) {
     const { x, y } = brick;
     const key = brick.texture.key;
     brick.destroy();
     if (this.calm) return;
+    if (this.look.dust) {
+      this.crumble(x, y, key.replace('brick', 'shard'));
+      return;
+    }
     const ghost = this.add.image(x, y, key).setScale(1 / this.ratio);
     this.tweens.add({
       targets: ghost,
@@ -341,6 +373,45 @@ class BrickScene extends Scene {
       scale: 1.35 / this.ratio,
       duration: 180,
       onComplete: () => ghost.destroy(),
+    });
+  }
+
+  /** The pieces of a brick hop and fall, in a cloud of dust. */
+  private crumble(x: number, y: number, key: string) {
+    const { FloatBetween } = PhaserMath;
+    const scale = 1 / this.ratio;
+    for (let i = 0; i < 3; i++) {
+      const puff = this.add.image(x + (i - 1) * 11, y + FloatBetween(-3, 3), 'dust').setScale(scale);
+      this.debris.add(puff.setAlpha(0.8));
+      this.tweens.add({
+        targets: puff,
+        y: puff.y - 6,
+        alpha: 0,
+        scale: scale * FloatBetween(2, 2.8),
+        duration: CRUMBLE_MS * 0.75,
+        ease: 'Quad.easeOut',
+        onComplete: () => puff.destroy(),
+      });
+    }
+    SHARDS.forEach((corners, i) => {
+      // It turns around its own middle.
+      const cx = corners.reduce((sum, c) => sum + c[0], 0) / corners.length;
+      const cy = corners.reduce((sum, c) => sum + c[1], 0) / corners.length;
+      const shard = this.add
+        .image(x + (cx - 0.5) * BB_BRICK_W, y + (cy - 0.5) * BB_BRICK_H, `${key}-${i}`)
+        .setOrigin(cx, cy)
+        .setScale(scale);
+      this.debris.add(shard);
+      this.tweens.add({
+        targets: shard,
+        x: shard.x + (cx - 0.5) * 50 + FloatBetween(-8, 8),
+        // Up a little before it falls.
+        y: { value: shard.y + CRUMBLE_FALL * FloatBetween(0.7, 1.2), ease: (t: number) => t * (1.6 * t - 0.6) },
+        angle: FloatBetween(-200, 200),
+        alpha: { value: 0, ease: 'Quart.easeIn' },
+        duration: CRUMBLE_MS * FloatBetween(0.85, 1.2),
+        onComplete: () => shard.destroy(),
+      });
     });
   }
 
@@ -366,11 +437,11 @@ class BrickScene extends Scene {
     const up = bbPath(this.state.bricks, land, bbBounce(offset / this.halfPaddle), fire);
     this.dots(up.points, 2.2, 0.9);
     const end = up.points[up.points.length - 1];
-    this.aimDots.lineStyle(1.6, AIM_COLOR, 0.9).strokeCircle(end.x, end.y, BB_BALL_R);
+    this.aimDots.lineStyle(1.6, this.look.aim, 0.9).strokeCircle(end.x, end.y, BB_BALL_R);
   }
 
   private dots(points: { x: number; y: number }[], radius: number, alpha: number) {
-    this.aimDots.fillStyle(AIM_COLOR, alpha);
+    this.aimDots.fillStyle(this.look.aim, alpha);
     for (let i = AIM_GAP; i < points.length; i += AIM_GAP) this.aimDots.fillCircle(points[i].x, points[i].y, radius);
   }
 
@@ -539,11 +610,16 @@ export type BrickField = Pick<BrickScene, 'aim' | 'steer' | 'launch' | 'setPause
 };
 
 /** Puts the field in `parent`, sharp for the size it has on the screen. */
-export function createField(parent: HTMLElement, state: BrickBreakerState, events: BrickEvents): BrickField {
+export function createField(
+  parent: HTMLElement,
+  state: BrickBreakerState,
+  events: BrickEvents,
+  look: Look,
+): BrickField {
   const pixels = (parent.clientWidth || BB_W) * (window.devicePixelRatio || 1);
   const ratio = PhaserMath.Clamp(Math.ceil(pixels / BB_W), 2, 4);
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const scene = new BrickScene(state, events, ratio, calm);
+  const scene = new BrickScene(state, events, look, ratio, calm);
   const game = new Game({
     type: AUTO,
     parent,

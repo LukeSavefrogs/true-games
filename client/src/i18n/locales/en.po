@@ -5085,6 +5085,7 @@ msgstr "Language"
 
 #: src/components/AccountMenu.tsx
 #: src/components/ThemeChoice.tsx
+#: src/games/brickbreaker/BrickBreakerLocal.tsx
 msgid "Theme"
 msgstr "Theme"
 
@@ -6889,6 +6890,7 @@ msgstr "Lost:"
 #: src/games/airhockey/AirHockeyLocal.tsx
 #: src/games/battleship/BattleshipLocal.tsx
 #: src/games/boardrent/BoardRentLocal.tsx
+#: src/games/brickbreaker/BrickBreakerLocal.tsx
 #: src/games/burraco/BurracoLocal.tsx
 #: src/games/checkers/CheckersLocal.tsx
 #: src/games/chess/ChessLocal.tsx
@@ -7461,7 +7463,6 @@ msgid "{0, plural, one {# line} other {# lines}}"
 msgstr "{0, plural, one {# line} other {# lines}}"
 
 #: src/games/blocks/BlocksLocal.tsx
-#: src/games/brickbreaker/BrickBreakerLocal.tsx
 #: src/games/mole/LocalDuel.tsx
 #: src/games/sudoku/SudokuLocal.tsx
 msgid "Change difficulty"
@@ -9563,6 +9564,10 @@ msgid "Before starting, choose the difficulty: the harder it is, the faster the 
 msgstr "Before starting, choose the difficulty: the harder it is, the faster the ball and the shorter the paddle."
 
 #: src/games/brickbreaker/BrickBreakerRules.tsx
+msgid "You can choose the theme too: it changes only how the game looks."
+msgstr "You can choose the theme too: it changes only how the game looks."
+
+#: src/games/brickbreaker/BrickBreakerRules.tsx
 msgid "You have {BB_LIVES} lives. You lose one when the last ball in play falls below the paddle, and the game ends when you have none left."
 msgstr "You have {BB_LIVES} lives. You lose one when the last ball in play falls below the paddle, and the game ends when you have none left."
 
@@ -9573,6 +9578,22 @@ msgstr "A brick gives {BB_BRICK_POINTS} points for each hit it takes. Every bric
 #: src/games/brickbreaker/BrickBreakerRules.tsx
 msgid "Clearing a level gives {BB_LEVEL_POINTS} points times the number of the level, up to level {lastLevel}."
 msgstr "Clearing a level gives {BB_LEVEL_POINTS} points times the number of the level, up to level {lastLevel}."
+
+#: src/games/brickbreaker/theme.ts
+msgid "Watercolor"
+msgstr "Watercolor"
+
+#: src/games/brickbreaker/theme.ts
+msgid "Building site"
+msgstr "Building site"
+
+#: src/games/brickbreaker/theme.ts
+msgid "Arcade cabinet"
+msgstr "Arcade cabinet"
+
+#: src/games/brickbreaker/theme.ts
+msgid "Toy bricks"
+msgstr "Toy bricks"
 
 #: src/games/briscola/BriscolaLocal.tsx
 #: src/games/goose/GooseLocal.tsx

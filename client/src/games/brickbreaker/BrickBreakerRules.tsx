@@ -11,26 +11,25 @@ import {
   BB_STEEL,
   type BrickDrop,
 } from '@veroplay/shared';
-import { useEffect, useRef } from 'react';
+import { useCallback, useState } from 'react';
 import { RulesSections } from '../../components/RulesLayout';
-import { drawBrick, drawDrop } from './look';
+import { Drawing } from './Drawing';
+import { LOOKS } from './look';
+import { readTheme } from './theme';
 import './brickbreaker.css';
 
 /** A brick or what it drops, drawn as in the game. */
 function Picture({ brick, drop }: { brick?: number; drop?: BrickDrop }) {
-  const canvas = useRef<HTMLCanvasElement>(null);
+  const [theme] = useState(readTheme);
   const [w, h] = drop ? [30, 16] : [37, 17];
-  useEffect(() => {
-    const el = canvas.current!;
-    const ratio = Math.ceil(window.devicePixelRatio || 1);
-    el.width = w * ratio;
-    el.height = h * ratio;
-    const ctx = el.getContext('2d')!;
-    ctx.scale(ratio, ratio);
-    if (drop) drawDrop(ctx, w, h, drop);
-    else drawBrick(ctx, w, h, brick!);
-  }, [brick, drop, w, h]);
-  return <canvas ref={canvas} className="rules-bb" style={{ width: w, height: h }} aria-hidden />;
+  const paint = useCallback(
+    (ctx: CanvasRenderingContext2D) => {
+      if (drop) LOOKS[theme].drop(ctx, w, h, drop);
+      else LOOKS[theme].brick(ctx, w, h, brick!);
+    },
+    [brick, drop, theme, w, h],
+  );
+  return <Drawing w={w} h={h} paint={paint} className="rules-bb" />;
 }
 
 export function BrickBreakerRules() {
@@ -106,6 +105,7 @@ export function BrickBreakerRules() {
           </ul>
           <p>{t`There are ${BB_LEVELS.length} different levels, and the ball gets a little faster at each one. After the last they start again, faster still.`}</p>
           <p>{t`Before starting, choose the difficulty: the harder it is, the faster the ball and the shorter the paddle.`}</p>
+          <p>{t`You can choose the theme too: it changes only how the game looks.`}</p>
         </>
       }
       win={

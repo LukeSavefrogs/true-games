@@ -2,6 +2,7 @@ import type { MessageDescriptor } from '@lingui/core';
 import { msg, plural, t } from '@lingui/core/macro';
 import {
   BB_DIFFICULTIES,
+  BB_H,
   BB_LIVES,
   BB_W,
   SOLO_MAX_SCORE,
@@ -21,6 +22,10 @@ import { reportSolo } from '../../net/solo';
 import { useTableHere } from '../../net/localPlay';
 import { SaveScope, useSaved } from '../saveLocal';
 import { createField, type BrickField } from './BrickScene';
+import { Drawing } from './Drawing';
+import { BRICK_THEMES, type BrickTheme, LOOKS } from './look';
+import { readTheme, saveTheme, THEME_NAMES } from './theme';
+import { ThemePreview } from './ThemePreview';
 import { useOwnClock } from '../matchClock';
 import './brickbreaker.css';
 
@@ -53,6 +58,7 @@ export function BrickBreakerLocal() {
   const [difficulty, setDifficulty] = useSaved<BrickDifficulty>('difficulty', 'easy');
   const [playing, setPlaying] = useSaved('playing', false);
   const [best, setBest] = useState(readBest);
+  const [theme, setTheme] = useState(readTheme);
 
   /** Saves a score if it's the best of its difficulty. */
   const saveBest = (score: number) => {
@@ -76,6 +82,18 @@ export function BrickBreakerLocal() {
             onChange={setDifficulty}
           />
           <p className="hint">{t`The harder it is, the faster the ball and the shorter the paddle.`}</p>
+          <p className="hint">{t`Theme`}</p>
+          <Choice
+            label={t`Theme`}
+            className="segmented bb-themes"
+            options={BRICK_THEMES.map((id) => ({ value: id, label: tr(THEME_NAMES[id]) }))}
+            value={theme}
+            onChange={(id) => {
+              saveTheme(id);
+              setTheme(id);
+            }}
+          />
+          <ThemePreview theme={theme} />
           {best[difficulty] > 0 && (
             <p className="hint with-icon">
               <Trophy size={16} className="bb-trophy" aria-hidden /> {t`Record`}: {best[difficulty]}
@@ -94,6 +112,7 @@ export function BrickBreakerLocal() {
     <SaveScope name="game">
       <BrickBreakerGame
         difficulty={difficulty}
+        theme={theme}
         record={best[difficulty]}
         onScore={saveBest}
         onChange={() => setPlaying(false)}
@@ -104,6 +123,7 @@ export function BrickBreakerLocal() {
 
 interface GameProps {
   difficulty: BrickDifficulty;
+  theme: BrickTheme;
   /** Best score at this difficulty, this game included. */
   record: number;
   /** Saves a score if it's the best of its difficulty. */
@@ -111,7 +131,7 @@ interface GameProps {
   onChange: () => void;
 }
 
-function BrickBreakerGame({ difficulty, record, onScore, onChange }: GameProps) {
+function BrickBreakerGame({ difficulty, theme, record, onScore, onChange }: GameProps) {
   const [state, setState] = useSaved<BrickBreakerState>('state', () => bbSetup(difficulty));
   useTableHere(!state.over);
   const current = useRef(state);
@@ -188,10 +208,8 @@ function BrickBreakerGame({ difficulty, record, onScore, onChange }: GameProps) 
   resumeRef.current = resume;
 
   useEffect(() => {
-    const f = createField(holder.current!, current.current, {
-      onState: (s) => showRef.current(s),
-      onWaiting: setWaiting,
-    });
+    const events = { onState: (s: BrickBreakerState) => showRef.current(s), onWaiting: setWaiting };
+    const f = createField(holder.current!, current.current, events, LOOKS[theme]);
     field.current = f;
     f.setPaused(pausedRef.current);
     const onHide = () => document.hidden && pauseRef.current();
@@ -204,7 +222,7 @@ function BrickBreakerGame({ difficulty, record, onScore, onChange }: GameProps) 
       field.current = null;
       f.destroy();
     };
-  }, []);
+  }, [theme]);
 
   // Leaving halfway with a new record sends it to the leaderboard too.
   const leaveRef = useRef(() => {});
@@ -273,6 +291,7 @@ function BrickBreakerGame({ difficulty, record, onScore, onChange }: GameProps) 
     };
   }, []);
 
+  const back = LOOKS[theme].field;
   const drag = useDrag(field, holder);
 
   function restart() {
@@ -319,7 +338,8 @@ function BrickBreakerGame({ difficulty, record, onScore, onChange }: GameProps) 
       </div>
 
       <div className="bb-table">
-        <div className="bb-frame" {...drag}>
+        <div className="bb-frame" data-look={theme} {...drag}>
+          {back && <Drawing w={BB_W} h={BB_H} paint={back} className="bb-back" fluid />}
           <div ref={holder} className="bb-field" role="img" aria-label={t`Game field`} />
           {!state.over && (
             <div key={state.level} className="bb-level" aria-hidden>
@@ -353,7 +373,7 @@ function BrickBreakerGame({ difficulty, record, onScore, onChange }: GameProps) 
           onRematch={restart}
         >
           <Button className="btn" onClick={onChange}>
-            {t`Change difficulty`}
+            {t`Change options`}
           </Button>
         </EndScreen>
       )}

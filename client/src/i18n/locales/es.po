@@ -5085,6 +5085,7 @@ msgstr "Idioma"
 
 #: src/components/AccountMenu.tsx
 #: src/components/ThemeChoice.tsx
+#: src/games/brickbreaker/BrickBreakerLocal.tsx
 msgid "Theme"
 msgstr "Tema"
 
@@ -6889,6 +6890,7 @@ msgstr "Perdidas:"
 #: src/games/airhockey/AirHockeyLocal.tsx
 #: src/games/battleship/BattleshipLocal.tsx
 #: src/games/boardrent/BoardRentLocal.tsx
+#: src/games/brickbreaker/BrickBreakerLocal.tsx
 #: src/games/burraco/BurracoLocal.tsx
 #: src/games/checkers/CheckersLocal.tsx
 #: src/games/chess/ChessLocal.tsx
@@ -7461,7 +7463,6 @@ msgid "{0, plural, one {# line} other {# lines}}"
 msgstr "{0, plural, one {# línea} other {# líneas}}"
 
 #: src/games/blocks/BlocksLocal.tsx
-#: src/games/brickbreaker/BrickBreakerLocal.tsx
 #: src/games/mole/LocalDuel.tsx
 #: src/games/sudoku/SudokuLocal.tsx
 msgid "Change difficulty"
@@ -9563,6 +9564,10 @@ msgid "Before starting, choose the difficulty: the harder it is, the faster the 
 msgstr "Antes de empezar, elige la dificultad: cuanto más difícil, más rápida es la pelota y más corta la pala."
 
 #: src/games/brickbreaker/BrickBreakerRules.tsx
+msgid "You can choose the theme too: it changes only how the game looks."
+msgstr "También puedes elegir el tema: solo cambia el aspecto del juego."
+
+#: src/games/brickbreaker/BrickBreakerRules.tsx
 msgid "You have {BB_LIVES} lives. You lose one when the last ball in play falls below the paddle, and the game ends when you have none left."
 msgstr "Tienes {BB_LIVES} vidas. Pierdes una cuando la última pelota en juego cae por debajo de la pala, y la partida termina cuando no te queda ninguna."
 
@@ -9573,6 +9578,22 @@ msgstr "Un ladrillo da {BB_BRICK_POINTS} puntos por cada golpe que necesita. Cad
 #: src/games/brickbreaker/BrickBreakerRules.tsx
 msgid "Clearing a level gives {BB_LEVEL_POINTS} points times the number of the level, up to level {lastLevel}."
 msgstr "Completar un nivel da {BB_LEVEL_POINTS} puntos por el número del nivel, hasta el nivel {lastLevel}."
+
+#: src/games/brickbreaker/theme.ts
+msgid "Watercolor"
+msgstr "Acuarela"
+
+#: src/games/brickbreaker/theme.ts
+msgid "Building site"
+msgstr "Obra"
+
+#: src/games/brickbreaker/theme.ts
+msgid "Arcade cabinet"
+msgstr "Recreativa"
+
+#: src/games/brickbreaker/theme.ts
+msgid "Toy bricks"
+msgstr "Bloques de juguete"
 
 #: src/games/briscola/BriscolaLocal.tsx
 #: src/games/goose/GooseLocal.tsx
