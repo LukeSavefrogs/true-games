@@ -1,6 +1,7 @@
 import { msg } from '../i18n';
 import type { GameResult, MoveCheck, PlayerId, TurnBasedGame } from '../game';
 import { randomInt } from '../random';
+import { withEarlyEnd, type EarlyEndMove, type EarlyEndState } from './earlyEnd';
 
 /** Last square: who lands on it with the exact roll wins. 0 is the start. */
 export const GOOSE_GOAL = 63;
@@ -73,7 +74,7 @@ export interface GooseLast {
   skipped: number[];
 }
 
-export interface GooseState {
+export interface GooseState extends EarlyEndState {
   players: PlayerId[];
   /** Square of each player (0 = start). */
   pos: number[];
@@ -86,7 +87,15 @@ export interface GooseState {
   rolls: number;
   last: GooseLast | null;
   winner: number | null;
+  /** Who resigned. */
+  out?: boolean[];
+  /** The players agreed to a draw. */
+  draw?: boolean;
 }
+
+export const gooseOver = (s: GooseState) => s.winner !== null || !!s.draw;
+
+const stillIn = (s: GooseState) => s.players.filter((_, i) => !s.out?.[i]);
 
 export type GooseMove = { type: 'roll' };
 
@@ -110,7 +119,7 @@ function walk(from: number, steps: number, dir: 1 | -1): { path: number[]; dir: 
 }
 
 /** Whose turn comes next, skipping (and counting down) those who must wait. */
-function nextTurn(s: Pick<GooseState, 'turn' | 'wait' | 'well' | 'players'>) {
+function nextTurn(s: Pick<GooseState, 'turn' | 'wait' | 'well' | 'players' | 'out'>) {
   const wait = s.wait.slice();
   const well = s.well.slice();
   const skipped: number[] = [];
@@ -118,6 +127,7 @@ function nextTurn(s: Pick<GooseState, 'turn' | 'wait' | 'well' | 'players'>) {
   // Waits only go down, so someone is always found.
   for (;;) {
     turn = (turn + 1) % s.players.length;
+    if (s.out?.[turn]) continue;
     if (wait[turn] === 0) break;
     wait[turn]--;
     if (wait[turn] === 0) well[turn] = false;
@@ -189,7 +199,7 @@ export function gooseRoll(s: GooseState, dice: [number, number]): GooseState {
 
 const die = () => 1 + randomInt(6);
 
-export const goose: TurnBasedGame<GooseState, GooseMove> = {
+const rules: TurnBasedGame<GooseState, GooseMove> = {
   id: 'goose',
   minPlayers: 2,
   maxPlayers: 4,
@@ -208,10 +218,10 @@ export const goose: TurnBasedGame<GooseState, GooseMove> = {
     };
   },
 
-  currentPlayer: (s) => (s.winner !== null ? null : s.players[s.turn]),
+  currentPlayer: (s) => (gooseOver(s) ? null : s.players[s.turn]),
 
   checkMove(s, move, player) {
-    if (s.winner !== null) return fail(msg('The game is over'));
+    if (gooseOver(s)) return fail(msg('The game is over'));
     if (s.players[s.turn] !== player) return fail(msg("It's not your turn"));
     if (typeof move !== 'object' || move === null || (move as { type?: unknown }).type !== 'roll') {
       return fail(msg('Invalid move'));
@@ -222,11 +232,37 @@ export const goose: TurnBasedGame<GooseState, GooseMove> = {
   applyMove: (s) => gooseRoll(s, [die(), die()]),
 
   result(s): GameResult | null {
+    if (s.draw) return { winners: [], losers: s.players.filter((_, i) => s.out?.[i]) };
     return s.winner === null ? null : { winners: [s.players[s.winner]] };
   },
 
   participants: (s) => s.players,
+
+  isOut: (s, player) => !!s.out?.[s.players.indexOf(player)],
 };
+
+/** The pawn of `player` stops for good; the last one left wins. */
+function resign(s: GooseState, player: PlayerId): GooseState {
+  const me = s.players.indexOf(player);
+  const next: GooseState = {
+    ...s,
+    out: s.players.map((_, i) => i === me || !!s.out?.[i]),
+    wait: s.wait.map((n, i) => (i === me ? 0 : n)),
+    well: s.well.map((w, i) => (i === me ? false : w)),
+  };
+  const left = stillIn(next);
+  if (left.length === 1) return { ...next, winner: s.players.indexOf(left[0]) };
+  if (s.turn !== me) return next;
+  const { turn, wait, well } = nextTurn(next);
+  return { ...next, turn, wait, well };
+}
+
+export const goose: TurnBasedGame<GooseState, GooseMove | EarlyEndMove> = withEarlyEnd(rules, {
+  active: stillIn,
+  resign,
+  draw: (s) => ({ ...s, draw: true }),
+  resignEnds: (s) => stillIn(s).length <= 2,
+});
 
 /** Computer move: there is nothing to choose, just roll. */
 export const gooseCpuMove = (): GooseMove => ({ type: 'roll' });

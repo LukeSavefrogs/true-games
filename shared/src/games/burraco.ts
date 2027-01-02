@@ -1,6 +1,7 @@
 import { msg } from '../i18n';
 import type { GameOption, GameOptions, MoveCheck, PlayerId, TurnBasedGame } from '../game';
 import { shuffle } from '../random';
+import { withEarlyEnd, type EarlyEndMove, type EarlyEndState } from './earlyEnd';
 
 /**
  * Burraco (Italian rules): two French decks with 4 jokers, 11 cards each and
@@ -107,7 +108,7 @@ export interface BurracoHandScore {
   each: number;
 }
 
-export interface BurracoState {
+export interface BurracoState extends EarlyEndState {
   /** Seats in turn order, computer players included; in 2 against 2, seats 0 and 2 are a team. */
   seats: PlayerId[];
   /**
@@ -784,7 +785,7 @@ function timeout(s: BurracoState, now: number): BurracoState {
 
 /* ---------- View ---------- */
 
-export interface BurracoView {
+export interface BurracoView extends EarlyEndState {
   seats: PlayerId[];
   sides: number[];
   allAlone: boolean;
@@ -866,7 +867,7 @@ function cpuDue(s: BurracoState): number {
   return s.stepAt + (first ? BURRACO_CPU_FIRST_MS : BURRACO_CPU_MS);
 }
 
-export const burraco: TurnBasedGame<BurracoState, BurracoMove> = {
+const rules: TurnBasedGame<BurracoState, BurracoMove> = {
   id: 'burraco',
   minPlayers: 2,
   maxPlayers: 4,
@@ -938,3 +939,25 @@ export const burraco: TurnBasedGame<BurracoState, BurracoMove> = {
     return s;
   },
 };
+
+/** Ends the game at once, whatever the points. */
+const stop = (s: BurracoState, winners: PlayerId[]): BurracoState => ({
+  ...s,
+  phase: 'over',
+  turnEnds: null,
+  winners,
+});
+
+export const burraco: TurnBasedGame<BurracoState, BurracoMove | EarlyEndMove> = withEarlyEnd(rules, {
+  active: (s) => s.seats.filter((_, i) => !s.cpu[i]),
+  // The hand can't go on without a player's cards: the opponents win (in 3, where the pair changes, both the others).
+  resign(s, player) {
+    const me = s.seats.indexOf(player);
+    return stop(
+      s,
+      s.seats.filter((_, i) => (s.seats.length === 4 ? i % 2 !== me % 2 : i !== me)),
+    );
+  },
+  draw: (s) => stop(s, []),
+  resignEnds: () => true,
+});

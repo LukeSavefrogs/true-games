@@ -1,8 +1,18 @@
+import type { Outcome } from './points';
+
 export type PlayerId = string;
 
 /** Who won: several players in team games, none on a draw. */
 export interface GameResult {
   winners: PlayerId[];
+  /** On a draw: who was already out of the game, and lost. */
+  losers?: PlayerId[];
+}
+
+/** How the game ended for `player`. */
+export function outcomeFor({ winners, losers }: GameResult, player: PlayerId): Outcome {
+  if (winners.length === 0) return losers?.includes(player) ? 'loss' : 'draw';
+  return winners.includes(player) ? 'win' : 'loss';
 }
 
 /** A step of how to play, with its icon. */
@@ -126,6 +136,12 @@ export interface TurnBasedGame<S, M> {
    * view too.
    */
   isOut?(state: S, player: PlayerId): boolean;
+  /**
+   * Long games where players can resign or offer a draw from the room (see
+   * `withEarlyEnd`). `resignEnds`: resigning now ends the game for everyone
+   * instead of letting the others go on. It must work on the players' view too.
+   */
+  earlyEnd?: { resignEnds(state: S): boolean };
   /**
    * State visible to `viewer` (null = spectator): hides secret information,
    * such as the other players' hands or the deck.

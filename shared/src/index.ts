@@ -11,6 +11,7 @@ export * from './registry';
 export * from './gameNames';
 export * from './protocol';
 export * from './reactions';
+export * from './games/earlyEnd';
 export * from './games/tictactoe';
 export * from './games/ludo';
 export * from './games/rubamazzo';

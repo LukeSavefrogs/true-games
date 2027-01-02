@@ -13,6 +13,7 @@ import {
   marathonOutcome,
   marathonPicker,
   msg,
+  outcomeFor,
   newMarathon,
   pickGame,
   recordMarathonGame,
@@ -124,7 +125,7 @@ export function awards(
   fixed: number | null = null,
 ): Award[] {
   return participants.map((playerId) => {
-    const outcome: Outcome = result.winners.length === 0 ? 'draw' : result.winners.includes(playerId) ? 'win' : 'loss';
+    const outcome = outcomeFor(result, playerId);
     return { playerId, outcome, points: fixed ?? pointsFor(outcome, seconds) };
   });
 }
