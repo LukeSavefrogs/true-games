@@ -20,4 +20,9 @@ describe('catalog sections', () => {
     expect(SECTION_IDS.filter((s) => inSection('ludo', s))).toEqual(['all', 'board', 'cards-dice']);
     expect(SECTION_IDS.filter((s) => inSection('papersecrets', s))).toEqual(['all', 'casual']);
   });
+
+  it('keeps word games out of "logic" unless they are puzzles too', () => {
+    expect(SECTION_IDS.filter((s) => inSection('drawpass', s))).toEqual(['all', 'casual']);
+    expect(SECTION_IDS.filter((s) => inSection('hangman', s))).toEqual(['all', 'casual', 'logic']);
+  });
 });
