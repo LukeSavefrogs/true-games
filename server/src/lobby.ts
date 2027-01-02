@@ -195,6 +195,9 @@ export interface RoomSnapshot {
   awarded: Record<PlayerId, number> | null;
   round: number;
   activeMs: number;
+  /** Missing in snapshots of older servers. */
+  startedAt?: number | null;
+  endedAt?: number | null;
   options: unknown;
   partners: [PlayerId, PlayerId][];
   marathon: RoomMarathon | null;
@@ -237,6 +240,9 @@ export class Room {
   badMoves = 0;
   /** Active time of the current game, for points and play time. */
   clock = new GameClock();
+  /** When the current game started and ended, for its length: it includes the time players were away. */
+  startedAt: number | null = null;
+  endedAt: number | null = null;
   /** Pending game deadline (e.g. a turn time limit). */
   deadline?: ReturnType<typeof setTimeout>;
   /** When the last move was played (real-time games stop when idle). */
@@ -320,6 +326,12 @@ export class Room {
     return this.players.find((p) => p.id === id);
   }
 
+  /** How long the game on the table has lasted, until it ends. */
+  get playedMs() {
+    if (this.state === null || this.startedAt === null) return null;
+    return Math.max(0, (this.endedAt ?? Date.now()) - this.startedAt);
+  }
+
   snapshot(): RoomSnapshot {
     return {
       version: SNAPSHOT_VERSION,
@@ -333,6 +345,8 @@ export class Room {
       awarded: this.awarded,
       round: this.round,
       activeMs: this.clock.ms,
+      startedAt: this.startedAt,
+      endedAt: this.endedAt,
       options: this.options,
       partners: this.partners,
       marathon: this.marathon,
@@ -366,6 +380,7 @@ export class Room {
       options: viewer === this.hostId ? this.options : redactOptions(options, this.options),
       state: this.state !== null && playerView ? playerView(this.state, viewer) : this.state,
       result: this.result,
+      playedMs: this.playedMs,
       awarded: this.awarded,
       teams: this.game.teams?.(this.players.length, this.options) ?? null,
       marathon: this.marathon && {
@@ -512,6 +527,8 @@ export class Lobby {
     this.tryOut(room);
     for (const p of s.players) this.leave(p.id);
     room.clock.resume(s.activeMs, now);
+    room.startedAt = s.startedAt ?? null;
+    room.endedAt = s.endedAt ?? null;
     room.movedAt = now;
     room.turnAt = now;
     room.resumeAt = now + RESUME_GRACE_MS;
@@ -913,6 +930,8 @@ export class Lobby {
     room.clock.start();
     room.movedAt = Date.now();
     room.turnAt = room.movedAt;
+    room.startedAt = room.movedAt;
+    room.endedAt = null;
     room.lastMoves.clear();
     room.paused = false;
     room.status = 'playing';
@@ -983,6 +1002,7 @@ export class Lobby {
     room.result = room.game.result(room.state);
     if (room.result) {
       room.status = 'finished';
+      room.endedAt = Date.now();
       const seconds = room.clock.seconds;
       const list = awards(room.result, room.game.participants(room.state), seconds, room.game.points?.(room.state));
       room.awarded = Object.fromEntries(list.map((a) => [a.playerId, a.points]));
