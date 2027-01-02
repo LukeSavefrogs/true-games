@@ -343,7 +343,7 @@ const forest: BoardRentTheme = {
     msg('Firefly Trail'),
     msg('Withered Oak'),
     msg('Potions and Secrets'),
-    msg('Firefly Falls'),
+    msg('Nymph Falls'),
     msg('Moss Cave'),
     msg('Mossy Clearing'),
     msg("Druids' Circle"),

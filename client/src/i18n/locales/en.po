@@ -2309,8 +2309,8 @@ msgstr "Withered Oak"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Firefly Falls"
-msgstr "Firefly Falls"
+msgid "Nymph Falls"
+msgstr "Nymph Falls"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts

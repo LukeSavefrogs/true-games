@@ -2309,8 +2309,8 @@ msgstr "Roble Seco"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
-msgid "Firefly Falls"
-msgstr "Cascada de las Luciérnagas"
+msgid "Nymph Falls"
+msgstr "Cascada de las Ninfas"
 
 #. js-lingui-explicit-id
 #: ../shared/src/games/boardrent-themes.ts
