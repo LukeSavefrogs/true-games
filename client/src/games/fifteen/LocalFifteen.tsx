@@ -14,7 +14,7 @@ import { BoardFifteen } from './BoardFifteen';
 import { BEST_KEY, fifteenResult, readBest, readSaved, SAVED_KEY, store, type Best, type Saved } from './saved';
 import { Button } from '../../components/ui/Button';
 import { useEndShown } from '../../components/useEndShown';
-import { useOwnClock } from '../matchClock';
+import { usePlaySeconds, useOwnClock } from '../matchClock';
 import './fifteen.css';
 
 /** From the last move to the end screen. */
@@ -64,17 +64,14 @@ function GameFifteen() {
     store(SAVED_KEY, s.solved ? null : JSON.stringify({ state: s, seconds: secs } satisfies Saved));
   }
 
-  // The clock: one second at a time from the first move, while the page is in view.
-  useEffect(() => {
-    const timer = setInterval(() => {
-      const { state: s, seconds: secs } = latest.current;
-      if (!moved.current || s.solved || document.hidden || gameCovered()) return;
-      setSeconds(secs + 1);
-      latest.current.seconds = secs + 1;
-      if ((secs + 1) % 5 === 0) save(s, secs + 1);
-    }, 1000);
-    return () => clearInterval(timer);
-  }, []);
+  // The clock: from the first move, kept with the game.
+  usePlaySeconds(() => {
+    const { state: s, seconds: secs } = latest.current;
+    if (!moved.current || s.solved) return;
+    setSeconds(secs + 1);
+    latest.current.seconds = secs + 1;
+    if ((secs + 1) % 5 === 0) save(s, secs + 1);
+  });
 
   // Ended from another tab (playing another game there): no more saves or reports.
   useEffect(() => {

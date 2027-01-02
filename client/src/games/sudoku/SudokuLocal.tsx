@@ -29,7 +29,7 @@ import { reportSolo } from '../../net/solo';
 import { readSaved, SAVED_KEY, sudokuFound, store, type Saved } from './saved';
 import { soloGrid, SudokuBoard } from './SudokuBoard';
 import { Button } from '../../components/ui/Button';
-import { useOwnClock } from '../matchClock';
+import { usePlaySeconds, useOwnClock } from '../matchClock';
 import './sudoku.css';
 
 const RECORDS_KEY = 'veroplay:sudoku-records';
@@ -149,15 +149,8 @@ function SudokuGame({ level, resume, onChange }: GameProps) {
     return () => clearTimeout(timer);
   }, [state, level, round]);
 
-  // The clock: stands still while the rules are open or the tab is hidden.
   const over = state?.over;
-  useEffect(() => {
-    if (!state || over) return;
-    const timer = setInterval(() => {
-      if (!document.hidden && !gameCovered()) setSeconds((s) => s + 1);
-    }, 1000);
-    return () => clearInterval(timer);
-  }, [!!state, over]);
+  usePlaySeconds(() => setSeconds((s) => s + 1), !!state && !over);
 
   // Keeps the game on the device, to resume it; a finished one is dropped. A
   // new game replaces the saved one only from its first move, so starting one
