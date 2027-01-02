@@ -20,6 +20,7 @@ export * from './games/match';
 export * from './games/scartino';
 export * from './games/hangman';
 export * from './games/kaboo';
+export * from './games/cribbage';
 export * from './games/domino';
 export * from './games/drawpass';
 export * from './games/papersecrets';

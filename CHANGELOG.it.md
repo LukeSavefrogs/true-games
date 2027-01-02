@@ -10,6 +10,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 
 ### Aggiunto
 
+- **Cribbage** _(nuovo gioco)_: il classico gioco di carte per due, online o contro la CPU. Fai quindici, coppie e scale per far avanzare i tuoi pioli sul tavoliere, e vince chi arriva per primo all'ultimo foro. Il gioco conta i punti per te e ti mostra ogni combinazione. Puoi fare una partita rapida a 61 punti o una classica a 121, con o senza limite di tempo.
 - **Missioni**: quando completi una missione o un traguardo, un messaggio te lo mostra subito in qualsiasi pagina, e **Vai alla missione** la apre nel tuo profilo.
 
 ### Modificato

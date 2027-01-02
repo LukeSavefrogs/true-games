@@ -19,6 +19,7 @@ import { Chess } from 'chess.js';
 import { chess, chessCell, type ChessState } from './games/chess';
 import { checkers, checkersCpuMove, type CheckersState } from './games/checkers';
 import { briscola, briscolaCpuMove, briscolaView, type BriscolaState } from './games/briscola';
+import { cribbage, CRIBBAGE_HAND, cribbageCpuMove, cribbageView, type CribbageState } from './games/cribbage';
 import { domino, dominoCpuMove, dominoView, type DominoState } from './games/domino';
 import { drawpass, drawPassView, sketchDrawer, type DrawPassState, type SketchState } from './games/drawpass';
 import { papersecrets, paperSecretsView, type PaperSecretsState } from './games/papersecrets';
@@ -162,6 +163,17 @@ const cases = [
     // Without memory: it turns cards it hasn't tried yet, at random.
     cpu: (s: MemoryState) => ({ cell: memoryCpuMove(memoryView(s), new Map()) }),
   } satisfies Case<MemoryState>,
+  {
+    game: cribbage,
+    players: [2],
+    options: [{}, { target: '61', timer: '15' }],
+    cpu: (s: CribbageState, p: PlayerId) => cribbageCpuMove(cribbageView(s, p), s.players.indexOf(p) ? 'easy' : 'hard'),
+    // Both choose for the crib; the pauses and the counts pass by themselves.
+    anyone: (s: CribbageState) =>
+      s.phase === 'discard' ? s.players[s.hands.findIndex((h) => h.length === CRIBBAGE_HAND)] : null,
+    cards: (s: CribbageState) => s.deck.length + s.hands.flat().length + s.crib.length + (s.starter ? 1 : 0),
+    total: 52,
+  } satisfies Case<CribbageState>,
   {
     game: domino,
     players: [2, 4],
