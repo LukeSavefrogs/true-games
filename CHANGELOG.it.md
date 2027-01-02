@@ -14,7 +14,7 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 
 ### Modificato
 
-- **Giochi di carte**: in Briscola, Scopa, Rubamazzo, Scartino e Habanero le carte si giocano allo stesso modo. Tocca una carta per alzarla, poi toccala di nuovo o trascinala sul tavolo. In Change! puoi anche trascinare la carta pescata su una delle tue o sugli scarti.
+- **Giochi di carte**: in Briscola, Scopa, Rubamazzo, Scartino e Habanero le carte si giocano allo stesso modo. Tocca una carta per alzarla, poi toccala di nuovo o trascinala sul tavolo. Se c'è un solo modo di giocarla, basta un doppio click. In Change! puoi anche trascinare la carta pescata su una delle tue o sugli scarti.
 
 ### Corretto
 

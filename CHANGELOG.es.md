@@ -14,7 +14,7 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 ### Cambiado
 
-- **Juegos de cartas**: en Briscola, Scopa, Rubamazzo, Scartino y Habanero las cartas se juegan de la misma manera. Toca una carta para levantarla y vuelve a tocarla o arrástrala a la mesa. En Change! también puedes arrastrar la carta robada sobre una de las tuyas o sobre los descartes.
+- **Juegos de cartas**: en Briscola, Scopa, Rubamazzo, Scartino y Habanero las cartas se juegan de la misma manera. Toca una carta para levantarla y vuelve a tocarla o arrástrala a la mesa. Si solo hay una forma de jugarla, basta con un doble clic. En Change! también puedes arrastrar la carta robada sobre una de las tuyas o sobre los descartes.
 
 ### Corregido
 
