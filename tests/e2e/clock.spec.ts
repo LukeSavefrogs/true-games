@@ -57,6 +57,15 @@ test('alone, the clock stands still while the rules are open', async ({ page }) 
   expect(await seconds(page)).toBe(before);
 });
 
+test('on the device, the clock waits for the countdown of a duel', async ({ page }) => {
+  await open(page, '/game/mole/local');
+  await page.getByRole('button', { name: 'Inizia', exact: true }).click();
+  await expect(page.locator('.mole-countdown')).toBeVisible();
+  await expect(page.locator('.mole-countdown')).toHaveCount(0);
+  expect(await seconds(page)).toBeLessThanOrEqual(1);
+  await expect.poll(() => seconds(page)).toBeGreaterThanOrEqual(2);
+});
+
 test('online, the clock goes on while a player is away, and the end screen tells the length', async ({ browser }) => {
   const { anna, bruno, code, first, second } = await startTicTacToe(browser);
   await expect(anna.locator('.game-bar .game-clock')).toBeVisible();
