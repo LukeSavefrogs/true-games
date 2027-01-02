@@ -76,7 +76,7 @@ Senza, il workflow cancella solo i deployment. Il token scade: rinnovalo quando 
 
 | Variabile | Cosa fa |
 | --- | --- |
-| `TRUST_PROXY` | `1` dietro un proxy (Render, il tunnel), così i limiti usano il vero IP del giocatore |
+| `TRUST_PROXY` | Quanti proxy ci sono davanti al server (`3` su Render, `1` con il tunnel), così i limiti usano il vero IP del giocatore |
 | `PUSH_PUBLIC_KEY`, `PUSH_PRIVATE_KEY` | Chiavi delle notifiche push. Creale una volta con `npx web-push generate-vapid-keys` e non cambiarle: chiavi nuove spengono le notifiche su tutti i dispositivi. Senza, in produzione non parte nessuna notifica; sviluppo e anteprime usano chiavi temporanee |
 | `PUSH_SUBJECT` | Contatto per i servizi push dei browser: `mailto:tu@example.com` o l'indirizzo del sito (predefinito: `MAIL_APP_URL` se inizia con `https://`) |
 | `ENVIRONMENT` | `production` (predefinito) o `preview`; le anteprime sono sempre `preview` |

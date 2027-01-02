@@ -1,5 +1,6 @@
 import { createHash, randomBytes, scrypt as scryptCb, timingSafeEqual, type ScryptOptions } from 'node:crypto';
 import express, { type Request, type Response } from 'express';
+import { rateLimit } from 'express-rate-limit';
 import { getAvatar, getFrame, isRewardUnlocked, isUnlocked, msg, type Account, type MsgParams } from '@veroplay/shared';
 import {
   equippedItem,
@@ -110,7 +111,10 @@ const dummyHash = hashPassword(randomBytes(16).toString('hex'));
 
 // --- Rate limiting (in memory, per server instance) ---
 
-/** Counts events per key in a fixed time window. */
+/**
+ * Counts events per key in a fixed time window. Call `hit` right after
+ * `blocked`, before any await, or parallel requests all pass the check.
+ */
 export function limiter(max: number, windowMs: number) {
   const hits = new Map<string, { count: number; since: number }>();
   setInterval(() => {
@@ -126,6 +130,11 @@ export function limiter(max: number, windowMs: number) {
       const h = hits.get(key);
       if (h) h.count++;
       else hits.set(key, { count: 1, since: Date.now() });
+    },
+    /** Takes back a hit that turned out not to count. */
+    undo(key: string) {
+      const h = hits.get(key);
+      if (h && --h.count <= 0) hits.delete(key);
     },
     clear: (key: string) => hits.delete(key),
   };
@@ -173,6 +182,20 @@ const fail = (res: Response, status: number, error: string, params?: MsgParams) 
   res.status(status).json({ ok: false, error, ...(params && { params }) });
 
 export const authRouter = express.Router();
+
+/**
+ * A cap on what an address sends to the routes open to anyone, on top of the
+ * limits above: some don't count what succeeds (a login still costs a scrypt).
+ * What players do once logged in is left out, or those sharing an address
+ * would use it up; so is /reset/check, which only looks a link up.
+ */
+const cap = rateLimit({
+  windowMs: 15 * MINUTE,
+  limit: 100,
+  // Like ipKey.
+  ipv6Subnet: 64,
+  handler: (_req, res) => void fail(res, 429, msg('Too many requests: try again in a few minutes')),
+});
 authRouter.use(express.json({ limit: '10kb' }));
 
 /** Current account (null for guests). */
@@ -188,7 +211,7 @@ authRouter.get('/me', async (req, res) => {
 });
 
 /** Turns the current guest (and its points) into an account. */
-authRouter.post('/register', async (req, res) => {
+authRouter.post('/register', cap, async (req, res) => {
   const token = bearer(req);
   if (!token) return fail(res, 401, msg('Missing token'));
   const parsed = parse(registerBody, req.body);
@@ -200,14 +223,21 @@ authRouter.post('/register', async (req, res) => {
   // A token that already created an account (and logged out) can't make another:
   // the official client switches to a new token on logout.
   if (id !== guestId(token)) return fail(res, 409, msg('Reload the page and try again'));
-  const ip = req.ip ?? '';
+  const ip = ipKey(req.ip ?? '');
   if (registrations.blocked(ip)) return fail(res, 429, msg('Too many sign-ups: try again later'));
+  registrations.hit(ip);
 
-  const taken = await accountTaken(input.username, input.email);
+  let taken: Awaited<ReturnType<typeof accountTaken>>;
+  try {
+    taken = await accountTaken(input.username, input.email);
+  } catch (e) {
+    registrations.undo(ip);
+    throw e;
+  }
+  if (taken.username || taken.email) registrations.undo(ip);
   if (taken.username) return fail(res, 409, msg('Username already taken'));
   if (taken.email) return fail(res, 409, msg('Email already registered'));
 
-  registrations.hit(ip);
   let account: Account;
   try {
     const passwordHash = await hashPassword(input.password);
@@ -225,25 +255,35 @@ authRouter.post('/register', async (req, res) => {
 });
 
 /** Logs in with username or email; returns a new token for this browser. */
-authRouter.post('/login', async (req, res) => {
+authRouter.post('/login', cap, async (req, res) => {
   const input = parse(loginBody, req.body, msg('Enter your username or email and password'));
   if (!input.ok) return fail(res, 400, input.error);
   const { login, password } = input.data;
 
-  const ip = req.ip ?? '';
+  const ip = ipKey(req.ip ?? '');
   const key = `${ip}|${sha256(login.toLowerCase())}`;
   if (ipFailures.blocked(ip) || loginFailures.blocked(key)) {
     return fail(res, 429, msg('Too many attempts: try again in a few minutes'));
   }
 
-  const account = await accountByLogin(login);
-  const ok = await checkPassword(password, account?.passwordHash ?? (await dummyHash));
-  if (!account || !ok) {
-    loginFailures.hit(key);
-    ipFailures.hit(ip);
-    return fail(res, 401, msg('Invalid credentials'));
+  // A failure until proven right.
+  loginFailures.hit(key);
+  ipFailures.hit(ip);
+
+  let account: Awaited<ReturnType<typeof accountByLogin>>;
+  let ok: boolean;
+  try {
+    account = await accountByLogin(login);
+    ok = await checkPassword(password, account?.passwordHash ?? (await dummyHash));
+  } catch (e) {
+    // The database is down: not the player's fault.
+    loginFailures.undo(key);
+    ipFailures.undo(ip);
+    throw e;
   }
+  if (!account || !ok) return fail(res, 401, msg('Invalid credentials'));
   loginFailures.clear(key);
+  ipFailures.undo(ip);
 
   const token = randomBytes(32).toString('hex');
   const guest = await guestOf(req);
@@ -283,7 +323,7 @@ function appUrl(req: Request) {
  * answers ok, so it doesn't reveal which accounts exist; the email is sent
  * after answering, so the response time doesn't either.
  */
-authRouter.post('/forgot', async (req, res) => {
+authRouter.post('/forgot', cap, async (req, res) => {
   const input = parse(forgotBody, req.body, msg('Enter your username or email'));
   if (!input.ok) return fail(res, 400, input.error);
   const { login } = input.data;
@@ -321,7 +361,7 @@ authRouter.post('/reset/check', async (req, res) => {
 });
 
 /** Sets a new password with an emailed token and logs this browser in. */
-authRouter.post('/reset', async (req, res) => {
+authRouter.post('/reset', cap, async (req, res) => {
   const link = parse(tokenBody, req.body);
   if (!link.ok) return fail(res, 400, msg('Invalid or expired link: ask for a new one'));
   const input = parse(passwordBody, req.body);
@@ -377,7 +417,7 @@ async function sendConfirmation(req: Request, userId: string, account: Account, 
 }
 
 /** Confirms the email with the emailed token (no login needed: the link may open on another device). */
-authRouter.post('/verify', async (req, res) => {
+authRouter.post('/verify', cap, async (req, res) => {
   const input = parse(tokenBody, req.body);
   const ip = ipKey(req.ip ?? '');
   if (resetFailures.blocked(ip)) return fail(res, 429, msg('Too many attempts: try again in a few minutes'));
