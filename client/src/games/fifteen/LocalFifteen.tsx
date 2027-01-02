@@ -1,4 +1,4 @@
-import { t } from '@lingui/core/macro';
+import { plural, t } from '@lingui/core/macro';
 import { fifteenCellFor, fifteenMove, fifteenStart, type FifteenDir, type FifteenState } from '@veroplay/shared';
 import { Footprints, RotateCcw, Timer, Trophy } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
@@ -14,6 +14,7 @@ import { BoardFifteen } from './BoardFifteen';
 import { BEST_KEY, fifteenResult, readBest, readSaved, SAVED_KEY, store, type Best, type Saved } from './saved';
 import { Button } from '../../components/ui/Button';
 import { useEndShown } from '../../components/useEndShown';
+import { useOwnClock } from '../matchClock';
 import './fifteen.css';
 
 /** From the last move to the end screen. */
@@ -44,6 +45,7 @@ function GameFifteen() {
   const [resume] = useState(readSaved);
   const [state, setState] = useState<FifteenState>(() => resume?.state ?? fifteenStart());
   const [seconds, setSeconds] = useState(resume?.seconds ?? 0);
+  useOwnClock(() => seconds);
   const [best, setBest] = useState(readBest);
   const [records, setRecords] = useState<{ time: boolean; moves: boolean }>({ time: false, moves: false });
   const [confirmNew, setConfirmNew] = useState(false);
@@ -182,7 +184,7 @@ function GameFifteen() {
         <EndScreen
           outcome="win"
           title={newRecord ? t`New record!` : t`Solved!`}
-          detail={t`${state.moves} moves in ${formatClock(seconds)}`}
+          detail={plural(state.moves, { one: '# move', other: '# moves' })}
           rematch={
             <Button className="btn primary" onClick={restart}>
               <RotateCcw size={18} /> {t`New game`}

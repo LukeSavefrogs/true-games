@@ -25,6 +25,7 @@ import { gameCovered } from '../../components/dialogOpen';
 import { useEndShown } from '../../components/useEndShown';
 import { addStats, readSaved, readStats, SAVED_KEY, store, type Saved } from './saved';
 import { SolitaireTable } from './SolitaireTable';
+import { useOwnClock } from '../matchClock';
 import { Button } from '../../components/ui/Button';
 
 const DRAW_NAMES: Record<SolDraw, MessageDescriptor> = {
@@ -118,6 +119,7 @@ function SolitaireSoloGame({ draw, resume, onChange }: GameProps) {
   const [confirmGiveUp, setConfirmGiveUp] = useState(false);
   // Play time, for the missions and the record: no clock is shown while playing.
   const seconds = useRef(resume?.seconds ?? 0);
+  useOwnClock(() => seconds.current);
   const view = useMemo(() => solSoloView(state, 'you'), [state]);
   const over = state.over;
   // The cards of auto-complete reach the foundations first.
@@ -247,7 +249,7 @@ function SolitaireSoloGame({ draw, resume, onChange }: GameProps) {
           }
           detail={
             over === 'won'
-              ? t`Time: ${formatTime(seconds.current)}`
+              ? undefined
               : plural(cards, { one: '# card on the foundations', other: '# cards on the foundations' })
           }
           rematch={

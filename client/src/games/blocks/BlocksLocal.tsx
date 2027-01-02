@@ -34,6 +34,7 @@ import { useTableHere } from '../../net/localPlay';
 import { SaveScope, useSaved } from '../saveLocal';
 import { BlocksBoard, BlocksPieceView } from './BlocksBoard';
 import { Button } from '../../components/ui/Button';
+import { useOwnClock } from '../matchClock';
 import './blocks.css';
 
 type Controls = 'swipe' | 'buttons';
@@ -220,6 +221,7 @@ function BlocksGame({ level, record, controls, onControls, onScore, onChange }: 
 
   const playedNow = () =>
     played.current + (runningSince.current === null ? 0 : performance.now() - runningSince.current);
+  useOwnClock(() => playedNow() / 1000);
 
   const show = (next: BlocksState) => {
     current.current = next;

@@ -255,6 +255,26 @@
   border-bottom-color: var(--accent);
 }
 
+/* How long the game has lasted. In the row it hangs from the edge, in the gap above the game: the row has no room. */
+.game-bar > .game-clock {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  translate: -50% -55%;
+  gap: 0.2rem;
+  padding: 0.1rem 0.45rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  font-size: 0.7rem;
+  line-height: 1;
+  pointer-events: none;
+}
+.game-bar > .game-clock svg {
+  width: 11px;
+  height: 11px;
+}
+
 /* The last reaction, inside the row: it covers the title and never the game. */
 .bar-said {
   position: absolute;
@@ -338,6 +358,17 @@
     flex-direction: column;
     margin-top: auto;
   }
+  .game-bar > .game-clock {
+    position: static;
+    translate: none;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  /* Only the figures: the column is as wide as an avatar. */
+  .game-bar > .game-clock svg {
+    display: none;
+  }
   .bar-avatars,
   .bar-chips {
     flex-direction: column;
@@ -404,7 +435,10 @@
   }
   .game-bar {
     display: grid;
-    grid-template: "exit title" auto "players players" minmax(0, 1fr) "tools tools" auto / auto minmax(0, 1fr);
+    grid-template: "exit title" auto "exit clock" auto "players players" minmax(0, 1fr) "tools tools" auto / auto minmax(
+        0,
+        1fr
+      );
     width: 15rem;
     max-height: 44rem;
     padding: 0.8rem;
@@ -415,6 +449,15 @@
     color: var(--text);
     font-weight: 700;
     text-align: left;
+  }
+  .game-bar > .game-clock {
+    grid-area: clock;
+    font-size: 0.85rem;
+  }
+  .game-bar > .game-clock svg {
+    display: block;
+    width: 14px;
+    height: 14px;
   }
   .bar-players {
     grid-area: players;

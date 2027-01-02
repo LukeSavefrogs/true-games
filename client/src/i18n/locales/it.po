@@ -5418,6 +5418,10 @@ msgstr "Esci"
 msgid "Game length: {time}"
 msgstr "Durata della partita: {time}"
 
+#: src/components/GameClock.tsx
+msgid "Length of the last game: {time}"
+msgstr "Durata dell'ultima partita: {time}"
+
 #: src/components/GameOptionsForm.tsx
 #: src/components/RulesButton.tsx
 msgid "Rules"
@@ -11743,8 +11747,6 @@ msgstr "Metti in banca"
 #: src/games/mole/LocalDuel.tsx
 #: src/games/mole/LocalMole.tsx
 #: src/games/mole/MoleOnline.tsx
-#: src/games/solitaire/SolitaireSolo.tsx
-#: src/games/sudoku/SudokuLocal.tsx
 msgid "Time: {0}"
 msgstr "Tempo: {0}"
 
@@ -11777,10 +11779,9 @@ msgid "Solved!"
 msgstr "Risolto!"
 
 #. placeholder {0}: state.moves
-#. placeholder {1}: formatClock(seconds)
 #: src/games/fifteen/LocalFifteen.tsx
-msgid "{0} moves in {1}"
-msgstr "{0} mosse in {1}"
+msgid "{0, plural, one {# move} other {# moves}}"
+msgstr "{0, plural, one {# mossa} other {# mosse}}"
 
 #: src/games/fifteen/LocalFifteen.tsx
 msgid "Drag or tap a tile to move it!"

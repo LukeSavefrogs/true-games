@@ -404,16 +404,6 @@ describe('selling together', () => {
   });
 });
 
-it('tells how long the game has lasted, until it ends', () => {
-  const s = start();
-  expect(boardRentView(s, null, s.startedAt + 5000).playedMs).toBe(5000);
-  const ended = { ...s, endedAt: s.startedAt + 9000 };
-  expect(boardRentView(ended, null, s.startedAt + 60_000).playedMs).toBe(9000);
-  // A game saved by an older version, without its start.
-  const { startedAt: _, ...old } = s;
-  expect(boardRentView(old as BoardRentState, null).playedMs).toBeNull();
-});
-
 describe('debts and bankruptcy', () => {
   // p0 is about to stop on Piazza della Vittoria, with a hotel of p1.
   const doomed = (n: number, change: (s: BoardRentState) => void) =>

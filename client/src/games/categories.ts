@@ -53,7 +53,7 @@ export const SECTIONS: Record<
   'cards-dice': { label: msg`Cards and Dice`, art: cardsDiceArt, categories: ['cards', 'dice'] },
   arcade: { label: msg`Arcade`, art: arcadeArt, categories: ['arcade'] },
   casual: { label: msg`Casual`, art: casualArt, categories: ['quick', 'party'] },
-  logic: { label: msg`Logic`, art: logicArt, categories: ['puzzle', 'words'] },
+  logic: { label: msg`Logic`, art: logicArt, categories: ['puzzle'] },
 };
 
 export const isSectionId = (id: unknown): id is SectionId => SECTION_IDS.includes(id as SectionId);

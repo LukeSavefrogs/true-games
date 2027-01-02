@@ -12,6 +12,16 @@ Il formato si basa su [Keep a Changelog](https://keepachangelog.com/it-IT/1.1.0/
 
 - **Spaccamattoni**: tre nuovi temi, **Cantiere**, **Cabinato** e **Costruzioni**. Scegline uno con **Tema** prima della partita. Nel cantiere i mattoni rotti cadono a pezzi.
 - **Missioni**: quando completi una missione o un traguardo, un messaggio te lo mostra subito in qualsiasi pagina, e **Vai alla missione** la apre nel tuo profilo.
+- **Cronometro**: ogni gioco ora mostra da quanto dura la partita, nella barra mentre giochi e accanto al risultato alla fine. Online continua anche se un giocatore esce e rientra. Sul tuo dispositivo si ferma quando ti allontani o metti in pausa.
+
+### Modificato
+
+- **Change!**: le nuove partite ora iniziano con la regola **Re nero** su **Guarda una carta e scambia**. Puoi sempre scegliere **Senza potere** prima della partita.
+
+### Corretto
+
+- **Gioco dell'Oca**: quando una pedina finisce su una casella che la fa muovere ancora, come un'**Oca**, un **Ponte** o una scala, ora si ferma un momento, con la casella illuminata e la sua regola accanto ai dadi.
+- **DrawPass**: non è più in **Logica**. Lo trovi sempre in **Casual**.
 
 ## [0.14.0] - 2027-01-01
 

@@ -12,6 +12,16 @@ El formato se basa en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/
 
 - **Rompeladrillos**: tres temas nuevos, **Obra**, **Recreativa** y **Bloques de juguete**. Elige uno con **Tema** antes de la partida. En la obra, los ladrillos rotos caen en pedazos.
 - **Misiones**: cuando completas una misión o un logro, un mensaje te lo muestra enseguida en cualquier página, y **Ir a la misión** la abre en tu perfil.
+- **Cronómetro**: cada juego muestra ahora cuánto dura la partida, en su barra mientras juegas y junto al resultado al final. En línea sigue aunque un jugador salga y vuelva. En tu dispositivo se para cuando te vas o pausas la partida.
+
+### Cambiado
+
+- **Change!**: las partidas nuevas ahora empiezan con la regla **Rey negro** en **Mira una carta e intercambia**. Siempre puedes elegir **Sin poder** antes de la partida.
+
+### Corregido
+
+- **Juego de la Oca**: cuando una ficha cae en una casilla que la hace moverse otra vez, como una **Oca**, un **Puente** o una escalera, ahora se para un momento, con la casilla iluminada y su regla junto a los dados.
+- **DrawPass**: ya no está en **Lógica**. Lo sigues encontrando en **Casual**.
 
 ## [0.14.0] - 2027-01-01
 

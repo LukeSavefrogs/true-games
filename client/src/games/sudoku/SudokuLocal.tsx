@@ -29,6 +29,7 @@ import { reportSolo } from '../../net/solo';
 import { readSaved, SAVED_KEY, sudokuFound, store, type Saved } from './saved';
 import { soloGrid, SudokuBoard } from './SudokuBoard';
 import { Button } from '../../components/ui/Button';
+import { useOwnClock } from '../matchClock';
 import './sudoku.css';
 
 const RECORDS_KEY = 'veroplay:sudoku-records';
@@ -129,6 +130,7 @@ interface GameProps {
 function SudokuGame({ level, resume, onChange }: GameProps) {
   const [state, setState] = useState<SudokuState | null>(resume?.state ?? null);
   const [seconds, setSeconds] = useState(resume?.seconds ?? 0);
+  useOwnClock(() => seconds);
   const [selected, setSelected] = useState<number | null>(null);
   const [pencil, setPencil] = useState(false);
   const [shake, setShake] = useState<number | null>(null);
@@ -326,7 +328,7 @@ function SudokuGame({ level, resume, onChange }: GameProps) {
           }
           detail={
             state.over === 'won'
-              ? t`Time: ${formatTime(seconds)}`
+              ? undefined
               : plural(state.mistakes, { one: 'You made # mistake', other: 'You made # mistakes' })
           }
           onRematch={restart}

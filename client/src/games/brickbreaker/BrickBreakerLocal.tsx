@@ -26,6 +26,7 @@ import { Drawing } from './Drawing';
 import { BRICK_THEMES, type BrickTheme, LOOKS } from './look';
 import { readTheme, saveTheme, THEME_NAMES } from './theme';
 import { ThemePreview } from './ThemePreview';
+import { useOwnClock } from '../matchClock';
 import './brickbreaker.css';
 
 const BEST_KEY = 'veroplay:brickbreaker-best';
@@ -150,6 +151,7 @@ function BrickBreakerGame({ difficulty, theme, record, onScore, onChange }: Game
 
   const playedNow = () =>
     played.current + (runningSince.current === null ? 0 : performance.now() - runningSince.current);
+  useOwnClock(() => playedNow() / 1000);
 
   const stopTime = () => {
     played.current = playedNow();

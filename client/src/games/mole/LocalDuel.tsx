@@ -16,6 +16,8 @@ import { Timer, Zap } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Choice } from '../../components/ui/Choice';
 import { playSound } from '../../audio';
+import { useClockPause } from '../matchClock';
+import { useHoldResult } from '../../components/heldResult';
 import { LocalEnd } from '../../components/EndScreen';
 import { tr } from '../../i18n';
 import { useMarathon } from '../../marathon/context';
@@ -121,6 +123,8 @@ function DuelGame({ level, ids, onRematch, onChange }: GameProps) {
   const [states, setStates] = useState<MoleState[]>(() => [moleStart(level), moleStart(level)]);
   const current = useRef(states);
   const [countdown, setCountdown] = useState(COUNTDOWN_MS);
+  // The game starts after the countdown.
+  useClockPause(() => countdown > 0 || gameCovered());
   const [floats, setFloats] = useState<MoleFloat[][]>([[], []]);
   const floatId = useRef(0);
   const [showEnd, setShowEnd] = useState(false);
@@ -153,6 +157,7 @@ function DuelGame({ level, ids, onRematch, onChange }: GameProps) {
 
   // One clock for both meadows, standing still while the rules are open or the tab is hidden.
   const over = states[0].over && states[1].over;
+  useHoldResult(over && !showEnd);
   useEffect(() => {
     if (over) return;
     let frame = 0;

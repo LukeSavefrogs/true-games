@@ -12,7 +12,9 @@ import {
 import { useEffect, useMemo } from 'react';
 import type { LocalMode } from '..';
 import { SaveScope, useSaved } from '../saveLocal';
+import { useFreeTableHere } from '../../net/localPlay';
 import { EndScreen } from '../../components/EndScreen';
+import { useHoldResult } from '../../components/heldResult';
 import { useHeld } from '../../components/useEndShown';
 import { GameOptionsForm } from '../../components/GameOptionsForm';
 import { RpsTable } from './RpsTable';
@@ -48,6 +50,7 @@ export function RpsLocal(_: { mode: LocalMode }) {
 }
 
 function RpsCpuGame({ options, onChange }: { options: GameOptions; onChange: () => void }) {
+  useFreeTableHere();
   const [state, setState] = useSaved('state', () => rps.setup(IDS, options));
   const [score, setScore] = useSaved('score', { win: 0, loss: 0 });
   const view = useMemo(() => rpsView(state, 'you'), [state]);
@@ -85,6 +88,7 @@ function RpsCpuGame({ options, onChange }: { options: GameOptions; onChange: () 
   const over = view.winner !== null && !reveal.busy;
   // The score waits too: it would give the result away.
   const shownScore = useHeld(score, view.winner !== null && reveal.busy);
+  useHoldResult(view.winner !== null && reveal.busy);
 
   return (
     <div className="game-area">

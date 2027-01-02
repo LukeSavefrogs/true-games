@@ -30,6 +30,7 @@ import { LocalDuel } from './LocalDuel';
 import { Legend } from './Legend';
 import { Button } from '../../components/ui/Button';
 import { useEndShown } from '../../components/useEndShown';
+import { useOwnClock } from '../matchClock';
 import './mole.css';
 
 type Mode = 'time' | 'lives';
@@ -149,6 +150,7 @@ function MoleGame({ level, record, onRecord, onChange }: GameProps) {
   const [state, setState] = useState<MoleState>(() => moleStart(level));
   useTableHere(!state.over);
   const current = useRef(state);
+  useOwnClock(() => current.current.ms / 1000);
   const [floats, setFloats] = useState<MoleFloat[]>([]);
   const floatId = useRef(0);
   const { shown: showEnd } = useEndShown(state.over, level === 'lives' ? END_DELAY_MS : MOLE_DIZZY_MS);

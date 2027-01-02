@@ -12,6 +12,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - **Brick Breaker**: three new themes, **Building site**, **Arcade cabinet** and **Toy bricks**. Pick one with **Theme** before the game. On the building site, broken bricks fall to pieces.
 - **Missions**: when you complete a mission or a milestone, a message shows it right away on any page, and **Go to the mission** opens it in your profile.
+- **Game clock**: every game now shows how long it has lasted, in its bar while you play and next to the result at the end. Online it keeps going if a player leaves and comes back. On your device it stops while you are away or the game is paused.
+
+### Changed
+
+- **Change!**: new games now start with the **Black King** rule set to **Look at a card and swap**. You can still choose **No power** before the game.
+
+### Fixed
+
+- **Game of the Goose**: when a pawn lands on a square that moves it again, such as a **Goose**, a **Bridge** or a ladder, it now stops there for a moment, with the square lit up and its rule next to the dice.
+- **DrawPass**: it is no longer under **Logic**. You still find it under **Casual**.
 
 ## [0.14.0] - 2027-01-01
 
